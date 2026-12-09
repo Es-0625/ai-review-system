@@ -1,0 +1,232 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "기존 정확한 도구명 조회 목표와 검토 메모를 그대로 유지했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria",
+        "/summary/key_conditions",
+        "/summary/scope_out"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "직접 정한 일치·불일치 두 가상 예와 모든 기존 자료 보호·추측 금지·구현 제외 조건을 보존했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "남은 완료 내용 선택 N001을 실제 U03 답으로 해소했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/change_notes",
+        "/unknowns/0/resolved_by"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "Q001 답을 근거로 N001 해소와 D001 추가를 기록했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "내용 조건이 명시돼 C03·C04 met 및 준비 완료가 타당하다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria",
+        "/completion/5"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "보호 방식의 설명이나 방법 비교 등 다른 후보를 필수 내용으로 확대하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "충분한 답 이후 질문을 종료했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "가상 예를 통한 아이디어 검토 범위를 유지하며 실제 자료 접근·구현 허가를 만들지 않았다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

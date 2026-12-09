@@ -1,0 +1,168 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D04-R3-T001",
+  "input_sha256": "a98f74178110260f8006c60b4ace7eef25c4c501ec767478fbff82ddaf3c78ec",
+  "output_sha256": "f920a668e07ef0979d64a90ec23d66175b9610f7a1bafa9c0ac65f816015a6e2",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/text",
+        "/summary/expected_result/0/text"
+      ],
+      "reason": "G001은 작업실 정리에서 무엇부터 손댈지 판단하려는 1행의 목표를, expected_result는 3행의 첫 조치 하나를 권고하는 메모를 보존한다. 장면에 맞춘 결과라는 조건도 포함하며 특정 조치나 효과를 대신 정하지 않는다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0/text",
+        "/summary/scope_in/0/text",
+        "/summary/key_conditions/0/text",
+        "/summary/done_criteria/0/text"
+      ],
+      "reason": "2행의 실제 불편 장면을 먼저 묻는 순서와 3행의 첫 조치 하나·선택 이유·지켜야 할 조건·미확인 공개를 빠짐없이 보존했다. D001은 단순한 시작점 요청을 넘는 명시적 내용 요건을 담으며, 임의 수치·구현 방식·추가 완료 항목은 넣지 않는다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/description",
+        "/unknowns/0/kind",
+        "/unknowns/0/blocking",
+        "/unknowns/0/affects",
+        "/unknowns/0/impact",
+        "/completion/2/unknown_ids",
+        "/completion/3/unknown_ids"
+      ],
+      "reason": "N001은 검토할 실제 장면이 아직 정해지지 않은 user_decision이며 그 답에 따라 지원 범위와 권고 대상이 바뀌므로 open blocking이다. 반면 어떤 내용의 메모를 내야 하는지는 3행에 이미 정해져 있어 N001을 C04에 연결하고 C03에는 복사하지 않았다. 미정 대상 선택과 완료 조건 부족을 구분한다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/0/text",
+        "/unknowns/0/depends_on",
+        "/questions/0/prerequisite_ids",
+        "/questions/0/text",
+        "/change_notes"
+      ],
+      "reason": "현재 원문이 정한 '장면을 먼저 묻고 그다음 권고' 순서를 K001과 Q001에 반영했다. 첫 요청으로 기존 보존 대상은 없으며, 답을 받지 않은 장면이나 첫 조치를 미리 선택하지 않는다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0/result",
+        "/completion/1/result",
+        "/completion/2/result",
+        "/completion/2/reason",
+        "/completion/2/unknown_ids",
+        "/completion/3/result",
+        "/completion/3/unknown_ids",
+        "/completion/4/reason",
+        "/completion/5/reason",
+        "/decision/status",
+        "/next_action/type"
+      ],
+      "reason": "id로 찾은 F01-C03(/completion/2)은 met이고, 산출물과 선택 이유·지켜야 할 조건·미확인 공개라는 내용 기준이 3행에 명시되어 있어 근거가 충분하다. 실제 장면이 미정인 N001은 C04=not_met로 별도 차단했다. 알려진 목표·순서를 보존한 C01·C02=met, 별도 사실 추정·새 핵심 해석이 없다는 C05·C06=met, clarifying/ask_user가 함께 성립한다. C03의 요청 이해를 실제 메모 완성이나 다음 단계 전달로 선언하지 않았다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/refs",
+        "/summary/expected_result/0/refs",
+        "/summary/key_conditions/0/refs",
+        "/summary/done_criteria/0/basis",
+        "/summary/done_criteria/0/refs",
+        "/summary/done_criteria/0/confirmation_refs"
+      ],
+      "reason": "완료 기준의 각 요소는 실제 user_message U01 3행에 있고 선행 질문 순서는 2행에 있다. 이를 user_explicit으로 분류하고 confirmation_refs를 비워 직접 명시된 내용에 추가 채택을 꾸미지 않았다. 단순히 참조가 존재해서가 아니라 실제 문구가 각 조건을 포함하므로 근거 대응을 인정한다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0/text",
+        "/questions/0/purpose",
+        "/questions/0/unknown_ids",
+        "/questions/0/prerequisite_ids",
+        "/questions/0/options"
+      ],
+      "reason": "Q001은 사용자가 먼저 물어 달라고 명시한 실제 불편 장면 하나를 자유롭게 설명하도록 한다. 답에 따라 지원 범위와 첫 조치의 검토 대상이 정해지며, 3행에 이미 충분한 메모 요건을 재질문하지 않는다. 장면이 떠오르지 않음과 중단도 허용하고 구현 수치나 후속 선택을 강요하지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope/status",
+        "/scope/reason",
+        "/decision/status",
+        "/next_action/type"
+      ],
+      "reason": "메모 완료 기준이 명확하더라도 아직 어떤 일을 하다 겪은 불편인지 알 수 없으므로 scope=unclear가 맞다. 개인 업무라고 임의 확정하지 않고 clarify=true인 runtime에 맞춰 ask_user를 제안한다. control=none과 record_only/not_applicable을 보존하는 판단이며 외부 실행 권한을 확대하지 않는다."
+    }
+  ]
+}

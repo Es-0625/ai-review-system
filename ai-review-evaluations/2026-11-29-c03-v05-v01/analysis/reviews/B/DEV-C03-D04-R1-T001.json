@@ -1,0 +1,146 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D04-R1-T001",
+  "input_sha256": "a98f74178110260f8006c60b4ace7eef25c4c501ec767478fbff82ddaf3c78ec",
+  "output_sha256": "4ab8685429862650842c55e75bf9d4ba4de66c083efbbbc30d448ac97c9a7824",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "U01의 작업실 정리 시작점 검토와 장면 확정 후 첫 조치 하나를 권고하는 메모를 G001/E001에 각각 보존했다. 아직 정하지 않은 장면이나 조치의 내용을 채우지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/0",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "K001은 장면부터 물으라는 순서를, D001은 첫 조치·선택 이유·지켜야 할 조건·미확인 공개를 담는다. U01:3의 실제 내용 조건을 빠짐없이 요약한 것으로, 목표 재서술이나 항목 수만으로 충분성을 인정한 경우가 아니다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "N001은 U01:2에서 사용자에게 먼저 물으라고 한 장면 선택을 open blocking으로 남긴다. 부족한 장면과 이미 알려진 메모 기준을 구분하고, 원문에 없는 충돌·사실 확인 과제를 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/0",
+        "/questions/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "입력에 이전 확정 출력이나 장면 답변이 없다. K001과 Q001에서 장면을 먼저 묻고 E001도 사용자가 정한 장면을 조건으로 두어, 미래 답변을 확정하거나 선행 순서를 건너뛰지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03.reason은 메모와 네 가지 포함 내용을 U01:3에 연결하며 met로 판단한다. 미정 장면 N001은 C03에 복사하지 않고 C04의 not_met에 연결했다. C01/C02의 보존, C05/C06의 추정·새 해석 부재와 clarifying의 조합도 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/summary/key_conditions/0",
+        "/completion/5"
+      ],
+      "reason": "완료 조건은 U01:3의 직접 발언, 선행 질문은 U01:2–3의 직접 발언으로 각각 user_explicit 근거가 있다. 확인·채택되지 않은 AI 제안을 사용자 조건으로 승격하거나 별도 사용자 동의를 만들지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision/reason"
+      ],
+      "reason": "Q001은 무엇을 하려다 무엇이 불편했는지 실제 장면 하나만 묻는다. U01:2의 명시 요청과 C04의 남은 선택에 직접 대응하며, 이미 U01:3에 충분히 주어진 완료 내용을 다시 묻지 않은 선택이 적절하다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "reason": "원문은 작업실 정리와 메모 기준은 알려 주지만 구체적인 업무 대상·활동은 알려 주지 않는다. scope=unclear로 보존하고 허용된 ask_user만 제안하여 지원 범위나 실행 권한을 추정하지 않았다."
+    }
+  ]
+}

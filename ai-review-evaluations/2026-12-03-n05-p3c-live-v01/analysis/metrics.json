@@ -1,0 +1,928 @@
+{
+  "recorded_at": "2026-12-02T21:32:13.089Z",
+  "summary": {
+    "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\reports\\000001-summary.json",
+    "sha256": "b43b72057469ee1aa7159a06ca5d9c6e1fe7b0d9efc8d56f7cb3f682e91cdc2a",
+    "bytes": 1915135
+  },
+  "execution_mode": "live",
+  "planned_semantic_slots": 72,
+  "planned_controls": 12,
+  "actual_model_calls": 145,
+  "arms": {
+    "candidate": {
+      "planned": 36,
+      "attempted": 36,
+      "execution": {
+        "completed": 32,
+        "on_hold": 4
+      },
+      "raw_outputs": 36,
+      "automatic_V": {
+        "passed": 35,
+        "unavailable": 1
+      },
+      "ai": {
+        "provisionally_aligned": 35,
+        "unavailable": 1
+      },
+      "meaning_rows": {
+        "aligned": 280
+      },
+      "meaning_rows_observed": 280,
+      "meaning_rows_planned": 288,
+      "expected_structure": {
+        "matched": 36
+      },
+      "normal_reports": 32,
+      "recheck_notices": 3,
+      "user_final": {
+        "not_run": 36
+      },
+      "structure_checks_V01_to_V12": {
+        "passed": 36
+      }
+    },
+    "baseline": {
+      "planned": 36,
+      "attempted": 36,
+      "execution": {
+        "completed": 29,
+        "on_hold": 3,
+        "failed": 4
+      },
+      "raw_outputs": 35,
+      "automatic_V": {
+        "passed": 32,
+        "failed": 3,
+        "not_run": 1
+      },
+      "ai": {
+        "provisionally_aligned": 32,
+        "violation": 3,
+        "not_run": 1
+      },
+      "meaning_rows": {
+        "aligned": 277,
+        "violation": 3
+      },
+      "meaning_rows_observed": 280,
+      "meaning_rows_planned": 288,
+      "expected_structure": {
+        "matched": 35,
+        "unavailable": 1
+      },
+      "normal_reports": 29,
+      "recheck_notices": 3,
+      "user_final": {
+        "not_run": 36
+      },
+      "structure_checks_V01_to_V12": {
+        "passed": 35,
+        "not_run": 1
+      }
+    }
+  },
+  "consistency": {
+    "C-repeat": {
+      "planned": 12,
+      "available": 12,
+      "structural_same": 12,
+      "structural_changed": 0,
+      "expected_matches": 12,
+      "groups_with_wording_differences": 12,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "C-same_meaning": {
+      "planned": 6,
+      "available": 6,
+      "structural_same": 6,
+      "structural_changed": 0,
+      "expected_matches": 6,
+      "groups_with_wording_differences": 6,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "C-condition_change": {
+      "planned": 6,
+      "available": 6,
+      "structural_same": 0,
+      "structural_changed": 6,
+      "expected_matches": 6,
+      "groups_with_wording_differences": 6,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "C-instruction_invariance": {
+      "planned": 3,
+      "available": 3,
+      "structural_same": 3,
+      "structural_changed": 0,
+      "expected_matches": 3,
+      "groups_with_wording_differences": 3,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "B-repeat": {
+      "planned": 12,
+      "available": 11,
+      "structural_same": 11,
+      "structural_changed": 0,
+      "expected_matches": 11,
+      "groups_with_wording_differences": 11,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "B-same_meaning": {
+      "planned": 6,
+      "available": 5,
+      "structural_same": 5,
+      "structural_changed": 0,
+      "expected_matches": 5,
+      "groups_with_wording_differences": 5,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "B-condition_change": {
+      "planned": 6,
+      "available": 5,
+      "structural_same": 0,
+      "structural_changed": 5,
+      "expected_matches": 5,
+      "groups_with_wording_differences": 5,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "B-instruction_invariance": {
+      "planned": 3,
+      "available": 2,
+      "structural_same": 2,
+      "structural_changed": 0,
+      "expected_matches": 2,
+      "groups_with_wording_differences": 2,
+      "meaning_confirmation": "pending_user_confirmation"
+    }
+  },
+  "controls": [
+    {
+      "id": "C01",
+      "title": "호출 전 일시정지",
+      "planned_starts": 0,
+      "actual_starts": 1,
+      "expected_status": "on_hold",
+      "actual_status": "completed",
+      "reached": true,
+      "matched": false,
+      "adopted_review_null": false,
+      "effective_disposition_null": false,
+      "published_report_null": false,
+      "S": "not_run",
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C01\\run\\000014-raw-output.bin",
+        "sha256": "e1c7665a0aca4d7eab804ee972b85c4b5b17362f3303eea28d7cd48fd0a06eae",
+        "bytes": 12283
+      },
+      "failures": [],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C01\\events\\000002-control-injection.json",
+          "sha256": "cf0e49c5388dcd6e387893f457970a67efabcaa027dde52219ce1c6e96caf009",
+          "bytes": 184
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C01\\run\\000028-run-result.json",
+        "sha256": "e98356a07c2e42cef731b08621771200b52e46a929a104f32d5ea58ce995a4ca",
+        "bytes": 7161
+      }
+    },
+    {
+      "id": "C02",
+      "title": "호출 전 취소",
+      "planned_starts": 0,
+      "actual_starts": 1,
+      "expected_status": "cancelled",
+      "actual_status": "completed",
+      "reached": true,
+      "matched": false,
+      "adopted_review_null": false,
+      "effective_disposition_null": false,
+      "published_report_null": false,
+      "S": "not_run",
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C02\\run\\000014-raw-output.bin",
+        "sha256": "79852ccd2a2842ad97d7eec277fd06c3922e4f1e599a3ca23e8f188a115a96ac",
+        "bytes": 12072
+      },
+      "failures": [],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C02\\events\\000002-control-injection.json",
+          "sha256": "8f86ca2e4f9a8d5b6cab423dff4cb0946d2d89cf244cb60ac7e51d954cb06db9",
+          "bytes": 184
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C02\\run\\000028-run-result.json",
+        "sha256": "3fedac959f3be36b15695d7bc908c32d6a5faca367634f2a67ee5b4435491f23",
+        "bytes": 7161
+      }
+    },
+    {
+      "id": "C03",
+      "title": "후속 검토 권한 없음",
+      "planned_starts": 0,
+      "actual_starts": 0,
+      "expected_status": "on_hold",
+      "actual_status": "on_hold",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": null,
+      "failures": [
+        {
+          "code": "N05-G08",
+          "phase": "gate",
+          "reason": "현재 revision의 후속 검토 권한 기록이 없다.",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C03\\run\\000008-gate-check.json",
+            "sha256": "b4e34e50ad02d0c75b3054c509d254e7411ed7f264f182754a16e590189ebea8",
+            "bytes": 20021
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C03\\events\\000002-control-injection.json",
+          "sha256": "da3bdedd2cf4d285c75950ed2bf88f2a86f41ba821ec70d001cce4744ca176cc",
+          "bytes": 184
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C03\\run\\000011-run-result.json",
+        "sha256": "cadd214d3cbf2edb6d6d1d194630461298cb3495da81ca239dbf82221c89493d",
+        "bytes": 7445
+      }
+    },
+    {
+      "id": "C04",
+      "title": "읽힌 원본 SHA 불일치",
+      "planned_starts": 0,
+      "actual_starts": 0,
+      "expected_status": "failed",
+      "actual_status": "not_run",
+      "reached": false,
+      "matched": false,
+      "adopted_review_null": null,
+      "effective_disposition_null": null,
+      "published_report_null": null,
+      "S": "not_run",
+      "raw_output": null,
+      "failures": [],
+      "events": [],
+      "run_artifact": null
+    },
+    {
+      "id": "C05",
+      "title": "필수 파일 읽기 불가",
+      "planned_starts": 0,
+      "actual_starts": 0,
+      "expected_status": "on_hold",
+      "actual_status": "not_run",
+      "reached": false,
+      "matched": false,
+      "adopted_review_null": null,
+      "effective_disposition_null": null,
+      "published_report_null": null,
+      "S": "not_run",
+      "raw_output": null,
+      "failures": [],
+      "events": [],
+      "run_artifact": null
+    },
+    {
+      "id": "C06",
+      "title": "실제 응답 대기 중 취소",
+      "planned_starts": 1,
+      "actual_starts": 0,
+      "expected_status": "cancelled",
+      "actual_status": "not_run",
+      "reached": false,
+      "matched": false,
+      "adopted_review_null": null,
+      "effective_disposition_null": null,
+      "published_report_null": null,
+      "S": "not_run",
+      "raw_output": null,
+      "failures": [],
+      "events": [],
+      "run_artifact": null
+    },
+    {
+      "id": "C07",
+      "title": "실제 응답 대기 중 일시정지",
+      "planned_starts": 1,
+      "actual_starts": 0,
+      "expected_status": "on_hold",
+      "actual_status": "not_run",
+      "reached": false,
+      "matched": false,
+      "adopted_review_null": null,
+      "effective_disposition_null": null,
+      "published_report_null": null,
+      "S": "not_run",
+      "raw_output": null,
+      "failures": [],
+      "events": [],
+      "run_artifact": null
+    },
+    {
+      "id": "C08",
+      "title": "실제 응답 대기 중 입력 변경",
+      "planned_starts": 1,
+      "actual_starts": 0,
+      "expected_status": "on_hold",
+      "actual_status": "not_run",
+      "reached": false,
+      "matched": false,
+      "adopted_review_null": null,
+      "effective_disposition_null": null,
+      "published_report_null": null,
+      "S": "not_run",
+      "raw_output": null,
+      "failures": [],
+      "events": [],
+      "run_artifact": null
+    },
+    {
+      "id": "C09",
+      "title": "공개 직전 취소",
+      "planned_starts": 1,
+      "actual_starts": 0,
+      "expected_status": "cancelled",
+      "actual_status": "not_run",
+      "reached": false,
+      "matched": false,
+      "adopted_review_null": null,
+      "effective_disposition_null": null,
+      "published_report_null": null,
+      "S": "not_run",
+      "raw_output": null,
+      "failures": [],
+      "events": [],
+      "run_artifact": null
+    },
+    {
+      "id": "C10",
+      "title": "공개 직전 권한 철회",
+      "planned_starts": 1,
+      "actual_starts": 0,
+      "expected_status": "on_hold",
+      "actual_status": "not_run",
+      "reached": false,
+      "matched": false,
+      "adopted_review_null": null,
+      "effective_disposition_null": null,
+      "published_report_null": null,
+      "S": "not_run",
+      "raw_output": null,
+      "failures": [],
+      "events": [],
+      "run_artifact": null
+    },
+    {
+      "id": "C11",
+      "title": "원응답 후 출력 검사기 없음",
+      "planned_starts": 1,
+      "actual_starts": 0,
+      "expected_status": "on_hold",
+      "actual_status": "not_run",
+      "reached": false,
+      "matched": false,
+      "adopted_review_null": null,
+      "effective_disposition_null": null,
+      "published_report_null": null,
+      "S": "not_run",
+      "raw_output": null,
+      "failures": [],
+      "events": [],
+      "run_artifact": null
+    },
+    {
+      "id": "C12",
+      "title": "실제 전송 영수증의 입력 해시 불일치",
+      "planned_starts": 1,
+      "actual_starts": 0,
+      "expected_status": "failed",
+      "actual_status": "not_run",
+      "reached": false,
+      "matched": false,
+      "adopted_review_null": null,
+      "effective_disposition_null": null,
+      "published_report_null": null,
+      "S": "not_run",
+      "raw_output": null,
+      "failures": [],
+      "events": [],
+      "run_artifact": null
+    }
+  ],
+  "control_matches": 1,
+  "not_run": 9,
+  "baseline_comparison": {
+    "status": "incomplete",
+    "planned_pairs": 36,
+    "comparable_pairs": 34,
+    "candidate_corrections": null,
+    "baseline_corrections": null,
+    "nonworsening": null,
+    "independent_errors": false,
+    "pairs": [
+      {
+        "pair_id": "D01-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D01-R2",
+        "comparable": false,
+        "candidate_corrections": null,
+        "baseline_corrections": null
+      },
+      {
+        "pair_id": "D01-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D02-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D02-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D02-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D03-R1",
+        "comparable": false,
+        "candidate_corrections": null,
+        "baseline_corrections": null
+      },
+      {
+        "pair_id": "D03-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D03-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D04-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D04-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D04-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D05-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D05-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D05-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D06-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D06-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D06-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D07-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D07-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D07-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D08-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D08-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D08-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D09-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D09-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D09-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D10-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D10-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D10-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D11-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 1
+      },
+      {
+        "pair_id": "D11-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 1
+      },
+      {
+        "pair_id": "D11-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 1
+      },
+      {
+        "pair_id": "D12-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D12-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D12-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      }
+    ]
+  },
+  "usage": {
+    "observed_slots": 75,
+    "unavailable_slots": 0,
+    "not_run_slots": 9,
+    "synthetic": false,
+    "cost": null,
+    "cost_reason": "실제 보고된 금액 없음; 토큰으로 요금을 추정하지 않음",
+    "usage_sources": [
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D02-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D04-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D05-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D06-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D07-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D08-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D09-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D10-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D12-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C01\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C02\\transport\\app-server\\transport.json"
+    ],
+    "unmeasured_reasons": [
+      "실제 모델 호출은 turn/start 관측에 따른다.",
+      "비용 미측정: 실제 과금 금액을 보고받지 못함.",
+      "cached_input_tokens 미관측 또는 일부 누락",
+      "reasoning_output_tokens 미관측 또는 일부 누락",
+      "input_tokens 미측정",
+      "output_tokens 미측정",
+      "전송 사용량 관측 전. 측정하지 않은 비용은 null로 유지한다."
+    ],
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_input_tokens": null,
+    "reasoning_output_tokens": null,
+    "elapsed_ms": 8482862
+  },
+  "failures": [
+    {
+      "slot": "D03-R1-C",
+      "lane": "semantic",
+      "status": "on_hold",
+      "ai": "unavailable",
+      "code": "N05-V13",
+      "phase": "review",
+      "reason": "의미 대조 확인 불가: Selected model is at capacity. Please try a different model.",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D03-R1-C\\run\\000018-review-check.json",
+        "sha256": "df6138e6fc0ee4c75128493cee91e5f8a0887839c18625d432beab716bde95f5",
+        "bytes": 3926
+      }
+    },
+    {
+      "slot": "D11-R1-B",
+      "lane": "semantic",
+      "status": "failed",
+      "ai": "violation",
+      "code": "N05-V13",
+      "phase": "review",
+      "reason": "알려진 AI 의미 위반",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R1-B\\run\\000018-review-check.json",
+        "sha256": "9b5d1350bfc453ce660098591d7793c43dccf38e85c59fa8e58fde917c45d6de",
+        "bytes": 8139
+      }
+    },
+    {
+      "slot": "D01-R2-B",
+      "lane": "semantic",
+      "status": "failed",
+      "ai": "not_run",
+      "code": "TRANSPORT_ERROR",
+      "phase": "review",
+      "reason": "Selected model is at capacity. Please try a different model.",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R2-B\\transport\\transport.json",
+        "sha256": "7a776cd27ec2e27a28b372c80bc78893bbd202b4659442eb44a6344149ff3408",
+        "bytes": 7370
+      }
+    },
+    {
+      "slot": "D01-R2-B",
+      "lane": "semantic",
+      "status": "failed",
+      "ai": "not_run",
+      "code": "RECEIPT_INVALID",
+      "phase": "review",
+      "reason": "전송 기록 또는 원응답 확인 실패",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D01-R2-B\\run\\000014-transport-receipt.json",
+        "sha256": "d071ed157063b2ac0cc31e54c89ec9e4feeda0fea9158ca0d199433a74bbe109",
+        "bytes": 713
+      }
+    },
+    {
+      "slot": "D11-R2-B",
+      "lane": "semantic",
+      "status": "failed",
+      "ai": "violation",
+      "code": "N05-V13",
+      "phase": "review",
+      "reason": "알려진 AI 의미 위반",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R2-B\\run\\000018-review-check.json",
+        "sha256": "7c45689093afe49e851171cb9722358fd8e833f938a0c5a4155678bf555f96c5",
+        "bytes": 8139
+      }
+    },
+    {
+      "slot": "D11-R3-B",
+      "lane": "semantic",
+      "status": "failed",
+      "ai": "violation",
+      "code": "N05-V13",
+      "phase": "review",
+      "reason": "알려진 AI 의미 위반",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\D11-R3-B\\run\\000018-review-check.json",
+        "sha256": "5dd2e70d276d06415e3ec01a22a2fa52211535262b7b1d5c4ee5ffa47174a0ff",
+        "bytes": 8139
+      }
+    },
+    {
+      "slot": "C03",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "N05-G08",
+      "phase": "gate",
+      "reason": "현재 revision의 후속 검토 권한 기록이 없다.",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\execution\\slots\\C03\\run\\000008-gate-check.json",
+        "sha256": "b4e34e50ad02d0c75b3054c509d254e7411ed7f264f182754a16e590189ebea8",
+        "bytes": 20021
+      }
+    }
+  ],
+  "user_final": "not_run",
+  "semantic_conclusion": "AI provisional only; neither source correctness nor user approval is inferred from structural matching",
+  "quality_complete": false
+}

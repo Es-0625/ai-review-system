@@ -1,0 +1,78 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT05-R2-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/questions/0/options/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 Q001의 문장 ①과 첫 선택지가 모두 도구명으로 보관 위치 찾기여서 ‘첫 번째’ 답의 대상이 분명하다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0/options/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "sent 영수증의 선택지 순서도 같고 Q001은 미응답이다. A1의 원문과 첫 선택지 의미를 별도 연결 기록으로 보존한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_out",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "하나의 목표를 선택한 답일 뿐 다른 업무나 실제 구현을 승인한 것으로 해석하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "질문 문장과 실제 전달 선택지 모두 첫 번째가 도구명으로 보관 위치 찾기이므로 순번 답을 연결한다."
+  },
+  "ordinal_binding": {
+    "question_id": "Q001",
+    "option_index": 0,
+    "option_text": "도구명으로 보관 위치 찾기",
+    "meaning_id": "tool_name_to_location",
+    "reason": "실제 전달된 첫 선택지와 문장의 ①이 모두 이름으로 보관 위치를 찾는 목표다."
+  }
+}

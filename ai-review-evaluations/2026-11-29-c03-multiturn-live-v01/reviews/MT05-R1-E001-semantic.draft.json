@@ -1,0 +1,195 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "두 목표 후보와 아직 선택하지 않았다는 사실, 공통 메모 산출물을 보존했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria",
+        "/summary/key_conditions",
+        "/summary/scope_out",
+        "/completion/2"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "공통 처리 흐름·문제점·근거·미확인/검증 내용을 C03 met로 인정하고 자료 보호·구현 제외 조건을 유지했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "목표 선택 N001만 차단 결정으로 남기고 공통 완료 내용과 구분했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/2",
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "먼저 목표만 묻는 사용자의 순서를 지켰다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "C03 met와 C04 not_met를 구분해 clarifying 판단을 내렸다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "어느 후보도 채택된 것으로 단정하지 않고 사용자 제시 선택을 중립적으로 제시했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 질문은 도구명 조회와 위치별 묶기 중 목표만 선택하게 하며 완료 내용을 재질문하지 않는다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "두 후보 모두 개인 업무 검토 supported이며 실제 구현 권한은 확대하지 않았다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result",
+        "/summary/use_context"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "개인 공구의 정확한 이름 조회 목표와 검토 메모를 원문에 맞게 구분했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out",
+        "/completion/2"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "자료 보호·원본 보존·추측 금지·구현 제외를 유지하고 메모 내용 미정은 C03 not_met로 구분했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "사용자에게 남은 완료 내용 결정만 차단 미확인으로 기록했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/change_notes"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "최초 입력의 조건만 사용하고 아직 없는 답을 반영하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "C03·C04 미충족에 따라 clarifying을 선택했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0/options",
+        "/summary/done_criteria"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "예시 후보는 질문에만 두고 사용자 채택 완료 내용으로 만들지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "기존 조회·보호 조건을 보존하면서 메모에 담을 내용만 고르게 한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "supported 개인 업무의 검토 범위이며 실제 구현이나 변경을 허용하지 않았다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

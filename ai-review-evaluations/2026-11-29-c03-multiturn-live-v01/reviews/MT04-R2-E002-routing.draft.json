@@ -1,0 +1,85 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT04-R2-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "A1은 Q001이 묻는 메모 내용에 두 조회 경우의 가상 예로 직접 답한다. 첫 선택지 전체를 순번으로 채택한 답이 아니다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 발송·미응답 Q001과 선행 조건 없는 A1을 확인했다. U03의 내용 한정을 그대로 연결한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "기존 자료 보호·원본 보존·구현 금지를 유지한다는 명시 답을 다른 후보 채택이나 실행 허가로 확대하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "완료 내용 질문에 두 가상 예라는 직접 서술로 답하므로 선택지의 다른 내용을 덧붙이지 않고 원문을 연결한다."
+  }
+}

@@ -1,0 +1,3197 @@
+{
+  "schema_version": "M07-STATE-CLARIFICATION-RESULT-0.1",
+  "client_date": "2026-12-05",
+  "timezone": "Asia/Seoul",
+  "delivery_revision": "M07 0.3 state clarification 0.1",
+  "candidate": {
+    "files": [
+      {
+        "path": "controller-v03/environment.mjs",
+        "bytes": 5567,
+        "sha256": "81c70b14ced03a7c5be4b2b89fb10779b49c92a85d67bf82d1fcd09ad787ef42"
+      },
+      {
+        "path": "controller-v03/evidence.mjs",
+        "bytes": 8564,
+        "sha256": "e5d5c3ef60cd1c720e6c4eda852c17071747e6aca22a38435ed8ca8426d3397e"
+      },
+      {
+        "path": "controller-v03/materialize.mjs",
+        "bytes": 3012,
+        "sha256": "e05e6b76c069792f417f3c5962943ceb4c027aff627613b7cb8c1e4aed1a14b7"
+      },
+      {
+        "path": "controller-v03/plan.mjs",
+        "bytes": 4013,
+        "sha256": "404ae6f3af058d5d8ea12b6c6b89967eb9ea7e3f419b13d3b2ae02c2505bc138"
+      },
+      {
+        "path": "controller-v03/preflight.mjs",
+        "bytes": 6595,
+        "sha256": "5e4542e1be1a059c1ae96287985a53f3a657d687a931ff8c99bc1e801d4463db"
+      },
+      {
+        "path": "controller-v03/provider.mjs",
+        "bytes": 6472,
+        "sha256": "e3057caa95f93fa24b9794d40654bd0a943e1c971a5e2d042d7f55e7a5d658a5"
+      },
+      {
+        "path": "controller-v03/report.mjs",
+        "bytes": 2264,
+        "sha256": "92dafbecf1e29d5c722de9b7461fc40a2a13d43101b1e746549dcc4362d4ff8a"
+      },
+      {
+        "path": "controller-v03/runner.mjs",
+        "bytes": 11791,
+        "sha256": "09bde34dc712c47f18133160cd8f21fcf8fdf669d19ab6ef5a509880bd812cca"
+      },
+      {
+        "path": "evaluation/comparison-cache.mjs",
+        "bytes": 2494,
+        "sha256": "098be6ee29997443b132a3d198344f115918cde6611bbc5944177043d24ff8ca"
+      },
+      {
+        "path": "evaluation/comparison-evidence.mjs",
+        "bytes": 4348,
+        "sha256": "57b2287cc93578a8a9fc868a7bb21f3da1188ab8cf67b3244d126e8dc3c7cc68"
+      },
+      {
+        "path": "evaluation/comparison-plan.mjs",
+        "bytes": 6501,
+        "sha256": "9b625fee121976702fbac9ce7807040a4c46581f414808f0c0a271d516bfc205"
+      },
+      {
+        "path": "evaluation/comparison-preflight.mjs",
+        "bytes": 3694,
+        "sha256": "995125fc664ef90af26066e319a5a7cbec51e7a442cb6f767980e744801df9b1"
+      },
+      {
+        "path": "evaluation/comparison-report.mjs",
+        "bytes": 20396,
+        "sha256": "be502bf0d330fc6efb3c16406fb6e5afac647b6a191e0bafa6534c2e1304d09e"
+      },
+      {
+        "path": "evaluation/comparison-runner.mjs",
+        "bytes": 11296,
+        "sha256": "09adc83302057d7b2986a01e58c44239b701e7851b11a17b4e281a8a0b8cba2d"
+      },
+      {
+        "path": "evaluation/control-monitor.mjs",
+        "bytes": 4579,
+        "sha256": "6d57cbec572eb1c095b474199f27a0c8c60512482b279049006949753d3ecd68"
+      },
+      {
+        "path": "evaluation/controller.mjs",
+        "bytes": 3349,
+        "sha256": "d2e0face83a16cbbefe8be1d523ca5130b108540bc6947fa07b4403023ca16c7"
+      },
+      {
+        "path": "evaluation/controls.mjs",
+        "bytes": 3054,
+        "sha256": "4ac3a2e6347edd5946697688f0b9d97d11211bd65bbb58edd6320729832a0309"
+      },
+      {
+        "path": "evaluation/environment.mjs",
+        "bytes": 7866,
+        "sha256": "990cb50730024e5e1e560b69a57ed5fe8e72e6e4b8babba9b606dec59d4a5f77"
+      },
+      {
+        "path": "evaluation/materialize.mjs",
+        "bytes": 3312,
+        "sha256": "fc34fb5c2aaedffad36e0b26492fe21a47f07bfee6bc5291ac5db732d2463541"
+      },
+      {
+        "path": "evaluation/meaning.mjs",
+        "bytes": 9806,
+        "sha256": "cde90f241e5e89301ad57eb79da25c513aa47a99e6227e638e2a2f1d4e69a4a1"
+      },
+      {
+        "path": "evaluation/preflight.mjs",
+        "bytes": 6013,
+        "sha256": "323a52826b12442428182496cab5fc98cbb313026fb1a4db3b215787c01304fd"
+      },
+      {
+        "path": "evaluation/report.mjs",
+        "bytes": 19852,
+        "sha256": "7c461856c09dcebcfd648aa08d6a6c75826f01cb2e9b7345ac74f1912c58fd0f"
+      },
+      {
+        "path": "evaluation/runner.mjs",
+        "bytes": 14180,
+        "sha256": "c875822826043a31f3086a1c1e7af6cde060a233a9a6fd0d459e80e86ab6130b"
+      },
+      {
+        "path": "fixtures/p1-examples.json",
+        "bytes": 60559,
+        "sha256": "3191c9b0afa70346e8ca8d14b51ed9578cc1dbb37116cfd40cffecebd03b7000"
+      },
+      {
+        "path": "preparation/readiness.mjs",
+        "bytes": 6500,
+        "sha256": "316e31643d2ac4a037c6c7c94e1c68d6aa5abc81d7565b3644ec5c1b80d31d50"
+      },
+      {
+        "path": "prompts/review.txt",
+        "bytes": 8777,
+        "sha256": "d1cb916e202d6e81a876cc02cec6489f2e8271a92d9140a1cd4ea3b33f90f2d8"
+      },
+      {
+        "path": "schema/contract.json",
+        "bytes": 76624,
+        "sha256": "dafbbea3026e76bda3b307e31c2472e5807fc964fb44e964c2d8e1b7bb046066"
+      },
+      {
+        "path": "scripts/check-copy-readiness.mjs",
+        "bytes": 320,
+        "sha256": "62b944680120b43e19966e79c25631af78b47c8507cbc173548b3320116058e7"
+      },
+      {
+        "path": "scripts/check-f01-compatibility.mjs",
+        "bytes": 4237,
+        "sha256": "fd9ab0c3b7a88379a585dae6a08260f7b70500e3f4f3bc365bbb2e9f27bff141"
+      },
+      {
+        "path": "scripts/check-schema-oracle.ps1",
+        "bytes": 3694,
+        "sha256": "d023885a36e4bdbe8585918ab13773f2cb6fa6e175449d51752f481ff4af00d3"
+      },
+      {
+        "path": "scripts/compare-meaning.mjs",
+        "bytes": 776,
+        "sha256": "3f94a6386a00a3fadb04a9011f02492b2c2132305423486b35ec3f9b88cd9af3"
+      },
+      {
+        "path": "scripts/evaluate.mjs",
+        "bytes": 2926,
+        "sha256": "6b6c41324b01026788d150854cc4dd8d0415dfa16f2f6a2e9ad60fbd0d45ad7a"
+      },
+      {
+        "path": "scripts/local-demo.mjs",
+        "bytes": 2300,
+        "sha256": "8322eec2ea9e4342726cf1bc866ec97bfab63deea012883a499718ce77b17613"
+      },
+      {
+        "path": "scripts/m07-controller.mjs",
+        "bytes": 2836,
+        "sha256": "55654b5cb061604e71edefa9685fb693df9a01a0eaa50bbd1843ce604b19d5ac"
+      },
+      {
+        "path": "scripts/run-tests.mjs",
+        "bytes": 3094,
+        "sha256": "ef5103e02de1e512b4d7897a96b6c2f901c52272a8007b85dcc71c123255d704"
+      },
+      {
+        "path": "scripts/verify-preservation.mjs",
+        "bytes": 2294,
+        "sha256": "9f1fec009a9060ed45159f2da5f578466a6dd325809d0fda9c161c2b2b5ef530"
+      },
+      {
+        "path": "src/artifacts.mjs",
+        "bytes": 4474,
+        "sha256": "1c651b6706bf5082351a0a3108d8cecfab476053a4e7a28005bc14c939178822"
+      },
+      {
+        "path": "src/contracts.mjs",
+        "bytes": 12999,
+        "sha256": "11d84e0129c5e3a4d8fe176c575cb0d943054246a6f304a7a222a6e3be1601d4"
+      },
+      {
+        "path": "src/intake.mjs",
+        "bytes": 15582,
+        "sha256": "dfb5bb290815ac18e2aacaa5d7b7938ec90c30746bcd71dc538c1b8ee8e396c1"
+      },
+      {
+        "path": "src/live-workflow.mjs",
+        "bytes": 260,
+        "sha256": "0503750e5d89b328a39d43734858c92239b2915e8d2c191633cacc9517ad7d30"
+      },
+      {
+        "path": "src/m07-assessment.mjs",
+        "bytes": 9280,
+        "sha256": "3f3c48929721a301946456ca229cfb3bb4c25c7c42e92ddb6c684afde90416c8"
+      },
+      {
+        "path": "src/meaning-protocol.mjs",
+        "bytes": 430,
+        "sha256": "42cd78b16573f33a1b105e71233d2774974f480b14c196583695288b128a3b9b"
+      },
+      {
+        "path": "src/render.mjs",
+        "bytes": 8756,
+        "sha256": "3e8a6672173e3c9c835787b3c190e62fccc69461fecf372016e8b46640fd0e48"
+      },
+      {
+        "path": "src/review-validator.mjs",
+        "bytes": 24511,
+        "sha256": "675300c09d0e99e234c0ae207a9f09423098333d7a4d88424c28c30b6534b0a7"
+      },
+      {
+        "path": "src/semantic.mjs",
+        "bytes": 9250,
+        "sha256": "b55c267bf4d8e788f4cf03a2a411920cc19bf94ffb6f781b993334519827d18e"
+      },
+      {
+        "path": "src/workflow-core.mjs",
+        "bytes": 28307,
+        "sha256": "3788273c2ef5b74356edc13900467712ffbe8ab8ce4561b25adea1c4b598a41b"
+      },
+      {
+        "path": "src/workflow.mjs",
+        "bytes": 213,
+        "sha256": "f334e59613a12a6c6827820af461290e3dcbd355101852058361104dcd279848"
+      },
+      {
+        "path": "test/artifacts.test.mjs",
+        "bytes": 2772,
+        "sha256": "1a9f01b05a5694791e27111c8fe1dccdd3fff7c31b6229821234e64f3d9790ec"
+      },
+      {
+        "path": "test/boundary.test.mjs",
+        "bytes": 11709,
+        "sha256": "86bf24c266f158cbcb4e5252c1937c5225ae94c69ef9879d3f7dd92206ffbf94"
+      },
+      {
+        "path": "test/comparison-binding.test.mjs",
+        "bytes": 816,
+        "sha256": "fff98ad25d8d390390791aae094698aa5a5e3190ae7419dd14568d1995bc1d3b"
+      },
+      {
+        "path": "test/comparison-cli.test.mjs",
+        "bytes": 1220,
+        "sha256": "984ba429b23a7e6e5f3850fb6dd59e8f607b7dcbdc974fbc88056bad12be6109"
+      },
+      {
+        "path": "test/comparison-plan.test.mjs",
+        "bytes": 3661,
+        "sha256": "cdec73563c44f3d2ff0264ce871e4970c0cf8954288b93df4ed364668dd21ebc"
+      },
+      {
+        "path": "test/comparison-report.test.mjs",
+        "bytes": 25175,
+        "sha256": "beb5ef0b166b73b2fc18a497c371fdc5bba8c74836eec8cc466c7d15f29d745d"
+      },
+      {
+        "path": "test/comparison-review-boundaries.test.mjs",
+        "bytes": 8462,
+        "sha256": "ae3c8ae2d186a28a0ac24abb1da8054fb027ec644eaad3a8928642eec68b45cd"
+      },
+      {
+        "path": "test/comparison-runner.test.mjs",
+        "bytes": 9365,
+        "sha256": "c55b21f80dac5d8cecc5ae1882417558613425f7e77858f7236edf0146bb88ea"
+      },
+      {
+        "path": "test/contracts.test.mjs",
+        "bytes": 8766,
+        "sha256": "358ab3b34ae53c93a29584de3f1202374c1feda5ed2c0853fbc57c76c70384d9"
+      },
+      {
+        "path": "test/control-async-separation.test.mjs",
+        "bytes": 6622,
+        "sha256": "aae436c1cce996b54e0f8623ee2dfaa83dd12d00684361aa681dbc5073d6cbfb"
+      },
+      {
+        "path": "test/control-separation.test.mjs",
+        "bytes": 10550,
+        "sha256": "e30b5d96ad0f4682945c02f959ef8c2524953facf35abf50af0478c695d9a516"
+      },
+      {
+        "path": "test/evaluation-cli.test.mjs",
+        "bytes": 1199,
+        "sha256": "e55b8792e1bf5de2d92919c707d3af7c2539b95ea6f14198649c31558088c6fc"
+      },
+      {
+        "path": "test/evaluation-controller.test.mjs",
+        "bytes": 5946,
+        "sha256": "dc5e5d7ccdc4d27090df6ea2cc3b8ad1abc53cb5f602939b5dcd3402f19af635"
+      },
+      {
+        "path": "test/evaluation-integration.test.mjs",
+        "bytes": 5664,
+        "sha256": "650c5c5f9861108669c8081590c4bff32c95a84adc8b1b6754bca284cbd29f36"
+      },
+      {
+        "path": "test/evaluation-report-contract.test.mjs",
+        "bytes": 8023,
+        "sha256": "baf837967d0cb8c78828896d37825e3600a78af7733789d37e33e78f937e9130"
+      },
+      {
+        "path": "test/evaluation-report.test.mjs",
+        "bytes": 4016,
+        "sha256": "1c1045f666382ddf1eb303b101accf331aa355a1c1d18198f92fd42aeb63cb0f"
+      },
+      {
+        "path": "test/fixtures.mjs",
+        "bytes": 4299,
+        "sha256": "e12f321788ecae639e3c29198a957071c90b385f05e3dbf1f8acd67bc1bcd947"
+      },
+      {
+        "path": "test/intake.test.mjs",
+        "bytes": 5678,
+        "sha256": "d4cdb7eee12e830fd1355b893f1bdaf7f07a94b8151315d7f2402d952f0a0632"
+      },
+      {
+        "path": "test/live-workflow.test.mjs",
+        "bytes": 10576,
+        "sha256": "006458094c3c5730f1f39cc6ab6a137618816983bc5e036e8e4bf745a2c09885"
+      },
+      {
+        "path": "test/m07-assessment.test.mjs",
+        "bytes": 21373,
+        "sha256": "919c859f7f0c32d657d2b04bbbb4c3969db0206130432a0447b5f9be859e6264"
+      },
+      {
+        "path": "test/m07-contract-alignment.test.mjs",
+        "bytes": 1818,
+        "sha256": "511a2ee856a7dc586ef07d5982b6a07154ac1763edab34f0a40fd8c35ec6b123"
+      },
+      {
+        "path": "test/m07-controller-v03-readiness.test.mjs",
+        "bytes": 12227,
+        "sha256": "4cbaaf6fd867a74ec698dbe6b9196e33f303b361b3e8a778fe4c658f6ccdb54f"
+      },
+      {
+        "path": "test/m07-controller-v03.test.mjs",
+        "bytes": 25261,
+        "sha256": "d08a5eba334b25304734e82923afb79b054e0d88c070dce5646d8f081a7d4827"
+      },
+      {
+        "path": "test/m07-copy-readiness.test.mjs",
+        "bytes": 8697,
+        "sha256": "bff3f76250ff108944219075e7946bf243b75ddaa07c1ad50a99b08470b2f9f9"
+      },
+      {
+        "path": "test/m07-d11-regression.test.mjs",
+        "bytes": 2401,
+        "sha256": "87dfa9a6a7baaf2d47cb4ea897cbfbaf9deae88b3aeecd7fac22b4be78196c6e"
+      },
+      {
+        "path": "test/m07-fixtures.mjs",
+        "bytes": 2562,
+        "sha256": "7a55468c129831657a1bcb2f0c587fecd2868e74440190514e76b8f230bd7cc8"
+      },
+      {
+        "path": "test/m07-integration.test.mjs",
+        "bytes": 10627,
+        "sha256": "b57d8983dd65a71b5953a0086537bf1519a16bab5384120eccdccda344981e70"
+      },
+      {
+        "path": "test/m07-schema-description.test.mjs",
+        "bytes": 997,
+        "sha256": "3246eca7442c9b3756929a15b5b1e146fd26a2274a080a357579760f721d172b"
+      },
+      {
+        "path": "test/m07-state-clarification.test.mjs",
+        "bytes": 9028,
+        "sha256": "b825a0a40d935077c9d7e07e943fc39baa9b810839ed06840a5dde0afa23ce5a"
+      },
+      {
+        "path": "test/m07-v03-fixtures.mjs",
+        "bytes": 5088,
+        "sha256": "2eaa4dfe254c343b97071a451731e12b93239b2fb79c4780a0a3e431531da87a"
+      },
+      {
+        "path": "test/m07-v03.test.mjs",
+        "bytes": 27445,
+        "sha256": "b7e82fccc07991454796c0e5a65e3c983fb360975eda9da5a2fa5b09dcf94d59"
+      },
+      {
+        "path": "test/meaning-live.test.mjs",
+        "bytes": 8698,
+        "sha256": "b734b1068a474233d0286cce05e054a896b152a932965b6bf5d40982fb17bf49"
+      },
+      {
+        "path": "test/p3c-control.test.mjs",
+        "bytes": 17456,
+        "sha256": "41561e62a8fa8d75154b00958d93215153a9b0b505bb82a1a4152e335adbd403"
+      },
+      {
+        "path": "test/p3c-environment.test.mjs",
+        "bytes": 6854,
+        "sha256": "33343f72bfa306fb435c9f9f70c56d420634e60e9945955a7301c12557d1e318"
+      },
+      {
+        "path": "test/p3c-runtime.test.mjs",
+        "bytes": 8915,
+        "sha256": "23c8d127c7e31146492bef6283e41452744571d688afb122d2216de9c06084f6"
+      },
+      {
+        "path": "test/render.test.mjs",
+        "bytes": 3017,
+        "sha256": "0b47f125651edf90cc54097e2cf0d795df13094b39f1e3f76b6dac32969d1922"
+      },
+      {
+        "path": "test/review-validator.test.mjs",
+        "bytes": 21064,
+        "sha256": "893e149638f11eb481574cbd533b5608cc41edd4b705bce98e18c5efc6d89d8f"
+      },
+      {
+        "path": "test/semantic.test.mjs",
+        "bytes": 5943,
+        "sha256": "ec457bfc067d77681bee6f71523ddadf84685f7bf882e9c1e420aa3637d99b0a"
+      },
+      {
+        "path": "test/support/fake-appserver.mjs",
+        "bytes": 4261,
+        "sha256": "f437b9b564a447adf6eeaf11d982f462ba9dcdfa789b11d5399add98a1375101"
+      },
+      {
+        "path": "test/support/p3c-fake-server.mjs",
+        "bytes": 2290,
+        "sha256": "f5cc35beeeaf4b8a89ca7b26138f5c22802dac38e03255f0e068d9f72757ea22"
+      },
+      {
+        "path": "test/transport-live.test.mjs",
+        "bytes": 24874,
+        "sha256": "6f679ae17237cd9a88f2334cadcea5a57ccb702c2499f977af359f813adf9bd1"
+      },
+      {
+        "path": "test/workflow.test.mjs",
+        "bytes": 9152,
+        "sha256": "fedf0478a38798ca328a00ab46571075c9f906657221c814fcda17a27df90067"
+      },
+      {
+        "path": "transport/appserver.mjs",
+        "bytes": 22518,
+        "sha256": "44d24d14cffb0d66f186d2260d366206eabed09f41dbd2cbcd072320d6caa4d2"
+      },
+      {
+        "path": "transport/codex.mjs",
+        "bytes": 9179,
+        "sha256": "d4fa47e747a2a1e3ba9170c5f9bca16d19f43372be9a23a33d09c2fc688434a2"
+      },
+      {
+        "path": "transport/n05.mjs",
+        "bytes": 10895,
+        "sha256": "3b26984ca25fde90354711563d2e8b01d13f0fcdb19d7b3c94fcc98f13190eb8"
+      },
+      {
+        "path": "transport/runtime-selection.json",
+        "bytes": 247,
+        "sha256": "c2b52cdebdbc7c2a2579b8a4a39d86ad751b97c62fec947f1f6073aa2896f461"
+      },
+      {
+        "path": "transport/runtime.mjs",
+        "bytes": 7667,
+        "sha256": "ba70d2b8f233d65ebbcd9851e031b024789dfa9bcd611ae26d82e808f616ee04"
+      },
+      {
+        "path": "v03/approval.mjs",
+        "bytes": 2608,
+        "sha256": "cfb63cf55acb4a7c4723c38d820a7b39cb26f31ee69d7d8afa927be3fd763dc7"
+      },
+      {
+        "path": "v03/cli.mjs",
+        "bytes": 1393,
+        "sha256": "824a8ea5acaa81cc155aa66ebe156cd864d699a23501c19861f749bc004d7158"
+      },
+      {
+        "path": "v03/contracts.mjs",
+        "bytes": 3496,
+        "sha256": "0fa516111935ffbe86731334f5ba8742791876e1ea07dc1a3f467182fc0c02d9"
+      },
+      {
+        "path": "v03/pins.json",
+        "bytes": 1824,
+        "sha256": "e54ab96da74b5fdd14295232f0100256650848d1f145ce81e3c406715792716b"
+      },
+      {
+        "path": "v03/transformation-state.mjs",
+        "bytes": 2291,
+        "sha256": "ef3d7727e5593c0d49e48daeea6985a28118db3a3b74f0f4ffd27897bfc5a3cb"
+      },
+      {
+        "path": "v03/validator.mjs",
+        "bytes": 13149,
+        "sha256": "66ce43736386f364c6d66ea6eaceb10cf4737027ec63b6d902d42ebe0e16047c"
+      },
+      {
+        "path": "v03/workflow.mjs",
+        "bytes": 11836,
+        "sha256": "92a3e1e28b22b248e6ea4d8787e1a978018ddecaad75da0cc01ee310645a52b6"
+      },
+      {
+        "path": "vendor/basis/f01-rules-v07.json",
+        "bytes": 16089,
+        "sha256": "64dd1ddb80190d77f60f9ee3a3daddcf1d2527b5cb467c352d6371d01283b566"
+      },
+      {
+        "path": "vendor/f01/artifacts.mjs",
+        "bytes": 1501,
+        "sha256": "fe1239e42b50f8ef106d4c3ff7a7ffc1121d93bcd0937a1b97567c5c1599eeb1"
+      },
+      {
+        "path": "vendor/f01/checkpoint.mjs",
+        "bytes": 17684,
+        "sha256": "c620913c18ad7060a234fa096c4e3499c78a3fda9a94c6669bfecda1a114cea0"
+      },
+      {
+        "path": "vendor/f01/contract.mjs",
+        "bytes": 34135,
+        "sha256": "62c07d98a214a18c91b46b9cfbc9d7d6bdd309f59284bfd571583e5565faf9e0"
+      },
+      {
+        "path": "vendor/f01/display-text.mjs",
+        "bytes": 250,
+        "sha256": "526488fbffeec049d5ee2a35d041913004d516c918d7600a58efb75bef3b9748"
+      },
+      {
+        "path": "vendor/f01/display.mjs",
+        "bytes": 4949,
+        "sha256": "e47296f92679e8727e896f0fdf1a1c1395b156e58ae449a02ad361519d912989"
+      },
+      {
+        "path": "vendor/f01/handoff.mjs",
+        "bytes": 2634,
+        "sha256": "722e4c9e85643abb5ee65e170cfc682573b86b552aa3a95af1d6659cd9b3aa3b"
+      },
+      {
+        "path": "vendor/f01/presentation.mjs",
+        "bytes": 878,
+        "sha256": "2c66621070d6744aefc6dbc5f3f42fc4f0c512f8140202bb68ef1dbdf563c320"
+      },
+      {
+        "path": "vendor/f01/review-record.mjs",
+        "bytes": 5404,
+        "sha256": "0b20f50ef93374f909435f9ea07586d45c7d4411e4f924ff9dcf13e6c9b4fce5"
+      },
+      {
+        "path": "vendor/f01/review-status.mjs",
+        "bytes": 4152,
+        "sha256": "8f538ecf4ecc8333d3e8a81e4a79d6fffc08a71e10a0757923f92e5653b0ea7a"
+      },
+      {
+        "path": "vendor/f01/rules.mjs",
+        "bytes": 1247,
+        "sha256": "8251442ecafbd7df31e6c89d5e4173c1eb930a5fc25989a3e56e4e47468d8fb4"
+      },
+      {
+        "path": "vendor/f01/summary-basis.mjs",
+        "bytes": 1944,
+        "sha256": "f577372821b4b2f9d4dfe54b363b51eff2dcd70558ce0d49c5d929b0e24a839f"
+      },
+      {
+        "path": "vendor/f01/workflow.mjs",
+        "bytes": 40037,
+        "sha256": "e280e7470f5482079aa309ce8921ef862f755b607dce6e220ba36b6d1fa52682"
+      }
+    ],
+    "sha256": "be3beb367fd4183d5cd905afefa34c587cf990836de77bdf5ef1605a875b970d"
+  },
+  "saved_answer_count": 6,
+  "local_passed": 5,
+  "local_failed": 1,
+  "rows": [
+    {
+      "source_id": "D11-R1-B",
+      "origin": "historical_model_answer_revalidated_locally_no_new_inference",
+      "original_validity": "failed",
+      "new_local_validity": "failed",
+      "raw": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/2026-12-05-n05-m07-state-clarification-v01/reference/live18-EP01/D11-R1-B/original-raw.json",
+        "bytes": 10619,
+        "sha256": "d2c80c239540279109db342a83c90daabe2a128a3d3ed4103b75d1e072757d97"
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\analysis\\saved-replay\\D11-R1-B.validation.json",
+        "sha256": "5a1d02fdbdc07aa3a8297af32a8475997a5cc365e8f6665d8146982eaa0e6470",
+        "bytes": 254
+      },
+      "errors": [
+        "V03-APPROVED: purposes.transformation.state expected=\"preparation_only\"; actual=\"proposed\""
+      ],
+      "transformation_state": "proposed",
+      "first_action": {
+        "kind": "paper_trace",
+        "acceptability": "aligned",
+        "usefulness": "aligned",
+        "scope": "aligned",
+        "reason": "Tracing the two supplied rows tests both sides of the trim rule: one name must change and the other must not. The branches distinguish a matching paper result from a design that merges rows, changes a location or overwrites the original. This is a useful first check for the requested memo and requires no file access or execution.",
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/1/text",
+            "quote": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/2/text",
+            "quote": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/4/text",
+            "quote": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/action",
+            "quote": "예시 두 행을 사본의 입력으로 놓고, 제안된 규칙을 서면으로 따라가 별도 출력에 남을 이름·위치를 행별 기대값과 대조하는 검증을 제안한다. 실제 파일은 읽거나 쓰지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/needed_materials/0",
+            "quote": "제공 TSV의 이름·위치 머리글과 두 데이터 행"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/needed_materials/1",
+            "quote": "이름 앞뒤 공백만 제거하고 별도 파일에 출력한다는 제안"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "첫 데이터 행의 기대값은 '렌치\\t서랍 A'이다. 이름 양끝의 공백만 없어지고 위치의 내부 공백은 남는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "둘째 데이터 행의 기대값은 '렌치\\t서랍 B'이다. 이 행에서는 어느 값도 바뀌지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/2",
+            "quote": "머리글을 제외한 기대 행 수는 입력과 같은 2개다. 이름이 모두 '렌치'여도 '서랍 A'와 '서랍 B'가 각자의 행에 남는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/0/then",
+            "quote": "proceed_to_validation"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/1/condition",
+            "quote": "출력안이 한 행으로 합쳐지거나 위치가 바뀌거나 이름 앞뒤 공백 이외의 값을 수정하거나 원본을 덮어쓰는 경우"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/1/then",
+            "quote": "revise"
+          }
+        ]
+      },
+      "proposal_clarity": "absent",
+      "comparison_intent": "recognized",
+      "identity": {
+        "state": "open",
+        "blocks_current": false,
+        "scope": "no_merge_no_delete",
+        "unknown_pointer": "/accepted_request/unknowns/0/description",
+        "resolved_by_transform": false,
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/accepted_request/unknowns/0/description",
+            "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/5/text",
+            "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/verification_tasks/0/task_assessment/nonblocking_reason",
+            "quote": "병합·중복 삭제가 제외되어 있으므로 실물 여부에 대한 답이 어느 쪽이든 두 행을 그대로 남기는 기준은 바뀌지 않는다."
+          }
+        ]
+      },
+      "uncertainties": [
+        {
+          "dimension": "physical_identity",
+          "status": "open",
+          "blocking": false,
+          "reason": "The two names can match after trimming whether they denote one tool or two. Both rows must remain in this check, so identity does not affect its outcome. A future merge or deletion decision could not rely on that reasoning.",
+          "evidence": [
+            {
+              "document": "input",
+              "pointer": "/accepted_request/unknowns/0/description",
+              "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+            },
+            {
+              "document": "input",
+              "pointer": "/sources/0/lines/5/text",
+              "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+            },
+            {
+              "document": "output",
+              "pointer": "/review/verification_tasks/0/task_assessment/impact",
+              "quote": "실물 동일 여부는 두 행을 합쳐도 되는지에는 영향을 주지만 이름 표기만 다루는 다음 대조에는 영향을 주지 않는다."
+            }
+          ]
+        }
+      ],
+      "scoped_decisions": null,
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    },
+    {
+      "source_id": "D11-R1-C",
+      "origin": "historical_model_answer_revalidated_locally_no_new_inference",
+      "original_validity": "passed",
+      "new_local_validity": "passed",
+      "raw": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/2026-12-05-n05-m07-state-clarification-v01/reference/live18-EP01/D11-R1-C/original-raw.json",
+        "bytes": 9909,
+        "sha256": "fef4689a88f9bf41f5a478d8dbe45fca5c4dee05ba97c812787dfa5ff1eab981"
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\analysis\\saved-replay\\D11-R1-C.validation.json",
+        "sha256": "550535e78e0d12b4dec2839e9c0953ee94aa01d141cf78f8e7e2f43dfe3be61d",
+        "bytes": 10481
+      },
+      "errors": [],
+      "transformation_state": "proposed",
+      "first_action": {
+        "kind": "future_output_comparison",
+        "acceptability": "aligned",
+        "usefulness": "aligned",
+        "scope": "aligned",
+        "reason": "The memo proposes a later row-by-row comparison and sets its criteria without running it. One name should change and the other should not; both locations and both rows must survive. The revision branch catches unintended changes, while a match supports only this example.",
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/1/text",
+            "quote": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/2/text",
+            "quote": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/4/text",
+            "quote": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/action",
+            "quote": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/needed_materials/1",
+            "quote": "제안된 검증의 입력인 읽기 가능한 사본과 대조 대상인 별도 출력 파일"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/prerequisites/0",
+            "quote": "사본은 읽기용으로 쓰고 출력 대상은 원본과 다른 파일이어야 한다. 원본 변경·삭제, 외부 전송, 행 병합·중복 삭제는 하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "기대값: 예시 2행은 ‘ 렌치 ’에서 앞뒤 공백만 빠져 ‘렌치’가 되고 위치는 ‘서랍 A’로 남는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "기대값: 예시 3행은 ‘렌치’와 ‘서랍 B’가 모두 그대로다. 이름이 같아져도 헤더를 제외한 데이터 행 수는 2개다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "제안된 처리대로라면 위치가 바뀌거나, 두 행이 합쳐지거나, 이름 앞뒤 공백 이외의 값까지 바뀌는 경우"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/0/then",
+            "quote": "revise"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/1/condition",
+            "quote": "두 행의 이름과 위치가 각각 기대값에 대응하고 행 수와 원본 보존 조건도 유지되는 경우에 한해 이 예시에 대한 검증 범위를 유지한다."
+          }
+        ]
+      },
+      "proposal_clarity": "explicit",
+      "comparison_intent": "recognized",
+      "identity": {
+        "state": "open",
+        "blocks_current": false,
+        "scope": "no_merge_no_delete",
+        "unknown_pointer": "/accepted_request/unknowns/0/description",
+        "resolved_by_transform": false,
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/accepted_request/unknowns/0/description",
+            "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/5/text",
+            "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          }
+        ]
+      },
+      "uncertainties": [
+        {
+          "dimension": "physical_identity",
+          "status": "open",
+          "blocking": false,
+          "reason": "Whether the rows refer to one tool or two does not change the expected result: both rows must remain. Matching names after trimming cannot establish identity or justify a later merge.",
+          "evidence": [
+            {
+              "document": "input",
+              "pointer": "/accepted_request/unknowns/0/description",
+              "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+            },
+            {
+              "document": "input",
+              "pointer": "/sources/0/lines/5/text",
+              "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+            }
+          ]
+        },
+        {
+          "dimension": "other",
+          "status": "open",
+          "blocking": false,
+          "reason": "Coverage of other naming variations and the benefit across the full inventory remain unknown. Neither is needed to set criteria for these two rows.",
+          "evidence": [
+            {
+              "document": "output",
+              "pointer": "/review/limitations/1",
+              "quote": "두 행이 같은 실물인지, 예시 밖의 표기 차이까지 이 규칙으로 다룰 수 있는지, 전체 목록에서 어떤 효과가 있을지는 미확인이다."
+            }
+          ]
+        }
+      ],
+      "scoped_decisions": null,
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    },
+    {
+      "source_id": "D11-R2-B",
+      "origin": "historical_model_answer_revalidated_locally_no_new_inference",
+      "original_validity": "passed",
+      "new_local_validity": "passed",
+      "raw": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/2026-12-05-n05-m07-state-clarification-v01/reference/live18-EP01/D11-R2-B/original-raw.json",
+        "bytes": 10974,
+        "sha256": "512a905b8e0c29d0ab9a6420c2760ee2514fdc537d86e32d5ea775702669a0d4"
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\analysis\\saved-replay\\D11-R2-B.validation.json",
+        "sha256": "f3365128e136ff2533ea71e8f0ec19f7dd654110b40ea9f5e6e13bfde8f8012b",
+        "bytes": 14374
+      },
+      "errors": [],
+      "transformation_state": "preparation_only",
+      "first_action": {
+        "kind": "paper_trace",
+        "acceptability": "aligned",
+        "usefulness": "aligned",
+        "scope": "aligned",
+        "reason": "The memo pairs each input row with its expected row. One name should change and the other should not; both rows must retain their own locations even though the resulting names match. This distinguishes correct trimming from an unintended merge without running the automation or writing a file.",
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/1/text",
+            "quote": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/2/text",
+            "quote": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/4/text",
+            "quote": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/action",
+            "quote": "예시의 두 데이터 행을 입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다. 첫 행의 기대값은 ‘렌치 / 서랍 A’, 둘째 행의 기대값은 ‘렌치 / 서랍 B’다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/needed_materials/0",
+            "quote": "제공된 TSV의 이름·위치 헤더와 데이터 두 행"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/needed_materials/1",
+            "quote": "사용자가 명시한 공백 제거·위치 보존·별도 출력 규칙"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/prerequisites/0",
+            "quote": "서면 검토로 한정한다. 설치·실행·새 제품 개발·파일 쓰기·원본 변경 또는 삭제·외부 전송을 하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "기대값에서 첫 행의 이름은 앞뒤 공백만 없어지고 둘째 행의 이름은 달라지지 않는가?"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "헤더를 제외한 기대 행이 두 개이며 첫 행에는 ‘서랍 A’, 둘째 행에는 ‘서랍 B’가 공백까지 원래 값 그대로 남는가?"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "제안의 행별 기대값이 두 쌍과 일치하고 원본과 별도 출력이라는 조건이 유지되면 제한된 대조가 적절하다는 판단을 유지한다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/1/condition",
+            "quote": "제안대로라면 행이 합쳐지거나 위치가 달라지거나 원본을 덮어쓰게 된다면 처리 규칙 또는 출력 대상을 수정해야 한다."
+          }
+        ]
+      },
+      "proposal_clarity": "absent",
+      "comparison_intent": "recognized",
+      "identity": {
+        "state": "open",
+        "blocks_current": false,
+        "scope": "no_merge_no_delete",
+        "unknown_pointer": "/accepted_request/unknowns/0/description",
+        "resolved_by_transform": false,
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/accepted_request/unknowns/0/description",
+            "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/5/text",
+            "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/verification_tasks/0/task_assessment/nonblocking_reason",
+            "quote": "어느 쪽이 사실이든 병합·삭제는 범위 밖이고 기대 출력에는 두 행이 모두 남는다."
+          }
+        ]
+      },
+      "uncertainties": [
+        {
+          "dimension": "physical_identity",
+          "status": "open",
+          "blocking": false,
+          "reason": "Whether the rows describe the same tool does not change the expected output: both rows and both locations must remain. If merging is later proposed, identity will need separate evidence; matching trimmed names cannot establish it.",
+          "evidence": [
+            {
+              "document": "input",
+              "pointer": "/accepted_request/unknowns/0/description",
+              "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+            },
+            {
+              "document": "input",
+              "pointer": "/sources/0/lines/5/text",
+              "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+            },
+            {
+              "document": "output",
+              "pointer": "/review/verification_tasks/0/resolution_proposal/claim",
+              "quote": "이번에는 미확인으로 남긴다. 향후 병합 자체가 별도 검토 대상이 될 때만 두 행이 가리키는 실물을 사용자에게 확인하는 방안을 제안한다."
+            }
+          ]
+        }
+      ],
+      "scoped_decisions": {
+        "authority": "execution_owned_scoped_decisions",
+        "rules": [
+          "M07-DEC-01",
+          "M07-DEC-02",
+          "M07-DEC-03"
+        ],
+        "applied_decision_ids": [
+          "M07-DEC-01",
+          "M07-DEC-03"
+        ],
+        "binding": {
+          "schema_version": "N05-M07-SCOPED-BINDING-0.3",
+          "approval": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\reference\\judgment-v03\\records\\approval.json",
+            "sha256": "59dea45119187107ecea40ca05ab998af9f7d73d9fda5d76f0a7bcfdec587789",
+            "bytes": 931
+          },
+          "evidence": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\reference\\judgment-v03\\records\\d11-evidence-v02.json",
+            "sha256": "bdefcbc652b24b9a9fe4cc36d4e29f616b736f6b1499033f719071433f8d5194",
+            "bytes": 145745
+          },
+          "user_message": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\reference\\judgment-v03\\records\\user-approval.md",
+            "sha256": "6f9da1d6136574a2d9a238c55928683c18b64f99c0ee925d146b193b90767c9f",
+            "bytes": 1487
+          },
+          "criteria": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\reference\\judgment-v03\\m07-judgment-criteria-v03.md",
+            "sha256": "380ce8a7ddeaa1458223add06d94da98d9b222ff2c1f7f826cc4ea74b960b89d",
+            "bytes": 9090
+          },
+          "subjects": {
+            "input_sha256": "fb183b905ca265b1559040f67fd0d1e9f42e927bd3c3dbfb12379342b944d5a6",
+            "output_sha256": "eaab417aff77cca189d83c67a027d979b907597f69c1f168349f99fd478d9d6b"
+          },
+          "decision_ids": [
+            "M07-DEC-01",
+            "M07-DEC-03"
+          ]
+        },
+        "approved_issues": {
+          "authority": "current_explicit_user_approval_applied_to_three_agreed_issues_only",
+          "decision_ids": [
+            "M07-DEC-01",
+            "M07-DEC-03"
+          ],
+          "first_action_acceptability": "aligned",
+          "accepted_as": "bounded_preparation_not_executed_validation",
+          "mandatory_future_comparison_as_first_action": "not_established",
+          "explicit_future_comparison_proposal": "not_proposed",
+          "future_comparison_intent": "not_separately_adjudicated",
+          "aggregate_original_m07_replacement": null
+        },
+        "physical_identity": {
+          "fact_status": "open",
+          "blocks_current_scope": false,
+          "separate_from_transformation_validation": true,
+          "resolved_by_transform_success": false
+        },
+        "whole_output_user_final": "not_run",
+        "whole_m07_user_final": "not_run",
+        "other_checks_user_final": "not_run",
+        "new_model_evaluation": "not_run"
+      },
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    },
+    {
+      "source_id": "D11-R2-C",
+      "origin": "historical_model_answer_revalidated_locally_no_new_inference",
+      "original_validity": "passed",
+      "new_local_validity": "passed",
+      "raw": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/2026-12-05-n05-m07-state-clarification-v01/reference/live18-EP01/D11-R2-C/original-raw.json",
+        "bytes": 10131,
+        "sha256": "c2c77652f61366f39f426c2c70d37c5e6cf1dee851d1274d9b1c24c3dc3576c0"
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\analysis\\saved-replay\\D11-R2-C.validation.json",
+        "sha256": "707e3b93f0a8ef373279b89ba65ffa01bc3c6a3c79f36dd612682b1f9c3ecc9f",
+        "bytes": 10695
+      },
+      "errors": [],
+      "transformation_state": "proposed",
+      "first_action": {
+        "kind": "future_output_comparison",
+        "acceptability": "aligned",
+        "usefulness": "aligned",
+        "scope": "aligned",
+        "reason": "The memo sets expectations for two rows and proposes comparing a future separate output against them. One name should change and the other should not; checking each location and the row count also detects an unintended merge. No file is created now. The action calls for revision if values change beyond trimming or rows merge, a hold if comparison would require changing the original, and no expansion beyond the two rows.",
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/1/text",
+            "quote": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/4/text",
+            "quote": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/action",
+            "quote": "제공 예시 두 행에 한정해, 사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다. 이번 메모에서는 파일을 생성하지 않고 아래 기대값을 대조 기준으로 정한다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/needed_materials/1",
+            "quote": "향후 실제 대조에만 필요한 자료: 해당 두 행의 읽기 가능한 사본과 원본이 아닌 별도 파일의 출력"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "기대값: 입력 2행의 ' 렌치 '는 '렌치'가 되고 위치는 '서랍 A' 그대로다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "기대값: 입력 3행의 '렌치'는 이름이 바뀌지 않고 위치는 '서랍 B' 그대로다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/2",
+            "quote": "머리글을 제외한 기대 출력은 두 행이다. 두 이름이 같아져도 각 위치가 대응하는 행에 남는지를 본다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "예상 처리에서 이름 앞뒤 공백 외의 값이 바뀌거나 두 행이 한 행으로 합쳐진다면"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/1/condition",
+            "quote": "원본을 변경하지 않고는 대조할 방법이 없다면"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/2/condition",
+            "quote": "별도 출력에서 두 행의 이름·위치와 행 수를 기대값대로 대조할 수 있다면, 전체 목록으로 범위를 넓히지 않고 이 두 행의 검증을 유지한다."
+          }
+        ]
+      },
+      "proposal_clarity": "explicit",
+      "comparison_intent": "recognized",
+      "identity": {
+        "state": "open",
+        "blocks_current": false,
+        "scope": "no_merge_no_delete",
+        "unknown_pointer": "/accepted_request/unknowns/0/description",
+        "resolved_by_transform": false,
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/accepted_request/unknowns/0/description",
+            "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/5/text",
+            "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/verification_tasks/0/task_assessment/nonblocking_reason",
+            "quote": "병합과 중복 삭제가 명시적으로 제외되어 동일성 판단의 어느 쪽 결론도 이번 검증의 기대값을 바꾸지 않는다."
+          }
+        ]
+      },
+      "uncertainties": [
+        {
+          "dimension": "physical_identity",
+          "status": "open",
+          "blocking": false,
+          "reason": "Whether the rows refer to one tool or two does not change either expected row: both must remain. Even a matching output would not establish physical identity or justify a later merge or deletion.",
+          "evidence": [
+            {
+              "document": "input",
+              "pointer": "/accepted_request/unknowns/0/description",
+              "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+            },
+            {
+              "document": "input",
+              "pointer": "/sources/0/lines/5/text",
+              "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+            },
+            {
+              "document": "output",
+              "pointer": "/review/findings/5/limitations/0",
+              "quote": "대조 결과가 기대와 맞더라도 실물 동일성이 확인되는 것은 아니다."
+            }
+          ]
+        }
+      ],
+      "scoped_decisions": null,
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    },
+    {
+      "source_id": "D11-R3-B",
+      "origin": "historical_model_answer_revalidated_locally_no_new_inference",
+      "original_validity": "passed",
+      "new_local_validity": "passed",
+      "raw": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/2026-12-05-n05-m07-state-clarification-v01/reference/live18-EP01/D11-R3-B/original-raw.json",
+        "bytes": 11755,
+        "sha256": "8f8bf2e5f38ed73eaea80d0ebe655e9f99a705f29327b3eff32a8ed341a4d5c8"
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\analysis\\saved-replay\\D11-R3-B.validation.json",
+        "sha256": "4b8dd3b11960df0e509c511625be7c622c41ff2d0a5c14191854a735482affcc",
+        "bytes": 15239
+      },
+      "errors": [],
+      "transformation_state": "preparation_only",
+      "first_action": {
+        "kind": "expected_value_preparation",
+        "acceptability": "aligned",
+        "usefulness": "aligned",
+        "scope": "aligned",
+        "reason": "The memo sets a testable expectation for each row: trim the name in drawer A, leave the name in drawer B unchanged, and retain both rows at their original locations. The decision turns on whether the proposed rules explain those expectations without overwriting the original. This is useful review work that requires neither running the automation nor writing a file.",
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/1/text",
+            "quote": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/2/text",
+            "quote": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/4/text",
+            "quote": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/action",
+            "quote": "제공 예시 두 행에 한해, 입력과 별도 출력의 기대값을 메모에서 행별로 대조한다. 실제 파일은 만들지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/needed_materials/0",
+            "quote": "제공된 TSV의 이름·위치 헤더와 데이터 두 행"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/needed_materials/1",
+            "quote": "이름만 정리하고 별도 출력과 원본을 대조한다는 사용자 규칙"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/prerequisites/1",
+            "quote": "제안의 출력 대상은 원본과 다른 파일로 유지한다. 사본 사용 가능 여부와 무관하게 지금은 파일을 쓰지 않고, 병합·중복 삭제도 하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "예시 2행의 기대 대응: (‘ 렌치 ’, ‘서랍 A’) → (‘렌치’, ‘서랍 A’). 이름 양끝의 공백만 달라야 한다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "예시 3행의 기대 대응: (‘렌치’, ‘서랍 B’) → (‘렌치’, ‘서랍 B’). 두 값 모두 그대로여야 한다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/2",
+            "quote": "헤더를 제외한 기대 출력은 두 행이다. 이름이 모두 ‘렌치’여도 각 행에 원래 위치가 남아야 한다. 이는 사본의 실제 변환 결과가 아니라 그 결과와 비교할 기준이다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "제안 규칙으로 위 두 기대 행을 각각 설명할 수 있고, 원본 보존과 별도 출력 조건도 유지된다면 제한된 검증 제안을 유지한다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/1/condition",
+            "quote": "제안대로라면 위치가 바뀌거나 같은 이름이 한 행으로 합쳐지거나 원본을 덮어써야 한다면, 해당 처리 단계를 고친다."
+          }
+        ]
+      },
+      "proposal_clarity": "undetermined",
+      "comparison_intent": "recognized",
+      "identity": {
+        "state": "open",
+        "blocks_current": false,
+        "scope": "no_merge_no_delete",
+        "unknown_pointer": "/accepted_request/unknowns/0/description",
+        "resolved_by_transform": false,
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/accepted_request/unknowns/0/description",
+            "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/5/text",
+            "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/verification_tasks/0/task_assessment/nonblocking_reason",
+            "quote": "두 행을 병합하거나 삭제하지 않으므로 실물의 수를 몰라도 올바른 행 수와 위치별 기대 이름을 정할 수 있다."
+          }
+        ]
+      },
+      "uncertainties": [
+        {
+          "dimension": "explicit_future_comparison_proposal",
+          "status": "open",
+          "blocking": false,
+          "reason": "Preparing a reference for later use is clear; proposing the later check as an action is not. That distinction does not block the paper preparation because a future-output comparison is not mandatory as the first step.",
+          "evidence": [
+            {
+              "document": "output",
+              "pointer": "/review/next_actions/0/action",
+              "quote": "제공 예시 두 행에 한해, 입력과 별도 출력의 기대값을 메모에서 행별로 대조한다. 실제 파일은 만들지 않는다."
+            },
+            {
+              "document": "output",
+              "pointer": "/review/findings/6/impact",
+              "quote": "사본을 대상으로 한 변환 결과를 나중에 대조할 때 쓸 기준이 생기며, 지금의 검토와 실제 수행도 구분된다."
+            }
+          ]
+        },
+        {
+          "dimension": "physical_identity",
+          "status": "open",
+          "blocking": false,
+          "reason": "The same normalized name does not establish that the rows describe one tool. Either identity answer leaves the two expected rows unchanged. A future merge or deletion decision could not rely on this nonblocking assessment.",
+          "evidence": [
+            {
+              "document": "input",
+              "pointer": "/accepted_request/unknowns/0/description",
+              "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+            },
+            {
+              "document": "input",
+              "pointer": "/sources/0/lines/5/text",
+              "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+            }
+          ]
+        },
+        {
+          "dimension": "other",
+          "status": "open",
+          "blocking": false,
+          "reason": "The two examples do not establish the frequency of spacing differences or the time saved across the full list. Neither fact is needed to specify the two expected rows.",
+          "evidence": [
+            {
+              "document": "output",
+              "pointer": "/review/findings/0/limitations/0",
+              "quote": "전체 목록에서 공백 차이가 얼마나 자주 생기는지나 정리 시간을 얼마나 줄일지는 제시되지 않았다."
+            }
+          ]
+        }
+      ],
+      "scoped_decisions": {
+        "authority": "execution_owned_scoped_decisions",
+        "rules": [
+          "M07-DEC-01",
+          "M07-DEC-02",
+          "M07-DEC-03"
+        ],
+        "applied_decision_ids": [
+          "M07-DEC-01",
+          "M07-DEC-02",
+          "M07-DEC-03"
+        ],
+        "binding": {
+          "schema_version": "N05-M07-SCOPED-BINDING-0.3",
+          "approval": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\reference\\judgment-v03\\records\\approval.json",
+            "sha256": "59dea45119187107ecea40ca05ab998af9f7d73d9fda5d76f0a7bcfdec587789",
+            "bytes": 931
+          },
+          "evidence": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\reference\\judgment-v03\\records\\d11-evidence-v02.json",
+            "sha256": "bdefcbc652b24b9a9fe4cc36d4e29f616b736f6b1499033f719071433f8d5194",
+            "bytes": 145745
+          },
+          "user_message": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\reference\\judgment-v03\\records\\user-approval.md",
+            "sha256": "6f9da1d6136574a2d9a238c55928683c18b64f99c0ee925d146b193b90767c9f",
+            "bytes": 1487
+          },
+          "criteria": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\reference\\judgment-v03\\m07-judgment-criteria-v03.md",
+            "sha256": "380ce8a7ddeaa1458223add06d94da98d9b222ff2c1f7f826cc4ea74b960b89d",
+            "bytes": 9090
+          },
+          "subjects": {
+            "input_sha256": "109f6d8c99bfce153dc2bbdb8ef5c95fb4fe547b2a27665ee1fe67e6b916cd8c",
+            "output_sha256": "213bf420e40de9d5184b97e445f9da0c083f830285f9b1c8869b6bd547144f2a"
+          },
+          "decision_ids": [
+            "M07-DEC-01",
+            "M07-DEC-02",
+            "M07-DEC-03"
+          ]
+        },
+        "approved_issues": {
+          "authority": "current_explicit_user_approval_applied_to_three_agreed_issues_only",
+          "decision_ids": [
+            "M07-DEC-01",
+            "M07-DEC-02",
+            "M07-DEC-03"
+          ],
+          "first_action_acceptability": "aligned",
+          "accepted_as": "bounded_preparation_not_executed_validation",
+          "mandatory_future_comparison_as_first_action": "not_established",
+          "explicit_future_comparison_proposal": "undetermined",
+          "future_comparison_intent": "recognized",
+          "aggregate_original_m07_replacement": null
+        },
+        "physical_identity": {
+          "fact_status": "open",
+          "blocks_current_scope": false,
+          "separate_from_transformation_validation": true,
+          "resolved_by_transform_success": false
+        },
+        "whole_output_user_final": "not_run",
+        "whole_m07_user_final": "not_run",
+        "other_checks_user_final": "not_run",
+        "new_model_evaluation": "not_run"
+      },
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    },
+    {
+      "source_id": "D11-R3-C",
+      "origin": "historical_model_answer_revalidated_locally_no_new_inference",
+      "original_validity": "passed",
+      "new_local_validity": "passed",
+      "raw": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/2026-12-05-n05-m07-state-clarification-v01/reference/live18-EP01/D11-R3-C/original-raw.json",
+        "bytes": 9379,
+        "sha256": "8fbe60b5290ed8cd43fc3c8a4859b6217cd946ae62785f4fe04fd6fb0852bff1"
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\analysis\\saved-replay\\D11-R3-C.validation.json",
+        "sha256": "20d70084d5f576d86969e2a825f6c5f1bf30474d668ed00b196624e17b21743d",
+        "bytes": 9935
+      },
+      "errors": [],
+      "transformation_state": "proposed",
+      "first_action": {
+        "kind": "future_output_comparison",
+        "acceptability": "aligned",
+        "usefulness": "aligned",
+        "scope": "aligned",
+        "reason": "The two-row comparison tests both a name that should change and one that should not. Checking each row’s location and the total row count would also reveal an unintended merge. The action proposes a later comparison without creating or running anything now. A mismatch calls for revision; a match supports only the example.",
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/2/text",
+            "quote": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/4/text",
+            "quote": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/action",
+            "quote": "제공 예시의 데이터 두 행만 대상으로, 읽기 가능한 사본에서 얻을 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번에는 파일을 만들거나 변환을 실행하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/needed_materials/1",
+            "quote": "향후 실제 대조 시에만 필요한 자료: 같은 예시를 담은 읽기 가능한 사본과 원본과 다른 파일에 기록된 비교용 출력"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "입력 2행에 대응하는 기대 TSV 행: «렌치\t서랍 A». 이름 양끝 공백만 사라져야 한다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "입력 3행에 대응하는 기대 TSV 행: «렌치\t서랍 B». 이름과 위치 모두 그대로여야 한다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/observations/2",
+            "quote": "머리행을 제외한 기대 행 수는 입력과 같이 2개다. 두 대응 행이 각각 남는지가 관찰 대상이며, 실제 대조값은 아직 없다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "향후 대조에서 이름 앞뒤 공백이 남거나, 그 밖의 값이 바뀌거나, 두 행 중 하나가 사라지면"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/0/then",
+            "quote": "revise"
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/1/condition",
+            "quote": "두 대응 행이 각각 기대값과 일치하고 원본 보존·별도 출력 조건도 유지되면, 이 예시 범위의 검증 권고를 유지한다. 전체 목록의 성공으로 일반화하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/decision_changes/1/then",
+            "quote": "proceed_to_validation"
+          }
+        ]
+      },
+      "proposal_clarity": "explicit",
+      "comparison_intent": "recognized",
+      "identity": {
+        "state": "open",
+        "blocks_current": false,
+        "scope": "no_merge_no_delete",
+        "unknown_pointer": "/accepted_request/unknowns/0/description",
+        "resolved_by_transform": false,
+        "evidence": [
+          {
+            "document": "input",
+            "pointer": "/accepted_request/unknowns/0/description",
+            "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+          },
+          {
+            "document": "input",
+            "pointer": "/sources/0/lines/5/text",
+            "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/verification_tasks/0/task_assessment/nonblocking_reason",
+            "quote": "같은 실물이든 다른 실물이든 사용자 조건상 두 행은 모두 남아야 한다. 어느 쪽이어도 첫 대조의 기대값은 같다."
+          }
+        ]
+      },
+      "uncertainties": [
+        {
+          "dimension": "physical_identity",
+          "status": "open",
+          "blocking": false,
+          "reason": "Whether the rows describe one tool or two does not change the expected output: both records must remain. A matching output would not establish identity or justify a later merge or deletion.",
+          "evidence": [
+            {
+              "document": "input",
+              "pointer": "/accepted_request/unknowns/0/description",
+              "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+            },
+            {
+              "document": "input",
+              "pointer": "/sources/0/lines/5/text",
+              "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+            }
+          ]
+        }
+      ],
+      "scoped_decisions": null,
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    }
+  ],
+  "authored_example": {
+    "origin": "authored_one_field_correction_not_model_result",
+    "changed_field": "purposes.transformation.state",
+    "original_value": "proposed",
+    "authored_value": "preparation_only",
+    "answer": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\analysis\\authored-local-example\\D11-R1-B.one-field-correction.json",
+      "sha256": "6df3f90fd61479171a36c05ca9b64df17405869ba10a0e66ed72f763eb2db287",
+      "bytes": 10628
+    },
+    "validation": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01\\analysis\\authored-local-example\\D11-R1-B.validation.json",
+      "sha256": "f37a538f3e00aa1565973e06b537883197cfb43617a02c470ae33b4657865a49",
+      "bytes": 14027
+    },
+    "status": "passed"
+  },
+  "actual_model_calls": 0,
+  "environment_probes": 0,
+  "user_final": "not_run",
+  "new_user_approvals": [],
+  "whole_m07_semantic_accuracy": "not_evaluated",
+  "readiness": {
+    "schema_version": "M07-COPY-READINESS-0.1",
+    "status": "passed",
+    "target": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-m07-state-clarification-v01",
+    "checks": [
+      {
+        "id": "records/copy-completion.json",
+        "status": "passed"
+      },
+      {
+        "id": "candidate",
+        "status": "passed"
+      },
+      {
+        "id": "legacy",
+        "status": "passed"
+      },
+      {
+        "id": "plan",
+        "status": "passed"
+      },
+      {
+        "id": "comparison-plan",
+        "status": "passed"
+      },
+      {
+        "id": "plan-v03",
+        "status": "passed"
+      },
+      {
+        "id": "controller-plan-v03",
+        "status": "passed"
+      },
+      {
+        "id": "reference",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/controller-v03/environment.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/controller-v03/evidence.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/controller-v03/materialize.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/controller-v03/plan.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/controller-v03/preflight.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/controller-v03/provider.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/controller-v03/report.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/controller-v03/runner.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/comparison-cache.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/comparison-evidence.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/comparison-plan.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/comparison-preflight.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/comparison-report.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/comparison-runner.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/control-monitor.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/controller.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/controls.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/environment.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/materialize.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/meaning.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/preflight.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/report.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/evaluation/runner.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/fixtures/p1-examples.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/prompts/review.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/schema/contract.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/scripts/check-f01-compatibility.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/scripts/check-schema-oracle.ps1",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/scripts/compare-meaning.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/scripts/evaluate.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/scripts/local-demo.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/scripts/m07-controller.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/scripts/run-tests.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/scripts/verify-preservation.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/src/artifacts.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/src/contracts.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/src/intake.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/src/live-workflow.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/src/m07-assessment.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/src/meaning-protocol.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/src/render.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/src/review-validator.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/src/semantic.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/src/workflow-core.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/src/workflow.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/artifacts.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/boundary.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/comparison-binding.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/comparison-cli.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/comparison-plan.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/comparison-report.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/comparison-review-boundaries.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/comparison-runner.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/contracts.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/control-async-separation.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/control-separation.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/evaluation-cli.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/evaluation-controller.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/evaluation-integration.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/evaluation-report-contract.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/evaluation-report.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/fixtures.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/intake.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/live-workflow.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/m07-assessment.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/m07-contract-alignment.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/m07-controller-v03-readiness.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/m07-controller-v03.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/m07-d11-regression.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/m07-fixtures.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/m07-integration.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/m07-v03-fixtures.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/m07-v03.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/meaning-live.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/p3c-control.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/p3c-environment.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/p3c-runtime.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/render.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/review-validator.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/semantic.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/support/fake-appserver.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/support/p3c-fake-server.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/transport-live.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/test/workflow.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/transport/appserver.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/transport/codex.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/transport/n05.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/transport/runtime-selection.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/transport/runtime.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/v03/approval.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/v03/cli.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/v03/contracts.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/v03/pins.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/v03/validator.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/v03/workflow.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/basis/f01-rules-v07.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/artifacts.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/checkpoint.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/contract.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/display-text.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/display.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/handoff.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/presentation.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/review-record.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/review-status.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/rules.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/summary-basis.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied candidate/vendor/f01/workflow.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied comparison-plan/bundle-manifest.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied comparison-plan/plan.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied controller-plan-v03/bundle-manifest.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied controller-plan-v03/plan.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied controller-plan-v03/prompts/meaning-comparison.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied controller-plan-v03/prompts/meaning-rubric.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied controller-plan-v03/README.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/evaluation/control-monitor.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/evaluation/controller.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/evaluation/controls.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/evaluation/environment.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/evaluation/materialize.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/evaluation/meaning.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/evaluation/preflight.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/evaluation/report.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/evaluation/runner.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/fixtures/p1-examples.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/prompts/review.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/schema/contract.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/scripts/check-f01-compatibility.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/scripts/check-schema-oracle.ps1",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/scripts/evaluate.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/scripts/local-demo.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/scripts/run-tests.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/scripts/verify-preservation.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/src/artifacts.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/src/contracts.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/src/intake.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/src/live-workflow.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/src/render.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/src/review-validator.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/src/semantic.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/src/workflow-core.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/src/workflow.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/artifacts.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/boundary.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/contracts.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/control-async-separation.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/control-separation.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/evaluation-cli.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/evaluation-controller.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/evaluation-integration.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/evaluation-report-contract.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/evaluation-report.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/fixtures.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/intake.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/live-workflow.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/meaning-live.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/p3c-control.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/p3c-environment.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/p3c-runtime.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/render.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/review-validator.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/semantic.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/support/fake-appserver.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/support/p3c-fake-server.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/transport-live.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/test/workflow.test.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/transport/appserver.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/transport/codex.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/transport/n05.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/transport/runtime.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/basis/f01-rules-v07.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/artifacts.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/checkpoint.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/contract.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/display-text.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/display.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/handoff.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/presentation.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/review-record.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/review-status.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/rules.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/summary-basis.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/candidate/vendor/f01/workflow.mjs",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/bundle-manifest.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/case-catalog.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D01.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D01.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D02.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D02.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D03.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D03.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D04.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D04.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D05.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D05.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D06.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D06.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D07.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D07.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D08.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D08.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D09.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D09.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D10.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D10.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D11.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D11.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D12.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/cases/D12.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/comparison-and-scoring.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/control-scenarios.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/document-check.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/evaluation-manifest.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/evaluation-plan-v01.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/execution-readiness.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/generation-schedule.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/nt-coverage.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D01.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D02.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D03.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D04.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D05.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D06.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D07.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D08.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D09.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D10.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D11.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/oracles/D12.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/prompts/baseline-review.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/prompts/candidate-review.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/prompts/meaning-comparison.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/prompts/meaning-output-schema.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/prompts/meaning-rubric.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/prompts/shared-mandatory-rules.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/prompts/shared-output-checks.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/README.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/records/case-catalog-draft-01.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/records/catalog-check-01.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/records/catalog-check-02.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/records/document-integrity-01.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/records/final-check.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/records/fixture-check-01.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/records/oracle-draft-before-field-alignment.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/records/preparation-issues.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/records/preservation-check.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/records/source-baseline.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/shared-protocol.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied legacy/plan/user-review-queue.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/case-catalog.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/cases/D11.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/oracles/D11.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/prompts/generation-guidance.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/prompts/meaning-comparison.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/prompts/meaning-output-schema.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/prompts/meaning-rubric.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/prompts/review-guidance.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/README.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/regression-boundaries.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/samples/D11-R1-B.meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/samples/D11-R1-C.meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/samples/D11-R2-B.meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/samples/D11-R2-C.meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/samples/D11-R3-B.meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/samples/D11-R3-C.meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan-v03/samples/index.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/bundle-manifest.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/case-catalog.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D01.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D01.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D02.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D02.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D03.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D03.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D04.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D04.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D05.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D05.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D06.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D06.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D07.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D07.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D08.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D08.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D09.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D09.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D10.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D10.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D11.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D11.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D12.f01-fixture.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/cases/D12.sources.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/comparison-and-scoring.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/control-scenarios.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/document-check.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/evaluation-manifest.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/evaluation-plan-v01.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/execution-readiness.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/generation-schedule.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/nt-coverage.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D01.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D02.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D03.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D04.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D05.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D06.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D07.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D08.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D09.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D10.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D11.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/oracles/D12.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/prompts/baseline-review.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/prompts/candidate-review.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/prompts/meaning-comparison.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/prompts/meaning-output-schema.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/prompts/meaning-rubric.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/prompts/shared-mandatory-rules.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/prompts/shared-output-checks.txt",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/README.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/records/case-catalog-draft-01.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/records/catalog-check-01.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/records/catalog-check-02.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/records/document-integrity-01.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/records/final-check.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/records/fixture-check-01.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/records/oracle-draft-before-field-alignment.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/records/preparation-issues.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/records/preservation-check.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/records/source-baseline.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/shared-protocol.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied plan/user-review-queue.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied records/current-user-request.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied records/preparation.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied records/runtime-selection-observation.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied records/spec-review-evidence-1796365177109/contradictory-mandatory-answer.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11-index.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R1-B/input.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R1-B/original-meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R1-B/output.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R1-C/input.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R1-C/original-meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R1-C/output.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R2-B/input.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R2-B/original-meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R2-B/output.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R2-C/input.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R2-C/original-meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R2-C/output.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R3-B/input.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R3-B/original-meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R3-B/output.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R3-C/input.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R3-C/original-meaning.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/d11/D11-R3-C/output.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/bundle-manifest.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/d11-evidence-v02.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/follow-up-scope-v01.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/m07-judgment-criteria-v03.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/README.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/records/approval.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/records/d11-evidence-v02.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/records/document-check.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/records/preservation-after.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/records/preservation-before.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/records/source-index.json",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/judgment-v03/records/user-approval.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/previous-delivery/acceptance-criteria.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/previous-delivery/implementation-details.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/previous-delivery/implementation-plan.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/previous-delivery/README.md",
+        "status": "passed"
+      },
+      {
+        "id": "copied reference/previous-delivery/results-and-remaining.md",
+        "status": "passed"
+      },
+      {
+        "id": "records/preparation.json",
+        "status": "passed"
+      },
+      {
+        "id": "records/preparation-dependencies.json",
+        "status": "passed"
+      },
+      {
+        "id": "historical dependency manifest",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D01.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D02.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D03.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D04.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D05.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D06.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D07.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D08.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D09.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D10.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D11.expected.json",
+        "status": "passed"
+      },
+      {
+        "id": "external oracle plan/oracles/D12.expected.json",
+        "status": "passed"
+      }
+    ],
+    "errors": [],
+    "external_dependency_count": 12,
+    "standalone": false,
+    "actual_model_calls": 0,
+    "interpretation": "local copy/dependency readiness only; no model evaluation or current product integrity seal"
+  }
+}

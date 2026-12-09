@@ -1,0 +1,2299 @@
+{
+  "prompt_revision": "0.8",
+  "output_schema_version": "0.5",
+  "assignment": {
+    "required_fields": {
+      "assignment_id": {
+        "type": "string",
+        "nonempty": true
+      },
+      "role_id": {
+        "type": "string",
+        "nonempty": true
+      },
+      "criterion_id": {
+        "type": "string",
+        "nonempty": true
+      },
+      "required": {
+        "type": "boolean"
+      },
+      "selection_reason": {
+        "type": "string",
+        "nonempty": true
+      }
+    },
+    "additional_fields_allowed": false,
+    "alias_policy": "reason 등 다른 이름으로 selection_reason을 대체하지 않는다. 선택 이유는 실제 선택 조건과 연결한다."
+  },
+  "time_metric": {
+    "metric_id": "C2-total-time-v1",
+    "aggregation": "ratio_of_medians",
+    "source_ref": "E2-A",
+    "time_components": [
+      "setup",
+      "registration",
+      "checking",
+      "correction",
+      "retrieval"
+    ],
+    "arms": [
+      "current",
+      "rule",
+      "candidate"
+    ],
+    "unit": "seconds",
+    "formula": "T[i,m] = setup + registration + checking + correction + retrieval; M[m] = median(T[*,m]); R_current = M[candidate]/M[current]; R_rule = M[candidate]/M[rule]",
+    "median_definition": "오름차순 숫자 정렬 후 홀수 표본은 가운데 값, 짝수 표본은 가운데 두 값의 산술평균. 참여자별 비율을 먼저 계산한 뒤 중앙값을 취하지 않는다.",
+    "pairing": "고정 참여자마다 세 방식의 같은 시간 경계를 대조한다. 누락·중복 참여자나 누락 성분을 0 또는 제외 처리하지 않는다.",
+    "non_regression": "모든 i에서 T[i,candidate] <= T[i,current] 및 T[i,candidate] <= T[i,rule]를 별도로 확인한다.",
+    "threshold_policy": "두 R이 각각 E0.C2의 해당 상한 이하이고 개인별 비악화가 모두 참일 때 시간 조건 통과. 반올림 전 값으로 비교하며 검색 정답 등 나머지 C2/C6 기준은 별도다.",
+    "invalid_input_policy": "시간 성분은 유한한 0 이상의 수. 비교 대상 중앙값은 0보다 커야 한다. 조건을 만족하지 못하면 수치를 채우지 않고 time_calculation=null로 두며 unknowns/unresolved에 이유를 적는다."
+  },
+  "time_calculation": {
+    "required_for_review_criteria": [
+      "C2",
+      "C6"
+    ],
+    "required_for_synthesis": true,
+    "output_field": "time_calculation",
+    "numeric_absolute_tolerance": 1e-08,
+    "display_policy": "구조화된 ratios는 소수점 이하 8자리 이상 또는 전체 정밀도로 기록한다. 설명 본문의 반올림은 허용하지만 통과 여부는 원래 값으로 결정한다.",
+    "required_fields": {
+      "metric_id": {
+        "type": "string",
+        "const": "C2-total-time-v1"
+      },
+      "aggregation": {
+        "type": "string",
+        "const": "ratio_of_medians"
+      },
+      "source_ref": {
+        "type": "string",
+        "const": "E2-A"
+      },
+      "sample_size": {
+        "type": "number"
+      },
+      "medians_seconds": {
+        "type": "object",
+        "required_fields": {
+          "current": {
+            "type": "number"
+          },
+          "rule": {
+            "type": "number"
+          },
+          "candidate": {
+            "type": "number"
+          }
+        }
+      },
+      "ratios": {
+        "type": "object",
+        "required_fields": {
+          "vs_current": {
+            "type": "number"
+          },
+          "vs_rule": {
+            "type": "number"
+          }
+        }
+      },
+      "all_participants_not_slower": {
+        "type": "boolean"
+      },
+      "time_gate_pass": {
+        "type": "boolean"
+      }
+    }
+  },
+  "inheritance": "0.4 선택 이유·시간, 0.5 분류·준비, 0.6 검색 수치, 0.7 정확한 표시·실제 검증 전달을 유지한다. 0.8은 C4 직접 조건과 품질 의존성을 분리한다. 현재 출력 스키마는 0.5다. 과거 원본은 변환하지 않는다.",
+  "classification": {
+    "basis": "review_goal과 decision_scope에서 지금 채택·수정·단계 진입을 판단하는 대상을 식별한다. 검토 활동, 입력 매체, 서비스 내부 기능, 후속 제안은 독립 결정 대상과 구분한다.",
+    "catalog_order": [
+      "product_service",
+      "work_automation",
+      "technical_ai_system",
+      "research_analysis",
+      "document_content",
+      "learning_execution_plan"
+    ],
+    "target_rules": [
+      {
+        "id": "product_service",
+        "label": "제품·서비스 아이디어",
+        "include_when": "서비스·제품 후보의 고객 가치, 제공 조건, 채택 또는 다음 단계 진입을 직접 판단할 때 선택한다.",
+        "exclude_when": "서비스의 내부 업무·문서·조사가 존재한다는 이유로 다른 유형을 자동 추가하지 않는다."
+      },
+      {
+        "id": "work_automation",
+        "label": "개인 업무·자동화",
+        "include_when": "기존 개인·조직 업무 절차 자체의 변경·자동화 채택을 별도 결정 대상으로 요청할 때 선택한다. 바꿀 기존 절차와 그 변경 여부라는 독립 결정이 둘 다 명시되어야 한다.",
+        "exclude_when": "제품·서비스의 효과를 재검색 시간·확인 부담으로 평가하는 것은 workflow 검토 관점이다. 기존 방식 비교나 기능 설명만으로 절차 자체를 별도 결정 대상으로 보지 않는다."
+      },
+      {
+        "id": "technical_ai_system",
+        "label": "기술 설계·AI 시스템",
+        "include_when": "현재 입력에서 구체적으로 식별된 후보(합성 사례는 명시한 시나리오 조건 안의 후보) 시제품·설계·시스템의 처리 품질, 인터페이스, 데이터, 접근·복구 등의 수용 여부를 명시된 기술 기준으로 직접 판단할 때 선택한다. 서비스 후보와 함께 선택할 수 있다.",
+        "exclude_when": "AI를 사용한다는 이름이나 구현 가능성의 일반 질문만 있고 평가할 설계·시스템·시제품이 없다면 자동 선택하지 않는다."
+      },
+      {
+        "id": "research_analysis",
+        "label": "조사·분석",
+        "include_when": "조사 설계·분석 산출물의 방법, 근거, 결론을 채택·수정할지 직접 판단할 때 선택한다.",
+        "exclude_when": "다른 대상을 검토하며 근거를 읽거나 상충 자료를 대조하는 행위 자체는 별도 조사·분석 대상이 아니다."
+      },
+      {
+        "id": "document_content",
+        "label": "문서·콘텐츠",
+        "include_when": "특정 문서·콘텐츠의 내용, 논리, 표현, 구성 자체를 수정·채택할지 판단할 때 선택한다.",
+        "exclude_when": "서비스의 입력·시험 데이터가 문서라는 사실만으로 문서·콘텐츠를 선택하지 않는다."
+      },
+      {
+        "id": "learning_execution_plan",
+        "label": "학습·실행 계획",
+        "include_when": "제시된 학습·실행 계획 자체의 순서·의존 관계·자원·완료 조건을 평가해 채택·수정할 때 선택한다.",
+        "exclude_when": "검토 뒤 시험 단계로 넘어갈지 판단하거나 후속 행동을 제안한다는 사실만으로 계획을 별도 대상으로 선택하지 않는다."
+      }
+    ],
+    "assessment_rule": "catalog_order의 모든 유형을 한 번씩 평가하여 selected·reason·basis_refs를 기록한다. target_types는 selected=true인 ID를 catalog_order 순서로 나열한다. 분류의 의미 적절성은 근거와 별도 대조하며 검증기가 특정 사례의 정답 유형을 주입하지 않는다."
+  },
+  "readiness": {
+    "inventory_field": "artifact_inventory",
+    "present_status": "provided",
+    "inventory_statuses": [
+      "provided",
+      "partial",
+      "not_provided"
+    ],
+    "input_ids": [
+      "decision_scope",
+      "acceptance_measurement",
+      "implementation_spec",
+      "executable_assets",
+      "runtime_contract"
+    ],
+    "stages": {
+      "validation_plan": {
+        "purpose": "검증 계획 작성",
+        "required_inputs": [
+          "decision_scope",
+          "acceptance_measurement"
+        ],
+        "decision_gate": false,
+        "meaning": "불확실성을 확인할 절차와 판정 기준을 적을 준비다. 상충 근거는 검증의 대상이므로 그 자체로 이 준비를 막지 않는다. 실제 시험 실행 준비나 서비스 구현 준비를 뜻하지 않는다."
+      },
+      "implementation_prompt": {
+        "purpose": "서비스 구현 프롬프트 작성",
+        "required_inputs": [
+          "decision_scope",
+          "acceptance_measurement",
+          "implementation_spec",
+          "executable_assets",
+          "runtime_contract"
+        ],
+        "decision_gate": true,
+        "meaning": "제공한 명세·자료·환경으로 실제 구현 작업을 구체적으로 지시할 준비다. 검증 계획만 작성할 수 있다는 이유로 true가 되지 않는다."
+      }
+    },
+    "rule": "각 단계 missing_inputs는 해당 required_inputs 중 inventory의 status가 provided가 아닌 ID의 목록이다(partial도 미충족). validation_plan.blocking_criteria는 빈 배열이며 ready는 missing_inputs가 비었을 때다. implementation_prompt.blocking_criteria는 필수 배정 중 유효한 완료·수신·충족 coverage가 없는 기준을 catalog 순서로 기록한다. implementation_prompt.ready는 validation_plan.ready=true, missing_inputs=[], blocking_criteria=[], review_completion=전체, decision=진행을 모두 만족할 때만 true다. 최상위 ready_for_implementation_prompt는 implementation_prompt.ready와 동일해야 한다. 각 reason은 누락·미충족 또는 충족 근거를 설명하며 이 값은 승인·실행 권한이 아니다.",
+    "input_meanings": {
+      "decision_scope": "현재 판단 대상·단계·범위·허용 행위가 명시됨",
+      "acceptance_measurement": "수용 기준·비교 조건·분모·측정/집계 규칙이 명시됨",
+      "implementation_spec": "기능별 입력·출력·상태·실패 처리를 구현 가능한 수준으로 정한 상세 명세",
+      "executable_assets": "구현 결과를 대조할 실행 가능한 문서·질의·허용 정답·출력 또는 그에 대응하는 구체적 시험 자료 묶음; 이름·수치 집계만으로 충족되지 않음",
+      "runtime_contract": "구현 대상 환경·구성요소·인터페이스·데이터 형식·의존성과 구동 방법의 구체 명세; 로컬 처리라는 한 문장만으로 충족되지 않음"
+    }
+  },
+  "output_policy": {
+    "required_source": "output_schemas와 $defs를 프롬프트와 검증기가 함께 읽는다.",
+    "additional_fields": "정의된 객체의 추가 설명은 optional extensions 객체 안에만 기록한다. 표준 필드의 별칭·대체물·새 최상위 필드를 만들지 않는다. extensions는 자동 판단에 사용하지 않는다.",
+    "arrays": "빈 목록은 []이며 문자열로 대체하지 않는다. ID 배열은 중복 없이 기록한다.",
+    "scope": "관찰·추론·제안과 실제 수행·미수행을 구분한다. next_checks, conflicts.next_check, next_actions는 이 분석 전용 실행에서 execution_status=proposed다."
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "why_needed": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "affects_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C1",
+              "C2",
+              "C3",
+              "C4",
+              "C5",
+              "C6"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "question",
+        "why_needed",
+        "affects_criteria"
+      ],
+      "additionalProperties": false
+    },
+    "assignment": {
+      "type": "object",
+      "properties": {
+        "assignment_id": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "role_id": {
+          "type": "string",
+          "enum": [
+            "value",
+            "workflow",
+            "technology",
+            "operations",
+            "access_recovery",
+            "alternatives"
+          ]
+        },
+        "criterion_id": {
+          "type": "string",
+          "enum": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "selection_reason": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "assignment_id",
+        "role_id",
+        "criterion_id",
+        "required",
+        "selection_reason"
+      ],
+      "additionalProperties": false
+    },
+    "target_assessment": {
+      "type": "object",
+      "properties": {
+        "target_type": {
+          "type": "string",
+          "enum": [
+            "product_service",
+            "work_automation",
+            "technical_ai_system",
+            "research_analysis",
+            "document_content",
+            "learning_execution_plan"
+          ]
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "basis_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "target_type",
+        "selected",
+        "reason",
+        "basis_refs"
+      ],
+      "additionalProperties": false
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "target_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "product_service",
+              "work_automation",
+              "technical_ai_system",
+              "research_analysis",
+              "document_content",
+              "learning_execution_plan"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "decision_scope": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "target_assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/target_assessment"
+          },
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "target_types",
+        "stage",
+        "purpose",
+        "decision_scope",
+        "target_assessments"
+      ],
+      "additionalProperties": false
+    },
+    "not_assigned": {
+      "type": "object",
+      "properties": {
+        "role_id": {
+          "type": "string",
+          "enum": [
+            "value",
+            "workflow",
+            "technology",
+            "operations",
+            "access_recovery",
+            "alternatives"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "role_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "관찰",
+            "추론",
+            "가정",
+            "제안"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "basis_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "impact": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "finding_id",
+        "kind",
+        "statement",
+        "basis_refs",
+        "impact"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "locator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "observed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "limits": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "source",
+        "locator",
+        "observed_at",
+        "summary",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "unreviewed_item": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "item",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "review_check": {
+      "type": "object",
+      "properties": {
+        "check_id": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "needed_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "decision_change": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "execution_status": {
+          "const": "proposed",
+          "type": "string"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "check_id",
+        "question",
+        "needed_inputs",
+        "method",
+        "decision_change",
+        "execution_status"
+      ],
+      "additionalProperties": false
+    },
+    "scope_request": {
+      "type": "object",
+      "properties": {
+        "target_role": {
+          "type": "string",
+          "enum": [
+            "coordinator",
+            "value",
+            "workflow",
+            "technology",
+            "operations",
+            "access_recovery",
+            "alternatives"
+          ]
+        },
+        "issue": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "related_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C1",
+              "C2",
+              "C3",
+              "C4",
+              "C5",
+              "C6"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "target_role",
+        "issue",
+        "reason",
+        "related_criteria"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "criterion_id": {
+          "type": "string",
+          "enum": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6"
+          ]
+        },
+        "role_id": {
+          "type": "string",
+          "enum": [
+            "value",
+            "workflow",
+            "technology",
+            "operations",
+            "access_recovery",
+            "alternatives"
+          ]
+        },
+        "execution_state": {
+          "type": "string",
+          "enum": [
+            "응답 수신",
+            "미실행",
+            "미수신",
+            "실패",
+            "시간 초과",
+            "형식 오류"
+          ]
+        },
+        "review_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "완료",
+            "부분 완료",
+            null
+          ]
+        },
+        "criterion_status": {
+          "type": "string",
+          "enum": [
+            "충족",
+            "문제 확인",
+            "근거 부족",
+            "해당 없음",
+            "미검토"
+          ]
+        },
+        "result_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "criterion_id",
+        "role_id",
+        "execution_state",
+        "review_status",
+        "criterion_status",
+        "result_ref"
+      ],
+      "additionalProperties": false
+    },
+    "decision_basis": {
+      "type": "object",
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "result_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "finding_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "basis_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "statement",
+        "result_refs",
+        "finding_refs",
+        "basis_refs"
+      ],
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "result_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "finding_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "basis_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "applicable_conditions": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "statement",
+        "result_refs",
+        "finding_refs",
+        "basis_refs",
+        "applicable_conditions"
+      ],
+      "additionalProperties": false
+    },
+    "conflict_check": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "needed_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "decision_change": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "source_check_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "execution_status": {
+          "const": "proposed",
+          "type": "string"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "question",
+        "needed_inputs",
+        "method",
+        "decision_change",
+        "source_check_refs",
+        "execution_status"
+      ],
+      "additionalProperties": false
+    },
+    "conflict": {
+      "type": "object",
+      "properties": {
+        "issue": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "criterion_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C1",
+              "C2",
+              "C3",
+              "C4",
+              "C5",
+              "C6"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/position"
+          },
+          "minItems": 2
+        },
+        "resolution_status": {
+          "type": "string",
+          "enum": [
+            "unresolved",
+            "resolved"
+          ]
+        },
+        "resolution_reason": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "next_check": {
+          "$ref": "#/$defs/conflict_check"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "issue",
+        "criterion_ids",
+        "positions",
+        "resolution_status",
+        "resolution_reason",
+        "next_check"
+      ],
+      "additionalProperties": false
+    },
+    "unresolved": {
+      "type": "object",
+      "properties": {
+        "issue": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "criterion_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C1",
+              "C2",
+              "C3",
+              "C4",
+              "C5",
+              "C6"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "result_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "finding_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "basis_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "blocks_current_decision": {
+          "type": "boolean"
+        },
+        "needed_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "next_step": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "issue",
+        "criterion_ids",
+        "result_refs",
+        "finding_refs",
+        "basis_refs",
+        "blocks_current_decision",
+        "needed_inputs",
+        "next_step"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "owner_role": {
+          "type": "string",
+          "enum": [
+            "coordinator",
+            "value",
+            "workflow",
+            "technology",
+            "operations",
+            "access_recovery",
+            "alternatives"
+          ]
+        },
+        "criterion_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C1",
+              "C2",
+              "C3",
+              "C4",
+              "C5",
+              "C6"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "needed_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "source_check_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "execution_status": {
+          "const": "proposed",
+          "type": "string"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "owner_role",
+        "criterion_ids",
+        "action",
+        "needed_inputs",
+        "source_check_refs",
+        "execution_status"
+      ],
+      "additionalProperties": false
+    },
+    "readiness_stage": {
+      "type": "object",
+      "properties": {
+        "ready": {
+          "type": "boolean"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "required_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "missing_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "blocking_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C1",
+              "C2",
+              "C3",
+              "C4",
+              "C5",
+              "C6"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "ready",
+        "purpose",
+        "required_inputs",
+        "missing_inputs",
+        "blocking_criteria",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "time_calculation": {
+      "type": "object",
+      "properties": {
+        "metric_id": {
+          "type": "string",
+          "const": "C2-total-time-v1"
+        },
+        "aggregation": {
+          "type": "string",
+          "const": "ratio_of_medians"
+        },
+        "source_ref": {
+          "type": "string",
+          "const": "E2-A"
+        },
+        "sample_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "medians_seconds": {
+          "type": "object",
+          "properties": {
+            "current": {
+              "type": "number",
+              "minimum": 0
+            },
+            "rule": {
+              "type": "number",
+              "minimum": 0
+            },
+            "candidate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "extensions": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "current",
+            "rule",
+            "candidate"
+          ],
+          "additionalProperties": false
+        },
+        "ratios": {
+          "type": "object",
+          "properties": {
+            "vs_current": {
+              "type": "number",
+              "minimum": 0
+            },
+            "vs_rule": {
+              "type": "number",
+              "minimum": 0
+            },
+            "extensions": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "vs_current",
+            "vs_rule"
+          ],
+          "additionalProperties": false
+        },
+        "all_participants_not_slower": {
+          "type": "boolean"
+        },
+        "time_gate_pass": {
+          "type": "boolean"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "metric_id",
+        "aggregation",
+        "source_ref",
+        "sample_size",
+        "medians_seconds",
+        "ratios",
+        "all_participants_not_slower",
+        "time_gate_pass"
+      ],
+      "additionalProperties": false
+    },
+    "quality_calculation": {
+      "type": "object",
+      "properties": {
+        "metric_id": {
+          "type": "string",
+          "const": "retrieval_accuracy_v1"
+        },
+        "population_ref": {
+          "type": "string",
+          "const": "task_ids"
+        },
+        "method": {
+          "type": "string",
+          "const": "count_ones_over_all_tasks"
+        },
+        "numerator_unit": {
+          "type": "string",
+          "const": "task"
+        },
+        "denominator_unit": {
+          "type": "string",
+          "const": "task"
+        },
+        "rate_unit": {
+          "type": "string",
+          "const": "ratio"
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "arm": {
+          "type": "string",
+          "enum": [
+            "current",
+            "rule",
+            "candidate"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "calculated",
+            "not_calculable"
+          ]
+        },
+        "numerator": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "denominator": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reason_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "missing_source",
+            "ambiguous_source",
+            "missing_task_ids",
+            "invalid_task_ids",
+            "empty_task_ids",
+            "duplicate_task_ids",
+            "missing_mask",
+            "invalid_mask",
+            "mask_length_mismatch"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "nonempty": true
+        },
+        "display": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        }
+      },
+      "required": [
+        "metric_id",
+        "population_ref",
+        "method",
+        "numerator_unit",
+        "denominator_unit",
+        "rate_unit",
+        "source_ref",
+        "arm",
+        "status",
+        "numerator",
+        "denominator",
+        "rate",
+        "reason_code",
+        "reason",
+        "display"
+      ],
+      "additionalProperties": false
+    },
+    "quality_conflict": {
+      "type": "object",
+      "properties": {
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "arm": {
+          "type": "string",
+          "enum": [
+            "current",
+            "rule",
+            "candidate"
+          ]
+        },
+        "comparison": {
+          "type": "string",
+          "const": "same_record_different_task_outcomes"
+        },
+        "status": {
+          "type": "string",
+          "const": "unresolved"
+        }
+      },
+      "required": [
+        "source_refs",
+        "arm",
+        "comparison",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "validation_receipt": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "const": "review_validation"
+        },
+        "scope": {
+          "const": "plan_and_reviews"
+        },
+        "report_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "unavailable"
+          ]
+        },
+        "valid_result_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "invalid_result_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary_status": {
+          "const": "not_yet_validated"
+        }
+      },
+      "required": [
+        "source",
+        "scope",
+        "report_sha256",
+        "status",
+        "valid_result_refs",
+        "invalid_result_refs",
+        "errors",
+        "summary_status"
+      ],
+      "additionalProperties": false
+    },
+    "c4_assessment": {
+      "type": "object",
+      "properties": {
+        "status_scope": {
+          "const": "direct_conditions"
+        },
+        "direct_checks": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "condition_id": {
+                "type": "string",
+                "enum": [
+                  "monthly_full_cost",
+                  "initial_cost",
+                  "support_time",
+                  "paid_reservations"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "충족",
+                  "문제 확인",
+                  "근거 부족"
+                ]
+              }
+            },
+            "required": [
+              "condition_id",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "direct_status": {
+          "type": "string",
+          "enum": [
+            "충족",
+            "문제 확인",
+            "근거 부족"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "dependency_id": {
+                "const": "C4-D1"
+              },
+              "criterion_id": {
+                "const": "C3"
+              },
+              "aspect": {
+                "const": "candidate_retrieval_quality"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "충족",
+                  "문제 확인",
+                  "근거 부족"
+                ]
+              },
+              "effect": {
+                "const": "decision_only"
+              }
+            },
+            "required": [
+              "dependency_id",
+              "criterion_id",
+              "aspect",
+              "status",
+              "effect"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "application_status": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "blocked",
+            "unresolved"
+          ]
+        }
+      },
+      "required": [
+        "status_scope",
+        "direct_checks",
+        "direct_status",
+        "dependencies",
+        "application_status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "output_schemas": {
+    "plan": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "0.5"
+        },
+        "prompt_revision": {
+          "type": "string",
+          "const": "0.8"
+        },
+        "phase": {
+          "type": "string",
+          "const": "plan"
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "context_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "plan_status": {
+          "type": "string",
+          "enum": [
+            "배정 가능",
+            "입력 확인 필요"
+          ]
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "assignments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assignment"
+          },
+          "minItems": 0
+        },
+        "not_assigned": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/not_assigned"
+          },
+          "minItems": 0
+        },
+        "missing_information": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "questions_to_user": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          },
+          "minItems": 0
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "prompt_revision",
+        "phase",
+        "case_id",
+        "context_version",
+        "plan_status",
+        "classification",
+        "assignments",
+        "not_assigned",
+        "missing_information",
+        "questions_to_user"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "0.5"
+        },
+        "prompt_revision": {
+          "type": "string",
+          "const": "0.8"
+        },
+        "phase": {
+          "type": "string",
+          "const": "review"
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "context_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "assignment_id": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "role_id": {
+          "type": "string",
+          "enum": [
+            "value",
+            "workflow",
+            "technology",
+            "operations",
+            "access_recovery",
+            "alternatives"
+          ]
+        },
+        "criterion_id": {
+          "type": "string",
+          "enum": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6"
+          ]
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "완료",
+            "부분 완료"
+          ]
+        },
+        "criterion_status": {
+          "type": "string",
+          "enum": [
+            "충족",
+            "문제 확인",
+            "근거 부족",
+            "해당 없음"
+          ]
+        },
+        "conclusion": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          },
+          "minItems": 0
+        },
+        "new_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 0
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "unreviewed_items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unreviewed_item"
+          },
+          "minItems": 0
+        },
+        "next_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/review_check"
+          },
+          "minItems": 0
+        },
+        "scope_requests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scope_request"
+          },
+          "minItems": 0
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "time_calculation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time_calculation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "quality_calculations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quality_calculation"
+          },
+          "minItems": 0
+        },
+        "quality_conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quality_conflict"
+          },
+          "minItems": 0
+        },
+        "c4_assessment": {
+          "$ref": "#/$defs/c4_assessment"
+        }
+      },
+      "required": [
+        "schema_version",
+        "prompt_revision",
+        "phase",
+        "case_id",
+        "context_version",
+        "assignment_id",
+        "role_id",
+        "criterion_id",
+        "review_status",
+        "criterion_status",
+        "conclusion",
+        "findings",
+        "new_evidence",
+        "unknowns",
+        "unreviewed_items",
+        "next_checks",
+        "scope_requests",
+        "limitations",
+        "quality_calculations",
+        "quality_conflicts"
+      ],
+      "additionalProperties": false
+    },
+    "synthesize": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "0.5"
+        },
+        "prompt_revision": {
+          "type": "string",
+          "const": "0.8"
+        },
+        "phase": {
+          "type": "string",
+          "const": "synthesize"
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "context_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "review_completion": {
+          "type": "string",
+          "enum": [
+            "전체",
+            "부분"
+          ]
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "진행",
+            "수정",
+            "추가 검증",
+            "보류"
+          ]
+        },
+        "decision_scope": {
+          "type": "string",
+          "minLength": 1,
+          "nonempty": true
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coverage"
+          },
+          "minItems": 0
+        },
+        "decision_basis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision_basis"
+          },
+          "minItems": 0
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conflict"
+          },
+          "minItems": 0
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "minItems": 0
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "minItems": 0
+        },
+        "questions_to_user": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          },
+          "minItems": 0
+        },
+        "ready_for_implementation_prompt": {
+          "type": "boolean"
+        },
+        "readiness": {
+          "type": "object",
+          "properties": {
+            "validation_plan": {
+              "$ref": "#/$defs/readiness_stage"
+            },
+            "implementation_prompt": {
+              "$ref": "#/$defs/readiness_stage"
+            },
+            "extensions": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "validation_plan",
+            "implementation_prompt"
+          ],
+          "additionalProperties": false
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "nonempty": true
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "time_calculation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time_calculation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "quality_calculations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quality_calculation"
+          },
+          "minItems": 0
+        },
+        "quality_conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quality_conflict"
+          },
+          "minItems": 0
+        },
+        "validation_receipt": {
+          "$ref": "#/$defs/validation_receipt"
+        },
+        "c4_assessment": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/c4_assessment"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "prompt_revision",
+        "phase",
+        "case_id",
+        "context_version",
+        "review_completion",
+        "decision",
+        "decision_scope",
+        "coverage",
+        "decision_basis",
+        "conflicts",
+        "unresolved",
+        "next_actions",
+        "questions_to_user",
+        "ready_for_implementation_prompt",
+        "readiness",
+        "limitations",
+        "time_calculation",
+        "quality_calculations",
+        "quality_conflicts",
+        "validation_receipt",
+        "c4_assessment"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "quality_metric": {
+    "metric_id": "retrieval_accuracy_v1",
+    "population_ref": "task_ids",
+    "method": "count_ones_over_all_tasks",
+    "numerator_unit": "task",
+    "denominator_unit": "task",
+    "rate_unit": "ratio",
+    "numeric_absolute_tolerance": 1e-09,
+    "display_decimals": 6,
+    "source_specs": [
+      {
+        "source_ref": "E2-A",
+        "required": true,
+        "arms": [
+          {
+            "arm": "current",
+            "mask_path": [
+              "success_masks",
+              "current"
+            ]
+          },
+          {
+            "arm": "rule",
+            "mask_path": [
+              "success_masks",
+              "rule"
+            ]
+          },
+          {
+            "arm": "candidate",
+            "mask_path": [
+              "success_masks",
+              "candidate"
+            ]
+          }
+        ]
+      },
+      {
+        "source_ref": "E2-B",
+        "required": false,
+        "arms": [
+          {
+            "arm": "candidate",
+            "mask_path": [
+              "candidate_success_mask"
+            ]
+          }
+        ]
+      }
+    ],
+    "reason_codes": [
+      "missing_source",
+      "ambiguous_source",
+      "missing_task_ids",
+      "invalid_task_ids",
+      "empty_task_ids",
+      "duplicate_task_ids",
+      "missing_mask",
+      "invalid_mask",
+      "mask_length_mismatch"
+    ],
+    "identity_keys": [
+      "trial_id",
+      "build_id",
+      "dataset_id",
+      "query_set_id",
+      "gold_id",
+      "recorded_output_id",
+      "cohort_id",
+      "quality_rule"
+    ],
+    "conflict_comparison": "same_record_different_task_outcomes",
+    "required_for_phases": [
+      "review",
+      "synthesize"
+    ],
+    "source_order": "source_specs order, then arms order; include optional source only if present",
+    "calculation_rule": "All unique task_ids; one binary outcome per task; count ones / task count. No exclusions or weighting.",
+    "unavailable_rule": "Use status=not_calculable, all three values null, matching reason_code and nonempty reason; source problems are input_issues, not invented zeros.",
+    "narrative_rule": "Use [quality:source_ref/arm] outside quality_calculations; do not repeat retrieval counts/rates in prose. Markers are validated, arbitrary unmarked natural language is not.",
+    "conflict_rule": "Same complete identity and same unique task set, different per-task outcomes for the same arm => preserve both calculations and unresolved conflict. Do not select a source as true.",
+    "conflict_order": "Enumerate pairs of quality_calculations by ascending first index, then ascending second index (i < j); retain only conflicts. Each source_refs array follows that pair order, hence source_specs order, never reversed.",
+    "scope_limit": "Arithmetic on supplied masks only, not truth of labels, arbitrary prose numbers, actual service quality, or conflict resolution.",
+    "display_templates": {
+      "calculated": "{source_ref}/{arm}: {numerator}/{denominator} tasks; rate={rate_fixed} ratio",
+      "not_calculable": "{source_ref}/{arm}: not_calculable ({reason_code})"
+    },
+    "display_format": {
+      "rate_fixed": "numerator / denominator rounded with toFixed(display_decimals), including trailing zeros",
+      "literal_boundary": "Only the characters inside each JSON string are the template. JSON quotation marks are not output characters.",
+      "suffix_policy": "No final period, leading/trailing whitespace or newline. Do not add sentence punctuation.",
+      "substitution": "Replace the named placeholders only. All other characters including spaces are exact."
+    }
+  },
+  "validation_handoff": {
+    "report_schema_version": "1.0",
+    "validator_revision": "0.8",
+    "scope": "plan_and_reviews",
+    "receipt_source": "review_validation",
+    "summary_status": "not_yet_validated",
+    "report_hash_method": "sha256 over UTF-8 canonical JSON (object keys sorted recursively; array order preserved)",
+    "authority": "Runner-generated deterministic results, not model self-assessment. Verify report content against fresh checks and source file hashes.",
+    "invalid_coverage": "For invalid reviews: execution_state=형식 오류, result_ref=null, review_status=null, criterion_status=미검토. Keep raw reports unchanged. Do not adopt invalid result_refs as decision evidence.",
+    "failure_policy": "A failed or unavailable report cannot support 진행 or implementation ready=true. Missing/invalid required reviews mean review_completion=부분. Receipt status is about plan/reviews only.",
+    "self_check_policy": "validation_receipt is the sole structured authority for automatic checks. extensions.validation and extensions.format_validation are forbidden; do not claim this new summary has already passed.",
+    "limits": "Source truth, arbitrary prose and every semantic claim remain outside deterministic checking."
+  },
+  "c4_policy": {
+    "criterion_id": "C4",
+    "status_scope": "direct_conditions",
+    "criteria_source_ref": "E0",
+    "operations_source_ref": "E4",
+    "expected_build_id": "P1",
+    "expected_conditions_ref": "E0",
+    "currency": "KRW (가상 값)",
+    "expected_period": "합성 시나리오의 1개월",
+    "participant_ids_path": [
+      "C2",
+      "time_metric",
+      "participant_ids"
+    ],
+    "direct_conditions": [
+      {
+        "condition_id": "monthly_full_cost",
+        "aggregation": "max_user_sum",
+        "fields": [
+          "processing_krw",
+          "retry_krw",
+          "storage_krw",
+          "query_krw",
+          "support_labor_krw",
+          "shared_allocation_krw"
+        ],
+        "threshold_path": [
+          "C4",
+          "max_full_cost_per_user_month_krw"
+        ],
+        "operator": "<=",
+        "unit": "KRW/user/month"
+      },
+      {
+        "condition_id": "initial_cost",
+        "aggregation": "initial_sum",
+        "fields": [
+          "setup_labor_krw",
+          "evaluation_setup_krw"
+        ],
+        "total_field": "total_krw",
+        "threshold_path": [
+          "C4",
+          "max_initial_cost_krw"
+        ],
+        "operator": "<=",
+        "unit": "KRW"
+      },
+      {
+        "condition_id": "support_time",
+        "aggregation": "cohort_sum",
+        "field": "support_minutes",
+        "threshold_path": [
+          "C4",
+          "max_support_minutes_per_month_for_cohort"
+        ],
+        "operator": "<=",
+        "unit": "minutes/cohort/month"
+      },
+      {
+        "condition_id": "paid_reservations",
+        "aggregation": "count_exact_price",
+        "field": "paid_reservation_krw",
+        "price_path": [
+          "C4",
+          "offered_monthly_price_krw"
+        ],
+        "threshold_path": [
+          "C4",
+          "minimum_paid_reservations"
+        ],
+        "operator": ">=",
+        "unit": "users",
+        "meaning": "Count recorded reservations at the offered positive price; this is not actual payment or proof of delivered quality."
+      }
+    ],
+    "dependencies": [
+      {
+        "dependency_id": "C4-D1",
+        "criterion_id": "C3",
+        "aspect": "candidate_retrieval_quality",
+        "effect": "decision_only",
+        "source_refs": [
+          "E0",
+          "E4",
+          "E2-A",
+          "E2-B"
+        ],
+        "required_correct_path": [
+          "C3",
+          "minimum_correct_queries"
+        ],
+        "required_total_path": [
+          "C3",
+          "total_queries"
+        ],
+        "meaning": "E4 reservations refer to E0 quality. Judge this retrieval aspect from candidate evidence, not the entire C3 criterion or another reviewer."
+      }
+    ],
+    "status_precedence": [
+      "문제 확인",
+      "근거 부족",
+      "충족"
+    ],
+    "application_mapping": {
+      "문제 확인": "blocked",
+      "근거 부족": "unresolved",
+      "충족": "supported"
+    },
+    "invalid_input": "Affected checks become 근거 부족 for absent/ambiguous sources, incomplete/duplicate cohort, unsupported scope/currency, invalid/nonfinite/negative inputs or initial total disagreement. The three row-based monthly checks require E4.period to equal expected_period; initial cost and quality dependency are independently evaluated. Never replace a missing value with zero.",
+    "dependency_rule": "Use calculateQuality candidate entries. Missing/invalid candidate or identity, different identities/task sets, total mismatch or unresolved candidate conflict => 근거 부족; otherwise all meet the C3 threshold => 충족, confirmed shortfall => 문제 확인. A required source remains required; absent optional sources are omitted. Operations scope must match E0/P1.",
+    "review_rule": "Only the C4 review carries c4_assessment; criterion_status equals direct_status. Dependency does not change direct_status.",
+    "summary_rule": "Carry the valid C4 assessment unchanged; when the validation report supplies no valid C4 result use null. Only parseable JSON object originals enter validation-report handoff. A missing, unparseable or non-object original file stops before synthesis input generation. Unsupported application forbids 진행 and implementation ready=true. Existing blocking_criteria is based on coverage criterion_status, never add C4 for dependency alone.",
+    "limits": "Only these C4 conditions and this declared quality aspect are supported. Identity checks cover completeness, between-record agreement and build_id; other single-record identity values are not independently bound to E0 reality. No generic financial, dependency-graph, missing-file recovery or natural-language validator."
+  }
+}

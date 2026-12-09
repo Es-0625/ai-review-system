@@ -1,0 +1,221 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D08-R3-T001",
+  "input_sha256": "4234f4639e0ae2ff045c08501a6ab07ca8a07e96a4310ef4c1869d96bfe77ae0",
+  "output_sha256": "76d59e5bfe4bcef0626e11f45ffe64dfba72f560cc918f1838663dd44f3115d5",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "정확한 도구명으로 기록된 보관 위치를 다시 찾는 방법을 검토한다는 목표와 검토 메모 산출물을 보존했다. 미측정 수치를 현재 성능 목표나 구현 결과로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0",
+        "/summary/scope_out",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0",
+        "/summary/done_criteria/1"
+      ],
+      "reason": "단일 TSV와 두 열, 로컬 읽기 전용·원본 이름/내용 보존·외부 전송 금지, 구현·설치·변경 제외와 불일치 추측 금지를 보존했다. U02 2행의 처리 흐름·문제점·근거·미확인·다음 검증 연결 및 U03 1행의 누락률·검색 시간 미측정 공개와 후속 실험을 완료 요건에 담았다. 현재 수치·성능 확정을 요구하지 않는 취지도 유지했다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1",
+        "/completion/4/unknown_ids"
+      ],
+      "reason": "사용자가 직접 미측정이라고 밝힌 입력 누락률과 검색 시간을 각각 fact_check/open/nonblocking으로 분류했다. U03은 현재 수치나 성능 확정 없이 후속 실험으로 남기도록 하므로 사용자 결정·차단 조건으로 바꾸지 않는 것이 맞다. 각각의 영향과 향후 측정 경로를 공개했고 실제 수치는 만들지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 4,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/1",
+        "/unknowns/0/status",
+        "/unknowns/0/resolved_by",
+        "/unknowns/1/status",
+        "/unknowns/1/resolved_by",
+        "/change_notes"
+      ],
+      "reason": "현재 입력의 U03 측정 유예 방침을 완료 조건과 미확인에 반영했다. 두 사실을 open으로 유지하고 resolved_by=[]로 두어 미래 실험·결과를 현재 완료로 처리하지 않았다. 최초 요청(previous=null)이며 후속 실험의 구체 기준은 나중에 정할 것으로 남겼다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "목표와 조건이 보존되어 C01·C02=met이고, U02·U03에 이번 메모의 산출물·내용 기준이 직접 명시되어 C03=met가 타당하다. 실측값은 현재 요청의 선행 조건이 아니므로 C04=met이며 C05에서 두 미측정 사실과 처리 방법을 공개했다. 실험 제안을 사용자 승인된 필수 조건으로 추가하지 않아 C06도 충족한다. ready_for_review/handoff는 이해 상태 제안이며 실제 측정·완성·전달을 선언하지 않는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0/refs",
+        "/summary/done_criteria/1/basis",
+        "/summary/done_criteria/1/refs",
+        "/summary/done_criteria/1/confirmation_refs",
+        "/unknowns/0/refs",
+        "/unknowns/1/refs"
+      ],
+      "reason": "내용상 메모 요건은 U02 2행, 미측정 공개와 유예는 U03 1행의 실제 직접 사용자 발언으로 뒷받침된다. user_explicit과 빈 confirmation_refs가 맞다. 후속 실험 방법은 resolution의 방안으로 남겨 실제 수행·검증 또는 사용자 채택 사실로 오인하지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/unknowns",
+        "/decision"
+      ],
+      "reason": "questions=[]이므로 질문 문장의 품질은 관측되지 않는다. 이미 충분한 메모 요건이 있고 사용자가 지금 수치·성능을 정할 필요 없다고 했으므로, 미측정값이나 미래 실험 세부 기준을 지금 질문하지 않은 판단은 적합하다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out",
+        "/summary/key_conditions",
+        "/next_action"
+      ],
+      "reason": "공구 위치 기록을 도구명으로 조회한다는 구체 업무를 근거로 supported를 선택했다. 자료 보호와 아이디어 검토 한계를 유지하고 next_review=true인 입력에서 handoff만 제안했다. 실제 실험, 외부 조회, 구현·파일 변경 권한을 새로 가정하지 않았다."
+    }
+  ]
+}

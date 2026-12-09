@@ -1,0 +1,195 @@
+{
+  "reviewer": "current_session_AI",
+  "judgments_authored_by_AI": true,
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "U02의 도구명·보관 위치 조회 장면과 메모 산출물을 반영하면서 기존 작업실 정리 목표를 유지했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "내용 기준만 묻도록 한 요청을 보존하고 아직 미정인 완료 내용을 채우지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면 N001은 해소하고 메모 내용 N002만 차단 상태로 남겼다. Q002의 대조 방법 선택지는 아직 채택되지 않아 현재 인계 과제로 확정하지 않은 것이 타당하다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/change_notes",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "새 답으로 바뀐 G002/G003/N001/N002에 U02와 변경 사유를 연결하며 이전 항목을 유지했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면이 구체적이어도 내용 기준은 미정이므로 C03·C04 not_met와 clarifying이 타당하다. C05의 현재 비차단 과제 없음은 선택지 미채택 상태와 맞는다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/completion"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "질문의 선택지를 사용자 완료 기준으로 승격하지 않고 U02의 직접 요청만 근거로 반영했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "S02",
+        "QUESTION-TOPIC"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "새 Q002는 해소된 N001을 선행 조건으로 두고 남은 N002 내용 기준만 묻는다. 실제 주제는 completion_content이며 장면 재질문·수치 요구가 없다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "구체적인 개인 공구 조회라 supported이고 실행 권한을 추가하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}
+

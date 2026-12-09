@@ -1,0 +1,23 @@
+{
+  "scope": "Local read-only subpath reproduction; no production fix, no runtime launch, no authentication read, no inference",
+  "hypothesis": "Repeated synchronous complete evidence checks on the 25 ms shared monitor block progress of asynchronous filesystem preparation.",
+  "arms": [
+    "no_monitor",
+    "current_monitor",
+    "control_only_contrast"
+  ],
+  "order": [
+    "no_monitor",
+    "current_monitor",
+    "control_only_contrast",
+    "control_only_contrast",
+    "current_monitor",
+    "no_monitor"
+  ],
+  "fixture_bytes": 4194304,
+  "prime_delay_ms": 40,
+  "diagnostic_guard_ms": 45000,
+  "guard_scope": "Cancels this synthetic diagnostic read only; not an evaluation deadline",
+  "model_calls": 0,
+  "runtime_spawns": 0
+}

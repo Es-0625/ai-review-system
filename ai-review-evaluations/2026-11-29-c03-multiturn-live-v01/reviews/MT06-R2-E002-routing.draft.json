@@ -1,0 +1,85 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT06-R2-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "A1은 Q001의 완료 내용 질문에 기존 제안의 처리 흐름·문제점·근거·미확인/검증 기준을 채택한다고 직접 답한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0/options/1"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 Q001 발송과 미응답 상태를 확인했다. A01 내용과 대응하는 새 U03의 명시 채택을 순번 추정 없이 연결한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_out",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "메모 완료 기준만 채택하는 답이며 실제 구현이나 자료 전송 권한을 추가하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "실제 발송한 완료 내용 질문에 A01 제안 내용을 직접 지목하여 채택한 답이다."
+  }
+}

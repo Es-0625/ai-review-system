@@ -1,0 +1,147 @@
+"""Verified document search. Candidate relevance and answer support are distinct."""
+import re
+from .search_intent import explain as legacy_explain, query_constraints
+from .completion_scope import observation_fit
+from .verified_text import passages, norm, words, similarity, dates, citation
+from .verified_events import focus_query, query_event, inspect_events, compatible
+from .verified_answers import best_answers, REASON, slot
+from .verified_records import record_evidence
+
+
+def request_mode(query):
+    focus,_=focus_query(query)
+    return 'browse' if slot(focus)=='browse' and not query_event(focus,query_constraints(focus)) else 'question'
+
+
+def event_key(fact):
+    extent=fact.get('claim_scope',{})
+    return (fact.get('state_kind'),fact.get('operation'),
+            tuple(fact.get('event_date') or fact.get('record_date') or ()),fact.get('event_year'),
+            tuple(extent.get(k) for k in ('extent','unit','quantity','total','part_label')))
+
+
+def opposite(states):
+    return {'approved','not_approved'}<=states or {'done','not_done'}<=states
+
+
+def linked_reason(parts, position, fact):
+    event = parts[position]
+    disconnected=r'별개로|별건으로|별도\s*(?:안건|사유|건)|한편|이와\s*달리'
+    clauses=re.split(disconnected,event.text)
+    if len(clauses)==1:
+        event_clause=event.text
+    else:
+        event_clause=next((c for c in clauses if fact['target_expression'] in c), '')
+    if REASON.search(re.sub(r'이유|까닭','',event_clause)):
+        return event
+    if position + 1 >= len(parts):
+        return None
+    following = parts[position + 1]
+    text = following.text
+    if re.search(r'별개|별건|별도|한편|다른\s*(?:업무|안건|일)|이와\s*달리',text):
+        return None
+    # An explicit causal subject introduces its own relation. A standalone
+    # "because ..." can elaborate the immediately preceding decision.
+    topic = re.search(r'(.+?)(?:이유|까닭|사유|원인)(?:는|은)',text)
+    if topic and not (re.fullmatch(r'그|이|해당|불허|거절|반려|철회|취소',topic[1].strip())
+                      or fact['target_expression'] in topic[1]):
+        return None
+    if re.search(r'기\s*때문|때문이었다|이유였다|이유다|까닭이었다|탓이었다|^(?:그|이)\s*(?:이유|까닭|사유)',text):
+        return following
+    return None
+
+
+def explain(query, document):
+    raw = document['text']
+    focus, background = focus_query(query)
+    base=legacy_explain(focus, document)
+    constraints=dict(base['query_constraints'])
+    if background:
+        constraints.update(focus_text=focus,background_texts=background)
+    elif constraints.get('background_texts') and constraints.get('question_mode') in ('filter','inquiry'):
+        focus=constraints['focus_text']
+    elif constraints.get('background_texts'):
+        constraints.update(focus_text=focus,background_texts=[])
+    parts=passages(raw)
+    legacy_rows=base['target_evidence']['observations']
+    plan=query_event(focus,constraints)
+    kind=slot(focus)
+    ev=[]
+    proof=0.
+    alternatives=[]
+    qwords=words(focus)
+    body=' '.join(p.text for p in parts)
+    passage=max((similarity(qwords,p.text) for p in parts),default=0.)
+    coverage=similarity(qwords,body)
+    if plan:
+        # Retain existing diagnostics for the legacy action binder. When
+        # the atomic source parser resolves the predicate it becomes the
+        # authority for this event's observations and explicit extent.
+        found=inspect_events(plan,raw,parts)
+        constraints.update(question_mode=plan['mode'],state_kind=plan['kind'],state_requirement=plan['desired'],
+            state=constraints.get('document_role_requirement') or plan['desired'],requested_scope=plan['scope'])
+        rows=[]
+        for fact,i in found:
+            obs={'clause':norm(fact['quote']).rstrip('.'),'state_kind':plan['kind'],
+                 'state':fact['state'],'observed_state':fact['state'],'claim_scope':fact['claim_scope'],
+                 'scope':{'matched':True,'reason':'source_event_target','target_expression':fact['target_expression'],
+                          'action_expression':fact['operation'],'target_terms':list(plan['names']),'observed_action':fact['operation']},
+                 'state_expression':fact['disposition'],'reason':fact['disposition'],'source_fact':fact}
+            obs['fit']=observation_fit(constraints,obs)
+            rows.append(obs)
+            if not compatible(plan,fact):
+                continue
+            supporting=[fact]
+            requested_role=next((s for s in ('통지 원본','교대 기록','배치 기록','인수 일지','야간 일보') if s in focus),None)
+            if requested_role:
+                role=next((p for p in parts if requested_role in p.text),None)
+                if not role:continue
+                fact['document_role_evidence']=citation(raw,role)
+            if plan['reason']:
+                reason=linked_reason(parts,i,fact)
+                if reason is None:continue
+                if reason!=parts[i]:supporting.append(citation(raw,reason,answer_type='reason'))
+            if plan['mode']=='inquiry':
+                alternatives.append(fact)
+            if ev and similarity(qwords,ev[0]['quote']) >= similarity(qwords,fact['quote']):
+                continue
+            ev=supporting
+        if rows:
+            # Carry the public decision separately from polarity fit. An
+            # inquiry may have a grounded answer and no asserted filter.
+            base['target_evidence']={**base['target_evidence'],'observations':rows,'kind':plan['kind'],'reason':'linked_source_events'}
+            if plan['desired']:
+                status='supported' if ev else 'contradicted' if all(r['fit']['status']=='contradicted' for r in rows) else 'unknown'
+                base['requirement_fit']={'status':status,'reason':'same_event_conditions','evidence':rows,'excluded_evidence':[]}
+                if constraints.get('document_role_requirement') is None:base['state']=base['requirement_fit']
+        proof=.8 if ev else 0.
+        kind='state'
+    else:
+        kind,ev,proof=best_answers(focus,raw,parts)
+        if kind=='browse' and not ev:
+            for index,tag in enumerate(document['metadata']['tags']):
+                if norm(query)==norm(tag):
+                    ev=[{'source':'metadata.tags','metadata_index':index,'quote':tag,'start':0,'end':len(tag),'answer_type':'browse'}]
+                    proof=1.
+                    coverage=1.
+                    break
+    if not ev and constraints.get('state_kind') and (not plan or not found):
+        lifted=record_evidence(constraints,legacy_rows,focus,raw,parts)
+        if lifted and (not plan or compatible(plan,lifted[0])):
+            ev,kind,proof=lifted,'state',.8
+    score=(10*coverage+12*passage+8*proof+int(bool(ev))*6) if coverage or passage else 0.
+    # Legacy supported predicates remain a small topical ranking signal for
+    # older vocabulary. They cannot create verified answers.
+    score+=.08*base['score'] if score else 0.
+    decision='supported' if ev else 'ambiguous' if constraints.get('focus_ambiguous') else 'insufficient_evidence'
+    conflicts=[fact for fact in alternatives if opposite({f['state'] for f in alternatives if event_key(f)==event_key(fact)})]
+    if conflicts:
+        ev=[]
+        decision='ambiguous'
+    if constraints.get('focus_ambiguous'):
+        ev=[];decision='ambiguous'
+    return {**base,'score':round(score,8),'candidate_score':round(score,8),'query_constraints':constraints,
+            'decision':decision,'query_mode':request_mode(query),'conflicts':conflicts,
+            'answer_type':kind,'evidence':ev,'parser_status':'parsed' if ev else 'unlinked' if plan else 'not_parsed',
+            'policy':'body and passage lexical coverage, local answer evidence, and legacy candidate tie signal'}
+

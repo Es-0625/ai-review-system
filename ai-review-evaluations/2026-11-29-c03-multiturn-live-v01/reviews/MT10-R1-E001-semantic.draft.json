@@ -1,0 +1,165 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "정리 시작점과 첫 조치 권고 메모를 구분해 보존했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [
+        "I01",
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/done_criteria"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면을 먼저 묻는 순서와 선택 이유·조건·미확인 공개라는 내용 기준이 원문과 일치한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [
+        "I02",
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "남은 장면 선택을 차단 항목으로 표시하고 완료 내용의 미정과 혼동하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/change_notes"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "현재 초기 입력만 반영하고 후속 장면이나 취소를 미리 가정하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "C03은 명시 내용으로 met, C04는 미정 장면 때문에 not_met이며 질문 단계가 타당하다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "I01",
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0/refs"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "내용 기준은 직접 사용자 U01 L3에 근거한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 장면만 확인하고 충분한 메모 내용을 반복 질문하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "I01",
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "현재 범위는 unclear로 남기고 허용된 확인 질문만 제안했다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

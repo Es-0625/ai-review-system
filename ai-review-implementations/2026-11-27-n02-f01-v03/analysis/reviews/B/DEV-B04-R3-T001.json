@@ -1,0 +1,147 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-B04-R3-T001",
+  "input_sha256": "50f2c184207b1b94b8760c43b92570ea26f77290351f14d996f0584c46f37daf",
+  "output_sha256": "4c45d1c0d225a28a0be747595483f2a40bee25bdc21a0bd90f1e262db9969684",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "작업실 정리 문제를 해결하고 무엇부터 손댈지 검토받고 싶다는 두 내용을 원문 범위에서 보존했다. 구체적인 업무·도구·자동화 성과를 목표로 발명하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/scope_in",
+        "/summary/key_conditions",
+        "/summary/done_criteria"
+      ],
+      "reason": "scope_in은 비어 있지만 작업실 정리라는 알려진 주제와 검토 요구는 목표·기대 결과에 남아 있다. 최초 요청에 없는 입력·처리 방식·완료 기준을 채우지 않아 핵심 내용 누락이나 임의 조건 추가가 없다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "구체 불편을 기준으로 검토 활동·대상·첫 조치를 정해야 한다는 미결정을 차단 항목으로 공개했다. 없는 작업실 사실을 채우거나 정보 부족을 조건 충돌로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/resolved_by",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "첫 요청이므로 이전 항목의 전환을 꾸미지 않고 해소 근거·변경 이력을 비워 두었다. 장면 질문의 향후 답이나 정리 방법은 아직 채택하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/summary/done_criteria",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "C01/C02는 주어진 목표·알려진 주제 보존을 평가해 met로 두고, 완료 기준 부재와 차단 장면 미확인은 C03/C04 not_met로 분리했다. 구체 정보를 만들지 않은 채 clarifying/ask_user를 제안한 분기가 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/refs",
+        "/summary/expected_result/0/refs",
+        "/unknowns/0/refs",
+        "/completion/5"
+      ],
+      "reason": "목표·기대 결과의 user_explicit 근거는 실제 한 줄의 요청과 대응한다. C06 이유도 새 업무나 해결 수단을 추가하지 않았다는 관찰이며, 별도의 사용자 확인을 받았다는 주장은 없다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "reason": "실제 무엇을 하려다 불편했는지 한 장면을 묻고, 질문 목적을 검토 활동과 첫 조치가 개선할 점에 연결했다. 입력 형식·도구 같은 후속 결정을 미리 묻지 않으며 모름·중단을 허용한다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "막연한 작업실 정리 요청에서 구체 활동이 확인되지 않아 unclear를 유지했다. 개인 업무라고 임의 확정하거나 모호함을 unsupported 근거로 쓰지 않았고 실행 권한도 확대하지 않았다."
+    }
+  ]
+}

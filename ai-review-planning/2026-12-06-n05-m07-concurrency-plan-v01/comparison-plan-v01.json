@@ -1,0 +1,225 @@
+{
+  "schema_version": "M07-CONCURRENCY-COMPARISON-PLAN-0.1",
+  "status": "planned_not_implemented",
+  "client_date": "2026-12-06",
+  "authority": false,
+  "product_test_proof": false,
+  "model_evaluation_authority": false,
+  "priorities": [
+    "consistency",
+    "accuracy",
+    "cost_management"
+  ],
+  "issue": "FULL-CHILD-EXIT-01",
+  "hypothesis": "Scheduling the same selected peer test files concurrently may affect the target test-file exit or cleanup observation. Historical causality remains unknown.",
+  "files": [
+    {
+      "id": "monitor",
+      "role": "target",
+      "relative_path": "inputs/00-target/candidate/test/m07-latency-monitor.test.mjs",
+      "source_path": "trace/candidate/test/m07-latency-monitor.test.mjs",
+      "original_argv_index_1based": 34,
+      "expected_individual_count": 26,
+      "expected_names": [
+        "latency real worker checks current complete code and plan at every fresh gate",
+        "latency pause stays responsive and latched during slow worker",
+        "latency pause stays responsive and latched during stuck worker",
+        "latency cancel stays responsive and latched during slow worker",
+        "latency cancel stays responsive and latched during stuck worker",
+        "latency change stays responsive and latched during slow worker",
+        "latency change stays responsive and latched during stuck worker",
+        "latency revoked stays responsive and latched during slow worker",
+        "latency revoked stays responsive and latched during stuck worker",
+        "latency missing stays responsive and latched during slow worker",
+        "latency missing stays responsive and latched during stuck worker",
+        "latency malformed stays responsive and latched during slow worker",
+        "latency malformed stays responsive and latched during stuck worker",
+        "latency permission stays responsive and latched during slow worker",
+        "latency permission stays responsive and latched during stuck worker",
+        "latency worker stale result cannot authorize",
+        "latency worker mixed result cannot authorize",
+        "latency worker malformed result cannot authorize",
+        "latency worker infinite_timing result cannot authorize",
+        "latency worker throw result cannot authorize",
+        "latency worker exit result cannot authorize",
+        "latency worker messageerror result cannot authorize",
+        "latency required gates have bounded pending work and dispose detaches stuck verification",
+        "latency direct request mutation is refused before heavy result adoption",
+        "latency known failed outranks later unavailable cleanup and cancellation",
+        "latency late actual worker success is recorded rejected after halt"
+      ]
+    },
+    {
+      "id": "integration",
+      "role": "peer",
+      "relative_path": "inputs/10-peers/candidate/test/m07-latency-integration.test.mjs",
+      "source_path": "candidate/test/m07-latency-integration.test.mjs",
+      "original_argv_index_1based": 31,
+      "expected_individual_count": 5,
+      "expected_names": [
+        "latency integrated pipeline runs explicit three batches of six and rechecks every predecessor",
+        "latency integrated invalid first slot stops remaining and forbids replay",
+        "latency integrated unknown first slot stops remaining and forbids replay",
+        "latency integrated preparation change prevents dispatch and late raw change blocks adoption",
+        "latency exported runner refuses local request as live authority before runtime"
+      ]
+    },
+    {
+      "id": "integrity",
+      "role": "peer",
+      "relative_path": "inputs/10-peers/candidate/test/m07-latency-integrity.test.mjs",
+      "source_path": "candidate/test/m07-latency-integrity.test.mjs",
+      "original_argv_index_1based": 32,
+      "expected_individual_count": 7,
+      "expected_names": [
+        "latency real worker retains code guard over isolated bytes during active transport",
+        "latency real worker retains plan guard over isolated bytes during active transport",
+        "latency real worker retains request guard over isolated bytes during active transport",
+        "latency real worker retains permission guard over isolated bytes during active transport",
+        "latency real worker retains local_proof guard over isolated bytes during active transport",
+        "latency real worker retains environment guard over isolated bytes during active transport",
+        "latency real worker retains environment_missing guard over isolated bytes during active transport"
+      ]
+    },
+    {
+      "id": "storage",
+      "role": "peer",
+      "relative_path": "inputs/10-peers/candidate/test/m07-latency-storage.test.mjs",
+      "source_path": "candidate/test/m07-latency-storage.test.mjs",
+      "original_argv_index_1based": 37,
+      "expected_individual_count": 5,
+      "expected_names": [
+        "latency lock failure disposes created real worker and preserves zero new calls",
+        "latency preflight_storage failure disposes created real worker and preserves zero new calls",
+        "latency publication and fallback EIO cannot return an earlier passing artifact",
+        "latency known failed slot remains failed when lock cleanup is unavailable",
+        "latency successful batch followed by lock cleanup failure withdraws passing artifact"
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "cell_id": "C01-A1",
+      "arm": "A",
+      "file_concurrency": 1,
+      "status": "not_run"
+    },
+    {
+      "cell_id": "C02-B1",
+      "arm": "B",
+      "file_concurrency": 4,
+      "status": "not_run"
+    },
+    {
+      "cell_id": "C03-B2",
+      "arm": "B",
+      "file_concurrency": 4,
+      "status": "not_run"
+    },
+    {
+      "cell_id": "C04-A2",
+      "arm": "A",
+      "file_concurrency": 1,
+      "status": "not_run"
+    }
+  ],
+  "expected_counts": {
+    "cells_maximum": 4,
+    "unique_cases": 43,
+    "target_per_cell": 26,
+    "peer_per_cell": 17,
+    "terminal_observations_maximum": 172
+  },
+  "runner": {
+    "one_cli_parent_per_cell": true,
+    "explicit_file_count": 4,
+    "reporter": "tap",
+    "test_name_filter": null,
+    "file_selection_order": "ascending absolute paths; target first using inputs/00-target and inputs/10-peers",
+    "reuse_same_input_paths_across_cells": true,
+    "target_trace_same_in_both_arms": true,
+    "peer_source": "uninstrumented original",
+    "automatic_retries": 0,
+    "replacement_cells": 0,
+    "force_exit": false,
+    "wallclock_kill": false,
+    "new_timeout_ms": null,
+    "existing_case_timeout_and_cleanup_guard": "unchanged"
+  },
+  "exposure": {
+    "focus_names": [
+      "latency worker stale result cannot authorize",
+      "latency worker mixed result cannot authorize"
+    ],
+    "window_start": "body.start",
+    "window_end": "after-hook.end",
+    "cross_process_clock": "outer observer monotonic hrtime.bigint at parent-side file child spawn/exit, and target body/hook events on same host; local synthetic calibration required",
+    "A": "zero peer file lifetimes overlap either target window",
+    "B": "at least two of three peer file lifetimes fully span each target window",
+    "process_alive_is_resource_contention_proof": false,
+    "insufficient_exposure_action": "record_and_stop_later_cells_no_retry"
+  },
+  "continuation_all_required": [
+    "43 unique expected individual terminals passed",
+    "no failed file wrapper or abnormal file/runner exit",
+    "outer parent captured all four file child spawn and exit/close events",
+    "target trace audit complete under documented internal-log exception",
+    "focused exposure criterion satisfied",
+    "immutable inputs and helpers unchanged",
+    "no genuine probe/model/provider call",
+    "current cell closed with complete required records"
+  ],
+  "output_fields": {
+    "execution_outcome": [
+      "passed",
+      "failed",
+      "aborted",
+      "unknown",
+      "not_run"
+    ],
+    "evidence_status": [
+      "complete",
+      "partial",
+      "unavailable"
+    ],
+    "exposure": [
+      "serial_isolated",
+      "concurrent_overlap_valid",
+      "insufficient",
+      "unavailable"
+    ],
+    "can_continue": "boolean"
+  },
+  "non_interventions": [
+    "do not add sleeps or busy loops",
+    "do not change monitor cleanup or existing timeouts",
+    "do not resume failed or incomplete cell id",
+    "do not widen to full 95 files",
+    "do not reclassify a Worker exit=1 as test-file failure"
+  ],
+  "protection": {
+    "R3_B_explicit_future_comparison": "undetermined",
+    "R3_B_transformation": "preparation_only",
+    "identity": "open_nonblocking_no_merge_no_delete",
+    "actual_execution": "not_run_unverified",
+    "approval_expanded": false,
+    "expectation_totals": {
+      "existing": 99,
+      "excluded": 81,
+      "other": 24,
+      "decisions": 204,
+      "other_groups": 21,
+      "explicit_future_groups": 0
+    },
+    "M1_complete": false,
+    "next_actual_evaluation_ready": false
+  },
+  "this_turn": {
+    "implementation_files_changed": 0,
+    "product_tests_executed": 0,
+    "comparison_cells_executed": 0,
+    "actual_model_calls": 0,
+    "genuine_probe_calls": 0
+  },
+  "next_recommended_scope": "separate-folder comparison runner and observer implementation plus local synthetic selftests only; actual four-cell comparison is a later scope"
+}

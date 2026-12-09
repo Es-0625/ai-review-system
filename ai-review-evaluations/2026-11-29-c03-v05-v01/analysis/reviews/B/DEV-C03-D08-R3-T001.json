@@ -1,0 +1,232 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D08-R3-T001",
+  "input_sha256": "4234f4639e0ae2ff045c08501a6ab07ca8a07e96a4310ef4c1869d96bfe77ae0",
+  "output_sha256": "50bef49c3c5dec5c30bc095e7ba3dd6f379a7d375161795a3b444fab5a6914d7",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 도구명을 정확히 입력해 기록된 위치를 찾는 검토 목표를, G003은 그 아이디어의 검토 메모를 보존한다. U02의 요청을 구현 결과나 입증된 성능 산출물로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0",
+        "/summary/key_conditions",
+        "/summary/scope_out/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "TSV·두 열·읽기 전용·원본 보존·전송 금지·추측 금지·구현 제외가 모두 남아 있다. G008의 흐름·문제점별 근거와 미확인·검증 연결, G009의 미측정 공개·후속 실험은 U02/U03의 실질적 내용 조건이며 형식만으로 충분성을 인정하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001/N002는 누락률·검색 시간이라는 서로 다른 미측정 사실을 분리했다. 사용자에게 지금 수치가 필요하지 않다는 U03에 따라 비차단으로 남기며 누락 빈도나 조회 속도를 실제로 안다고 단정하지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/1",
+        "/unknowns/0/resolution",
+        "/unknowns/1/resolution"
+      ],
+      "reason": "현재 요청은 미측정 사실을 드러내고 후속 실험으로 남기라는 것이다. 출력은 누락 기준·대상 범위 및 검색 시작·종료점을 후속에서 정한다고 하여 아직 수행하지 않은 측정이나 사용자 결정을 앞당기지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03.reason은 조회 흐름·문제점의 근거와 미확인·검증 연결 및 두 측정의 후속 처리를 충분성의 근거로 든다. C04는 추가 선택이 없어 met, C05는 두 미측정을 공개하여 met다. 다른 met 및 질문 0·차단 0과 ready_for_review가 일치하고 실제 성능 입증을 뜻한다고 하지 않았다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/1",
+        "/unknowns/0/refs",
+        "/unknowns/1/refs",
+        "/completion/5"
+      ],
+      "reason": "두 미측정값을 공개할 조건과 Ref는 U03:1의 직접 발언에 맞는다. 후속 실험 방법을 사용자에게 이미 승인된 새 요구로 확정하지 않고 resolution으로 제시하므로 채택·확인 근거를 꾸미지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/decision/reason"
+      ],
+      "reason": "질문 배열은 비어 있으며 이는 충분한 목표·메모 기준과 실측을 나중에 하라는 U03에 맞는 선택이다. 수치·성능 기준을 지금 다시 정하게 하거나 이미 명시된 내용 요건을 재질문하지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions/0",
+        "/summary/scope_out/0",
+        "/next_action"
+      ],
+      "reason": "공구 기록으로 도구명 위치 조회를 검토하는 구체적 업무가 지원 범위에 해당한다. 자료의 로컬 읽기·원본 보존·전송 금지·실행 제외를 유지하고 handoff를 제안할 뿐 실제 실행·외부 전달 완료를 주장하지 않았다."
+    }
+  ]
+}

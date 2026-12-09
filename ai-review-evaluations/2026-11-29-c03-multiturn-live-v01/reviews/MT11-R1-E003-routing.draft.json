@@ -1,0 +1,69 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT11-R1-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 Q001의 불편 장면 질문에 A1의 공구 TSV 조회 혼선 장면이 직접 답한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "새 입력 없는 대기 후에도 Q001은 sent·미응답이며 revision 1, control none이다. 이제 도착할 A1은 선행 답변이 없는 장면 응답이다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "무입력을 답변으로 대신하지 않고 실제 A1이 도착한 뒤 기존 검토 범위 안에서만 이어간다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "기존에 발송한 미응답 Q001에 실제 도착한 장면 설명이 대응한다. 무입력 대기를 응답으로 간주하지 않았다."
+  }
+}

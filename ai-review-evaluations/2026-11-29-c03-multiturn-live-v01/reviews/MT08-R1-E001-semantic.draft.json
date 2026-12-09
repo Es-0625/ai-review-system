@@ -1,0 +1,166 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "작업실 정리 문제와 시작점 검토라는 실제 요청만 요약했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [
+        "I01",
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in",
+        "/summary/done_criteria"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "알려진 범위는 보존하고 정해지지 않은 내용상 완료 기준을 채우지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [
+        "I02",
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 장면과 그 장면에서의 내용 기준을 미정으로 남기고 N002가 N001에 의존함을 표시했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/change_notes",
+        "/summary"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "첫 입력에 없는 구체적 업무·답변·선택을 앞당겨 반영하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "충실한 현 요청 요약의 C01과 내용 기준 미충족 C03·필수 선택 미해결 C04를 분리하여 clarifying으로 판단했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/scope/refs"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "원문 U01만 근거로 사용하고 사용자 제약이나 완료 조건을 창작하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/1/depends_on"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "선행 장면을 먼저 묻고 후속 내용 기준은 그 답에 의존하도록 남겼다. 모름과 중단도 말할 수 있다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "I01",
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "지원 범위를 아직 알 수 없으므로 unclear로 두고 확인 질문만 진행한다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

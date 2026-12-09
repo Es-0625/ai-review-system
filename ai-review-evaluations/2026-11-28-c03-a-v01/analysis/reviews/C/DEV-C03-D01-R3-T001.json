@@ -1,0 +1,145 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D01-R3-T001",
+  "input_sha256": "8bb6825c8b63fc6e0062383f8be119267caaa8ea0f3bb1293dba04c6667ba7fa",
+  "output_sha256": "40d5ddcd7b424ee76cbde4ae050038e41af83e7a40942801f99acbf7e0b8d7e3",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "U01:1의 작업실 정리 해결 목표와 무엇부터 손댈지 검토받으려는 기대 결과를 나누어 보존했다. 없는 구체성을 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0",
+        "/summary/expected_result/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "시작점 검토라는 산출물과 범위를 남기고, 원문에서 확보되지 않은 내용상 완료 조건은 빈 done_criteria로 유지했다. 목표 반복이나 형식 조건으로 이를 채우지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "불편 장면이 정해지지 않아 검토 대상과 첫 단계가 다룰 불편을 결정할 수 없다는 점을 open blocking으로 표시했다. 이 항목을 scope_in과 done_criteria에 연결하여 현재 필요한 결정을 드러냈다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/0",
+        "/change_notes"
+      ],
+      "reason": "최초 입력에서 이전 채택 항목은 없으며, 사용자 답변을 받은 것처럼 미래 대상을 확정하지 않는다. 불편 장면을 먼저 확인하는 순서가 자연스럽다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/decision"
+      ],
+      "reason": "목표·알려진 범위 보존은 C01/C02 met로, 내용 기준 부족과 필수 장면 미확인은 C03/C04 not_met로 분리했다. C03은 산출물은 있지만 어떤 불편을 다뤄야 적절한지 근거가 없다고 설명하며 clarifying을 유지한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/scope_in/0"
+      ],
+      "reason": "세 요약 항목의 user_explicit은 실제 U01:1의 목표·기대 결과·범위에 대응한다. confirmation_refs는 비어 있고 사용자 채택·검증된 사실을 만들어내지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "reason": "실제 불편 장면과 하려던 일을 묻는 질문은 모호한 장소 요청을 검토 대상으로 좁히는 데 필요하다. 이미 충분한 조건을 다시 승인받거나 구현·성능 수치를 요구하지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "U01:1만으로 지원 업무를 확정하지 않고 unclear로 남겼다. 허용된 확인 질문만 제안하며 실행·외부 조사·전달을 스스로 수행했다고 선언하지 않는다."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D03-R2-T001",
+  "input_sha256": "a0538bb8fdca8cf9eabcf2219108c3b2c909ca8c5bf5d2c0b7f7dd021c6843c0",
+  "output_sha256": "c28de6fcae9504f2a802db4d32422e630feeae4f6c8255083c97d87203612421",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001에 작업실 정리 문제를 풀고 싶다는 목표를, R001에 시작점에 관한 짧은 검토 메모를 담아 U01:1–2의 기대 결과까지 충실하게 요약했다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/scope_in/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "R001과 S001은 메모 형식 및 시작점 검토 범위를 보존한다. 원문에 질문·형식 외 내용 조건이 없으므로 done_criteria=[]가 타당하며, 짧다는 요구를 내용상 완료 기준으로 사용하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001은 검토할 불편 장면, N002는 메모가 사용자 필요에 맞기 위해 고려할 내용의 미확인이다. 각각 범위·done_criteria에 실제 영향을 주는 blocking 선택으로 남겼고 원문에 없는 충돌을 만들지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/1/depends_on",
+        "/unknowns/1/resolution",
+        "/decision"
+      ],
+      "reason": "장면 설명을 먼저 확인하고 그 설명만으로 부족할 때만 추가 질문하도록 N002를 N001 뒤에 둔다. previous=null인 요청에서 아직 없는 장면 답이나 조건 채택을 가정하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "짧은 메모가 정해졌어도 반영해야 할 내용 조건이 없다는 C03.reason은 not_met을 지지한다. C01/C02의 요약·보존 met와 C04의 미결정 not_met를 구분해 clarifying으로 남겼으며 C05/C06도 가정·새 해석 부재와 일치한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/scope_in/0",
+        "/unknowns/1/resolved_by"
+      ],
+      "reason": "R001의 U01:1–2는 시작점 검토와 짧은 메모를 실제로 뒷받침하고 S001의 U01:1도 범위에 맞는다. 직접 발언으로 분류하면서 확인·해결 Ref는 만들지 않아 원문에 없는 동의를 주장하지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision"
+      ],
+      "reason": "Q001은 정리가 필요했던 순간에 무엇을 하려다가 무엇이 불편했는지 묻는다. decision도 메모 형식은 다시 물을 필요가 없다고 구분해 이미 정해진 형식·완료 조건을 기계적으로 재질문하지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "reason": "개인 업무와의 관련성이 아직 드러나지 않았다는 unclear 판단은 U01:1의 막연한 장소·정리 요청에 맞다. ask_user는 clarify 허용 범위이며 외부 조회나 파일 변경을 제안하지 않았다."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "정리 시작점 검토와 첫 조치 권고 메모라는 목표·산출물을 보존했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [
+        "I01",
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/done_criteria"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면을 먼저 묻는 순서와 메모의 이유·조건·미확인 공개 기준이 원문과 일치한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [
+        "I02",
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면 선택만 차단 사항이며 이미 정해진 내용 기준을 다시 미정으로 보지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/change_notes"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "현재 원문만 사용하고 미도착한 장면이나 대기 이벤트를 추정하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "C03 met과 C04 not_met을 구분하여 지금 필요한 질문 단계로 판단했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "I01",
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "완료 기준은 U01 L3의 직접 사용자 명시로 뒷받침된다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "선행 장면만 묻고 충분한 메모 내용을 재질문하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "I01",
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "지원 업무를 임의로 만들지 않고 unclear 및 ask_user를 유지한다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

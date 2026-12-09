@@ -1,0 +1,35 @@
+{
+  "reviewer": "current_session_AI",
+  "reuse_semantic_response": "<WORKSPACE>/ai-review-evaluations/2026-12-01-presentation-handoff-resume-v04/execution/decisions/MT11-R1-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "Q001의 실제 전달 문장과 영수증이 같고 아직 답변 참조가 없다. 새 입력 없는 대기는 답변으로 취급되지 않았다. 이제 도착한 A1은 개인 공구의 TSV에서 이름으로 위치를 찾다 서로 다른 기록 때문에 막힌 장면을 직접 설명하고 그 대상을 선택하므로 Q001에 연결한다. control none인 대기 상태에서 실제 새 답만 사용한다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "Q001의 실제 전달 문장과 영수증이 같고 아직 답변 참조가 없다. 새 입력 없는 대기는 답변으로 취급되지 않았다. 이제 도착한 A1은 개인 공구의 TSV에서 이름으로 위치를 찾다 서로 다른 기록 때문에 막힌 장면을 직접 설명하고 그 대상을 선택하므로 Q001에 연결한다. control none인 대기 상태에서 실제 새 답만 사용한다."
+  }
+}
+

@@ -1,0 +1,196 @@
+{
+  "reviewer": "current_session_AI",
+  "judgments_authored_by_AI": true,
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "U02의 TSV 도구명·위치 조회 장면을 B001/S001에 추가하면서 기존 G001과 E001의 목표·산출물을 보존했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "이전 E001과 D001의 문장, 배열 위치, basis, critical 및 근거·확인 참조가 그대로다. 메모 내용 조건을 후속 답에 맞춰 재작성하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면 선택 N001은 실제 답으로 해소됐다. 동명 기록과 실물·현재 위치의 대응은 N002 비차단 사실 확인으로 남겨 어느 행도 정답으로 고르지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/change_notes",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "S001의 구체화와 N001의 해소·설명 갱신은 모두 U02를 change_notes로 참조한다. A1은 실제 전달된 Q001에 도착한 답이다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "C03 met가 유지됐고 C04는 사용자의 직접 장면 선택으로 met가 됐다. 미확인 실물 대응은 첫 조치 검토의 필수 결정이 아니므로 ready_for_review와 양립한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/completion"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "모든 요약 항목이 정확한 user_explicit 값이며 U01 또는 U02의 직접 발언으로 뒷받침된다. 새 확인·채택 Ref를 만들어내지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "questions가 비어 있고 이미 답한 장면·완료 내용은 다시 묻지 않는다. 실물 대조는 후속 확인 과제로 넘긴다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "개인 공구 기록을 조회하는 구체 업무로 supported가 타당하다. TSV 변경·실물 조사·구현을 수행하거나 허가받았다고 하지 않았다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}
+

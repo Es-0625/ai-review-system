@@ -1,0 +1,32 @@
+import {readFile,writeFile,readdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {isDeepStrictEqual} from 'node:util';
+import {validateModelOutput} from '../candidate/src/contract.mjs';
+import {compareCheckpoint} from '../evaluation/expectations.mjs';
+import {verifyFreeze} from '../evaluation/replay.mjs';
+import {sha256} from '../candidate/src/artifacts.mjs';
+const root=fileURLToPath(new URL('..',import.meta.url));
+const read=async rel=>JSON.parse(await readFile(path.join(root,rel),'utf8'));
+const plan=await read('data/replay-plan.json');
+const sealed=JSON.parse((await readFile(path.join(root,'records/seal-attempt-02/stdout.txt'),'utf8')).trim());
+await verifyFreeze(root,path.join(root,'records/execution-freeze.json'),sealed.freeze_sha256);
+const rows=[];
+for(const slot of plan.schedule){
+  const folder=`execution/${slot.replay_id}`;
+  const inputBytes=await readFile(path.join(root,folder,'input.raw.json'));
+  const outputBytes=await readFile(path.join(root,folder,'output.raw.json'));
+  const result=await read(`${folder}/result.json`);
+  const runtime=await read(`${folder}/runtime.json`);
+  const privateData=await read(slot.private_ref);
+  const report=validateModelOutput({inputBytes,outputBytes,runtimeSnapshot:runtime,state:privateData.state});
+  const comparison=compareCheckpoint({checkpoint:privateData.checkpoint,output:JSON.parse(outputBytes.toString('utf8'))});
+  const transportBytes=await readFile(path.join(root,folder,'transport/output.raw.json'));
+  const row={replay_id:slot.replay_id,input_sha256:sha256(inputBytes),output_sha256:sha256(outputBytes),automatic_matches:isDeepStrictEqual(report,result.automatic_report),expectation_matches:isDeepStrictEqual(comparison,result.expectation_report),input_matches_plan:sha256(inputBytes)===slot.input_sha256,output_matches_transport:outputBytes.equals(transportBytes),working_directory_empty:(await readdir(runtime.working_directory)).length===0,automatic_status:report.automatic.status,expectation_status:comparison.status};
+  row.status=['automatic_matches','expectation_matches','input_matches_plan','output_matches_transport','working_directory_empty'].every(key=>row[key])?'passed':'failed';
+  rows.push(row);
+}
+const audit={date:'2026-11-28',timezone:'Asia/Seoul',kind:'read_only_output_validation_recheck',status:rows.length===36&&rows.every(row=>row.status==='passed')?'passed':'failed',scope:'Local recomputation of preserved outputs, not a model rerun or semantic assessment',actual_model_calls:0,freeze_sha256:sealed.freeze_sha256,rows};
+await writeFile(path.join(root,'records/output-validation-recheck.json'),JSON.stringify(audit,null,2)+'\n',{flag:'wx'});
+process.stdout.write(JSON.stringify({status:audit.status,rows:rows.length,automatic_passed:rows.filter(r=>r.automatic_status==='passed').length,expectation_passed:rows.filter(r=>r.expectation_status==='passed').length,expectation_failed:rows.filter(r=>r.expectation_status==='failed').length,errors:rows.filter(r=>r.status!=='passed'),actual_model_calls:0})+'\n');
+if(audit.status!=='passed')process.exitCode=1;

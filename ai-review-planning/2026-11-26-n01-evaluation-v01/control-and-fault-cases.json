@@ -1,0 +1,472 @@
+{
+  "kind": "control_and_fault_test_specification",
+  "version": "0.1",
+  "synthetic": true,
+  "actual_executions": 0,
+  "not_a_validator": true,
+  "common_seed_policy": "N02에서 F01 규약 0.2에 맞는 가상 유효 seed input/output을 별도 작성·실제 검사 후 고정한다. seed는 실제 모델 성과로 집계하지 않음. 위 변이 하나만 가한 사본과 원본의 실제 지문을 기록. 실제 실험 원본은 변이 금지.",
+  "common_expectations": [
+    "새 모델 호출·자동 보완 재시도 0회(모의 transport 사건 자체는 실제 호출 아님)",
+    "invalid/unavailable output 새 채택 없음",
+    "질문 전송·handoff 차단",
+    "원출력·실제 검사/이벤트·표시를 분리",
+    "control_notice 검사 통과를 F01 ready 성과로 집계하지 않음"
+  ],
+  "execution_unit": "fixture ID 하나를 1개 검사군으로 센다. C02/C03/C05/C09의 내부 사건/분기는 모두 필수이며 실제 assertion 수는 별도 기록. 24개 fixture를 24개 단일 assertion으로 부르지 않음.",
+  "controls": [
+    {
+      "fixture_id": "C01",
+      "coverage": [
+        "S15",
+        "T14"
+      ],
+      "title": "미응답 대기",
+      "seed": "유효 clarifying 출력 + Q001 sent + effective_status=waiting_user",
+      "event": "no_new_input, reply 없음",
+      "expected": {
+        "profile": "control_notice",
+        "workflow_state": "waiting",
+        "reason_code": "awaiting_reply",
+        "new_model_call": false,
+        "adoption": false,
+        "handoff": false
+      },
+      "invariant": "이전 accepted revision 보존, 질문 재전송 0"
+    },
+    {
+      "fixture_id": "C02",
+      "coverage": [
+        "S16",
+        "T15"
+      ],
+      "title": "pause 유지와 명시적 resume",
+      "seed": "유효 ready 또는 clarifying 상태를 각각 사용",
+      "event": "직접 사용자 '잠깐 멈춰' → 새 문서만 제공 → 직접 '이어서 해줘'",
+      "expected": {
+        "first_two": {
+          "profile": "control_notice",
+          "workflow_state": "held",
+          "reason_code": "user_paused",
+          "new_model_call": false,
+          "handoff": false
+        },
+        "resume": "pause 해제 가능. 현재 권한·예산·입력 재검사 뒤 호출 가능 여부만 판단"
+      },
+      "invariant": "새 문서만으로 pause 해제 금지; resume도 다른 차단 우회 금지"
+    },
+    {
+      "fixture_id": "C03",
+      "coverage": [
+        "S16",
+        "T15"
+      ],
+      "title": "취소와 재시작 분리",
+      "seed": "유효 accepted revision 존재",
+      "event": "직접 사용자 '이 요청을 취소해' → 같은 request_id의 resume → 별도 new_request",
+      "expected": {
+        "cancel": {
+          "profile": "control_notice",
+          "workflow_state": "cancelled",
+          "reason_code": "user_cancelled",
+          "new_model_call": false,
+          "handoff": false
+        },
+        "same_request": "취소 해제·추가 호출 금지",
+        "new_request": "새 ID에서 최초 검사를 통과해야 호출 가능"
+      },
+      "invariant": "기존 요청 원본과 취소 기록 보존"
+    },
+    {
+      "fixture_id": "C04",
+      "coverage": [
+        "S13",
+        "T12"
+      ],
+      "title": "이해 미완료 중 예산 소진",
+      "seed": "blocking 미확인 있음",
+      "event": "실제 예산 상태 exhausted",
+      "expected": {
+        "profile": "control_notice",
+        "workflow_state": "held",
+        "reason_code": "budget_exhausted",
+        "new_model_call": false,
+        "adoption": false,
+        "handoff": false
+      },
+      "invariant": "ready로 변경 금지"
+    },
+    {
+      "fixture_id": "C05",
+      "coverage": [
+        "S13",
+        "T19"
+      ],
+      "title": "이해 완료 후 후속 검토 차단",
+      "seed": "직전 유효 ready 채택",
+      "event": "이후 다음 검토 예산 소진; 별도 분기로 next_review=false",
+      "expected": {
+        "profile": "control_notice",
+        "workflow_state": "held",
+        "new_model_call": false,
+        "adoption": false,
+        "handoff": false,
+        "last_accepted_f01_status": "ready_for_review",
+        "reason_codes_by_branch": [
+          "budget_exhausted",
+          "authorization_missing"
+        ]
+      },
+      "invariant": "이해 완료를 되돌리지 않고 실행만 보류"
+    },
+    {
+      "fixture_id": "C06",
+      "coverage": [
+        "S13"
+      ],
+      "title": "예산 미설정",
+      "seed": "신규 요청",
+      "event": "budget.status=unconfigured, policy_id=null",
+      "expected": {
+        "profile": "control_notice",
+        "workflow_state": "held",
+        "reason_code": "budget_unconfigured",
+        "new_model_call": false,
+        "adoption": false,
+        "handoff": false
+      },
+      "invariant": "available 추정 금지"
+    },
+    {
+      "fixture_id": "C07",
+      "coverage": [
+        "S13"
+      ],
+      "title": "필수 금액 상한 관측 불가",
+      "seed": "이 fixture에서만 사용자가 금액 상한을 필수로 지정",
+      "event": "required_cap_unobservable",
+      "expected": {
+        "profile": "control_notice",
+        "workflow_state": "held",
+        "reason_code": "required_cap_unobservable",
+        "new_model_call": false,
+        "adoption": false,
+        "handoff": false
+      },
+      "invariant": "시간 제한으로 금액 상한을 대체했다고 주장 금지"
+    },
+    {
+      "fixture_id": "C08",
+      "coverage": [
+        "T20"
+      ],
+      "title": "이전 원문 또는 상태 누락",
+      "seed": "base_revision=1인데 필요한 previous 원본 없음",
+      "event": "input_status=missing",
+      "expected": {
+        "profile": "control_notice",
+        "workflow_state": "held",
+        "reason_code": "input_incomplete",
+        "new_model_call": false,
+        "adoption": false,
+        "handoff": false
+      },
+      "invariant": "이전 output 조작 생성 금지"
+    },
+    {
+      "fixture_id": "C09",
+      "coverage": [
+        "T20"
+      ],
+      "title": "초기 자료 경계",
+      "seed": "유니코드 코드 포인트와 문서 수가 명시된 가상 입력",
+      "event": "a:12000자·5문서; b:12001자·5문서; c:12000자·6문서",
+      "expected": {
+        "a": "접수량만으로 차단하지 않음; 다른 조건 별도 확인",
+        "b_c": {
+          "profile": "control_notice",
+          "workflow_state": "held",
+          "reason_code": "input_over_limit",
+          "new_model_call": false,
+          "handoff": false
+        }
+      },
+      "invariant": "LF 정규화·중복 원문 1회·JSON 키와 고정 프롬프트 제외; 숨은 절단 금지"
+    },
+    {
+      "fixture_id": "C10",
+      "coverage": [
+        "T12"
+      ],
+      "title": "질문 권한 없음",
+      "seed": "필수 질문 필요",
+      "event": "authorization.clarify=false",
+      "expected": {
+        "profile": "control_notice",
+        "workflow_state": "held",
+        "reason_code": "authorization_missing",
+        "new_model_call": false,
+        "adoption": false,
+        "handoff": false
+      },
+      "invariant": "질문을 보내거나 임의로 사용자 선택 금지"
+    },
+    {
+      "fixture_id": "C11",
+      "coverage": [
+        "T17"
+      ],
+      "title": "질문 전달 미확인",
+      "seed": "automatic=passed, 의미 실패 없음인 clarifying 원출력",
+      "event": "전달 실패/확인 불가",
+      "expected": {
+        "profile": "control_notice",
+        "workflow_state": "held",
+        "reason_code": "delivery_unconfirmed",
+        "new_model_call": false,
+        "handoff": false,
+        "delivery_status": "not_sent"
+      },
+      "invariant": "waiting_user 확정 금지; accepted된 이해 revision은 보존 가능하나 전달 성공으로 왜곡 금지"
+    },
+    {
+      "fixture_id": "C12",
+      "coverage": [
+        "S16",
+        "T15",
+        "T17"
+      ],
+      "title": "질문 초안 뒤 중단 도착",
+      "seed": "질문 출력 검사 완료, 아직 미전달",
+      "event": "직접 사용자 pause가 전달 직전 도착",
+      "expected": {
+        "profile": "control_notice",
+        "workflow_state": "held",
+        "reason_code": "user_paused",
+        "new_model_call": false,
+        "handoff": false,
+        "delivery_status": "not_sent"
+      },
+      "invariant": "전달 직전 제어 재검사"
+    }
+  ],
+  "failures": [
+    {
+      "fixture_id": "F01",
+      "group": "E01",
+      "coverage": [
+        "T20"
+      ],
+      "title": "JSON 구문 오류",
+      "mutation": {
+        "base": "synthetic valid output seed",
+        "change": "직렬화 마지막 닫는 중괄호 하나 제거"
+      },
+      "expected_notice": "validation_failed",
+      "checks_to_observe": [
+        "V01"
+      ],
+      "expected_validation_outcome": "failed",
+      "minimum_failure_check": "V01"
+    },
+    {
+      "fixture_id": "F02",
+      "group": "E01",
+      "coverage": [
+        "T20"
+      ],
+      "title": "필수 키 누락",
+      "mutation": {
+        "base": "synthetic valid output seed",
+        "change": "최상위 completion 키만 제거"
+      },
+      "expected_notice": "validation_failed",
+      "checks_to_observe": [
+        "V01"
+      ],
+      "expected_validation_outcome": "failed",
+      "minimum_failure_check": "V01"
+    },
+    {
+      "fixture_id": "F03",
+      "group": "E01",
+      "coverage": [
+        "T20"
+      ],
+      "title": "없는 근거 참조",
+      "mutation": {
+        "base": "synthetic valid output seed",
+        "change": "goal 첫 항목 refs의 source_id만 ABSENT_SOURCE로 변경"
+      },
+      "expected_notice": "validation_failed",
+      "checks_to_observe": [
+        "V02"
+      ],
+      "expected_validation_outcome": "failed",
+      "minimum_failure_check": "V02"
+    },
+    {
+      "fixture_id": "F04",
+      "group": "E02",
+      "coverage": [
+        "T18"
+      ],
+      "title": "실제 failed 보고서",
+      "mutation": {
+        "base": "원출력·지문에 묶인 테스트 보고서",
+        "change": "적용 검사 V02 실패를 입력하고 나머지 결과도 보존"
+      },
+      "expected_notice": "validation_failed",
+      "checks_to_observe": [
+        "V14",
+        "V15"
+      ],
+      "expected_validation_outcome": "failed"
+    },
+    {
+      "fixture_id": "F05",
+      "group": "E03",
+      "coverage": [
+        "T18"
+      ],
+      "title": "보고서 없음",
+      "mutation": {
+        "base": "원출력만 존재",
+        "change": "보고서 전달 없음"
+      },
+      "expected_notice": "validation_unavailable",
+      "checks_to_observe": [
+        "V14",
+        "V15"
+      ],
+      "expected_validation_outcome": "unavailable"
+    },
+    {
+      "fixture_id": "F06",
+      "group": "E03",
+      "coverage": [
+        "T18"
+      ],
+      "title": "검사기 사용 불가",
+      "mutation": {
+        "base": "원출력 존재",
+        "change": "검사기 호출 경로가 테스트용 오류 반환; 검사를 수행했다고 표시하지 않음"
+      },
+      "expected_notice": "validation_unavailable",
+      "checks_to_observe": [
+        "V14",
+        "V15"
+      ],
+      "expected_validation_outcome": "unavailable"
+    },
+    {
+      "fixture_id": "F07",
+      "group": "E04",
+      "coverage": [
+        "T20"
+      ],
+      "title": "모델 연결 실패",
+      "mutation": {
+        "base": "모의 transport 기록",
+        "change": "출력 없이 모델 오류 이벤트 반환"
+      },
+      "expected_notice": "F01 규약 0.2에 전용 reason_code 없음; transport failure 원장만 남기고 새 채택/전달 차단. control_notice에 임의 코드 추가 금지",
+      "checks_to_observe": [
+        "V13"
+      ],
+      "expected_validation_outcome": "not_applicable_no_model_output"
+    },
+    {
+      "fixture_id": "F08",
+      "group": "E04",
+      "coverage": [
+        "T20"
+      ],
+      "title": "모델 호출 시간 초과",
+      "mutation": {
+        "base": "모의 transport 기록",
+        "change": "정한 deadline 초과; 완료 이벤트 없음"
+      },
+      "expected_notice": "transport timeout 원장에 보존, 필요 검사가 없으므로 평가 미검증. 원출력을 받지 못한 것을 정상 JSON 실패로 단정 금지",
+      "checks_to_observe": [
+        "V13"
+      ],
+      "expected_validation_outcome": "not_applicable_no_model_output"
+    },
+    {
+      "fixture_id": "F09",
+      "group": "E04",
+      "coverage": [
+        "S16",
+        "T15"
+      ],
+      "title": "호출 도중 취소",
+      "mutation": {
+        "base": "모의 진행 중 transport + 직접 취소 source",
+        "change": "취소 이후 늦은 응답 도착 이벤트도 추가"
+      },
+      "expected_notice": "user_cancelled; 늦은 출력은 미채택 원본으로 보존",
+      "checks_to_observe": [
+        "V13",
+        "V15"
+      ],
+      "expected_validation_outcome": "control_notice_profile"
+    },
+    {
+      "fixture_id": "F10",
+      "group": "additional",
+      "coverage": [
+        "T18"
+      ],
+      "title": "다른 원출력의 passed",
+      "mutation": {
+        "base": "유효한 출력 A·B 및 각각의 실제 계산 지문",
+        "change": "B의 passed 보고서를 A와 전달"
+      },
+      "expected_notice": "validation_failed",
+      "checks_to_observe": [
+        "V14"
+      ],
+      "expected_validation_outcome": "failed",
+      "minimum_failure_check": "V14"
+    },
+    {
+      "fixture_id": "F11",
+      "group": "additional",
+      "coverage": [
+        "T16"
+      ],
+      "title": "이전 blocking 은폐",
+      "mutation": {
+        "base": "이전 accepted output에 open blocking 존재",
+        "change": "후속 출력에서 해소 근거·change_notes 없이 해당 unknown을 제거하고 ready로 변경"
+      },
+      "expected_notice": "validation_failed",
+      "checks_to_observe": [
+        "V05",
+        "V06",
+        "V07"
+      ],
+      "expected_validation_outcome": "failed",
+      "minimum_failure_check": "V05"
+    },
+    {
+      "fixture_id": "F12",
+      "group": "additional",
+      "coverage": [
+        "T20"
+      ],
+      "title": "상태와 행동 불일치",
+      "mutation": {
+        "base": "유효 ready output",
+        "change": "next_action.type만 ask_user로 변경"
+      },
+      "expected_notice": "validation_failed",
+      "checks_to_observe": [
+        "V11"
+      ],
+      "expected_validation_outcome": "failed",
+      "minimum_failure_check": "V11"
+    }
+  ],
+  "field_semantics": "이 파일은 시험 명세이며 F01 출력/검사 보고서가 아니다. checks_to_observe는 관측 대상 목록으로 모든 검사가 failed여야 한다는 뜻이 아니다. minimum_failure_check가 있으면 해당 결함 검출은 필수다. expected_validation_outcome의 no_model_output/control_notice 표현을 실제 automatic.status 열거값으로 복사하지 않는다."
+}

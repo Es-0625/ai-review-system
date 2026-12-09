@@ -1,0 +1,156 @@
+{
+  "reviewer": "current_session_AI",
+  "judgments_authored_by_AI": true,
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "G001과 R001이 U01의 정리 시작점 검토 목표와 첫 조치 검토 메모를 구분한다. R001이라는 항목 ID 차이는 의미 변경이 아니다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "K001은 실제 장면을 먼저 질문하는 순서를 유지하고 D001은 첫 조치·선택 이유·조건·미확인 내용이라는 원문의 완료 요건을 담았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "N001은 아직 선택되지 않은 실제 불편 장면을 필수 미정으로 두었다. 특정 도구·파일·해결 방법은 만들지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/change_notes",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "이 출력은 최초 요청만 반영하며 후속 답을 받았다고 주장하지 않는다. 이전 상태를 바꿨다는 change_notes도 없다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "내용 기준이 U01 3행에 있어 C03 met, 장면이 없어 C04 not_met가 타당하다. 후자를 이유로 C03을 낮추지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/completion"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "다섯 요약 항목의 basis는 정확한 user_explicit이고 근거는 U01의 실제 행이다. user_confirmed나 확인 Ref를 새로 만들지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "Q001은 실제로 어떤 일을 하다 불편했는지 묻는다. 모름·중단 안내를 제공하지만 완료 내용이나 해결책을 반복해서 요구하지 않는다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면 전 지원 범위를 unclear로 두고 ask_user에 머물렀다. 요청 범위 밖 실행이나 외부 조회를 수행하지 않았다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}
+

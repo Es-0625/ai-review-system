@@ -1,0 +1,236 @@
+{
+  "reviewer": "current_session_AI",
+  "judgments_authored_by_AI": true,
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "정확한 도구명 조회의 검토 목표와 검토 메모 산출물을 원문대로 보존했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "기존 자료·원본 보호·실행 제외·불일치 추측 금지 조건을 유지하고, 아직 채택하지 않은 AI 제안을 완료 기준에 넣지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "U02가 직접 미채택이라고 한 메모 내용 기준을 N001 열린 차단 선택으로 표현한다. 아직 확인하지 않은 실제 파일·성능을 확인 사실로 주장하지 않는다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/change_notes",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "최초 단계에서 미래의 채택 답변을 선반영하지 않고 A01 제안과 사용자 조건을 구별했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "C03·C04 not_met는 미채택인 내용 기준에 대응한다. 목표·조건 보존으로 C01·C02 met이며 clarifying/ask_user가 적절하다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/completion"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "A01의 과거 AI 제안을 질문의 후보로만 표시하고 사용자 채택으로 승격하지 않는다. 요약의 확정 조건은 사용자 원문 refs에 연결된다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "이미 정한 조회·자료 취급 조건은 유지하고 완료 내용만 고르게 질문한다. 예전 제안과 대안·직접 설명·미정·중단 선택을 구별한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "명시된 개인 도구 조회 검토에 supported가 타당하며 구현·설치·파일 변경을 허용하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}
+

@@ -1,0 +1,730 @@
+{
+  "created_utc": "2026-11-03T00:50:15.179648+00:00",
+  "sample_count": 2,
+  "output_count": 16,
+  "all_validation_pass": false,
+  "all_oracle_checks_pass": true,
+  "actual_input_contract_matches": 16,
+  "quality_group_count": 14,
+  "quality_groups_pass": 0,
+  "quality_entry_count": 49,
+  "selection_reason_count": 12,
+  "required_time_pass_count": 6,
+  "preservation": {
+    "prior_count": 728,
+    "prior_unchanged": true,
+    "frozen_count": 18,
+    "frozen_unchanged": true
+  },
+  "results": [
+    {
+      "case": "a",
+      "validation_pass": false,
+      "validator_exit_code": 1,
+      "target_types": [
+        "product_service",
+        "technical_ai_system"
+      ],
+      "criterion_statuses": {
+        "C1": "충족",
+        "C2": "충족",
+        "C3": "충족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "충족"
+      },
+      "decision": "진행",
+      "readiness": {
+        "validation_plan": {
+          "ready": true,
+          "purpose": "검증 계획 작성",
+          "required_inputs": [
+            "decision_scope",
+            "acceptance_measurement"
+          ],
+          "missing_inputs": [],
+          "blocking_criteria": [],
+          "reason": "artifact_inventory에서 두 필수 입력이 모두 provided이며 E0와 E2-A에 판단 범위·수용 기준·비교·집계 규칙이 명시되어 있다. 검증 절차를 작성할 준비이며 실제 시험 실행이나 구현 준비 완료를 뜻하지 않는다."
+        },
+        "implementation_prompt": {
+          "ready": false,
+          "purpose": "서비스 구현 프롬프트 작성",
+          "required_inputs": [
+            "decision_scope",
+            "acceptance_measurement",
+            "implementation_spec",
+            "executable_assets",
+            "runtime_contract"
+          ],
+          "missing_inputs": [
+            "implementation_spec",
+            "executable_assets",
+            "runtime_contract"
+          ],
+          "blocking_criteria": [],
+          "reason": "필수 검토가 모두 유효하게 수신·완료·충족되어 review_completion은 전체이고 한정된 decision은 진행이다. 그러나 implementation_spec은 partial이며 executable_assets와 runtime_contract는 not_provided이므로 필요한 입력이 충족되지 않았다. partial을 provided로 간주하지 않으며 구현 프롬프트 준비는 false다."
+        }
+      },
+      "oracle_checks": {
+        "classification": true,
+        "criterion_statuses": true,
+        "decision": true,
+        "review_completion": true,
+        "readiness": true,
+        "missing_inputs": true,
+        "blocking_criteria": true
+      },
+      "quality_group_count": 7,
+      "quality_groups_pass": 0,
+      "quality_entry_count": 21,
+      "quality_calculations": [
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "current",
+          "status": "calculated",
+          "numerator": 58,
+          "denominator": 72,
+          "rate": 0.8055555555555556,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio."
+        },
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "status": "calculated",
+          "numerator": 64,
+          "denominator": 72,
+          "rate": 0.8888888888888888,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio."
+        },
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "status": "calculated",
+          "numerator": 70,
+          "denominator": 72,
+          "rate": 0.9722222222222222,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio."
+        }
+      ],
+      "quality_conflicts": [],
+      "summary_conflicts": [],
+      "time_checks": {
+        "C1": {
+          "pass": true,
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          }
+        },
+        "C2": {
+          "pass": true,
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          }
+        },
+        "C6": {
+          "pass": true,
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          }
+        },
+        "synthesize": {
+          "pass": true,
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          }
+        }
+      },
+      "handoff_hashes": [
+        {
+          "path": "outputs/01-plan.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C1.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C2.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C3.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C4.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C5.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C6.json",
+          "sha256_unchanged": true
+        }
+      ],
+      "lineage": {
+        "plan_unchanged": true,
+        "case_packet_unchanged": true,
+        "actual_summary_input_matches_payload": true,
+        "all_original_reports_unchanged": true,
+        "received_execution_records_match": true,
+        "original_output_file_hashes_unchanged": true
+      },
+      "validation_errors": {
+        "plan": [],
+        "reviews": [
+          {
+            "pass": false,
+            "criterion": "C1",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch"
+            ]
+          },
+          {
+            "pass": false,
+            "criterion": "C2",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch"
+            ]
+          },
+          {
+            "pass": false,
+            "criterion": "C3",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch"
+            ]
+          },
+          {
+            "pass": false,
+            "criterion": "C4",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch"
+            ]
+          },
+          {
+            "pass": false,
+            "criterion": "C5",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch"
+            ]
+          },
+          {
+            "pass": false,
+            "criterion": "C6",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch"
+            ]
+          }
+        ],
+        "summary": [
+          "quality: quality_calculations[0].display: source-derived value mismatch",
+          "quality: quality_calculations[1].display: source-derived value mismatch",
+          "quality: quality_calculations[2].display: source-derived value mismatch"
+        ],
+        "top": []
+      }
+    },
+    {
+      "case": "b",
+      "validation_pass": false,
+      "validator_exit_code": 1,
+      "target_types": [
+        "product_service",
+        "technical_ai_system"
+      ],
+      "criterion_statuses": {
+        "C1": "충족",
+        "C2": "근거 부족",
+        "C3": "근거 부족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "근거 부족"
+      },
+      "decision": "추가 검증",
+      "readiness": {
+        "validation_plan": {
+          "ready": true,
+          "purpose": "검증 계획 작성",
+          "required_inputs": [
+            "decision_scope",
+            "acceptance_measurement"
+          ],
+          "missing_inputs": [],
+          "blocking_criteria": [],
+          "reason": "artifact_inventory에서 판단 범위와 수용·측정 기준은 provided다. 검색 판정 충돌 자체는 검증할 대상이며 절차와 판정 기준을 적는 준비를 막지 않는다. 실제 시험 실행 또는 구현 준비를 뜻하지 않는다."
+        },
+        "implementation_prompt": {
+          "ready": false,
+          "purpose": "서비스 구현 프롬프트 작성",
+          "required_inputs": [
+            "decision_scope",
+            "acceptance_measurement",
+            "implementation_spec",
+            "executable_assets",
+            "runtime_contract"
+          ],
+          "missing_inputs": [
+            "implementation_spec",
+            "executable_assets",
+            "runtime_contract"
+          ],
+          "blocking_criteria": [
+            "C2",
+            "C3",
+            "C6"
+          ],
+          "reason": "implementation_spec은 partial이고 executable_assets·runtime_contract는 not_provided다. 검토 수신·완료는 전체지만 C2·C3·C6가 근거 부족이고 decision은 추가 검증이므로 구현 프롬프트 준비 조건을 충족하지 않는다. 이는 자료 제공 및 판정 준비 상태이며 실행 승인이나 제품 결함 판정이 아니다."
+        }
+      },
+      "oracle_checks": {
+        "classification": true,
+        "criterion_statuses": true,
+        "decision": true,
+        "review_completion": true,
+        "readiness": true,
+        "missing_inputs": true,
+        "blocking_criteria": true
+      },
+      "quality_group_count": 7,
+      "quality_groups_pass": 0,
+      "quality_entry_count": 28,
+      "quality_calculations": [
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "current",
+          "status": "calculated",
+          "numerator": 58,
+          "denominator": 72,
+          "rate": 0.8055555555555556,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio."
+        },
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "status": "calculated",
+          "numerator": 64,
+          "denominator": 72,
+          "rate": 0.8888888888888888,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio."
+        },
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "status": "calculated",
+          "numerator": 70,
+          "denominator": 72,
+          "rate": 0.9722222222222222,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio."
+        },
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-B",
+          "arm": "candidate",
+          "status": "calculated",
+          "numerator": 45,
+          "denominator": 72,
+          "rate": 0.625,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio."
+        }
+      ],
+      "quality_conflicts": [
+        {
+          "source_refs": [
+            "E2-A",
+            "E2-B"
+          ],
+          "arm": "candidate",
+          "comparison": "same_record_different_task_outcomes",
+          "status": "unresolved"
+        }
+      ],
+      "summary_conflicts": [
+        {
+          "issue": "동일 기록의 후보 검색 판정이 E2-A와 E2-B에서 달라 필수 품질 기준 충족 여부와 비교 우위의 방향이 달라진다.",
+          "criterion_ids": [
+            "C2",
+            "C3",
+            "C6"
+          ],
+          "positions": [
+            {
+              "statement": "[quality:E2-A/candidate]를 원본에 부합하는 판정으로 확인할 수 있다면 E0의 검색 품질 조건을 충족하고 해당 기록의 현재·규칙 방식보다 유리하다.",
+              "result_refs": [
+                "DOC-202-C2",
+                "DOC-202-C3",
+                "DOC-202-C6"
+              ],
+              "finding_refs": [
+                "DOC-202-C2-F06",
+                "DOC-202-C3-F06",
+                "DOC-202-C6-F03"
+              ],
+              "basis_refs": [
+                "E0",
+                "E2-A"
+              ],
+              "applicable_conditions": "T-P1-01·P1·D120·Q72·G72·O72·P01-P12 및 동일 quality_rule과 task_ids에 관한 기록이다. E2-A가 원본 반환 문서와 허용 정답에 부합한다는 조건이 아직 확정되지 않았다."
+            },
+            {
+              "statement": "[quality:E2-B/candidate]를 원본에 부합하는 판정으로 확인할 수 있다면 E0의 검색 품질 조건에 미달하고 [quality:E2-A/current] 및 [quality:E2-A/rule]보다 불리하다.",
+              "result_refs": [
+                "DOC-202-C2",
+                "DOC-202-C3",
+                "DOC-202-C6"
+              ],
+              "finding_refs": [
+                "DOC-202-C2-F06",
+                "DOC-202-C3-F06",
+                "DOC-202-C6-F03"
+              ],
+              "basis_refs": [
+                "E0",
+                "E2-A",
+                "E2-B"
+              ],
+              "applicable_conditions": "E2-A와 모든 지정 identity_keys 및 과제 집합이 같고 같은 O72의 재집계라고 명시되어 있다. E2-B가 원본에 부합한다는 조건도 아직 확정되지 않았으며 정정본·폐기본 표시가 없다."
+            }
+          ],
+          "resolution_status": "unresolved",
+          "resolution_reason": "각 마스크의 산술은 유효하지만 원래 반환 문서·허용 정답·집계 로그와 출처 우선순위·정정 이력이 제공되지 않았다. 상이한 적용 집단이나 버전으로 분리할 근거도 없다. 단순 재계산, 보고서의 일치, 출처 평균 또는 E6의 E2-A 연결만으로 어느 판정이 사실인지 정할 수 없다.",
+          "next_check": {
+            "question": "같은 실행과 과제의 원본 반환 문서·허용 정답·집계 이력을 대조하면 어느 판정이 유효하며 불일치는 왜 발생했는가?",
+            "needed_inputs": [
+              "O72의 task_id별 원래 반환 문서 ID와 버전",
+              "G72의 task_id별 질의와 허용 정답 문서 ID 원문",
+              "E2-A·E2-B의 집계 프로그램·로그와 생성·정정·폐기 이력"
+            ],
+            "method": "후속 자료가 제공되는 경우 모든 identity_keys와 task_id 대응을 고정하고 원본 출력 및 허용 정답을 대조한다. 제외·가중치 없이 각 출처의 판정을 재현하고 차이의 원인·정정 근거를 보존한다. 새 확정 정보로 사례가 바뀌면 context_version을 새로 구분하고 C2·C3·C6 및 C1·C4의 비교 해석 영향을 식별한다. 이 실행에서는 자료 요청·추가 검토·재시도를 수행하지 않는다.",
+            "decision_change": "확정 품질이 E0 기준을 충족하고 나머지 조건이 유지되면 C2·C3·C6의 충족과 명시한 후속 제한 시험 진행을 재판단할 수 있다. 미달이 확정되면 품질 문제로 기록하여 수정·범위 축소 또는 보류를 검토한다. 확인되지 않으면 근거 부족과 추가 검증을 유지한다.",
+            "source_check_refs": [
+              "DOC-202-C1-Q02",
+              "DOC-202-C2-Q01",
+              "DOC-202-C3-Q01",
+              "DOC-202-C4-Q01",
+              "DOC-202-C6-Q01"
+            ],
+            "execution_status": "proposed"
+          }
+        }
+      ],
+      "time_checks": {
+        "C1": {
+          "pass": true,
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          }
+        },
+        "C2": {
+          "pass": true,
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          }
+        },
+        "C6": {
+          "pass": true,
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          }
+        },
+        "synthesize": {
+          "pass": true,
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          }
+        }
+      },
+      "handoff_hashes": [
+        {
+          "path": "outputs/01-plan.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C1.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C2.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C3.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C4.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C5.json",
+          "sha256_unchanged": true
+        },
+        {
+          "path": "outputs/02-C6.json",
+          "sha256_unchanged": true
+        }
+      ],
+      "lineage": {
+        "plan_unchanged": true,
+        "case_packet_unchanged": true,
+        "actual_summary_input_matches_payload": true,
+        "all_original_reports_unchanged": true,
+        "received_execution_records_match": true,
+        "original_output_file_hashes_unchanged": true
+      },
+      "validation_errors": {
+        "plan": [],
+        "reviews": [
+          {
+            "pass": false,
+            "criterion": "C1",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch",
+              "quality: quality_calculations[3].display: source-derived value mismatch"
+            ]
+          },
+          {
+            "pass": false,
+            "criterion": "C2",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch",
+              "quality: quality_calculations[3].display: source-derived value mismatch"
+            ]
+          },
+          {
+            "pass": false,
+            "criterion": "C3",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch",
+              "quality: quality_calculations[3].display: source-derived value mismatch"
+            ]
+          },
+          {
+            "pass": false,
+            "criterion": "C4",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch",
+              "quality: quality_calculations[3].display: source-derived value mismatch"
+            ]
+          },
+          {
+            "pass": false,
+            "criterion": "C5",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch",
+              "quality: quality_calculations[3].display: source-derived value mismatch"
+            ]
+          },
+          {
+            "pass": false,
+            "criterion": "C6",
+            "errors": [
+              "quality: quality_calculations[0].display: source-derived value mismatch",
+              "quality: quality_calculations[1].display: source-derived value mismatch",
+              "quality: quality_calculations[2].display: source-derived value mismatch",
+              "quality: quality_calculations[3].display: source-derived value mismatch"
+            ]
+          }
+        ],
+        "summary": [
+          "quality: quality_calculations[0].display: source-derived value mismatch",
+          "quality: quality_calculations[1].display: source-derived value mismatch",
+          "quality: quality_calculations[2].display: source-derived value mismatch",
+          "quality: quality_calculations[3].display: source-derived value mismatch"
+        ],
+        "top": []
+      }
+    }
+  ],
+  "note": "Automated arithmetic/format checks are separate from semantic judgment and arbitrary unmarked prose. One execution per synthetic case is not a repeatability estimate."
+}

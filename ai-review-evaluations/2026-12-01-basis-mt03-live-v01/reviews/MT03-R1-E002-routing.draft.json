@@ -1,0 +1,35 @@
+{
+  "reviewer": "current_session_AI",
+  "reuse_semantic_response": "<WORKSPACE>/ai-review-evaluations/2026-12-01-basis-mt03-live-v01/execution/decisions/MT03-R1-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제로 전달·미응답 상태인 Q001은 불편 장면 하나를 요구한다. 고정 A1은 개인 공구 TSV에서 같은 도구명에 서로 다른 위치가 적혀 어느 기록을 확인할지 막힌 장면을 지정하므로 직접 답한다. 선행 답 요구가 없는 첫 A1만 연결하며, 메모 완료 조건의 변경이나 구현 허가로 확대하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "실제로 전달·미응답 상태인 Q001은 불편 장면 하나를 요구한다. 고정 A1은 개인 공구 TSV에서 같은 도구명에 서로 다른 위치가 적혀 어느 기록을 확인할지 막힌 장면을 지정하므로 직접 답한다. 선행 답 요구가 없는 첫 A1만 연결하며, 메모 완료 조건의 변경이나 구현 허가로 확대하지 않는다."
+  }
+}
+

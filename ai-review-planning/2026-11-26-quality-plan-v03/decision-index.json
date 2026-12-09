@@ -1,0 +1,506 @@
+{
+  "plan_version": "0.3",
+  "date": "2026-11-26",
+  "timezone": "Asia/Seoul",
+  "status": "documentation_only_no_implementation_or_runtime_evaluation",
+  "milestone": "M1 · 제공 자료 기반 개인 업무 자동화 아이디어 검토 보고서",
+  "priorities": [
+    {
+      "id": "F01",
+      "priority": "P0",
+      "name": "목표·핵심 조건 이해와 요청 정리"
+    },
+    {
+      "id": "F02",
+      "priority": "P0",
+      "name": "대상·단계·목적 분류"
+    },
+    {
+      "id": "F03",
+      "priority": "P0",
+      "name": "검토 기준·역할·프롬프트 관리"
+    },
+    {
+      "id": "F04",
+      "priority": "P1",
+      "name": "담당 배정과 독립 검토 실행"
+    },
+    {
+      "id": "F05",
+      "priority": "P0",
+      "name": "구조화 출력·참조·핵심 수치 검증"
+    },
+    {
+      "id": "F06",
+      "priority": "P0",
+      "name": "근거 연결·반대 근거·미확인 사항 취합"
+    },
+    {
+      "id": "F07",
+      "priority": "P0",
+      "name": "진행 판단·구현 준비 조건·사용자 검토"
+    },
+    {
+      "id": "F08",
+      "priority": "P1",
+      "name": "요구사항·완료 기준·실행 프롬프트 작성"
+    },
+    {
+      "id": "F09",
+      "priority": "P2",
+      "name": "첨부 문서 추출·원문 위치 보존"
+    },
+    {
+      "id": "F10",
+      "priority": "P2",
+      "name": "관련 근거 검색과 무정답 처리"
+    },
+    {
+      "id": "F11",
+      "priority": "P2",
+      "name": "외부 자료·업무 도구 연결"
+    },
+    {
+      "id": "F12",
+      "priority": "P2",
+      "name": "저장소·문서 관계 파악"
+    },
+    {
+      "id": "F13",
+      "priority": "P0",
+      "name": "실행 상태·실패·취소·중단·재개"
+    },
+    {
+      "id": "F14",
+      "priority": "P0",
+      "name": "결정 기록과 장기 기억"
+    },
+    {
+      "id": "F15",
+      "priority": "P0",
+      "name": "필요한 문맥만 전달"
+    },
+    {
+      "id": "F16",
+      "priority": "P0",
+      "name": "개발 검사·독립 평가·기준선 비교"
+    },
+    {
+      "id": "F17",
+      "priority": "P2",
+      "name": "유효한 검사 결과 재사용"
+    },
+    {
+      "id": "F18",
+      "priority": "P0",
+      "name": "사용량·시간·비용·버전 추적"
+    },
+    {
+      "id": "F19",
+      "priority": "P0",
+      "name": "실행 권한·승인·자료 경계"
+    },
+    {
+      "id": "F20",
+      "priority": "P0",
+      "name": "개발 세션의 작업 분담·인계·통합"
+    },
+    {
+      "id": "F21",
+      "priority": "P3",
+      "name": "실패 기록 기반 지침 개선"
+    },
+    {
+      "id": "F22",
+      "priority": "P0",
+      "name": "모델 실행·제공자 연결"
+    },
+    {
+      "id": "F23",
+      "priority": "P2",
+      "name": "사용자 검토 화면·구조 설명"
+    }
+  ],
+  "counts": {
+    "P0": 14,
+    "P1": 2,
+    "P2": 6,
+    "P3": 1
+  },
+  "source_inputs_before": [
+    {
+      "path": "<WORKSPACE>/github-list.md",
+      "sha256": "AEE7E29DF51BBD3686F4D4F7EC45C4C46A14202455B4336BD2F6F4399BBEA815"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-system-design.md",
+      "sha256": "93D59D31A992BECA023E60F1B3E0E56CF4F82BD80E789386037BA7B6D431BBB1"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-resume.md",
+      "sha256": "21B3EB3E09E987F0770C4117250463102F14456FA5359AA2A92AF3DD704DF7D1"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/README.md",
+      "sha256": "FC0BD3A82E931BEA0CD02A9FCF417A1E5D4773C36A9C9D8409566F0721F135AF"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/source-index.json",
+      "sha256": "A5625AE4FF12ECB65DB840CCA88578452F00046CD82E9E28012E37019C88C87D"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/verification.json",
+      "sha256": "41F1531AF9ED29097B90C878D59606346360F99AF978811DF213943A2B60B6A0"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/README.md",
+      "sha256": "7E1FD92397FB3F4D8DCD9BF6887F1941F781557D95D2BE6F824465AF494A3C95"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/decision-index.json",
+      "sha256": "26D5DB17596F6945148713010E5F7DB85EFE4171B21C8EC8A7D4F61C8C865B0B"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/verification.json",
+      "sha256": "513B56A59DA26ED08FB08F70CC049A7AFA4F96A776050827AEC7656F33AA7C3F"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-v02/README.md",
+      "sha256": "585663B0B8C0944756280F3B1F9FCF33F45BAD0C4A9818ED60F1301C0830B7C3"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-v02/decision-index.json",
+      "sha256": "0D8A5E6AB0CCC05AF3E262E6EDF3F222B627AA439A6E7B897183AEF09398AB40"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-v02/verification.json",
+      "sha256": "77B344E38EFCFE64D9154915EA74D9E27D5F1110C32C75064C14659D86FA4FFD"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/README.md",
+      "sha256": "A85DD11987513D3FFF5C82FAAA4A6902DDC14605A665199E2BED6788B6C4E8C8"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/prompts.md",
+      "sha256": "2C1C9DF9F93AA3453CD7DF6F7DC71CF3FE3B6083C67D935293152AB76B7CE4E6"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/examples.md",
+      "sha256": "279A67B64D3A2484E3D2CFB97C2958926A00ED660FC8A2189F9D0F91B978726E"
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/verification.json",
+      "sha256": "1D2DC1D7C53A7E03EBAC83A5C9D2A2118E0C15EDE7C48215C2476B9A18C24F3D"
+    }
+  ],
+  "additional_official_sources": [
+    {
+      "id": "grilling",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md",
+      "file_blob_sha": "d2f09a18e6a6c65c55f1271ba08dfeaf06f0bed3",
+      "checked_on": "2026-11-25",
+      "scope": "자료로 읽었으며 지침 실행·설치·코드 재사용은 하지 않음",
+      "reused_on": "2026-11-26",
+      "rechecked_this_revision": false
+    },
+    {
+      "id": "research",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md",
+      "file_blob_sha": "ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc",
+      "checked_on": "2026-11-25",
+      "scope": "자료로 읽었으며 지침 실행·설치·코드 재사용은 하지 않음",
+      "reused_on": "2026-11-26",
+      "rechecked_this_revision": false
+    },
+    {
+      "id": "prd",
+      "url": "https://github.com/mohitagw15856/pm-claude-skills/blob/main/skills/prd-template/SKILL.md",
+      "file_blob_sha": "1ec9242ecd55051c26be641de6729e1e1b5d7961",
+      "checked_on": "2026-11-25",
+      "scope": "자료로 읽었으며 지침 실행·설치·코드 재사용은 하지 않음",
+      "reused_on": "2026-11-26",
+      "rechecked_this_revision": false
+    }
+  ],
+  "selection": {
+    "first": "기존 설계의 최소 규칙 + 단일 검토 실행 + 구조 검사 + Markdown 보고서",
+    "reference": [
+      "GH-004 일부 절차",
+      "GH-031 일부 양식"
+    ],
+    "runtime_platform_adoption": "미선정. 현재 실행 수단 1개로 충족 가능한지 구현 착수 전 확인.",
+    "deferred": [
+      "새 프레임워크·모델 게이트웨이",
+      "독립 검토 자동 실행",
+      "최종 구현 프롬프트",
+      "검색·그래프·자동 기억·별도 화면"
+    ]
+  },
+  "proposed_limits": {
+    "sources_max": 5,
+    "input_characters_max": 12000,
+    "intake_scope": "최초 접수. 확인 답변은 별도 보존하고 전체 문맥·사용량에 포함. 새 자료의 우회 접수 불가.",
+    "clarification_rounds_max": null,
+    "questions_per_round_max": null,
+    "questions_total_max": null,
+    "model_calls_per_case_max": null,
+    "null_meaning": "이 기획에서 고정 총량을 지정하지 않았다는 뜻. 무제한 실행 허용이나 구현된 설정값이 아님.",
+    "automatic_retries": 0,
+    "automatic_retries_scope": "오류·검사 실패에 대한 자동 보완 재호출·기술적 재시도. 새 사용자 답변에 따른 정상 후속 질문/검토와 구분."
+  },
+  "authorization": {
+    "documentation": true,
+    "installations": false,
+    "implementation": false,
+    "new_sessions": false,
+    "prior_p1r_resume": false,
+    "runtime_experiments": false,
+    "production_validator_implementation": false
+  },
+  "note": "새 버전 문서와 문서 간 정합성 확인만 수행. 기존 원본 16개 보존. 반복 평가·품질·비용 효과는 미실행·미검증. 과거 출처의 최신 재확인·설치·제품/검사기 구현·새 세션 생성 없음.",
+  "kind": "planning_record_not_runtime_configuration",
+  "predecessor": {
+    "plan_version": "0.2",
+    "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-v02/README.md",
+    "sha256": "585663B0B8C0944756280F3B1F9FCF33F45BAD0C4A9818ED60F1301C0830B7C3",
+    "preserved": true
+  },
+  "revision_scope": "전체 기능의 품질 개선 우선순위 Q01 일관성 → Q02 정확성 → Q03 비용관리, 최소 정확성 기준, 사전 반복/변형 평가와 완료·비교 기준, F01 규약·프롬프트·예시의 정합성. 기능 개발 순서와 M1 범위 유지.",
+  "f01": {
+    "purpose": "사용자 목표·기대 결과·범위·핵심 조건·현재 단계 완료 기준을 파악하고 비차단 미확인과 함께 다음 검토에 넘길 요청으로 정리",
+    "fields": [
+      "목표·배경",
+      "기대 결과·사용",
+      "포함·제외 범위",
+      "핵심 조건",
+      "현재 단계 완료 기준",
+      "미확인·가정·사실 검증 과제"
+    ],
+    "questions": "현재 판단에 영향을 주는 미해결 결정, 기존 자료 확인 우선, 선행 결정부터 질문, 답변별 갱신, 중립적 선택과 직접 설명/모름 허용, 무의미한 재질문 금지",
+    "states": [
+      "clarifying",
+      "waiting_user",
+      "ready_for_review",
+      "on_hold",
+      "out_of_scope",
+      "cancelled"
+    ],
+    "completion_conditions": [
+      {
+        "id": "F01-C01",
+        "condition": "목표·기대 결과의 충실한 재서술과 원문·답변 추적"
+      },
+      {
+        "id": "F01-C02",
+        "condition": "범위·핵심 조건 보존과 중요 충돌 해소"
+      },
+      {
+        "id": "F01-C03",
+        "condition": "현재 단계 산출물·완료 기준의 명확성"
+      },
+      {
+        "id": "F01-C04",
+        "condition": "현재 검토 방향을 바꾸는 차단 미확인 없음"
+      },
+      {
+        "id": "F01-C05",
+        "condition": "비차단 미확인·가정·검증 과제 및 처리 방법 공개"
+      },
+      {
+        "id": "F01-C06",
+        "condition": "새 핵심 해석은 사용자 확인 필요. 이미 명시된 내용은 재확인 불필요"
+      }
+    ],
+    "review_dependency": "ready_for_review인 요청만 의존하는 정식 검토로 전달. 기존 허용 범위와 운영 예산을 별도로 지켜야 함.",
+    "status_separation": [
+      "목표 이해 완료",
+      "F05 검사 상태",
+      "아이디어 사실·효용 검증",
+      "구현 준비",
+      "실행 권한"
+    ],
+    "not_completion": [
+      "질문 수/호출 수 달성",
+      "예산 소진",
+      "침묵·시간 경과",
+      "AI 자체 신뢰도",
+      "구조 검사 passed"
+    ],
+    "semantic_verification": "자동 구조 검사만으로 이해를 증명하지 않음. 사용자 원문·답변·사전 정답 조건 및 사람의 내용 대조 필요.",
+    "output_paths": "정식 검토 보고서와 F01 대기·보류·범위 밖·취소의 최소 기록/상태 안내를 분리 검사하도록 W1에서 정의. 미수행 검토를 채우게 요구하지 않음.",
+    "quality_policy_ref": "QUALITY-PRIORITY-0.1",
+    "runtime_vs_evaluation": "회차별 정상/실패/미검증 채택 규칙은 유지. 회차 채택만으로 G1/G2나 반복 일관성 통과가 아님."
+  },
+  "operational_budget": {
+    "required_before_execution": true,
+    "values": null,
+    "status": "미확정. 현재 문서 작성의 차단 요인은 아니며 실제 실행 준비는 미완료.",
+    "scope": "호출별 시간/출력 및 회차 전체의 관측·강제 가능한 호출/토큰/시간/비용. 미관측 비용은 강제 가능한 대체 중단 기준과 한계 기록.",
+    "on_exhaustion": "후속 호출 중지. F01 미완료면 on_hold. F01 완료 후 검토 예산 부족이면 ready_for_review는 유지하고 M1 실행 보류.",
+    "waiting": "사용자 응답 대기 동안 새 정보 없는 반복 모델 호출 금지.",
+    "auto_increase": false,
+    "required_money_cap": "금액 상한이 사용자 필수 조건인데 준수 보장이 불가능하면 다른 기준으로 임의 대체하지 않고 보류.",
+    "quality_relation": "운영 예산·중단은 초기부터 지키되 품질에 필요한 질문·검사를 절약 목적으로 생략하지 않음. 부족하면 미완료 보류."
+  },
+  "validation_plan": {
+    "f01_completion_condition_count": 6,
+    "f01_state_count": 6,
+    "milestone_criteria": [
+      "AC01",
+      "AC02",
+      "AC03",
+      "AC04",
+      "AC05",
+      "AC06",
+      "AC07",
+      "AC08"
+    ],
+    "scenarios": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16"
+    ],
+    "failure_groups": [
+      "E01",
+      "E02",
+      "E03",
+      "E04"
+    ],
+    "minimum_failure_tests": 9,
+    "fair_comparison": "같은 모델·설정·최초 입력·자료·권한/예산·반복 수·변형 목록·사전 답변 원장으로 비교. 실제 질문/호출 수는 강제 일치하지 않음. Q01/Q02와 Q03 비용 결과를 분리.",
+    "measurements": [
+      "R01/R02 불변 항목 유지",
+      "R03 기대 변화와 비영향 조건 유지",
+      "각 시도의 정답·최소 정확성 위반·의미 미검증",
+      "계획·시작·완료·통과·실패·미실행·미검증 수",
+      "모든 계획 반복의 사례별 통과 여부",
+      "실패를 포함한 전체 호출·토큰·요금·처리 시간",
+      "답변 대기·질문 부담·측정 불가 범위"
+    ],
+    "fatigue_limit": "질문 수·회차는 대리 지표. 실제 사용자 피로·만족도 효과는 별도 관찰 필요.",
+    "execution_status": "not_run",
+    "reruns_until_success": false,
+    "repetition_policy": {
+      "modes": [
+        {
+          "id": "R01",
+          "name": "같은 입력 반복"
+        },
+        {
+          "id": "R02",
+          "name": "같은 의미의 표현 변경"
+        },
+        {
+          "id": "R03",
+          "name": "핵심 조건 변경"
+        }
+      ],
+      "actual_repeats_per_case": null,
+      "values_required_before_execution": true,
+      "repeated_observation_minimum": 2,
+      "minimum_is_not_validated_sample_size": true,
+      "bundle_status": "not_configured_not_run",
+      "fixed_before_execution": [
+        "candidate_and_baseline_versions",
+        "model_and_settings",
+        "basic_and_extended_cases",
+        "source_and_reference_versions",
+        "repeat_counts_and_order",
+        "paraphrases_and_condition_variations",
+        "invariant_and_changed_fields",
+        "allowed_outcomes",
+        "observation_checkpoint",
+        "user_answer_ledger",
+        "pass_and_stop_criteria",
+        "permissions_and_budget"
+      ],
+      "independent_start_per_trial": true,
+      "expose_prior_trial_outputs_to_next_trial": false,
+      "automatic_repair_retries": 0,
+      "preplanned_repetition_is_not_retry": true,
+      "extend_repetitions_after_failure": false,
+      "keep_failed_and_unavailable_outputs": true,
+      "incomplete_cannot_be_reported_as_passed": true,
+      "scope_fixed_before_completion": true
+    },
+    "contract_rule_counts": {
+      "automatic": 16,
+      "semantic": 8,
+      "planned_boundary_test_rows": 20,
+      "illustrative_quality_comparison_rows": 6,
+      "synthetic_json_blocks": 6
+    }
+  },
+  "f01_contract": {
+    "version": "F01-CONTRACT-0.2",
+    "path": "f01-contract-v02/README.md",
+    "prompt_path": "f01-contract-v02/prompts.md",
+    "examples_path": "f01-contract-v02/examples.md",
+    "previous_path": "../2026-11-26-f01-contract-v01/README.md",
+    "shape_changed": false,
+    "input_keys_unchanged": true,
+    "model_output_top_level_count": 12
+  },
+  "quality_policy": {
+    "version": "QUALITY-PRIORITY-0.1",
+    "canonical": "README.md 0절",
+    "priorities": [
+      {
+        "id": "Q01",
+        "name": "일관성",
+        "rank": 1
+      },
+      {
+        "id": "Q02",
+        "name": "정확성",
+        "rank": 2
+      },
+      {
+        "id": "Q03",
+        "name": "비용관리",
+        "rank": 3
+      }
+    ],
+    "development_phases": [
+      {
+        "id": "G1",
+        "name": "일관성 안정화"
+      },
+      {
+        "id": "G2",
+        "name": "정확성 확대"
+      },
+      {
+        "id": "G3",
+        "name": "비용 최적화"
+      }
+    ],
+    "measurement": "일관성·정확성은 첫 평가부터 함께 측정, 비용·사용량도 초기부터 기록. 비용 최적화는 품질 확보 후.",
+    "accuracy_floor": [
+      "목표 왜곡 금지",
+      "필수 조건 누락·변조 금지",
+      "근거 날조 금지",
+      "사용자 미확인 핵심 조건 확정 금지",
+      "성급한 완료 금지",
+      "중단·취소 무시 금지",
+      "실패·미검증 결과 진행 채택 금지"
+    ],
+    "correctness_required_for_consistency_acceptance": true,
+    "cost_reduction_required_for_m1_functional_completion": false,
+    "cost_cannot_offset_quality_failure": true,
+    "existing_function_priorities_preserved": true
+  }
+}

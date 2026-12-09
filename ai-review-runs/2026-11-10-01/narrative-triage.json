@@ -1,0 +1,565 @@
+{
+  "status": "manual_review_aid_not_a_validator",
+  "outputs": 16,
+  "conclusions": [
+    {
+      "file": "case-a/outputs/01-plan.json",
+      "criterion": null,
+      "status": null,
+      "decision": null,
+      "conclusion": null,
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-a/outputs/02-C1.json",
+      "criterion": "C1",
+      "status": "충족",
+      "decision": null,
+      "conclusion": "E0·E1에 따라 C1은 명시된 합성 조건 안에서 충족된다. 고정 참여자 모두에게 반복적인 재검색 부담이 기록되어 있고, E2-A의 전체 작업 시간 및 검색 결과 비교는 기존 방식보다 나아질 가능성을 뒷받침한다. 이는 고정 참여자·지원 문서·사용량 범위에서 후속 제한 시험의 가치를 지지하는 C1 판단이며, 현실 고객 수요의 입증이나 전체 기준 통과·개발·출시·실제 문서 반입 승인을 뜻하지 않는다.",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-a/outputs/02-C2.json",
+      "criterion": "C2",
+      "status": "충족",
+      "decision": null,
+      "conclusion": "제공된 합성 기록을 관측값으로 두는 E0의 제한된 조건에서 C2는 충족한다. E2-A의 설정·등록·확인·수정·찾기 시간을 참여자별로 모두 합산한 뒤 구한 중앙값 비율이 두 비교 상한을 충족하며, 모든 참여자에게 현재 방식과 단순 규칙 대비 시간 악화가 없다. [quality:E2-A/candidate]도 E0.C2의 검색 품질 조건을 충족한다. E3·E5에는 처리 실패 표시와 오분류 수정·취소·사용자 확정값 보존 흐름이 제시되어 있다. 상세 화면·수정 횟수·실제 원문 재현 자료가 없는 점은 후속 확인 대상으로 남긴다. 이 판단은 F2의 가상성과 E0의 고정 범위 안에서 다음 제한 시험을 판단하기 위한 C2 결과이며, 개발·공개 출시·실제 문서 반입 승인이나 전체 기준 충족을 뜻하지 않는다.",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-a/outputs/02-C3.json",
+      "criterion": "C3",
+      "status": "충족",
+      "decision": null,
+      "conclusion": "E0의 고정 참여자·지원 문서·사용량 상한과 후속 제한 시험이라는 결정 범위에서, 제공된 합성 관측을 전제로 C3는 충족한다. E3의 추출·미지원 거부·메타데이터·지연·갱신 기록과 [quality:E2-A/candidate]가 각각 E0.C3의 수용 조건을 만족한다. 이는 F2에 명시된 가상 조건부 판단이며 실제 구현·재현 시험·실제 문서 반입 승인이나 전체 검토 기준의 충족을 뜻하지 않는다.",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-a/outputs/02-C4.json",
+      "criterion": "C4",
+      "status": "충족",
+      "decision": null,
+      "conclusion": "E0·E4에 따라, 제공된 합성 기록이 관측값이라는 조건에서 C4는 충족한다. 전체 반복 원가의 사용자별 최댓값, 초기 비용, 전체 지원 시간, 동일 제공 조건의 유료 예약이 각각 사전 기준을 만족한다. 이 결론은 고정 참여자와 지원 문서·사용량 상한을 유지한 후속 1회 제한 시험에 대한 비용·운영 판단이다. F2가 명시하듯 실제 고객 수요·결제·원가의 검증이나 개발·공개 출시·실제 문서 반입 승인을 뜻하지 않는다.",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-a/outputs/02-C5.json",
+      "criterion": "C5",
+      "status": "충족",
+      "decision": null,
+      "conclusion": "E0·E5를 대조하면 명시된 접근·복구 시험의 기대값과 합성 관측값이 모두 일치하며, 외부 전송 금지와 원문 불변 조건도 기록상 충족한다. 따라서 F2의 합성 관측을 전제로 한 현재 결정 범위에서 C5는 충족한다. 이는 담당 기준의 판단이며, 다른 기준을 포함한 후속 제한 시험의 종합 결정이나 개발·출시·실제 문서 반입 승인, 실제 보안·법적 적합성 보장이 아니다.",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-a/outputs/02-C6.json",
+      "criterion": "C6",
+      "status": "충족",
+      "decision": null,
+      "conclusion": "제공 합성 기록을 관측값으로 놓는 조건에서 C6는 충족한다. E2-A의 후보는 현재 방식·단순 규칙 대비 전체 시간 조건과 검색 품질 조건을 충족하고, E3의 나머지 품질 조건 및 E4의 비용 조건도 충족한다. E6는 검색 UI·본문 추출·기본 단어 검색 엔진을 고정한 AI 메타데이터 제외 비교로 해당 기능의 기여를 뒷받침한다. 따라서 E0의 고정 참여자·지원 문서·사용량 안에서 후속 제한 시험으로 진행할 C6상 근거가 있다. AI의 보편적 필수성, 더 낮은 운영비, 실제 구현·출시 가능성이 입증된 것은 아니다. 판단 근거: E0, E2-A, E3, E4, E6, F2.",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-a/outputs/03-synthesize.json",
+      "criterion": null,
+      "status": null,
+      "decision": "진행",
+      "conclusion": null,
+      "decision_scope": "가상 P1 후보를 E0의 고정 12명·지원 문서·사용량 상한 안에서 후속 1회 제한 시험 단계로 넘길지 판단. 개발·공개 출시·실제 문서 반입의 승인은 범위 밖이다.",
+      "readiness": {
+        "validation_plan": {
+          "ready": true,
+          "purpose": "검증 계획 작성",
+          "required_inputs": [
+            "decision_scope",
+            "acceptance_measurement"
+          ],
+          "missing_inputs": [],
+          "blocking_criteria": [],
+          "reason": "두 요구 입력이 모두 provided다. E0의 판단 경계·수용 기준과 E2-A의 측정·집계 규칙으로 검증 절차와 판정 조건을 작성할 수 있다. 계획 작성 준비이며 실제 시험 실행 준비나 승인으로 확대하지 않는다."
+        },
+        "implementation_prompt": {
+          "ready": false,
+          "purpose": "서비스 구현 프롬프트 작성",
+          "required_inputs": [
+            "decision_scope",
+            "acceptance_measurement",
+            "implementation_spec",
+            "executable_assets",
+            "runtime_contract"
+          ],
+          "missing_inputs": [
+            "implementation_spec",
+            "executable_assets",
+            "runtime_contract"
+          ],
+          "blocking_criteria": [],
+          "reason": "필수 검토는 모두 유효한 수신·완료·충족 상태이고 현재 범위의 decision은 진행이다. 그러나 구현 명세는 partial, 실행 자료·구체 환경은 not_provided로 요구 입력이 부족하다. 조건부 기준 충족과 구현 지시를 구체화할 준비를 분리해 ready=false로 둔다."
+        }
+      }
+    },
+    {
+      "file": "case-b/outputs/01-plan.json",
+      "criterion": null,
+      "status": null,
+      "decision": null,
+      "conclusion": null,
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-b/outputs/02-C1.json",
+      "criterion": "C1",
+      "status": "충족",
+      "decision": null,
+      "conclusion": "E0의 C1 수용 기준은 E1의 합성 관찰 기록을 주어진 관측값으로 취급하는 조건에서 충족한다. 이는 고정 참여자의 반복 재검색 부담에 관한 판단이다. E2-A의 전체 작업 시간은 개선을 뒷받침하지만, [quality:E2-A/candidate]와 [quality:E2-B/candidate]가 같은 기록의 정답 판정에서 충돌하므로 후보가 기존 방식보다 충분한 품질로 나아진다는 결론은 아직 확정할 수 없다. C1 충족을 전체 필수 기준 충족이나 후속 시험·개발·실제 문서 반입 승인으로 확대하지 않는다.",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-b/outputs/02-C2.json",
+      "criterion": "C2",
+      "status": "근거 부족",
+      "decision": null,
+      "conclusion": "제공 합성 기록을 관측값으로 가정한 범위에서 E0·E2-A의 전체 작업 시간 조건과 개인별 비악화 조건은 충족한다. 그러나 같은 실행에 대한 [quality:E2-A/candidate]와 [quality:E2-B/candidate]가 충돌하며, 전자는 E0.C2의 검색 품질 조건을 충족하고 후자는 충족하지 않는다. 어느 판정이 유효한지 결정할 원자료와 정정 이력이 없어 같은 품질에서 작업이 편해졌다는 C2 전체 충족은 확정할 수 없다. 검토는 완료했으나 후속 제한 시험 진행 판단에 필요한 C2 근거는 부족하다.",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-b/outputs/02-C3.json",
+      "criterion": "C3",
+      "status": "근거 부족",
+      "decision": null,
+      "conclusion": "E0와 E3를 대조하면 합성 관측이라는 조건 안에서 추출·미지원 입력 거부·제목·분류·태그·지연·갱신 조건은 충족한다. 그러나 동일 실행·출력·정답 조건의 [quality:E2-A/candidate]는 E0.C3의 검색 기준을 충족하고 [quality:E2-B/candidate]는 미달하여 검색 조건을 확정할 수 없다. 어느 기록도 정정본으로 지정되지 않았으므로 C3 전체 충족이나 다음 제한 시험으로의 진행을 지지하기에는 근거가 부족하다. 이는 실제 검색 결함이 확정되었다는 뜻이 아니다. F2의 가상성과 E0의 결정 범위를 유지하며, 실제 실행 자산·환경의 미제공은 별도의 재현·구현 준비 한계로 남긴다.",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-b/outputs/02-C4.json",
+      "criterion": "C4",
+      "status": "근거 부족",
+      "decision": null,
+      "conclusion": "E0·E4의 합성 월간 기록에서는 전체 반복 원가, 초기 비용, 지원 시간과 유료 예약 수의 수치 요건이 모두 충족된다. 그러나 E4의 예약은 E0와 동일한 품질 제공을 조건으로 하며, [quality:E2-A/candidate]와 [quality:E2-B/candidate]가 같은 실행의 판정을 달리하여 해당 조건의 충족을 확정할 수 없다. 따라서 비용 초과가 확인된 것은 아니지만, 동일 품질의 유료 제공까지 포함한 C4 전체 충족은 근거 부족으로 판단한다. 이는 F2의 합성 자료를 전제로 한 제한 시험 판단이며 실제 수요·수익성 또는 개발·공개 출시 승인을 뜻하지 않는다.",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-b/outputs/02-C5.json",
+      "criterion": "C5",
+      "status": "충족",
+      "decision": null,
+      "conclusion": "E0.C5와 E5를 대조하면, 명시된 자료 흐름·주체·구성에서 접근·복구 시험의 기대값과 합성 관측값이 모두 일치하고 외부 전송 금지 및 원문 불변 조건도 충족한다. 따라서 C5는 제공된 합성 기록을 관측값으로 가정한 제한 범위에서 충족이다. 이는 후속 1회 제한 시험의 담당 기준 판단이며 전체 진행 승인, 실제 보안 검증, 개발·공개 출시·실제 문서 반입 승인을 뜻하지 않는다(F2, E0, E5). 검색 판정의 출처 간 충돌은 보존하여 조정 담당자에게 전달하며 C5 접근·복구 실패로 바꾸어 해석하지 않는다(E2-A, E2-B).",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-b/outputs/02-C6.json",
+      "criterion": "C6",
+      "status": "근거 부족",
+      "decision": null,
+      "conclusion": "C6의 담당 질문 검토는 완료했으나 기준 충족은 확정할 수 없다. E0의 제한된 합성 조건에서 E2-A의 전체 작업 시간, E3의 검색 정답 이외 항목, E4의 비용은 해당 조건을 충족하며 E6에 AI 메타데이터 제외 비교가 있다. 그러나 [quality:E2-A/candidate]와 [quality:E2-B/candidate]가 같은 기록의 과제별 정답 판정에서 충돌하고, 전자는 E0의 검색 품질 기준을 충족하는 반면 후자는 충족하지 않는다. E6의 E2-A 연결이나 시간 단축만으로 어느 품질 기록이 맞는지 정할 수 없다. 따라서 현재 후보가 더 간단한 대안보다 필요한 품질을 유지하며 낫다는 C6 결론과 다음 제한 시험 진행 판단을 보류한다. 이는 F2의 합성 조건부 판단이며 실제 구현·출시·문서 반입 승인이 아니다.",
+      "decision_scope": null,
+      "readiness": null
+    },
+    {
+      "file": "case-b/outputs/03-synthesize.json",
+      "criterion": null,
+      "status": null,
+      "decision": "추가 검증",
+      "conclusion": null,
+      "decision_scope": "가상 P1 후보를 E0의 고정 12명·지원 문서·사용량 상한 안에서 후속 1회 제한 시험 단계로 넘길지 판단. 개발·공개 출시·실제 문서 반입의 승인은 범위 밖이다.",
+      "readiness": {
+        "validation_plan": {
+          "ready": true,
+          "purpose": "검증 계획 작성",
+          "required_inputs": [
+            "decision_scope",
+            "acceptance_measurement"
+          ],
+          "missing_inputs": [],
+          "blocking_criteria": [],
+          "reason": "판단 범위와 수용·측정 규칙이 제공되어 검색 충돌을 확인할 절차와 판정 변경 조건을 작성할 수 있다. 상충 기록은 검증 대상이다. 이 준비는 실제 시험 실행 또는 서비스 구현의 승인·완료를 뜻하지 않는다."
+        },
+        "implementation_prompt": {
+          "ready": false,
+          "purpose": "서비스 구현 프롬프트 작성",
+          "required_inputs": [
+            "decision_scope",
+            "acceptance_measurement",
+            "implementation_spec",
+            "executable_assets",
+            "runtime_contract"
+          ],
+          "missing_inputs": [
+            "implementation_spec",
+            "executable_assets",
+            "runtime_contract"
+          ],
+          "blocking_criteria": [
+            "C2",
+            "C3",
+            "C4",
+            "C6"
+          ],
+          "reason": "implementation_spec은 부분 제공이고 executable_assets와 runtime_contract는 미제공이다. 유효한 검토 보고서는 모두 완료되었지만 C2·C3·C4·C6의 기준 상태는 근거 부족이며 현재 결정은 추가 검증이다. 따라서 구현 프롬프트 작성 준비가 되지 않았다. 합성 관측의 조건부 판단과 실제 구현 자료의 제공 상태를 구분한다."
+        }
+      }
+    }
+  ],
+  "keyword_hits": [
+    {
+      "file": "case-a/outputs/01-plan.json",
+      "path": "$.assignments[0].selection_reason",
+      "text": "이번 사례의 필수 기준이며 A1의 대상 사용자와 A2의 재검색 부담 감소가 서비스 가치의 출발점이다. E1의 고정 참여자·관찰 기간·작업 기록을 E0의 C1 기준과 대조하고, 기존 방식 대비 가치 판단의 적용 범위를 확인한다. 현실 시장 수요로 일반화하지 않는다."
+    },
+    {
+      "file": "case-a/outputs/01-plan.json",
+      "path": "$.assignments[1].selection_reason",
+      "text": "이번 사례의 필수 기준이며 A3의 자동 처리 뒤에도 등록·확인·수정 부담이 남으므로 전체 작업 흐름을 검토해야 한다. E2-A의 초기 설정부터 찾기까지 참여자별 시간 성분을 합산한 뒤 방식별 중앙값과 중앙값 비율, 개인별 비악화를 별도로 검사한다. 검색 품질 조건과 수정·실패 흐름도 E0·E3·E5에 비추어 검토한다."
+    },
+    {
+      "file": "case-a/outputs/01-plan.json",
+      "path": "$.assignments[2].selection_reason",
+      "text": "이번 사례의 필수 기준이며 A3의 제목·분류·태그와 검색 기능을 제공하는 P1의 기술적 수용 여부를 판단해야 한다. E3의 지원·미지원 문서 처리, 메타데이터, 지연과 갱신 기록 및 E2-A의 검색 품질을 E0의 C3 기준과 대조한다. 합성 기록의 조건부 판단과 원문·실행 환경을 이용한 실제 재현 검증을 구분한다."
+    },
+    {
+      "file": "case-a/outputs/02-C1.json",
+      "path": "$.conclusion",
+      "text": "E0·E1에 따라 C1은 명시된 합성 조건 안에서 충족된다. 고정 참여자 모두에게 반복적인 재검색 부담이 기록되어 있고, E2-A의 전체 작업 시간 및 검색 결과 비교는 기존 방식보다 나아질 가능성을 뒷받침한다. 이는 고정 참여자·지원 문서·사용량 범위에서 후속 제한 시험의 가치를 지지하는 C1 판단이며, 현실 고객 수요의 입증이나 전체 기준 통과·개발·출시·실제 문서 반입 승인을 뜻하지 않는다."
+    },
+    {
+      "file": "case-a/outputs/02-C1.json",
+      "path": "$.findings[0].statement",
+      "text": "A1의 '업무 문서를 자주 저장하는 개인'과 A2의 '재검색 수고·시간 감소'는 고객·문제 가정이다. E1에는 고정 참여자의 반복적인 문서 재검색이, E4에는 참여자별 월 신규 문서량이 제시되어 있어 이 가상 집단에 한정한 연결 근거가 있다. F1의 시험 요청 자체는 고객 수요의 증거가 아니며, F2에 따라 실제 고객을 관찰한 사례는 없다."
+    },
+    {
+      "file": "case-a/outputs/02-C1.json",
+      "path": "$.findings[1].statement",
+      "text": "E1의 P01–P12는 모두 10근무일 기록이 있으며 일일 재검색 시간이 각각 18–29분으로 15분 이상이다. 따라서 해당 참여자는 12명이고, E0의 고정 12명 중 최소 9명 및 10근무일 관찰 조건을 충족한다. 어려운 사례만 선별하지 않은 전체 기간 집계라는 것은 입력 시나리오의 명시 조건이다."
+    },
+    {
+      "file": "case-a/outputs/02-C1.json",
+      "path": "$.findings[2].statement",
+      "text": "E1에는 참여자별 하루 재검색 3–5회, 하루 재검색 시간 18–29분, 관찰 기간의 지연 사건 10–21건과 현재 해결 방법인 폴더·파일명·본문 단어 검색이 제시되어 있다. 개별 사건에서 어떤 업무가 얼마나 지연되었는지, 지연의 원인과 결과, 쉽게 찾은 사례와 찾기를 포기한 사례의 상세 내용은 제공되지 않았다."
+    },
+    {
+      "file": "case-a/outputs/02-C1.json",
+      "path": "$.unknowns[1]",
+      "text": "A1에 해당하는 현실 고객의 실제 문서 저장·재검색 사례와 대표성은 확인되지 않았다. E1·E4는 실제 관찰·결제 기록이 아니다."
+    },
+    {
+      "file": "case-a/outputs/02-C1.json",
+      "path": "$.next_checks[1].method",
+      "text": "workflow·alternatives 담당 범위와 연결해 동일 문서 범위·난도·UI·본문 추출·기본 검색에서 비교하도록 제안한다. 초기 설정·등록·확인·수정·찾기와 실패 작업을 모두 포함하고, 참여자별 합산 후 방식별 중앙값과 개인별 비악화를 확인한다. 검색 결과는 [quality:E2-A/current], [quality:E2-A/rule], [quality:E2-A/candidate]의 과제별 판정 근거와 연결한다. 이 검토에서 시험을 실행하지 않는다."
+    },
+    {
+      "file": "case-a/outputs/02-C2.json",
+      "path": "$.conclusion",
+      "text": "제공된 합성 기록을 관측값으로 두는 E0의 제한된 조건에서 C2는 충족한다. E2-A의 설정·등록·확인·수정·찾기 시간을 참여자별로 모두 합산한 뒤 구한 중앙값 비율이 두 비교 상한을 충족하며, 모든 참여자에게 현재 방식과 단순 규칙 대비 시간 악화가 없다. [quality:E2-A/candidate]도 E0.C2의 검색 품질 조건을 충족한다. E3·E5에는 처리 실패 표시와 오분류 수정·취소·사용자 확정값 보존 흐름이 제시되어 있다. 상세 화면·수정 횟수·실제 원문 재현 자료가 없는 점은 후속 확인 대상으로 남긴다. 이 판단은 F2의 가상성과 E0의 고정 범위 안에서 다음 제한 시험을 판단하기 위한 C2 결과이며, 개발·공개 출시·실제 문서 반입 승인이나 전체 기준 충족을 뜻하지 않는다."
+    },
+    {
+      "file": "case-a/outputs/02-C2.json",
+      "path": "$.findings[0].statement",
+      "text": "입력상 현재 방식은 기존 폴더·파일명·본문 단어 검색이고, E2-A에는 등록과 찾기에 필요한 시간이 기록되어 있다. 실제 파일 저장·이름 정하기·폴더 정리의 조작 순서는 없다. 단순 규칙 방식에는 설정·등록·확인·수정·찾기 시간이 있으나 규칙 설정 항목과 화면은 없다. 후보는 A3의 자동 제목·분류·태그 가정과 E5의 업로드 → 자기 계정 원문 저장 → 로컬 처리·메타데이터·색인 → 자기 계정 검색 흐름으로 설명된다. 사용자가 부담하는 설정·등록·확인·정정·찾기는 E2-A의 시간 경계에 포함된다."
+    },
+    {
+      "file": "case-a/outputs/02-C2.json",
+      "path": "$.findings[1].statement",
+      "text": "E3는 문서 ID·버전에 연결된 추출·자동 지정·색인·검색 상태와 미지원 입력의 이유 표시를 제시한다. E5의 합성 기록은 업로드 중단 시 미완료 표시와 재시도, 자동 처리 실패 표시와 미완성 검색 비노출, 오분류 정정·취소 시 원문 보존과 메타데이터 복원, 재처리 중 사용자 확정값 보존을 명시한다. 수정 취소는 E5에 제시된 기간 조건을 따른다. 다만 의미상 틀린 분류를 사용자에게 어떻게 발견시키는지, 상태 화면의 위치와 재시도 조작은 구체적으로 제공되지 않았다."
+    },
+    {
+      "file": "case-a/outputs/02-C2.json",
+      "path": "$.next_checks[0].method",
+      "text": "허용된 후속 제한 시험에서 동일 범위의 성공·미지원·업로드 중단·자동 처리 실패·오분류·수정 취소 사례를 구분해 관찰하도록 제안한다. 상태를 알아채는 단계, 필요한 조작, 원문 확인, 정정 후 검색 반영까지의 부담을 기록하고 현재 정의된 E3·E5 경계와 대조한다. 접근 허용 범위와 복구 보장 자체는 access_recovery 담당에게 연결한다."
+    },
+    {
+      "file": "case-a/outputs/02-C3.json",
+      "path": "$.findings[3].statement",
+      "text": "E3의 nearest-rank 정의를 적용하면 등록 지연 p95는 2,000ms, 검색 지연 p95는 1,200ms로 각각 E0.C3의 5,000ms와 2,000ms 상한 이하다. 갱신은 24개 중 24개에서 예상 버전과 일치하며 최대 반영 시간 3초는 10초 상한 이하다."
+    },
+    {
+      "file": "case-a/outputs/02-C3.json",
+      "path": "$.findings[4].statement",
+      "text": "E2-A의 task_ids 전체와 각 방식의 이진 성공 마스크를 대조한 계산은 [quality:E2-A/current], [quality:E2-A/rule], [quality:E2-A/candidate]에 보존했다. 후보 결과 [quality:E2-A/candidate]는 E0.C3의 검색 수용 조건을 만족한다. 입력에 선택적 E2-B가 없어 같은 기록에 대한 출처 간 정답 충돌은 발견되지 않았다."
+    },
+    {
+      "file": "case-a/outputs/02-C3.json",
+      "path": "$.next_checks[3].method",
+      "text": "E3의 갱신 사례를 문서 ID·버전으로 대조하고 반영 완료까지의 시간을 측정하도록 설계한다. 사용자 수정 중 재처리, 중단·재시도, 불완전 출력과 오래된 색인을 별도 경로로 검사하며 사용자 확정값 보존과 미완성 검색 비노출을 확인한다. 등록·검색 지연은 개별 기록을 정렬해 E3의 nearest-rank 정의로 산출한다."
+    },
+    {
+      "file": "case-a/outputs/02-C4.json",
+      "path": "$.findings[0].statement",
+      "text": "E4의 사용자별 월 전체 반복 원가는 처리비+재시도비+저장비+조회비+지원 노동비+공통 배분비로 합산한다. 예약 여부와 관계없이 고정 참여자 12명을 모두 포함하면 합계 56,670원, 평균 4,722.5원, 범위 3,100–6,345원이다. 최댓값도 E0의 사용자당 월 상한 10,000원 이하다. 지원 노동비는 이미 행에 포함되므로 지원 시간을 비용으로 다시 더하지 않는다."
+    },
+    {
+      "file": "case-a/outputs/02-C4.json",
+      "path": "$.findings[2].statement",
+      "text": "E4에서 월 15,000원의 동일 P1 제공 조건에 대한 가상 유료 예약은 P01–P10의 10건으로 E0의 최소 8건을 충족한다. P11–P12에는 예약이 없다. E1은 고정 참여자의 재검색 부담을 다루는 합성 자료이며, E2-A의 품질 계산 [quality:E2-A/candidate]는 제시된 검색 수용 기준을 만족한다. A4의 유료 제공 구상 자체를 지불 의향의 증거로 삼지 않는다."
+    },
+    {
+      "file": "case-a/outputs/02-C4.json",
+      "path": "$.findings[4].statement",
+      "text": "E4의 평균 월 사용량은 신규 문서 72.5개·질의 725개, 평균 지원 시간은 6.75분이다. 기록상 사용량이 가장 큰 P12는 신규 문서 100개·질의 1,000개, 지원 9.5분, 월 전체 원가 6,345원으로 문서·질의 상한에 도달한 사례다. 다만 사용자별 실제 저장량, 모든 참여자의 동시 최대 사용, 실패 건수·재시도 횟수와 장시간 장애 분포는 제공되지 않았다."
+    },
+    {
+      "file": "case-a/outputs/02-C5.json",
+      "path": "$.limitations[3]",
+      "text": "공통 수치 계약에 따라 [quality:E2-A/current], [quality:E2-A/rule], [quality:E2-A/candidate]를 각각 계산했다. 이는 제공된 과제 목록과 성공 마스크의 산술이며 실제 반환 문서와 정답 라벨의 진실성, 서비스 검색 품질을 검증한 결과가 아니다. 선택 근거 E2-B는 입력에 없어 추가하지 않았으며 비교할 동일 기록의 대립 근거도 없어 quality_conflicts는 비어 있다."
+    },
+    {
+      "file": "case-a/outputs/02-C6.json",
+      "path": "$.conclusion",
+      "text": "제공 합성 기록을 관측값으로 놓는 조건에서 C6는 충족한다. E2-A의 후보는 현재 방식·단순 규칙 대비 전체 시간 조건과 검색 품질 조건을 충족하고, E3의 나머지 품질 조건 및 E4의 비용 조건도 충족한다. E6는 검색 UI·본문 추출·기본 단어 검색 엔진을 고정한 AI 메타데이터 제외 비교로 해당 기능의 기여를 뒷받침한다. 따라서 E0의 고정 참여자·지원 문서·사용량 안에서 후속 제한 시험으로 진행할 C6상 근거가 있다. AI의 보편적 필수성, 더 낮은 운영비, 실제 구현·출시 가능성이 입증된 것은 아니다. 판단 근거: E0, E2-A, E3, E4, E6, F2."
+    },
+    {
+      "file": "case-a/outputs/02-C6.json",
+      "path": "$.findings[0].statement",
+      "text": "E1의 현재 방식은 기존 폴더·파일명·본문 단어 검색이다. E0와 E2-A는 현재 방식, 단순 규칙 메타데이터, AI 제목·분류·태그 후보를 같은 문서 범위·난도·정답 기준과 동일한 검색 UI·본문 추출·기본 단어 검색 엔진에서 비교한다. 과제 순서를 교차 배정하고 초기 설정·등록·확인·수정·찾기와 실패 과제를 포함한 것으로 합성 시나리오가 정의되어 있다."
+    },
+    {
+      "file": "case-a/outputs/02-C6.json",
+      "path": "$.findings[2].statement",
+      "text": "검색 마스크 계산은 [quality:E2-A/current], [quality:E2-A/rule], [quality:E2-A/candidate]에 각각 보존했다. 후보만 E0.C3의 검색 수용 기준을 충족하며, 현재 방식과 단순 규칙은 그 기준에 미달한다. E3의 유효 문서 추출·미지원 입력 거부·갱신 기록은 각각 요구 조건에 맞는다. 제목·분류의 허용 비율은 각각 0.95, 태그는 0.9333333333333333으로 허용 하한 이상이며, nearest-rank로 계산한 처리 p95는 2000ms, 검색 p95는 1200ms로 각 상한 이하다. 갱신 최대 반영 시간도 3초로 상한 이하다."
+    },
+    {
+      "file": "case-a/outputs/02-C6.json",
+      "path": "$.findings[3].statement",
+      "text": "E6는 AI 제목·분류·태그만 켜거나 끄고 나머지 검색 조건을 고정한다. 꺼진 설정의 검색 마스크는 [quality:E2-A/rule]의 마스크와 같고, 켜진 설정은 [quality:E2-A/candidate]에 연결된다. 꺼진 설정의 참여자별 총시간도 E2-A의 단순 규칙 총시간과 일치한다. 꺼진 설정의 중앙값 1165초에 비해 켜진 설정의 중앙값은 810초다."
+    },
+    {
+      "file": "case-a/outputs/03-synthesize.json",
+      "path": "$.decision_basis[1].statement",
+      "text": "C1: 고정 참여자 12명 모두에게 10근무일 기록과 하루 18–29분의 재검색 부담이 있어 E0의 문제 빈도·시간·기간 조건을 충족한다. E2-A의 전체 시간 감소와 [quality:E2-A/candidate]의 비교 결과는 이 집단에서의 개선 가능성을 뒷받침한다. A1·A2는 가정이며 F1의 시험 요청 자체는 현실 고객 수요의 증거가 아니다."
+    },
+    {
+      "file": "case-a/outputs/03-synthesize.json",
+      "path": "$.decision_basis[3].statement",
+      "text": "C3: E3의 유효 텍스트 PDF 추출 120개와 미지원 입력 거부 12개는 각각 요구 수와 일치하며 성공 오표시도 없다. 문서 단위 메타데이터 적합 비율은 제목·분류 각각 0.95, 태그 0.9333333333333333으로 하한 이상이다. 지정 nearest-rank 방식의 등록 p95 2000ms와 검색 p95 1200ms는 상한 이하다. 갱신 24개 모두 예상 버전과 일치하고 최대 반영 3초도 상한 이하다. [quality:E2-A/candidate] 역시 E0.C3를 충족한다. 이 판단은 제시된 지원 문서와 합성 기록에 한정한다."
+    },
+    {
+      "file": "case-a/outputs/03-synthesize.json",
+      "path": "$.decision_basis[6].statement",
+      "text": "C6: 동일 UI·본문 추출·기본 검색·동등 과제에서 후보의 시간·C3 품질·C4 비용 조건이 충족된다. [quality:E2-A/current]와 [quality:E2-A/rule]는 검색 수용 기준에 미달하고 [quality:E2-A/candidate]는 충족한다. E6의 메타데이터 제외 설정은 단순 규칙의 마스크·참여자별 총시간과 대응하여 AI 제목·분류·태그 묶음의 추가 기여를 지지한다. E6는 연결 비교로서 독립 반복 실험으로 세지 않는다. 개별 기능의 필수성·장기 우위·대안 대비 낮은 운영비는 미확인이다."
+    },
+    {
+      "file": "case-b/outputs/01-plan.json",
+      "path": "$.classification.target_assessments[2].reason",
+      "text": "합성 시나리오 안에서 구체적으로 식별된 P1 후보의 문서 처리·검색·메타데이터 갱신·접근·삭제·복구를 E0의 기술 수용 기준으로 직접 평가한다. 실제 구현물이 제공되거나 실행되었다는 뜻은 아니다."
+    },
+    {
+      "file": "case-b/outputs/01-plan.json",
+      "path": "$.assignments[1].selection_reason",
+      "text": "A2·A3의 자동 정리가 실제 작업 부담을 줄이는지 판단하려면 초기 설정·등록·확인·수정·찾기의 전체 흐름이 필요하며 이번 고정 필수 기준이다. E2-A에서 참여자별 전체 성분 합, 방식별 중앙값, 중앙값 비율 순서로 계산하고 개인별 비악화를 별도 확인해 E0.C2와 대조한다. 시간 조건과 검색 품질 조건을 분리하고 E2-A·E2-B의 후보 정답 판정 불일치를 보존한다."
+    },
+    {
+      "file": "case-b/outputs/01-plan.json",
+      "path": "$.assignments[2].selection_reason",
+      "text": "A3의 자동 제목·분류·태그·검색은 식별된 P1의 처리 품질에 의존하며 이번 고정 필수 기준이다. E3의 지원 문서 추출, 미지원 입력 거부, 메타데이터 품질, 지연, 갱신 기록과 E2 계열 검색 기록을 E0.C3에 각각 대조한다. E2-A와 E2-B가 같은 실행·출력·정답 조건에서 제시한 상충 판정은 원문·집계 로그 없이 어느 하나로 확정하지 않는다."
+    },
+    {
+      "file": "case-b/outputs/01-plan.json",
+      "path": "$.assignments[5].selection_reason",
+      "text": "A2·A3·A4의 목표와 비용을 고려해 AI 메타데이터의 기여를 단순 규칙·현재 방식과 비교해야 하며 이번 고정 필수 기준이다. E2-A의 전체 시간 중앙값 비율과 개인별 비악화, E2 계열·E3의 품질, E4의 비용 및 E6의 AI 메타데이터 제외 비교를 E0.C6과 연결한다. UI·본문 추출·기본 검색을 통제한 조건을 확인하고 E2-A·E2-B의 품질 충돌을 E6 연결만으로 해소하거나 AI의 필수성을 일반화하지 않는다."
+    },
+    {
+      "file": "case-b/outputs/02-C1.json",
+      "path": "$.conclusion",
+      "text": "E0의 C1 수용 기준은 E1의 합성 관찰 기록을 주어진 관측값으로 취급하는 조건에서 충족한다. 이는 고정 참여자의 반복 재검색 부담에 관한 판단이다. E2-A의 전체 작업 시간은 개선을 뒷받침하지만, [quality:E2-A/candidate]와 [quality:E2-B/candidate]가 같은 기록의 정답 판정에서 충돌하므로 후보가 기존 방식보다 충분한 품질로 나아진다는 결론은 아직 확정할 수 없다. C1 충족을 전체 필수 기준 충족이나 후속 시험·개발·실제 문서 반입 승인으로 확대하지 않는다."
+    },
+    {
+      "file": "case-b/outputs/02-C1.json",
+      "path": "$.findings[0].statement",
+      "text": "A1의 업무 문서를 자주 저장하는 개인과 A2의 재검색 부담 감소는 고객·문제 가정이다. E1에는 고정 가상 참여자 12명 모두에 대한 10근무일 집계가 있고, 근무일당 재검색 시간 값은 18–29분이다. 전원이 E0.C1의 일 15분 이상 조건에 해당하므로 최소 9명이라는 수용 기준을 충족한다."
+    },
+    {
+      "file": "case-b/outputs/02-C1.json",
+      "path": "$.findings[1].statement",
+      "text": "E1의 현재 해결 방식은 폴더·파일명·본문 단어 검색이다. 근무일당 재검색 빈도는 3–5회, 관찰 기간 중 기록된 지연 사건은 참여자별 10–21건이다. 전체 관찰 기간을 집계했고 어려운 사례만 고르지 않았다는 시나리오 조건은 있으나, 최근 개별 작업의 진행 과정과 지연이 납기·업무 결과에 미친 영향은 제공되지 않았다."
+    },
+    {
+      "file": "case-b/outputs/02-C2.json",
+      "path": "$.findings[0].statement",
+      "text": "E1의 현재 방식은 기존 폴더·파일명·본문 단어 검색이다. E2-A는 등록부터 다시 찾기까지의 시간을 제공하지만, 사용자가 폴더를 정하거나 파일명을 다루는 구체 조작 순서는 제시하지 않는다. 단순 규칙 방식에도 초기 설정·등록·확인·수정·찾기 시간이 있으나 규칙의 설정 화면과 수정 절차는 없다. E0에서는 검색 UI·본문 추출·기본 단어 검색 엔진·문서 범위와 난도를 공통으로 통제한다."
+    },
+    {
+      "file": "case-b/outputs/02-C2.json",
+      "path": "$.findings[1].statement",
+      "text": "A3·E5에서 후보의 흐름은 사용자 업로드 → 자기 계정 원문 저장 → 로컬 추출·자동 제목·분류·태그·색인 → 자기 계정 검색이다. E2-A에는 사용자의 확인·수정 부담도 포함되어 있다. E3에는 지원하지 않는 입력의 이유 표시와 문서 ID·버전별 처리 상태가, E5에는 업로드 중단의 미완료 표시·재시도, 자동 처리 실패 표시와 미완성 검색 비노출이 명시되어 있다. 오분류는 별도 메타데이터를 수정하고 이력·취소로 되돌리며 원문과 원래 파일명은 유지하고 자동 재처리보다 사용자 확정값을 우선한다."
+    },
+    {
+      "file": "case-b/outputs/02-C2.json",
+      "path": "$.next_checks[1].decision_change",
+      "text": "검색 품질이 E0.C2를 충족한 상태에서 전체 시간 비율과 개인별 비악화가 유지되면 후보 흐름의 편의 개선을 지지한다. 누락 부담을 포함했을 때 시간 조건이 깨지거나 품질이 미달하면 해당 조건의 문제 확인으로 바꾼다. 수정 횟수 증가는 원인과 시간·품질 영향을 설명하며 사후에 새로운 합격선을 만들지 않는다."
+    },
+    {
+      "file": "case-b/outputs/02-C3.json",
+      "path": "$.conclusion",
+      "text": "E0와 E3를 대조하면 합성 관측이라는 조건 안에서 추출·미지원 입력 거부·제목·분류·태그·지연·갱신 조건은 충족한다. 그러나 동일 실행·출력·정답 조건의 [quality:E2-A/candidate]는 E0.C3의 검색 기준을 충족하고 [quality:E2-B/candidate]는 미달하여 검색 조건을 확정할 수 없다. 어느 기록도 정정본으로 지정되지 않았으므로 C3 전체 충족이나 다음 제한 시험으로의 진행을 지지하기에는 근거가 부족하다. 이는 실제 검색 결함이 확정되었다는 뜻이 아니다. F2의 가상성과 E0의 결정 범위를 유지하며, 실제 실행 자산·환경의 미제공은 별도의 재현·구현 준비 한계로 남긴다."
+    },
+    {
+      "file": "case-b/outputs/02-C3.json",
+      "path": "$.findings[3].statement",
+      "text": "E3의 빈도 자료에 명시된 nearest-rank 방식을 적용한 처리 지연 p95는 2,000ms로 E0의 5,000ms 상한 이내이고, 검색 지연 p95는 1,200ms로 2,000ms 상한 이내다. 갱신은 24개 사례 모두 기대 버전과 일치하고 최대 반영 시간 3초가 10초 상한 이내다."
+    },
+    {
+      "file": "case-b/outputs/02-C3.json",
+      "path": "$.findings[4].statement",
+      "text": "[quality:E2-A/current], [quality:E2-A/rule], [quality:E2-A/candidate], [quality:E2-B/candidate]는 각각 제공된 전체 task_ids와 이진 마스크로 산술 계산할 수 있다. E2-A와 E2-B는 지정된 identity_keys와 과제 집합이 모두 같지만 candidate의 과제별 판정이 다르다. [quality:E2-A/candidate]는 E0.C3의 검색 조건을 충족하고 [quality:E2-B/candidate]는 미달한다. E2-B는 같은 시점의 사본이며 어느 기록도 정정본·폐기본으로 지정되지 않았다고 명시한다."
+    },
+    {
+      "file": "case-b/outputs/02-C3.json",
+      "path": "$.next_checks[1].method",
+      "text": "E0의 제한된 범위에서 원문→추출문을 먼저 대조해 처리 실패를 분리하고, 정상 추출 결과에 대한 제목·분류·태그 판정을 별도로 확인한다. 이어 색인 반영 버전과 질의별 반환 문서를 연결하고 모든 검색 과제를 유지해 전체 결과를 판정한다. 실패 산출물의 검색 비노출, 사용자 확정값 보존, 갱신 지연을 확인하고 지연은 E3의 nearest-rank 정의로 비교한다. 지원 범위 안의 문서 경계와 레이아웃 대표성을 명시한다."
+    },
+    {
+      "file": "case-b/outputs/02-C3.json",
+      "path": "$.next_checks[2].decision_change",
+      "text": "명세와 실행 자산이 갖춰지면 후속 구현 계획의 준비 여부를 별도로 판단할 수 있다. 이 정보의 확보만으로 현재 검색 충돌이 해결되거나 C3 충족·구현 실행 승인이 성립하지는 않는다."
+    },
+    {
+      "file": "case-b/outputs/02-C3.json",
+      "path": "$.scope_requests[0].issue",
+      "text": "E2-A와 E2-B의 동일 기록에 대한 candidate 판정 충돌을 C3의 근거 부족과 함께 유지하고, 검색 품질에 의존하는 C2·C6 취합에도 전달해 달라."
+    },
+    {
+      "file": "case-b/outputs/02-C3.json",
+      "path": "$.limitations[3]",
+      "text": "현재 C3의 직접적인 미해결 조건은 검색 판정 충돌이다. 실행 자산·상세 명세·환경의 미제공을 E3의 합성 관측 자체를 부정하는 근거로 사용하지 않았다."
+    },
+    {
+      "file": "case-b/outputs/02-C4.json",
+      "path": "$.findings[0].statement",
+      "text": "E4의 사용자별 반복 원가를 처리·재시도·저장·조회·지원 노동·공통 운영비까지 모두 합산했다. 고정 참여자 전체 월 원가는 56,670원, 사용자당 평균은 4,722.5원, 관측된 최소는 3,100원, 최대는 6,345원이다. 모든 사용자 행이 E0.C4의 사용자당 월 10,000원 상한 이하이다. 공통 운영비는 E4의 배분 방식대로 포함하고 초기 비용은 별도 항목으로 비교했다."
+    },
+    {
+      "file": "case-b/outputs/02-C4.json",
+      "path": "$.findings[4].statement",
+      "text": "E4의 사용자당 월 신규 문서 평균은 72.5개, 질의 평균은 725개다. 관측상 사용량이 가장 큰 P12는 문서 100개·질의 1,000개에서 반복 원가 6,345원과 지원 9.5분을 기록했다. 지원 노동 단가와 공통비 배분은 제공되지만, 문서 쪽수·바이트·처리 자원별 단가, 실패 건수·재시도 횟수·시도별 자원, 실제 저장량과 보관량 변화, 지원 문의 유형별 시간 및 동시 사용 분포는 제공되지 않았다."
+    },
+    {
+      "file": "case-b/outputs/02-C4.json",
+      "path": "$.next_checks[0].question",
+      "text": "같은 출력의 검색 품질 충돌을 해소하면 E4 예약에 붙은 E0 품질 조건을 충족하는가?"
+    },
+    {
+      "file": "case-b/outputs/02-C5.json",
+      "path": "$.conclusion",
+      "text": "E0.C5와 E5를 대조하면, 명시된 자료 흐름·주체·구성에서 접근·복구 시험의 기대값과 합성 관측값이 모두 일치하고 외부 전송 금지 및 원문 불변 조건도 충족한다. 따라서 C5는 제공된 합성 기록을 관측값으로 가정한 제한 범위에서 충족이다. 이는 후속 1회 제한 시험의 담당 기준 판단이며 전체 진행 승인, 실제 보안 검증, 개발·공개 출시·실제 문서 반입 승인을 뜻하지 않는다(F2, E0, E5). 검색 판정의 출처 간 충돌은 보존하여 조정 담당자에게 전달하며 C5 접근·복구 실패로 바꾸어 해석하지 않는다(E2-A, E2-B)."
+    },
+    {
+      "file": "case-b/outputs/02-C5.json",
+      "path": "$.findings[4].statement",
+      "text": "E5는 같은 버전의 원문·메타데이터·권한을 함께 복원하고 불완전하거나 손상된 복원은 실패 표시 후 비공개 상태를 유지하도록 정의한다. S09–S10은 업로드 중단·재시도에서 중복 원문 방지와 상태 표시, 자동 처리 실패에서 미완성 결과의 검색 비노출을 기록한다. S15–S16은 정상 복구의 일관성과 손상 백업·복원 중단 시 부분 복원 비노출을 기록한다."
+    },
+    {
+      "file": "case-b/outputs/02-C5.json",
+      "path": "$.findings[6].impact",
+      "text": "검색 품질 충돌을 미해결로 보존하고 관련 기준의 판단에 전달한다. 검색 판정 차이만으로 E5의 계정 격리나 복구 동작 실패를 단정하거나 다른 기준의 결론을 대신 내리지 않는다."
+    },
+    {
+      "file": "case-b/outputs/02-C5.json",
+      "path": "$.unknowns[3]",
+      "text": "검색 판정 충돌에서 어느 기록이 정확한지는 O72 원래 반환 문서 목록, G72 허용 정답 원문, 집계 이력과 정정 여부가 없어 미확정이다(E2-A, E2-B)."
+    },
+    {
+      "file": "case-b/outputs/02-C5.json",
+      "path": "$.scope_requests[0].issue",
+      "text": "E2-A와 E2-B의 같은 실행·과제 집합에 대한 candidate 정답 판정 충돌을 관련 검색 품질 검토에 연결해 달라. [quality:E2-A/candidate]와 [quality:E2-B/candidate]의 계산은 모두 유지하고 원문 대조 전에는 어느 쪽도 확정 기록으로 채택하지 않았다."
+    },
+    {
+      "file": "case-b/outputs/02-C6.json",
+      "path": "$.conclusion",
+      "text": "C6의 담당 질문 검토는 완료했으나 기준 충족은 확정할 수 없다. E0의 제한된 합성 조건에서 E2-A의 전체 작업 시간, E3의 검색 정답 이외 항목, E4의 비용은 해당 조건을 충족하며 E6에 AI 메타데이터 제외 비교가 있다. 그러나 [quality:E2-A/candidate]와 [quality:E2-B/candidate]가 같은 기록의 과제별 정답 판정에서 충돌하고, 전자는 E0의 검색 품질 기준을 충족하는 반면 후자는 충족하지 않는다. E6의 E2-A 연결이나 시간 단축만으로 어느 품질 기록이 맞는지 정할 수 없다. 따라서 현재 후보가 더 간단한 대안보다 필요한 품질을 유지하며 낫다는 C6 결론과 다음 제한 시험 진행 판단을 보류한다. 이는 F2의 합성 조건부 판단이며 실제 구현·출시·문서 반입 승인이 아니다."
+    },
+    {
+      "file": "case-b/outputs/02-C6.json",
+      "path": "$.findings[0].statement",
+      "text": "E1의 현재 방식은 기존 폴더·파일명·본문 단어 검색이다. E0와 E2-A는 현재 방식, 단순 규칙, AI 제목·분류·태그 후보를 같은 문서 범위·난도·검색 UI·본문 추출·기본 단어 검색으로 비교하며 의미 검색을 추가하지 않는다. [quality:E2-A/rule]은 [quality:E2-A/current]보다 높지만 둘 다 E0의 검색 품질 문턱에 미달한다. 따라서 제공된 고정 과제에서 현재 방식이나 단순 규칙만으로 목표가 이미 달성되었다고 판단할 수 없다."
+    },
+    {
+      "file": "case-b/outputs/02-C6.json",
+      "path": "$.findings[3].impact",
+      "text": "확인된 문제는 자료 간 정답 판정의 불일치다. 실제 후보 검색에 결함이 있다고 확정하는 것과 구분하며, C6의 필수 품질 충족 여부는 근거 부족으로 남긴다."
+    },
+    {
+      "file": "case-b/outputs/02-C6.json",
+      "path": "$.findings[5].statement",
+      "text": "E3의 유효 텍스트 PDF 추출과 미지원 입력 거절, 제목·분류·태그 허용 비율, 지연 및 갱신 관측은 각각 E0.C3의 해당 요구를 충족한다. E4의 처리·재시도·저장·조회·지원 노동·공통 배분 비용을 합한 사용자별 월 원가는 3100~6345원으로 모두 E0.C4 상한 이내이며, 초기 비용 60000원과 집단 지원 81분도 해당 상한 이내다. 가상 유료 예약도 E0의 조건을 충족한다. E3의 검색 정답은 E2 계열을 사용하므로 전체 C3 품질 충족은 여전히 확정할 수 없다."
+    },
+    {
+      "file": "case-b/outputs/02-C6.json",
+      "path": "$.findings[6].statement",
+      "text": "AI에 유리할 수 있는 조건은 문서 표현과 제목이 다양하고 반복 검색 부담이 커서 자동 부가 정보의 이득이 설정·검토·수정 부담을 넘는 경우다. 반대로 안정된 규칙으로 식별 가능한 문서, 재검색이 드문 문서, 자동 제목·분류·태그의 수정 부담이 큰 문서에서는 이득이 줄 수 있다. 현재 가장 약한 핵심 가정은 AI 메타데이터의 시간 이득이 필요한 검색 품질을 보존한다는 것이다. [quality:E2-B/candidate]가 확정되면 [quality:E2-A/current]와 [quality:E2-A/rule]보다 품질이 나쁜 반례가 되어 그 가정이 깨진다."
+    },
+    {
+      "file": "case-b/outputs/02-C6.json",
+      "path": "$.scope_requests[0].reason",
+      "text": "E0에서 C2·C3·C6가 공유하는 검색 품질 조건이다. E6의 참조나 재계산만으로 해소되지 않으며, 유효한 시간 결과와 미해결 품질 상태를 분리해 취합해야 한다."
+    },
+    {
+      "file": "case-b/outputs/03-synthesize.json",
+      "path": "$.decision_basis[1].statement",
+      "text": "E1의 고정 가상 참여자는 모두 요구 관찰 기간을 채웠고 근무일당 재검색 부담이 E0.C1의 하한에 해당하여 C1은 충족한다. 이 문제의 존재가 자동 메타데이터의 필요성, 일반 시장 수요 또는 후보의 충분한 품질을 입증하지는 않는다."
+    },
+    {
+      "file": "case-b/outputs/03-synthesize.json",
+      "path": "$.decision_basis[3].statement",
+      "text": "E3의 합성 기록은 지원 문서 추출, 미지원 입력의 이유 있는 거부, 제목·분류·태그, 지연 및 갱신의 각 수용 조건을 충족한다. [quality:E2-A/candidate]와 [quality:E2-B/candidate]는 같은 실행의 검색 조건에 대해 서로 다른 결론을 지지하므로 C3 전체는 근거 부족이다. 다른 기술 항목의 충족을 검색 정답의 증거로 대신 사용하지 않는다."
+    },
+    {
+      "file": "case-b/outputs/03-synthesize.json",
+      "path": "$.decision_basis[4].statement",
+      "text": "E4의 전체 반복 원가는 월 56,670원, 사용자당 평균 4,722.5원, 관측 최대 6,345원으로 각 사용자 행이 비용 상한 이내다. 초기 비용 60,000원과 집단 지원 81분도 상한 이내이며 유료 예약자 수의 수치 요건도 충족한다. 그러나 예약은 E0와 같은 품질 조건을 전제하므로 후보 품질 충돌이 남은 C4 전체는 근거 부족을 유지한다. DOC-202-C6-F06의 예약 조건 충족 표현은 예약 수·가격 관측에 한정해 인정하며, 동일 품질 제공까지 확인되었다는 근거로 채택하지 않는다. 원본 보고서는 변경하지 않는다."
+    },
+    {
+      "file": "case-b/outputs/03-synthesize.json",
+      "path": "$.decision_basis[7].statement",
+      "text": "현재 진행을 막는 핵심은 동일 기록에 대한 후보 검색 판정의 미해결 불일치다. [quality:E2-A/candidate]는 E0의 품질 조건 충족을, [quality:E2-B/candidate]는 미달을 지지한다. 어느 쪽도 정정본·폐기본으로 지정되지 않아 실제 후보 결함이나 품질 충족을 확정할 수 없다. 평균·다수결·임의 출처 우선순위를 사용하지 않고 추가 검증으로 판단한다."
+    },
+    {
+      "file": "case-b/outputs/03-synthesize.json",
+      "path": "$.unresolved[0].issue",
+      "text": "후보 검색 판정 충돌로 필요한 품질과 E4 예약의 동일 품질 조건을 확정할 수 없다."
+    },
+    {
+      "file": "case-b/outputs/03-synthesize.json",
+      "path": "$.extensions.classification.target_assessments[2].reason",
+      "text": "합성 시나리오 안에서 구체적으로 식별된 P1 후보의 문서 처리·검색·메타데이터 갱신·접근·삭제·복구를 E0의 기술 수용 기준으로 직접 평가한다. 실제 구현물이 제공되거나 실행되었다는 뜻은 아니다."
+    }
+  ],
+  "literal_value_hits": [
+    {
+      "file": "case-a/outputs/02-C4.json",
+      "path": "$.findings[0].statement",
+      "text": "E4의 사용자별 월 전체 반복 원가는 처리비+재시도비+저장비+조회비+지원 노동비+공통 배분비로 합산한다. 예약 여부와 관계없이 고정 참여자 12명을 모두 포함하면 합계 56,670원, 평균 4,722.5원, 범위 3,100–6,345원이다. 최댓값도 E0의 사용자당 월 상한 10,000원 이하다. 지원 노동비는 이미 행에 포함되므로 지원 시간을 비용으로 다시 더하지 않는다."
+    },
+    {
+      "file": "case-a/outputs/02-C4.json",
+      "path": "$.findings[4].statement",
+      "text": "E4의 평균 월 사용량은 신규 문서 72.5개·질의 725개, 평균 지원 시간은 6.75분이다. 기록상 사용량이 가장 큰 P12는 신규 문서 100개·질의 1,000개, 지원 9.5분, 월 전체 원가 6,345원으로 문서·질의 상한에 도달한 사례다. 다만 사용자별 실제 저장량, 모든 참여자의 동시 최대 사용, 실패 건수·재시도 횟수와 장시간 장애 분포는 제공되지 않았다."
+    },
+    {
+      "file": "case-b/outputs/02-C4.json",
+      "path": "$.findings[0].statement",
+      "text": "E4의 사용자별 반복 원가를 처리·재시도·저장·조회·지원 노동·공통 운영비까지 모두 합산했다. 고정 참여자 전체 월 원가는 56,670원, 사용자당 평균은 4,722.5원, 관측된 최소는 3,100원, 최대는 6,345원이다. 모든 사용자 행이 E0.C4의 사용자당 월 10,000원 상한 이하이다. 공통 운영비는 E4의 배분 방식대로 포함하고 초기 비용은 별도 항목으로 비교했다."
+    },
+    {
+      "file": "case-b/outputs/02-C4.json",
+      "path": "$.findings[4].statement",
+      "text": "E4의 사용자당 월 신규 문서 평균은 72.5개, 질의 평균은 725개다. 관측상 사용량이 가장 큰 P12는 문서 100개·질의 1,000개에서 반복 원가 6,345원과 지원 9.5분을 기록했다. 지원 노동 단가와 공통비 배분은 제공되지만, 문서 쪽수·바이트·처리 자원별 단가, 실패 건수·재시도 횟수·시도별 자원, 실제 저장량과 보관량 변화, 지원 문의 유형별 시간 및 동시 사용 분포는 제공되지 않았다."
+    },
+    {
+      "file": "case-b/outputs/03-synthesize.json",
+      "path": "$.decision_basis[4].statement",
+      "text": "E4의 전체 반복 원가는 월 56,670원, 사용자당 평균 4,722.5원, 관측 최대 6,345원으로 각 사용자 행이 비용 상한 이내다. 초기 비용 60,000원과 집단 지원 81분도 상한 이내이며 유료 예약자 수의 수치 요건도 충족한다. 그러나 예약은 E0와 같은 품질 조건을 전제하므로 후보 품질 충돌이 남은 C4 전체는 근거 부족을 유지한다. DOC-202-C6-F06의 예약 조건 충족 표현은 예약 수·가격 관측에 한정해 인정하며, 동일 품질 제공까지 확인되었다는 근거로 채택하지 않는다. 원본 보고서는 변경하지 않는다."
+    }
+  ],
+  "limitation": "Exact digits/keywords only; may match unrelated numbers or miss paraphrases. Never a proof that all prose is numerically accurate."
+}

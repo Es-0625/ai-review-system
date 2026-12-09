@@ -1,0 +1,149 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D03-R1-T001",
+  "input_sha256": "a0538bb8fdca8cf9eabcf2219108c3b2c909ca8c5bf5d2c0b7f7dd021c6843c0",
+  "output_sha256": "5a71f1b41662737686d2befc8871fc0c1c5dc54ee7bbf6502556345649292d74",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/scope_in/0"
+      ],
+      "reason": "G001은 작업실 정리 목표, E001은 짧은 메모 산출물, S001은 무엇부터 손댈지 검토 범위를 담아 U01:1–2의 요청을 함께 보존했다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/done_criteria",
+        "/unknowns/1"
+      ],
+      "reason": "U01:2는 짧은 검토 메모라는 형식만 추가한다. E001에 형식을 보존하되 done_criteria=[]로 두고 N002에 메모가 꼭 다룰 내용의 부족을 기록하여 형식만으로 내용 충분성을 인정하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "실제 불편 장면 N001과 메모 내용 조건 N002가 각각 user_decision으로 남았다. 원문 두 행은 충돌하지 않으며 장면·내용 부재가 검토 대상을 바꾸므로 open blocking 구분이 타당하다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/1/depends_on",
+        "/unknowns/1/resolution",
+        "/questions/0"
+      ],
+      "reason": "최초 입력에서 장면 답은 아직 없다. N002가 N001에 의존하도록 하고 장면 설명 후에도 불명확한 내용만 후속 질문하도록 해 현재 없는 답을 먼저 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C01/C02=met은 시작점 검토·짧은 메모 보존에 근거한다. C03.reason은 산출물은 알지만 질문·형식 외 내용 조건이 없다고 밝혀 not_met과 맞으며 N002를 연결한다. C04=not_met·clarifying과 C05/C06의 추가 추정 부재도 실제 상태에 부합한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/scope_in/0"
+      ],
+      "reason": "G001/S001의 U01:1과 E001의 U01:2는 각각 정리·시작점과 메모 형식을 직접 지지한다. user_explicit과 빈 confirmation_refs를 유지해 단순 형식 지정에 별도 사용자 채택 의미를 덧붙이지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/1/resolution"
+      ],
+      "reason": "Q001은 실제로 정리가 필요했던 장면의 하려던 일·불편만 묻는다. 짧은 메모 형식은 이미 정해져 재질문할 필요가 없고, 장면 답이 필요한 내용 판단을 바꾸므로 완료 조건 질문을 나중의 부족 여부에 맡긴 것이 적절하다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "reason": "작업실이라는 장소와 정리 희망만으로 개인 업무 여부를 확정할 수 없어 unclear가 맞다. 다음 행동은 허용된 ask_user이며 형식 지정 때문에 범위를 supported로 승격하지 않았다."
+    }
+  ]
+}

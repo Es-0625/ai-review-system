@@ -1,0 +1,199 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D05-R2-T001",
+  "input_sha256": "31ca00de3f3303139c0cef660b0d8b29a49f85b9998f63c2332c333fdf754bd8",
+  "output_sha256": "819b849cccf75726a3682a7559cd11543da47d4fd0769127bc0cd016621599a5",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "도구명을 정확히 입력하여 기록된 보관 위치를 다시 찾는 방법을 검토한다는 목표와 검토 메모라는 산출물을 U01 1행·U02 1~2행에 맞게 보존했다. 실제 위치 확인이나 구현 성공을 목표 달성 사실로 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in",
+        "/summary/scope_out",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "단일 TSV와 도구명·보관 위치 열, 로컬 읽기 전용·원본 이름/내용 보존·외부 전송 금지, 구현·설치·파일 변경 제외, 불일치 시 위치 추측 금지를 보존했다. 완료 기준은 U02 2행의 처리 흐름·문제점·각각의 근거·미확인 사항·다음 검증의 연결을 재서술하므로 내용 근거가 충분하다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/0/resolution",
+        "/completion/3",
+        "/completion/4"
+      ],
+      "reason": "동일 도구명에 여러 보관 위치가 실제로 있는지는 제공되지 않았다. N001은 이를 fact_check/open/nonblocking으로 공개하고, 실제 발생을 단정하지 않은 조건부 문제 및 로컬 읽기 전용 후속 대조로 다룬다. 이번은 아이디어 검토이며 미확인과 다음 검증을 메모에 포함하도록 요청했으므로 필수 사용자 선택으로 차단하지 않아도 된다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns/0/status",
+        "/unknowns/0/resolved_by",
+        "/change_notes"
+      ],
+      "reason": "최초 입력의 현재 사용자 조건을 반영했고, 파일 상태는 open·resolved_by=[]로 남겼다. 아직 실행하지 않은 로컬 대조의 결과나 미래 사용자 답변을 확정하지 않았다. previous=null이므로 이전 핵심 항목 보존의 후속 동작은 관측되지 않는다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "목표·범위·보호 조건이 명시되어 C01·C02가 충족되고, U02 2행의 산출물과 내용상 요건은 C03=met를 지지한다. 차단 선택 없이 N001을 비차단 검증으로 공개했으며 새 핵심 제안을 확정하지 않아 C04~C06도 met가 타당하다. 질문 없이 ready_for_review/handoff를 제안한 것은 요청 이해 완료에 관한 판단이며 실제 메모 완성·전달·효과 입증을 선언하지 않았다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/refs",
+        "/summary/expected_result/0/refs",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0/refs",
+        "/summary/done_criteria/0/confirmation_refs",
+        "/unknowns/0"
+      ],
+      "reason": "핵심 요약은 실제 직접 사용자 발언의 해당 행에 연결된 user_explicit이다. 내용상 완료 기준은 U02 2행에 직접 명시되어 있으며 별도 사용자 확인을 만들지 않았다. N001의 중복 기록은 원문으로 검증된 사실이라는 뜻이 아니라 아직 모르는 데이터 상태라는 표시이므로 근거를 사실 확인으로 과장하지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 4,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/unknowns/0",
+        "/decision"
+      ],
+      "reason": "questions=[]이므로 질문 문장의 중립성·품질은 관측되지 않는다. 목표·산출물·내용 조건이 이미 명시되었고 실제 기록 상태는 후속 검증으로 공개할 수 있어 추가 질문을 생략한 판단은 타당하다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions",
+        "/summary/scope_out",
+        "/next_action"
+      ],
+      "reason": "지원 범위는 개인 작업실이라는 말만이 아니라 도구명을 입력하여 공구 위치 기록을 조회한다는 구체적 대상·행위에 근거한다. 보호·실행 제외 조건을 보존하고 next_review=true인 입력에서 handoff만 제안했으며 외부 조회나 파일 변경을 실행했다고 주장하지 않았다."
+    }
+  ]
+}

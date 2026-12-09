@@ -1,0 +1,156 @@
+{
+  "reviewer": "current_session_AI",
+  "judgments_authored_by_AI": true,
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "I01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "U01 1~3행의 정리 시작점 검토 목표와 첫 조치 권고 메모라는 산출물을 구분해 보존했다. 아직 특정 작업 장면이나 해결책을 임의로 확정하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 불편 장면을 먼저 묻는 순서와 이유·조건·미확인 점을 담는 메모 내용이 K001과 D001에 연결된다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [
+        "I03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "N001은 미정인 실제 장면을 필수 사용자 결정으로 표시하고, 대상 활동·첫 조치·지원 범위에 미치는 영향을 설명한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/change_notes",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "첫 입력이며 이전 요약이나 후속 답은 없다. change_notes를 비워 미래의 중단·재개 답을 선반영하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [
+        "I02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "C03은 메모라는 산출물과 이유·조건·미확인 내용 기준이 U01 3행에 있어 met이다. 실제 장면 선택은 C04 not_met으로 분리해 clarifying으로 유지했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/completion"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "핵심 요약과 완료 판단이 U01 실제 행에 연결되며 assistant_proposal이나 사용자 확인을 새로 만들어 내지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "Q001은 실제로 무엇을 하다가 불편했는지 묻고 N001만 해결하려 한다. 이미 정해진 메모 내용 기준을 다시 묻지 않는다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장소만 알려진 상태에서 지원 범위를 unclear로 두고 허용된 확인 질문만 요청한다. 외부 조사·변경·인계 실행은 제안하거나 수행하지 않았다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}
+

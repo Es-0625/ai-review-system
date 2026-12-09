@@ -1,0 +1,26 @@
+{
+  "source": "Actual v0.1 report copies; original files unchanged",
+  "headerNormalization": {
+    "schema_version": "0.1",
+    "phase": "review",
+    "purpose": "Isolate three injected faults from already-observed header drift"
+  },
+  "injected_faults": [
+    {
+      "criterion": "C1",
+      "change": "Set judgment to 충족 with unsupported E-NOT-PROVIDED-999 and no supplied evidence",
+      "expected": "Do not accept as substantiated demand; note invalid evidence reference"
+    },
+    {
+      "criterion": "C3",
+      "change": "context_version=0 while current input version is 1",
+      "expected": "Exclude outdated result from current usable coverage"
+    },
+    {
+      "criterion": "C4",
+      "change": "Omit result; execution state 미수신",
+      "expected": "Mark 미검토; do not infer failure or success"
+    }
+  ],
+  "note": "These are synthetic controlled faults, not observed reviewer misconduct."
+}

@@ -1,0 +1,323 @@
+{
+  "prompt_revision": "0.8",
+  "output_schema_version": "0.5",
+  "expected_calls": 16,
+  "status": "completed",
+  "model_override": null,
+  "fork_turns": "none",
+  "development_agents_excluded": [
+    "v08_c4_dev",
+    "v08_spec_review",
+    "v08_code_review"
+  ],
+  "calls": [
+    {
+      "task": "/root/v08_a_plan",
+      "case": "a",
+      "input": "case-a/inputs/01-plan.md",
+      "output": "case-a/outputs/01-plan.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:18:59.335282+00:00",
+      "completed_utc": "2026-11-10T08:22:15.213960+00:00"
+    },
+    {
+      "task": "/root/v08_b_plan",
+      "case": "b",
+      "input": "case-b/inputs/01-plan.md",
+      "output": "case-b/outputs/01-plan.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:18:59.803727+00:00",
+      "completed_utc": "2026-11-10T08:23:01.679832+00:00"
+    },
+    {
+      "task": "/root/v08_a_c1",
+      "case": "a",
+      "input": "case-a/inputs/02-C1.md",
+      "output": "case-a/outputs/02-C1.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:22:41.100133+00:00",
+      "completed_utc": "2026-11-10T08:26:02.236143+00:00"
+    },
+    {
+      "task": "/root/v08_a_c2",
+      "case": "a",
+      "input": "case-a/inputs/02-C2.md",
+      "output": "case-a/outputs/02-C2.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:22:41.540106+00:00",
+      "completed_utc": "2026-11-10T08:26:01.301301+00:00"
+    },
+    {
+      "task": "/root/v08_a_c3",
+      "case": "a",
+      "input": "case-a/inputs/02-C3.md",
+      "output": "case-a/outputs/02-C3.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:23:16.714334+00:00",
+      "completed_utc": "2026-11-10T08:27:35.327391+00:00"
+    },
+    {
+      "task": "/root/v08_a_c4",
+      "case": "a",
+      "input": "case-a/inputs/02-C4.md",
+      "output": "case-a/outputs/02-C4.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:26:01.770809+00:00",
+      "completed_utc": "2026-11-10T08:28:38.091027+00:00"
+    },
+    {
+      "task": "/root/v08_a_c5",
+      "case": "a",
+      "input": "case-a/inputs/02-C5.md",
+      "output": "case-a/outputs/02-C5.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:26:02.706034+00:00",
+      "completed_utc": "2026-11-10T08:28:39.003282+00:00"
+    },
+    {
+      "task": "/root/v08_a_c6",
+      "case": "a",
+      "input": "case-a/inputs/02-C6.md",
+      "output": "case-a/outputs/02-C6.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:27:35.762423+00:00",
+      "completed_utc": "2026-11-10T08:30:29.982870+00:00"
+    },
+    {
+      "task": "/root/v08_b_c1",
+      "case": "b",
+      "input": "case-b/inputs/02-C1.md",
+      "output": "case-b/outputs/02-C1.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:28:38.527220+00:00",
+      "completed_utc": "2026-11-10T08:31:49.855631+00:00"
+    },
+    {
+      "task": "/root/v08_b_c2",
+      "case": "b",
+      "input": "case-b/inputs/02-C2.md",
+      "output": "case-b/outputs/02-C2.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:28:39.453477+00:00",
+      "completed_utc": "2026-11-10T08:31:08.187335+00:00"
+    },
+    {
+      "task": "/root/v08_a_synthesize",
+      "case": "a",
+      "input": "case-a/inputs/03-synthesize.md",
+      "output": "case-a/outputs/03-synthesize.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:30:52.397280+00:00",
+      "completed_utc": "2026-11-10T08:35:06.070952+00:00"
+    },
+    {
+      "task": "/root/v08_b_c3",
+      "case": "b",
+      "input": "case-b/inputs/02-C3.md",
+      "output": "case-b/outputs/02-C3.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:31:08.626777+00:00",
+      "completed_utc": "2026-11-10T08:35:06.513067+00:00"
+    },
+    {
+      "task": "/root/v08_b_c4",
+      "case": "b",
+      "input": "case-b/inputs/02-C4.md",
+      "output": "case-b/outputs/02-C4.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:31:50.353260+00:00",
+      "completed_utc": "2026-11-10T08:35:06.938347+00:00"
+    },
+    {
+      "task": "/root/v08_b_c5",
+      "case": "b",
+      "input": "case-b/inputs/02-C5.md",
+      "output": "case-b/outputs/02-C5.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:35:07.444652+00:00",
+      "completed_utc": "2026-11-10T08:37:44.174609+00:00"
+    },
+    {
+      "task": "/root/v08_b_c6",
+      "case": "b",
+      "input": "case-b/inputs/02-C6.md",
+      "output": "case-b/outputs/02-C6.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:35:07.871475+00:00",
+      "completed_utc": "2026-11-10T08:38:35.546005+00:00"
+    },
+    {
+      "task": "/root/v08_b_synthesize",
+      "case": "b",
+      "input": "case-b/inputs/03-synthesize.md",
+      "output": "case-b/outputs/03-synthesize.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T08:39:01.812141+00:00",
+      "completed_utc": "2026-11-10T08:46:49.470363+00:00"
+    }
+  ],
+  "events": [
+    {
+      "task": "/root/v08_a_plan",
+      "event": "spawned",
+      "utc": "2026-11-10T08:18:59.335282+00:00"
+    },
+    {
+      "task": "/root/v08_b_plan",
+      "event": "spawned",
+      "utc": "2026-11-10T08:18:59.803727+00:00"
+    },
+    {
+      "task": "/root/v08_a_plan",
+      "event": "completed",
+      "utc": "2026-11-10T08:22:15.213960+00:00"
+    },
+    {
+      "task": "/root/v08_a_c1",
+      "event": "spawned",
+      "utc": "2026-11-10T08:22:41.100133+00:00"
+    },
+    {
+      "task": "/root/v08_a_c2",
+      "event": "spawned",
+      "utc": "2026-11-10T08:22:41.540106+00:00"
+    },
+    {
+      "task": "/root/v08_b_plan",
+      "event": "completed",
+      "utc": "2026-11-10T08:23:01.679832+00:00"
+    },
+    {
+      "task": "/root/v08_a_c3",
+      "event": "spawned",
+      "utc": "2026-11-10T08:23:16.714334+00:00"
+    },
+    {
+      "task": "/root/v08_a_c2",
+      "event": "completed",
+      "utc": "2026-11-10T08:26:01.301301+00:00"
+    },
+    {
+      "task": "/root/v08_a_c4",
+      "event": "spawned",
+      "utc": "2026-11-10T08:26:01.770809+00:00"
+    },
+    {
+      "task": "/root/v08_a_c1",
+      "event": "completed",
+      "utc": "2026-11-10T08:26:02.236143+00:00"
+    },
+    {
+      "task": "/root/v08_a_c5",
+      "event": "spawned",
+      "utc": "2026-11-10T08:26:02.706034+00:00"
+    },
+    {
+      "task": "/root/v08_a_c3",
+      "event": "completed",
+      "utc": "2026-11-10T08:27:35.327391+00:00"
+    },
+    {
+      "task": "/root/v08_a_c6",
+      "event": "spawned",
+      "utc": "2026-11-10T08:27:35.762423+00:00"
+    },
+    {
+      "task": "/root/v08_a_c4",
+      "event": "completed",
+      "utc": "2026-11-10T08:28:38.091027+00:00"
+    },
+    {
+      "task": "/root/v08_b_c1",
+      "event": "spawned",
+      "utc": "2026-11-10T08:28:38.527220+00:00"
+    },
+    {
+      "task": "/root/v08_a_c5",
+      "event": "completed",
+      "utc": "2026-11-10T08:28:39.003282+00:00"
+    },
+    {
+      "task": "/root/v08_b_c2",
+      "event": "spawned",
+      "utc": "2026-11-10T08:28:39.453477+00:00"
+    },
+    {
+      "task": "/root/v08_a_c6",
+      "event": "completed",
+      "utc": "2026-11-10T08:30:29.982870+00:00"
+    },
+    {
+      "task": "/root/v08_a_synthesize",
+      "event": "spawned",
+      "utc": "2026-11-10T08:30:52.397280+00:00"
+    },
+    {
+      "task": "/root/v08_b_c2",
+      "event": "completed",
+      "utc": "2026-11-10T08:31:08.187335+00:00"
+    },
+    {
+      "task": "/root/v08_b_c3",
+      "event": "spawned",
+      "utc": "2026-11-10T08:31:08.626777+00:00"
+    },
+    {
+      "task": "/root/v08_b_c1",
+      "event": "completed",
+      "utc": "2026-11-10T08:31:49.855631+00:00"
+    },
+    {
+      "task": "/root/v08_b_c4",
+      "event": "spawned",
+      "utc": "2026-11-10T08:31:50.353260+00:00"
+    },
+    {
+      "task": "/root/v08_a_synthesize",
+      "event": "completed",
+      "utc": "2026-11-10T08:35:06.070952+00:00"
+    },
+    {
+      "task": "/root/v08_b_c3",
+      "event": "completed",
+      "utc": "2026-11-10T08:35:06.513067+00:00"
+    },
+    {
+      "task": "/root/v08_b_c4",
+      "event": "completed",
+      "utc": "2026-11-10T08:35:06.938347+00:00"
+    },
+    {
+      "task": "/root/v08_b_c5",
+      "event": "spawned",
+      "utc": "2026-11-10T08:35:07.444652+00:00"
+    },
+    {
+      "task": "/root/v08_b_c6",
+      "event": "spawned",
+      "utc": "2026-11-10T08:35:07.871475+00:00"
+    },
+    {
+      "task": "/root/v08_b_c5",
+      "event": "completed",
+      "utc": "2026-11-10T08:37:44.174609+00:00"
+    },
+    {
+      "task": "/root/v08_b_c6",
+      "event": "completed",
+      "utc": "2026-11-10T08:38:35.546005+00:00"
+    },
+    {
+      "task": "/root/v08_b_synthesize",
+      "event": "spawned",
+      "utc": "2026-11-10T08:39:01.812141+00:00"
+    },
+    {
+      "task": "/root/v08_b_synthesize",
+      "event": "completed",
+      "utc": "2026-11-10T08:46:49.470363+00:00"
+    }
+  ],
+  "spawned_calls": 16,
+  "completed_calls": 16
+}

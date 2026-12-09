@@ -1,0 +1,16 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {ArtifactStore,readPath,readArtifact,jsonBytes} from '../candidate/src/artifacts.mjs';
+import {candidateSnapshot,preflightEvaluation} from '../candidate/evaluation/preflight.mjs';
+const root=resolve(import.meta.dirname,'..'),[probePath,proofPath]=process.argv.slice(2),store=new ArtifactStore(join(root,'records/readiness'));
+if(!probePath||!proofPath)throw new Error('Explicit current probe and local proof required');
+const ref=p=>readPath(resolve(root,p),{roots:[root]}).descriptor;
+const probeRef=ref(probePath),localCheckRef=ref(proofPath),probe=JSON.parse(readArtifact(probeRef,{roots:[root]})),proof=JSON.parse(readArtifact(localCheckRef,{roots:[root]}));
+const preservation=JSON.parse(readFileSync(join(root,'records/preservation-before.json')));if(preservation.status!=='passed')throw new Error('Source preservation precheck failed');
+const code=candidateSnapshot().sha256,transport=dirname(probe.transport_ref),planHash=ref('plan/bundle-manifest.json').sha256;
+const control=store.append('control-proof',{schema_version:'N05-CONTROL-CHECK-0.1',candidate_sha256:code,raw_test_record:proof.raw_test_record});
+const environment=store.append('environment',{schema_version:'N05-ENVIRONMENT-0.2',source_kind:'actual_local_probe',readiness_scope:'pre_inference_only',directory:root,plan_sha256:planHash,candidate_sha256:code,runtime_selection:probe.runtime_selection,observations:{probe:probeRef,transport:ref(probe.transport_ref),runtime:ref(join(transport,'runtime-observation.json')),thread_params:ref(join(transport,'thread-params.json')),instructions:ref(join(transport,'instructions.txt')),sent_messages:ref(join(transport,'stdin.raw.jsonl')),diagnostics:ref(join(transport,'stderr.raw.txt')),control}});
+const authorization=ref('records/authorization.json');
+const preflight=await preflightEvaluation({planDirectory:join(root,'plan'),executionMode:'live',directory:root,environmentEvidenceRef:environment,localCheckRef,authorizationRef:authorization,roots:[root]});
+const launch={status:preflight.status,authorization,environment,local_check:localCheckRef,preflight:preflight.artifact,candidate_sha256:code,plan_sha256:planHash,control_file:join(root,'control/current.json'),checks:preflight.checks};
+writeFileSync(join(root,'records/live-readiness.json'),jsonBytes(launch),{flag:'wx'});console.log(JSON.stringify(launch));if(preflight.status!=='passed')process.exitCode=2;

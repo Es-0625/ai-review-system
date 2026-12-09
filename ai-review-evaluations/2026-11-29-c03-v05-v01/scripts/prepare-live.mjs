@@ -1,0 +1,27 @@
+import { readFile, writeFile, stat } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { sha256, CODEX } from '../candidate/transport/codex.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const put = (rel, value) => writeFile(path.join(root, rel), JSON.stringify(value, null, 2) + '\n', {flag:'wx'});
+const planPath = path.join(root, 'data/replay-plan.json');
+const plan = JSON.parse(await readFile(planPath, 'utf8'));
+if (plan.execution_authorization.status !== 'not_authorized') throw new Error('Fresh local-only copy required');
+const instructions = (await readFile(path.join(root, 'candidate/basis/f01-contract-v03/prompts.md'), 'utf8')).match(/```text\r?\n([\s\S]*?)\r?\n```/)?.[1];
+if (!instructions) throw new Error('Fixed prompt missing');
+const userRequest = "그럼 C03 보완안 0.3 적용본으로 기존 12종 자료를 각각 3회 실제 평가해보자. 기존 원본과 실패 기록을 보존하고, 오류 재발·정상 경계 유지 여부와 판단 일관성·정확성 대조표를 새 MD에 정리해줘.";
+const authorization = {status:'authorized', scope:'model_evaluation', source:'Current user request in this Codex conversation on 2026-11-29 (Asia/Seoul)', evidence_ref:'records/model-evaluation-authorization.json', schedule_sha256:sha256(JSON.stringify(plan.schedule)), prompt_sha256:sha256(instructions)};
+await put(authorization.evidence_ref, {kind:'f01_model_evaluation_authorization', ...authorization, date:'2026-11-29', timezone:'Asia/Seoul', verbatim_user_request:userRequest, target_outputs:36, attempts_per_slot:1, semantic_review_units:54, user_final_semantic:'not_run', scope_note:'Target model collection plus AI provisional semantic comparison; no automatic state adoption, delivery or downstream execution.'});
+await put('records/copied-local-plan.json', plan);
+plan.execution_authorization = authorization;
+await writeFile(planPath, JSON.stringify(plan, null, 2) + '\n');
+const execute = promisify(execFile);
+const version = await execute(CODEX, ['--version'], {windowsHide:true, encoding:'utf8'});
+const environmentFiles = [process.execPath, CODEX, '<USER_HOME>/.codex/AGENTS.md'];
+const files = [];
+for (const file of environmentFiles) files.push({path:file, sha256:sha256(await readFile(file)), bytes:(await stat(file)).size});
+await put('records/environment-before-live.json', {kind:'f01_c03_v05_environment_before_live', date:'2026-11-29', timezone:'Asia/Seoul', versions:{node:process.version, codex:version.stdout.trim()}, files, install_performed:false, configuration_changed:false, candidate:'N02-F01-0.5', model:'gpt-6.2-astra', reasoning_effort:'xhigh', service_tier:'default', cost_policy:'record_only', automatic_retries:0, technical_retries:0, user_final_semantic:'not_run'});
+process.stdout.write(JSON.stringify({authorization:'recorded', planned_outputs:36, environment_recorded:true, actual_model_calls:0})+'\n');

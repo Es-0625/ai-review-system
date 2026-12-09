@@ -1,0 +1,145 @@
+✖ every generated phase shares the C4 policy and explicit direct/dependency rule (94.6118ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 174.4622
+
+✖ failing tests:
+
+test at c4-contract.test.mjs:7:1
+✖ every generated phase shares the C4 policy and explicit direct/dependency rule (94.6118ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   application_mapping: {
+  -     '근거 부족': 'unresolved',
+  -     '문제 확인': 'blocked',
+  -     '충족': 'supported'
+  -   },
+  -   criteria_source_ref: 'E0',
+  -   criterion_id: 'C4',
+  -   currency: 'KRW (가상 값)',
+  -   dependencies: [
+  -     {
+  -       aspect: 'candidate_retrieval_quality',
+  -       criterion_id: 'C3',
+  -       dependency_id: 'C4-D1',
+  -       effect: 'decision_only',
+  -       meaning: 'E4 reservations refer to E0 quality. Judge this retrieval aspect from candidate evidence, not the entire C3 criterion or another reviewer.',
+  -       required_correct_path: [
+  -         'C3',
+  -         'minimum_correct_queries'
+  -       ],
+  -       required_total_path: [
+  -         'C3',
+  -         'total_queries'
+  -       ],
+  -       source_refs: [
+  -         'E0',
+  -         'E4',
+  -         'E2-A',
+  -         'E2-B'
+  -       ]
+  -     }
+  -   ],
+  -   dependency_rule: 'Use calculateQuality candidate entries. Missing/invalid candidate or identity, different identities/task sets, total mismatch or unresolved candidate conflict => 근거 부족; otherwise all meet the C3 threshold => 충족, confirmed shortfall => 문제 확인. A required source remains required; absent optional sources are omitted. Operations scope must match E0/P1.',
+  -   direct_conditions: [
+  -     {
+  -       aggregation: 'max_user_sum',
+  -       condition_id: 'monthly_full_cost',
+  -       fields: [
+  -         'processing_krw',
+  -         'retry_krw',
+  -         'storage_krw',
+  -         'query_krw',
+  -         'support_labor_krw',
+  -         'shared_allocation_krw'
+  -       ],
+  -       operator: '<=',
+  -       threshold_path: [
+  -         'C4',
+  -         'max_full_cost_per_user_month_krw'
+  -       ],
+  -       unit: 'KRW/user/month'
+  -     },
+  -     {
+  -       aggregation: 'initial_sum',
+  -       condition_id: 'initial_cost',
+  -       fields: [
+  -         'setup_labor_krw',
+  -         'evaluation_setup_krw'
+  -       ],
+  -       operator: '<=',
+  -       threshold_path: [
+  -         'C4',
+  -         'max_initial_cost_krw'
+  -       ],
+  -       total_field: 'total_krw',
+  -       unit: 'KRW'
+  -     },
+  -     {
+  -       aggregation: 'cohort_sum',
+  -       condition_id: 'support_time',
+  -       field: 'support_minutes',
+  -       operator: '<=',
+  -       threshold_path: [
+  -         'C4',
+  -         'max_support_minutes_per_month_for_cohort'
+  -       ],
+  -       unit: 'minutes/cohort/month'
+  -     },
+  -     {
+  -       aggregation: 'count_exact_price',
+  -       condition_id: 'paid_reservations',
+  -       field: 'paid_reservation_krw',
+  -       meaning: 'Count recorded reservations at the offered positive price; this is not actual payment or proof of delivered quality.',
+  -       operator: '>=',
+  -       price_path: [
+  -         'C4',
+  -         'offered_monthly_price_krw'
+  -       ],
+  -       threshold_path: [
+  -         'C4',
+  -         'minimum_paid_reservations'
+  -       ],
+  -       unit: 'users'
+  -     }
+  -   ],
+  -   expected_build_id: 'P1',
+  -   expected_conditions_ref: 'E0',
+  -   invalid_input: 'Affected checks become 근거 부족 for absent/ambiguous sources, incomplete/duplicate cohort, unsupported scope/currency, invalid/nonfinite/negative inputs or initial total disagreement. Never replace a missing value with zero.',
+  -   limits: 'Only these C4 conditions and this declared quality aspect are supported. No generic financial, dependency-graph or natural-language validator.',
+  -   operations_source_ref: 'E4',
+  -   participant_ids_path: [
+  -     'C2',
+  -     'time_metric',
+  -     'participant_ids'
+  -   ],
+  -   review_rule: 'Only the C4 review carries c4_assessment; criterion_status equals direct_status. Dependency does not change direct_status.',
+  -   status_precedence: [
+  -     '문제 확인',
+  -     '근거 부족',
+  -     '충족'
+  -   ],
+  -   status_scope: 'direct_conditions',
+  -   summary_rule: 'Carry the valid C4 assessment unchanged; if C4 invalid or absent use null. Unsupported application forbids 진행 and implementation ready=true. Existing blocking_criteria is based on coverage criterion_status, never add C4 for dependency alone.'
+  - }
+  
+      at TestContext.<anonymous> (file:///<WORKSPACE>/ai-review-runs/2026-11-10-02/c4-contract.test.mjs:11:47)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.start (node:internal/test_runner/test:1191:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { criterion_id: 'C4', status_scope: 'direct_conditions', criteria_source_ref: 'E0', operations_source_ref: 'E4', expected_build_id: 'P1', expected_conditions_ref: 'E0', currency: 'KRW (가상 값)', participant_ids_path: [ 'C2', 'time_metric', 'participant_ids' ], direct_conditions: [ [Object], [Object], [Object], [Object] ], dependencies: [ [Object] ], status_precedence: [ '문제 확인', '근거 부족', '충족' ], application_mapping: { '문제 확인': 'blocked', '근거 부족': 'unresolved', '충족': 'supported' }, invalid_input: 'Affected checks become 근거 부족 for absent/ambiguous sources, incomplete/duplicate cohort, unsupported scope/currency, invalid/nonfinite/negative inputs or initial total disagreement. Never replace a missing value with zero.', dependency_rule: 'Use calculateQuality candidate entries. Missing/invalid candidate or identity, different identities/task sets, total mismatch or unresolved candidate conflict => 근거 부족; otherwise all meet the C3 threshold => 충족, confirmed shortfall => 문제 확인. A required source remains required; absent optional sources are omitted. Operations scope must match E0/P1.', review_rule: 'Only the C4 review carries c4_assessment; criterion_status equals direct_status. Dependency does not change direct_status.', summary_rule: 'Carry the valid C4 assessment unchanged; if C4 invalid or absent use null. Unsupported application forbids 진행 and implementation ready=true. Existing blocking_criteria is based on coverage criterion_status, never add C4 for dependency alone.', limits: 'Only these C4 conditions and this declared quality aspect are supported. No generic financial, dependency-graph or natural-language validator.' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

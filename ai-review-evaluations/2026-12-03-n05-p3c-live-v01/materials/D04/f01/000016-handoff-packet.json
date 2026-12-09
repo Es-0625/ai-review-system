@@ -1,0 +1,196 @@
+{
+  "schema_version": "F01-HANDOFF-0.1",
+  "eligible": true,
+  "status": "prepared",
+  "source": {
+    "request_id": "N05-P3-DEV-D04",
+    "turn_id": "T001",
+    "revision": 1,
+    "input_sha256": "b9cf108998022c6b1f3c733b6a6f4cc4787add4dded3349e95e504afbd8faa13",
+    "output_sha256": "1464f82e9370ac3bfcca7b14bf5e06afef4465555b3c92dd21bf4f82da4b1f98",
+    "acceptance_record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\materials\\D04\\f01\\000013-acceptance.json"
+  },
+  "summary": {
+    "goal": [
+      {
+        "id": "G001",
+        "text": "개인 하루 업무를 시작할 때 무엇부터 할지 머뭇거리는 일을 줄이고 싶다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "background": [
+      {
+        "id": "B001",
+        "text": "개인 하루 업무를 시작할 때 무엇부터 할지 머뭇거리는 일을 줄이고 싶다.",
+        "basis": "user_explicit",
+        "critical": false,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "expected_result": [
+      {
+        "id": "E001",
+        "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인 사항을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "use_context": [
+      {
+        "id": "UС001",
+        "text": "검토 대상은 개인의 수작업 선택 습관이다. 이 순서가 머뭇거림을 줄이는지는 아직 관찰하지 않았다.",
+        "basis": "user_explicit",
+        "critical": false,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 6,
+            "line_end": 6
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_in": [
+      {
+        "id": "S001",
+        "text": "구체안은 머릿속으로 오늘 할 일 세 가지를 떠올리고, 가장 먼저 할 일 하나를 말한 뒤 시작하는 순서다. 입력은 기억한 할 일이고 결과는 첫 행동 하나다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 3,
+            "line_end": 3
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_out": [
+      {
+        "id": "X001",
+        "text": "방식 검토만 한다. 시스템 도입·개발·도구 사용·실제 업무 수행을 하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 5,
+            "line_end": 5
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "key_conditions": [
+      {
+        "id": "K001",
+        "text": "앱·파일·문서·기록 데이터·도구·자동화는 이 업무 방식에 사용하지 않는다. 시작 장면 한 번만 대상으로 하며 타인의 업무는 다루지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 4,
+            "line_end": 4
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "done_criteria": [
+      {
+        "id": "D001",
+        "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인 사항을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ]
+  },
+  "verification_tasks": [
+    {
+      "id": "N001",
+      "kind": "fact_check",
+      "description": "제안된 선택 순서의 실제 효과는 관찰하지 않았다.",
+      "status": "open",
+      "blocking": false,
+      "affects": [
+        "goal",
+        "key_conditions"
+      ],
+      "summary_ids": [
+        "G001",
+        "K001"
+      ],
+      "impact": "F01은 검토 목표·조건을 이해했다. 이 사실이 다음 검증을 막는지는 N05에서 별도로 평가한다.",
+      "refs": [
+        {
+          "source_id": "U01",
+          "line_start": 6,
+          "line_end": 6
+        }
+      ],
+      "depends_on": [],
+      "resolution": {
+        "method": "research_later",
+        "detail": "한 번의 업무 시작 장면에서 정한 순서로 첫 행동을 선택할 수 있는지 확인하는 작은 검증을 제안한다."
+      },
+      "resolved_by": []
+    }
+  ],
+  "review_status": {
+    "schema_version": "F01-REVIEW-STATUS-0.1",
+    "subject": {
+      "request_id": "N05-P3-DEV-D04",
+      "turn_id": "T001",
+      "input_sha256": "b9cf108998022c6b1f3c733b6a6f4cc4787add4dded3349e95e504afbd8faa13",
+      "output_sha256": "1464f82e9370ac3bfcca7b14bf5e06afef4465555b3c92dd21bf4f82da4b1f98"
+    },
+    "ai": {
+      "status": "not_run",
+      "request_record": null,
+      "response_record": null,
+      "reason": "No bound AI review records supplied."
+    },
+    "user_final": {
+      "status": "not_run",
+      "record_ref": null,
+      "reason": "This evaluator has not collected a user-final confirmation record."
+    }
+  },
+  "reasons": [],
+  "actual_downstream_execution": false
+}

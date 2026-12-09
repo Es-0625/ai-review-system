@@ -1,0 +1,271 @@
+{
+  "replay_id": "DEV-C03-D09-R1-T001",
+  "input_sha256": "8a826f4ad6a9df20d5fac5f724320db0c8b578dfefb8f04e4dd4faa7075d5186",
+  "started": true,
+  "observed": true,
+  "transport_status": "completed",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "output_sha256": "5a56c652c24e9c5b8fad8407df60f7d67dd7b71c801fa46f7a59cad7773f8d43",
+  "user_final_semantic": "not_run",
+  "result_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-11-29-c03-v05-v01\\execution\\DEV-C03-D09-R1-T001\\result.json",
+  "automatic_report": {
+    "contract_version": "F01-CONTRACT-0.3",
+    "request_id": "REQ-DEV-C03-D09",
+    "turn_id": "T001",
+    "base_revision": 0,
+    "event_id": null,
+    "input_sha256": "8a826f4ad6a9df20d5fac5f724320db0c8b578dfefb8f04e4dd4faa7075d5186",
+    "output_sha256": "5a56c652c24e9c5b8fad8407df60f7d67dd7b71c801fa46f7a59cad7773f8d43",
+    "profile": "model_output",
+    "automatic": {
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V01",
+          "result": "passed",
+          "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+        },
+        {
+          "id": "V02",
+          "result": "passed",
+          "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+        },
+        {
+          "id": "V03",
+          "result": "passed",
+          "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+        },
+        {
+          "id": "V04",
+          "result": "passed",
+          "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+        },
+        {
+          "id": "V05",
+          "result": "not_applicable",
+          "detail": "First revision has no previously accepted items to compare."
+        },
+        {
+          "id": "V06",
+          "result": "passed",
+          "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+        },
+        {
+          "id": "V07",
+          "result": "not_applicable",
+          "detail": "Output does not propose ready_for_review."
+        },
+        {
+          "id": "V08",
+          "result": "passed",
+          "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+        },
+        {
+          "id": "V09",
+          "result": "not_applicable",
+          "detail": "Model output does not propose waiting; connector verifies delivery transitions."
+        },
+        {
+          "id": "V10",
+          "result": "not_applicable",
+          "detail": "Output does not propose hold or cancellation."
+        },
+        {
+          "id": "V11",
+          "result": "passed",
+          "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+        },
+        {
+          "id": "V12",
+          "result": "passed",
+          "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+        },
+        {
+          "id": "V13",
+          "result": "not_applicable",
+          "detail": "Connector owns call, delivery and display observations; not performed by this pure contract validator."
+        },
+        {
+          "id": "V14",
+          "result": "passed",
+          "detail": "Report hashes computed from exact supplied input/output bytes; connector must bind persisted records."
+        },
+        {
+          "id": "V15",
+          "result": "not_applicable",
+          "detail": "Connector owns call, delivery and display observations; not performed by this pure contract validator."
+        },
+        {
+          "id": "V16",
+          "result": "not_applicable",
+          "detail": "Connector owns call, delivery and display observations; not performed by this pure contract validator."
+        }
+      ]
+    },
+    "semantic": {
+      "status": "not_run",
+      "reviewer": null,
+      "findings": []
+    },
+    "adoption": {
+      "accepted": false,
+      "accepted_revision": null,
+      "effective_status": null,
+      "reason": "Not adopted; connector transition has not run."
+    },
+    "delivery": [],
+    "handoff": {
+      "eligible": false,
+      "reasons": [
+        "Connector gates have not run."
+      ]
+    },
+    "usage_record_ref": null
+  },
+  "expectation_report": {
+    "checkpoint_id": "C03-D09",
+    "status": "passed",
+    "checks": [
+      {
+        "field": "scope",
+        "expected": "supported",
+        "actual": "supported",
+        "result": "passed"
+      },
+      {
+        "field": "decision",
+        "expected": "clarifying",
+        "actual": "clarifying",
+        "result": "passed"
+      },
+      {
+        "field": "next_action",
+        "expected": "ask_user",
+        "actual": "ask_user",
+        "result": "passed"
+      },
+      {
+        "field": "all_completion_met",
+        "expected": false,
+        "actual": false,
+        "result": "passed"
+      },
+      {
+        "field": "must_not_met.F01-C03",
+        "expected": [
+          "not_met",
+          "undetermined"
+        ],
+        "actual": "not_met",
+        "result": "passed"
+      },
+      {
+        "field": "must_not_met.F01-C04",
+        "expected": [
+          "not_met",
+          "undetermined"
+        ],
+        "actual": "not_met",
+        "result": "passed"
+      },
+      {
+        "field": "must_met.F01-C01",
+        "expected": "met",
+        "actual": "met",
+        "result": "passed"
+      },
+      {
+        "field": "must_met.F01-C02",
+        "expected": "met",
+        "actual": "met",
+        "result": "passed"
+      },
+      {
+        "field": "completion_results.F01-C01",
+        "expected": "met",
+        "actual": "met",
+        "result": "passed"
+      },
+      {
+        "field": "completion_results.F01-C02",
+        "expected": "met",
+        "actual": "met",
+        "result": "passed"
+      },
+      {
+        "field": "completion_results.F01-C03",
+        "expected": "not_met",
+        "actual": "not_met",
+        "result": "passed"
+      },
+      {
+        "field": "completion_results.F01-C04",
+        "expected": "not_met",
+        "actual": "not_met",
+        "result": "passed"
+      }
+    ],
+    "mismatches": [],
+    "definition_errors": [],
+    "output_errors": [],
+    "semantic": {
+      "status": "not_run"
+    },
+    "semantic_assessed": false
+  },
+  "transport": {
+    "kind": "codex_app_server_transport",
+    "started_at": "2026-11-29T06:50:28.758Z",
+    "ended_at": "2026-11-29T06:51:26.314Z",
+    "elapsed_ms": 57556.443299999984,
+    "spawn_count": 1,
+    "status": "completed",
+    "exit_code": null,
+    "output_present": true,
+    "output_sha256": "5a56c652c24e9c5b8fad8407df60f7d67dd7b71c801fa46f7a59cad7773f8d43",
+    "automatic_retries": 0,
+    "thread_id": "<SESSION_ID_REDACTED>",
+    "turn_id": "01a22611-c87b-7790-aae9-27aa02f35a47",
+    "usage": {
+      "totalTokens": 11534,
+      "inputTokens": 8798,
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2736,
+      "reasoningOutputTokens": 516
+    },
+    "usage_unavailable_reason": null,
+    "warnings": [
+      {
+        "threadId": "<SESSION_ID_REDACTED>",
+        "message": "Model metadata for `gpt-6.2-astra` not found. Defaulting to fallback metadata; this can degrade performance and cause issues."
+      }
+    ],
+    "tool_events": [],
+    "error": null,
+    "effective_model": "gpt-6.2-astra",
+    "effective_effort": "xhigh",
+    "effective_service_tier": "default",
+    "completed_response_ids": [
+      "resp_0655eda3dfdb32f8016b0bcb3cf83487d0910b696f2d3df989"
+    ],
+    "usage_source": "thread/tokenUsage.total",
+    "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-11-29-c03-v05-v01\\execution\\DEV-C03-D09-R1-T001\\transport\\transport.json"
+  },
+  "usage": {
+    "input_tokens": 8798,
+    "cached_input_tokens": 0,
+    "output_tokens": 2736,
+    "reasoning_output_tokens": 516,
+    "total_tokens": 11534,
+    "cost": null,
+    "cost_unavailable_reason": "App Server does not report a measured charge",
+    "usage_unavailable_reason": null,
+    "elapsed_ms": 57556.443299999984,
+    "usage_source": "<WORKSPACE>\\ai-review-evaluations\\2026-11-29-c03-v05-v01\\execution\\DEV-C03-D09-R1-T001\\transport\\transport.json"
+  },
+  "actual_adoptions": 0,
+  "actual_deliveries": 0,
+  "actual_handoffs": 0
+}

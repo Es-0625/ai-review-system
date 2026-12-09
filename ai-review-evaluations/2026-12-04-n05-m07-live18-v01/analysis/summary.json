@@ -1,0 +1,98 @@
+{
+  "schema_version": "N05-M07-LIVE18-ANALYSIS-0.1",
+  "client_date": "2026-12-05",
+  "timezone": "Asia/Seoul",
+  "scope": "fixed_output_m07_details_only",
+  "record_kind": "independent_result_analysis_not_successful_controller_report",
+  "status": "incomplete_after_EP01_failure",
+  "planned": 18,
+  "actual_model_calls": 6,
+  "valid_responses": 5,
+  "failed_responses": 1,
+  "not_run": 12,
+  "unknown_calls": 0,
+  "generation_model_calls": 0,
+  "simulated_model_calls": 0,
+  "automatic_model_retries": 0,
+  "local": {
+    "initial": {
+      "passed": 849,
+      "failed": 1
+    },
+    "dependency_check": {
+      "passed": 3,
+      "failed": 0
+    },
+    "after_dependency": {
+      "passed": 850,
+      "failed": 0
+    }
+  },
+  "environment": {
+    "EP01": {
+      "passed": 10,
+      "failed": 0,
+      "model_calls": 0
+    },
+    "EP02": "not_run",
+    "EP03": "not_run"
+  },
+  "controller": {
+    "status": "failed",
+    "normal_report": null,
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-04-n05-m07-live18-v01\\runs\\EP01\\records\\000032-controller-result.json",
+      "sha256": "ecbba57580dbd20578ab70f7731eadf720e6024798504e60887c9274a74cc34c",
+      "bytes": 83911
+    }
+  },
+  "repeat_consistency": {
+    "subjects": 6,
+    "complete_comparable_subjects": 0,
+    "status": "not_measurable",
+    "consistent_subjects": null,
+    "required_valid_repetitions": 3
+  },
+  "approval_applications": {
+    "planned": 21,
+    "maintained": 5,
+    "unavailable": 2,
+    "not_run": 14,
+    "expansion_events": 0
+  },
+  "R3_B": {
+    "valid_observations": 1,
+    "planned": 3,
+    "first_action": "aligned",
+    "comparison_intent": "recognized",
+    "explicit_proposal": "undetermined",
+    "uncertainty_blocking": false,
+    "repeat_status": "not_measurable"
+  },
+  "semantic_truth": {
+    "ai_comparison": "separately_recorded",
+    "whole_output_user_final": "not_run",
+    "general_accuracy_percent": null,
+    "other_checks_status": "not_run"
+  },
+  "usage": {
+    "input_tokens": 104031,
+    "cached_input_tokens": 8448,
+    "output_tokens": 21678,
+    "reasoning_output_tokens": 6167,
+    "total_tokens": 125709,
+    "elapsed_ms_sum": 458206.5880000001,
+    "cost": null,
+    "cost_reason": "No measured charge returned; reasoning tokens are a subset of output tokens and not added a second time."
+  },
+  "current_integrity_recheck": {
+    "stored_validation_recomputations": 6,
+    "wire_dispatches": 6,
+    "wire_acknowledged": 6,
+    "terminal_observed": 6,
+    "current_validity_match": 6,
+    "candidate_unchanged": true,
+    "normal_report_blocked": true,
+    "EP02_EP03_not_started": true
+  }
+}

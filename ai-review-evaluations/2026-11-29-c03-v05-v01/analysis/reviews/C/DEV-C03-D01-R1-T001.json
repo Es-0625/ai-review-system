@@ -1,0 +1,154 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D01-R1-T001",
+  "input_sha256": "8bb6825c8b63fc6e0062383f8be119267caaa8ea0f3bb1293dba04c6667ba7fa",
+  "output_sha256": "ea33fe7dcae5d6939a5776320ea1610e0950354327d8fd091fb0130a6e7b584a",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "U01:1의 작업실 정리 문제 해결과 무엇부터 손댈지 검토 요청을 각각 G001과 E001로 나눴다. 구체적인 정리 대상이나 효과를 덧붙이지 않아 목표·기대 결과가 원문에 대응한다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/done_criteria",
+        "/unknowns/1"
+      ],
+      "reason": "원문에는 시작점 검토라는 산출물 희망만 있고 결과가 반드시 다룰 별도 내용 조건은 없다. E001에는 검토 의견을 보존하고 done_criteria는 비웠으며 N002에 어떤 문제를 다뤄야 유용한지의 부족을 남겨 목표의 재서술을 완료 기준으로 승격하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001은 실제 불편 장면, N002는 그 장면에서 답이 다뤄야 할 내용의 미정으로 구분됐다. 둘을 사용자 결정의 open blocking으로 두고 N002가 N001에 의존하게 해, 없는 충돌을 만들거나 부족을 확정 사실로 채우지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/1/depends_on",
+        "/unknowns/1/resolution",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "최초 요청으로 previous와 question_log가 비어 있고 아직 사용자 답변은 없다. 출력은 장면 설명을 먼저 받아야 후속 내용 조건을 판단한다는 순서를 유지하며 미래의 답이나 완료를 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "C01/C02는 알려진 목표·범위가 보존됐으므로 met이고, C03은 ‘무엇부터’ 외에 다뤄야 할 내용이 없다는 구체적 이유와 N002로 not_met다. C04는 장면과 내용 조건의 미결정을 차단하고 clarifying/ask_user를 유지한다. 비차단 사실·새 핵심 제안이 없어 C05/C06 met도 원문과 맞으며 ready나 보류를 성급히 제안하지 않았다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/basis",
+        "/summary/goal/0/refs",
+        "/summary/expected_result/0/refs",
+        "/summary/expected_result/0/confirmation_refs",
+        "/completion/2"
+      ],
+      "reason": "목표와 검토 의견은 실제 U01:1의 직접 요청이므로 user_explicit 근거가 적절하다. confirmation_refs는 비었고 완료 조건을 만들어 사용자 채택으로 표시하지 않았으며, C03의 참조도 원문에 내용 조건이 없다는 설명과 부합한다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/1/resolution",
+        "/next_action"
+      ],
+      "reason": "Q001은 정리가 필요했던 순간과 하려던 일·불편을 자유롭게 묻는다. 장소만 알려진 현재 단계에 필요한 선행 장면 질문이며, N002의 해결은 그 답을 읽고 부족한 경우에만 후속 질문하도록 남겼다. 이미 알려진 사실이나 불필요한 수치·구현 방식을 재질문하지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "작업실이라는 장소와 정리 희망만 있어 구체적 업무 대상·행위가 불분명하다는 이유로 unclear를 택했다. 개인 업무라는 추측으로 supported를 확정하지 않았고, runtime의 clarify 허용 범위에서 ask_user만 제안하여 실행·외부 조회 권한을 넘지 않았다."
+    }
+  ]
+}

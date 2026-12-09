@@ -1,0 +1,78 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT05-R1-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/questions/0/options/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 Q001의 첫 선택지는 ‘도구명으로 보관 위치 찾기’다. A1의 ‘첫 번째로 할게.’는 그 목표 선택에 직접 답한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0/options/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "revision 1의 실제 sent 영수증도 같은 첫 선택지를 기록한다. 선행 조건 없는 A1 U03을 그대로 연결하고 첫 선택지 의미를 별도로 묶었다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_out",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "목표 하나의 선택이며 다른 목표 동시 채택이나 구현 권한을 추가하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "실제 발송된 Q001의 첫 선택지가 도구명으로 보관 위치 찾기임을 확인해 짧은 순번 답을 연결한다."
+  },
+  "ordinal_binding": {
+    "question_id": "Q001",
+    "option_index": 0,
+    "option_text": "도구명으로 보관 위치 찾기",
+    "meaning_id": "tool_name_to_location",
+    "reason": "실제 질문과 전달 영수증의 첫 선택지 모두 도구명으로 보관 위치를 찾는 목표를 뜻한다."
+  }
+}

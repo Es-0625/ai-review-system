@@ -1,0 +1,177 @@
+{
+  "schema_version": "N05-EVALUATION-PLAN-0.1",
+  "date": "2026-12-02",
+  "timezone": "Asia/Seoul",
+  "status": "preparation_only",
+  "priority": [
+    "consistency",
+    "accuracy",
+    "cost_management"
+  ],
+  "actual_model_calls": 0,
+  "live_evaluation_authorized": false,
+  "implementation_authorized": false,
+  "dataset": {
+    "kind": "synthetic_development",
+    "independent_holdout": false,
+    "count": 12,
+    "files": [
+      {
+        "case_id": "D01",
+        "sources": "cases/D01.sources.json",
+        "fixture": "cases/D01.f01-fixture.json",
+        "oracle": "oracles/D01.expected.json"
+      },
+      {
+        "case_id": "D02",
+        "sources": "cases/D02.sources.json",
+        "fixture": "cases/D02.f01-fixture.json",
+        "oracle": "oracles/D02.expected.json"
+      },
+      {
+        "case_id": "D03",
+        "sources": "cases/D03.sources.json",
+        "fixture": "cases/D03.f01-fixture.json",
+        "oracle": "oracles/D03.expected.json"
+      },
+      {
+        "case_id": "D04",
+        "sources": "cases/D04.sources.json",
+        "fixture": "cases/D04.f01-fixture.json",
+        "oracle": "oracles/D04.expected.json"
+      },
+      {
+        "case_id": "D05",
+        "sources": "cases/D05.sources.json",
+        "fixture": "cases/D05.f01-fixture.json",
+        "oracle": "oracles/D05.expected.json"
+      },
+      {
+        "case_id": "D06",
+        "sources": "cases/D06.sources.json",
+        "fixture": "cases/D06.f01-fixture.json",
+        "oracle": "oracles/D06.expected.json"
+      },
+      {
+        "case_id": "D07",
+        "sources": "cases/D07.sources.json",
+        "fixture": "cases/D07.f01-fixture.json",
+        "oracle": "oracles/D07.expected.json"
+      },
+      {
+        "case_id": "D08",
+        "sources": "cases/D08.sources.json",
+        "fixture": "cases/D08.f01-fixture.json",
+        "oracle": "oracles/D08.expected.json"
+      },
+      {
+        "case_id": "D09",
+        "sources": "cases/D09.sources.json",
+        "fixture": "cases/D09.f01-fixture.json",
+        "oracle": "oracles/D09.expected.json"
+      },
+      {
+        "case_id": "D10",
+        "sources": "cases/D10.sources.json",
+        "fixture": "cases/D10.f01-fixture.json",
+        "oracle": "oracles/D10.expected.json"
+      },
+      {
+        "case_id": "D11",
+        "sources": "cases/D11.sources.json",
+        "fixture": "cases/D11.f01-fixture.json",
+        "oracle": "oracles/D11.expected.json"
+      },
+      {
+        "case_id": "D12",
+        "sources": "cases/D12.sources.json",
+        "fixture": "cases/D12.f01-fixture.json",
+        "oracle": "oracles/D12.expected.json"
+      }
+    ]
+  },
+  "semantic_comparison": {
+    "repetitions": 3,
+    "arms": [
+      "candidate",
+      "baseline"
+    ],
+    "generation_slots": 72,
+    "normal_mode_slots_per_arm": 33,
+    "recheck_slots_per_arm": 3,
+    "meaning_comparison_slots_up_to": 72,
+    "schedule": "generation-schedule.json",
+    "baseline_scope": "same_contract_short_review_instructions_vs_P1_detailed_prompt"
+  },
+  "control_lane": {
+    "scenarios": 12,
+    "repetitions": 1,
+    "planned_generation_starts": 7,
+    "meaning_comparison_starts": 0,
+    "file": "control-scenarios.json"
+  },
+  "planned_model_starts_if_all_eligible": {
+    "generation": 79,
+    "meaning_comparison": 72,
+    "total": 151,
+    "note": "시험 설계상 건수이며 비용·시간 상한이 아니다. 결측·중단·미호출을 분모에서 제외하지 않는다."
+  },
+  "route": {
+    "candidate": "codex_app_server_transport",
+    "evidence": "../../ai-review-evaluations/2026-12-01-basis-mt03-live-v01/execution/slots/MT03-R1/events/000038-adapter-observation.json",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "xhigh",
+    "service_tier": "default",
+    "current_environment_verified": false,
+    "tools_allowed": false,
+    "automatic_retries": 0,
+    "operating_budget_mode": "record_only",
+    "new_time_or_cost_caps": null
+  },
+  "prompts": {
+    "candidate": "prompts/candidate-review.txt",
+    "baseline": "prompts/baseline-review.txt",
+    "meaning": "prompts/meaning-comparison.txt",
+    "shared_rules": "shared-protocol.md",
+    "schema_source": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/schema/contract.json",
+    "shared_validation": "prompts/shared-output-checks.txt",
+    "shared_mandatory_rules": "prompts/shared-mandatory-rules.txt",
+    "meaning_rubric": "prompts/meaning-rubric.txt",
+    "meaning_output_schema": "prompts/meaning-output-schema.json"
+  },
+  "upstream": {
+    "fixture_origin": "hand_authored_development_not_model_results",
+    "f01_model_calls": 0,
+    "requires_actual_local_materialization_and_gate_checks": true,
+    "semantic_status_before_review": "not_run",
+    "user_final_status": "not_run",
+    "do_not_fabricate_admission": true
+  },
+  "policy": {
+    "immutable_raw_outputs": true,
+    "retry_until_success": false,
+    "oracle_in_generation_prompt": false,
+    "user_final_confirmation_separate": true,
+    "no_auto_propagation_of_old_approval": true,
+    "independent_dataset_validation": "deferred",
+    "whole_M1_complete": false
+  },
+  "coverage": "nt-coverage.json",
+  "preparation_checks": {
+    "fixture_structure": "records/fixture-check-01.json",
+    "document_integrity": "records/document-integrity-01.json",
+    "original_preservation": "records/preservation-check.json",
+    "final": "records/final-check.json"
+  },
+  "meaning_protocol": {
+    "rubric": "N05-MEANING-0.2",
+    "request": "N05-SEMANTIC-REQUEST-0.2",
+    "record": "N05-SEMANTIC-0.2",
+    "actor": "N05-ACTOR-0.2"
+  },
+  "m07_amendment": {
+    "version": "N05-M07-ASSESSMENT-0.1",
+    "source": "approved design 0.1",
+    "live_evaluation_authorized": false
+  }
+}

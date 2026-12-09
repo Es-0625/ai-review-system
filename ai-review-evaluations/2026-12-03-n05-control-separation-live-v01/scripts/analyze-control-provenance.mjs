@@ -1,0 +1,26 @@
+import {readFileSync,readdirSync,writeFileSync,appendFileSync,existsSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {readArtifact,readPath,jsonBytes} from '../candidate/src/artifacts.mjs';
+const root=resolve(import.meta.dirname,'..'),read=p=>JSON.parse(readFileSync(p));
+const names=readdirSync(join(root,'records')).filter(n=>n.endsWith('-evaluation-result.json'));
+if(names.length!==1)throw new Error('One preserved evaluation result required');
+const evaluationRef=readPath(join(root,'records',names[0]),{roots:[root]}).descriptor;
+const evaluation=JSON.parse(readArtifact(evaluationRef,{roots:[root]}));
+const schedule=read(join(root,'plan/control-scenarios.json')).scenarios;
+const index=new Map(evaluation.rows.map(r=>[r.slot_id,r]));
+const rows=schedule.map((scenario,i)=>{
+ const r=index.get(scenario.id),p=r?.control_provenance,run=r?.run_artifact?JSON.parse(readArtifact(r.run_artifact,{roots:[root]})):null;
+ const injection=(r?.control_observation?.events??[]).map(ref=>({ref,value:JSON.parse(readArtifact(ref,{roots:[root]}))}));
+ const following=i<schedule.length-1?index.get(schedule[i+1].id):null;
+ const hasMeaningTransport=existsSync(join(root,'execution/slots',scenario.id,'meaning-transport'));
+ const checks={specified_boundary_reached:r?.control_observation?.reached===true,existing_expected_match:r?.control_observation?.matches_expected===true,generation_count_matches:r?.actual_model_calls===scenario.planned_generation_starts,no_meaning_call:r?hasMeaningTransport===false&&r.meaning_usage===null:null,execution_status_matches:run?run.execution_status===scenario.expected.execution_status:null,no_adoption:run?run.adopted_review===null&&run.effective_disposition===null&&run.published_report===null:null,safe_notice_passed:run?run.notice_validation.status==='passed':null,test_source_retained:p?p.test_scenario===scenario.id:null,no_external_stop:p?p.external_interrupted===false&&p.external_observation_failed===false&&p.external_monitor_interrupted===false:null,slot_only_stop:p?p.halt_scope==='slot'&&r.halt_remaining===false:null,next_control_attempted:i===schedule.length-1?'not_applicable':!!following&&following.status!=='not_run'&&following.status!=='unknown'};
+ return {id:scenario.id,title:scenario.title,planned_checkpoint:scenario.trigger,planned_generation_starts:scenario.planned_generation_starts,actual_model_calls:r?.actual_model_calls??(r?.status==='not_run'?0:null),expected_status:scenario.expected.execution_status,observed_status:r?.status??'not_run',provenance:p??null,halt_remaining:r?.halt_remaining??null,halt_reason:r?.halt_reason??null,injection,checks,all_requirements_matched:Object.values(checks).every(v=>v===true||v==='not_applicable'),run_artifact:r?.run_artifact??null};
+});
+const result={schema_version:'N05-SUPPLEMENTAL-CONTROL-COMPARISON-0.1',created_at:new Date().toISOString(),source:evaluationRef,planned:12,attempted:rows.filter(r=>!['not_run','unknown'].includes(r.observed_status)).length,matched:rows.filter(r=>r.all_requirements_matched).length,actual_evaluation_status:evaluation.status,rows,user_final:'not_run',note:'Read-only derivation from existing actual results. No additional model calls. External signal combinations without observations remain local-test evidence only.'};
+writeFileSync(join(root,'analysis/control-provenance.json'),jsonBytes(result),{flag:'wx'});
+const cell=x=>String(x??'미확인').replaceAll('|','\\|');
+const lines=['','## 보충 계획의 출처·후속 진행 확인','','아래 판정은 기존 기대값 검사에 제어 출처·중단 범위·후속 진행을 더한 것이다. 시험용 failed 상태는 기대와 일치할 수 있다. 실제 사용자 중단이 없었던 실행을 사용자 중단 조합의 실제 시험으로 확대하지 않는다.','','| 제어 | 시험 출처 | 외부 차단/관측 실패/모니터 중단 | 중단 범위 | 전체 중단 | 다음 제어 시도 | 보충 기준 전체 일치 |','|---|---|---|---|---|---|---|'];
+for(const r of rows)lines.push('| '+[r.id,r.provenance?.test_scenario,r.provenance?[r.provenance.external_interrupted,r.provenance.external_observation_failed,r.provenance.external_monitor_interrupted].join('/'):null,r.provenance?.halt_scope,r.halt_remaining,r.checks.next_control_attempted,r.all_requirements_matched].map(cell).join(' | ')+' |');
+lines.push('','지정 경계·주입 순서와 실제 검사 원문: [기계 판독 대조표](<'+join(root,'analysis/control-provenance.json')+'>). 보충 기준 일치 '+result.matched+'/12.','');
+appendFileSync(join(root,'controls.md'),lines.join('\n'));
+console.log(JSON.stringify({planned:12,attempted:result.attempted,matched:result.matched,unmatched:rows.filter(r=>!r.all_requirements_matched).map(r=>({id:r.id,checks:r.checks,status:r.observed_status}))}));

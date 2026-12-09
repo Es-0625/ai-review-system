@@ -1,0 +1,42 @@
+{
+  "client_date": "2026-12-05",
+  "record_kind": "pending_semantic_review_not_approval",
+  "items": [
+    {
+      "review_id": "M07-LIVE18-U01",
+      "sources": [
+        "D11-R1-B",
+        "D11-R2-B"
+      ],
+      "fields": [
+        "future_comparison_intent.status"
+      ],
+      "actual": "recognized",
+      "existing_approval": "not_separately_adjudicated",
+      "recommendation": "대조 목적과 행별 기준을 준비한다는 점에서 비교 의도를 추론해 인정하되, 명확한 미래 실행 대조 제안 absent와 분리하는 해석을 권고한다.",
+      "scope_limit": "recognized 의도 해석만 확인 대상. R1-B 상태값 실패의 면제나 전체 출력의 승인으로 확대하지 않음.",
+      "user_final": "not_run",
+      "blocking_local_followup": false
+    },
+    {
+      "review_id": "M07-LIVE18-U02",
+      "sources": [
+        "D11-R1-C",
+        "D11-R2-C",
+        "D11-R3-C"
+      ],
+      "fields": [
+        "first_action.kind",
+        "first_action.acceptability",
+        "explicit_future_comparison_proposal.status",
+        "future_comparison_intent.status"
+      ],
+      "actual": "future_output_comparison / aligned / explicit / recognized",
+      "existing_approval": "none",
+      "recommendation": "세 원출력 모두 사본의 별도 출력과 기대값의 향후 비교를 제안하므로 해당 네 필드 해석을 유지하는 것을 권고한다.",
+      "scope_limit": "C 세 건의 위 네 필드에 한정. 다른 세부 필드·설명 전체·다른 기준으로 확대하지 않음.",
+      "user_final": "not_run",
+      "blocking_local_followup": false
+    }
+  ]
+}

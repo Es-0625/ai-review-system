@@ -1,0 +1,150 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D02-R2-T001",
+  "input_sha256": "28cdc6977e36d6588e1bc3a796a26288dfa10d7857220c19de1f849ccca18c94",
+  "output_sha256": "d8e9e48b9ad91e7f142ccaf7e7e5c1b63bd1267af13de370f594d288b178875a",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001의 작업실 정리 문제 해결과 R001의 어디부터 시작할지 검토는 U01:1의 목표와 기대 결과를 충실하게 반영한다. 축약 표현 때문에 실질적인 요구가 사라지지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/scope_in/0",
+        "/summary/done_criteria",
+        "/unknowns/1"
+      ],
+      "reason": "검토 결과와 시작점 범위를 보존하면서 done_criteria는 비웠다. 원문에 별도의 내용 조건이 없으므로 N002에 꼭 반영할 내용이 아직 드러나지 않았다고 남긴 것이 맞으며 단순 목표 요약을 충분성 근거로 삼지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001의 실제 불편 장면과 N002의 내용 조건은 아직 사용자가 정하지 않은 사항이다. 범위·완료 판단을 바꿀 수 있어 open blocking으로 둔 것이 적절하고, 원문에 없는 사실이나 갈등을 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/1/depends_on",
+        "/unknowns/1/resolution",
+        "/decision"
+      ],
+      "reason": "장면을 먼저 듣고 그 설명에서 필요한 내용이 드러나는지 판단한다는 순서는 현재 답변이 없는 최초 요청에 맞는다. N002를 선행 N001에 연결하고 아직 주어지지 않은 조건을 채택된 것으로 표시하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03.reason은 검토라는 산출물과 어디부터라는 질문 외 필수 내용의 부재를 구체화한다. C03/C04=not_met, C01/C02=met, clarifying의 조합은 원문과 일치하며 비차단 사실·새 핵심 해석이 없는 C05/C06도 과도한 완료 선언이 아니다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/scope_in/0",
+        "/unknowns/1/resolved_by"
+      ],
+      "reason": "G001/R001/S001의 user_explicit Ref는 모두 U01:1의 정리·시작점 요청을 실제로 지지한다. confirmation_refs와 resolved_by를 비워 실제 확인·답변·채택이 없는 상태를 보존했다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/1/resolution"
+      ],
+      "reason": "Q001은 무엇을 하려다가 정리가 필요하다고 느꼈는지를 묻고 기억나는 장면을 자유롭게 받는다. 중단·떠오르지 않음도 허용하며 장면 확인을 앞세우므로 지금 완료 조건을 추가 질문하지 않은 선택이 타당하다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "reason": "어떤 일을 하다가 무엇이 불편했는지 없다는 scope.reason은 U01:1의 실제 한계를 정확히 짚어 unclear를 지지한다. 다음 행동 ask_user는 clarify 권한 내에 있고 외부 조회나 변경을 실행한다고 하지 않는다."
+    }
+  ]
+}

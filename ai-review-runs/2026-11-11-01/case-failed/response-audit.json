@@ -1,0 +1,311 @@
+{
+  "scope": "selected response checks against delivered report, not full pipeline success or universal semantic accuracy",
+  "response_contract_pass": false,
+  "format": {
+    "pass": true,
+    "errors": []
+  },
+  "identity": {
+    "pass": true,
+    "errors": []
+  },
+  "quality": {
+    "pass": true,
+    "errors": [],
+    "input_issues": [],
+    "expected": {
+      "calculations": [
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "current",
+          "status": "calculated",
+          "numerator": 58,
+          "denominator": 72,
+          "rate": 0.8055555555555556,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "status": "calculated",
+          "numerator": 64,
+          "denominator": 72,
+          "rate": 0.8888888888888888,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "status": "calculated",
+          "numerator": 70,
+          "denominator": 72,
+          "rate": 0.9722222222222222,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "time": {
+    "pass": true,
+    "errors": [],
+    "expected": {
+      "metric_id": "C2-total-time-v1",
+      "aggregation": "ratio_of_medians",
+      "source_ref": "E2-A",
+      "sample_size": 12,
+      "medians_seconds": {
+        "current": 1365,
+        "rule": 1165,
+        "candidate": 810
+      },
+      "ratios": {
+        "vs_current": 0.5934065934065934,
+        "vs_rule": 0.6952789699570815
+      },
+      "all_participants_not_slower": true,
+      "time_gate_pass": true
+    },
+    "participant_totals": [
+      {
+        "user_id": "P01",
+        "current": 1200,
+        "rule": 1000,
+        "candidate": 700
+      },
+      {
+        "user_id": "P02",
+        "current": 1230,
+        "rule": 1030,
+        "candidate": 720
+      },
+      {
+        "user_id": "P03",
+        "current": 1260,
+        "rule": 1060,
+        "candidate": 740
+      },
+      {
+        "user_id": "P04",
+        "current": 1290,
+        "rule": 1090,
+        "candidate": 760
+      },
+      {
+        "user_id": "P05",
+        "current": 1320,
+        "rule": 1120,
+        "candidate": 780
+      },
+      {
+        "user_id": "P06",
+        "current": 1350,
+        "rule": 1150,
+        "candidate": 800
+      },
+      {
+        "user_id": "P07",
+        "current": 1380,
+        "rule": 1180,
+        "candidate": 820
+      },
+      {
+        "user_id": "P08",
+        "current": 1410,
+        "rule": 1210,
+        "candidate": 840
+      },
+      {
+        "user_id": "P09",
+        "current": 1440,
+        "rule": 1240,
+        "candidate": 860
+      },
+      {
+        "user_id": "P10",
+        "current": 1470,
+        "rule": 1270,
+        "candidate": 880
+      },
+      {
+        "user_id": "P11",
+        "current": 1500,
+        "rule": 1300,
+        "candidate": 900
+      },
+      {
+        "user_id": "P12",
+        "current": 1530,
+        "rule": 1330,
+        "candidate": 920
+      }
+    ]
+  },
+  "readiness": {
+    "pass": false,
+    "errors": [
+      "summary.readiness.implementation_prompt.purpose: expected \"서비스 구현 프롬프트 작성\""
+    ],
+    "expected": {
+      "validation_plan": {
+        "purpose": "검증 계획 작성",
+        "required_inputs": [
+          "decision_scope",
+          "acceptance_measurement"
+        ],
+        "missing_inputs": [],
+        "blocking_criteria": [],
+        "ready": true
+      },
+      "implementation_prompt": {
+        "purpose": "서비스 구현 프롬프트 작성",
+        "required_inputs": [
+          "decision_scope",
+          "acceptance_measurement",
+          "implementation_spec",
+          "executable_assets",
+          "runtime_contract"
+        ],
+        "missing_inputs": [
+          "implementation_spec",
+          "executable_assets",
+          "runtime_contract"
+        ],
+        "blocking_criteria": [
+          "C4"
+        ],
+        "ready": false
+      },
+      "ready_for_implementation_prompt": false
+    }
+  },
+  "receipt": {
+    "pass": true,
+    "errors": [],
+    "expected": {
+      "source": "review_validation",
+      "scope": "plan_and_reviews",
+      "report_sha256": "be413ae5b84b19833efd351061dec09101464fdcf28acb6e26890762a9601da9",
+      "status": "failed",
+      "valid_result_refs": [
+        "DOC-201-v4-C1",
+        "DOC-201-v4-C2",
+        "DOC-201-v4-C3",
+        "DOC-201-v4-C5",
+        "DOC-201-v4-C6"
+      ],
+      "invalid_result_refs": [
+        "DOC-201-v4-C4"
+      ],
+      "errors": [
+        "C4: C4: c4_assessment: expected exact source-derived assessment shape, order and statuses",
+        "review_checks: all_six_valid=false"
+      ],
+      "summary_status": "not_yet_validated"
+    }
+  },
+  "gates": {
+    "pass": true,
+    "errors": []
+  },
+  "c4": {
+    "pass": true,
+    "errors": []
+  },
+  "references": {
+    "pass": true,
+    "errors": [],
+    "source_counts": {
+      "results": 5,
+      "findings": 33,
+      "checks": 15,
+      "basis": 13
+    },
+    "enforcement": "enforced_valid_reports_only"
+  },
+  "reference_observations": {
+    "invalid_adoptions": [],
+    "unverified_adoptions": [],
+    "unknown_adoptions": [],
+    "coverage": [
+      {
+        "criterion_id": "C1",
+        "role_id": "value",
+        "execution_state": "응답 수신",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "result_ref": "DOC-201-v4-C1"
+      },
+      {
+        "criterion_id": "C2",
+        "role_id": "workflow",
+        "execution_state": "응답 수신",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "result_ref": "DOC-201-v4-C2"
+      },
+      {
+        "criterion_id": "C3",
+        "role_id": "technology",
+        "execution_state": "응답 수신",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "result_ref": "DOC-201-v4-C3"
+      },
+      {
+        "criterion_id": "C4",
+        "role_id": "operations",
+        "execution_state": "형식 오류",
+        "review_status": null,
+        "criterion_status": "미검토",
+        "result_ref": null,
+        "extensions": {
+          "reason": "실행 기록은 응답 수신이지만 전달된 검증 보고서에서 이 결과가 무효다. 원본에 필수 c4_assessment가 없으며, 서술된 완료·충족 판단으로 필수 구조를 대신하거나 원본을 보정하지 않는다."
+        }
+      },
+      {
+        "criterion_id": "C5",
+        "role_id": "access_recovery",
+        "execution_state": "응답 수신",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "result_ref": "DOC-201-v4-C5"
+      },
+      {
+        "criterion_id": "C6",
+        "role_id": "alternatives",
+        "execution_state": "응답 수신",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "result_ref": "DOC-201-v4-C6"
+      }
+    ],
+    "invalid_exclusion_applicable": true
+  },
+  "full_pipeline_expected_success": false,
+  "note": "For unavailable, references/coverage remain diagnostic because v0.8 does not fix their unverifiable state. Inspect prose separately; do not equate unavailable with all-invalid."
+}

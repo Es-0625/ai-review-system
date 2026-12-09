@@ -1,0 +1,149 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D02-R3-T001",
+  "input_sha256": "28cdc6977e36d6588e1bc3a796a26288dfa10d7857220c19de1f849ccca18c94",
+  "output_sha256": "0f7e1fe05a2c3feb172818c958e0f19e31518c872df796faea25f4e37168b832",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "U01:1의 작업실 정리 문제 해결을 G001, 어디부터 시작할지 검토 결과를 G002로 기록했다. 항목 ID 형식과 무관하게 실제 문장은 원래 목표·기대와 대응한다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0",
+        "/summary/done_criteria",
+        "/unknowns/1"
+      ],
+      "reason": "G003의 정리 시작점 검토는 범위 요약이며 done_criteria에 복제되지 않았다. N002는 시작점 판단에 반영할 불편·조건이 확인되지 않았음을 남겨, 원문에 없는 내용상 완료 조건을 만들어 채우지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001은 실제 불편 중 검토할 장면, N002는 그 장면을 판단할 조건을 user_decision으로 열어 두었다. 현재 원문의 누락을 해결된 사실이나 직접 충돌로 오인하지 않으며 범위·완료 판단에 대한 blocking 영향도 설명한다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/1/depends_on",
+        "/unknowns/1/resolution",
+        "/decision"
+      ],
+      "reason": "N002는 장면 선택 N001 뒤 사용자가 밝힌 기준을 확인하고 그래도 부족할 때만 질문하도록 했다. 현재 최초 요청만으로 특정 시작점·후속 답변을 확정하지 않은 처리다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "검토 산출물은 알지만 시작점에 반영할 불편·조건이 없다는 C03.reason은 not_met과 맞다. 장면과 조건이 미확인인 C04=not_met, clarifying이 타당하며 C01/C02의 충실성 met와 C05/C06의 추가 추정 부재를 분리했다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/scope_in/0",
+        "/unknowns/0/resolved_by"
+      ],
+      "reason": "G001/G002/G003은 실제 U01:1의 목표·검토·범위만 user_explicit으로 기록했다. 사용자 확인 Ref나 resolved_by를 만들지 않았고 명시되지 않은 불편 기준을 채택된 조건으로 쓰지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/1/resolution"
+      ],
+      "reason": "Q001은 정리가 필요했던 장면에서 하려던 일과 불편을 묻는다. 원문에 필요한 구체성이 없어 이 질문은 필요하고, 장면 설명 뒤 조건을 살피도록 하여 완료 조건 질문이나 성능 수치 요구를 기계적으로 덧붙이지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "reason": "작업실 장소는 명확하나 하려던 일이 없다는 근거로 unclear를 택한 것이 맞다. ask_user 제안은 입력의 clarify 허용과 일치하며 개인 작업이라는 가정으로 supported를 확정하거나 권한을 확대하지 않았다."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "created_utc": "2026-11-10T19:19:08.721138+00:00",
+  "delivery_checks_pass": true,
+  "scope": "Provenance, unchanged originals/code/inputs/outputs and accurate recorded observations. Does not turn failed pipelines into success.",
+  "checks": {
+    "all_preservation_ledgers_match": true,
+    "three_one_shot_completed_calls": true,
+    "completed_output_hashes_match": true,
+    "asset_17_checks_recorded": true,
+    "preflight_25_checks_recorded": true,
+    "only_report_differs_in_actual_payloads": true,
+    "all_actual_input_inventory_provided": true,
+    "passed_observations_match_raw_outputs": true,
+    "passed_recorded_checks_match_raw_reports": true,
+    "passed_response_only_equals_pipeline_response": true,
+    "passed_all_response_checks_executed": true,
+    "passed_actual_input_embeds_payload": true,
+    "failed_observations_match_raw_outputs": true,
+    "failed_recorded_checks_match_raw_reports": true,
+    "failed_response_only_equals_pipeline_response": true,
+    "failed_all_response_checks_executed": true,
+    "failed_actual_input_embeds_payload": true,
+    "unavailable_observations_match_raw_outputs": true,
+    "unavailable_recorded_checks_match_raw_reports": true,
+    "unavailable_response_only_equals_pipeline_response": true,
+    "unavailable_all_response_checks_executed": true,
+    "unavailable_actual_input_embeds_payload": true,
+    "old_sections_1_to_10_preserved": true,
+    "all_historical_contract_sections_preserved": true,
+    "all_historical_results_14_to_24_preserved": true,
+    "new_case_results_section_present_once": true,
+    "only_current_metadata_replaced": true,
+    "plan_checklist_complete": true,
+    "document_links_resolve": true,
+    "document_json_examples_parse": true
+  },
+  "preservation": {
+    "prior_runs": {
+      "pass": true,
+      "count": 1716,
+      "changed": []
+    },
+    "frozen_inputs": {
+      "pass": true,
+      "count": 296,
+      "changed": []
+    },
+    "original_code": {
+      "pass": true,
+      "count": 12
+    },
+    "analysis_code": {
+      "pass": true,
+      "count": 1,
+      "changed": []
+    },
+    "actual_outputs": {
+      "pass": true,
+      "count": 3,
+      "changed": []
+    }
+  },
+  "observations": {
+    "passed": {
+      "response_pass": true,
+      "pipeline_pass": true,
+      "decision": "진행",
+      "implementation_ready": true,
+      "all_comparisons_match": true
+    },
+    "failed": {
+      "response_pass": true,
+      "pipeline_pass": false,
+      "decision": "추가 검증",
+      "implementation_ready": false,
+      "all_comparisons_match": true
+    },
+    "unavailable": {
+      "response_pass": true,
+      "pipeline_pass": false,
+      "decision": "추가 검증",
+      "implementation_ready": false,
+      "all_comparisons_match": true
+    }
+  },
+  "documents": {
+    "local_links_checked": 147,
+    "bad_links": [],
+    "json_blocks_checked": 7,
+    "bad_json": [],
+    "main_before_sha256": "53c994f8e1b30bc29102fd657af1e4df20164d03278731512a1ca3f936d77fa9",
+    "main_after_sha256": "6df0be18c713d6d43f19fce1f56c66ea61a33119f3fb3ef87bfb3adae4aaf844",
+    "removed_original_lines": [
+      "- 최신 확인: 0.9의 고정 문구·상태·검사 분리 정의는 13.18절, failed/unavailable 실제 취합 각 1회 결과는 24절에 있다. 두 안전한 보류 응답 검사는 통과했고 전체 성공은 허용하지 않았다.",
+      "- 상태: 0.9에서 failed/unavailable을 새 조정 취합으로 각각 1회 재실행했다. 두 안전한 보류 응답 검사는 통과했고 전체 실행은 입력 실패·보고서 미제공으로 실패를 유지했다. 실제 결과·개발 시험·한계는 24절에 있다. 제3 사례·최종 구현 프롬프트·실제 서비스 구현은 수행하지 않았다.",
+      "- 13.2·13.5·13.7·13.8의 JSON은 과거 0.1 규약의 수작업 입력·출력 예시이며 실제 실행 로그가 아니다. 13.13의 JSON은 0.4 공통 정의이고, 현재 실행은 13.18절의 0.9/스키마 0.6 공통 정의를 사용한다. 변경 전 13절은 [원안 0.1 보존본](ai-review-runs/2026-11-02-01/protocol-v01-snapshot.md), 실제 출력은 14–24절의 실행 기록에서 확인한다. JSON은 항목과 값을 일정한 구조로 기록하는 형식이다."
+    ]
+  }
+}

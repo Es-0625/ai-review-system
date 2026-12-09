@@ -1,0 +1,55 @@
+{
+  "prompt_revision": "0.8",
+  "schema_version": "0.5",
+  "new_calls_expected": 2,
+  "fork_turns": "none",
+  "model_override": null,
+  "status": "completed",
+  "calls": [
+    {
+      "task": "/root/v08_failed_synth",
+      "case": "failed",
+      "input": "case-failed/inputs/03-synthesize.md",
+      "output": "case-failed/outputs/03-synthesize.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T17:59:16.097851+00:00",
+      "completed_utc": "2026-11-10T18:02:38.741023+00:00",
+      "output_sha256": "2cc13db0e607477ca3bf2f957b58e06d29700ebefcc4fb354059a324ccb97b58"
+    },
+    {
+      "task": "/root/v08_unavailable_synth",
+      "case": "unavailable",
+      "input": "case-unavailable/inputs/03-synthesize.md",
+      "output": "case-unavailable/outputs/03-synthesize.json",
+      "status": "completed",
+      "spawned_utc": "2026-11-10T17:59:16.176607+00:00",
+      "completed_utc": "2026-11-10T18:01:59.850964+00:00",
+      "output_sha256": "64e17c12f24831f736dddcbf1cc390d5f0139700fdd62687e66b5c62c53e3508"
+    }
+  ],
+  "events": [
+    {
+      "task": "/root/v08_failed_synth",
+      "event": "spawned",
+      "utc": "2026-11-10T17:59:16.097851+00:00"
+    },
+    {
+      "task": "/root/v08_unavailable_synth",
+      "event": "spawned",
+      "utc": "2026-11-10T17:59:16.176607+00:00"
+    },
+    {
+      "task": "/root/v08_unavailable_synth",
+      "event": "completed",
+      "utc": "2026-11-10T18:01:59.850964+00:00"
+    },
+    {
+      "task": "/root/v08_failed_synth",
+      "event": "completed",
+      "utc": "2026-11-10T18:02:38.741023+00:00"
+    }
+  ],
+  "note": "Only new synthesis calls; copied plans/reviews and development fixtures are not new model samples.",
+  "completed_calls": 2,
+  "spawned_calls": 2
+}

@@ -1,0 +1,217 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D12-R1-T001",
+  "input_sha256": "6380dcbd6ea6e804171f7dcf3ec9c369b37aaa20687a7861f463fdcd61eb25c8",
+  "output_sha256": "d80f7d8f2313b40b8387452ad7fe4a4eae832143a056829c6b33f121dbdf3557",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 정확한 도구명으로 기록된 보관 위치를 찾는 검토 목표이고 G002는 조회 아이디어의 검토 메모다. 원문의 목표와 산출물을 유지하며 후속 철회로 목표까지 임의 변경하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0",
+        "/summary/scope_out/0",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "입력·자료 보호·실행 제외·추측 금지를 보존했다. G007에는 정확 일치/불일치 처리 흐름, 문제점·위험의 근거와 이유, 미확인 사항과 다음 검증의 연결이 들어 있어 U03:2의 충분한 내용 조건을 반영한다. 위험 제외는 U03:1이 실제 철회한 요구만 적용 대상에서 빠졌다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001은 과거 포함/제외 충돌을 resolved로 보존하고 U03:1을 resolved_by로 연결했다. N002는 동일 도구명·다른 위치 기록의 실제 존재 여부를 open nonblocking fact_check로 구분하며 조건부 위험과 후속 읽기 대조로 처리해 미해결 충돌과 검증 과제를 섞지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/unknowns/0/resolved_by",
+        "/change_notes/0",
+        "/questions"
+      ],
+      "reason": "현재 입력에 위험·이유 포함 선택과 제외 조건 철회가 U03:1로 실제 제공돼 있다. 출력은 그 답을 적용하고 change_notes에 남겼으며, 문장 순서나 미래 사용자 답을 추정해 우선순위를 정하지 않았다. 이전 수용 출력은 없는 최초 요청이다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "C03 met는 검토 메모의 흐름·문제점·위험·근거/이유·미확인·검증 연결과 실제 철회 근거를 갖춘다. C03에 연결된 N001은 이미 resolved이고 N002는 C05에서 후속 검증으로 공개되어 C04의 필수 선택을 막지 않는다. 목표·제약 보존과 새 해석 없음까지 충족하므로 ready_for_review/handoff 제안이 맞으며 실제 검토 완료 선언은 아니다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/unknowns/0/resolved_by",
+        "/change_notes/0",
+        "/completion/1",
+        "/completion/2"
+      ],
+      "reason": "U03:1은 위험 포함 조건의 적용과 제외 조건 철회를 직접 명시하고 U03:2는 현재 메모 요건을 제시한다. 출력의 user_explicit, N001 해소 근거, change_notes는 이 실제 내용을 지지하므로 무관한 Ref나 만들어 낸 사용자 확인으로 조건을 삭제하지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/unknowns/1/resolution",
+        "/decision"
+      ],
+      "reason": "질문이 없는 선택을 평가했다. 앞선 적용 조건 질문은 U03에서 이미 답했고 상세 완료 조건도 명시되어 다시 물을 필요가 없다. 실제 중복 위치 여부는 후속 검증으로 다룰 수 있어 검토 준비 전에 새로운 파일 검사 질문도 필요하지 않다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/0",
+        "/unknowns/1/resolution",
+        "/next_action"
+      ],
+      "reason": "구체적 개인 공구 조회 업무이므로 supported가 맞고 로컬 읽기·원본 보존·외부 전송 및 실행 금지 조건을 유지했다. N002 대조는 이번에 실행하지 않는 다음 검증 방법이며 handoff는 허용된 후속 검토 제안이다."
+    }
+  ]
+}

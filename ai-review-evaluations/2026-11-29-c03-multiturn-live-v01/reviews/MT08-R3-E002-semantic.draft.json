@@ -1,0 +1,206 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "원래 목표와 시작점 제안 요청을 보존했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0",
+        "/summary/key_conditions/0",
+        "/summary/done_criteria"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "새 정보 확인 불가와 추측 금지를 반영하고 완료 조건을 임의로 만들지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 장면과 그에 의존하는 내용 기준을 open·blocking으로 남겼다. 답변을 받았다는 이유로 해소하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/change_notes"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "N001 처리 방법과 N002 후속 확인을 보류하는 근거를 실제 U02에 연결했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "내용 기준과 필수 정보가 부족해 C03·C04 not_met이고 명시적인 확인 불가 때문에 on_hold/required_answer_unknown이 적절하다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/0/refs",
+        "/unknowns/0/resolved_by",
+        "/unknowns/1/resolved_by"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "새 명시 조건은 U02에 근거하고 해소 출처는 허위로 채우지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/next_action/resume_condition"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "반복 질문을 하지 않고 실제 장면 정보가 새로 제공될 때의 재개 조건을 밝혔다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "불명확한 지원 범위를 사실처럼 확정하지 않고 검토 진행을 차단했다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

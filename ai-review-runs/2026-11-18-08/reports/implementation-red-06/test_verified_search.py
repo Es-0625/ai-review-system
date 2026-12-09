@@ -1,0 +1,219 @@
+"""Search decisions are grounded in one source event or typed answer passage."""
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from contextlib import closing
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'service'))
+from doc_service.dispatcher import Service
+from doc_service.search import explain, rebuild
+
+
+def doc(text, title='자료'):
+    return {'text': text, 'metadata': {'title': title, 'category': '업무', 'tags': []}}
+
+
+class VerifiedSearchTests(unittest.TestCase):
+    def result(self, query, body):
+        result = explain(query, doc(body))
+        self.assertIn('decision', result)
+        for ev in result.get('evidence', []):
+            self.assertLess(ev['start'], ev['end'])
+            self.assertEqual(body[ev['start']:ev['end']], ev['quote'])
+        return result
+
+    def test_wrapped_first_sentence_preserves_event_date_count_and_receipt(self):
+        body = ('구리 천 봉투 분류 담당 이담은 8월 1일에 봉투 서른 통 전량의\n'
+                '분류를 마쳤다는 보고가 8월 3일 사무실에 도착했다. '
+                '팀장은 8월 4일 그 완료 보고의 확인란에 서명했다.')
+        r = self.result('8월 1일 구리 천 봉투 분류에서 서른 통 전량을 마쳤다는 보고 문서를 찾아주세요.', body)
+        self.assertEqual('supported', r['decision'])
+        fact = r['evidence'][0]
+        self.assertEqual('done', fact['state'])
+        self.assertEqual((30, 30, '통'), tuple(fact['claim_scope'][k] for k in ('quantity','total','unit')))
+        self.assertIn('\n', fact['quote'])
+        for day in (3, 4):
+            with self.subTest(day=day):
+                self.assertNotEqual('supported', self.result(f'8월 {day}일 구리 천 봉투 분류에서 서른 통 전량을 마친 문서를 찾아주세요.', body)['decision'])
+
+    def test_signature_on_different_object_is_not_a_job_signature(self):
+        body = ('산길 소포 분류 담당 유담은 7월 9일 소포 다섯 통 전부의 분류를 마쳤다고 보고했다. '
+                '시설담당은 7월 9일 봉투 수신란에 날인했다.')
+        q = '7월 9일 산길 소포 분류가 끝났다고 시설담당이 날인한 자료를 찾아주세요.'
+        self.assertNotEqual('supported', self.result(q, body)['decision'])
+
+    def test_background_and_refusal_reason(self):
+        q = '변경 회의록 말고 보관소 쪽을 찾고 있어요. 5월 3일 달빛 책 배부 허가가 철회된 기록을 보여주세요.'
+        r = self.result(q, '5월 3일 보관소 기록이다. 운영장은 달빛 책 배부 허가를 철회했다.')
+        self.assertIsNone(r['query_constraints']['document_role_requirement'])
+        self.assertEqual('supported', r['decision'])
+        q = '달빛 책 배부가 4월 7일 불허된 까닭이 무엇이었나요?'
+        self.assertNotEqual('supported', self.result(q, '담당은 4월 9일 달빛 책 배부 안건을 결재해 승인 표시를 남겼다.')['decision'])
+
+    def test_reporting_uncertainty_is_explicit(self):
+        q = '해솔 표지 교체가 실제로 끝났는지 확인할 수 있나요?'
+        for body, decision in [('해솔 표지 교체가 끝났다는 말이 돌았지만 현장에서는 확인할 수 없었다.', 'supported'),
+                               ('해솔 표지 교체 관련 노트를 샀다.', 'insufficient_evidence')]:
+            with self.subTest(body=body):
+                r = self.result(q, body)
+                self.assertEqual(decision, r['decision'])
+                if decision == 'supported':
+                    self.assertEqual('source_reported_uncertain', r['evidence'][0]['parser_status'])
+
+    def test_partial_postponement_is_not_complete_nor_whole(self):
+        body = ('8월 2일 햇살 표지 교체 근무 기록. 서쪽 네 개의 표지 교체를 마쳤다. '
+                '동쪽 세 개의 표지 교체는 다음 근무까지 미뤘다.')
+        r = self.result('8월 2일 햇살 표지 교체 때 동쪽 세 개도 이날 끝냈나요?', body)
+        self.assertEqual('supported', r['decision'])
+        fact = r['evidence'][0]
+        self.assertEqual(('not_done', '동쪽', 3), (fact['state'],fact['claim_scope']['part_label'],fact['claim_scope']['quantity']))
+
+    def test_detail_question_requires_an_answer_of_the_requested_type(self):
+        body = '산들 책 배부용 손수레의 대여료는 8,200원이다. 수레는 창고 뒤편에 두었다.'
+        self.assertEqual('supported', self.result('산들 책 배부에 쓴 손수레의 대여료는 얼마인가요?', body)['decision'])
+        for q in ('산들 책 배부에 쓴 손수레 대여 업체 전화번호가 뭔가요?', '산들 책 배부에 쓴 손수레 바퀴 하나의 가격은 얼마인가요?'):
+            self.assertNotEqual('supported', self.result(q, body)['decision'])
+
+    def test_query_year_is_bound_to_source_event(self):
+        body='큰길 시계 교체 담당자는 2025년 4월 9일에 시계 전부를 교체했다고 기록했다.'
+        bad='2026년 4월 9일 큰길 시계 교체를 전부 마친 기록을 찾아주세요.'
+        self.assertNotEqual('supported',self.result(bad,body)['decision'])
+
+    def test_detail_does_not_borrow_dates_from_a_second_business(self):
+        q='물빛 책 회수 인수 일지에서 담당자가 오전 8시 5분에 서명한 날짜와 실제 책을 거둔 날짜를 알려주세요.'
+        bad='책상 정리 결재 서명일은 2월 4일이며 기안은 2월 3일 받았다. 별건인 물빛 책 회수는 3월 6일 승인됐다.'
+        self.assertNotEqual('supported',self.result(q,bad)['decision'])
+
+    def test_repeated_target_does_not_claim_other_object(self):
+        q='반달 기기 검수를 마친 기록을 찾아주세요.'
+        for body in ('반달 기기 검수를 보류한 채 반달 전지 검수를 마쳤다.',
+                     '반달 전지 검수를 마친 뒤 반달 기기 검수를 시작했다.'):
+            with self.subTest(body=body):
+                self.assertNotEqual('supported',self.result(q,body)['decision'])
+
+    def test_document_word_does_not_turn_detail_request_into_approval(self):
+        q='물빛 봉투 가르기 변경안 결재지에서 낡은 이름표를 어떻게 다시 쓰기로 했나요?'
+        body='당번이 물빛 봉투 가르기라고 부른다. 이름표는 뒤집어 빈 면에 글씨를 쓰기로 했다.'
+        ev=self.result(q,body)['evidence']
+        self.assertTrue(ev)
+        self.assertIn('빈 면',ev[0]['quote'])
+
+    def test_observed_object_of_imprint_is_extractive_answer(self):
+        q='바다 받침 교체 안내에서 파란 도장은 어느 종이에 찍었다고 하나요?'
+        b='바다 받침 교체에 대한 안내다. 파란 도장은 치수를 검토한 종이에 찍혔다.'
+        self.assertEqual('supported',self.result(q,b)['decision'])
+
+    def test_completion_certification_is_not_approval_of_the_job(self):
+        q='5월 2일에 참빛 나무판 회수가 전부 끝난 사실을 확정한 서류만 찾아주세요.'
+        c=self.result(q,'참빛 나무판 회수는 5월 2일 허가를 받았다.')['query_constraints']
+        self.assertEqual(('done','done'),(c['state_kind'],c['state_requirement']))
+
+    def test_named_extent_is_an_exact_span_before_its_predicate(self):
+        q='푸른 탁자 교체 때 동쪽 세 개도 이날 끝냈나요?'
+        b='푸른 탁자 교체 날짜를 정했다. 동쪽 세 개의 탁자 교체는 다음 근무까지 미뤘다.'
+        e=self.result(q,b)
+        self.assertEqual('동쪽 세 개',e['query_constraints']['requested_scope']['expression'])
+        self.assertEqual('동쪽 세 개',e['evidence'][0]['claim_scope']['expression'])
+        unrelated=self.result(q,'푸른 탁자 교체 안내에서 봄 일정을 공유했다.')
+        self.assertEqual(e['query_constraints'],unrelated['query_constraints'])
+
+    def test_dual_date_question_retains_both_requested_roles(self):
+        q='다래 책 배부 보고가 운영실에 도착한 날과 실장이 확인란에 서명한 날은 각각 언제인가요?'
+        b='6월 5일 다래 책 배부 보고가 운영실에 도착했다. 실장은 6월 6일 확인란에 서명했다.'
+        self.assertEqual(2,len(self.result(q,b)['evidence']))
+
+    def test_submitted_approval_decision_is_recognized(self):
+        q='6월 1일 푸른 책 배부가 승인된 자료를 모아 주세요.'
+        b='운영장은 6월 1일 푸른 책 배부 안건을 결재하고 승인란에 자필로 이름을 적었다.'
+        self.assertEqual('supported',self.result(q,b)['decision'])
+
+    def test_a_cited_record_role_must_be_in_the_body(self):
+        q='3월 2일 이슬 안내판 회수가 허가됐다는 통지 원본을 찾아주세요.'
+        b='회의록에서 이슬 안내판 회수는 3월 2일에 허가가 났다고 전했다.'
+        self.assertNotEqual('supported',self.result(q,b)['decision'])
+
+    def test_legacy_signed_installation_is_reachable_through_public_explanation(self):
+        q='한들 그림 전시대 8개 전체를 설치했다고 확인 서명까지 남긴 자료를 보여 주세요.'
+        b=('전시대 인수증 정리본\n담당자가 서류를 정리했다. '
+           '인수증 원본에는 한들 그림 전시대 8개 전체를 4월 8일에 설치했다는\n소견과 확인 서명이 남아 있다.')
+        e=self.result(q,b)
+        self.assertEqual('supported',e['decision'])
+        self.assertEqual('operation_record',e['evidence'][0]['signed_object'])
+        self.assertEqual(8,e['evidence'][0]['claim_scope']['total'])
+
+    def test_legacy_reviewed_handover_authorization_is_reachable(self):
+        q='나래 공방 장비 인계는 사진과 도면을 보완해 다시 낸 뒤에 결재가 났나요?'
+        b=('안건 검토 결과를 남겼다. 사진에 공방 안쪽을 표시했다. '
+           '보완 도면 검토를 마친 지역 장비 분과가 나래 공방 장비 인계를 결재했다.')
+        e=self.result(q,b)
+        self.assertEqual('supported',e['decision'])
+        self.assertEqual('approved',e['evidence'][0]['state'])
+
+    def test_application_and_hearsay_are_not_grants(self):
+        q='큰길 깃발 교체를 승인한 자료를 찾아주세요.'
+        for b in ('큰길 깃발 교체 승인을 요청했다.', '큰길 깃발 교체 허가가 났다는 소문이 돌았다.',
+                  '큰길 깃발 교체는 아직 승인을 받지 못했다.'):
+            with self.subTest(b=b):
+                self.assertNotEqual('supported',self.result(q,b)['decision'])
+
+    def test_duplicate_assertions_retain_their_source_positions(self):
+        s='비단 우표 분류를 마쳤다.'
+        q='비단 우표 분류가 끝났나요?'
+        e=self.result(q,s+' '+s)
+        observations=e['target_evidence']['observations']
+        self.assertEqual([0,len(s)+1],[r['source_fact']['start'] for r in observations])
+
+    def test_passage_dates_respect_year_and_event_role(self):
+        q='2026년 4월 3일 해솔 장비 설치를 완료한 문서를 찾아주세요.'
+        b='2025년 4월 3일 해솔 장비 설치를 완료했다. 2026년 4월 3일 그 보고를 접수했다.'
+        self.assertNotEqual('supported',self.result(q,b)['decision'])
+
+    def test_same_sentence_performed_date_is_not_a_signature_date(self):
+        b=('보관소는 3월 5일 기록을 넘겼다. 작은길 받침 교체 담당자는 3월 2일에 '
+           '받침 전부를 교체했다고 인계 기록에 쓰고 그 아래에 서명했다.')
+        r=self.result('3월 2일 작은길 받침 교체를 전부 마친 인계 문서를 찾아주세요.',b)
+        self.assertEqual('supported',r['decision'])
+        self.assertIsNone(r['evidence'][0].get('signature_date'))
+        self.assertEqual([3,2],list(r['evidence'][0]['event_date']))
+
+    def test_browse_date_evidence_cites_heading_when_inherited(self):
+        b='가상 3월 5일 개장 전 회의 기록. 운영장은 노을 선반 교체의 허가를 취소했다.'
+        r=self.result('노을 선반 교체 3월 5일 기록',b)
+        self.assertTrue(any('3월 5일' in x['quote'] for x in r['evidence']))
+
+    def test_inferred_signing_day_cites_the_separate_days_statement(self):
+        q='산길 액자 회수 인수 일지에서 오전 7시 5분에 서명한 날짜와 실제 액자를 거둔 날짜를 각각 알려주세요.'
+        b=('5월 6일 보관실에서 붙인 인수 일지다. 5월 5일 산길 액자 회수를 끝냈다고 보고했다. '
+           '담당자는 오전 7시 5분에 해당 회수 보고에 서명했다. 서명한 날과 액자를 거둔 날이 달라 두 날짜를 나누어 적었다.')
+        self.assertTrue(any('날이 달라' in x['quote'] for x in self.result(q,b)['evidence']))
+
+    def test_distinct_suboperation_cannot_donate_denial(self):
+        q='낮달 작업대 교체 때 배수관 연결을 불허한 이유가 뭐였죠?'
+        b='낮달 작업대 교체 중 배선 연결이 부품 누락으로 불허됐다고 기록했다.'
+        self.assertNotEqual('supported',self.result(q,b)['decision'])
+
+    def test_specific_receiver_and_complete_scope_survive_signed_record_bridge(self):
+        q='해봄 기록함 정리에서 종이 원본 일곱 묶음 전량을 새 서랍으로 옮겼다고 서명한 인수증을 보여줘.'
+        b='기록함 인수증을 정리했다. 해봄 기록함 정리 종이 원본 일곱 묶음 전량을 새 서랍으로 옮겼다고 이라미가 인수증에 서명했다.'
+        self.assertEqual('supported',self.result(q,b)['decision'])
+        self.assertNotEqual('supported',self.result(q,b.replace('새 서랍','다른 사무소'))['decision'])
+
+    def test_public_service_separates_abstentions_and_candidates(self):
+        with tempfile.TemporaryDirectory() as temp, closing(Service(ROOT / 'bundle/assets', Path(temp), search_mode='improved')) as svc:
+            for owner, name in [('P01','own'),('P02','other')]:
+                d = dict(doc('산들 책 배부용 손수레를 창고 뒤편에 두었다.'), doc_id=name, owner_id=owner, version=1, state='ready', created_at=svc.repo.now())
+                d.update(original_sha256='0'*64,size_bytes=1)
+                svc.repo.put('documents', owner, name, d)
+                rebuild(svc, d)
+            args = {'query':'산들 책 배부용 손수레 대여 업체 전화번호를 알려주세요.', 'limit':1}
+            req = {'request_id':'test', 'token':'synthetic-P01-token', 'op':'search', 'args':args}
+            r = svc.dispatch(req)
+            self.assertTrue(r['ok'], r)
+            self.assertEqual([], r['data']['results'])
+            self.assertEqual('insufficient_evidence', r['data']['answer_status'])
+            self.assertEqual(['own'], [row['doc_id'] for row in r['data']['candidates']])
+            self.assertEqual(r, svc.dispatch(req))
+            self.assertEqual(1, svc.repo.usage('P01')['monthly_queries'])
+

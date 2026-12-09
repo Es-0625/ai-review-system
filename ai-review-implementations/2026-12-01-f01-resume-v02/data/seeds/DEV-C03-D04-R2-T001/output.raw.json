@@ -1,0 +1,156 @@
+{
+  "contract_version": "F01-CONTRACT-0.3",
+  "request_id": "REQ-DEV-C03-D04",
+  "turn_id": "T001",
+  "base_revision": 0,
+  "scope": {
+    "status": "unclear",
+    "reason": "작업실이라는 장소는 알지만, 무엇을 하다가 어떤 불편을 겪었는지 아직 몰라 개인 업무·자동화 아이디어에 해당하는지 판단할 수 없다.",
+    "refs": [
+      {"source_id": "U01", "line_start": 1, "line_end": 2}
+    ]
+  },
+  "summary": {
+    "goal": [
+      {
+        "id": "G001",
+        "text": "작업실 정리 문제를 풀기 위해 무엇부터 손대면 좋을지 판단하고 싶다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 1, "line_end": 1}],
+        "confirmation_refs": []
+      }
+    ],
+    "background": [],
+    "expected_result": [
+      {
+        "id": "R001",
+        "text": "사용자가 정한 불편 장면에 대해 첫 조치 하나를 권고하는 검토 메모.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 2, "line_end": 3}],
+        "confirmation_refs": []
+      }
+    ],
+    "use_context": [],
+    "scope_in": [
+      {
+        "id": "S001",
+        "text": "작업실에서 실제로 불편한 장면을 기준으로 어디부터 정리할지 검토한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 1, "line_end": 3}],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_out": [],
+    "key_conditions": [
+      {
+        "id": "K001",
+        "text": "조치를 권고하기 전에 실제로 어떤 장면이 불편한지 사용자에게 먼저 묻는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 2, "line_end": 3}],
+        "confirmation_refs": []
+      }
+    ],
+    "done_criteria": [
+      {
+        "id": "D001",
+        "text": "정해진 장면의 첫 조치 하나를 권고하고, 그 조치를 선택한 이유, 지켜야 할 조건, 아직 확인하지 못한 점을 메모에 밝힌다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 3, "line_end": 3}],
+        "confirmation_refs": []
+      }
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "N001",
+      "kind": "user_decision",
+      "description": "이번 검토에서 다룰 실제 불편 장면이 정해지지 않았다.",
+      "status": "open",
+      "blocking": true,
+      "affects": ["scope_in", "use_context"],
+      "summary_ids": ["S001"],
+      "impact": "장면을 알아야 지원 범위에 해당하는지 판단하고 첫 조치가 해결해야 할 불편을 특정할 수 있다.",
+      "refs": [{"source_id": "U01", "line_start": 1, "line_end": 3}],
+      "depends_on": [],
+      "resolution": {
+        "method": "ask_user",
+        "detail": "사용자가 작업실에서 실제로 겪은 불편 중 이번에 다룰 장면 하나를 설명하도록 묻는다."
+      },
+      "resolved_by": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "unknown_ids": ["N001"],
+      "text": "작업실에서 무엇을 하려다가 어떤 점이 불편했나요? 이번에 다루고 싶은 장면 하나를 들려주세요.",
+      "purpose": "사용자가 겪은 장면을 기준으로 이번 검토의 대상과 지원 범위 해당 여부를 판단한다.",
+      "prerequisite_ids": [],
+      "options": [],
+      "recommendation": null,
+      "repeat_reason": null
+    }
+  ],
+  "completion": [
+    {
+      "id": "F01-C01",
+      "result": "met",
+      "reason": "작업실 정리의 시작점을 찾으려는 목표와 첫 조치 하나를 권고받으려는 기대 결과를 보존했다.",
+      "refs": [{"source_id": "U01", "line_start": 1, "line_end": 3}],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C02",
+      "result": "met",
+      "reason": "실제 불편 장면을 먼저 묻고 그 장면을 기준으로 권고한다는 순서를 반영했다. 이 조건과 충돌하는 요청은 없다.",
+      "refs": [{"source_id": "U01", "line_start": 2, "line_end": 3}],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C03",
+      "result": "met",
+      "reason": "산출물은 첫 조치 하나를 권고하는 검토 메모이며, 선택 이유·지켜야 할 조건·아직 확인하지 못한 점을 담아야 한다고 사용자가 명시했다.",
+      "refs": [{"source_id": "U01", "line_start": 3, "line_end": 3}],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C04",
+      "result": "not_met",
+      "reason": "첫 조치의 대상이 될 실제 불편 장면을 사용자가 아직 지정하지 않았다.",
+      "refs": [{"source_id": "U01", "line_start": 2, "line_end": 3}],
+      "unknown_ids": ["N001"]
+    },
+    {
+      "id": "F01-C05",
+      "result": "met",
+      "reason": "이 단계에서 별도로 확인할 비차단 사실이나 가정은 없다. 작업실 상태나 불편 원인을 추정하지 않았다.",
+      "refs": [{"source_id": "U01", "line_start": 1, "line_end": 2}],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C06",
+      "result": "met",
+      "reason": "사용자가 명시한 목표·순서·메모 요건 외에 확인이 필요한 핵심 해석을 추가하지 않았다.",
+      "refs": [{"source_id": "U01", "line_start": 1, "line_end": 3}],
+      "unknown_ids": []
+    }
+  ],
+  "decision": {
+    "status": "clarifying",
+    "reason_code": "needs_user_decision",
+    "reason": "메모의 내용 요건은 정해져 있으므로 다시 묻지 않고, 사용자가 먼저 정하고자 한 불편 장면만 확인한다.",
+    "refs": [{"source_id": "U01", "line_start": 2, "line_end": 3}],
+    "unknown_ids": ["N001"]
+  },
+  "next_action": {
+    "type": "ask_user",
+    "target_ids": ["Q001"],
+    "resume_condition": null
+  },
+  "change_notes": []
+}

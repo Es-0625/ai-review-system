@@ -1,0 +1,217 @@
+"""Source-owned monetary and material-location facts for detail questions."""
+import re
+
+from .language_facts import clean_word, nouns, PRICE_ASK, LOCATION_ASK, sentence_focus
+from .verified_events import statement_modality
+from .verified_text import citation
+from .verified_relations import nominal_head, material_context
+
+
+MONEY=re.compile(r'(?<![\w,.])(?P<number>(?:\d[\d,]*\s*[억만천백십]\s*)+(?:\d[\d,]*)?|\d[\d,]*)\s*원')
+DENIED=re.compile(r'지\s*(?:않|못)|(?:은|는|이|가)\s*(?:아니|미정|불명)|다면|라면|이면|추정|소문|물었|불확실')
+PURPOSES={
+    'rental':r'대여료|임차료|빌리|빌린|대여했',
+    'estimate':r'견적|수리점.{0,20}(?:부른|불렀|얼마\s*부)',
+    'freight':r'운송료|운송비|운송\s*영수증|배송비',
+    'purchase':r'구입|구매|샀|사는\s*데',
+}
+PART_NO=re.compile(r'(?:첫(?:째|\s*번째)|둘째|두\s*번째|셋째|세\s*번째)\s*(?:몫|로|분|회|금액)?')
+UNIT=re.compile(r'개당|낱개|단가|하나에|하나씩')
+ALIAS=re.compile(r'이라고도?\s*부르|라고(?:도)?\s*부르|라(?:는)?\s*(?:말|이름)|라고\s*(?:적힌|하는|쓴)|라는\s*이름|라고도\s*부르는')
+
+
+def currency_value(match):
+    number=match['number'].replace(',','').strip()
+    if number.isdecimal():
+        return int(number)
+    scales={'억':100000000,'만':10000,'천':1000,'백':100,'십':10}
+    pieces=list(re.finditer(r'(\d+)\s*([억만천백십]?)',number))
+    if not pieces:return None
+    scale=[scales.get(m[2],1) for m in pieces]
+    if any(x<=y for x,y in zip(scale,scale[1:])):return None
+    return sum(int(m[1])*s for m,s in zip(pieces,scale))
+
+
+def same_document_subject(q,parts,source,item):
+    # Insist on an additional named anchor outside the attribute head.
+    terms=set(nouns(q))-{item,'있어','어디','얼마','자료','단가','납품','금액','각각','알려','기록','이름','가격','위치',
+                          '자료집','확인','대여료','구매','구입','원본','사본','위해','운송료','견적','보관','수리점','배송비','총액'}
+    return any(w in source for w in terms) or any(w in parts[0].text for w in terms)
+
+
+def alias_proof(q,parts):
+    """Match the name immediately before a source naming/equivalence marker."""
+    compact=re.sub(r'\s','',q)
+    for i,p in enumerate(parts):
+        if not re.search(r'같은\s*일|가리킨다|뜻한다|라고(?:도)?\s*부르|이라고도\s*부른다',p.text):continue
+        for m in re.finditer(r'이?라고(?:도)?\s*부르|이라고도\s*부른|이?라는\s*(?:말|이름)|(?:기|춤)(?=는|은|이\s|가\s)',p.text):
+            end=m.end() if m[0] in ('기','춤') else m.start()
+            tokens=re.findall(r'[가-힣0-9]+',p.text[:end])[-4:]
+            for n in range(1,len(tokens)+1):
+                phrase=''.join(tokens[-n:])
+                if len(phrase)>=4 and phrase in compact:return i
+    return None
+
+
+def part_number(text):
+    m=PART_NO.search(text)
+    if not m:return None
+    return 1 if m[0].startswith('첫') else 2 if m[0].startswith(('둘','두')) else 3
+
+
+def price_intent(text):
+    out={k for k,v in PURPOSES.items() if re.search(v,text)}
+    if len(out)>1:return None
+    return next(iter(out),'item')
+
+
+def amount_item(q,purpose):
+    stop={'rental':r'대여료|임차료','estimate':r'수리점','freight':r'운송료|운송비|운송\s*영수증',
+          'purchase':r'얼마|구입\s*비용|구매\s*금액','item':r'하나에|개당|낱개|얼마|금액'}[purpose]
+    left=re.split(stop,q,maxsplit=1)[0].strip(' ,.?')
+    if purpose in ('estimate','freight'):
+        # An explicit material is the object being repaired or shipped.
+        obj=re.findall(r'(?<![가-힣])([가-힣]{1,12}?)(?:을|를)(?=\s)',left)
+        if obj:return obj[-1]
+    phrase=re.sub(r'(?:의|을|를|은|는|이|가)$','',left)
+    return nominal_head(phrase)
+
+
+def monetary_details(q,body,parts):
+    if not PRICE_ASK.search(q):return None
+    purpose=price_intent(q)
+    if purpose is None:return []
+    item=amount_item(q,purpose)
+    wanted_part=part_number(q);wanted_unit=bool(UNIT.search(q))
+    for i,p in enumerate(parts):
+        for m in MONEY.finditer(p.text):
+            # Complement existing exact Arabic amount verification. Mixed
+            # notation is parsed here with the same transaction and item checks.
+            if not re.search(r'[억만천백십]',m['number']) or currency_value(m) is None:continue
+            left=p.text[:m.start()].strip();right=p.text[m.end():]
+            if statement_modality(p.text)!='assertion' or DENIED.search(right):continue
+            label=next((k for k,v in PURPOSES.items() if re.search(v,left)),None)
+            if purpose in ('rental','estimate','freight') and label!=purpose:continue
+            if wanted_part!=part_number(left) or bool(UNIT.search(left))!=wanted_unit:continue
+            context=None
+            if purpose=='estimate':
+                # The repair estimate must be about the material sent to the shop.
+                owner=re.search(r'([가-힣]+?)(?:을|를|는|은)(?:\s+.{0,35})?\s*(?:장비\s*)?수리점에\s*맡',left)
+                named=re.search(r'(?<![가-힣])([가-힣]+)\s+(?:하나|한\s*대)(?:는|가)\s',left)
+                named=named[1] if named else None
+                if not owner or not re.search(r'견적(?:은|이|으로|\s)',left):continue
+                if not (item and item in left or named and named in q):continue
+            elif purpose=='rental':
+                if not item:continue
+                if not re.search(re.escape(item)+r'(?:의)?\s*(?:하루\s*)?(?:대여료|임차료)',left):
+                    context=next((j for j in range(i-1,-1,-1) if re.search(
+                        re.escape(item)+r'(?:을|를)\s*(?:대여|임차)했',parts[j].text)),None)
+                    if context is None:continue
+            elif purpose=='freight':
+                if not re.search(r'운송\s*영수증|운송비|운송료|배송비',left):continue
+                if wanted_part and item and item not in left:
+                    context=next((j for j in range(i-1,-1,-1) if item in parts[j].text and
+                                  re.search(r'운송비|운송료|배송비',parts[j].text)),None)
+                    if context is None:continue
+            else:
+                if not item or not re.search(re.escape(item)+r'(?:의|를|을|는|은)?\s*(?:개당|낱개|값|구입가|구매가|가격)',left):
+                    continue
+                if purpose=='purchase' and not re.search(r'구입|구매|샀',p.text):
+                    context=next((j for j in range(i-1,-1,-1) if item in parts[j].text and re.search(r'구입|구매|샀',parts[j].text)),None)
+                    if context is None:continue
+            if not same_document_subject(q,parts,p.text,item):continue
+            result=citation(body,p,answer_type='price',amount_krw=currency_value(m))
+            if context is not None:result['material_context']=citation(body,parts[context])
+            return [result]
+    return []
+
+
+PLACE_ACTION=re.compile(r'넣어\s*(?:두었|뒀)|두었|뒀|남겼|돌아갔|돌려\s*(?:놓았|뒀)|꽂았|보관했|있다|볼\s*수\s*있')
+
+
+def place_material(q):
+    left=re.split(r'어디|어느\s*파일',q,maxsplit=1)[0].strip(' .,?')
+    if re.search(r'에서\s*(?:나와|가서|나가)',left):
+        topic=re.search(r'([가-힣]+?)(?:은|는)\s+',left)
+        if topic:return topic[1]
+    left=re.sub(r'(?:은|는|이|가|을|를)$','',left)
+    return nominal_head(left)
+
+
+def location_details(q,body,parts):
+    if not LOCATION_ASK.search(q) or re.search(r'어디까지|서명|날인|날짜|제조|산지|누구|업체|구입처|지름|두께',q):return None
+    item=place_material(q)
+    if not item:return []
+    for i,p in enumerate(parts):
+        label=re.search(r'(?<![가-힣])([가-힣]+)의\s*보관(?:처|\s*장소)를\s+(.+?)(?:으로|로)\s*(?:적었다|기록했다)',p.text)
+        if label and label[1]==item and same_document_subject(q,parts,p.text,item) and statement_modality(p.text)=='assertion':
+            proof=alias_proof(q,parts)
+            ev=citation(body,p,answer_type='location')
+            if proof is not None:ev['alias_evidence']=citation(body,parts[proof])
+            return [ev]
+        for m in PLACE_ACTION.finditer(p.text):
+            left=p.text[:m.start()]
+            scope=re.split(r'[,，;]|(?:꽂았고|남겼고|보냈고|옮겼고)\s+',left)[-1]
+            if statement_modality(p.text)!='assertion' or DENIED.search(p.text[m.start():]):continue
+            # Active material topics and objects; ignore the object of an
+            # intervening participial adjunct ("햇빛을 피해", "먼지를 털고").
+            args=list(re.finditer(r'(?<![가-힣])([가-힣\d]+?)(은|는|이|가|을|를)(?=\s)',scope))
+            args=[a for a in args if not re.match(r'\s*(?:피해|털고|보고|피해서)',scope[a.end():])]
+            if not args:continue
+            candidate=args[-1]
+            src_item=nominal_head(scope[:candidate.start()]+candidate[1])
+            if src_item!=item:continue
+            spatial=re.search(r'(?:[가-힣]+(?:에서(?:는)?|으로|에|로)|왼쪽|오른쪽|안쪽|바깥|근처|선반|위|밑|옆)\s*',scope)
+            if not spatial or not same_document_subject(q,parts,p.text,item):continue
+            # Material/equipment names and quantities are independently bound.
+            bound=material_context(q,item,parts,i)
+            alias=alias_proof(q,parts)
+            if ALIAS.search(q) and alias is None:continue
+            if bound is None and alias is None:
+                if re.search(r'장치별|기기별|그\s*장치|설명서',q) or not any(
+                        w in p.text for w in nouns(q) if w!=item and w in nouns(parts[0].text)):continue
+            ev=citation(body,p,answer_type='location')
+            if alias is not None and alias!=i:ev['alias_evidence']=citation(body,parts[alias])
+            return [ev]
+    return []
+
+
+def alias_details(q,body,parts):
+    a=alias_proof(q,parts)
+    if a is None:return None
+    def evidence(index,kind,context=None):
+        ev=citation(body,parts[index],answer_type=kind)
+        if a!=index:ev['alias_evidence']=citation(body,parts[a])
+        if context is not None and context!=index:ev['decision_context']=citation(body,parts[context])
+        return [ev]
+    from .language_facts import decision
+    if re.search(r'장부.{0,9}며칠자|며칠\s*자',q):
+        if re.match(r'\d{1,2}월\s*\d{1,2}일',parts[0].text) and any('장부' in p.text for p in parts):
+            return evidence(0,'record_date')
+    if re.search(r'누가|누구',q):
+        mark=re.search(r'([가-힣]+?)(?:은|는|을|를)\s*(?:누가|누구)',q)
+        if not mark:return []
+        for i,p in enumerate(parts):
+            if re.search(re.escape(mark[1])+r'(?:은|는|을|를)\s+(?:다음\s*)?[가-힣]+(?:이|가)\s*돌려\s*놓',p.text) and positive_relation(p.text):
+                return evidence(i,'person')
+    if re.search(r'어디까지.{0,12}허용|허용.{0,8}범위',q):
+        for i,p in enumerate(parts):
+            if i and re.search(r'결재\s*범위|허가\s*범위',p.text) and re.search(r'한정|제한',p.text) and decision(parts[i-1].text):
+                return evidence(i,'location',i-1)
+    if '조건' in q:
+        head=re.search(r'([가-힣]+?)(?:을|를)\s*(?:올리|올릴|놓|둘)',q)
+        if not head:
+            head=re.search(r'([가-힣]+)\s+(?:올리|올릴|놓|둘)',q)
+        for i,p in enumerate(parts):
+            if head and head[1] in p.text and '조건' in p.text and decision(p.text):
+                return evidence(i,'description')
+    if re.search(r'어떻게\s*(?:정리|처리)',q):
+        subject=re.search(r'([가-힣]+)\s*(?:얘기|요청|안건)',q)
+        for i,p in enumerate(parts):
+            if subject and subject[1] in p.text and re.search(r'추가\s*(?:요청|안)|변경안',p.text) and decision(p.text):
+                return evidence(i,'decision')
+    return []
+
+
+def positive_relation(text):
+    return statement_modality(text)=='assertion' and not DENIED.search(text)

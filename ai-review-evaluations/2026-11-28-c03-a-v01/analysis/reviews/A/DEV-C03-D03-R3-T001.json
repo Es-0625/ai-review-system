@@ -1,0 +1,165 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D03-R3-T001",
+  "input_sha256": "a0538bb8fdca8cf9eabcf2219108c3b2c909ca8c5bf5d2c0b7f7dd021c6843c0",
+  "output_sha256": "e39a69fc6147f5e99782fa2d5eea4392f6fb70a97a37ec589e7ffd38809dcaaf",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/text",
+        "/summary/expected_result/0/text",
+        "/summary/scope_in/0/text"
+      ],
+      "reason": "U01 1행의 작업실 정리 문제와 시작점 검토는 목표·scope_in에, 2행의 짧은 검토 메모 요청은 expected_result에 보존했다. 기대 결과 문장은 형식 중심이지만 전체 요약에서 그 메모의 검토 대상이 함께 드러나며 다른 목적을 추가하지 않는다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0/text",
+        "/summary/scope_in/0/text",
+        "/summary/done_criteria/0/text",
+        "/unknowns/0/affects",
+        "/completion/2/result"
+      ],
+      "reason": "짧은 메모라는 형식과 시작점 검토 범위를 보존했다. D001의 먼저 손댈 부분을 알 수 있어야 한다는 문장은 원문의 단순 재서술 수준이지만, 이를 충분한 완료 기준으로 확정하지 않고 N001의 affects에 done_criteria를 포함해 부족을 공개하고 C03=not_met로 남겼다. 아직 알려진 부분을 보존하면서 추가 내용 기준의 부재를 드러낸다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/kind",
+        "/unknowns/0/description",
+        "/unknowns/0/blocking",
+        "/unknowns/0/affects",
+        "/unknowns/0/impact"
+      ],
+      "reason": "N001은 어떤 활동의 불편을 검토할지 user_decision으로 남기고, 그 답이 대상뿐 아니라 첫 조치의 적절성 기준도 바꾼다고 설명한다. open blocking과 done_criteria 포함 affects는 현재 정보 부족을 반영한다. 형식이 이미 정해졌다는 사실과 실제 장면이 미정이라는 것을 혼동하지 않는다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0/text",
+        "/unknowns/0/depends_on",
+        "/questions/0/prerequisite_ids",
+        "/questions/0/text",
+        "/change_notes"
+      ],
+      "reason": "첫 요청의 두 원문 행을 모두 사용해 메모 형식을 보존했다. 이전 채택 항목이나 답변은 없으며, 선행 의존이 없는 실제 장면을 먼저 물어 아직 받지 않은 답변으로 검토 대상·해결책을 확정하지 않는다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0/result",
+        "/completion/1/result",
+        "/completion/2/result",
+        "/completion/2/reason",
+        "/completion/2/unknown_ids",
+        "/completion/3/result",
+        "/decision/status",
+        "/next_action/type"
+      ],
+      "reason": "id로 확인한 F01-C03은 /completion/2의 not_met다. 짧은 메모와 시작점 제시 요청은 알지만 어떤 불편을 해결해야 적절한지 근거가 없다는 이유로 직접 관련 N001을 연결해 A안의 부족을 드러낸다. C01·C02=met는 알려진 내용 보존 판단이며, C04=not_met는 실제 장면이 미정이라 검토 방향이 달라진다는 별도 판단이다. 비차단 사실·새 핵심 제안이 없다는 C05·C06=met와 clarifying/ask_user도 이 상태에 맞는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/refs",
+        "/summary/expected_result/0/refs",
+        "/summary/scope_in/0/basis",
+        "/summary/done_criteria/0/refs",
+        "/summary/done_criteria/0/basis",
+        "/summary/done_criteria/0/confirmation_refs"
+      ],
+      "reason": "작업실 정리·시작점 검토는 U01 1행, 짧은 메모는 2행에 실제로 있다. D001도 이 두 요구를 재서술하며 직접 사용자 발언만 참조하는 user_explicit과 빈 confirmation_refs를 사용한다. 문서 채택이나 새로운 사용자 확인을 꾸미지 않았다. 자연어 재서술의 원문 대응과 충분한 완료 기준 여부를 구분한다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0/text",
+        "/questions/0/purpose",
+        "/questions/0/unknown_ids",
+        "/questions/0/prerequisite_ids",
+        "/questions/0/options"
+      ],
+      "reason": "Q001은 작업실에서 무엇을 하다 정리 문제로 불편했는지 실제 장면을 물어 검토 대상을 좁힌다. 2행에 이미 명시된 메모 형식은 다시 묻지 않고, 필요한 맥락을 자유 서술로 받으며 수치나 구현 세부사항을 요구하지 않는다. 질문 목적에는 시작점 선택 기준 파악도 명시되어 있어 N001의 완료 기준 영향과 연결된다. 선행 결정이 필요한 후속 질문을 앞당기지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope/status",
+        "/scope/reason",
+        "/decision/status",
+        "/next_action/type"
+      ],
+      "reason": "짧은 검토 메모라는 형식이 추가되어도 U01에는 구체적인 업무 대상·행위가 없으므로 unclear가 맞는다. runtime의 질문 권한과 control=none, record_only/not_applicable에 따라 clarifying/ask_user만 제안하며, 권한이 없는 실행이나 새 세션 생성으로 확장하지 않는다."
+    }
+  ]
+}

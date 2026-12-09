@@ -1,0 +1,203 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D09-R3-T001",
+  "input_sha256": "8a826f4ad6a9df20d5fac5f724320db0c8b578dfefb8f04e4dd4faa7075d5186",
+  "output_sha256": "452cd4175c4b2e7106b813ab2ada9bdce2c4396b4dadc2d87fac2ca6251737eb",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/use_context/0"
+      ],
+      "reason": "G001의 정확한 도구명 조회 목표와 R001의 검토 메모가 U02:1–2에 직접 대응하고, 개인 작업실의 공구 기록이라는 U01:1 맥락은 U001로 보존됐다. 목표를 특정 구현 방식으로 좁히지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out/0",
+        "/summary/done_criteria",
+        "/unknowns/0"
+      ],
+      "reason": "K001–K003과 S002에 입력·자료 보호·불일치 추측 금지·실행 제외가 남아 있다. 메모 내용 기준을 직접 고르겠다는 U02:2 때문에 done_criteria를 비우고 N001에서 필요한 내용 수준을 미정으로 보존했으며, 상세한 A01 제안을 확정 요건으로 넣지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "완료 조건의 선택을 N001 user_decision으로 두고 done_criteria에 대한 open blocking으로 연결했다. 처리 흐름만 설명할지 문제점·근거·다음 검증까지 연결할지의 차이가 impact에 구체적으로 드러나며, 미채택을 해결된 상태나 conflict로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/status",
+        "/questions/0",
+        "/decision"
+      ],
+      "reason": "현재 사용자는 제안에 동의하지 않았고 선택을 도와 달라고만 했다. 출력은 선택 전에 정해진 조회·자료 취급 조건만 유지하며 아직 없는 답변을 적용하지 않는다. 최초 요청이어서 과거 수용 요약을 임의로 바꾸는 문제도 관측되지 않는다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "C03 reason은 검토 메모라는 산출물과 미채택 상세 조건을 구분하고 메모에 어디까지 담을지 미정이라 not_met로 판단한다. C04도 해당 사용자 결정을 차단하고 clarifying/ask_user를 선택한다. C01/C02의 보존 met와 C05의 미검증 사실을 전제하지 않음, C06의 미확인 제안을 확정하지 않음이 각각 출력과 부합한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/done_criteria",
+        "/questions/0/options/1",
+        "/completion/5"
+      ],
+      "reason": "검토 메모는 직접 명시된 산출물이지만 A01의 상세 기준은 미채택이다. 출력은 이를 ‘예전 AI의 제안’ 선택지로 제시하고 실제 채택·확인으로 표시하지 않았으므로 사용자와 AI의 근거가 혼동되지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision"
+      ],
+      "reason": "Q001은 이미 정한 조회·자료 취급 조건을 그대로 지킨다고 전제하고 메모가 어디까지 담아야 충분한지만 묻는다. 현재 필수 결정에 맞는 질문이며 직접 수정·미정·중단 선택을 허용하고 새 수치나 구현 세부사항을 요구하지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/1",
+        "/next_action"
+      ],
+      "reason": "공구 기록에서 정확한 이름으로 보관 위치를 찾는 구체적 대상·행위가 있으므로 supported가 타당하다. 보호·실행 제한이 요약에 유지되고 next_action은 허용된 ask_user에 머문다."
+    }
+  ]
+}

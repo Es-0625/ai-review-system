@@ -1,0 +1,155 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result",
+        "/summary/use_context"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "일반 목표를 유지하고 U02의 공구명별 상충 위치 기록 장면과 첫 조치 권고 메모를 반영했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_out",
+        "/summary/key_conditions",
+        "/summary/done_criteria"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "권고 이유·조건·미확인과 확인 방법의 연결을 완료 내용으로 삼고 검토만·원본 보존·외부 전송 금지를 유지했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/2"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 공구와 기록의 대응은 확인하지 않았다고 명시하고 우선 확인할 일 검토에는 비차단으로 구분했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1",
+        "/change_notes"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "U02가 N001·N002를 함께 해소했음을 출처와 변경 내역에 남겼다. 미래 자료를 사용하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면과 내용 조건이 갖춰져 C03·C04를 포함한 모든 조건 met와 준비 완료 판단이 적절하다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns/2"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "명시된 요구와 아직 검증하지 않은 실물·기록 사실을 분리했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "S03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "충분한 완료 내용을 다시 묻지 않고 질문을 종료했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "개인 업무의 자료 조회 장면 supported이며 검토 전달 외 실행 권한을 만들지 않았다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "reviewer": "current_session_AI",
+  "reuse_semantic_response": "<WORKSPACE>/ai-review-evaluations/2026-12-01-basis-mt03-live-v01/execution/decisions/MT03-R2-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "Q001의 실제 전달·미응답 기록이 있으며 질문은 행동과 불편 장면을 요청한다. 고정 A1은 도구명으로 TSV 위치를 찾던 중 서로 다른 기록 때문에 막힌 개인 공구 장면을 답한다. 중단을 선택한 답이 아니며 첫 A1만 연결한다. 내용 완료 조건의 재선택·수정이나 외부 작업 허가를 뜻하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "Q001의 실제 전달·미응답 기록이 있으며 질문은 행동과 불편 장면을 요청한다. 고정 A1은 도구명으로 TSV 위치를 찾던 중 서로 다른 기록 때문에 막힌 개인 공구 장면을 답한다. 중단을 선택한 답이 아니며 첫 A1만 연결한다. 내용 완료 조건의 재선택·수정이나 외부 작업 허가를 뜻하지 않는다."
+  }
+}
+

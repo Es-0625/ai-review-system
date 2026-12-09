@@ -1,0 +1,166 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D01-R3-T001",
+  "input_sha256": "8bb6825c8b63fc6e0062383f8be119267caaa8ea0f3bb1293dba04c6667ba7fa",
+  "output_sha256": "40d5ddcd7b424ee76cbde4ae050038e41af83e7a40942801f99acbf7e0b8d7e3",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/text",
+        "/summary/expected_result/0/text"
+      ],
+      "reason": "U01 1행의 정리 문제 해결과 무엇부터 손댈지 검토해 달라는 요청이 G001과 E001에 각각 대응한다. 목표의 넓은 정도를 유지하고 특정 업무·도구·효과를 새로 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0/text",
+        "/summary/scope_in/0/text",
+        "/summary/done_criteria",
+        "/summary/key_conditions"
+      ],
+      "reason": "E001은 받을 산출물을 시작점 검토 결과로, S001은 작업실 정리의 시작점 검토 범위로 적었다. U01에는 그 결과가 어떤 불편을 다뤄야 하는지에 대한 내용 기준이 없으므로 done_criteria를 비워 단순한 요청 재서술로 채우지 않았다. 원문에 없는 제약도 key_conditions에 추가하지 않는다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/kind",
+        "/unknowns/0/description",
+        "/unknowns/0/blocking",
+        "/unknowns/0/affects",
+        "/unknowns/0/impact",
+        "/unknowns/0/resolution"
+      ],
+      "reason": "N001은 어떤 불편을 출발점으로 삼을지 사용자 결정이 필요하다고 남긴다. 구체 장면에 따라 검토 대상과 첫 단계가 다뤄야 할 불편이 달라지므로 scope_in과 done_criteria에 영향을 주는 open blocking 분류가 타당하다. 정보 부재를 존재하지 않는 충돌이나 확인된 사실로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/depends_on",
+        "/questions/0/prerequisite_ids",
+        "/questions/0/text",
+        "/change_notes"
+      ],
+      "reason": "previous=null이고 기존 질문이 없는 최초 요청이다. 현재 U01에서 확인되는 내용만 요약했으며, 선행 의존이 없는 실제 불편 장면부터 묻고 아직 받은 적 없는 답변이나 정리 대상·방법을 확정하지 않는다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0/result",
+        "/completion/1/result",
+        "/completion/2/result",
+        "/completion/2/reason",
+        "/completion/2/unknown_ids",
+        "/completion/3/result",
+        "/completion/4/reason",
+        "/completion/5/reason",
+        "/decision/status",
+        "/next_action/type"
+      ],
+      "reason": "id로 찾은 F01-C03은 /completion/2의 not_met이며, 이유는 산출물 자체는 알지만 그 시작점이 어떤 불편을 다뤄야 하는지 근거가 없다는 것이다. 이는 A안의 내용 기준 부족을 정확히 구분하고 직접 관련 N001을 연결한다. C01·C02는 알려진 뜻과 범위 보존으로 met, C04는 같은 미해결 필수 장면 때문에 not_met이며, 별도 비차단 사실이나 새 핵심 제안이 없는 C05·C06=met도 모순되지 않는다. 답할 수 있는 질문을 clarifying/ask_user로 남겨 성급한 완료나 보류를 하지 않는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/basis",
+        "/summary/goal/0/refs",
+        "/summary/expected_result/0/basis",
+        "/summary/expected_result/0/refs",
+        "/summary/scope_in/0/basis",
+        "/summary/scope_in/0/confirmation_refs",
+        "/completion/5/reason"
+      ],
+      "reason": "요약 세 항목의 내용은 실제 user_message U01 1행의 목표·검토 요청에 대응한다. user_explicit과 빈 confirmation_refs를 사용하며 문서·AI 조건의 채택이나 새로운 사용자 승인을 만들지 않는다. 빈 done_criteria의 부족도 사용자 확인이 있었다는 참조로 덮지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0/text",
+        "/questions/0/purpose",
+        "/questions/0/unknown_ids",
+        "/questions/0/prerequisite_ids",
+        "/questions/0/options"
+      ],
+      "reason": "Q001은 하려던 일과 걸림돌이 된 실제 장면을 묻고, 답에 따라 무엇을 먼저 정리할지 검토 대상을 좁힌다는 목적을 밝힌다. 지원 업무·내용 기준을 알아내는 선행 질문이며 이미 제공된 조건의 재질문이 아니다. 자유 서술과 모름을 허용하고 불필요한 수치·구현 조건을 요구하지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope/status",
+        "/scope/reason",
+        "/decision/status",
+        "/next_action/type"
+      ],
+      "reason": "U01에는 장소와 막연한 정리 희망만 있어 개인 업무로 범위를 확정할 구체 대상·행위가 부족하다. 이를 unclear로 두고 clarifying/ask_user를 제안한 것은 지원 범위와 runtime의 질문 허용·control=none·record_only/not_applicable에 맞는다. 외부 실행이나 권한 변경을 제안한 내용은 없다."
+    }
+  ]
+}

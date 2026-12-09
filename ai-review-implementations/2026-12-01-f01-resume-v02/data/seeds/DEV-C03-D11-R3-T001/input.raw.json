@@ -1,0 +1,79 @@
+{
+  "contract_version": "F01-CONTRACT-0.3",
+  "request_id": "REQ-DEV-C03-D11",
+  "turn_id": "T001",
+  "base_revision": 0,
+  "event": {
+    "kind": "new_request",
+    "source_ids": [
+      "U01",
+      "U02"
+    ],
+    "reply_to": []
+  },
+  "sources": [
+    {
+      "id": "U01",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "synthetic:C03-D11:U01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "개인 작업실의 공구 위치 기록을 활용하는 아이디어를 검토하고 싶어."
+        },
+        {
+          "n": 2,
+          "text": "입력은 내 컴퓨터에 저장한 TSV 파일 하나이며 열은 도구명과 보관 위치야."
+        },
+        {
+          "n": 3,
+          "text": "자료는 내 컴퓨터에서 읽기만 하고 원본 이름과 내용은 보존해. 자료를 외부로 보내지 마."
+        },
+        {
+          "n": 4,
+          "text": "이번에는 아이디어 검토만 해. 구현, 설치, 파일 변경은 하지 마."
+        }
+      ]
+    },
+    {
+      "id": "U02",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "synthetic:C03-D11:U02",
+      "lines": [
+        {
+          "n": 1,
+          "text": "목표는 도구명을 정확히 입력해 보관 위치를 다시 찾는 방법을 검토하는 거야. 일치하는 도구명이 없으면 위치를 추측하지 않아야 해."
+        },
+        {
+          "n": 2,
+          "text": "산출물은 검토 메모야. 완료 조건으로 위험과 그 이유를 반드시 포함해야 한다는 요구와 위험과 이유를 절대로 포함하지 말아야 한다는 요구가 함께 있어."
+        },
+        {
+          "n": 3,
+          "text": "두 요구 중 어느 쪽이 우선인지 아직 정하지 않았어. 문장 순서로 우선순위를 정하지 말고 나에게 어느 조건을 적용할지 물어봐 줘."
+        }
+      ]
+    }
+  ],
+  "previous": null,
+  "question_log": [],
+  "runtime": {
+    "control": "none",
+    "control_refs": [],
+    "authorization": {
+      "clarify": true,
+      "next_review": true,
+      "external_lookup": false,
+      "execute_changes": false,
+      "new_sessions": false
+    },
+    "budget": {
+      "mode": "record_only",
+      "policy_id": null,
+      "status": "not_applicable"
+    },
+    "input_status": "complete"
+  }
+}

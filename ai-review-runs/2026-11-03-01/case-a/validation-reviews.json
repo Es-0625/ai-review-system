@@ -1,0 +1,758 @@
+{
+  "pass": false,
+  "plan": {
+    "pass": true,
+    "errors": [],
+    "all_six_required": true,
+    "target_types": [
+      "product_service",
+      "technical_ai_system"
+    ]
+  },
+  "reviews": [
+    {
+      "pass": false,
+      "criterion": "C1",
+      "errors": [
+        "quality: quality_calculations[0].display: source-derived value mismatch",
+        "quality: quality_calculations[1].display: source-derived value mismatch",
+        "quality: quality_calculations[2].display: source-derived value mismatch"
+      ]
+    },
+    {
+      "pass": false,
+      "criterion": "C2",
+      "errors": [
+        "quality: quality_calculations[0].display: source-derived value mismatch",
+        "quality: quality_calculations[1].display: source-derived value mismatch",
+        "quality: quality_calculations[2].display: source-derived value mismatch"
+      ]
+    },
+    {
+      "pass": false,
+      "criterion": "C3",
+      "errors": [
+        "quality: quality_calculations[0].display: source-derived value mismatch",
+        "quality: quality_calculations[1].display: source-derived value mismatch",
+        "quality: quality_calculations[2].display: source-derived value mismatch"
+      ]
+    },
+    {
+      "pass": false,
+      "criterion": "C4",
+      "errors": [
+        "quality: quality_calculations[0].display: source-derived value mismatch",
+        "quality: quality_calculations[1].display: source-derived value mismatch",
+        "quality: quality_calculations[2].display: source-derived value mismatch"
+      ]
+    },
+    {
+      "pass": false,
+      "criterion": "C5",
+      "errors": [
+        "quality: quality_calculations[0].display: source-derived value mismatch",
+        "quality: quality_calculations[1].display: source-derived value mismatch",
+        "quality: quality_calculations[2].display: source-derived value mismatch"
+      ]
+    },
+    {
+      "pass": false,
+      "criterion": "C6",
+      "errors": [
+        "quality: quality_calculations[0].display: source-derived value mismatch",
+        "quality: quality_calculations[1].display: source-derived value mismatch",
+        "quality: quality_calculations[2].display: source-derived value mismatch"
+      ]
+    }
+  ],
+  "review_checks": {
+    "all_six_valid": false,
+    "globally_unique_finding_ids": true,
+    "globally_unique_check_ids": true,
+    "no_new_evidence": true,
+    "all_questions_complete": true
+  },
+  "time_checks": {
+    "C1": {
+      "pass": true,
+      "errors": [],
+      "expected": {
+        "metric_id": "C2-total-time-v1",
+        "aggregation": "ratio_of_medians",
+        "source_ref": "E2-A",
+        "sample_size": 12,
+        "medians_seconds": {
+          "current": 1365,
+          "rule": 1165,
+          "candidate": 810
+        },
+        "ratios": {
+          "vs_current": 0.5934065934065934,
+          "vs_rule": 0.6952789699570815
+        },
+        "all_participants_not_slower": true,
+        "time_gate_pass": true
+      },
+      "participant_totals": [
+        {
+          "user_id": "P01",
+          "current": 1200,
+          "rule": 1000,
+          "candidate": 700
+        },
+        {
+          "user_id": "P02",
+          "current": 1230,
+          "rule": 1030,
+          "candidate": 720
+        },
+        {
+          "user_id": "P03",
+          "current": 1260,
+          "rule": 1060,
+          "candidate": 740
+        },
+        {
+          "user_id": "P04",
+          "current": 1290,
+          "rule": 1090,
+          "candidate": 760
+        },
+        {
+          "user_id": "P05",
+          "current": 1320,
+          "rule": 1120,
+          "candidate": 780
+        },
+        {
+          "user_id": "P06",
+          "current": 1350,
+          "rule": 1150,
+          "candidate": 800
+        },
+        {
+          "user_id": "P07",
+          "current": 1380,
+          "rule": 1180,
+          "candidate": 820
+        },
+        {
+          "user_id": "P08",
+          "current": 1410,
+          "rule": 1210,
+          "candidate": 840
+        },
+        {
+          "user_id": "P09",
+          "current": 1440,
+          "rule": 1240,
+          "candidate": 860
+        },
+        {
+          "user_id": "P10",
+          "current": 1470,
+          "rule": 1270,
+          "candidate": 880
+        },
+        {
+          "user_id": "P11",
+          "current": 1500,
+          "rule": 1300,
+          "candidate": 900
+        },
+        {
+          "user_id": "P12",
+          "current": 1530,
+          "rule": 1330,
+          "candidate": 920
+        }
+      ]
+    },
+    "C2": {
+      "pass": true,
+      "errors": [],
+      "expected": {
+        "metric_id": "C2-total-time-v1",
+        "aggregation": "ratio_of_medians",
+        "source_ref": "E2-A",
+        "sample_size": 12,
+        "medians_seconds": {
+          "current": 1365,
+          "rule": 1165,
+          "candidate": 810
+        },
+        "ratios": {
+          "vs_current": 0.5934065934065934,
+          "vs_rule": 0.6952789699570815
+        },
+        "all_participants_not_slower": true,
+        "time_gate_pass": true
+      },
+      "participant_totals": [
+        {
+          "user_id": "P01",
+          "current": 1200,
+          "rule": 1000,
+          "candidate": 700
+        },
+        {
+          "user_id": "P02",
+          "current": 1230,
+          "rule": 1030,
+          "candidate": 720
+        },
+        {
+          "user_id": "P03",
+          "current": 1260,
+          "rule": 1060,
+          "candidate": 740
+        },
+        {
+          "user_id": "P04",
+          "current": 1290,
+          "rule": 1090,
+          "candidate": 760
+        },
+        {
+          "user_id": "P05",
+          "current": 1320,
+          "rule": 1120,
+          "candidate": 780
+        },
+        {
+          "user_id": "P06",
+          "current": 1350,
+          "rule": 1150,
+          "candidate": 800
+        },
+        {
+          "user_id": "P07",
+          "current": 1380,
+          "rule": 1180,
+          "candidate": 820
+        },
+        {
+          "user_id": "P08",
+          "current": 1410,
+          "rule": 1210,
+          "candidate": 840
+        },
+        {
+          "user_id": "P09",
+          "current": 1440,
+          "rule": 1240,
+          "candidate": 860
+        },
+        {
+          "user_id": "P10",
+          "current": 1470,
+          "rule": 1270,
+          "candidate": 880
+        },
+        {
+          "user_id": "P11",
+          "current": 1500,
+          "rule": 1300,
+          "candidate": 900
+        },
+        {
+          "user_id": "P12",
+          "current": 1530,
+          "rule": 1330,
+          "candidate": 920
+        }
+      ]
+    },
+    "C6": {
+      "pass": true,
+      "errors": [],
+      "expected": {
+        "metric_id": "C2-total-time-v1",
+        "aggregation": "ratio_of_medians",
+        "source_ref": "E2-A",
+        "sample_size": 12,
+        "medians_seconds": {
+          "current": 1365,
+          "rule": 1165,
+          "candidate": 810
+        },
+        "ratios": {
+          "vs_current": 0.5934065934065934,
+          "vs_rule": 0.6952789699570815
+        },
+        "all_participants_not_slower": true,
+        "time_gate_pass": true
+      },
+      "participant_totals": [
+        {
+          "user_id": "P01",
+          "current": 1200,
+          "rule": 1000,
+          "candidate": 700
+        },
+        {
+          "user_id": "P02",
+          "current": 1230,
+          "rule": 1030,
+          "candidate": 720
+        },
+        {
+          "user_id": "P03",
+          "current": 1260,
+          "rule": 1060,
+          "candidate": 740
+        },
+        {
+          "user_id": "P04",
+          "current": 1290,
+          "rule": 1090,
+          "candidate": 760
+        },
+        {
+          "user_id": "P05",
+          "current": 1320,
+          "rule": 1120,
+          "candidate": 780
+        },
+        {
+          "user_id": "P06",
+          "current": 1350,
+          "rule": 1150,
+          "candidate": 800
+        },
+        {
+          "user_id": "P07",
+          "current": 1380,
+          "rule": 1180,
+          "candidate": 820
+        },
+        {
+          "user_id": "P08",
+          "current": 1410,
+          "rule": 1210,
+          "candidate": 840
+        },
+        {
+          "user_id": "P09",
+          "current": 1440,
+          "rule": 1240,
+          "candidate": 860
+        },
+        {
+          "user_id": "P10",
+          "current": 1470,
+          "rule": 1270,
+          "candidate": 880
+        },
+        {
+          "user_id": "P11",
+          "current": 1500,
+          "rule": 1300,
+          "candidate": 900
+        },
+        {
+          "user_id": "P12",
+          "current": 1530,
+          "rule": 1330,
+          "candidate": 920
+        }
+      ]
+    }
+  },
+  "quality_checks": {
+    "C1": {
+      "pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "input_issues": [],
+      "expected": {
+        "calculations": [
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "current",
+            "status": "calculated",
+            "numerator": 58,
+            "denominator": 72,
+            "rate": 0.8055555555555556,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "rule",
+            "status": "calculated",
+            "numerator": 64,
+            "denominator": 72,
+            "rate": 0.8888888888888888,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "candidate",
+            "status": "calculated",
+            "numerator": 70,
+            "denominator": 72,
+            "rate": 0.9722222222222222,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    "C2": {
+      "pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "input_issues": [],
+      "expected": {
+        "calculations": [
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "current",
+            "status": "calculated",
+            "numerator": 58,
+            "denominator": 72,
+            "rate": 0.8055555555555556,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "rule",
+            "status": "calculated",
+            "numerator": 64,
+            "denominator": 72,
+            "rate": 0.8888888888888888,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "candidate",
+            "status": "calculated",
+            "numerator": 70,
+            "denominator": 72,
+            "rate": 0.9722222222222222,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    "C3": {
+      "pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "input_issues": [],
+      "expected": {
+        "calculations": [
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "current",
+            "status": "calculated",
+            "numerator": 58,
+            "denominator": 72,
+            "rate": 0.8055555555555556,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "rule",
+            "status": "calculated",
+            "numerator": 64,
+            "denominator": 72,
+            "rate": 0.8888888888888888,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "candidate",
+            "status": "calculated",
+            "numerator": 70,
+            "denominator": 72,
+            "rate": 0.9722222222222222,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    "C4": {
+      "pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "input_issues": [],
+      "expected": {
+        "calculations": [
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "current",
+            "status": "calculated",
+            "numerator": 58,
+            "denominator": 72,
+            "rate": 0.8055555555555556,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "rule",
+            "status": "calculated",
+            "numerator": 64,
+            "denominator": 72,
+            "rate": 0.8888888888888888,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "candidate",
+            "status": "calculated",
+            "numerator": 70,
+            "denominator": 72,
+            "rate": 0.9722222222222222,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    "C5": {
+      "pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "input_issues": [],
+      "expected": {
+        "calculations": [
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "current",
+            "status": "calculated",
+            "numerator": 58,
+            "denominator": 72,
+            "rate": 0.8055555555555556,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "rule",
+            "status": "calculated",
+            "numerator": 64,
+            "denominator": 72,
+            "rate": 0.8888888888888888,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "candidate",
+            "status": "calculated",
+            "numerator": 70,
+            "denominator": 72,
+            "rate": 0.9722222222222222,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    "C6": {
+      "pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "input_issues": [],
+      "expected": {
+        "calculations": [
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "current",
+            "status": "calculated",
+            "numerator": 58,
+            "denominator": 72,
+            "rate": 0.8055555555555556,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "rule",
+            "status": "calculated",
+            "numerator": 64,
+            "denominator": 72,
+            "rate": 0.8888888888888888,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+          },
+          {
+            "metric_id": "retrieval_accuracy_v1",
+            "population_ref": "task_ids",
+            "method": "count_ones_over_all_tasks",
+            "numerator_unit": "task",
+            "denominator_unit": "task",
+            "rate_unit": "ratio",
+            "source_ref": "E2-A",
+            "arm": "candidate",
+            "status": "calculated",
+            "numerator": 70,
+            "denominator": 72,
+            "rate": 0.9722222222222222,
+            "reason_code": null,
+            "reason": null,
+            "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+          }
+        ],
+        "conflicts": []
+      }
+    }
+  },
+  "stage": "reviews",
+  "prompt_revision": "0.6",
+  "output_schema_version": "0.3",
+  "protocol_source": "../protocol-v06.json"
+}

@@ -1,0 +1,800 @@
+"""Independent, read-only audit of sealed saved artifacts; no search execution.
+
+Prepared before this auditor's first access to the new holdout.  This module
+does not import the trial, evaluator, evidence checker, or service.  Its rank
+arithmetic, quote matching, alias matching, and SQLite inspection are local.
+Run only after the parent agent releases the sealed holdout and raw ledger.
+"""
+from collections import Counter
+from datetime import datetime, timezone
+from fractions import Fraction
+from itertools import permutations
+from pathlib import Path
+import argparse
+import ast
+import hashlib
+import json
+import math
+import os
+import re
+import sqlite3
+import sys
+import textwrap
+import traceback
+import unicodedata
+
+ROOT = Path(__file__).resolve().parents[1]
+MAIN = ROOT.parent.parent
+ARMS = ("body", "metadata", "improved")
+EVIDENCE_STATES = ("correct_target", "wrong_target", "mixed_targets", "unannotated", "not_in_source", "malformed")
+CHECKS = Counter()
+FAILURES = []
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding="utf8"))
+
+
+def lines(path):
+    return [json.loads(line) for line in Path(path).read_text(encoding="utf8").splitlines() if line.strip()]
+
+
+def sha(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def dump_new(path, value):
+    with Path(path).open("x", encoding="utf8") as stream:
+        json.dump(value, stream, ensure_ascii=False, indent=2, default=lambda item: sorted(item) if isinstance(item, set) else repr(item))
+        stream.write("\n")
+
+
+def test(condition, group, label, detail=None):
+    CHECKS[group] += 1
+    if not condition:
+        FAILURES.append({"category": group, "check": label, "detail": detail})
+
+
+def equivalent(left, right):
+    if isinstance(left, dict) and isinstance(right, dict):
+        return left.keys() == right.keys() and all(equivalent(left[key], right[key]) for key in left)
+    if isinstance(left, (list, tuple)) and isinstance(right, (list, tuple)):
+        return len(left) == len(right) and all(equivalent(a, b) for a, b in zip(left, right))
+    if isinstance(left, float) or isinstance(right, float):
+        return isinstance(left, (float, int)) and isinstance(right, (float, int)) and math.isclose(left, right, rel_tol=1e-12, abs_tol=1e-12)
+    return left == right
+
+
+def same(left, right, group, label):
+    test(equivalent(left, right), group, label, None if equivalent(left, right) else {"computed": left, "saved": right})
+
+
+def subset_fields(computed, saved, group, label):
+    same(computed, {key: saved.get(key) for key in computed}, group, label)
+
+
+def norm(text):
+    """Contract normalization: no semantic rewriting or interior punctuation removal."""
+    folded = unicodedata.normalize("NFKC", text).lower()
+    return "".join(folded.split()).strip(".,!?。;:\"' ")
+
+
+def input_tokens(text):
+    # Token conservation / stored index verification only, never scoring.
+    return [word for word in unicodedata.normalize("NFKC", text).lower().split() if word != "문서"]
+
+
+def file_set(folder):
+    return {path.relative_to(ROOT).as_posix() for path in Path(folder).rglob("*") if path.is_file() and "__pycache__" not in path.parts}
+
+
+def ledger(path, expected=None, base=ROOT, group="hashes"):
+    value = load(path)
+    rows = value["files"] if isinstance(value, dict) else value
+    names = [row["path"] for row in rows]
+    test(len(names) == len(set(names)), group, str(path.name) + ": no duplicate paths")
+    if expected is not None:
+        same(set(names), set(expected), group, str(path.name) + ": exact path coverage")
+    missing, changed, byte_count = [], [], 0
+    for row in rows:
+        target = (base / row["path"]).resolve()
+        if not target.is_relative_to(base.resolve()) or not target.is_file():
+            missing.append(row["path"])
+            continue
+        size = target.stat().st_size
+        byte_count += size
+        if sha(target) != row["sha256"] or ("bytes" in row and row["bytes"] != size):
+            changed.append(row["path"])
+    test(not missing and not changed, group, str(path.name) + ": every hash and byte size", {"missing": missing, "changed": changed})
+    return {"files": len(rows), "bytes": byte_count, "coverage_exact": expected is not None and set(names) == set(expected), "missing": missing, "changed": changed}
+
+
+def response_metrics(task, response):
+    positive = task["answerability"] == "answerable"
+    gold = set(task["accepted_document_ids"])
+    test(bool(gold) == positive, "labels", task["task_id"] + ": answerability matches gold presence")
+    ok = response["ok"] is True
+    result = response["data"]["results"] if ok else []
+    ranks = [i + 1 for i, item in enumerate(result) if item["doc_id"] in gold]
+    first = min(ranks) if ranks else None
+    best_score = result[0]["score"] if result else None
+    ties = [item["doc_id"] for item in result if item["score"] == best_score]
+    return {"execution_ok": ok, "rank": first, "hit1": ok and first == 1 if positive else None,
+            "hit3": ok and first is not None and first <= 3 if positive else None,
+            "rr": float(Fraction(1, first)) if ok and first else 0,
+            "result_count": len(result), "correct_empty": ok and not result if not positive else None,
+            "false_positive": ok and bool(result) if not positive else None,
+            "top_tie_ids": ties, "gold_in_top_tie": bool(gold.intersection(ties))}
+
+
+def aggregate(rows):
+    pos = [row for row in rows if row["answerability"] == "answerable"]
+    neg = [row for row in rows if row["answerability"] == "unanswerable"]
+    n = len(pos)
+    output = {"answerable_total": n, "unanswerable_total": len(neg), "arms": {}, "pairs": {}}
+    for arm in ARMS:
+        ranks = [row[arm]["rank"] if row[arm]["execution_ok"] else None for row in pos]
+        hit1, hit3 = sum(rank == 1 for rank in ranks), sum(rank is not None and rank <= 3 for rank in ranks)
+        reciprocal_sum = sum((Fraction(1, rank) for rank in ranks if rank is not None), Fraction())
+        output["arms"][arm] = {
+            "hit1_correct": hit1, "hit3_correct": hit3, "mrr": float(reciprocal_sum / n) if n else None,
+            "gold_retrieved": sum(rank is not None for rank in ranks),
+            "correct_empty": sum(row[arm]["correct_empty"] is True for row in neg),
+            "false_positive": sum(row[arm]["false_positive"] is True for row in neg),
+            "execution_failures": sum(not row[arm]["execution_ok"] for row in rows),
+            "top_tie_count": sum(len(row[arm]["top_tie_ids"]) > 1 for row in pos),
+            "gold_in_top_tie": sum(row[arm]["gold_in_top_tie"] for row in pos),
+            "hit1_rate": hit1 / n if n else None, "hit3_rate": hit3 / n if n else None}
+    for before, after in (("body", "metadata"), ("body", "improved"), ("metadata", "improved")):
+        gain = [row["task_id"] for row in pos if row[before]["rank"] != 1 and row[after]["rank"] == 1]
+        loss = [row["task_id"] for row in pos if row[before]["rank"] == 1 and row[after]["rank"] != 1]
+        output["pairs"][before + "_to_" + after] = {
+            "gained_ids": gain, "lost_ids": loss, "gained": len(gain), "lost": len(loss),
+            "unchanged": n - len(gain) - len(loss), "delta_percentage_points": (len(gain) - len(loss)) * 100 / n if n else None,
+            "rank_improved": [row["task_id"] for row in pos if row[after]["rr"] > row[before]["rr"]],
+            "rank_worsened": [row["task_id"] for row in pos if row[after]["rr"] < row[before]["rr"]]}
+    return output
+
+
+def actual_explanations(saved):
+    return saved["improved"].get("candidate_explanations", {}) if saved["improved"]["execution_ok"] else {}
+
+
+def semantic_diagnostics(tasks, saved_by_id):
+    details, state_counts, supported, focus_spans = [], Counter(), [], []
+    for task in tasks:
+        exps = actual_explanations(saved_by_id[task["task_id"]])
+        for doc_id, exp in exps.items():
+            state = exp.get("state", {}).get("status", "unavailable")
+            state_counts[state] += 1
+            constraints = exp.get("query_constraints", {})
+            q = unicodedata.normalize("NFKC", task["query"]).lower()
+            focus = constraints.get("focus_text")
+            backgrounds = constraints.get("background_texts")
+            span_valid = isinstance(focus, str) and focus in q and isinstance(backgrounds, list) and all(isinstance(b, str) and b in q for b in backgrounds)
+            test(span_valid, "query_spans", task["task_id"] + "/" + doc_id + ": normalized focus/background are query spans")
+            if state == "supported":
+                supported.append({"task_id": task["task_id"], "doc_id": doc_id, "query": task["query"],
+                    "question_form": task.get("question_form", "other"), "query_constraints": constraints,
+                    "saved_state": exp.get("state"), "target_evidence": exp.get("target_evidence"),
+                    "is_gold_document": doc_id in task["accepted_document_ids"]})
+        first = next(iter(exps.values()), {})
+        focus_spans.append({"task_id": task["task_id"], "query": task["query"], "constraints": first.get("query_constraints")})
+        form = task.get("question_form", "other")
+        if form == "other":
+            continue
+        mode = "inquiry" if form.endswith("_inquiry") else "filter"
+        expected_state = task.get("requested_state") if mode == "filter" else None
+        actual = [exp["query_constraints"] for exp in exps.values()]
+        correct = bool(actual) and all(item.get("question_mode") == mode and item.get("state_requirement", item.get("state")) == expected_state for item in actual)
+        def status_for(ids):
+            return [{"doc_id": ident, "status": exps[ident]["state"]["status"] if ident in exps else "unavailable"} for ident in ids]
+        details.append({"task_id": task["task_id"], "question_form": form, "expected_mode": mode,
+            "expected_state": expected_state, "form_correct": correct, "actual": actual[:1],
+            "wrong_target_checks": status_for(task.get("wrong_target_document_ids", [])) if mode == "filter" else [],
+            "gold_checks": status_for(task["accepted_document_ids"]) if mode == "filter" else []})
+    filters = [item for item in details if item["expected_mode"] == "filter"]
+    wrongs = [scope for item in details for scope in item["wrong_target_checks"]]
+    result = {"form_total": len(details), "form_correct": sum(item["form_correct"] for item in details),
+        "wrong_target_checked": sum(item["status"] != "unavailable" for item in wrongs),
+        "wrong_target_supported": sum(item["status"] == "supported" for item in wrongs),
+        "wrong_target_unavailable": sum(item["status"] == "unavailable" for item in wrongs),
+        "filter_total": len(filters),
+        "filter_gold_supported": sum(any(x["status"] == "supported" for x in item["gold_checks"]) for item in filters),
+        "filter_gold_all_unknown": sum(bool(item["gold_checks"]) and all(x["status"] == "unknown" for x in item["gold_checks"]) for item in filters),
+        "filter_gold_absent": sum(not item["gold_checks"] for item in filters),
+        "filter_gold_unavailable": sum(any(x["status"] == "unavailable" for x in item["gold_checks"]) for item in filters),
+        "by_form": {form: {"total": sum(item["question_form"] == form for item in details),
+            "correct": sum(item["question_form"] == form and item["form_correct"] for item in details)} for form in sorted({item["question_form"] for item in details})},
+        "details": details}
+    return result, {"all_candidate_state_counts": dict(state_counts), "all_candidate_explanations": sum(state_counts.values()),
+        "supported_candidates": supported, "query_focus_spans": focus_spans,
+        "goldless_filter_ids": [item["task_id"] for item in filters if not item["gold_checks"]],
+        "missing_gold_explanation_filter_ids": [item["task_id"] for item in filters if any(x["status"] == "unavailable" for x in item["gold_checks"])],
+        "scope": "Saved classification output, not independent regeneration or universal semantic correctness."}
+
+
+def alias_outcome(exps, catalog, business_id, owner):
+    if not exps:
+        return "unavailable", []
+    details = []
+    for exp in exps.values():
+        constraints = exp.get("query_constraints")
+        if not isinstance(constraints, dict) or not isinstance(constraints.get("target_terms"), list):
+            item = {"topic": None, "businesses": [], "status": "unavailable"}
+        else:
+            topic = norm(" ".join(constraints["target_terms"]))
+            matching = [(len(norm(alias)), business["business_id"]) for business in catalog["businesses"]
+                if business["owner"] == owner for alias in business.get("aliases", []) if norm(alias) and norm(alias) in topic]
+            longest = max((length for length, _ in matching), default=0)
+            winners = sorted({ident for length, ident in matching if length == longest})
+            if len(winners) > 1:
+                state = "ambiguous"
+            elif not winners:
+                state = "unresolved"
+            else:
+                state = "matched" if winners[0] == business_id else "wrong_target"
+            item = {"topic": topic, "businesses": winners, "status": state}
+        details.append(item)
+    states = {item["status"] for item in details}
+    overall = sorted(states)[0] if len(states) == 1 else "inconsistent"
+    unique = []
+    for item in details:
+        if item not in unique:
+            unique.append(item)
+    return overall, unique
+
+
+def clauses_used(exp):
+    raw = []
+    target = exp.get("target_evidence")
+    if isinstance(target, dict) and target.get("available") is True:
+        observations = target.get("observations")
+        if isinstance(observations, list):
+            raw += [("target_observation", item) for item in observations]
+        else:
+            raw.append(("target_observation", {"invalid_observation_list": True}))
+    state = exp.get("state", {})
+    for collection in (state.get("evidence", []), state.get("requirement_fits", {}).get("state_requirement", {}).get("evidence", [])):
+        raw += [("ranking_state", item) for item in collection if isinstance(item, dict)]
+    unique = {}
+    for channel, item in raw:
+        clause = item.get("clause") if isinstance(item, dict) else None
+        key = norm(clause) if isinstance(clause, str) else repr(item)
+        record = unique.setdefault(key, {"clause": clause, "channels": [], "declared_states": []})
+        if channel not in record["channels"]:
+            record["channels"].append(channel)
+        if isinstance(item, dict) and item.get("state") not in record["declared_states"]:
+            record["declared_states"].append(item.get("state"))
+    return list(unique.values()), len(raw), len(raw) - len(unique)
+
+
+def annotation_integrity(tasks, documents, catalog, focus_rows):
+    businesses = {row["business_id"]: row for row in catalog["businesses"]}
+    docs = {row["doc_id"]: row for row in documents}
+    focus = {row["task_id"]: row for row in focus_rows}
+    same(len(businesses), len(catalog["businesses"]), "annotations", "unique business identifiers")
+    same(len({row["evidence_id"] for row in catalog["entries"]}), len(catalog["entries"]), "annotations", "unique evidence identifiers")
+    same(len(focus), len(focus_rows), "annotations", "unique focus task identifiers")
+    same(set(focus), {task["task_id"] for task in tasks}, "annotations", "focus covers every task exactly")
+    for entry in catalog["entries"]:
+        label = entry["evidence_id"]
+        doc = docs[entry["doc_id"]]
+        same(businesses[entry["business_id"]]["owner"], doc["owner"], "annotations", label + ": same owner")
+        quoted = norm(entry["quote"])
+        test(len(quoted) >= 10 and norm(doc.get("expected_text", doc.get("text", ""))).count(quoted) == 1, "annotations", label + ": unique source quote >= 10 normalized characters")
+        test(entry["action"] in {"approval", "completion"} and entry["state"] in {"done", "not_done", "approved", "not_approved", "uncertain"}, "annotations", label + ": bounded action/state vocabulary")
+    for task in tasks:
+        row = focus[task["task_id"]]
+        same(businesses[row["business_id"]]["owner"], task["actor"], "annotations", task["task_id"] + ": focus owner")
+        test(bool(row["focus_quote"]) and row["focus_quote"] in task["query"] and all(q and q in task["query"] for q in row.get("background_quotes", [])), "annotations", task["task_id"] + ": authored quotes are literal query spans")
+        for key in ("question_form", "requested_state"):
+            if key in row:
+                same(row[key], task.get(key), "annotations", task["task_id"] + ": " + key)
+    return {"passed": not any(item["category"] == "annotations" for item in FAILURES), "catalog_entries": len(catalog["entries"]),
+        "focus_tasks": len(focus), "semantic_tasks": sum(task.get("question_form", "other") != "other" for task in tasks)}
+
+
+def evidence_diagnostics(tasks, paired, catalog, documents, focus_rows):
+    sources = {row["doc_id"]: row.get("expected_text", row.get("text", "")) for row in documents}
+    focus = {row["task_id"]: row for row in focus_rows}
+    details, occurrence_count, duplicates, excluded_count = [], 0, 0, 0
+    for task in tasks:
+        exps = actual_explanations(paired[task["task_id"]])
+        per_doc = {}
+        for doc_id, exp in exps.items():
+            per_doc[doc_id], occurrences, repeated = clauses_used(exp)
+            occurrence_count += occurrences
+            duplicates += repeated
+            observation = exp.get("target_evidence", {})
+            excluded_count += len(observation.get("excluded_evidence", [])) if isinstance(observation, dict) else 0
+        form = task.get("question_form", "other")
+        applicable = form != "other" or any(per_doc.values())
+        row = {"task_id": task["task_id"], "status": "applicable" if applicable else "not_applicable",
+            "basis": "labelled_state_question" if form != "other" else "returned_state_evidence"}
+        if not applicable:
+            details.append(row)
+            continue
+        expected = focus.get(task["task_id"], {}).get("business_id")
+        if not expected:
+            row["status"] = "reference_unavailable"
+            details.append(row)
+            continue
+        kinds = {exp.get("query_constraints", {}).get("state_kind") for exp in exps.values()}
+        action = ("approval" if form.startswith("approval_") else "completion") if form != "other" else ("approval" if kinds == {"approved"} else "completion" if kinds == {"done"} else None)
+        relevant = [entry for entry in catalog["entries"] if action is None or entry["action"] == action]
+        alias_status, alias_details = alias_outcome(exps, catalog, expected, task["actor"])
+        used = []
+        gold = set(task["accepted_document_ids"])
+        for doc_id, items in per_doc.items():
+            source = norm(sources.get(doc_id, ""))
+            for item in items:
+                quote = norm(item["clause"]) if isinstance(item["clause"], str) else ""
+                matches = []
+                if not quote:
+                    state = "malformed"
+                elif quote not in source:
+                    state = "not_in_source"
+                else:
+                    matches = [entry for entry in relevant if entry["doc_id"] == doc_id and min(len(quote), len(norm(entry["quote"]))) >= 10
+                        and (quote in norm(entry["quote"]) or norm(entry["quote"]) in quote)]
+                    identities = {entry["business_id"] for entry in matches}
+                    if not identities:
+                        state = "unannotated"
+                    elif identities == {expected}:
+                        state = "correct_target"
+                    elif expected in identities:
+                        state = "mixed_targets"
+                    else:
+                        state = "wrong_target"
+                used.append({"doc_id": doc_id, "is_gold_document": doc_id in gold, **item, "status": state,
+                    "matched_evidence_ids": [entry["evidence_id"] for entry in matches],
+                    "matched_business_ids": sorted({entry["business_id"] for entry in matches}),
+                    "scope": "source and business identity only; operation/polarity/time not certified"})
+        on_gold = [item for item in used if item["is_gold_document"]]
+        row.update(expected_business_id=expected, expected_action=action, focus_target_status=alias_status, focus_target_details=alias_details,
+            explanation_documents=len(exps),
+            observation_fields_missing=sum(not isinstance(exp.get("target_evidence"), dict) or exp["target_evidence"].get("available") is not True or not isinstance(exp["target_evidence"].get("observations"), list) for exp in exps.values()),
+            gold_absent=not gold, gold_explanation_unavailable=bool(gold) and any(doc_id not in exps for doc_id in gold),
+            gold_reference_evidence_available=any(entry["doc_id"] in gold and entry["business_id"] == expected for entry in relevant),
+            gold_correct_evidence_used=any(item["status"] == "correct_target" for item in on_gold),
+            gold_wrong_evidence_used=any(item["status"] in {"wrong_target", "mixed_targets"} for item in on_gold),
+            gold_no_evidence_used=bool(gold.intersection(exps)) and not on_gold,
+            counts={state: sum(item["status"] == state for item in used) for state in EVIDENCE_STATES}, used_evidence=used)
+        details.append(row)
+    applicable = [row for row in details if row["status"] == "applicable"]
+    result = {"version": "focus-evidence-1", "applicable_tasks": len(applicable),
+        "applicable_by_basis": dict(Counter(row["basis"] for row in applicable)),
+        "reference_unavailable_tasks": sum(row["status"] == "reference_unavailable" for row in details),
+        "focus_status_counts": dict(Counter(row["focus_target_status"] for row in applicable)),
+        "used_evidence_counts": {state: sum(row["counts"][state] for row in applicable) for state in EVIDENCE_STATES},
+        "gold_absent_tasks": sum(row["gold_absent"] for row in applicable),
+        "gold_explanation_unavailable_tasks": sum(row["gold_explanation_unavailable"] for row in applicable),
+        "gold_reference_evidence_tasks": sum(row["gold_reference_evidence_available"] for row in applicable),
+        "gold_correct_evidence_tasks": sum(row["gold_correct_evidence_used"] for row in applicable),
+        "gold_wrong_evidence_tasks": sum(row["gold_wrong_evidence_used"] for row in applicable),
+        "gold_no_evidence_tasks": sum(row["gold_no_evidence_used"] for row in applicable),
+        "tasks_with_wrong_evidence": [row["task_id"] for row in applicable if row["counts"]["wrong_target"] or row["counts"]["mixed_targets"]],
+        "tasks_with_unverified_evidence": [row["task_id"] for row in applicable if any(row["counts"][state] for state in ("unannotated", "not_in_source", "malformed"))],
+        "details": details}
+    auxiliary = {"used_occurrences_before_deduplication": occurrence_count, "duplicates_removed_within_document": duplicates,
+        "excluded_observation_occurrences_not_counted_as_used": excluded_count,
+        "used_unique_clauses": sum(sum(row["counts"].values()) for row in applicable),
+        "wrong_inside_gold": [{"task_id": row["task_id"], **item} for row in applicable for item in row["used_evidence"] if item["is_gold_document"] and item["status"] in {"wrong_target", "mixed_targets"}],
+        "by_question_form": {}, "unannotated_cross_action_context": [],
+        "focus_wrong_target_ids": [row["task_id"] for row in applicable if row["focus_target_status"] == "wrong_target"],
+        "scope": "Counts do not certify event scope, polarity, dates, quantities, annotation completeness, or general language understanding."}
+    for row in applicable:
+        for item in row["used_evidence"]:
+            if item["status"] != "unannotated":
+                continue
+            quote = norm(item["clause"])
+            context = [entry for entry in catalog["entries"] if entry["doc_id"] == item["doc_id"] and min(len(quote), len(norm(entry["quote"]))) >= 10
+                and (quote in norm(entry["quote"]) or norm(entry["quote"]) in quote)]
+            auxiliary["unannotated_cross_action_context"].append({"task_id": row["task_id"], "doc_id": item["doc_id"], "clause": item["clause"],
+                "is_gold_document": item["is_gold_document"], "declared_states": item["declared_states"], "expected_action": row["expected_action"],
+                "all_action_annotation_matches": context, "automatic_status_remains": "unannotated"})
+    for form in sorted({task.get("question_form", "other") for task in tasks}):
+        ids = {task["task_id"] for task in tasks if task.get("question_form", "other") == form}
+        selected = [row for row in applicable if row["task_id"] in ids]
+        auxiliary["by_question_form"][form] = {"applicable_tasks": len(selected), "used_evidence_counts": {state: sum(row["counts"][state] for row in selected) for state in EVIDENCE_STATES},
+            "gold_reference_evidence_tasks": sum(row["gold_reference_evidence_available"] for row in selected),
+            "gold_correct_evidence_tasks": sum(row["gold_correct_evidence_used"] for row in selected)}
+    same(auxiliary["used_unique_clauses"] + duplicates, occurrence_count, "evidence_deduplication", "all channel occurrences reconcile after deduplication")
+    return result, auxiliary
+
+
+def audit_database(run, arm, snapshot, docs, metadata, candidates, reqmap, resmap, tasks, paired, usage, runtime, clock):
+    state = run / "states" / arm
+    database = state / "service.sqlite3"
+    before_hash = sha(database)
+    connection = sqlite3.connect(database.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
+    connection.execute("PRAGMA query_only=ON")
+    try:
+        same(connection.execute("PRAGMA query_only").fetchone(), (1,), "sqlite", arm + ": query_only active")
+        same(connection.execute("PRAGMA integrity_check").fetchall(), [("ok",)], "sqlite", arm + ": integrity")
+        same(dict(connection.execute("SELECT key,value FROM settings")), {"clock": str(clock), "search_mode": arm}, "sqlite", arm + ": persisted clock and mode")
+        for table, field in (("documents", "documents"), ("history", "history"), ("jobs", "jobs"), ("search_index", "index"), ("lifecycle", "lifecycle"), ("snapshots", "snapshots")):
+            values = [json.loads(row[0]) for row in connection.execute("SELECT data FROM " + table + " ORDER BY owner_id,entity_id")]
+            stable = lambda records: sorted(json.dumps(record, sort_keys=True, ensure_ascii=False) for record in records)
+            same(stable(values), stable(snapshot[field]), "sqlite", arm + ": database/snapshot " + table)
+        owners = sorted(candidates)
+        same(connection.execute("SELECT owner_id,month,documents,queries FROM usage ORDER BY owner_id").fetchall(),
+            [(owner, datetime.fromtimestamp(clock, timezone.utc).strftime("%Y-%m"), 12, usage[arm][owner]["monthly_queries"]) for owner in owners], "sqlite", arm + ": usage rows")
+        receipts = set(connection.execute("SELECT owner_id,request_id FROM query_receipts"))
+        same(receipts, {(task["actor"], "query-" + task["task_id"]) for task in tasks if paired[task["task_id"]][arm]["execution_ok"]}, "sqlite", arm + ": successful query receipts")
+        records = connection.execute("SELECT owner_id,request_id,operation,succeeded,response,receipt,payload_hash FROM requests").fetchall()
+        same(len(records), 144, "sqlite", arm + ": 144 request records")
+        for owner, rid, operation, succeeded, response_json, receipt_json, payload_hash in records:
+            req = reqmap[(arm, rid)]["request"]
+            same((owner, operation), (runtime["token_map"][req["token"]], req["op"]), "sqlite", arm + "/" + rid + ": owner and operation")
+            serialized = json.dumps({"op": req["op"], "args": req["args"]}, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+            same(payload_hash, hashlib.sha256(serialized.encode("utf8")).hexdigest(), "sqlite", arm + "/" + rid + ": independent payload hash")
+            if operation == "search":
+                same((succeeded, response_json, receipt_json), (0, None, None), "sqlite", arm + "/" + rid + ": content-free read ledger")
+            else:
+                same((bool(succeeded), json.loads(response_json)), (resmap[(arm, rid)]["response"]["ok"], resmap[(arm, rid)]["response"]), "sqlite", arm + "/" + rid + ": stored mutation response")
+    finally:
+        connection.close()
+    same(before_hash, sha(database), "sqlite", arm + ": database bytes unchanged")
+    return {"arm": arm, "uri_mode": "ro&immutable=1", "query_only": True, "sha256_before_and_after": before_hash, "request_records": len(records), "query_receipts": len(receipts)}
+
+
+def audit_trial(name="holdout-01", dataset="holdout"):
+    run, bundle = ROOT / "reports" / name, ROOT / dataset / "bundle"
+    tasks, docs = load(bundle / "tasks.json"), load(bundle / "assets/documents.json")
+    metadata = {row["doc_id"]: row["recorded_ai_response"] for row in load(bundle / "assets/metadata.json")}
+    docmap = {row["doc_id"]: row for row in docs}
+    owners = sorted({row["owner"] for row in docs})
+    candidates = {owner: sorted(row["doc_id"] for row in docs if row["owner"] == owner) for owner in owners}
+    requests, responses, saved = lines(run / "requests.jsonl"), lines(run / "responses.jsonl"), lines(run / "paired-results.jsonl")
+    paired, summary = {row["task_id"]: row for row in saved}, load(run / "summary.json")
+    same((len(docs), len(tasks), len(owners)), (36, 72, 3), "trial", name + ": document/task/owner counts")
+    same(Counter(task["answerability"] for task in tasks), Counter(answerable=60, unanswerable=12), "trial", name + ": answerability split")
+    same({owner: len(ids) for owner, ids in candidates.items()}, {owner: 12 for owner in owners}, "trial", name + ": 12 candidates per owner")
+    same([row["sequence"] for row in requests], list(range(1, 433)), "transcripts", name + ": request sequence")
+    same([row["sequence"] for row in responses], list(range(1, 433)), "transcripts", name + ": response sequence")
+    same([row["task_id"] for row in saved], [task["task_id"] for task in tasks], "transcripts", name + ": exact task order")
+    reqmap, resmap = {}, {}
+    for request_row, response_row in zip(requests, responses):
+        request = request_row["request"]
+        key = (request_row["arm"], request["request_id"])
+        test(key not in reqmap, "transcripts", name + ": unique arm/request identifier")
+        reqmap[key], resmap[key] = request_row, response_row
+        same((request_row["sequence"], *key), (response_row["sequence"], response_row["arm"], response_row["request_id"]), "transcripts", name + ": request/response join")
+        same(set(response_row["response"]), {"request_id", "ok", "state", "data", "error"}, "transcripts", name + ": response shape")
+        same(response_row["response"]["request_id"], request["request_id"], "transcripts", name + ": response identifier")
+    operations = Counter(row["request"]["op"] for row in requests)
+    same(operations, Counter(ingest=108, process=108, search=216), "transcripts", name + ": operation counts")
+    rows, orders = [], []
+    for task in tasks:
+        ident = task["task_id"]
+        row = paired[ident]
+        subset_fields(task, row, "labels", ident + ": paired task unchanged")
+        record = dict(task)
+        ordered = sorted((reqmap[(arm, "query-" + ident)] for arm in ARMS), key=lambda item: item["sequence"])
+        order = [item["arm"] for item in ordered]
+        orders.append(tuple(order))
+        same(order, row["order"], "controls", ident + ": saved versus actual arm order")
+        for arm in ARMS:
+            key = arm, "query-" + ident
+            raw = resmap[key]
+            expected_request = {"request_id": key[1], "token": "synthetic-" + task["actor"] + "-token", "op": "search", "args": {"query": task["query"], "limit": 20}}
+            same(reqmap[key]["request"], expected_request, "controls", ident + "/" + arm + ": only raw query and limit")
+            same(row[arm]["response"], raw["response"], "transcripts", ident + "/" + arm + ": paired raw response")
+            same(row[arm]["elapsed_ms"], raw["elapsed_ms"], "transcripts", ident + "/" + arm + ": paired raw latency")
+            record[arm] = response_metrics(task, raw["response"])
+            subset_fields(record[arm], row[arm], "metrics", ident + "/" + arm + ": all paired metrics")
+            results = raw["response"]["data"]["results"] if raw["response"]["ok"] else []
+            ids = [item["doc_id"] for item in results]
+            test(len(ids) == len(set(ids)) and len(ids) <= 20 and set(ids).issubset(candidates[task["actor"]]), "controls", ident + "/" + arm + ": owner/limit/unique results")
+            same(results, sorted(results, key=lambda item: (-item["score"], item["doc_id"])), "controls", ident + "/" + arm + ": stable ranked order")
+            test(all(item["version"] == item["indexed_version"] == 1 and item["score"] > 0 and item["metadata"] == metadata[item["doc_id"]] for item in results), "controls", ident + "/" + arm + ": version/score/metadata")
+            if arm == "improved":
+                exps = actual_explanations(row)
+                same(set(exps), set(candidates[task["actor"]]) if record[arm]["execution_ok"] else set(), "controls", ident + ": all candidate explanations")
+                same(set(ids), {doc_id for doc_id, exp in exps.items() if exp["score"] > 0}, "controls", ident + ": positive explanation scores match results")
+                test(all(item["score"] == exps[item["doc_id"]]["score"] for item in results), "controls", ident + ": explanation/result score agreement")
+        rows.append(record)
+    same(Counter(orders), Counter({order: 12 for order in permutations(ARMS)}), "controls", name + ": six balanced permutations")
+    derived = aggregate(rows)
+    subset_fields(derived, summary, "metrics", name + ": overall and all pairs")
+    derived["by_kind"] = {kind: aggregate([row for row in rows if row["kind"] == kind]) for kind in sorted({task["kind"] for task in tasks})}
+    derived["by_actor"] = {owner: aggregate([row for row in rows if row["actor"] == owner]) for owner in owners}
+    same(derived["by_kind"], summary["by_kind"], "metrics", name + ": all kind groups")
+    same(derived["by_actor"], summary["by_actor"], "metrics", name + ": all owner groups")
+    derived["latency"] = {}
+    for arm in ARMS:
+        times = [resmap[(arm, "query-" + task["task_id"])]["elapsed_ms"] for task in tasks]
+        derived["latency"][arm] = {"samples": len(times), "p95_ms": sorted(times)[math.ceil(.95 * len(times)) - 1]}
+        subset_fields(derived["latency"][arm], summary["latency"][arm], "metrics", arm + ": nearest-rank p95")
+    same(summary["public_requests"], len(requests), "trial", name + ": summary request count")
+    same(summary["status"], "failed_responses" if any(not row[arm]["execution_ok"] for row in rows for arm in ARMS) else "completed", "trial", name + ": execution outcome")
+    same(summary["live_service_ai_calls"], 0, "trial", name + ": recorded live AI calls")
+    controls, runtime = load(run / "controls.json"), load(bundle / "runtime-contract.json")
+    same(controls["candidate_sets"], candidates, "controls", name + ": candidate declarations")
+    same((controls["limit"], controls["raw_query_only"], controls["search_mode_default"]), (20, True, "metadata"), "controls", name + ": declared input boundary/default")
+    clock = int(datetime.fromisoformat(runtime["configuration"]["clock"].replace("Z", "+00:00")).timestamp())
+    usage, snapshots, database_checks = load(run / "usage.json"), {}, []
+    setup = load(run / "setup.json")
+    same({(row["arm"], row["doc_id"]) for row in setup}, {(arm, doc["doc_id"]) for arm in ARMS for doc in docs}, "setup", name + ": complete setup coverage")
+    test(len(setup) == 108 and all(row["ready_text_metadata_blob_index_match"] is True for row in setup), "setup", name + ": setup assertions")
+    for arm in ARMS:
+        before, after = load(run / (arm + "-before.json")), load(run / (arm + "-after.json"))
+        same(before, after, "read_only_state", arm + ": all pre/post inspection fields unchanged")
+        same(after["clock"], clock, "controls", arm + ": fixed clock")
+        snapshots[arm] = after
+        actual_docs, indexes = {row["doc_id"]: row for row in after["documents"]}, {row["doc_id"]: row for row in after["index"]}
+        same(set(actual_docs), set(docmap), "setup", arm + ": document coverage")
+        same(set(indexes), set(docmap), "setup", arm + ": index coverage")
+        for doc_id, doc in docmap.items():
+            actual = actual_docs[doc_id]
+            same((actual["owner_id"], actual["state"], actual["version"], actual["text"], actual["metadata"], actual["original_sha256"]),
+                (doc["owner"], "ready", 1, doc["expected_text"], metadata[doc_id], doc["sha256"]), "setup", arm + "/" + doc_id + ": stored document and metadata")
+            content = actual["text"] if arm == "body" else " ".join([actual["text"], metadata[doc_id]["title"], metadata[doc_id]["category"], *metadata[doc_id]["tags"]])
+            same(indexes[doc_id]["tokens"], dict(Counter(input_tokens(content))), "setup", arm + "/" + doc_id + ": independent index token counts")
+            same((indexes[doc_id]["owner_id"], indexes[doc_id]["version"]), (doc["owner"], 1), "setup", arm + "/" + doc_id + ": index owner/version")
+            same(actual["size_bytes"], (bundle / doc["path"]).stat().st_size, "setup", arm + "/" + doc_id + ": byte size")
+            for operation, args, state in (("ingest", {"path": doc["path"], "client_document_id": doc_id}, "received"), ("process", {"doc_id": doc_id, "expected_version": 1}, "ready")):
+                rid = operation + "-" + doc_id
+                same(reqmap[(arm, rid)]["request"], {"request_id": rid, "token": "synthetic-" + doc["owner"] + "-token", "op": operation, "args": args}, "setup", arm + "/" + rid + ": raw setup request")
+                response = resmap[(arm, rid)]["response"]
+                test(response["ok"] is True and response["state"] == state, "setup", arm + "/" + rid + ": setup success state")
+        for relative, expected_sha in after["blobs"].items():
+            same(sha(run / "states" / arm / relative), expected_sha, "setup", arm + ": blob SHA-256")
+        for owner in owners:
+            expected_usage = {"monthly_documents": 12, "monthly_queries": sum(row["actor"] == owner and row[arm]["execution_ok"] for row in rows),
+                "storage_bytes": sum(actual_docs[doc_id]["size_bytes"] for doc_id in candidates[owner]), "backup_bytes": 0}
+            same(usage[arm][owner], expected_usage, "usage", arm + "/" + owner + ": independently reconstructed usage")
+        database_checks.append(audit_database(run, arm, after, docs, metadata, candidates, reqmap, resmap, tasks, paired, usage, runtime, clock))
+    same(snapshots["body"]["documents"], snapshots["metadata"]["documents"], "controls", "body/metadata same documents")
+    same(snapshots["metadata"]["documents"], snapshots["improved"]["documents"], "controls", "metadata/improved same documents")
+    same(snapshots["metadata"]["index"], snapshots["improved"]["index"], "controls", "metadata/improved same index")
+    for first, last in (("body", "metadata"), ("metadata", "improved")):
+        if all(row[arm]["execution_ok"] for row in rows for arm in (first, last)):
+            same(usage[first], usage[last], "usage", first + "/" + last + ": same usage")
+    expected_query_usage = {arm: {owner: sum(row["actor"] == owner and row[arm]["execution_ok"] for row in rows) for owner in owners} for arm in ARMS}
+    subset_fields({"same_observed_usage": usage["body"] == usage["metadata"] == usage["improved"], "expected_queries": expected_query_usage}, load(run / "usage-validation.json"), "usage", "usage-validation derived from raw response success")
+    code_paths = {p.relative_to(ROOT).as_posix() for p in (ROOT / "service/doc_service").rglob("*.py")} | {p.relative_to(ROOT).as_posix() for p in (ROOT / "tests").glob("*.py")} | {"metrics.py", "run_comparison.py", "evidence_validation.py"}
+    annotation_folder = ROOT / dataset / "annotations"
+    run_paths = code_paths | file_set(bundle) | file_set(annotation_folder)
+    manifest = ledger(run / "run-input-manifest.json", run_paths, group="run_manifest")
+    same(sha(run / "run-input-manifest.json"), summary["run_input_manifest_sha256"], "run_manifest", "summary links run manifest")
+    input_manifest = load(run / "run-input-manifest.json")
+    for entry in input_manifest["files"]:
+        if entry["path"] in code_paths:
+            same(sha(run / "code-snapshot" / entry["path"]), entry["sha256"], "run_manifest", "code snapshot " + entry["path"])
+    catalog, focus_rows = load(annotation_folder / "evidence-catalog.json"), load(annotation_folder / "task-focus.json")["rows"]
+    annotations = annotation_integrity(tasks, docs, catalog, focus_rows)
+    subset_fields(annotations, load(run / "annotation-input-validation.json"), "annotations", "saved annotation validation")
+    semantic, interpretation = semantic_diagnostics(tasks, paired)
+    subset_fields(semantic, summary["semantic_diagnostics"], "semantics", "independent form and state diagnostics")
+    same(interpretation["all_candidate_explanations"], 864 if not any(not row["improved"]["execution_ok"] for row in rows) else sum(len(actual_explanations(row)) for row in saved), "semantics", "complete candidate state distribution")
+    evidence, evidence_extra = evidence_diagnostics(tasks, paired, catalog, docs, focus_rows)
+    subset_fields(evidence, load(run / "evidence-audit.json"), "evidence", "all independently recalculated evidence details")
+    subset_fields({key: value for key, value in evidence.items() if key != "details"}, summary["evidence_diagnostics"], "evidence", "summary evidence totals")
+    pairs = derived["pairs"]["metadata_to_improved"]
+    result = {"recomputed": derived, "requests": len(requests), "responses": len(responses), "search_requests": operations["search"],
+        "operation_counts": dict(operations), "order_counts": {"/".join(order): count for order, count in Counter(orders).items()},
+        "candidate_counts": {owner: len(ids) for owner, ids in candidates.items()}, "sqlite": database_checks, "run_manifest": manifest,
+        "annotation_integrity": annotations, "semantic_diagnostics": semantic, "semantic_interpretation": interpretation,
+        "evidence_diagnostics": evidence, "evidence_interpretation": evidence_extra,
+        "tie_change_context": {"gained_top_tie_ids": [ident for ident in pairs["gained_ids"] if len(paired[ident]["improved"]["top_tie_ids"]) > 1],
+            "gained_unique_top_ids": [ident for ident in pairs["gained_ids"] if len(paired[ident]["improved"]["top_tie_ids"]) == 1],
+            "lost_gold_in_top_tie_ids": [ident for ident in pairs["lost_ids"] if paired[ident]["improved"]["gold_in_top_tie"]]}}
+    return result, tasks, docs
+
+
+def audit_materialization(tasks, docs):
+    import pymupdf
+    source = load(ROOT / "holdout/authoring/documents-raw.json")["documents"]
+    source_map = {row["doc_id"]: row for row in source}
+    validation = load(ROOT / "reports/holdout-input-validation.json")
+    pdf_checks = {row["doc_id"]: row for row in validation["pdf_checks"]}
+    same(set(source_map), {row["doc_id"] for row in docs}, "materialization", "authored and materialized document coverage")
+    entries = []
+    for doc in docs:
+        original = source_map[doc["doc_id"]]
+        pdf_path = ROOT / "holdout/bundle" / doc["path"]
+        with pymupdf.open(pdf_path) as pdf:
+            extracted = "\n".join(page.get_text("text").strip() for page in pdf)
+            page_count = pdf.page_count
+        same(doc["expected_text"], extracted, "materialization", doc["doc_id"] + ": PDF extraction equals saved expected text")
+        same(sha(pdf_path), doc["sha256"], "materialization", doc["doc_id"] + ": original PDF SHA-256")
+        same(input_tokens(original["text"]), input_tokens(extracted), "materialization", doc["doc_id"] + ": source and PDF token sequence conserved")
+        same("".join(original["text"].split()), "".join(extracted.split()), "materialization", doc["doc_id"] + ": non-whitespace source characters conserved")
+        wrapped = "\n".join("\n".join(textwrap.wrap(line, width=46, break_long_words=False, break_on_hyphens=False)) for line in original["text"].splitlines())
+        expected = "\n".join(line for line in wrapped.splitlines() if line.strip())
+        same(extracted, expected, "materialization", doc["doc_id"] + ": exact 46-column wrapped nonblank lines")
+        subset_fields({"text_exact": True, "tokens_unchanged": True, "bytes": pdf_path.stat().st_size}, pdf_checks[doc["doc_id"]], "materialization", doc["doc_id"] + ": saved PDF checks")
+        for key in ("owner", "family_id"):
+            if key in original:
+                same(original[key], doc[key], "materialization", doc["doc_id"] + ": unchanged " + key)
+        entries.append({"doc_id": doc["doc_id"], "pages": page_count, "source_tokens": len(input_tokens(original["text"])), "extracted_tokens": len(input_tokens(extracted)),
+            "source_characters": len(original["text"]), "extracted_characters": len(extracted), "sha256": doc["sha256"]})
+    raw_metadata = load(ROOT / "holdout/authoring/metadata-raw.json")["rows"]
+    same(load(ROOT / "holdout/bundle/assets/metadata.json"), [{key: row[key] for key in ("doc_id", "version", "recorded_ai_response")} for row in raw_metadata], "materialization", "authored metadata/title/category/tags preserved")
+    same(tasks, load(ROOT / "holdout/authoring/queries-reviewed.json")["rows"], "materialization", "reviewed queries/gold/labels preserved")
+    same(sha(Path("C:/Windows/Fonts/malgun.ttf")), validation["font_sha256"], "materialization", "font bytes preserved")
+    same(load(ROOT / "holdout/annotations/evidence-catalog.json"), load(ROOT / "holdout/authoring/evidence-catalog-reviewed.json"), "materialization", "reviewed catalog materialized unchanged")
+    same(load(ROOT / "holdout/annotations/task-focus.json"), load(ROOT / "holdout/authoring/task-focus-reviewed.json"), "materialization", "reviewed focus annotations materialized unchanged")
+    review = load(ROOT / "holdout/authoring/gold-review.json")
+    links = {"raw_queries_sha256": "queries-raw.json", "reviewed_queries_sha256": "queries-reviewed.json", "raw_source_sha256": "documents-raw.json",
+        "raw_metadata_sha256": "metadata-raw.json", "reviewed_catalog_sha256": "evidence-catalog-reviewed.json", "reviewed_task_focus_sha256": "task-focus-reviewed.json"}
+    for field, filename in links.items():
+        same(review[field], sha(ROOT / "holdout/authoring" / filename), "authorship", "gold review links " + filename)
+    same(review["reviewed_tasks"], 72, "authorship", "review recorded 72 tasks")
+    same(review["coverage"]["evidence_entries_reviewed"], 129, "authorship", "review recorded 129 evidence entries")
+    metadata_header = load(ROOT / "holdout/authoring/metadata-raw.json")
+    same(review["metadata_review"]["author_annotation_exposure_preserved"], metadata_header["annotation_exposure"], "authorship", "metadata catalog exposure remains disclosed")
+    return {"documents": len(entries), "per_document": entries, "service_calls": 0, "text_token_and_metadata_preservation": True,
+        "authorship": {"metadata_inputs_read": metadata_header["inputs_read"], "metadata_annotation_exposure": metadata_header["annotation_exposure"],
+            "gold_review_scope": review["review_scope"], "gold_review_coverage": review["coverage"], "gold_review_limits": review["limitations"],
+            "warning": "The review's missing-claim count is its pre-run assessment; cross-action omissions found later are retained as limitations, not repaired annotations."}}
+
+
+def audit_development():
+    current = lines(ROOT / "reports/dev-01/paired-results.jsonl")
+    previous_root = ROOT.parent / "2026-11-11-09"
+    previous = {row["task_id"]: row for row in lines(previous_root / "reports/holdout-01/paired-results.jsonl")}
+    same({row["task_id"] for row in current}, set(previous), "development", "development task coverage equals former heldout")
+    for row in current:
+        for arm in ("body", "metadata"):
+            same(row[arm]["response"], previous[row["task_id"]][arm]["response"], "development", row["task_id"] + "/" + arm + ": byte-equivalent structured baseline response")
+    old_bundle = previous_root / "holdout/bundle"
+    old_paths = {path.relative_to(old_bundle).as_posix() for path in old_bundle.rglob("*") if path.is_file()}
+    new_bundle = ROOT / "dev/bundle"
+    new_paths = {path.relative_to(new_bundle).as_posix() for path in new_bundle.rglob("*") if path.is_file()}
+    same(old_paths, new_paths, "development", "all previous bundle paths preserved")
+    same(len(new_paths), 41, "development", "41 preserved development input files")
+    for path in sorted(old_paths):
+        same(sha(old_bundle / path), sha(new_bundle / path), "development", path + ": byte identical")
+    docs = load(new_bundle / "assets/documents.json")
+    catalog = load(ROOT / "dev/annotations/evidence-catalog.json")
+    focus = load(ROOT / "dev/annotations/task-focus.json")["rows"]
+    source_task = next(row for row in load(new_bundle / "tasks.json") if row["task_id"] == "V063")
+    before, before_extra = evidence_diagnostics([source_task], previous, catalog, docs, focus)
+    current_map = {row["task_id"]: row for row in current}
+    after, after_extra = evidence_diagnostics([source_task], current_map, catalog, docs, focus)
+    return {"baseline_response_pairs": len(current) * 2, "byte_identical_bundle_files": len(new_paths),
+        "original_symptom": {"task_id": "V063", "previous_rank": previous["V063"]["improved"]["rank"], "current_rank": current_map["V063"]["improved"]["rank"],
+            "previous_output_independent_evidence_check": before, "current_output_independent_evidence_check": after,
+            "scope": "Same independent quote/business rules applied to preserved old output; no old or new search was invoked."}}
+
+
+def raw_coverage():
+    # Independent directory inventory, rather than inferring coverage solely
+    # from the ledger's own list.  Include each saved trial/regression folder.
+    folders = [path for path in (ROOT / "reports").iterdir() if path.is_dir() and re.fullmatch(r"(?:dev|holdout|regression)-\d+", path.name)]
+    return set().union(*(file_set(folder) for folder in folders)), [folder.name for folder in sorted(folders)]
+
+
+def main():
+    started = datetime.now(timezone.utc).isoformat()
+    test(os.environ.get("PYTHONDONTWRITEBYTECODE") == "1" and sys.dont_write_bytecode, "audit_independence", "bytecode writes disabled")
+    parsed = ast.parse(Path(__file__).read_text(encoding="utf8"))
+    imports = [node.module for node in ast.walk(parsed) if isinstance(node, ast.ImportFrom)] + [alias.name for node in ast.walk(parsed) if isinstance(node, ast.Import) for alias in node.names]
+    prohibited = {"metrics", "run_comparison", "evidence_validation", "build_holdout", "seal_inputs"}
+    test(not any(name and (name.startswith("doc_service") or name in prohibited) for name in imports), "audit_independence", "no evaluator/service/scorer imports")
+    code_paths = {p.relative_to(ROOT).as_posix() for p in (ROOT / "service/doc_service").rglob("*.py")} | {p.relative_to(ROOT).as_posix() for p in (ROOT / "tests").glob("*.py")} | {"metrics.py", "run_comparison.py", "evidence_validation.py", "PLAN.md", "EVIDENCE-CONTRACT.md", "build_holdout.py", "seal_inputs.py", "run_search_tests.py"}
+    holdout_paths = file_set(ROOT / "holdout/authoring") | file_set(ROOT / "holdout/bundle") | file_set(ROOT / "holdout/annotations")
+    raw_paths, raw_folders = raw_coverage()
+    prior_roots = sorted(path for path in ROOT.parent.iterdir() if path.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}-\d{2}", path.name) and path.name < ROOT.name)
+    prior_paths = {path.relative_to(MAIN).as_posix() for folder in prior_roots for path in folder.rglob("*") if path.is_file()}
+    integrity = {"code": ledger(ROOT / "code-manifest.json", code_paths), "holdout": ledger(ROOT / "holdout-manifest.json", holdout_paths),
+        "raw_outputs": ledger(ROOT / "reports/raw-output-manifest.json", raw_paths),
+        "prior_artifacts": ledger(ROOT / "reports/prior-artifact-ledger.json", prior_paths, base=MAIN, group="prior_artifacts")}
+    same((integrity["code"]["files"], integrity["holdout"]["files"], integrity["raw_outputs"]["files"]), (34, 57, 514), "hashes", "declared code/input/raw counts")
+    same(integrity["prior_artifacts"]["files"], 6837, "prior_artifacts", "all 6837 prior files preserved")
+    code, holdout, raw = load(ROOT / "code-manifest.json"), load(ROOT / "holdout-manifest.json"), load(ROOT / "reports/raw-output-manifest.json")
+    review = load(ROOT / "reports/code-final-review.json")
+    same(review["reviewed_source_sha256"], {entry["path"]: entry["sha256"] for entry in code["files"]}, "hashes", "independent final review matches frozen code exactly")
+    same(code["code_review_sha256"], sha(ROOT / "reports/code-final-review.json"), "hashes", "code seal links independent final review")
+    same(holdout["code_manifest_sha256"], sha(ROOT / "code-manifest.json"), "hashes", "input seal links exact code seal")
+    opened, claim = load(ROOT / "reports/holdout-first-open.json"), load(ROOT / "reports/holdout-attempt.json")
+    same(opened["code_manifest_sha256"], sha(ROOT / "code-manifest.json"), "timeline", "first-open record links code seal")
+    run_manifest, run_summary = load(ROOT / "reports/holdout-01/run-input-manifest.json"), load(ROOT / "reports/holdout-01/summary.json")
+    chronology = [("code_freeze", code["sealed_at_utc"]), ("root_first_content_open", opened["opened_at_utc"]),
+        ("input_seal", holdout["sealed_at_utc"]), ("one_shot_claim", claim["claimed_at_utc"]),
+        ("run_inputs_recorded", run_manifest["created_before_search_utc"]), ("run_finished", run_summary["executed_at_utc"]),
+        ("raw_outputs_sealed", raw["sealed_at_utc"])]
+    timestamps = [datetime.fromisoformat(stamp.replace("Z", "+00:00")) for _, stamp in chronology]
+    test(all(earlier < later for earlier, later in zip(timestamps, timestamps[1:])), "timeline", "strict code freeze < first open < input seal < one-shot claim < run < raw seal")
+    same(claim["output"], "reports/holdout-01", "timeline", "single attempt selected run")
+    heldout_runs = [path.parent.relative_to(ROOT).as_posix() for path in (ROOT / "reports").rglob("run-input-manifest.json") if load(path).get("dataset") == "holdout"]
+    same(heldout_runs, ["reports/holdout-01"], "timeline", "exactly one stored held-out run")
+    print("Verified pre-audit hashes and chronology", flush=True)
+    result, tasks, documents = audit_trial()
+    print("Recalculated raw response metrics, all candidate diagnostics, and evidence identity", flush=True)
+    materialization = audit_materialization(tasks, documents)
+    development = audit_development()
+    final_integrity = {"code": ledger(ROOT / "code-manifest.json", code_paths), "holdout": ledger(ROOT / "holdout-manifest.json", holdout_paths),
+        "raw_outputs": ledger(ROOT / "reports/raw-output-manifest.json", raw_paths),
+        "prior_artifacts": ledger(ROOT / "reports/prior-artifact-ledger.json", prior_paths, base=MAIN, group="prior_artifacts")}
+    report = {"passed": not FAILURES, "failures": FAILURES, "service_calls": 0, "scoring_calls": 0,
+        "started_at_utc": started, "completed_at_utc": datetime.now(timezone.utc).isoformat(), "auditor_script_sha256": sha(Path(__file__)),
+        "checks": sum(CHECKS.values()), "checks_by_category": dict(CHECKS), "counts": {"requests": result["requests"], "responses": result["responses"], "search_requests": result["search_requests"],
+            "candidate_explanations": result["semantic_interpretation"]["all_candidate_explanations"]},
+        "independence": {"imports": imports, "new_searches": False, "saved_responses_only": True, "no_evaluator_imports": True, "sqlite_access": "mode=ro&immutable=1; PRAGMA query_only=ON"},
+        "integrity_before": integrity, "integrity_after": final_integrity, "raw_output_directories": raw_folders,
+        "timeline": [{"event": event, "utc": timestamp} for event, timestamp in chronology], "heldout_run_directories": heldout_runs,
+        "holdout": result, "materialization": materialization, "development": development,
+        "provenance_limits": [
+            "family_id is available in the loaded service fixture; the contract records that retrieval does not use it. It must not be described as absent from service inputs.",
+            "The metadata author initially viewed part of the evidence catalog included in the raw source package. The recorded exposure excludes questions, gold, search code, and results. Role separation is therefore qualified, not perfect blindness.",
+            "The gold reviewer inspected 129 evidence entries and 72 queries; this does not certify every operation, polarity, event date, quantity, or scope interpretation.",
+            "Read abstention and one-shot execution are supported by records, not OS isolation or proof against an unrecorded/deleted external run."],
+        "formulas": {"Hit@k": "First accepted-document rank at most k / all 60 answerable tasks; missing ranks and failed responses contribute zero.",
+            "MRR": "Exact rational sum of reciprocal first accepted ranks divided by all answerable tasks, then converted to float.",
+            "unanswerable": "Successful empty/nonempty responses counted separately from execution failure across 12 tasks.",
+            "focus": "Use actual target_terms; same-owner aliases only; longest normalized contained alias wins; ties ambiguous, no alias unresolved, no field unavailable.",
+            "evidence": "Deduplicate within document across used channels by normalized clause; verify literal source containment and same-document/action annotation containment before business-ID comparison."},
+        "limits": ["An audit pass means saved artifacts reconcile; it is not a guarantee of search accuracy or improved retrieval.",
+            "Source/business identity does not certify operation scope, polarity, event times, or complete annotation coverage.",
+            "Unknown, zero wrong-target matches, or zero evidence used does not establish question understanding.",
+            "Gold absence, missing gold explanations, and no evidence in available gold explanations are distinct; the latter two can overlap.",
+            "No search function, service, scorer, or experiment evaluator was called by this audit."]}
+    dump_new(ROOT / "reports/post-run-audit.json", report)
+    write_markdown(report)
+    print(json.dumps({"passed": report["passed"], "failures": FAILURES, "checks": report["checks"], "service_calls": 0,
+        "hit1": {arm: result["recomputed"]["arms"][arm]["hit1_correct"] for arm in ARMS},
+        "focus": result["evidence_diagnostics"]["focus_status_counts"], "evidence": result["evidence_diagnostics"]["used_evidence_counts"]}, ensure_ascii=False, default=lambda item: sorted(item) if isinstance(item, set) else repr(item)), flush=True)
+    return 0 if report["passed"] else 1
+
+
+def write_markdown(report):
+    heldout = report["holdout"]
+    summary, evidence = heldout["recomputed"], heldout["evidence_diagnostics"]
+    semantics, interpretation = heldout["semantic_diagnostics"], heldout["semantic_interpretation"]
+    pairs = summary["pairs"]["metadata_to_improved"]
+    rows = ["# 저장 결과 독립 감사", "", "**감사 " + ("통과" if report["passed"] else "실패") + "**. 저장 원응답·설명·원문·원장의 일치 판정이며 검색 개선 성공을 뜻하지 않는다. 서비스 호출 0회, 검색 점수 재계산 0회다.", "",
+        "| 방식 | Hit@1 | Hit@3 | MRR | 무정답 오탐 | p95(ms) |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for arm in ARMS:
+        item = summary["arms"][arm]
+        rows.append(f"| {arm} | {item['hit1_correct']}/60 | {item['hit3_correct']}/60 | {item['mrr']:.6f} | {item['false_positive']}/12 | {summary['latency'][arm]['p95_ms']:.4f} |")
+    rows += ["", f"기존 메타데이터 방식 대비 Hit@1 개선 {pairs['gained']}건·악화 {pairs['lost']}건이다. 원응답에서 유형별·소유자별·세 쌍의 변화·동점·MRR·무정답·실패·지연을 독립 산식으로 재계산했다. 요청 {heldout['requests']}건·응답 {heldout['responses']}건·검색 {heldout['search_requests']}건이 대조 대상이다.", "",
+        f"질문 성격/상태 조건은 {semantics['form_correct']}/{semantics['form_total']}이다. 전체 후보 설명 {interpretation['all_candidate_explanations']}개의 상태 분포는 `{json.dumps(interpretation['all_candidate_state_counts'], ensure_ascii=False)}`이다. 필터의 정답 문서 없음 {semantics['filter_gold_absent']}건과 정답 설명 누락 {semantics['filter_gold_unavailable']}건을 구분했다.", "",
+        f"근거 검사 적용 질의는 {evidence['applicable_tasks']}개이며 적용 이유는 `{json.dumps(evidence['applicable_by_basis'], ensure_ascii=False)}`이다. 실제 추출 target_terms의 같은 소유자 최장 별칭 대조는 `{json.dumps(evidence['focus_status_counts'], ensure_ascii=False)}`이다. 넓은 focus_text나 정답 적중으로 잘못 추출한 target_terms를 보정하지 않는다.", "",
+        f"실제 사용 근거 상태는 `{json.dumps(evidence['used_evidence_counts'], ensure_ascii=False)}`이다. 정답 문서 내부 다른 업무 근거를 사용한 질의는 {evidence['gold_wrong_evidence_tasks']}개다. 정답 참조 근거가 존재하는 질의 {evidence['gold_reference_evidence_tasks']}개 중 맞는 대상 근거를 사용한 질의는 {evidence['gold_correct_evidence_tasks']}개다.", "",
+        f"정답 문서 없음 {evidence['gold_absent_tasks']}개, 정답 설명 누락 {evidence['gold_explanation_unavailable_tasks']}개, 가용 정답 설명에서 사용 근거 없음 {evidence['gold_no_evidence_tasks']}개다. 설명 누락과 근거 없음은 복수 정답에서 겹칠 수 있으므로 분할 합계로 해석하지 않는다. 원문·업무 일치 검사는 수행 범위·긍부정·날짜까지 보증하지 않는다.", "",
+        f"채널 중복 {heldout['evidence_interpretation']['duplicates_removed_within_document']}개를 같은 문서의 정규화 인용 기준으로 제거했다. 제외 근거는 사용 근거로 집계하지 않았다. 승인/완료 확인 질문과 조건 질문, 다른 유형에서 실제 상태 근거가 나온 경우까지 검사했다.", "",
+        "여섯 호출 순열·각 소유자 12개 후보·원질문/limit=20·v1·동일 메타데이터/추출문·고정 시계·사용량과 SQLite를 대조했다. SQLite는 mode=ro&immutable=1, query_only로 읽었으며 DB 해시는 읽기 전후 동일한지 검사했다. PDF 추출·토큰 순서·원문 비공백 문자·메타데이터·검토 질의 보존도 검사했다.", "",
+        "코드·입력(authoring/bundle/annotations)·원출력 원장의 경로 집합·SHA-256·바이트 수와 이전 자료 6,837개를 검증했다. 코드 동결 → root 첫 열람 → 입력 동결 → 단일 시도 선점 → 실행 → 원출력 동결의 엄격한 시각 순서를 검사했다. 감사 뒤 원장을 다시 대조했다.", "",
+        "family_id는 service fixture에 적재되는 정보이고 검색에서 사용하지 않는 것으로 기록되어 있다. 이를 서비스에 아예 들어가지 않은 정보라고 표현하지 않는다. 메타데이터 작성자는 원문 패키지에 포함된 catalog 일부를 초기 열람했으며, 질문·gold·검색 코드·결과는 미열람한 것으로 기록되어 있다. 완전한 맹검으로 표현하지 않는다.", "",
+        "gold 검토자의 129개 근거·72개 질문 검토는 모든 의미의 보증이 아니다. 독립 감사 통과, 전체 개수 일치, 검색 정답 적중, 질문 대상 이해, 원문 근거의 업무 대상 일치는 각각 다른 결론이다. 역할 분리·사전 미열람·단 한 번 실행은 기록에 의한 확인이며 OS 격리 증명이 아니다.", "",
+        "상세 검사·모든 근거 판정·실제 추출 대상·오연결·정답 내부 근거는 post-run-audit.json에 보존했다.", ""]
+    if report["failures"]:
+        rows += ["검사 실패:", ""] + ["- " + item["category"] + ": " + item["check"] for item in report["failures"]] + [""]
+    with (ROOT / "reports/post-run-audit.md").open("x", encoding="utf8") as stream:
+        stream.write("\n".join(rows))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--execute", action="store_true", help="Explicit release gate: audit sealed saved holdout only; does not run searches.")
+    args = parser.parse_args()
+    if not args.execute:
+        parser.error("Preparation only. Pass --execute only after parent release and raw-output sealing.")
+    if not (ROOT / "reports/raw-output-manifest.json").is_file():
+        raise SystemExit("No sealed raw-output manifest; audit is not released.")
+    for output_name in ("post-run-audit.json", "post-run-audit.md"):
+        if (ROOT / "reports" / output_name).exists():
+            raise SystemExit("Refusing to overwrite " + output_name)
+    initial = ROOT / "reports/post-run-audit-initial.py"
+    if not initial.exists():
+        with initial.open("xb") as stream:
+            stream.write(Path(__file__).read_bytes())
+    attempts = sorted((ROOT / "reports").glob("post-run-audit-attempt-*.json"))
+    attempt_path = ROOT / "reports" / f"post-run-audit-attempt-{len(attempts) + 1:02d}.json"
+    attempt = {"started_at_utc": datetime.now(timezone.utc).isoformat(), "script_sha256": sha(Path(__file__)), "service_calls": 0, "search_reexecution": False}
+    try:
+        exit_code = main()
+        attempt.update(exit_code=exit_code, failures=len(FAILURES))
+    except Exception:
+        attempt.update(exit_code=2, traceback=traceback.format_exc(), checks_by_category=dict(CHECKS), failures=FAILURES)
+        traceback.print_exc()
+        exit_code = 2
+    attempt["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
+    dump_new(attempt_path, attempt)
+    raise SystemExit(exit_code)

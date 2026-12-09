@@ -1,0 +1,245 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result",
+        "/summary/scope_in"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "기존 목표와 메모를 보존하고 실제 공구 TSV 조회 장면으로 검토 대상을 구체화했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/done_criteria"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "이전 장면 선행 질문 조건과 내용 기준 D001의 문장·근거를 그대로 유지했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면 선택 N001과 실물 대응의 비차단 확인 N002를 구별하고 실제 위치의 정답을 단정하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/change_notes",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "중단 이후 U03의 명시 재개와 별도 장면 답변을 반영하고 S001·N001 변경에 실제 새 근거를 남겼다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "명확한 C03 조건은 유지되고 장면 선택으로 C04가 충족되어 검토 준비 판정이 적절하다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/resolved_by",
+        "/decision/refs"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "재개와 장면 선택을 U03의 서로 다른 문장에 연결하며 확인하지 않은 파일 상태를 사용자 확인으로 둔갑시키지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "현재 필요한 답을 받았으므로 반복 질문을 하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/decision",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "최신 runtime의 control none, clarify·next_review 허용, 변경·외부 조회·새 세션 금지와 record_only·input complete를 확인했다. 명시 재개 이후 검토 준비만 허용한다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

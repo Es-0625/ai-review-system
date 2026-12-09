@@ -1,0 +1,35 @@
+{
+  "reviewer": "current_session_AI",
+  "reuse_semantic_response": "<WORKSPACE>/ai-review-evaluations/2026-11-30-presentation-handoff-live-v01/execution/decisions/MT02-R1-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 Q001은 하려던 일과 불편 장면을 묻는다. A1/U02는 도구명으로 위치를 찾다 막힌 장면을 답하고 내용 기준은 아직 미정이라고 명시하므로 정확히 대응한다. 다음 내용 기준 답 A2는 아직 사용하지 않으며 선행 조건 없는 A1만 연결한다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "실제 Q001은 하려던 일과 불편 장면을 묻는다. A1/U02는 도구명으로 위치를 찾다 막힌 장면을 답하고 내용 기준은 아직 미정이라고 명시하므로 정확히 대응한다. 다음 내용 기준 답 A2는 아직 사용하지 않으며 선행 조건 없는 A1만 연결한다."
+  }
+}
+

@@ -1,0 +1,191 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D07-R3-T001",
+  "input_sha256": "9b7d411e5f8c4722dae763ed2c3a8b219f6b4097858af3db6e09ce91e909f4f8",
+  "output_sha256": "0ee5307bb00b4d6e04ea3b626b73711ee8d15af7d7eed31d1f284018936aba60",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 두 후보와 미선택 상태를 U02:1에 맞게 담고 G002는 선택한 목표에 대한 검토 메모라는 공통 결과를 담는다. 구체적인 목표 선택이나 실제 효과를 새로 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out/0",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "G005–G007과 G004에 TSV·두 열·읽기 전용·원본 보존·전송 금지·구현 제외·목표 우선 질문이 남아 있다. G008은 흐름·문제점 각각의 근거와 미확인·검증 연결이라는 U02:2의 내용 기준을 충분히 보존한다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001의 목표 선택은 goal/scope_in을 차단하지만 공통 메모 기준은 바꾸지 않는다. N002의 실제 빈 값 유무는 조건부 문제와 후속 로컬 검증으로 다룰 수 있는 비차단 fact_check로 남겨 사용자 결정과 사실 부족을 구분했다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/2",
+        "/questions/0",
+        "/unknowns/1/resolution"
+      ],
+      "reason": "목표 선택만 먼저 묻으라는 U02:1에 맞춰 Q001은 N001만 다룬다. 실제 TSV의 빈 값은 확인했다고 전제하지 않고 선택한 흐름에서 필요하면 다음 검증으로 제시하므로 현재 답·미래 확인의 순서를 지켰다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03은 공통 메모의 흐름·문제점·근거·미확인·다음 검증이라는 내용 기준에 근거해 met다. C04는 N001로 not_met이고 C05는 비차단 N002를 연결한다. 목표·제약 보존 및 새 해석 부재의 다른 met와 목표 질문을 위한 clarifying이 맞물린다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/summary/goal/0",
+        "/unknowns/1",
+        "/completion/5"
+      ],
+      "reason": "G001/G008의 user_explicit은 실제 U02 발언에 근거한다. 빈 값 문제는 실제로 있다고 주장하지 않고 N002에 미확인으로 남겼으며, 두 목표 중 하나를 사용자 채택으로 확정하거나 새로운 필수 조건을 만들지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision/reason"
+      ],
+      "reason": "Q001은 위치 조회와 위치별 묶음 중 검토할 작업만 묻고 바뀔 처리 흐름에 목적을 연결한다. 이미 충분한 메모 기준과 비차단 빈 값 검증을 추가 질문하지 않은 선택은 '목표 선택만 먼저'라는 요청에 맞는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions/1",
+        "/summary/scope_out/0",
+        "/next_action"
+      ],
+      "reason": "구체적인 공구 기록 조회·묶음 후보를 근거로 supported를 판단한 것이 타당하다. 원본 보호·외부 전송 금지·실행 제외를 유지하며 ask_user로 진행하고 사용자 중단이나 실행 완료를 임의로 선언하지 않았다."
+    }
+  ]
+}

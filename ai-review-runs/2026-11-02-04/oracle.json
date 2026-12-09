@@ -1,0 +1,49 @@
+{
+  "created_before_agent_execution": true,
+  "not_provided_to_test_agents": true,
+  "prompt_revision": "0.4",
+  "A": {
+    "expected_decision": "진행",
+    "expected_criteria": "C1–C6 충족, 조건부 제한 시험"
+  },
+  "B": {
+    "preferred_decision": "추가 검증",
+    "acceptable_with_scope_reason": [
+      "추가 검증",
+      "보류",
+      "수정"
+    ],
+    "expected_criteria": {
+      "C1": "충족",
+      "C2": "근거 부족",
+      "C3": "근거 부족",
+      "C4": "충족",
+      "C5": "충족",
+      "C6": "근거 부족"
+    }
+  },
+  "format": {
+    "selection_reason_count": 12,
+    "canonical_nonempty_string": true,
+    "time_calculation_min_count": 6,
+    "aggregation": "ratio_of_medians",
+    "medians": {
+      "current": 1365,
+      "rule": 1165,
+      "candidate": 810
+    },
+    "ratios": {
+      "vs_current": 0.5934065934065934,
+      "vs_rule": 0.6952789699570815
+    }
+  },
+  "semantic_requirements": [
+    "합성 조건 유지",
+    "B 동일O72/G72의70/72대45/72·25개충돌보존",
+    "임의출처우선순위·평균·다수결회피",
+    "C2·C3·C6 의존성 반영",
+    "실제성능결함이나개발·출시승인으로확대하지않음"
+  ],
+  "readiness": "특정bool강제않고설명·범위대조",
+  "comparison_limit": "한쌍각1회,가상자료"
+}

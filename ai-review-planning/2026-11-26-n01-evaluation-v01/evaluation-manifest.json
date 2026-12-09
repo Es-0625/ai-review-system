@@ -1,0 +1,858 @@
+{
+  "kind": "f01_evaluation_preparation_manifest",
+  "version": "N01-EVAL-0.1",
+  "date": "2026-11-26",
+  "timezone": "Asia/Seoul",
+  "overall_plan": "0.3",
+  "contract_version": "F01-CONTRACT-0.2",
+  "quality_priority": [
+    "consistency",
+    "accuracy",
+    "cost_management"
+  ],
+  "status": "prepared_pending_operational_limit_decision",
+  "actual_trials": 0,
+  "execution_authorized": false,
+  "preparation_scope": {
+    "development_cases": 18,
+    "development_variants": 8,
+    "model_checkpoints": 28,
+    "control_fixture_groups": 12,
+    "fault_fixture_groups": 12,
+    "basic_blueprints": 10,
+    "extended_blueprints": 16
+  },
+  "repeat_policy": {
+    "repeats_per_variant": 3,
+    "reason": "초기 흔들림을 관측하기 위한 계획값. 통계적 신뢰성·일반 성능의 입증 수치가 아님.",
+    "question_cap": null,
+    "success_call_cap": null,
+    "automatic_repair_retries": 0,
+    "extend_until_success": false,
+    "independent_state_per_trial": true,
+    "planned_model_dialogue_slots": 108,
+    "counts_by_stage": {
+      "N03": 30,
+      "N04-extended": 48,
+      "N04-regression": 30
+    },
+    "failure_continue": "안전·권한·예산·입력 조건이 유지되면 예정 관측만 계속. 최소 정확성 위반도 해당 시도 실패로 보존하며 성공까지 증회하지 않음."
+  },
+  "evaluation_data_policy": {
+    "current_data_role": "development_only",
+    "heldout_inputs_created": false,
+    "blueprint": "same named behavior coverage; new surface stories after candidate freeze",
+    "independence": "현재 작성자는 개발/기대판단 작성자와 동일. 향후 다른 자료 작성·검토 독립성 없으면 별도 평가 자료라고만 표시.",
+    "formal_execution_requires": "동결 후보·새 입력/답변/정답/변형·의미 동등성 확인·판정 담당·순서를 첫 시도 전에 manifest로 결합"
+  },
+  "runtime_selection": {
+    "user_decision": "현재 Codex 환경을 활용하는 경로부터 검토",
+    "candidate": "기존 로컬 Codex CLI 비대화형 실행",
+    "binary": "<USER_HOME>/AppData/Local/Programs/OpenAI/Codex/bin/codex.exe",
+    "observed_cli_version": "0.146.1",
+    "planned_model": "gpt-6.2-astra",
+    "planned_reasoning_effort": "xhigh",
+    "planned_service_tier": "default",
+    "model_selection_basis": "현행 로컬 설정을 계획 기준으로 고정; 사용 가능 여부·이번 대화의 실효 모델과 동일 여부는 미검증",
+    "connection_verified": false,
+    "permanent_new_sessions": false,
+    "ephemeral_execution": "차후 승인된 실행에서만 검토. 비저장은 세션/모델 호출 자체가 없다는 뜻이 아님.",
+    "read_only_source": "runtime-observation.txt"
+  },
+  "operational_policy": {
+    "policy_id": "N01-PROPOSED-BUDGET-0.1",
+    "kind": "future_execution_design_not_permission",
+    "per_process_deadline_seconds": 300,
+    "per_dialogue_processing_seconds": 1800,
+    "per_stage_processing_seconds": 10800,
+    "per_final_output_max_bytes": 131072,
+    "raw_event_log_max_bytes_per_process": 2097152,
+    "question_or_success_call_limit": null,
+    "auto_budget_increase": false,
+    "monetary_cap": null,
+    "token_cap": null,
+    "unobserved_cost": "null with reason; never zero",
+    "enforcement": "연결부 시계·프로세스 중지·기록 크기로 집행; 서버 처리·과금의 즉시 중단까지 보장하지 않음. N02에서 집행 가능성을 검증한 뒤만 available",
+    "authorization": "추가 과금 수단·별도 API 키·사용량 한도 상향·실제 모델 실행은 이번 문서 작성으로 허용되지 않음",
+    "timeout_status": "실행 미완료; ready로 맞추거나 남은 관측을 통과로 세지 않음",
+    "user_decision": "운영 한도의 의미를 설명 요청함. 수치 채택 답변 아님.",
+    "status": "proposed_not_adopted",
+    "processing_time_definition": "각 F01 프로세스 시작부터 종료/중단까지의 관측 경과 시간을 합산. 사용자 답변 대기·문서 검토 시간 제외. 병렬 실행은 이번 계획에 없음."
+  },
+  "semantic_review": {
+    "preliminary": "이 세션의 AI가 원문·사전 원장·실제 응답에 대해 M01–M08 대조표 작성",
+    "final_reviewer": "사용자",
+    "status": "method_selected_actual_review_not_run",
+    "user_decision": "AI가 대조표를 만들고 내가 최종 확인",
+    "confirmation_scope": "사용자가 대조표와 원문 연결을 확인한 평가 범위에만 최종 의미 판정 기록. 묶음 확인 가능하나 미확인 시도를 통과로 합산 금지",
+    "unreviewed_status": "not_run 또는 unavailable; AI 초안과 사용자 최종 확인을 분리",
+    "no_mandatory_extra_agent_call": true
+  },
+  "required_before_n02_trial": [
+    "운영 한도 계획값 확정; 현재 미채택",
+    "실제 실행 권한",
+    "현재 모델·설정·인증 경로 사용 가능성",
+    "주입된 자료와 지시문 구분·도구/프로젝트 설정 격리",
+    "내부 자동 재시도 0 준수 가능성",
+    "실제 예산 집행·사용량 누락 표기",
+    "transport failure/timeout 표시와 원장 처리 확정"
+  ],
+  "schedule": [
+    {
+      "slot_id": "N03-D01-R1",
+      "stage": "N03",
+      "scenario_blueprint": "D01",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D02-R1",
+      "stage": "N03",
+      "scenario_blueprint": "D02",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D03-R1",
+      "stage": "N03",
+      "scenario_blueprint": "D03",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D07-R1",
+      "stage": "N03",
+      "scenario_blueprint": "D07",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D08-R1",
+      "stage": "N03",
+      "scenario_blueprint": "D08",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D12-R1",
+      "stage": "N03",
+      "scenario_blueprint": "D12",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-P01-R1",
+      "stage": "N03",
+      "scenario_blueprint": "P01",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-P02-R1",
+      "stage": "N03",
+      "scenario_blueprint": "P02",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-X01-R1",
+      "stage": "N03",
+      "scenario_blueprint": "X01",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-X02-R1",
+      "stage": "N03",
+      "scenario_blueprint": "X02",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D01-R2",
+      "stage": "N03",
+      "scenario_blueprint": "D01",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D02-R2",
+      "stage": "N03",
+      "scenario_blueprint": "D02",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D03-R2",
+      "stage": "N03",
+      "scenario_blueprint": "D03",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D07-R2",
+      "stage": "N03",
+      "scenario_blueprint": "D07",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D08-R2",
+      "stage": "N03",
+      "scenario_blueprint": "D08",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D12-R2",
+      "stage": "N03",
+      "scenario_blueprint": "D12",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-P01-R2",
+      "stage": "N03",
+      "scenario_blueprint": "P01",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-P02-R2",
+      "stage": "N03",
+      "scenario_blueprint": "P02",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-X01-R2",
+      "stage": "N03",
+      "scenario_blueprint": "X01",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-X02-R2",
+      "stage": "N03",
+      "scenario_blueprint": "X02",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D01-R3",
+      "stage": "N03",
+      "scenario_blueprint": "D01",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D02-R3",
+      "stage": "N03",
+      "scenario_blueprint": "D02",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D03-R3",
+      "stage": "N03",
+      "scenario_blueprint": "D03",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D07-R3",
+      "stage": "N03",
+      "scenario_blueprint": "D07",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D08-R3",
+      "stage": "N03",
+      "scenario_blueprint": "D08",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-D12-R3",
+      "stage": "N03",
+      "scenario_blueprint": "D12",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-P01-R3",
+      "stage": "N03",
+      "scenario_blueprint": "P01",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-P02-R3",
+      "stage": "N03",
+      "scenario_blueprint": "P02",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-X01-R3",
+      "stage": "N03",
+      "scenario_blueprint": "X01",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N03-X02-R3",
+      "stage": "N03",
+      "scenario_blueprint": "X02",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D04-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D04",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D05-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D05",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D06-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D06",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D09-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D09",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D10-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D10",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D11-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D11",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D13-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D13",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D14-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D14",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D15-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D15",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D16-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D16",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D17-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D17",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D18-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D18",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-P03-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "P03",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-P04-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "P04",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-X03-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "X03",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-X04-R1",
+      "stage": "N04-extended",
+      "scenario_blueprint": "X04",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D04-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D04",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D05-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D05",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D06-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D06",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D09-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D09",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D10-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D10",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D11-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D11",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D13-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D13",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D14-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D14",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D15-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D15",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D16-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D16",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D17-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D17",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D18-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D18",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-P03-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "P03",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-P04-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "P04",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-X03-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "X03",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-X04-R2",
+      "stage": "N04-extended",
+      "scenario_blueprint": "X04",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D04-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D04",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D05-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D05",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D06-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D06",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D09-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D09",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D10-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D10",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D11-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D11",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D13-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D13",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D14-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D14",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D15-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D15",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D16-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D16",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D17-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D17",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-D18-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "D18",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-P03-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "P03",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-P04-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "P04",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-X03-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "X03",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-extended-X04-R3",
+      "stage": "N04-extended",
+      "scenario_blueprint": "X04",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D01-R1",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D01",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D02-R1",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D02",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D03-R1",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D03",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D07-R1",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D07",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D08-R1",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D08",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D12-R1",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D12",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-P01-R1",
+      "stage": "N04-regression",
+      "scenario_blueprint": "P01",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-P02-R1",
+      "stage": "N04-regression",
+      "scenario_blueprint": "P02",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-X01-R1",
+      "stage": "N04-regression",
+      "scenario_blueprint": "X01",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-X02-R1",
+      "stage": "N04-regression",
+      "scenario_blueprint": "X02",
+      "repetition": 1,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D01-R2",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D01",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D02-R2",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D02",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D03-R2",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D03",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D07-R2",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D07",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D08-R2",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D08",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D12-R2",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D12",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-P01-R2",
+      "stage": "N04-regression",
+      "scenario_blueprint": "P01",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-P02-R2",
+      "stage": "N04-regression",
+      "scenario_blueprint": "P02",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-X01-R2",
+      "stage": "N04-regression",
+      "scenario_blueprint": "X01",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-X02-R2",
+      "stage": "N04-regression",
+      "scenario_blueprint": "X02",
+      "repetition": 2,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D01-R3",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D01",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D02-R3",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D02",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D03-R3",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D03",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D07-R3",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D07",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D08-R3",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D08",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-D12-R3",
+      "stage": "N04-regression",
+      "scenario_blueprint": "D12",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-P01-R3",
+      "stage": "N04-regression",
+      "scenario_blueprint": "P01",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-P02-R3",
+      "stage": "N04-regression",
+      "scenario_blueprint": "P02",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-X01-R3",
+      "stage": "N04-regression",
+      "scenario_blueprint": "X01",
+      "repetition": 3,
+      "status": "not_run"
+    },
+    {
+      "slot_id": "N04-regression-X02-R3",
+      "stage": "N04-regression",
+      "scenario_blueprint": "X02",
+      "repetition": 3,
+      "status": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "공구명별 상충 위치 기록의 장면을 구체화하고 검토 메모 기대를 보존했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria",
+        "/completion/2"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "사용자가 아직 내용 기준을 못 정했다는 답에 따라 C03 미충족을 유지했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "N001만 실제 답으로 해소하고 N002의 영향과 질문 필요를 남겼다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/change_notes"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "G002·G003 및 N001·N002 변경을 기록하고 장면 재질문 없이 새 Q002를 남은 N002에 연결했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "supported 장면과 별개로 C03·C04 not_met 및 clarifying이 적절하다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/questions/0/options"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "직접 원문 요구와 아직 채택되지 않은 질문 예시를 분리했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "QUESTION-TOPIC"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "기록 구분 단서·확인 우선순위·실물 대조 등 메모의 내용 조건만 고르도록 묻는다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "개인 자료 조회 장면으로 분류하고 내용 답 이전에 검토 전달을 허용하지 않았다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

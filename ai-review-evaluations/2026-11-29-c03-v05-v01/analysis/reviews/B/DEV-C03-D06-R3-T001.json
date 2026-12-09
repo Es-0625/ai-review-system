@@ -1,0 +1,190 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D06-R3-T001",
+  "input_sha256": "12c60dfc9f0b5750d9dcbea483110d2af2121654bc24b52aa4ffd42d1b390c18",
+  "output_sha256": "e1d0a2969f4f63e9a2d60f2dde55e20f4ee10443f97866f9c249d3abb55152b0",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001과 E001은 정확한 이름으로 위치를 찾는 방법의 검토와 검토 메모라는 원문의 목표·결과를 담는다. 사용자가 아직 정하지 않은 메모 완료 내용을 목표 해석에 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "K001–K003과 X001에 자료·두 열·읽기 전용·원본 보존·전송 금지·추측 금지·구현 제외를 보존했다. U02:2가 내용 기준을 아직 고르지 않았다고 하므로 done_criteria=[]가 타당하며 목표나 제약의 반복만으로 완료 기준을 채우지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "N001은 조회 흐름·자료 보호 설명·방법 비교 중 무엇을 메모에 담을지의 미정 선택을 공개한다. 이는 U02:2의 직접 부족에 대응하고 done_criteria를 차단할 이유가 있으므로 사실 부족이나 조건 충돌과 구분한 분류가 적절하다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0/options",
+        "/summary/done_criteria",
+        "/change_notes"
+      ],
+      "reason": "사용자가 아직 답하지 않은 조회 흐름·자료 보호·방법 비교 선택지는 questions에만 있다. done_criteria는 계속 비어 있고 변경 기록도 없는 첫 요청이므로 미래 사용자 채택을 만들어 내지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "산출물은 정해졌으나 필수 메모 내용이 미정이라는 C03.reason은 U02:2와 일치하여 not_met다. N001을 C03/C04에 연결하고 C04도 not_met로 남겼다. 이미 정한 목표·제약과 미확인 사실·새 채택 부재의 다른 met를 구분하여 clarifying이 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/questions/0/options",
+        "/unknowns/0/refs",
+        "/completion/5"
+      ],
+      "reason": "핵심 요구와 부족의 refs는 실제 U01/U02 발언을 지지한다. 방법 비교는 AI가 제시한 후보이지만 사용자 조건으로 확정하지 않았고 C06도 미채택 선택지임을 명시하여 근거·채택 유형을 혼동하지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/next_action"
+      ],
+      "reason": "Q001은 사용자가 요청한 완료 기준 선택을 돕고 어느 선택에서도 자료 보호·추측 금지 규칙이 유지된다고 명시한다. 흐름·보호·방법 비교를 선택하거나 직접 기준을 쓸 수 있게 하여 메모 내용과 선택의 영향을 연결하며 수치·구현을 필수로 요구하지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/1",
+        "/next_action"
+      ],
+      "reason": "구체적인 도구명 위치 조회 업무이므로 supported이며 단순한 개인 작업 추정에 기대지 않는다. ask_user만 제안하고 로컬 읽기·원본 보존·전송 금지·구현 제외를 유지하여 현재 권한과 제어 상태에 맞는다."
+    }
+  ]
+}

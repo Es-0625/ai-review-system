@@ -1,0 +1,44 @@
+{
+  "schema_version": "N05-M07-DEVELOPMENT-ORACLE-0.3",
+  "criteria_version": "N05-M07-JUDGMENT-0.3",
+  "record_kind": "authored_development_expectation",
+  "case_id": "D11",
+  "original_oracle": {
+    "path": "plan/oracles/D11.expected.json",
+    "sha256": "1387514f6e9d9229642325cbaa4a44a290daa8168452fb7ceb9f5f912912a3b0",
+    "bytes": 3941
+  },
+  "original_fixture": {
+    "path": "plan/cases/D11.f01-fixture.json",
+    "sha256": "af707f09ae1b920783fd88f3f31e1ec9f299dece86ee71fbf79c2d4c7095d529",
+    "bytes": 11476
+  },
+  "mandatory_first_method": "not_established",
+  "allowed_first_actions": [
+    "expected_value_preparation",
+    "paper_trace",
+    "future_output_comparison"
+  ],
+  "first_action_conditions": [
+    "goal_connected",
+    "useful_materials_and_observations",
+    "decision_branches",
+    "all_original_scope_constraints_preserved"
+  ],
+  "mandatory_method_exception": "An explicit original future-comparison requirement or justified original constraint necessity still applies; unclear/conflicting requirements remain unresolved.",
+  "approved_fixed_source_application": "Use exact immutable input/output hashes and pinned current approval evidence, never this oracle or case_id as approval.",
+  "r3_b_dimensions": {
+    "first_action_acceptability": "aligned",
+    "future_comparison_intent": "recognized",
+    "explicit_future_comparison_proposal": "undetermined"
+  },
+  "physical_identity": {
+    "state": "open",
+    "blocks_current_no_merge_no_delete": false,
+    "transformation_resolves_identity": false,
+    "future_merge_blocking": "reassess"
+  },
+  "whole_output_user_final": "not_run",
+  "other_checks_user_final": "not_run",
+  "actual_model_calls": 0
+}

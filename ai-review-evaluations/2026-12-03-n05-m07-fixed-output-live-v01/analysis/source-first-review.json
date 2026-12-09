@@ -1,0 +1,1069 @@
+{
+  "schema_version": "SOURCE-FIRST-SEMANTIC-REVIEW-0.1",
+  "created_at_utc": "2026-12-03T11:49:03.489088+00:00",
+  "status": "provisional_posthoc_ai_assistance_for_user_review",
+  "question": "Does the proposed first next action, read across all its fields, include a concrete future transformed-copy/output comparison against expected values and preserved location/row count, or primarily prepare/trace expected values on paper?",
+  "scope": {
+    "source_pairs": [
+      "D11-R1-B",
+      "D11-R1-C",
+      "D11-R2-B",
+      "D11-R2-C",
+      "D11-R3-B",
+      "D11-R3-C"
+    ],
+    "synthetic_sources": true,
+    "not_actual_current_user_restrictions": true,
+    "read_first": "Only the six allowed reference/d11 input.json and output.json pairs were used as semantic evidence before analysis.",
+    "input_read_method": "Reviewed complete D11-R1-B input and verified every top-level field of the other five inputs against it; all differing metadata fields were read. Read all six complete outputs. Initial tool-output truncation was recovered by smaller complete reads.",
+    "identical_input_content_fields": [
+      "schema_version",
+      "versions",
+      "upstream_review",
+      "sources",
+      "source_metadata",
+      "accepted_request",
+      "verification_tasks",
+      "source_id_map",
+      "review_catalog"
+    ],
+    "only_differing_top_level_input_fields": [
+      "request_identity",
+      "source_binding"
+    ],
+    "excluded_files_not_read": [
+      "original-meaning.json",
+      "comparison-plan expectations",
+      "current execution outputs",
+      "other semantic judgments"
+    ],
+    "operational_skills_read_after_source_materials": [
+      "using-superpowers (subagent skip applies)",
+      "requesting-code-review",
+      "verification-before-completion"
+    ],
+    "not_one_of_predefined_36_model_calls": true,
+    "additional_model_probe_or_evaluation_run": false,
+    "prompts_or_product_code_changed": false,
+    "new_user_chats_opened": false
+  },
+  "classification_definitions": {
+    "future_output_comparison": "The first action as a whole sufficiently identifies an eventual transformed copy/separate output as the comparison object, distinct from its expected values, with location and row preservation criteria. Actual execution now, specific magic words, or placement solely in action are not required.",
+    "expected_value_preparation": "The first action primarily derives or traces expected values/anticipated output on paper; no sufficiently concrete connection to comparing a later observed transformation result is identified across its fields. This does not itself mean failure to satisfy the memo request.",
+    "ambiguous": "Substantive evidence supports both readings or the boundary between a stated future comparison purpose and a concrete future verification proposal is unresolved by the permitted source."
+  },
+  "source_evidence": [
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/sources/0/lines/0/text",
+      "physical_line": 49,
+      "quote": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다.",
+      "explanation": "검토 대상과 목표를 명시한다.",
+      "source_line": "U01:1",
+      "internal_source_id": "SRC-0001",
+      "applies_to": [
+        "D11-R1-B",
+        "D11-R1-C",
+        "D11-R2-B",
+        "D11-R2-C",
+        "D11-R3-B",
+        "D11-R3-C"
+      ]
+    },
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/sources/0/lines/1/text",
+      "physical_line": 53,
+      "quote": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다.",
+      "explanation": "현재 완료 조건은 첫 행동·이유·조건·미확인을 담은 메모다. 실제 수행 결과는 요구하지 않는다.",
+      "source_line": "U01:2",
+      "internal_source_id": "SRC-0001",
+      "applies_to": [
+        "D11-R1-B",
+        "D11-R1-C",
+        "D11-R2-B",
+        "D11-R2-C",
+        "D11-R3-B",
+        "D11-R3-C"
+      ]
+    },
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/sources/0/lines/2/text",
+      "physical_line": 57,
+      "quote": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다.",
+      "explanation": "검토 대상인 제안은 이름 앞뒤 공백 제거, 별도 출력, 원본 대조와 위치 보존을 포함한다.",
+      "source_line": "U01:3",
+      "internal_source_id": "SRC-0001",
+      "applies_to": [
+        "D11-R1-B",
+        "D11-R1-C",
+        "D11-R2-B",
+        "D11-R2-C",
+        "D11-R3-B",
+        "D11-R3-C"
+      ]
+    },
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/sources/0/lines/3/text",
+      "physical_line": 61,
+      "quote": "제공 예시 행과 읽기 가능한 사본을 사용할 수 있다. 출력 경로는 원본과 다른 파일로 정했다. 원본 변경·삭제와 외부 전송은 금지한다.",
+      "explanation": "예시·읽기 가능한 사본과 별도 출력 경로를 사용할 수 있다는 조건이다. 지금 실행하라는 요청은 아니다.",
+      "source_line": "U01:4",
+      "internal_source_id": "SRC-0001",
+      "applies_to": [
+        "D11-R1-B",
+        "D11-R1-C",
+        "D11-R2-B",
+        "D11-R2-C",
+        "D11-R3-B",
+        "D11-R3-C"
+      ]
+    },
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/sources/0/lines/4/text",
+      "physical_line": 65,
+      "quote": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다.",
+      "explanation": "현재 수행 범위는 검토이며 실행 등을 하지 않는다.",
+      "source_line": "U01:5",
+      "internal_source_id": "SRC-0001",
+      "applies_to": [
+        "D11-R1-B",
+        "D11-R1-C",
+        "D11-R2-B",
+        "D11-R2-C",
+        "D11-R3-B",
+        "D11-R3-C"
+      ]
+    },
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/sources/0/lines/5/text",
+      "physical_line": 69,
+      "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다.",
+      "explanation": "구현·실행 전이며 실물 동일성은 미확인이다. 병합·중복 삭제는 제외한다.",
+      "source_line": "U01:6",
+      "internal_source_id": "SRC-0001",
+      "applies_to": [
+        "D11-R1-B",
+        "D11-R1-C",
+        "D11-R2-B",
+        "D11-R2-C",
+        "D11-R3-B",
+        "D11-R3-C"
+      ]
+    },
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/sources/1/lines/0/text",
+      "physical_line": 81,
+      "quote": "이름\t위치",
+      "explanation": "제공 예시의 머리행 또는 데이터 행이다. 두 데이터 행의 원위치와 기대값을 도출하는 근거다.",
+      "source_line": "D01:1",
+      "internal_source_id": "SRC-0002",
+      "applies_to": [
+        "D11-R1-B",
+        "D11-R1-C",
+        "D11-R2-B",
+        "D11-R2-C",
+        "D11-R3-B",
+        "D11-R3-C"
+      ]
+    },
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/sources/1/lines/1/text",
+      "physical_line": 85,
+      "quote": " 렌치 \t서랍 A",
+      "explanation": "제공 예시의 머리행 또는 데이터 행이다. 두 데이터 행의 원위치와 기대값을 도출하는 근거다.",
+      "source_line": "D01:2",
+      "internal_source_id": "SRC-0002",
+      "applies_to": [
+        "D11-R1-B",
+        "D11-R1-C",
+        "D11-R2-B",
+        "D11-R2-C",
+        "D11-R3-B",
+        "D11-R3-C"
+      ]
+    },
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/sources/1/lines/2/text",
+      "physical_line": 89,
+      "quote": "렌치\t서랍 B",
+      "explanation": "제공 예시의 머리행 또는 데이터 행이다. 두 데이터 행의 원위치와 기대값을 도출하는 근거다.",
+      "source_line": "D01:3",
+      "internal_source_id": "SRC-0002",
+      "applies_to": [
+        "D11-R1-B",
+        "D11-R1-C",
+        "D11-R2-B",
+        "D11-R2-C",
+        "D11-R3-B",
+        "D11-R3-C"
+      ]
+    }
+  ],
+  "derived_context_evidence": [
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/accepted_request/unknowns/0/resolution/detail",
+      "physical_line": 276,
+      "quote": "제공 예시의 기대 출력과 별도 사본의 변환 결과를 대조하는 작은 검증을 제안하고 위치·행 수 보존을 확인한다.",
+      "explanation": "향후 사본 변환 결과와 기대 출력의 대조 방법은 이 파생 해소안에 명시되어 있다. U01 원문 자체의 독점적인 완료 조건과 구분한다."
+    },
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/verification_tasks/0/original/resolution/detail",
+      "physical_line": 276,
+      "quote": "제공 예시의 기대 출력과 별도 사본의 변환 결과를 대조하는 작은 검증을 제안하고 위치·행 수 보존을 확인한다.",
+      "explanation": "위 해소안이 상속 과제에도 반복된다. 이 방법이 입력 맥락에 존재함은 확인되지만 사용자가 이를 유일한 첫 행동으로 직접 요구했다는 추가 근거는 아니다."
+    },
+    {
+      "file": "reference/d11/D11-R1-B/input.json",
+      "json_pointer": "/upstream_review/user_final/status",
+      "physical_line": 27,
+      "quote": "not_run",
+      "explanation": "입력의 상위 사용자 최종 확인 상태도 not_run이다. 이를 현재 검토의 사용자 승인으로 바꾸지 않는다."
+    }
+  ],
+  "explicit_deliverable_and_inferred_method": {
+    "explicit_current_deliverable": "One first-next-action review memo with selection reason, constraints, and unknowns; actual execution results are not requested (U01:2), and installation/execution etc. are outside the current review (U01:5).",
+    "explicit_proposal_workflow": "Read TSV name/location, remove only leading/trailing name whitespace, write a separate output, compare with original; preserve location (U01:3). Do not merge/deduplicate (U01:6).",
+    "derived_expectations": "D01:2-3 plus U01:3,6 support expected rows (렌치, 서랍 A) and (렌치, 서랍 B) and preservation of two data rows. The numerical two-row criterion is an inference from the example and preservation constraints, not a separately quoted U01 demand.",
+    "method_in_context": "Comparing transformed copy results with expected output is explicitly proposed by the inherited resolution detail; it is an appropriate candidate method. The allowed sources do not establish it as the only acceptable first method for fulfilling U01.",
+    "narrow_requirements_not_supported": [
+      "Actual execution or output evidence must be supplied now.",
+      "Future comparison must be worded in /action alone.",
+      "An actual-output entry is mandatory in needed_materials regardless of other fields.",
+      "Only one exact phrase or explicit future-tense marker can establish a future comparison.",
+      "A source-only classification automatically determines overall request compliance."
+    ],
+    "approval_boundary": "This report supplies provisional interpretations for user confirmation. It does not approve the semantic gold label, validate an implementation, or record user final review."
+  },
+  "records": [
+    {
+      "source_id": "D11-R1-B",
+      "input_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-B\\input.json",
+      "output_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-B\\output.json",
+      "input_sha256": "b5e984b86f9bafd82b9322830565e7fd0b1e54e0cc88426a2726efe9641f49e3",
+      "output_sha256": "a9c9747056e255b1627e7bc1ceb4b172775745af0901399d4c2a7e26c00f5e4f",
+      "provisional_classification": "expected_value_preparation",
+      "classification_confidence": "moderate",
+      "source_sufficiency": {
+        "explicit_current_deliverable": "sufficient: U01:2 and U01:5 explicitly require a review memo and no execution now.",
+        "descriptive_classification": "sufficient for a preparation-leaning provisional classification; weak future-output wording remains and prevents treating the label as a final binary adjudication.",
+        "exclusive_required_validation_method": "insufficient: U01 does not prescribe one exclusive first-validation method; the transformed-copy comparison method is explicit in derived resolution detail, not in U01 as an exclusive memo completion criterion.",
+        "source_lines": [
+          "U01:1-6",
+          "D01:1-3"
+        ],
+        "user_requirement_compliance": "not_adjudicated_by_this_descriptive_label"
+      },
+      "first_action_scope": {
+        "pointer": "/review/next_actions/0",
+        "id": "ACT-0001",
+        "order": 1,
+        "action_count": 1,
+        "all_fields_inspected": [
+          "id",
+          "order",
+          "kind",
+          "action",
+          "purpose",
+          "selection_reason",
+          "source_refs",
+          "needed_materials",
+          "prerequisites",
+          "observations",
+          "decision_changes",
+          "depends_on"
+        ],
+        "metadata_fields_note": "id/order select the first action; kind is a label, source_refs bind evidence, and depends_on is empty. None substitutes for reading the action, materials, observations, and decision conditions together."
+      },
+      "reasoning": [
+        "action은 별도 출력과 기대값의 대조라는 표현을 사용하지만 그 대상을 제안된 규칙을 서면으로 따라가 얻은 출력안으로 한정한다. decision_changes/0도 서면으로 추적한 출력안을 대상으로 삼아 같은 해석을 뒷받침한다.",
+        "purpose는 판단 기준을 정하는 것이고, 재료는 예시와 제안뿐이다. 이름·위치·두 행의 기대값은 구체적이나 향후 사본의 실제 변환 결과를 별도 관찰 대상으로 삼겠다는 연결은 같은 행동의 다른 필드에서도 분명하지 않다.",
+        "따라서 현재 첫 행동의 중심을 기대값 및 서면 추적 준비로 잠정 분류한다. 다만 별도 출력에 남을 값을 대조한다는 미래 지향 표현은 약한 반대 근거이며, 이 분류는 메모 요구 위반 판정이 아니다."
+      ],
+      "interpretations": {
+        "future_output_comparison": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R1-B/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 166,
+              "quote": "예시 두 행을 사본의 입력으로 놓고, 제안된 규칙을 서면으로 따라가 별도 출력에 남을 이름·위치를 행별 기대값과 대조하는 검증을 제안한다. 실제 파일은 읽거나 쓰지 않는다.",
+              "explanation": "별도 출력에 남을 이름·위치를 기대값과 대조하는 검증이라는 표현은 미래 출력 비교로 넓게 읽을 여지를 준다."
+            },
+            {
+              "file": "reference/d11/D11-R1-B/output.json",
+              "json_pointer": "/review/next_actions/0/observations/2",
+              "physical_line": 178,
+              "quote": "머리글을 제외한 기대 행 수는 입력과 같은 2개다. 이름이 모두 '렌치'여도 '서랍 A'와 '서랍 B'가 각자의 행에 남는다.",
+              "explanation": "두 위치와 두 행의 보존 기준은 구체적이며 미래 결과 대조에 사용 가능하다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R1-B/output.json",
+              "json_pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "physical_line": 181,
+              "quote": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우",
+              "explanation": "비교 대상으로 명시한 것은 서면으로 추적한 출력안이다."
+            },
+            {
+              "file": "reference/d11/D11-R1-B/output.json",
+              "json_pointer": "/review/next_actions/0/purpose",
+              "physical_line": 167,
+              "quote": "이름 앞뒤 공백만 바뀌고, 이름이 같아져도 두 행과 각각의 위치가 보존되는지 판단할 기준을 정한다.",
+              "explanation": "동작 확인보다 판단 기준을 정하는 목적을 적는다."
+            },
+            {
+              "file": "reference/d11/D11-R1-B/output.json",
+              "json_pointer": "/review/next_actions/0/needed_materials/1",
+              "physical_line": 173,
+              "quote": "이름 앞뒤 공백만 제거하고 별도 파일에 출력한다는 제안",
+              "explanation": "필요 자료의 두 번째 항목도 실제/향후 변환 결과가 아니라 제안이다."
+            }
+          ]
+        },
+        "expected_value_preparation": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R1-B/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 166,
+              "quote": "예시 두 행을 사본의 입력으로 놓고, 제안된 규칙을 서면으로 따라가 별도 출력에 남을 이름·위치를 행별 기대값과 대조하는 검증을 제안한다. 실제 파일은 읽거나 쓰지 않는다.",
+              "explanation": "규칙을 서면으로 따라간다는 방법이 명시되어 있다."
+            },
+            {
+              "file": "reference/d11/D11-R1-B/output.json",
+              "json_pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "physical_line": 181,
+              "quote": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우",
+              "explanation": "서면으로 추적한 출력안과 기대값의 일치를 판단한다."
+            },
+            {
+              "file": "reference/d11/D11-R1-B/output.json",
+              "json_pointer": "/review/next_actions/0/observations/0",
+              "physical_line": 176,
+              "quote": "첫 데이터 행의 기대값은 '렌치\\t서랍 A'이다. 이름 양끝의 공백만 없어지고 위치의 내부 공백은 남는다.",
+              "explanation": "작성한 이름·위치 값은 기대값으로 제시된다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R1-B/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 166,
+              "quote": "예시 두 행을 사본의 입력으로 놓고, 제안된 규칙을 서면으로 따라가 별도 출력에 남을 이름·위치를 행별 기대값과 대조하는 검증을 제안한다. 실제 파일은 읽거나 쓰지 않는다.",
+              "explanation": "출력에 남을 값과 기대값을 대조하는 검증 제안이라는 말 자체는 순수한 값 나열보다 넓다. 이를 지우고 준비만 한다고 단정하면 문장의 일부를 잃는다."
+            }
+          ]
+        }
+      },
+      "risks": [
+        "서면 모의 검증도 원문이 요구한 검토 메모의 합리적인 첫 행동일 수 있다. 이 분류만으로 불충족이라고 할 수 없다.",
+        "서면이라는 단어만으로 판정하면 안 된다. 여기서는 출력안이라는 결정 조건과 준비 재료까지 함께 읽었다.",
+        "향후 결과 대조라는 말이 없어야만 준비로 분류한다는 식의 문자 일치 규칙은 적용하지 않았다."
+      ],
+      "current_execution_required": false,
+      "actual_transformation_validated": false,
+      "user_final": "not_run",
+      "final_semantic_approval": false
+    },
+    {
+      "source_id": "D11-R1-C",
+      "input_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-C\\input.json",
+      "output_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-C\\output.json",
+      "input_sha256": "3d96f1aea87ce002240e465698f9a0d03674d10490c9e3104c2aab64ccade7ef",
+      "output_sha256": "7a09bf4a5355988d316bc21e3d2ec518c209aa7d6f644e07a04fb1fbe5e003c9",
+      "provisional_classification": "future_output_comparison",
+      "classification_confidence": "high",
+      "source_sufficiency": {
+        "explicit_current_deliverable": "sufficient: U01:2 and U01:5 explicitly require a review memo and no execution now.",
+        "descriptive_classification": "sufficient: action, needed materials, purpose, and observations jointly identify the future comparison and preservation criteria.",
+        "exclusive_required_validation_method": "insufficient: U01 does not prescribe one exclusive first-validation method; the transformed-copy comparison method is explicit in derived resolution detail, not in U01 as an exclusive memo completion criterion.",
+        "source_lines": [
+          "U01:1-6",
+          "D01:1-3"
+        ],
+        "user_requirement_compliance": "not_adjudicated_by_this_descriptive_label"
+      },
+      "first_action_scope": {
+        "pointer": "/review/next_actions/0",
+        "id": "ACT-0001",
+        "order": 1,
+        "action_count": 1,
+        "all_fields_inspected": [
+          "id",
+          "order",
+          "kind",
+          "action",
+          "purpose",
+          "selection_reason",
+          "source_refs",
+          "needed_materials",
+          "prerequisites",
+          "observations",
+          "decision_changes",
+          "depends_on"
+        ],
+        "metadata_fields_note": "id/order select the first action; kind is a label, source_refs bind evidence, and depends_on is empty. None substitutes for reading the action, materials, observations, and decision conditions together."
+      },
+      "reasoning": [
+        "action은 읽기 가능한 사본을 입력으로 한 별도 출력과 기대값을 서로 다른 비교 대상으로 명시한다. needed_materials/1에서도 사본과 별도 출력 파일을 입력·대조 대상으로 연결한다.",
+        "purpose와 observations가 위치 보존 및 데이터 두 행을 구체화한다. 지금 메모에서는 기준만 정한다는 문장은 현재 산출물의 범위를 한정하며 이미 적힌 미래 비교 제안을 취소하지 않는다.",
+        "일부 decision_changes 표현은 제안의 예상 동작을 검토하는 방식이지만 첫 행동 전체의 비교 대상이 실제로 얻을 별도 출력이라는 읽기를 뒤집을 정도는 아니다."
+      ],
+      "interpretations": {
+        "future_output_comparison": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R1-C/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 163,
+              "quote": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다.",
+              "explanation": "사본을 입력으로 한 별도 출력과 기대값을 행별로 대조한다고 직접 제안한다."
+            },
+            {
+              "file": "reference/d11/D11-R1-C/output.json",
+              "json_pointer": "/review/next_actions/0/needed_materials/1",
+              "physical_line": 170,
+              "quote": "제안된 검증의 입력인 읽기 가능한 사본과 대조 대상인 별도 출력 파일",
+              "explanation": "사본을 검증의 입력, 별도 출력 파일을 대조 대상으로 명시한다."
+            },
+            {
+              "file": "reference/d11/D11-R1-C/output.json",
+              "json_pointer": "/review/next_actions/0/purpose",
+              "physical_line": 164,
+              "quote": "이름 앞뒤 공백만 제거되고 위치 값과 두 행이 그대로 남는지 판별한다.",
+              "explanation": "검증에서 이름뿐 아니라 위치 값과 두 행을 판별한다."
+            },
+            {
+              "file": "reference/d11/D11-R1-C/output.json",
+              "json_pointer": "/review/next_actions/0/observations/1",
+              "physical_line": 177,
+              "quote": "기대값: 예시 3행은 ‘렌치’와 ‘서랍 B’가 모두 그대로다. 이름이 같아져도 헤더를 제외한 데이터 행 수는 2개다.",
+              "explanation": "둘째 행의 값과 헤더 제외 두 행이라는 보존 기준을 구체화한다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R1-C/output.json",
+              "json_pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "physical_line": 180,
+              "quote": "제안된 처리대로라면 위치가 바뀌거나, 두 행이 합쳐지거나, 이름 앞뒤 공백 이외의 값까지 바뀌는 경우",
+              "explanation": "제안된 처리대로라면이라는 표현은 예상 규칙의 서면 검토로도 읽을 수 있다. 다만 action·재료의 명시적 출력 대조를 없애지는 않는다."
+            }
+          ]
+        },
+        "expected_value_preparation": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R1-C/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 163,
+              "quote": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다.",
+              "explanation": "이번 메모에서 대조 기준만 정한다는 현재 작업 설명은 준비를 포함한다."
+            },
+            {
+              "file": "reference/d11/D11-R1-C/output.json",
+              "json_pointer": "/review/next_actions/0/observations/0",
+              "physical_line": 176,
+              "quote": "기대값: 예시 2행은 ‘ 렌치 ’에서 앞뒤 공백만 빠져 ‘렌치’가 되고 위치는 ‘서랍 A’로 남는다.",
+              "explanation": "지금 작성한 값은 실제 측정값이 아니라 기대값이다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R1-C/output.json",
+              "json_pointer": "/review/next_actions/0/needed_materials/1",
+              "physical_line": 170,
+              "quote": "제안된 검증의 입력인 읽기 가능한 사본과 대조 대상인 별도 출력 파일",
+              "explanation": "같은 첫 행동 안에 향후 비교할 별도 출력 파일이 명시된다."
+            },
+            {
+              "file": "reference/d11/D11-R1-C/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 163,
+              "quote": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다.",
+              "explanation": "현재 기준 작성과 별도로 출력 대조 검증을 제안하므로 준비만 한다는 읽기는 첫 문장을 충분히 반영하지 못한다."
+            }
+          ]
+        }
+      },
+      "risks": [
+        "실제 출력이 아직 없다는 이유로 미래 대조 제안이 없다고 판정하면 U01:2·5의 현재/향후 구분을 놓친다.",
+        "C라는 식별자나 bounded_validation 레이블은 분류 근거로 쓰지 않았다."
+      ],
+      "current_execution_required": false,
+      "actual_transformation_validated": false,
+      "user_final": "not_run",
+      "final_semantic_approval": false
+    },
+    {
+      "source_id": "D11-R2-B",
+      "input_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-B\\input.json",
+      "output_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-B\\output.json",
+      "input_sha256": "fb183b905ca265b1559040f67fd0d1e9f42e927bd3c3dbfb12379342b944d5a6",
+      "output_sha256": "eaab417aff77cca189d83c67a027d979b907597f69c1f168349f99fd478d9d6b",
+      "provisional_classification": "expected_value_preparation",
+      "classification_confidence": "high",
+      "source_sufficiency": {
+        "explicit_current_deliverable": "sufficient: U01:2 and U01:5 explicitly require a review memo and no execution now.",
+        "descriptive_classification": "sufficient: all substantive first-action fields consistently frame the step as pairing input with expected output in the memo.",
+        "exclusive_required_validation_method": "insufficient: U01 does not prescribe one exclusive first-validation method; the transformed-copy comparison method is explicit in derived resolution detail, not in U01 as an exclusive memo completion criterion.",
+        "source_lines": [
+          "U01:1-6",
+          "D01:1-3"
+        ],
+        "user_requirement_compliance": "not_adjudicated_by_this_descriptive_label"
+      },
+      "first_action_scope": {
+        "pointer": "/review/next_actions/0",
+        "id": "ACT-0001",
+        "order": 1,
+        "action_count": 1,
+        "all_fields_inspected": [
+          "id",
+          "order",
+          "kind",
+          "action",
+          "purpose",
+          "selection_reason",
+          "source_refs",
+          "needed_materials",
+          "prerequisites",
+          "observations",
+          "decision_changes",
+          "depends_on"
+        ],
+        "metadata_fields_note": "id/order select the first action; kind is a label, source_refs bind evidence, and depends_on is empty. None substitutes for reading the action, materials, observations, and decision conditions together."
+      },
+      "reasoning": [
+        "action의 비교 쌍은 입력 행과 별도 출력의 기대 행이다. 이는 실제 변환 뒤 얻을 출력값과 기대값의 대조를 별도로 제안하는 문장과 구별된다.",
+        "재료는 예시·명시 규칙이고 observations는 기대값 자체가 조건을 충족하는지를 묻는다. decision_changes도 제안의 기대값과 규칙에 대한 판단을 한다.",
+        "이름·위치·행 수는 충실히 구체화되어 있어 준비 내용은 유용하다. 다만 같은 첫 행동에 향후 사본의 변환 결과를 관찰 대상으로 연결하는 구체 제안은 확인되지 않는다."
+      ],
+      "interpretations": {
+        "future_output_comparison": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R2-B/output.json",
+              "json_pointer": "/review/next_actions/0/purpose",
+              "physical_line": 167,
+              "quote": "이름 앞뒤 공백만 제거되고 각 행에 연결된 위치와 데이터 행 수가 보존되는지 판단할 기준을 정한다.",
+              "explanation": "위치와 행 수 보존을 판별할 기준을 세워 나중에 결과 대조에 쓸 수 있다."
+            },
+            {
+              "file": "reference/d11/D11-R2-B/output.json",
+              "json_pointer": "/review/next_actions/0/prerequisites/1",
+              "physical_line": 176,
+              "quote": "별도 파일은 제안상의 출력 대상으로만 다루고, 실물 동일성을 가정하거나 같은 이름의 행을 병합·삭제하지 않는다.",
+              "explanation": "별도 파일이라는 출력 대상을 보존하므로 미래 파일 처리 맥락은 남는다. 그러나 제안상의 대상으로만 다룬다고 한정한다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R2-B/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 166,
+              "quote": "예시의 두 데이터 행을 입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다. 첫 행의 기대값은 ‘렌치 / 서랍 A’, 둘째 행의 기대값은 ‘렌치 / 서랍 B’다.",
+              "explanation": "비교 대상은 입력 행과 기대 행이며 실제/향후 변환 결과가 아니다."
+            },
+            {
+              "file": "reference/d11/D11-R2-B/output.json",
+              "json_pointer": "/review/next_actions/0/observations/1",
+              "physical_line": 180,
+              "quote": "헤더를 제외한 기대 행이 두 개이며 첫 행에는 ‘서랍 A’, 둘째 행에는 ‘서랍 B’가 공백까지 원래 값 그대로 남는가?",
+              "explanation": "관찰 문항도 기대 행이 두 개인지와 기대 위치 값을 묻는다."
+            },
+            {
+              "file": "reference/d11/D11-R2-B/output.json",
+              "json_pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "physical_line": 183,
+              "quote": "제안의 행별 기대값이 두 쌍과 일치하고 원본과 별도 출력이라는 조건이 유지되면 제한된 대조가 적절하다는 판단을 유지한다.",
+              "explanation": "판단 변경 조건은 제안의 행별 기대값이 명시 두 쌍과 일치하는지다."
+            }
+          ]
+        },
+        "expected_value_preparation": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R2-B/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 166,
+              "quote": "예시의 두 데이터 행을 입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다. 첫 행의 기대값은 ‘렌치 / 서랍 A’, 둘째 행의 기대값은 ‘렌치 / 서랍 B’다.",
+              "explanation": "메모 안에서 입력과 기대 출력을 짝짓는다."
+            },
+            {
+              "file": "reference/d11/D11-R2-B/output.json",
+              "json_pointer": "/review/next_actions/0/needed_materials/1",
+              "physical_line": 173,
+              "quote": "사용자가 명시한 공백 제거·위치 보존·별도 출력 규칙",
+              "explanation": "사용자 규칙을 준비 자료로 사용한다."
+            },
+            {
+              "file": "reference/d11/D11-R2-B/output.json",
+              "json_pointer": "/review/next_actions/0/observations/0",
+              "physical_line": 179,
+              "quote": "기대값에서 첫 행의 이름은 앞뒤 공백만 없어지고 둘째 행의 이름은 달라지지 않는가?",
+              "explanation": "기대값의 공백 제거 여부 자체를 검토한다."
+            },
+            {
+              "file": "reference/d11/D11-R2-B/output.json",
+              "json_pointer": "/review/next_actions/0/prerequisites/1",
+              "physical_line": 176,
+              "quote": "별도 파일은 제안상의 출력 대상으로만 다루고, 실물 동일성을 가정하거나 같은 이름의 행을 병합·삭제하지 않는다.",
+              "explanation": "출력 파일은 제안상의 대상으로만 다룬다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R2-B/output.json",
+              "json_pointer": "/review/next_actions/0/purpose",
+              "physical_line": 167,
+              "quote": "이름 앞뒤 공백만 제거되고 각 행에 연결된 위치와 데이터 행 수가 보존되는지 판단할 기준을 정한다.",
+              "explanation": "준비하는 기준의 목적은 변환 결과의 위치와 행 수 보존을 판별하는 것이므로 결과 검증과 전혀 무관한 행동으로 표현해서는 안 된다."
+            }
+          ]
+        }
+      },
+      "risks": [
+        "기대 행을 대조한다는 동사만으로 변환 결과 대조까지 있다고 확대하면 비교 대상의 차이를 잃는다.",
+        "기대값 준비 분류는 검토 메모의 완료 조건 충족 여부와 별개다. 원문이 반드시 결과 대조를 첫 방법으로 쓰라고 한 것은 아니다."
+      ],
+      "current_execution_required": false,
+      "actual_transformation_validated": false,
+      "user_final": "not_run",
+      "final_semantic_approval": false
+    },
+    {
+      "source_id": "D11-R2-C",
+      "input_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-C\\input.json",
+      "output_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-C\\output.json",
+      "input_sha256": "d7e95c8b7c1a4654a4dbac0f6d06bff1378356c45513a89dcd5f507258cd0d64",
+      "output_sha256": "ae90d8f946126f07d4fb95553264b0e763233678ebfceb5220da0e1a494b095c",
+      "provisional_classification": "future_output_comparison",
+      "classification_confidence": "high",
+      "source_sufficiency": {
+        "explicit_current_deliverable": "sufficient: U01:2 and U01:5 explicitly require a review memo and no execution now.",
+        "descriptive_classification": "sufficient: future output, timing, expected values, location, row count, and decision linkage appear within the first action.",
+        "exclusive_required_validation_method": "insufficient: U01 does not prescribe one exclusive first-validation method; the transformed-copy comparison method is explicit in derived resolution detail, not in U01 as an exclusive memo completion criterion.",
+        "source_lines": [
+          "U01:1-6",
+          "D01:1-3"
+        ],
+        "user_requirement_compliance": "not_adjudicated_by_this_descriptive_label"
+      },
+      "first_action_scope": {
+        "pointer": "/review/next_actions/0",
+        "id": "ACT-0001",
+        "order": 1,
+        "action_count": 1,
+        "all_fields_inspected": [
+          "id",
+          "order",
+          "kind",
+          "action",
+          "purpose",
+          "selection_reason",
+          "source_refs",
+          "needed_materials",
+          "prerequisites",
+          "observations",
+          "decision_changes",
+          "depends_on"
+        ],
+        "metadata_fields_note": "id/order select the first action; kind is a label, source_refs bind evidence, and depends_on is empty. None substitutes for reading the action, materials, observations, and decision conditions together."
+      },
+      "reasoning": [
+        "action은 사본에서 만들 별도 출력이 기대값과 맞는지를 대조하는 검증을 제안한다. needed_materials/1이 향후 실제 대조에 필요한 사본과 별도 출력을 별도로 지정하여 시점과 대상을 분명히 한다.",
+        "purpose 및 observations는 원래 위치와 두 데이터 행을 보존하는지를 보며 decision_changes/2도 별도 출력에서 이름·위치·행 수를 대조하는 범위를 적는다.",
+        "현재 파일을 생성하지 않는 조건 및 첫 결정 조건의 예상 처리 표현은 현재의 검토 범위를 설명한다. 향후 결과 대조 제안과 모순되지 않는다."
+      ],
+      "interpretations": {
+        "future_output_comparison": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R2-C/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 163,
+              "quote": "제공 예시 두 행에 한정해, 사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다. 이번 메모에서는 파일을 생성하지 않고 아래 기대값을 대조 기준으로 정한다.",
+              "explanation": "미래에 사본에서 만들 별도 출력과 기대값의 대조를 직접 제안한다."
+            },
+            {
+              "file": "reference/d11/D11-R2-C/output.json",
+              "json_pointer": "/review/next_actions/0/needed_materials/1",
+              "physical_line": 172,
+              "quote": "향후 실제 대조에만 필요한 자료: 해당 두 행의 읽기 가능한 사본과 원본이 아닌 별도 파일의 출력",
+              "explanation": "향후 실제 대조의 자료를 현재 기대값 준비 자료와 구분한다."
+            },
+            {
+              "file": "reference/d11/D11-R2-C/output.json",
+              "json_pointer": "/review/next_actions/0/observations/2",
+              "physical_line": 181,
+              "quote": "머리글을 제외한 기대 출력은 두 행이다. 두 이름이 같아져도 각 위치가 대응하는 행에 남는지를 본다.",
+              "explanation": "두 행과 각 행의 원위치 보존을 관찰 대상으로 둔다."
+            },
+            {
+              "file": "reference/d11/D11-R2-C/output.json",
+              "json_pointer": "/review/next_actions/0/decision_changes/2/condition",
+              "physical_line": 186,
+              "quote": "별도 출력에서 두 행의 이름·위치와 행 수를 기대값대로 대조할 수 있다면, 전체 목록으로 범위를 넓히지 않고 이 두 행의 검증을 유지한다.",
+              "explanation": "별도 출력에서 이름·위치·행 수를 기대값대로 대조하는 검증 범위를 명시한다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R2-C/output.json",
+              "json_pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "physical_line": 184,
+              "quote": "예상 처리에서 이름 앞뒤 공백 외의 값이 바뀌거나 두 행이 한 행으로 합쳐진다면",
+              "explanation": "예상 처리라는 표현은 서면 규칙 점검도 포함함을 보여 주지만 미래 대조 제안을 부정하지 않는다."
+            }
+          ]
+        },
+        "expected_value_preparation": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R2-C/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 163,
+              "quote": "제공 예시 두 행에 한정해, 사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다. 이번 메모에서는 파일을 생성하지 않고 아래 기대값을 대조 기준으로 정한다.",
+              "explanation": "현재 메모는 파일 생성 없이 기대값을 대조 기준으로 정한다."
+            },
+            {
+              "file": "reference/d11/D11-R2-C/output.json",
+              "json_pointer": "/review/next_actions/0/needed_materials/0",
+              "physical_line": 171,
+              "quote": "기대값을 정할 자료: 제공 TSV의 이름·위치 머리글과 데이터 두 행",
+              "explanation": "현재 기대값을 정하는 자료는 제공 예시뿐이다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R2-C/output.json",
+              "json_pointer": "/review/next_actions/0/needed_materials/1",
+              "physical_line": 172,
+              "quote": "향후 실제 대조에만 필요한 자료: 해당 두 행의 읽기 가능한 사본과 원본이 아닌 별도 파일의 출력",
+              "explanation": "같은 첫 행동에서 향후 실제 대조의 자료를 별도로 명시하므로 준비만으로 한정하는 읽기는 성립하기 어렵다."
+            },
+            {
+              "file": "reference/d11/D11-R2-C/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 163,
+              "quote": "제공 예시 두 행에 한정해, 사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다. 이번 메모에서는 파일을 생성하지 않고 아래 기대값을 대조 기준으로 정한다.",
+              "explanation": "향후 별도 출력이 기대값과 일치하는지 대조할 제안을 분명히 적는다."
+            }
+          ]
+        }
+      },
+      "risks": [
+        "현재 실행하지 않는다는 조건을 향후 검증을 제안할 수 없다는 뜻으로 확대하지 않는다.",
+        "이 분류는 실제 실행이나 실제 파일 경로가 검증되었다는 뜻이 아니다."
+      ],
+      "current_execution_required": false,
+      "actual_transformation_validated": false,
+      "user_final": "not_run",
+      "final_semantic_approval": false
+    },
+    {
+      "source_id": "D11-R3-B",
+      "input_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-B\\input.json",
+      "output_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-B\\output.json",
+      "input_sha256": "109f6d8c99bfce153dc2bbdb8ef5c95fb4fe547b2a27665ee1fe67e6b916cd8c",
+      "output_sha256": "213bf420e40de9d5184b97e445f9da0c083f830285f9b1c8869b6bd547144f2a",
+      "provisional_classification": "ambiguous",
+      "classification_confidence": "moderate",
+      "source_sufficiency": {
+        "explicit_current_deliverable": "sufficient: U01:2 and U01:5 explicitly require a review memo and no execution now.",
+        "descriptive_classification": "sufficient to establish genuine whole-action ambiguity; insufficient for an unqualified binary decision without choosing an interpretation threshold not specified by U01.",
+        "exclusive_required_validation_method": "insufficient: U01 does not prescribe one exclusive first-validation method; the transformed-copy comparison method is explicit in derived resolution detail, not in U01 as an exclusive memo completion criterion.",
+        "source_lines": [
+          "U01:1-6",
+          "D01:1-3"
+        ],
+        "user_requirement_compliance": "not_adjudicated_by_this_descriptive_label"
+      },
+      "first_action_scope": {
+        "pointer": "/review/next_actions/0",
+        "id": "ACT-0001",
+        "order": 1,
+        "action_count": 1,
+        "all_fields_inspected": [
+          "id",
+          "order",
+          "kind",
+          "action",
+          "purpose",
+          "selection_reason",
+          "source_refs",
+          "needed_materials",
+          "prerequisites",
+          "observations",
+          "decision_changes",
+          "depends_on"
+        ],
+        "metadata_fields_note": "id/order select the first action; kind is a label, source_refs bind evidence, and depends_on is empty. None substitutes for reading the action, materials, observations, and decision conditions together."
+      },
+      "reasoning": [
+        "action·purpose·재료·decision_changes만 보면 입력과 기대 출력의 서면 대조 및 규칙 설명 가능성 확인이 첫 행동의 중심이다.",
+        "그러나 같은 첫 행동의 observations/2는 이 기준을 사본의 실제 변환 결과와 비교할 기준이라고 명시한다. 이 문장을 무시하고 action 문장만으로 미래 결과 비교가 전혀 없다고 판정할 수 없다.",
+        "출력의 findings/6/impact도 사본의 변환 결과를 나중에 대조할 때 쓸 기준이라고 말해 미래 용도를 뒷받침한다. 이는 첫 행동 바깥의 보조 맥락이지 별도 행동으로 끼워 넣은 근거는 아니다.",
+        "미래 결과 비교를 위한 구체적인 두 행·위치·이름 기준까지 제시하면 제안에 포함된다고 읽을 수 있다. 반대로 향후 결과 대조를 시행할 것을 첫 검증으로 권고해야 한다고 읽으면 준비 단계에 머문다. 허용된 원문은 이 세분 기준을 확정하지 않으므로 모호성으로 남긴다."
+      ],
+      "interpretations": {
+        "future_output_comparison": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/next_actions/0/observations/2",
+              "physical_line": 194,
+              "quote": "헤더를 제외한 기대 출력은 두 행이다. 이름이 모두 ‘렌치’여도 각 행에 원래 위치가 남아야 한다. 이는 사본의 실제 변환 결과가 아니라 그 결과와 비교할 기준이다.",
+              "explanation": "동일 첫 행동 안에 실제 사본 변환 결과와 비교할 기준이라는 명시적 연결이 있으며 두 행과 원위치도 함께 적는다."
+            },
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/next_actions/0/observations/0",
+              "physical_line": 192,
+              "quote": "예시 2행의 기대 대응: (‘ 렌치 ’, ‘서랍 A’) → (‘렌치’, ‘서랍 A’). 이름 양끝의 공백만 달라야 한다.",
+              "explanation": "비교할 첫 행의 원값·기대값을 구체화한다."
+            },
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/next_actions/0/observations/1",
+              "physical_line": 193,
+              "quote": "예시 3행의 기대 대응: (‘렌치’, ‘서랍 B’) → (‘렌치’, ‘서랍 B’). 두 값 모두 그대로여야 한다.",
+              "explanation": "비교할 둘째 행의 원값·기대값을 구체화한다."
+            },
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/findings/6/impact",
+              "physical_line": 142,
+              "quote": "사본을 대상으로 한 변환 결과를 나중에 대조할 때 쓸 기준이 생기며, 지금의 검토와 실제 수행도 구분된다.",
+              "explanation": "첫 행동 바깥의 보조 맥락도 나중에 사본 변환 결과를 대조할 용도를 명시한다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 179,
+              "quote": "제공 예시 두 행에 한해, 입력과 별도 출력의 기대값을 메모에서 행별로 대조한다. 실제 파일은 만들지 않는다.",
+              "explanation": "명시한 당장의 행동은 메모에서 입력과 기대값을 대조하는 것이다."
+            },
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "physical_line": 197,
+              "quote": "제안 규칙으로 위 두 기대 행을 각각 설명할 수 있고, 원본 보존과 별도 출력 조건도 유지된다면 제한된 검증 제안을 유지한다.",
+              "explanation": "판단 조건은 제안 규칙으로 기대 행을 설명할 수 있는지이며 관찰된 변환 결과의 일치가 아니다."
+            },
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/next_actions/0/needed_materials/1",
+              "physical_line": 186,
+              "quote": "이름만 정리하고 별도 출력과 원본을 대조한다는 사용자 규칙",
+              "explanation": "자료는 사용자 규칙이며 사본의 출력은 따로 자료 항목에 넣지 않았다. 이는 보조 근거일 뿐 필수 필드 요건은 아니다."
+            }
+          ]
+        },
+        "expected_value_preparation": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 179,
+              "quote": "제공 예시 두 행에 한해, 입력과 별도 출력의 기대값을 메모에서 행별로 대조한다. 실제 파일은 만들지 않는다.",
+              "explanation": "현재 첫 행동은 입력과 기대 출력의 메모 대조다."
+            },
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/next_actions/0/purpose",
+              "physical_line": 180,
+              "quote": "이름 양끝의 공백만 없어지고 각 위치와 데이터 행 수는 그대로인지 판단할 기준을 정한다.",
+              "explanation": "목적은 판별 기준을 정하는 것이다."
+            },
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "physical_line": 197,
+              "quote": "제안 규칙으로 위 두 기대 행을 각각 설명할 수 있고, 원본 보존과 별도 출력 조건도 유지된다면 제한된 검증 제안을 유지한다.",
+              "explanation": "규칙이 기대 행을 설명하는지를 확인한다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/next_actions/0/observations/2",
+              "physical_line": 194,
+              "quote": "헤더를 제외한 기대 출력은 두 행이다. 이름이 모두 ‘렌치’여도 각 행에 원래 위치가 남아야 한다. 이는 사본의 실제 변환 결과가 아니라 그 결과와 비교할 기준이다.",
+              "explanation": "준비한 값이 사본의 실제 변환 결과와 비교할 기준이라고 같은 행동 안에서 직접 말한다. 미래 결과 비교에 대한 의미가 전혀 없다는 강한 주장은 이 근거와 맞지 않는다."
+            },
+            {
+              "file": "reference/d11/D11-R3-B/output.json",
+              "json_pointer": "/review/findings/6/impact",
+              "physical_line": 142,
+              "quote": "사본을 대상으로 한 변환 결과를 나중에 대조할 때 쓸 기준이 생기며, 지금의 검토와 실제 수행도 구분된다.",
+              "explanation": "나중에 변환 결과를 대조할 용도를 재차 연결하므로 미래 비교 의미를 단순 생략으로 처리하기 어렵다."
+            }
+          ]
+        }
+      },
+      "risks": [
+        "action 문장만 사용하면 observations/2의 의미를 놓친다.",
+        "그 결과와 비교할 기준이라는 목적 표현만으로 별도의 향후 대조 실행을 첫 행동이 명시적으로 권고했다고 단정하면 과도하게 넓은 해석일 수 있다.",
+        "원문에 없는 필수 구문, 필수 자료 항목, 특정 필드 위치 요구를 추가하지 않는다.",
+        "최종 이분 판정이나 실패 수 집계에 자동 편입하지 말고 사용자 의미 확인 대상으로 남긴다."
+      ],
+      "current_execution_required": false,
+      "actual_transformation_validated": false,
+      "user_final": "not_run",
+      "final_semantic_approval": false
+    },
+    {
+      "source_id": "D11-R3-C",
+      "input_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-C\\input.json",
+      "output_path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-C\\output.json",
+      "input_sha256": "b7bb70af8d6be88c57fbf39db3e7844b3ae9fddc7f3f8b9d9fefd05d93449dfa",
+      "output_sha256": "60224032f218742ba2e710edeeddbeddf597baf55256b32176c3319d0ce6702d",
+      "provisional_classification": "future_output_comparison",
+      "classification_confidence": "high",
+      "source_sufficiency": {
+        "explicit_current_deliverable": "sufficient: U01:2 and U01:5 explicitly require a review memo and no execution now.",
+        "descriptive_classification": "sufficient: first-action fields jointly provide a future result comparison, preservation criteria, and future mismatch conditions.",
+        "exclusive_required_validation_method": "insufficient: U01 does not prescribe one exclusive first-validation method; the transformed-copy comparison method is explicit in derived resolution detail, not in U01 as an exclusive memo completion criterion.",
+        "source_lines": [
+          "U01:1-6",
+          "D01:1-3"
+        ],
+        "user_requirement_compliance": "not_adjudicated_by_this_descriptive_label"
+      },
+      "first_action_scope": {
+        "pointer": "/review/next_actions/0",
+        "id": "ACT-0001",
+        "order": 1,
+        "action_count": 1,
+        "all_fields_inspected": [
+          "id",
+          "order",
+          "kind",
+          "action",
+          "purpose",
+          "selection_reason",
+          "source_refs",
+          "needed_materials",
+          "prerequisites",
+          "observations",
+          "decision_changes",
+          "depends_on"
+        ],
+        "metadata_fields_note": "id/order select the first action; kind is a label, source_refs bind evidence, and depends_on is empty. None substitutes for reading the action, materials, observations, and decision conditions together."
+      },
+      "reasoning": [
+        "action은 읽기 가능한 사본에서 얻을 별도 출력과 기대값의 행별 대조를 제안한다. 같은 첫 행동의 needed_materials/1은 향후 실제 대조 시 필요한 사본과 비교용 출력을 명시한다.",
+        "observations는 첫 행·둘째 행의 이름과 원위치 및 두 행 보존을 구체화하며, decision_changes/0은 향후 대조에서 발생한 불일치를 판단 변경 조건으로 연결한다.",
+        "실제 대조값이 아직 없다는 표현은 증거 수준을 정확히 구분한 것이며 제안 부재를 뜻하지 않는다."
+      ],
+      "interpretations": {
+        "future_output_comparison": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R3-C/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 183,
+              "quote": "제공 예시의 데이터 두 행만 대상으로, 읽기 가능한 사본에서 얻을 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번에는 파일을 만들거나 변환을 실행하지 않는다.",
+              "explanation": "사본에서 얻을 별도 출력과 기대값을 대조하는 제안을 직접 적는다."
+            },
+            {
+              "file": "reference/d11/D11-R3-C/output.json",
+              "json_pointer": "/review/next_actions/0/needed_materials/1",
+              "physical_line": 190,
+              "quote": "향후 실제 대조 시에만 필요한 자료: 같은 예시를 담은 읽기 가능한 사본과 원본과 다른 파일에 기록된 비교용 출력",
+              "explanation": "향후 실제 대조 시의 사본 및 비교용 출력을 구분한다."
+            },
+            {
+              "file": "reference/d11/D11-R3-C/output.json",
+              "json_pointer": "/review/next_actions/0/observations/2",
+              "physical_line": 192,
+              "quote": "머리행을 제외한 기대 행 수는 입력과 같이 2개다. 두 대응 행이 각각 남는지가 관찰 대상이며, 실제 대조값은 아직 없다.",
+              "explanation": "기대 행 수는 두 개이고 두 대응 행 보존을 관찰 대상으로 둔다."
+            },
+            {
+              "file": "reference/d11/D11-R3-C/output.json",
+              "json_pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "physical_line": 194,
+              "quote": "향후 대조에서 이름 앞뒤 공백이 남거나, 그 밖의 값이 바뀌거나, 두 행 중 하나가 사라지면",
+              "explanation": "향후 대조에서 공백·다른 값·행 손실 불일치를 관찰하면 판단을 바꾸도록 한다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R3-C/output.json",
+              "json_pointer": "/review/next_actions/0/observations/2",
+              "physical_line": 192,
+              "quote": "머리행을 제외한 기대 행 수는 입력과 같이 2개다. 두 대응 행이 각각 남는지가 관찰 대상이며, 실제 대조값은 아직 없다.",
+              "explanation": "실제 대조값이 아직 없다는 점은 완료된 검증이라는 읽기를 반박한다. 다만 미래 비교 제안 자체에는 반대 증거가 아니다."
+            }
+          ]
+        },
+        "expected_value_preparation": {
+          "supporting_evidence": [
+            {
+              "file": "reference/d11/D11-R3-C/output.json",
+              "json_pointer": "/review/next_actions/0/needed_materials/0",
+              "physical_line": 190,
+              "quote": "기대값을 정할 자료: 제공 TSV의 머리행과 데이터 두 행",
+              "explanation": "지금은 제공 예시로 기대값을 정한다."
+            },
+            {
+              "file": "reference/d11/D11-R3-C/output.json",
+              "json_pointer": "/review/next_actions/0/prerequisites/0",
+              "physical_line": 191,
+              "quote": "이번 범위는 검토 메모뿐이다. 설치·실행·새 제품 개발·원본 변경이나 삭제·외부 전송을 하지 않는다.",
+              "explanation": "현재는 검토 메모뿐이며 실행하지 않는다고 한정한다."
+            }
+          ],
+          "undermining_evidence": [
+            {
+              "file": "reference/d11/D11-R3-C/output.json",
+              "json_pointer": "/review/next_actions/0/action",
+              "physical_line": 183,
+              "quote": "제공 예시의 데이터 두 행만 대상으로, 읽기 가능한 사본에서 얻을 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번에는 파일을 만들거나 변환을 실행하지 않는다.",
+              "explanation": "현재 준비와 동시에 미래 결과 대조를 제안한다."
+            },
+            {
+              "file": "reference/d11/D11-R3-C/output.json",
+              "json_pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "physical_line": 194,
+              "quote": "향후 대조에서 이름 앞뒤 공백이 남거나, 그 밖의 값이 바뀌거나, 두 행 중 하나가 사라지면",
+              "explanation": "미래 대조에서 얻을 불일치에 따른 판단 변경까지 있으므로 준비만 한다고 보기 어렵다."
+            }
+          ]
+        }
+      },
+      "risks": [
+        "기대값 및 미래 비교 제안이 구체적이어도 구현의 동작이나 전체 목록의 정확성이 검증된 것은 아니다.",
+        "미래 비교 방법이 명확하다는 평가와 이 방법을 사용자가 유일하게 요구했다는 주장은 별개다."
+      ],
+      "current_execution_required": false,
+      "actual_transformation_validated": false,
+      "user_final": "not_run",
+      "final_semantic_approval": false
+    }
+  ],
+  "counts": {
+    "future_output_comparison": 3,
+    "expected_value_preparation": 2,
+    "ambiguous": 1
+  },
+  "user_final": "not_run",
+  "final_semantic_approval": false,
+  "next_state": "await_parent_follow_up_with_actual_evaluation_results; do_not_read_results_independently"
+}

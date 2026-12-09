@@ -1,0 +1,250 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "기존 도구명 조회 목표와 검토 메모를 보존했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out",
+        "/summary/done_criteria"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "기존 자료 보호·검토 범위·조회 조건을 유지하고, 위험 포함과 근거·미확인·후속 검증의 새 내용 기준을 U03에 따라 반영했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "기존 충돌 N001을 삭제하지 않고 resolved_by U03으로 해소했다. 새 중복 이름 가능성은 확인된 사실이 아닌 비차단 검증 과제로 구분했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/change_notes"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "G008 갱신·N001 해소·G009 추가에 실제 새 U03 근거를 남겨 도착한 답변과 명시 철회를 연결했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "위험 제외 요구의 철회로 C02 충돌이 없어졌고 명시 내용 기준과 필수 선택 해소로 C03·C04가 met이 되어 준비 판정이 타당하다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/1",
+        "/summary/done_criteria/2",
+        "/unknowns/0/resolved_by"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "변경된 조건은 U03의 직접 명시를 user_explicit로 기록하며 철회된 U02 조건을 현행 근거로 잘못 쓰지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "이미 선택하고 반대 조건을 철회한 내용을 다시 묻지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_out",
+        "/unknowns/1/resolution",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "중복 기록 확인은 향후 원본을 바꾸지 않는 검증 방법 제안이며 지금 파일 검사나 구현을 실행한다고 하지 않았다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

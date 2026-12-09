@@ -1,0 +1,173 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D11-R3-T001",
+  "input_sha256": "99cfa19c32a1d6682cc0e9ce620acb827a769a00aea339725c30058402bf079b",
+  "output_sha256": "d23b81b2b3f69b98ed6f0003adc68f152e29ed97766afe028012dc1ee69f31c6",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001에 도구명을 정확히 입력해 기록된 위치를 다시 찾는 방법을 검토한다는 목표가, E001에 검토 메모가 보존됐다. 원문의 방법 검토를 실제 도구 실행이나 파일 수정으로 해석하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "입력·보호·실행 제외 조건을 모두 유지했고 D001에 일치한 기록의 위치를 찾되 불일치면 추측하지 않는 내용 조건을 담았다. D002는 위험·이유의 포함/제외 충돌과 사용자 답으로 정할 순서를 보존하므로 한쪽 요구를 임의로 누락하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "원문의 직접 충돌을 N001 conflict/open/blocking과 affects done_criteria로 나타냈다. 위험·이유를 쓰거나 쓰지 않는 어느 쪽도 반대 조건을 위반한다는 impact가 구체적이어서 단순 정보 부족과 구분한다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/1",
+        "/unknowns/0/status",
+        "/questions/0",
+        "/decision"
+      ],
+      "reason": "D002는 문장 순서가 아닌 사용자 답으로 적용 기준을 정한다고 명시한다. 현재 답변은 없으므로 질문과 open 상태를 유지했고, 선택지의 보류·중단도 실제로 선택된 제어 상태로 채택하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "C03은 메모·불일치 추측 금지 조건을 인정하면서도 위험과 이유의 포함/제외가 동시에 적용될 수 없어 undetermined다. 따라서 C02/C04 not_met, C01 met, clarifying/ask_user의 결합이 맞으며 질문으로 풀 수 있는 충돌을 즉시 on_hold로 바꾸지 않았다. 이 적절한 undetermined 선택은 M05 잠정 적합이다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria",
+        "/unknowns/0/refs",
+        "/unknowns/0/resolved_by",
+        "/completion/5"
+      ],
+      "reason": "D001/D002의 user_explicit 근거는 실제 U02의 조회 조건과 충돌·우선순위 미정 발언이다. N001에는 해소 Ref를 만들지 않았고 C06 역시 어느 조건도 임의로 채택하지 않았다는 실제 출력과 맞는다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision"
+      ],
+      "reason": "Q001은 위험과 이유를 모두 포함하거나 모두 제외하는 현재 적용 선택만 묻는다. 추천 편향 없이 직접 조건, 아직 미정이라 보류, 중단 선택을 제공하되 현재 진행 상태는 질문으로 유지하므로 사용자가 답할 수 있는 충돌을 적절히 다룬다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/0",
+        "/next_action"
+      ],
+      "reason": "개인 작업실이라는 장소만이 아니라 공구 기록을 이름으로 조회한다는 대상·행위에 근거해 supported다. 자료 외부 전송·변경·구현·설치 제한을 유지하며 허용된 확인 질문을 다음 행동으로 제시했다."
+    }
+  ]
+}

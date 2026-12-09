@@ -1,0 +1,203 @@
+{
+  "reviewer": "current_session_AI",
+  "judgments_authored_by_AI": true,
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal",
+        "/summary/expected_result"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "U01의 첫 조치 권고 메모 목표를 유지하면서 U03 2행의 TSV 도구명·위치 충돌 장면을 S001로 구체화했다. 기존 요청을 다른 업무로 바꾸지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면을 먼저 묻는 K001과 이유·조건·미확인 점을 담는 D001을 유지한다. 새 자료의 존재를 설명할 뿐 파일을 읽거나 수정했다고 하지 않는다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "N001은 U03의 실제 장면 선택으로 resolved가 되고, 기록들이 같은 실물인지 다른 공구인지 N002를 비차단 사실 확인으로 남겨 영향과 후속 대조 방법을 명시했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/change_notes",
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "U02 중단 이후 도착한 U03 1행의 명시적 재개와 2행 답을 사용한다. 입력의 resume와 최신 runtime.control none, 기존 Q001 연결 및 S001/N001 변경 근거가 서로 맞는다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "C03 내용 기준은 원래 U01 3행으로 충족됐고, C04의 미정 장면이 새 답으로 해소됐다. C05에 비차단 N002를 포함해 all met/ready로 두되 미확인을 없애지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/completion"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "기존 기준은 U01, 새 장면은 U03, N001의 resolved_by는 U03 2행을 가리킨다. 특정 기록이 틀렸다고 추정하거나 AI 제안을 사용자 채택으로 바꾸지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면을 실제로 답했으므로 Q001을 반복하지 않고 questions를 비웠다. 비차단 실물 대응 확인은 새 필수 질문으로 전환하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "S01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "명시적 재개 및 개인 공구 조회 장면에 근거해 지원 범위를 supported로 판단했다. handoff는 다음 검토 자료 준비이며, 실물 조사·파일 변경을 이미 실행했다고 하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}
+

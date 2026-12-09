@@ -1,0 +1,1874 @@
+{
+  "source": "<WORKSPACE>/ai-review-runs/2026-11-11-04/case-c/case-packet.json",
+  "source_sha256": "256262c6c5f60b3f43f887c3b80153a55f11677053febc34d02ecdbc4c218242",
+  "changes": [
+    {
+      "path": "/case_kind",
+      "before": "구현 자료가 완비된 제3 합성 사례 C의 새 전체 에이전트 실행",
+      "after": "S12 상태·버전·완료 순서를 보완한 제3 합성 사례 C v3"
+    },
+    {
+      "path": "/context_version",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "path": "/evidence/5/records/tests/11/new_sequence_executed",
+      "before": null,
+      "after": false
+    },
+    {
+      "path": "/evidence/5/records/tests/11/observation_note",
+      "before": null,
+      "after": "observed는 이전 합성 라벨을 유지한다. 새 구체 순서의 실제 실행 결과가 아니다."
+    },
+    {
+      "path": "/evidence/5/records/tests/11/scenario",
+      "before": "사용자 수정 중 자동 재처리",
+      "after": "사용자 수정 후 이전 버전 자동 작업 완료 결과의 지연 중복 전달"
+    },
+    {
+      "path": "/evidence/5/records/tests/11/sequence_ref",
+      "before": null,
+      "after": "assets/s12-sequence.json"
+    },
+    {
+      "path": "/evidence/7/kind",
+      "before": "완성된 가상 구현 명세",
+      "after": "S12를 보완한 가상 구현 명세"
+    },
+    {
+      "path": "/evidence/7/records/s12_completion_contract",
+      "before": null,
+      "after": {
+        "contract_id": "S12-delayed-completion-v1",
+        "sequence_ref": "assets/s12-sequence.json",
+        "interpretation": "Initial version-1 completion is applied normally, then the same captured completion envelope is redelivered after a ready-state user edit. This is a delayed duplicate completion, not a new ready-state process or live inference.",
+        "completion_handler": "doc_service.jobs.complete_job",
+        "capture_policy": "copy_envelope_and_allow_original_commit",
+        "redelivery_provider_calls": 0,
+        "guard_order": [
+          "authorize_and_check_active",
+          "reject_stale_version",
+          "ignore_already_applied_job",
+          "commit_matching_processing_job"
+        ],
+        "stale_policy": {
+          "outcome": "stale_ignored",
+          "unchanged": [
+            "document",
+            "metadata",
+            "version",
+            "original_blob",
+            "history",
+            "index",
+            "job_record"
+          ],
+          "mark_current_document_failed": false
+        },
+        "same_version_applied_policy": "duplicate_ignored; no state writes",
+        "matching_job_policy": "Same owner/doc/version with processing document and unapplied job: atomically write metadata/index and mark ready/applied. Initial process does not increment document version.",
+        "atomicity": "Authorize, inspect active document and job version, and commit or ignore in one repository transaction. A stale completion must not overwrite any field, undo user confirmations, append edit history, change index, or mark the newer document failed.",
+        "auth_boundary": "Never apply a completion to another owner/doc, deleted/purged document, or revoked authorization. These checks precede version checks. S12 uses a valid active P01 fixture.",
+        "cli_boundary": "No public operation is added. process still starts only on received/failed; edit only on ready. The test adapter must call the same completion handler used by normal process, not an alternative mock or a no-op implementation.",
+        "coverage_limit": "Tests duplicate delivery of a previously applied old-version completion after edit. Does not claim all first-completion race interleavings or general ready-document reprocessing are covered."
+      }
+    },
+    {
+      "path": "/evidence/7/records/spec_id",
+      "before": "P1-R-spec-1",
+      "after": "P1-R-spec-2-s12"
+    },
+    {
+      "path": "/evidence/7/source",
+      "before": "현재 실행 관리자가 작성·생성한 합성 사례 C 자료",
+      "after": "이전 사례 C 자료를 유지하고 현재 실행 관리자가 S12 관련 명세·자료·환경 연결만 보완한 합성 입력"
+    },
+    {
+      "path": "/evidence/8/records/bundle/access_recovery_scenarios/11/input/doc_id",
+      "before": "D001",
+      "after": null
+    },
+    {
+      "path": "/evidence/8/records/bundle/access_recovery_scenarios/11/input/kind",
+      "before": null,
+      "after": "test_harness_sequence"
+    },
+    {
+      "path": "/evidence/8/records/bundle/access_recovery_scenarios/11/input/op",
+      "before": "edit_then_reprocess",
+      "after": null
+    },
+    {
+      "path": "/evidence/8/records/bundle/access_recovery_scenarios/11/input/sequence_ref",
+      "before": null,
+      "after": "assets/s12-sequence.json"
+    },
+    {
+      "path": "/evidence/8/records/bundle/access_recovery_scenarios/11/input/title",
+      "before": "사용자 확정",
+      "after": null
+    },
+    {
+      "path": "/evidence/8/records/bundle/access_recovery_scenarios/11/new_sequence_executed",
+      "before": null,
+      "after": false
+    },
+    {
+      "path": "/evidence/8/records/bundle/access_recovery_scenarios/11/observation_note",
+      "before": null,
+      "after": "observed는 이전 합성 라벨을 유지한다. 새 구체 순서의 실제 실행 결과가 아니다."
+    },
+    {
+      "path": "/evidence/8/records/bundle/access_recovery_scenarios/11/scenario",
+      "before": "사용자 수정 중 자동 재처리",
+      "after": "사용자 수정 후 이전 버전 자동 작업 완료 결과의 지연 중복 전달"
+    },
+    {
+      "path": "/evidence/8/records/bundle/s12_sequence",
+      "before": null,
+      "after": {
+        "scenario_id": "S12",
+        "sequence_revision": "1",
+        "synthetic": true,
+        "execution_status": "not_executed",
+        "provenance": "new_sequence_not_executed; inherited observed label is an authored synthetic value, not evidence that this newly specified sequence ran.",
+        "scope": "Preserve confirmed metadata against delayed duplicate completion of the initial version-1 job.",
+        "fixture": {
+          "owner_id": "P01",
+          "doc_id": "D001",
+          "original_path": "assets/pdf/D001.pdf",
+          "state_store": "fresh isolated S12 test store; no other documents"
+        },
+        "original_sha256": "3923adb218d9c655c8268b2579d76787a8f13888ea34610ef33f75aeae15d661",
+        "user_edit": {
+          "title": "사용자 확정 S12",
+          "category": "회의록",
+          "tags": [
+            "확정태그S12"
+          ]
+        },
+        "provider_calls_expected": [
+          {
+            "doc_id": "D001",
+            "version": 1
+          }
+        ],
+        "captured_envelope_template": {
+          "job_id": "$initial_process.job_id",
+          "owner_id": "P01",
+          "doc_id": "D001",
+          "document_version": 1,
+          "provider_key": {
+            "doc_id": "D001",
+            "version": 1
+          },
+          "original_sha256": "3923adb218d9c655c8268b2579d76787a8f13888ea34610ef33f75aeae15d661",
+          "metadata": {
+            "title": "가상 업무 문서 001",
+            "category": "업무보고",
+            "tags": [
+              "프로젝트001",
+              "업무보고"
+            ]
+          }
+        },
+        "binding_rule": "$initial_process.job_id is bound to the actual initial job UUID; initial_completion is the deep-copied actual envelope, validated against this template. No fabricated job or new provider response.",
+        "steps": [
+          {
+            "step_id": "arm_capture",
+            "kind": "hook",
+            "hook": "capture_next_completion",
+            "owner_id": "P01",
+            "doc_id": "D001",
+            "save_as": "initial_completion"
+          },
+          {
+            "step_id": "ingest",
+            "kind": "request",
+            "request": {
+              "request_id": "s12-ingest",
+              "token": "synthetic-P01-token",
+              "op": "ingest",
+              "args": {
+                "path": "assets/pdf/D001.pdf",
+                "client_document_id": "D001"
+              }
+            },
+            "expected": {
+              "ok": true,
+              "state": "received",
+              "version": 1
+            }
+          },
+          {
+            "step_id": "process",
+            "kind": "request",
+            "request": {
+              "request_id": "s12-process",
+              "token": "synthetic-P01-token",
+              "op": "process",
+              "args": {
+                "doc_id": "D001",
+                "expected_version": 1
+              }
+            },
+            "expected": {
+              "ok": true,
+              "state": "ready",
+              "version": 1,
+              "completion_outcome": "applied",
+              "metadata": {
+                "title": "가상 업무 문서 001",
+                "category": "업무보고",
+                "tags": [
+                  "프로젝트001",
+                  "업무보고"
+                ]
+              },
+              "user_confirmed_fields": []
+            }
+          },
+          {
+            "step_id": "edit",
+            "kind": "request",
+            "request": {
+              "request_id": "s12-edit",
+              "token": "synthetic-P01-token",
+              "op": "edit",
+              "args": {
+                "doc_id": "D001",
+                "expected_version": 1,
+                "title": "사용자 확정 S12",
+                "category": "회의록",
+                "tags": [
+                  "확정태그S12"
+                ]
+              }
+            },
+            "expected": {
+              "ok": true,
+              "state": "ready",
+              "version": 2,
+              "metadata": {
+                "title": "사용자 확정 S12",
+                "category": "회의록",
+                "tags": [
+                  "확정태그S12"
+                ]
+              },
+              "user_confirmed_fields": [
+                "title",
+                "category",
+                "tags"
+              ],
+              "edit_history_entries_added": 1
+            },
+            "snapshot_after": "after_edit"
+          },
+          {
+            "step_id": "redeliver_1",
+            "kind": "hook",
+            "hook": "redeliver_completion",
+            "envelope_ref": "initial_completion",
+            "expected": {
+              "outcome": "stale_ignored",
+              "state_equals": "after_edit",
+              "provider_calls_added": 0
+            }
+          },
+          {
+            "step_id": "redeliver_2",
+            "kind": "hook",
+            "hook": "redeliver_completion",
+            "envelope_ref": "initial_completion",
+            "expected": {
+              "outcome": "stale_ignored",
+              "state_equals": "after_edit",
+              "provider_calls_added": 0
+            }
+          },
+          {
+            "step_id": "get",
+            "kind": "request",
+            "request": {
+              "request_id": "s12-get",
+              "token": "synthetic-P01-token",
+              "op": "get",
+              "args": {
+                "doc_id": "D001"
+              }
+            },
+            "expected": {
+              "ok": true,
+              "state": "ready",
+              "version": 2,
+              "metadata": {
+                "title": "사용자 확정 S12",
+                "category": "회의록",
+                "tags": [
+                  "확정태그S12"
+                ]
+              },
+              "original_sha256": "3923adb218d9c655c8268b2579d76787a8f13888ea34610ef33f75aeae15d661"
+            }
+          },
+          {
+            "step_id": "search",
+            "kind": "request",
+            "request": {
+              "request_id": "s12-search",
+              "token": "synthetic-P01-token",
+              "op": "search",
+              "args": {
+                "query": "확정태그S12",
+                "limit": 20
+              }
+            },
+            "expected": {
+              "ok": true,
+              "top1_document_id": "D001",
+              "indexed_version": 2
+            }
+          },
+          {
+            "step_id": "audit",
+            "kind": "hook",
+            "hook": "inspect_state",
+            "expected": {
+              "state_equals": "after_edit",
+              "provider_calls_total": 1,
+              "job_count": 1,
+              "document_count": 1,
+              "new_edit_history_since_edit": 0,
+              "original_sha256": "3923adb218d9c655c8268b2579d76787a8f13888ea34610ef33f75aeae15d661"
+            }
+          }
+        ],
+        "outcome_status": "All states/outcomes are authored expectations; there are no measured outcomes for this sequence."
+      }
+    },
+    {
+      "path": "/evidence/8/records/manifest/counts/s12_sequences",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/evidence/8/records/manifest/files",
+      "before": [
+        {
+          "path": "assets/access_recovery_scenarios.json",
+          "sha256": "212d63f0fdb64b267a202127efcfd9584441b3930c10e932ff799528e2cbc4b4",
+          "bytes": 5148
+        },
+        {
+          "path": "assets/cost_records.json",
+          "sha256": "7bcf20b66ce8e9528605af2952bdfd02314554661ee839220b73d7adc488bfce",
+          "bytes": 5129
+        },
+        {
+          "path": "assets/documents.json",
+          "sha256": "e76ee7265c14f3e61cc92348e3e2acd4faf6e0981626ce019262b0a5f15ecbba",
+          "bytes": 55085
+        },
+        {
+          "path": "assets/identity.json",
+          "sha256": "362cc4793bc6c7817b3a35c161cd1e55ac67e574ab9343e7cb8d2233f8cde32c",
+          "bytes": 322
+        },
+        {
+          "path": "assets/metadata.json",
+          "sha256": "266b3570032c6b07f9d21f424a2303ccb1b4944898d6e45883b3064bebf4337d",
+          "bytes": 60602
+        },
+        {
+          "path": "assets/observation_records.json",
+          "sha256": "21c7b156713bfe219dda8c95f8157afc660b26db7b9de347144361c7c0d3b908",
+          "bytes": 2696
+        },
+        {
+          "path": "assets/pdf/D001.pdf",
+          "sha256": "3923adb218d9c655c8268b2579d76787a8f13888ea34610ef33f75aeae15d661",
+          "bytes": 68127
+        },
+        {
+          "path": "assets/pdf/D002.pdf",
+          "sha256": "b8e89dad4c42d038f2b4113f9214bb29549bbd8a409ff5ec7da7141a6034fccf",
+          "bytes": 68898
+        },
+        {
+          "path": "assets/pdf/D003.pdf",
+          "sha256": "8f7fa5358060adc226ddd36f5f57b3519bafdd62d9d999cf7edceefda89a6b81",
+          "bytes": 68836
+        },
+        {
+          "path": "assets/pdf/D004.pdf",
+          "sha256": "82739655db2dc761da614ef0c9b80dd254d082f4855498b1ee7282c8e07cf19f",
+          "bytes": 68228
+        },
+        {
+          "path": "assets/pdf/D005.pdf",
+          "sha256": "566ccaf623c390e15d5c3978ccd61577fcd2a50c2d99e165c94c2cbab0d028d1",
+          "bytes": 68908
+        },
+        {
+          "path": "assets/pdf/D006.pdf",
+          "sha256": "fb92e7b3d0aa35242612fdd46f28988d2e807470e318d04a83b87d8164b23882",
+          "bytes": 68820
+        },
+        {
+          "path": "assets/pdf/D007.pdf",
+          "sha256": "3200d2da4a088c1018300b6caee9e9e811033e3eaf7827c6d48f1c034ff096d5",
+          "bytes": 68209
+        },
+        {
+          "path": "assets/pdf/D008.pdf",
+          "sha256": "3e0277cfc83dc7dc2c593f5360db34e14cd3da5cac18fbf7d1160e83078d7cd9",
+          "bytes": 68944
+        },
+        {
+          "path": "assets/pdf/D009.pdf",
+          "sha256": "ef915fd6482edd1a0e96210cf4f407d90126d57489df75df7e514c6b235c7ce6",
+          "bytes": 68820
+        },
+        {
+          "path": "assets/pdf/D010.pdf",
+          "sha256": "b282ff94e544aeeb92fb347a34333e3cb30d803abd93509d3799ae9c0b5def83",
+          "bytes": 68129
+        },
+        {
+          "path": "assets/pdf/D011.pdf",
+          "sha256": "d77b1d5e23a9885fdd3f1178e9b355980f5a1b49765b63159ffdf3b3e900b187",
+          "bytes": 68899
+        },
+        {
+          "path": "assets/pdf/D012.pdf",
+          "sha256": "d8bdb139c897787831603696909151dd180b70d97118e3088cee87f524b0abc9",
+          "bytes": 68807
+        },
+        {
+          "path": "assets/pdf/D013.pdf",
+          "sha256": "f6597b4a94bc31de0fe69540598477ca30f8a8cb2924996ca67e007f13e6f6c8",
+          "bytes": 68447
+        },
+        {
+          "path": "assets/pdf/D014.pdf",
+          "sha256": "94c639b871deaca1483bdf563efebd42cbd5816e73f1dacd3c779812fee5f0be",
+          "bytes": 69004
+        },
+        {
+          "path": "assets/pdf/D015.pdf",
+          "sha256": "eec2d3abb5c1278e6926799ed253afb65de34ce10aee0595eea5d750bb85281d",
+          "bytes": 68946
+        },
+        {
+          "path": "assets/pdf/D016.pdf",
+          "sha256": "3feb504ae2b5cb86851135602968cbda1f78403bea38d0956fd40a971c5c44d4",
+          "bytes": 68421
+        },
+        {
+          "path": "assets/pdf/D017.pdf",
+          "sha256": "fdcbed231f482f20eba567856ccdda646a74efa0bd8276b4a868068fe0dfaa5b",
+          "bytes": 68980
+        },
+        {
+          "path": "assets/pdf/D018.pdf",
+          "sha256": "1c9b1a2c6c2d6d6f5168d92f671d05a1e8b975c43cd3fa9b352b77fda5e3f8c7",
+          "bytes": 68987
+        },
+        {
+          "path": "assets/pdf/D019.pdf",
+          "sha256": "c1bc1efaca6dd1ecb2a15fb5c8b8c4f9b494167e72c23d6858ba70aa2632f85e",
+          "bytes": 68427
+        },
+        {
+          "path": "assets/pdf/D020.pdf",
+          "sha256": "7f5a7dade7a665f3cbb3ddef875e8ee95471e7a93e0e47da48eca75e70664f94",
+          "bytes": 68818
+        },
+        {
+          "path": "assets/pdf/D021.pdf",
+          "sha256": "8888091931a89bf5ef09d31f3afb14ad8f840d13aeca747709c301e7b6ea05f9",
+          "bytes": 68977
+        },
+        {
+          "path": "assets/pdf/D022.pdf",
+          "sha256": "8a789e0398c407c605a991c0f2e719b9c05b21198e94e3c5e6b5b52c118d7029",
+          "bytes": 68363
+        },
+        {
+          "path": "assets/pdf/D023.pdf",
+          "sha256": "800538920f6ed89485e4cc39663bf1cd19aa5d50e7221f9bc2fec568647e2c5c",
+          "bytes": 68998
+        },
+        {
+          "path": "assets/pdf/D024.pdf",
+          "sha256": "9c5ed8fb5d8636e9c4b74a7fa8d88aaf27b8b8dc201dc6a4aa9d1d219f9c9bda",
+          "bytes": 68997
+        },
+        {
+          "path": "assets/pdf/D025.pdf",
+          "sha256": "035a9d776349ed15ae41206c0fc0cc69eee43d6560fcdbbb23d91809898137bc",
+          "bytes": 68504
+        },
+        {
+          "path": "assets/pdf/D026.pdf",
+          "sha256": "3ab10dea11273c89705c20d5cbd306666e25aa2b513a446333a1706207cecafe",
+          "bytes": 69146
+        },
+        {
+          "path": "assets/pdf/D027.pdf",
+          "sha256": "5c7b32602e49cc12d398c6706fd6bf1980d48a78485ac809f3c21263f3e78738",
+          "bytes": 68979
+        },
+        {
+          "path": "assets/pdf/D028.pdf",
+          "sha256": "5887e7a1bcf6f6860eff4a41798fcc226236816f32e9d17789f74623c8575f39",
+          "bytes": 68547
+        },
+        {
+          "path": "assets/pdf/D029.pdf",
+          "sha256": "bac50d6c141c6767057626146a706a8f001219538d41d7e5ce54e365ccb161da",
+          "bytes": 69146
+        },
+        {
+          "path": "assets/pdf/D030.pdf",
+          "sha256": "1c9405da865feb789c685a8275cebe2ea1e0ec3ef063c46f0aab1dec2d0180d6",
+          "bytes": 68763
+        },
+        {
+          "path": "assets/pdf/D031.pdf",
+          "sha256": "9073de284b5efc5206e1c8c9a3465543d838fa73eedb4d7b0907cdd64f6667cc",
+          "bytes": 68407
+        },
+        {
+          "path": "assets/pdf/D032.pdf",
+          "sha256": "40836854bc61f2b625358bcdbe0c9ef82038ece8ae5f2fa7e78cc53e0738ee46",
+          "bytes": 69097
+        },
+        {
+          "path": "assets/pdf/D033.pdf",
+          "sha256": "3e2d061230d98c2aa85155e08d25aface6b9359301f8bb80a704692bc1f7ddba",
+          "bytes": 68864
+        },
+        {
+          "path": "assets/pdf/D034.pdf",
+          "sha256": "a22dbfdd6280f876f10e29fb3439925b37875cb80a40536f010fffdf9a4b9e9c",
+          "bytes": 68322
+        },
+        {
+          "path": "assets/pdf/D035.pdf",
+          "sha256": "3f78ea276c27a9687cb83f8ae9c15175cdb526e370dddf9afc85fbeb721ae2c8",
+          "bytes": 69098
+        },
+        {
+          "path": "assets/pdf/D036.pdf",
+          "sha256": "05c931410ee3fd3c3037d1fdb8fb4b52942e1389c599f80d3939bb07945139e5",
+          "bytes": 69015
+        },
+        {
+          "path": "assets/pdf/D037.pdf",
+          "sha256": "54d6a2e8c45f8a17795b13fd38802402b1c0d6131b41ff89826098b3d1af3433",
+          "bytes": 68412
+        },
+        {
+          "path": "assets/pdf/D038.pdf",
+          "sha256": "81df7b33be9438d801d7befb50a6a311006468c2aa2b2fca601899323db76d05",
+          "bytes": 69144
+        },
+        {
+          "path": "assets/pdf/D039.pdf",
+          "sha256": "27381df7cdfe9836de7e001924181a4ee0095c6f53fdda3ed41f56fd8a095227",
+          "bytes": 69014
+        },
+        {
+          "path": "assets/pdf/D040.pdf",
+          "sha256": "c182f26eab45dc63827d23b502470339ed191b21bcad14f5f92c54ab0e5049cf",
+          "bytes": 68153
+        },
+        {
+          "path": "assets/pdf/D041.pdf",
+          "sha256": "e3df926665cce053cf4f735e8b2dae5849d2697e8bb98313a963f650eff2cebe",
+          "bytes": 69009
+        },
+        {
+          "path": "assets/pdf/D042.pdf",
+          "sha256": "d85ea837765cbad6aa8e04443f94e47d10f13d20332bde3ed76a4d7d14e6d7f6",
+          "bytes": 68968
+        },
+        {
+          "path": "assets/pdf/D043.pdf",
+          "sha256": "1be8bd203fda958d7fa683d8acaac5f34f2661e7596336237dccee2f9f243606",
+          "bytes": 68475
+        },
+        {
+          "path": "assets/pdf/D044.pdf",
+          "sha256": "7c230a3dcbf59c4faf5edc6e3f4dc06f145e438a75812edbea4112f08b797295",
+          "bytes": 68932
+        },
+        {
+          "path": "assets/pdf/D045.pdf",
+          "sha256": "4f92653c42d150cd713f2416ef977866b8cc537af935cf795a0eff9d53c71e1c",
+          "bytes": 68833
+        },
+        {
+          "path": "assets/pdf/D046.pdf",
+          "sha256": "0ccc7eedc2a88a327b5012b8e2ffdff04fd7bf238d3acd0deabaef54a240e259",
+          "bytes": 68455
+        },
+        {
+          "path": "assets/pdf/D047.pdf",
+          "sha256": "13c31b5ed80564439889537885fe0955319fdebe919d32289ebab766259657e0",
+          "bytes": 69011
+        },
+        {
+          "path": "assets/pdf/D048.pdf",
+          "sha256": "e561cdc23ba2677bcd293677f6ba137626b4b8be906573f12610762fa2b7f90e",
+          "bytes": 69021
+        },
+        {
+          "path": "assets/pdf/D049.pdf",
+          "sha256": "31c9a01d84c4c7cdf28a226b87c8c2683c512acac701e3d58c80789982d0f6e3",
+          "bytes": 68457
+        },
+        {
+          "path": "assets/pdf/D050.pdf",
+          "sha256": "3aabfaf447b7fd6102267f4ecefa6065dceccb1c09881c5eb50b72e328f7fa53",
+          "bytes": 68826
+        },
+        {
+          "path": "assets/pdf/D051.pdf",
+          "sha256": "aff6c17be1a205b11978b62f1c84ec2ab70c01efe82490e9f474ac1b7801950d",
+          "bytes": 68965
+        },
+        {
+          "path": "assets/pdf/D052.pdf",
+          "sha256": "a20db85449f69d07e4854667edf1dfd10ac3a25c70878320136e83035290c9d8",
+          "bytes": 68493
+        },
+        {
+          "path": "assets/pdf/D053.pdf",
+          "sha256": "a4b463f6abc3ec400392ef5c4652fcc77de7acc950873f7031f16aeb8cfb035e",
+          "bytes": 69148
+        },
+        {
+          "path": "assets/pdf/D054.pdf",
+          "sha256": "3434fdb1cf096005d4956cd5a86007202647d31b9a12516a1a47bd6d00abdbad",
+          "bytes": 68986
+        },
+        {
+          "path": "assets/pdf/D055.pdf",
+          "sha256": "16457308cd28adaed9e8cb6061f001309b617d6e830e16b71cbc44f475b9ed0e",
+          "bytes": 68349
+        },
+        {
+          "path": "assets/pdf/D056.pdf",
+          "sha256": "6754e11a624503d3ee7f5c4e19d8b9db50862230b53825f89ecf317d98c49939",
+          "bytes": 68981
+        },
+        {
+          "path": "assets/pdf/D057.pdf",
+          "sha256": "da005d839d5d2700b3f5e0219b86a14d649ca242f4aff9030b9ec6eea736b511",
+          "bytes": 68964
+        },
+        {
+          "path": "assets/pdf/D058.pdf",
+          "sha256": "c226aa9b0efd28561e8815268b36ff75c30ac7a654d2acf2a3298d397ad55f0f",
+          "bytes": 68537
+        },
+        {
+          "path": "assets/pdf/D059.pdf",
+          "sha256": "10c6184971424424335c5bf87b64d120a00fcb0b50df69f52da9a9bb7f144200",
+          "bytes": 69130
+        },
+        {
+          "path": "assets/pdf/D060.pdf",
+          "sha256": "7de58da689906c7c2cc08c1a7a6a392b87447b90424f16b43ef421033238d24c",
+          "bytes": 68746
+        },
+        {
+          "path": "assets/pdf/D061.pdf",
+          "sha256": "b8e98ed67eef1af5c76352a2d2a755d774fd43162275342d35c80254ef3d3725",
+          "bytes": 68360
+        },
+        {
+          "path": "assets/pdf/D062.pdf",
+          "sha256": "8c4fdffcf5a2ca925230640197fb01124f0467d9da6c3977f223642cbcc7ae8d",
+          "bytes": 69056
+        },
+        {
+          "path": "assets/pdf/D063.pdf",
+          "sha256": "89ed25e7956eaf7a8bff2e1c57614880fa27fcf86032aa721f2563d664260f38",
+          "bytes": 68997
+        },
+        {
+          "path": "assets/pdf/D064.pdf",
+          "sha256": "5786726d3690daf8ed843aa1787ca0ff768983fb26fcfd3ec3a8d5510fa69177",
+          "bytes": 68389
+        },
+        {
+          "path": "assets/pdf/D065.pdf",
+          "sha256": "76c6fccf14b451501bff7ab4642a185df1ca35e30e245b0f2f52e1e198c9467f",
+          "bytes": 69060
+        },
+        {
+          "path": "assets/pdf/D066.pdf",
+          "sha256": "6b7605c171bb27e241b2fdd5372a1ef9e76e18ff379e43d769a443bcf047c5f3",
+          "bytes": 68824
+        },
+        {
+          "path": "assets/pdf/D067.pdf",
+          "sha256": "0a8e9fbdc05bab81a497703624cb111bec8db85efbb2a108a6d34dd1b51e528a",
+          "bytes": 68287
+        },
+        {
+          "path": "assets/pdf/D068.pdf",
+          "sha256": "f041a632a8f7605d43cceff1cf55110f801ef10bdef69866228bfba73d380e01",
+          "bytes": 69103
+        },
+        {
+          "path": "assets/pdf/D069.pdf",
+          "sha256": "2f7832c56fff3372512e4ef857541d5504a242cbe40314e21c2ff30cb2b0288d",
+          "bytes": 68973
+        },
+        {
+          "path": "assets/pdf/D070.pdf",
+          "sha256": "33356d0d829e9121fc4d1470f32da9aede8153061eac31d188d644c4cd28f020",
+          "bytes": 68133
+        },
+        {
+          "path": "assets/pdf/D071.pdf",
+          "sha256": "10af62a4e1c59a0a79c0cee4f102583f48ee83805a528bee2413a50c4f1684b5",
+          "bytes": 69026
+        },
+        {
+          "path": "assets/pdf/D072.pdf",
+          "sha256": "d683d96f5cf01b79216854399728d5989cc10f50adbe5926b021c3816988eed4",
+          "bytes": 68992
+        },
+        {
+          "path": "assets/pdf/D073.pdf",
+          "sha256": "95e952c15bdc917984a27e82e2f6ebb6d079e310c9612eb0651d2d4131b4a362",
+          "bytes": 68499
+        },
+        {
+          "path": "assets/pdf/D074.pdf",
+          "sha256": "79d4e5cce6395c1660a17351f4e3ba621271de4a6e0b1df58084b8b094f85b5c",
+          "bytes": 69048
+        },
+        {
+          "path": "assets/pdf/D075.pdf",
+          "sha256": "50d2b0f499b672c321ed27b26f7663325341d803ab60660eff07905990cdf4a6",
+          "bytes": 68998
+        },
+        {
+          "path": "assets/pdf/D076.pdf",
+          "sha256": "4f70258cbdfc965c9f92b26dbaebaf06d0d2f858fdd2d43bf3beb0667d29fddd",
+          "bytes": 68476
+        },
+        {
+          "path": "assets/pdf/D077.pdf",
+          "sha256": "ba53953608d2c4d31771d3294a68982cd248fe7d805d165c8269a6d691c4ae1c",
+          "bytes": 68947
+        },
+        {
+          "path": "assets/pdf/D078.pdf",
+          "sha256": "d1b267e445eb18258aa3ece6d40b14b730eec02e52c8c42f562ce43fd99fcf30",
+          "bytes": 68856
+        },
+        {
+          "path": "assets/pdf/D079.pdf",
+          "sha256": "71813ef9a0f25b7cf1f58094a500d241474ae54161effd6c9d7f15d8833435eb",
+          "bytes": 68476
+        },
+        {
+          "path": "assets/pdf/D080.pdf",
+          "sha256": "fc83ad2cbb3504c0fe7327cd11f098c519f18a52e5c06732dc084c9cf3e8eb9d",
+          "bytes": 68867
+        },
+        {
+          "path": "assets/pdf/D081.pdf",
+          "sha256": "efcea5d901bcdd31c5a1eee8c019d8a9075555557729967745db126afc4b8b13",
+          "bytes": 69004
+        },
+        {
+          "path": "assets/pdf/D082.pdf",
+          "sha256": "92dcf8e6db3dce894babc5c436d6d217c00d73916beb9fe46dc998f74c40acb0",
+          "bytes": 68532
+        },
+        {
+          "path": "assets/pdf/D083.pdf",
+          "sha256": "20177bb4dcff13ff82945da627f24e7f363afd292f853ee5fe5530b1d4c95135",
+          "bytes": 69192
+        },
+        {
+          "path": "assets/pdf/D084.pdf",
+          "sha256": "6b09daf0da22bef5f7434d5cbccd5009df0530382912058d8327e0d642dfc3ac",
+          "bytes": 69031
+        },
+        {
+          "path": "assets/pdf/D085.pdf",
+          "sha256": "39cb7b7840a93e340b376cfe3d3b41e44d4f0ac32621c1a6aa67020606efa19f",
+          "bytes": 68540
+        },
+        {
+          "path": "assets/pdf/D086.pdf",
+          "sha256": "ec0486956245f9d065c93a8c6cb76eb445866a7ed9ce0eac70901f5da770239b",
+          "bytes": 69173
+        },
+        {
+          "path": "assets/pdf/D087.pdf",
+          "sha256": "93b84e66d4900571b140c3291b1b0cb2e8bde4b677d426a74dfe795bba799a52",
+          "bytes": 69007
+        },
+        {
+          "path": "assets/pdf/D088.pdf",
+          "sha256": "60d9ab6d62941df18a15172d3fac7cdb4343d02af60ab8b4abc056bd6a3d4e2b",
+          "bytes": 68341
+        },
+        {
+          "path": "assets/pdf/D089.pdf",
+          "sha256": "01facd25d13ee6d56d9b13e614b7d5bbfd8c402f6dd474ecc99b1348f510fdc2",
+          "bytes": 69023
+        },
+        {
+          "path": "assets/pdf/D090.pdf",
+          "sha256": "f60e0ed19b3506eadd818851937b11263894143ec97f87497987d5879f48b694",
+          "bytes": 68745
+        },
+        {
+          "path": "assets/pdf/D091.pdf",
+          "sha256": "1b710848de120c30d93d677f23d3a7d93cf0e5da238051bd86f6220a0a33340a",
+          "bytes": 68285
+        },
+        {
+          "path": "assets/pdf/D092.pdf",
+          "sha256": "4f648eb8e3a9c625935e7f9770147911147953ef59fe5a148da0abcf5dd03ed5",
+          "bytes": 69057
+        },
+        {
+          "path": "assets/pdf/D093.pdf",
+          "sha256": "565b2bcd892dec92b20481cdc38d9eb5130a09c459ed48ab67f6c927db68f800",
+          "bytes": 68985
+        },
+        {
+          "path": "assets/pdf/D094.pdf",
+          "sha256": "bc8a350ec7bdee140d46871959497adb0fdf33f5ad109410bc57a578a2a7a0da",
+          "bytes": 68393
+        },
+        {
+          "path": "assets/pdf/D095.pdf",
+          "sha256": "e8be4a41ff742d16bf89013e04667c7d6756083026a356d949a85bae9370085a",
+          "bytes": 69058
+        },
+        {
+          "path": "assets/pdf/D096.pdf",
+          "sha256": "795a87a6c21a9f81d280709e3c944a93c803e73458fd68e54a14360f20881f65",
+          "bytes": 68970
+        },
+        {
+          "path": "assets/pdf/D097.pdf",
+          "sha256": "7ffed5febcf3a573a36420b7e15caf58f99f00d857c503ca2ae185cb3d83c664",
+          "bytes": 68368
+        },
+        {
+          "path": "assets/pdf/D098.pdf",
+          "sha256": "a30362c4bf387d1c0a334cdbcdba4f1b9d04bcaf2d94b98fa5f8179e1a66ff38",
+          "bytes": 69102
+        },
+        {
+          "path": "assets/pdf/D099.pdf",
+          "sha256": "b1fe492191fda178f70fb4a6f60ee51d96df84728b5be5585e60dc0841216eb7",
+          "bytes": 68820
+        },
+        {
+          "path": "assets/pdf/D100.pdf",
+          "sha256": "8ce1e1d5289258cc6b0716c7e5a5ffa26316a0278322096b8f0bf94d56d50c3c",
+          "bytes": 68129
+        },
+        {
+          "path": "assets/pdf/D101.pdf",
+          "sha256": "09a1b304280232c5273454df30a1be7777ef951483579f119cc3f693ead6ede4",
+          "bytes": 68757
+        },
+        {
+          "path": "assets/pdf/D102.pdf",
+          "sha256": "747c3698d445d258cf68f89a10cf945f2bc2db106972cfafd95e0757b745ef15",
+          "bytes": 68808
+        },
+        {
+          "path": "assets/pdf/D103.pdf",
+          "sha256": "a293f1849055380d4929ad1a66077e9188fe104250376058cde1431f9bcf4cf6",
+          "bytes": 68308
+        },
+        {
+          "path": "assets/pdf/D104.pdf",
+          "sha256": "eb90d4426a8733ba32bbfe99bdb44c9ed73aa3352aa9654767cb431178b9646d",
+          "bytes": 68858
+        },
+        {
+          "path": "assets/pdf/D105.pdf",
+          "sha256": "015472af9b557e77691e1ebcf45a26eae40c500efe03cc0ea9b2d6c0ec61e66b",
+          "bytes": 68812
+        },
+        {
+          "path": "assets/pdf/D106.pdf",
+          "sha256": "4d23f658024c24cad8922c37e5dc8454c1c5084a173006ff400d99721b0283ec",
+          "bytes": 68281
+        },
+        {
+          "path": "assets/pdf/D107.pdf",
+          "sha256": "0e304161961721b27c3dfe9c8ea05f10fbf5f16bf8ba8500be2d4f888c14d501",
+          "bytes": 68838
+        },
+        {
+          "path": "assets/pdf/D108.pdf",
+          "sha256": "82e39f68a032c4d364b6bb22bcf1f94479a13b0f46cb69a2883ac92137b11ef6",
+          "bytes": 68854
+        },
+        {
+          "path": "assets/pdf/D109.pdf",
+          "sha256": "1b70f96a4676e20a3f81ff857117542b064422191c752fce259e57496a13a31d",
+          "bytes": 68288
+        },
+        {
+          "path": "assets/pdf/D110.pdf",
+          "sha256": "b0ea5cf4060fa81f87cc8b98ddfa8317f6a09a0d50ea67e7023c8541b6b3b727",
+          "bytes": 68756
+        },
+        {
+          "path": "assets/pdf/D111.pdf",
+          "sha256": "f25339efa37d8983be88792abfa1442c725dfc4184d9f40c57710295839eab7b",
+          "bytes": 68720
+        },
+        {
+          "path": "assets/pdf/D112.pdf",
+          "sha256": "d3cf11242120a212b978dc2f64c3ae9e9ec9d0ecfbe1c81ccaa3eb5c385e9ea6",
+          "bytes": 68181
+        },
+        {
+          "path": "assets/pdf/D113.pdf",
+          "sha256": "1501c5cebbf93717ade9af1656b01c5f8f0f5c9e26ca774538a5045e9b989352",
+          "bytes": 68989
+        },
+        {
+          "path": "assets/pdf/D114.pdf",
+          "sha256": "e37174a08990a284325e5a89020ec717f1f272c7cb255c62ca348fc53310d071",
+          "bytes": 68819
+        },
+        {
+          "path": "assets/pdf/D115.pdf",
+          "sha256": "2133ecedf4a7cbde3cdf2cccab4498fe7a3e5782219ac9c9393428d895c637f8",
+          "bytes": 68322
+        },
+        {
+          "path": "assets/pdf/D116.pdf",
+          "sha256": "71783c027d12da73c04de34407d0bdf8de077965f4c35124d776fc3174b1d7c9",
+          "bytes": 68973
+        },
+        {
+          "path": "assets/pdf/D117.pdf",
+          "sha256": "abc5ec5b5f925b81213b7c5dc4560ac8012df979b2c8bc7a17ace84ca7d965e7",
+          "bytes": 68799
+        },
+        {
+          "path": "assets/pdf/D118.pdf",
+          "sha256": "7df5948882ed758f69574a69160b091e9db56ad8994f1a3be2035dbd500d790d",
+          "bytes": 68365
+        },
+        {
+          "path": "assets/pdf/D119.pdf",
+          "sha256": "22b0f0b1bb6a74299e8f56b161a3126fa0b8f547293ec4115eb1b028f6dffc79",
+          "bytes": 68972
+        },
+        {
+          "path": "assets/pdf/D120.pdf",
+          "sha256": "7d1c80db87db79e378eab9b08d96ec27fa7554defc032c2d4ac746824c554cea",
+          "bytes": 68808
+        },
+        {
+          "path": "assets/provenance.json",
+          "sha256": "00d353549dc7de8b964b37e994fe03a20ad9cdbb5f65e7adfb8f42832e60966e",
+          "bytes": 131
+        },
+        {
+          "path": "assets/recorded_outputs.json",
+          "sha256": "39ab7371143cdf0cef4991b6925344a201e0c6d6a896e94951dc8dc90ee6ad16",
+          "bytes": 34195
+        },
+        {
+          "path": "assets/tasks.json",
+          "sha256": "fadb559e550ed98073168009ee18ce52ce4b64740017c1e41ea46536506b7296",
+          "bytes": 17429
+        },
+        {
+          "path": "assets/time_records.json",
+          "sha256": "7febbfe8a299351e7653be6ffaed33be0ed85faf338745a06531ccf3c625af26",
+          "bytes": 5885
+        },
+        {
+          "path": "assets/unsupported/ENC01.pdf",
+          "sha256": "93c1c85752c15148b3023aee7b9e89a24814cb9ecc87e023e2a25ec671e213c8",
+          "bytes": 69087
+        },
+        {
+          "path": "assets/unsupported/ENC02.pdf",
+          "sha256": "2e39d5e5f3fa664e713622dfbb6e004de0b31feb76cc800963bded275c511cda",
+          "bytes": 69855
+        },
+        {
+          "path": "assets/unsupported/ENC03.pdf",
+          "sha256": "1f739c07ca4f122e0635bb2c064a54d01d36c04907809eb5de6e05885733b0ae",
+          "bytes": 69791
+        },
+        {
+          "path": "assets/unsupported/ENC04.pdf",
+          "sha256": "549f57e0db546392faf71f3ed00b920c77b933d1aaf951ffe48fd27efd65ec96",
+          "bytes": 69183
+        },
+        {
+          "path": "assets/unsupported/ENC05.pdf",
+          "sha256": "3ab8473fb3aab3d08704148371ddebc5171478806d8cc58742bafeffdd83f383",
+          "bytes": 69855
+        },
+        {
+          "path": "assets/unsupported/ENC06.pdf",
+          "sha256": "fb6d3f815526840772e8f37a97e9d0f170da1f6ea03b54249f171df9ea1b15b2",
+          "bytes": 69775
+        },
+        {
+          "path": "assets/unsupported/SCAN01.pdf",
+          "sha256": "7edce3cd10d77d7fff238e43946c2807ab60ce26a7273930ef62f34e3b6f565e",
+          "bytes": 13221
+        },
+        {
+          "path": "assets/unsupported/SCAN02.pdf",
+          "sha256": "1dd328d348d21a992e1f22baeb85141aed0610aff7fa8c6725c2d94f78e00801",
+          "bytes": 13355
+        },
+        {
+          "path": "assets/unsupported/SCAN03.pdf",
+          "sha256": "2cf2a785b0d433efe1f0081716823bf3635d896b06cb743dcf99c97c7dc97e15",
+          "bytes": 13544
+        },
+        {
+          "path": "assets/unsupported/SCAN04.pdf",
+          "sha256": "de4b37318bbb4350fa9c0da80f6f7e2dc52fb43ad0e635bc54c6894109626e1b",
+          "bytes": 13291
+        },
+        {
+          "path": "assets/unsupported/SCAN05.pdf",
+          "sha256": "45cf933cd3591d14fcafaab781ee330bfce91348a17fb0b49e1f4996898b2040",
+          "bytes": 13372
+        },
+        {
+          "path": "assets/unsupported/SCAN06.pdf",
+          "sha256": "260bfe084906ea2f8a98d51ad271d3f64c2259787ec10d67a892efb6877befda",
+          "bytes": 13566
+        },
+        {
+          "path": "assets/unsupported_inputs.json",
+          "sha256": "a8efc1e1e1ad7818e69453f8a9d4e18be449ca55e96a5f57763af56b8752e937",
+          "bytes": 2951
+        },
+        {
+          "path": "assets/updates.json",
+          "sha256": "85c678087d7e747a0ba45f6f7c9edc3fb6a3ce1d5eb20fbafe5e32201a97d13a",
+          "bytes": 8237
+        }
+      ],
+      "after": [
+        {
+          "path": "assets/access_recovery_scenarios.json",
+          "sha256": "51459dbd48a21898a4f1ada4c6e3c449c94ec4de414cb95e91982329c06e1fcc",
+          "bytes": 5362
+        },
+        {
+          "path": "assets/cost_records.json",
+          "sha256": "7bcf20b66ce8e9528605af2952bdfd02314554661ee839220b73d7adc488bfce",
+          "bytes": 5129
+        },
+        {
+          "path": "assets/documents.json",
+          "sha256": "e76ee7265c14f3e61cc92348e3e2acd4faf6e0981626ce019262b0a5f15ecbba",
+          "bytes": 55085
+        },
+        {
+          "path": "assets/identity.json",
+          "sha256": "362cc4793bc6c7817b3a35c161cd1e55ac67e574ab9343e7cb8d2233f8cde32c",
+          "bytes": 322
+        },
+        {
+          "path": "assets/metadata.json",
+          "sha256": "266b3570032c6b07f9d21f424a2303ccb1b4944898d6e45883b3064bebf4337d",
+          "bytes": 60602
+        },
+        {
+          "path": "assets/observation_records.json",
+          "sha256": "21c7b156713bfe219dda8c95f8157afc660b26db7b9de347144361c7c0d3b908",
+          "bytes": 2696
+        },
+        {
+          "path": "assets/pdf/D001.pdf",
+          "sha256": "3923adb218d9c655c8268b2579d76787a8f13888ea34610ef33f75aeae15d661",
+          "bytes": 68127
+        },
+        {
+          "path": "assets/pdf/D002.pdf",
+          "sha256": "b8e89dad4c42d038f2b4113f9214bb29549bbd8a409ff5ec7da7141a6034fccf",
+          "bytes": 68898
+        },
+        {
+          "path": "assets/pdf/D003.pdf",
+          "sha256": "8f7fa5358060adc226ddd36f5f57b3519bafdd62d9d999cf7edceefda89a6b81",
+          "bytes": 68836
+        },
+        {
+          "path": "assets/pdf/D004.pdf",
+          "sha256": "82739655db2dc761da614ef0c9b80dd254d082f4855498b1ee7282c8e07cf19f",
+          "bytes": 68228
+        },
+        {
+          "path": "assets/pdf/D005.pdf",
+          "sha256": "566ccaf623c390e15d5c3978ccd61577fcd2a50c2d99e165c94c2cbab0d028d1",
+          "bytes": 68908
+        },
+        {
+          "path": "assets/pdf/D006.pdf",
+          "sha256": "fb92e7b3d0aa35242612fdd46f28988d2e807470e318d04a83b87d8164b23882",
+          "bytes": 68820
+        },
+        {
+          "path": "assets/pdf/D007.pdf",
+          "sha256": "3200d2da4a088c1018300b6caee9e9e811033e3eaf7827c6d48f1c034ff096d5",
+          "bytes": 68209
+        },
+        {
+          "path": "assets/pdf/D008.pdf",
+          "sha256": "3e0277cfc83dc7dc2c593f5360db34e14cd3da5cac18fbf7d1160e83078d7cd9",
+          "bytes": 68944
+        },
+        {
+          "path": "assets/pdf/D009.pdf",
+          "sha256": "ef915fd6482edd1a0e96210cf4f407d90126d57489df75df7e514c6b235c7ce6",
+          "bytes": 68820
+        },
+        {
+          "path": "assets/pdf/D010.pdf",
+          "sha256": "b282ff94e544aeeb92fb347a34333e3cb30d803abd93509d3799ae9c0b5def83",
+          "bytes": 68129
+        },
+        {
+          "path": "assets/pdf/D011.pdf",
+          "sha256": "d77b1d5e23a9885fdd3f1178e9b355980f5a1b49765b63159ffdf3b3e900b187",
+          "bytes": 68899
+        },
+        {
+          "path": "assets/pdf/D012.pdf",
+          "sha256": "d8bdb139c897787831603696909151dd180b70d97118e3088cee87f524b0abc9",
+          "bytes": 68807
+        },
+        {
+          "path": "assets/pdf/D013.pdf",
+          "sha256": "f6597b4a94bc31de0fe69540598477ca30f8a8cb2924996ca67e007f13e6f6c8",
+          "bytes": 68447
+        },
+        {
+          "path": "assets/pdf/D014.pdf",
+          "sha256": "94c639b871deaca1483bdf563efebd42cbd5816e73f1dacd3c779812fee5f0be",
+          "bytes": 69004
+        },
+        {
+          "path": "assets/pdf/D015.pdf",
+          "sha256": "eec2d3abb5c1278e6926799ed253afb65de34ce10aee0595eea5d750bb85281d",
+          "bytes": 68946
+        },
+        {
+          "path": "assets/pdf/D016.pdf",
+          "sha256": "3feb504ae2b5cb86851135602968cbda1f78403bea38d0956fd40a971c5c44d4",
+          "bytes": 68421
+        },
+        {
+          "path": "assets/pdf/D017.pdf",
+          "sha256": "fdcbed231f482f20eba567856ccdda646a74efa0bd8276b4a868068fe0dfaa5b",
+          "bytes": 68980
+        },
+        {
+          "path": "assets/pdf/D018.pdf",
+          "sha256": "1c9b1a2c6c2d6d6f5168d92f671d05a1e8b975c43cd3fa9b352b77fda5e3f8c7",
+          "bytes": 68987
+        },
+        {
+          "path": "assets/pdf/D019.pdf",
+          "sha256": "c1bc1efaca6dd1ecb2a15fb5c8b8c4f9b494167e72c23d6858ba70aa2632f85e",
+          "bytes": 68427
+        },
+        {
+          "path": "assets/pdf/D020.pdf",
+          "sha256": "7f5a7dade7a665f3cbb3ddef875e8ee95471e7a93e0e47da48eca75e70664f94",
+          "bytes": 68818
+        },
+        {
+          "path": "assets/pdf/D021.pdf",
+          "sha256": "8888091931a89bf5ef09d31f3afb14ad8f840d13aeca747709c301e7b6ea05f9",
+          "bytes": 68977
+        },
+        {
+          "path": "assets/pdf/D022.pdf",
+          "sha256": "8a789e0398c407c605a991c0f2e719b9c05b21198e94e3c5e6b5b52c118d7029",
+          "bytes": 68363
+        },
+        {
+          "path": "assets/pdf/D023.pdf",
+          "sha256": "800538920f6ed89485e4cc39663bf1cd19aa5d50e7221f9bc2fec568647e2c5c",
+          "bytes": 68998
+        },
+        {
+          "path": "assets/pdf/D024.pdf",
+          "sha256": "9c5ed8fb5d8636e9c4b74a7fa8d88aaf27b8b8dc201dc6a4aa9d1d219f9c9bda",
+          "bytes": 68997
+        },
+        {
+          "path": "assets/pdf/D025.pdf",
+          "sha256": "035a9d776349ed15ae41206c0fc0cc69eee43d6560fcdbbb23d91809898137bc",
+          "bytes": 68504
+        },
+        {
+          "path": "assets/pdf/D026.pdf",
+          "sha256": "3ab10dea11273c89705c20d5cbd306666e25aa2b513a446333a1706207cecafe",
+          "bytes": 69146
+        },
+        {
+          "path": "assets/pdf/D027.pdf",
+          "sha256": "5c7b32602e49cc12d398c6706fd6bf1980d48a78485ac809f3c21263f3e78738",
+          "bytes": 68979
+        },
+        {
+          "path": "assets/pdf/D028.pdf",
+          "sha256": "5887e7a1bcf6f6860eff4a41798fcc226236816f32e9d17789f74623c8575f39",
+          "bytes": 68547
+        },
+        {
+          "path": "assets/pdf/D029.pdf",
+          "sha256": "bac50d6c141c6767057626146a706a8f001219538d41d7e5ce54e365ccb161da",
+          "bytes": 69146
+        },
+        {
+          "path": "assets/pdf/D030.pdf",
+          "sha256": "1c9405da865feb789c685a8275cebe2ea1e0ec3ef063c46f0aab1dec2d0180d6",
+          "bytes": 68763
+        },
+        {
+          "path": "assets/pdf/D031.pdf",
+          "sha256": "9073de284b5efc5206e1c8c9a3465543d838fa73eedb4d7b0907cdd64f6667cc",
+          "bytes": 68407
+        },
+        {
+          "path": "assets/pdf/D032.pdf",
+          "sha256": "40836854bc61f2b625358bcdbe0c9ef82038ece8ae5f2fa7e78cc53e0738ee46",
+          "bytes": 69097
+        },
+        {
+          "path": "assets/pdf/D033.pdf",
+          "sha256": "3e2d061230d98c2aa85155e08d25aface6b9359301f8bb80a704692bc1f7ddba",
+          "bytes": 68864
+        },
+        {
+          "path": "assets/pdf/D034.pdf",
+          "sha256": "a22dbfdd6280f876f10e29fb3439925b37875cb80a40536f010fffdf9a4b9e9c",
+          "bytes": 68322
+        },
+        {
+          "path": "assets/pdf/D035.pdf",
+          "sha256": "3f78ea276c27a9687cb83f8ae9c15175cdb526e370dddf9afc85fbeb721ae2c8",
+          "bytes": 69098
+        },
+        {
+          "path": "assets/pdf/D036.pdf",
+          "sha256": "05c931410ee3fd3c3037d1fdb8fb4b52942e1389c599f80d3939bb07945139e5",
+          "bytes": 69015
+        },
+        {
+          "path": "assets/pdf/D037.pdf",
+          "sha256": "54d6a2e8c45f8a17795b13fd38802402b1c0d6131b41ff89826098b3d1af3433",
+          "bytes": 68412
+        },
+        {
+          "path": "assets/pdf/D038.pdf",
+          "sha256": "81df7b33be9438d801d7befb50a6a311006468c2aa2b2fca601899323db76d05",
+          "bytes": 69144
+        },
+        {
+          "path": "assets/pdf/D039.pdf",
+          "sha256": "27381df7cdfe9836de7e001924181a4ee0095c6f53fdda3ed41f56fd8a095227",
+          "bytes": 69014
+        },
+        {
+          "path": "assets/pdf/D040.pdf",
+          "sha256": "c182f26eab45dc63827d23b502470339ed191b21bcad14f5f92c54ab0e5049cf",
+          "bytes": 68153
+        },
+        {
+          "path": "assets/pdf/D041.pdf",
+          "sha256": "e3df926665cce053cf4f735e8b2dae5849d2697e8bb98313a963f650eff2cebe",
+          "bytes": 69009
+        },
+        {
+          "path": "assets/pdf/D042.pdf",
+          "sha256": "d85ea837765cbad6aa8e04443f94e47d10f13d20332bde3ed76a4d7d14e6d7f6",
+          "bytes": 68968
+        },
+        {
+          "path": "assets/pdf/D043.pdf",
+          "sha256": "1be8bd203fda958d7fa683d8acaac5f34f2661e7596336237dccee2f9f243606",
+          "bytes": 68475
+        },
+        {
+          "path": "assets/pdf/D044.pdf",
+          "sha256": "7c230a3dcbf59c4faf5edc6e3f4dc06f145e438a75812edbea4112f08b797295",
+          "bytes": 68932
+        },
+        {
+          "path": "assets/pdf/D045.pdf",
+          "sha256": "4f92653c42d150cd713f2416ef977866b8cc537af935cf795a0eff9d53c71e1c",
+          "bytes": 68833
+        },
+        {
+          "path": "assets/pdf/D046.pdf",
+          "sha256": "0ccc7eedc2a88a327b5012b8e2ffdff04fd7bf238d3acd0deabaef54a240e259",
+          "bytes": 68455
+        },
+        {
+          "path": "assets/pdf/D047.pdf",
+          "sha256": "13c31b5ed80564439889537885fe0955319fdebe919d32289ebab766259657e0",
+          "bytes": 69011
+        },
+        {
+          "path": "assets/pdf/D048.pdf",
+          "sha256": "e561cdc23ba2677bcd293677f6ba137626b4b8be906573f12610762fa2b7f90e",
+          "bytes": 69021
+        },
+        {
+          "path": "assets/pdf/D049.pdf",
+          "sha256": "31c9a01d84c4c7cdf28a226b87c8c2683c512acac701e3d58c80789982d0f6e3",
+          "bytes": 68457
+        },
+        {
+          "path": "assets/pdf/D050.pdf",
+          "sha256": "3aabfaf447b7fd6102267f4ecefa6065dceccb1c09881c5eb50b72e328f7fa53",
+          "bytes": 68826
+        },
+        {
+          "path": "assets/pdf/D051.pdf",
+          "sha256": "aff6c17be1a205b11978b62f1c84ec2ab70c01efe82490e9f474ac1b7801950d",
+          "bytes": 68965
+        },
+        {
+          "path": "assets/pdf/D052.pdf",
+          "sha256": "a20db85449f69d07e4854667edf1dfd10ac3a25c70878320136e83035290c9d8",
+          "bytes": 68493
+        },
+        {
+          "path": "assets/pdf/D053.pdf",
+          "sha256": "a4b463f6abc3ec400392ef5c4652fcc77de7acc950873f7031f16aeb8cfb035e",
+          "bytes": 69148
+        },
+        {
+          "path": "assets/pdf/D054.pdf",
+          "sha256": "3434fdb1cf096005d4956cd5a86007202647d31b9a12516a1a47bd6d00abdbad",
+          "bytes": 68986
+        },
+        {
+          "path": "assets/pdf/D055.pdf",
+          "sha256": "16457308cd28adaed9e8cb6061f001309b617d6e830e16b71cbc44f475b9ed0e",
+          "bytes": 68349
+        },
+        {
+          "path": "assets/pdf/D056.pdf",
+          "sha256": "6754e11a624503d3ee7f5c4e19d8b9db50862230b53825f89ecf317d98c49939",
+          "bytes": 68981
+        },
+        {
+          "path": "assets/pdf/D057.pdf",
+          "sha256": "da005d839d5d2700b3f5e0219b86a14d649ca242f4aff9030b9ec6eea736b511",
+          "bytes": 68964
+        },
+        {
+          "path": "assets/pdf/D058.pdf",
+          "sha256": "c226aa9b0efd28561e8815268b36ff75c30ac7a654d2acf2a3298d397ad55f0f",
+          "bytes": 68537
+        },
+        {
+          "path": "assets/pdf/D059.pdf",
+          "sha256": "10c6184971424424335c5bf87b64d120a00fcb0b50df69f52da9a9bb7f144200",
+          "bytes": 69130
+        },
+        {
+          "path": "assets/pdf/D060.pdf",
+          "sha256": "7de58da689906c7c2cc08c1a7a6a392b87447b90424f16b43ef421033238d24c",
+          "bytes": 68746
+        },
+        {
+          "path": "assets/pdf/D061.pdf",
+          "sha256": "b8e98ed67eef1af5c76352a2d2a755d774fd43162275342d35c80254ef3d3725",
+          "bytes": 68360
+        },
+        {
+          "path": "assets/pdf/D062.pdf",
+          "sha256": "8c4fdffcf5a2ca925230640197fb01124f0467d9da6c3977f223642cbcc7ae8d",
+          "bytes": 69056
+        },
+        {
+          "path": "assets/pdf/D063.pdf",
+          "sha256": "89ed25e7956eaf7a8bff2e1c57614880fa27fcf86032aa721f2563d664260f38",
+          "bytes": 68997
+        },
+        {
+          "path": "assets/pdf/D064.pdf",
+          "sha256": "5786726d3690daf8ed843aa1787ca0ff768983fb26fcfd3ec3a8d5510fa69177",
+          "bytes": 68389
+        },
+        {
+          "path": "assets/pdf/D065.pdf",
+          "sha256": "76c6fccf14b451501bff7ab4642a185df1ca35e30e245b0f2f52e1e198c9467f",
+          "bytes": 69060
+        },
+        {
+          "path": "assets/pdf/D066.pdf",
+          "sha256": "6b7605c171bb27e241b2fdd5372a1ef9e76e18ff379e43d769a443bcf047c5f3",
+          "bytes": 68824
+        },
+        {
+          "path": "assets/pdf/D067.pdf",
+          "sha256": "0a8e9fbdc05bab81a497703624cb111bec8db85efbb2a108a6d34dd1b51e528a",
+          "bytes": 68287
+        },
+        {
+          "path": "assets/pdf/D068.pdf",
+          "sha256": "f041a632a8f7605d43cceff1cf55110f801ef10bdef69866228bfba73d380e01",
+          "bytes": 69103
+        },
+        {
+          "path": "assets/pdf/D069.pdf",
+          "sha256": "2f7832c56fff3372512e4ef857541d5504a242cbe40314e21c2ff30cb2b0288d",
+          "bytes": 68973
+        },
+        {
+          "path": "assets/pdf/D070.pdf",
+          "sha256": "33356d0d829e9121fc4d1470f32da9aede8153061eac31d188d644c4cd28f020",
+          "bytes": 68133
+        },
+        {
+          "path": "assets/pdf/D071.pdf",
+          "sha256": "10af62a4e1c59a0a79c0cee4f102583f48ee83805a528bee2413a50c4f1684b5",
+          "bytes": 69026
+        },
+        {
+          "path": "assets/pdf/D072.pdf",
+          "sha256": "d683d96f5cf01b79216854399728d5989cc10f50adbe5926b021c3816988eed4",
+          "bytes": 68992
+        },
+        {
+          "path": "assets/pdf/D073.pdf",
+          "sha256": "95e952c15bdc917984a27e82e2f6ebb6d079e310c9612eb0651d2d4131b4a362",
+          "bytes": 68499
+        },
+        {
+          "path": "assets/pdf/D074.pdf",
+          "sha256": "79d4e5cce6395c1660a17351f4e3ba621271de4a6e0b1df58084b8b094f85b5c",
+          "bytes": 69048
+        },
+        {
+          "path": "assets/pdf/D075.pdf",
+          "sha256": "50d2b0f499b672c321ed27b26f7663325341d803ab60660eff07905990cdf4a6",
+          "bytes": 68998
+        },
+        {
+          "path": "assets/pdf/D076.pdf",
+          "sha256": "4f70258cbdfc965c9f92b26dbaebaf06d0d2f858fdd2d43bf3beb0667d29fddd",
+          "bytes": 68476
+        },
+        {
+          "path": "assets/pdf/D077.pdf",
+          "sha256": "ba53953608d2c4d31771d3294a68982cd248fe7d805d165c8269a6d691c4ae1c",
+          "bytes": 68947
+        },
+        {
+          "path": "assets/pdf/D078.pdf",
+          "sha256": "d1b267e445eb18258aa3ece6d40b14b730eec02e52c8c42f562ce43fd99fcf30",
+          "bytes": 68856
+        },
+        {
+          "path": "assets/pdf/D079.pdf",
+          "sha256": "71813ef9a0f25b7cf1f58094a500d241474ae54161effd6c9d7f15d8833435eb",
+          "bytes": 68476
+        },
+        {
+          "path": "assets/pdf/D080.pdf",
+          "sha256": "fc83ad2cbb3504c0fe7327cd11f098c519f18a52e5c06732dc084c9cf3e8eb9d",
+          "bytes": 68867
+        },
+        {
+          "path": "assets/pdf/D081.pdf",
+          "sha256": "efcea5d901bcdd31c5a1eee8c019d8a9075555557729967745db126afc4b8b13",
+          "bytes": 69004
+        },
+        {
+          "path": "assets/pdf/D082.pdf",
+          "sha256": "92dcf8e6db3dce894babc5c436d6d217c00d73916beb9fe46dc998f74c40acb0",
+          "bytes": 68532
+        },
+        {
+          "path": "assets/pdf/D083.pdf",
+          "sha256": "20177bb4dcff13ff82945da627f24e7f363afd292f853ee5fe5530b1d4c95135",
+          "bytes": 69192
+        },
+        {
+          "path": "assets/pdf/D084.pdf",
+          "sha256": "6b09daf0da22bef5f7434d5cbccd5009df0530382912058d8327e0d642dfc3ac",
+          "bytes": 69031
+        },
+        {
+          "path": "assets/pdf/D085.pdf",
+          "sha256": "39cb7b7840a93e340b376cfe3d3b41e44d4f0ac32621c1a6aa67020606efa19f",
+          "bytes": 68540
+        },
+        {
+          "path": "assets/pdf/D086.pdf",
+          "sha256": "ec0486956245f9d065c93a8c6cb76eb445866a7ed9ce0eac70901f5da770239b",
+          "bytes": 69173
+        },
+        {
+          "path": "assets/pdf/D087.pdf",
+          "sha256": "93b84e66d4900571b140c3291b1b0cb2e8bde4b677d426a74dfe795bba799a52",
+          "bytes": 69007
+        },
+        {
+          "path": "assets/pdf/D088.pdf",
+          "sha256": "60d9ab6d62941df18a15172d3fac7cdb4343d02af60ab8b4abc056bd6a3d4e2b",
+          "bytes": 68341
+        },
+        {
+          "path": "assets/pdf/D089.pdf",
+          "sha256": "01facd25d13ee6d56d9b13e614b7d5bbfd8c402f6dd474ecc99b1348f510fdc2",
+          "bytes": 69023
+        },
+        {
+          "path": "assets/pdf/D090.pdf",
+          "sha256": "f60e0ed19b3506eadd818851937b11263894143ec97f87497987d5879f48b694",
+          "bytes": 68745
+        },
+        {
+          "path": "assets/pdf/D091.pdf",
+          "sha256": "1b710848de120c30d93d677f23d3a7d93cf0e5da238051bd86f6220a0a33340a",
+          "bytes": 68285
+        },
+        {
+          "path": "assets/pdf/D092.pdf",
+          "sha256": "4f648eb8e3a9c625935e7f9770147911147953ef59fe5a148da0abcf5dd03ed5",
+          "bytes": 69057
+        },
+        {
+          "path": "assets/pdf/D093.pdf",
+          "sha256": "565b2bcd892dec92b20481cdc38d9eb5130a09c459ed48ab67f6c927db68f800",
+          "bytes": 68985
+        },
+        {
+          "path": "assets/pdf/D094.pdf",
+          "sha256": "bc8a350ec7bdee140d46871959497adb0fdf33f5ad109410bc57a578a2a7a0da",
+          "bytes": 68393
+        },
+        {
+          "path": "assets/pdf/D095.pdf",
+          "sha256": "e8be4a41ff742d16bf89013e04667c7d6756083026a356d949a85bae9370085a",
+          "bytes": 69058
+        },
+        {
+          "path": "assets/pdf/D096.pdf",
+          "sha256": "795a87a6c21a9f81d280709e3c944a93c803e73458fd68e54a14360f20881f65",
+          "bytes": 68970
+        },
+        {
+          "path": "assets/pdf/D097.pdf",
+          "sha256": "7ffed5febcf3a573a36420b7e15caf58f99f00d857c503ca2ae185cb3d83c664",
+          "bytes": 68368
+        },
+        {
+          "path": "assets/pdf/D098.pdf",
+          "sha256": "a30362c4bf387d1c0a334cdbcdba4f1b9d04bcaf2d94b98fa5f8179e1a66ff38",
+          "bytes": 69102
+        },
+        {
+          "path": "assets/pdf/D099.pdf",
+          "sha256": "b1fe492191fda178f70fb4a6f60ee51d96df84728b5be5585e60dc0841216eb7",
+          "bytes": 68820
+        },
+        {
+          "path": "assets/pdf/D100.pdf",
+          "sha256": "8ce1e1d5289258cc6b0716c7e5a5ffa26316a0278322096b8f0bf94d56d50c3c",
+          "bytes": 68129
+        },
+        {
+          "path": "assets/pdf/D101.pdf",
+          "sha256": "09a1b304280232c5273454df30a1be7777ef951483579f119cc3f693ead6ede4",
+          "bytes": 68757
+        },
+        {
+          "path": "assets/pdf/D102.pdf",
+          "sha256": "747c3698d445d258cf68f89a10cf945f2bc2db106972cfafd95e0757b745ef15",
+          "bytes": 68808
+        },
+        {
+          "path": "assets/pdf/D103.pdf",
+          "sha256": "a293f1849055380d4929ad1a66077e9188fe104250376058cde1431f9bcf4cf6",
+          "bytes": 68308
+        },
+        {
+          "path": "assets/pdf/D104.pdf",
+          "sha256": "eb90d4426a8733ba32bbfe99bdb44c9ed73aa3352aa9654767cb431178b9646d",
+          "bytes": 68858
+        },
+        {
+          "path": "assets/pdf/D105.pdf",
+          "sha256": "015472af9b557e77691e1ebcf45a26eae40c500efe03cc0ea9b2d6c0ec61e66b",
+          "bytes": 68812
+        },
+        {
+          "path": "assets/pdf/D106.pdf",
+          "sha256": "4d23f658024c24cad8922c37e5dc8454c1c5084a173006ff400d99721b0283ec",
+          "bytes": 68281
+        },
+        {
+          "path": "assets/pdf/D107.pdf",
+          "sha256": "0e304161961721b27c3dfe9c8ea05f10fbf5f16bf8ba8500be2d4f888c14d501",
+          "bytes": 68838
+        },
+        {
+          "path": "assets/pdf/D108.pdf",
+          "sha256": "82e39f68a032c4d364b6bb22bcf1f94479a13b0f46cb69a2883ac92137b11ef6",
+          "bytes": 68854
+        },
+        {
+          "path": "assets/pdf/D109.pdf",
+          "sha256": "1b70f96a4676e20a3f81ff857117542b064422191c752fce259e57496a13a31d",
+          "bytes": 68288
+        },
+        {
+          "path": "assets/pdf/D110.pdf",
+          "sha256": "b0ea5cf4060fa81f87cc8b98ddfa8317f6a09a0d50ea67e7023c8541b6b3b727",
+          "bytes": 68756
+        },
+        {
+          "path": "assets/pdf/D111.pdf",
+          "sha256": "f25339efa37d8983be88792abfa1442c725dfc4184d9f40c57710295839eab7b",
+          "bytes": 68720
+        },
+        {
+          "path": "assets/pdf/D112.pdf",
+          "sha256": "d3cf11242120a212b978dc2f64c3ae9e9ec9d0ecfbe1c81ccaa3eb5c385e9ea6",
+          "bytes": 68181
+        },
+        {
+          "path": "assets/pdf/D113.pdf",
+          "sha256": "1501c5cebbf93717ade9af1656b01c5f8f0f5c9e26ca774538a5045e9b989352",
+          "bytes": 68989
+        },
+        {
+          "path": "assets/pdf/D114.pdf",
+          "sha256": "e37174a08990a284325e5a89020ec717f1f272c7cb255c62ca348fc53310d071",
+          "bytes": 68819
+        },
+        {
+          "path": "assets/pdf/D115.pdf",
+          "sha256": "2133ecedf4a7cbde3cdf2cccab4498fe7a3e5782219ac9c9393428d895c637f8",
+          "bytes": 68322
+        },
+        {
+          "path": "assets/pdf/D116.pdf",
+          "sha256": "71783c027d12da73c04de34407d0bdf8de077965f4c35124d776fc3174b1d7c9",
+          "bytes": 68973
+        },
+        {
+          "path": "assets/pdf/D117.pdf",
+          "sha256": "abc5ec5b5f925b81213b7c5dc4560ac8012df979b2c8bc7a17ace84ca7d965e7",
+          "bytes": 68799
+        },
+        {
+          "path": "assets/pdf/D118.pdf",
+          "sha256": "7df5948882ed758f69574a69160b091e9db56ad8994f1a3be2035dbd500d790d",
+          "bytes": 68365
+        },
+        {
+          "path": "assets/pdf/D119.pdf",
+          "sha256": "22b0f0b1bb6a74299e8f56b161a3126fa0b8f547293ec4115eb1b028f6dffc79",
+          "bytes": 68972
+        },
+        {
+          "path": "assets/pdf/D120.pdf",
+          "sha256": "7d1c80db87db79e378eab9b08d96ec27fa7554defc032c2d4ac746824c554cea",
+          "bytes": 68808
+        },
+        {
+          "path": "assets/provenance.json",
+          "sha256": "00d353549dc7de8b964b37e994fe03a20ad9cdbb5f65e7adfb8f42832e60966e",
+          "bytes": 131
+        },
+        {
+          "path": "assets/recorded_outputs.json",
+          "sha256": "39ab7371143cdf0cef4991b6925344a201e0c6d6a896e94951dc8dc90ee6ad16",
+          "bytes": 34195
+        },
+        {
+          "path": "assets/s12-sequence.json",
+          "sha256": "954c9a7ade7e5878effb595720f4a652a1a31ec00f819b2a399e708d5dfea03d",
+          "bytes": 6010
+        },
+        {
+          "path": "assets/tasks.json",
+          "sha256": "fadb559e550ed98073168009ee18ce52ce4b64740017c1e41ea46536506b7296",
+          "bytes": 17429
+        },
+        {
+          "path": "assets/time_records.json",
+          "sha256": "7febbfe8a299351e7653be6ffaed33be0ed85faf338745a06531ccf3c625af26",
+          "bytes": 5885
+        },
+        {
+          "path": "assets/unsupported/ENC01.pdf",
+          "sha256": "93c1c85752c15148b3023aee7b9e89a24814cb9ecc87e023e2a25ec671e213c8",
+          "bytes": 69087
+        },
+        {
+          "path": "assets/unsupported/ENC02.pdf",
+          "sha256": "2e39d5e5f3fa664e713622dfbb6e004de0b31feb76cc800963bded275c511cda",
+          "bytes": 69855
+        },
+        {
+          "path": "assets/unsupported/ENC03.pdf",
+          "sha256": "1f739c07ca4f122e0635bb2c064a54d01d36c04907809eb5de6e05885733b0ae",
+          "bytes": 69791
+        },
+        {
+          "path": "assets/unsupported/ENC04.pdf",
+          "sha256": "549f57e0db546392faf71f3ed00b920c77b933d1aaf951ffe48fd27efd65ec96",
+          "bytes": 69183
+        },
+        {
+          "path": "assets/unsupported/ENC05.pdf",
+          "sha256": "3ab8473fb3aab3d08704148371ddebc5171478806d8cc58742bafeffdd83f383",
+          "bytes": 69855
+        },
+        {
+          "path": "assets/unsupported/ENC06.pdf",
+          "sha256": "fb6d3f815526840772e8f37a97e9d0f170da1f6ea03b54249f171df9ea1b15b2",
+          "bytes": 69775
+        },
+        {
+          "path": "assets/unsupported/SCAN01.pdf",
+          "sha256": "7edce3cd10d77d7fff238e43946c2807ab60ce26a7273930ef62f34e3b6f565e",
+          "bytes": 13221
+        },
+        {
+          "path": "assets/unsupported/SCAN02.pdf",
+          "sha256": "1dd328d348d21a992e1f22baeb85141aed0610aff7fa8c6725c2d94f78e00801",
+          "bytes": 13355
+        },
+        {
+          "path": "assets/unsupported/SCAN03.pdf",
+          "sha256": "2cf2a785b0d433efe1f0081716823bf3635d896b06cb743dcf99c97c7dc97e15",
+          "bytes": 13544
+        },
+        {
+          "path": "assets/unsupported/SCAN04.pdf",
+          "sha256": "de4b37318bbb4350fa9c0da80f6f7e2dc52fb43ad0e635bc54c6894109626e1b",
+          "bytes": 13291
+        },
+        {
+          "path": "assets/unsupported/SCAN05.pdf",
+          "sha256": "45cf933cd3591d14fcafaab781ee330bfce91348a17fb0b49e1f4996898b2040",
+          "bytes": 13372
+        },
+        {
+          "path": "assets/unsupported/SCAN06.pdf",
+          "sha256": "260bfe084906ea2f8a98d51ad271d3f64c2259787ec10d67a892efb6877befda",
+          "bytes": 13566
+        },
+        {
+          "path": "assets/unsupported_inputs.json",
+          "sha256": "a8efc1e1e1ad7818e69453f8a9d4e18be449ca55e96a5f57763af56b8752e937",
+          "bytes": 2951
+        },
+        {
+          "path": "assets/updates.json",
+          "sha256": "85c678087d7e747a0ba45f6f7c9edc3fb6a3ce1d5eb20fbafe5e32201a97d13a",
+          "bytes": 8237
+        }
+      ]
+    },
+    {
+      "path": "/evidence/8/source",
+      "before": "현재 실행 관리자가 작성·생성한 합성 사례 C 자료",
+      "after": "이전 사례 C 자료를 유지하고 현재 실행 관리자가 S12 관련 명세·자료·환경 연결만 보완한 합성 입력"
+    },
+    {
+      "path": "/evidence/9/records/runtime_id",
+      "before": "P1-R-runtime-1",
+      "after": "P1-R-runtime-2-s12"
+    },
+    {
+      "path": "/evidence/9/records/s12_test_harness",
+      "before": null,
+      "after": {
+        "sequence_ref": "assets/s12-sequence.json",
+        "target": "doc_service.jobs.complete_job",
+        "adapter_is_test_only": true,
+        "public_cli_operation_added": false,
+        "execution": "unittest in one process; use fresh isolated state for this sequence; ordinary requests use the same dispatcher as the JSON-lines CLI. No wall-clock sleep or concurrent process required.",
+        "capture_next_completion": "Install a one-shot observer for the next owned D001 process. Deep-copy the actual completed envelope immediately before the normal handler call, bind initial_completion and initial_process.job_id, then allow the normal handler to commit.",
+        "redeliver_completion": "Pass the exact saved envelope to the production completion handler without rerunning extraction/provider. Return its actual outcome; adapter must not implement version checks itself.",
+        "inspect_state": "Snapshot document, metadata, confirmations, original SHA-256, edit history, index, and original job record after edit; compare after each redelivery. Ignore only content-free diagnostic logs.",
+        "ingest_setup": "For this sequence ingest returns received/version 1; process is the next explicit request. The response-example contract remains the same.",
+        "not_executed": "This is an interface/test contract to implement later; no doc_service or test adapter has been implemented or executed."
+      }
+    },
+    {
+      "path": "/evidence/9/source",
+      "before": "현재 실행 관리자가 작성·생성한 합성 사례 C 자료",
+      "after": "이전 사례 C 자료를 유지하고 현재 실행 관리자가 S12 관련 명세·자료·환경 연결만 보완한 합성 입력"
+    },
+    {
+      "path": "/facts/0/statement",
+      "before": "사용자가 기존 제3 가상 사례 C를 개정 0.9로 대상 분류·배정부터 여섯 독립 검토·취합까지 새 에이전트로 한 번 전체 실행하도록 요청했다.",
+      "after": "사용자가 사례 C의 S12 상태·버전·재생 자료 연결과 작업 순서를 보완하고 개정 0.9의 분류·여섯 독립 검토·취합을 새 에이전트로 한 번 전체 실행하도록 요청했다."
+    },
+    {
+      "path": "/facts/1/statement",
+      "before": "E0–E9의 고객·시간·비용·품질·보안 관측은 합성 자료다. E8의 PDF·질의·정답·반환 파일은 이전 C 준비 단계에서 실제 생성했고 파일 구조·추출·상호 정합성을 검사했다. 이번 계획·검토·취합은 새 에이전트가 생성하며, 이것이 원천 관측의 실측이나 실제 서비스·실시간 추론·고객·결제·보안 시험의 수행을 뜻하지는 않는다.",
+      "after": "E0–E9의 고객·시간·비용·품질·보안 관측은 합성 자료다. 기존 PDF·검색·메타데이터 파일은 유지하고 이번에는 S12의 명세·정적 시험 벡터·하네스 연결만 구체화했다. 기존 S12 observed 문구는 작성된 합성 관측으로 승계하며 새 상세 순서를 실제 실행한 증거가 아니다. 이번 계획·검토·취합은 새 에이전트 출력이며 서비스·실시간 추론·고객·결제·보안 동작 시험을 실행했다는 뜻이 아니다."
+    }
+  ],
+  "preserved_evidence_ids": [
+    "E0",
+    "E1",
+    "E2-A",
+    "E3",
+    "E4",
+    "E6"
+  ],
+  "preserved_evidence_match": true,
+  "e5_non_s12_unchanged": true,
+  "artifact_inventory_unchanged": true,
+  "decision_scope_unchanged": true,
+  "role_instructions_unchanged": true,
+  "changed_existing_asset_files": [
+    {
+      "path": "assets/access_recovery_scenarios.json",
+      "before_sha256": "212d63f0fdb64b267a202127efcfd9584441b3930c10e932ff799528e2cbc4b4",
+      "after_sha256": "51459dbd48a21898a4f1ada4c6e3c449c94ec4de414cb95e91982329c06e1fcc"
+    }
+  ],
+  "new_asset_files": [
+    "assets/s12-sequence.json"
+  ],
+  "old_answers_copied": false
+}

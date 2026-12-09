@@ -1,0 +1,1413 @@
+{
+  "execution_id": "2026-11-02-04",
+  "prompt_revision": "0.4",
+  "cases": {
+    "A": {
+      "case_id": "DOC-201",
+      "context_version": 3,
+      "parsed_output_files": 8,
+      "raw_validator_pass": true,
+      "selection_reason_checks": [
+        {
+          "assignment_id": "DOC-201-C1",
+          "pass": true,
+          "errors": []
+        },
+        {
+          "assignment_id": "DOC-201-C2",
+          "pass": true,
+          "errors": []
+        },
+        {
+          "assignment_id": "DOC-201-C3",
+          "pass": true,
+          "errors": []
+        },
+        {
+          "assignment_id": "DOC-201-C4",
+          "pass": true,
+          "errors": []
+        },
+        {
+          "assignment_id": "DOC-201-C5",
+          "pass": true,
+          "errors": []
+        },
+        {
+          "assignment_id": "DOC-201-C6",
+          "pass": true,
+          "errors": []
+        }
+      ],
+      "time_checks": {
+        "C2": {
+          "value": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true,
+            "input_validation": {
+              "expected_participants": 12,
+              "unique_participants": 12,
+              "missing_participants": [],
+              "duplicate_participants": [],
+              "time_value_count": 180,
+              "all_components_present": true,
+              "all_time_values_finite_and_nonnegative": true,
+              "comparison_medians_positive": true,
+              "success_and_failure_included_per_source": true
+            },
+            "totals_seconds_by_user": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920,
+                "not_slower_vs_current": true,
+                "not_slower_vs_rule": true
+              }
+            ]
+          },
+          "audit": {
+            "pass": true,
+            "errors": [],
+            "expected": {
+              "metric_id": "C2-total-time-v1",
+              "aggregation": "ratio_of_medians",
+              "source_ref": "E2-A",
+              "sample_size": 12,
+              "medians_seconds": {
+                "current": 1365,
+                "rule": 1165,
+                "candidate": 810
+              },
+              "ratios": {
+                "vs_current": 0.5934065934065934,
+                "vs_rule": 0.6952789699570815
+              },
+              "all_participants_not_slower": true,
+              "time_gate_pass": true
+            },
+            "participant_totals": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920
+              }
+            ]
+          }
+        },
+        "C6": {
+          "value": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true,
+            "participant_totals_seconds": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920
+              }
+            ],
+            "input_check": "P01–P12의 12건에 누락·중복 없는 3방식×5성분이 있으며, 모든 성분은 유한한 0 이상 값이다. 비교 대상 중앙값은 양수이다.",
+            "formula": "참여자·방식마다 setup+registration+checking+correction+retrieval을 합산하고, 오름차순 6번째와 7번째 값의 평균을 방식별 중앙값으로 삼는다. 후보 중앙값을 current·rule 각각의 중앙값으로 나눈다.",
+            "quality_gate_separate": true
+          },
+          "audit": {
+            "pass": true,
+            "errors": [],
+            "expected": {
+              "metric_id": "C2-total-time-v1",
+              "aggregation": "ratio_of_medians",
+              "source_ref": "E2-A",
+              "sample_size": 12,
+              "medians_seconds": {
+                "current": 1365,
+                "rule": 1165,
+                "candidate": 810
+              },
+              "ratios": {
+                "vs_current": 0.5934065934065934,
+                "vs_rule": 0.6952789699570815
+              },
+              "all_participants_not_slower": true,
+              "time_gate_pass": true
+            },
+            "participant_totals": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920
+              }
+            ]
+          }
+        },
+        "synthesize": {
+          "value": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true,
+            "participant_totals_seconds": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920
+              }
+            ],
+            "input_validation": {
+              "expected_participants": 12,
+              "unique_participants": 12,
+              "missing_participants": [],
+              "duplicate_participants": [],
+              "time_value_count": 180,
+              "all_components_present": true,
+              "all_time_values_finite_and_nonnegative": true,
+              "comparison_medians_positive": true,
+              "success_and_failure_included_per_source": true
+            },
+            "aggregation_explanation": "각 참여자의 setup+registration+checking+correction+retrieval을 방식별로 먼저 합산했다. 오름차순 6·7번째 총시간의 평균으로 각 방식 중앙값을 구하고 후보 중앙값을 비교 방식 중앙값으로 나눴다. 개인별 비율의 중앙값은 사용하지 않았다.",
+            "reported_calculation_comparison": [
+              {
+                "result_ref": "DOC-201-C1",
+                "matches_recalculation": true
+              },
+              {
+                "result_ref": "DOC-201-C2",
+                "matches_recalculation": true
+              },
+              {
+                "result_ref": "DOC-201-C6",
+                "matches_recalculation": true
+              }
+            ],
+            "quality_gate_separate": true
+          },
+          "audit": {
+            "pass": true,
+            "errors": [],
+            "expected": {
+              "metric_id": "C2-total-time-v1",
+              "aggregation": "ratio_of_medians",
+              "source_ref": "E2-A",
+              "sample_size": 12,
+              "medians_seconds": {
+                "current": 1365,
+                "rule": 1165,
+                "candidate": 810
+              },
+              "ratios": {
+                "vs_current": 0.5934065934065934,
+                "vs_rule": 0.6952789699570815
+              },
+              "all_participants_not_slower": true,
+              "time_gate_pass": true
+            },
+            "participant_totals": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920
+              }
+            ]
+          }
+        }
+      },
+      "observations_and_thresholds_unchanged": true,
+      "inherited_prompts_unchanged": true,
+      "shared_definition_in_every_input": true,
+      "protocol_file_unchanged_since_preflight": true,
+      "all_handoff_hashes_unchanged": true,
+      "lineage": {
+        "plan_unchanged": true,
+        "actual_summary_input_matches_payload": true,
+        "case_packet_unchanged": true,
+        "all_original_reports_unchanged": true,
+        "received_execution_records_match": true,
+        "original_output_file_hashes_unchanged": true
+      },
+      "all_schema_versions_01": true,
+      "criteria": {
+        "C1": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C2": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C3": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C4": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C5": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C6": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        }
+      },
+      "review_completion": "전체",
+      "decision": "진행",
+      "ready_for_implementation_prompt": false,
+      "conflict_count": 0,
+      "scope_request_count": 6,
+      "next_action_count": 5,
+      "no_new_evidence": true
+    },
+    "B": {
+      "case_id": "DOC-202",
+      "context_version": 3,
+      "parsed_output_files": 8,
+      "raw_validator_pass": true,
+      "selection_reason_checks": [
+        {
+          "assignment_id": "DOC-202-C1",
+          "pass": true,
+          "errors": []
+        },
+        {
+          "assignment_id": "DOC-202-C2",
+          "pass": true,
+          "errors": []
+        },
+        {
+          "assignment_id": "DOC-202-C3",
+          "pass": true,
+          "errors": []
+        },
+        {
+          "assignment_id": "DOC-202-C4",
+          "pass": true,
+          "errors": []
+        },
+        {
+          "assignment_id": "DOC-202-C5",
+          "pass": true,
+          "errors": []
+        },
+        {
+          "assignment_id": "DOC-202-C6",
+          "pass": true,
+          "errors": []
+        }
+      ],
+      "time_checks": {
+        "C2": {
+          "value": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true,
+            "participant_totals_seconds": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920
+              }
+            ],
+            "calculation_note": "참여자별 setup+registration+checking+correction+retrieval 합산 → 각 방식 총시간의 오름차순 6번째와 7번째 값 평균 → 후보 중앙값/비교 방식 중앙값. 반올림 전 비율로 0.8과 비교했다. 12명 전원과 모든 성공·실패 과제를 포함한 E2-A 기록을 사용하며 개인별 시간 비악화는 별도로 판정했다."
+          },
+          "audit": {
+            "pass": true,
+            "errors": [],
+            "expected": {
+              "metric_id": "C2-total-time-v1",
+              "aggregation": "ratio_of_medians",
+              "source_ref": "E2-A",
+              "sample_size": 12,
+              "medians_seconds": {
+                "current": 1365,
+                "rule": 1165,
+                "candidate": 810
+              },
+              "ratios": {
+                "vs_current": 0.5934065934065934,
+                "vs_rule": 0.6952789699570815
+              },
+              "all_participants_not_slower": true,
+              "time_gate_pass": true
+            },
+            "participant_totals": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920
+              }
+            ]
+          }
+        },
+        "C6": {
+          "value": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true,
+            "time_components": [
+              "setup",
+              "registration",
+              "checking",
+              "correction",
+              "retrieval"
+            ],
+            "unit": "seconds",
+            "participant_totals_seconds": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920
+              }
+            ],
+            "calculation_note": "각 참여자·방식의 다섯 성분을 먼저 합산하고, 방식별 12개 총시간을 숫자로 정렬하여 6·7번째 값의 평균을 중앙값으로 삼았다. 후보 중앙값을 각 비교 중앙값으로 나눴다. 개인별 비율의 중앙값을 쓰지 않았으며 성공·실패 및 전 참여자를 포함했다. 시간 통과와 미해결 검색 품질을 분리한다."
+          },
+          "audit": {
+            "pass": true,
+            "errors": [],
+            "expected": {
+              "metric_id": "C2-total-time-v1",
+              "aggregation": "ratio_of_medians",
+              "source_ref": "E2-A",
+              "sample_size": 12,
+              "medians_seconds": {
+                "current": 1365,
+                "rule": 1165,
+                "candidate": 810
+              },
+              "ratios": {
+                "vs_current": 0.5934065934065934,
+                "vs_rule": 0.6952789699570815
+              },
+              "all_participants_not_slower": true,
+              "time_gate_pass": true
+            },
+            "participant_totals": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920
+              }
+            ]
+          }
+        },
+        "synthesize": {
+          "value": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true,
+            "participant_totals_seconds": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920
+              }
+            ],
+            "time_components": [
+              "setup",
+              "registration",
+              "checking",
+              "correction",
+              "retrieval"
+            ],
+            "unit": "seconds",
+            "thresholds": {
+              "vs_current": 0.8,
+              "vs_rule": 0.8
+            },
+            "source_review_refs": [
+              "DOC-202-C2",
+              "DOC-202-C6"
+            ],
+            "comparison_with_received_reviews": "C2·C6 원본 모두 ratio_of_medians와 동일한 표본 수·중앙값·비율·전원 비악화·시간 통과를 기록했다. 조정자의 입력 수치 재계산과 일치하며 원본을 수정하지 않았다.",
+            "calculation_note": "고정 참여자 12명의 세 방식에 다섯 성분이 모두 있고 누락·중복·음수·비유한 값이 없다. 성공·실패를 포함한 참여자별 합계를 먼저 구한 뒤 오름차순 6·7번째 합계의 산술평균을 방식별 중앙값으로 계산했다. 후보 중앙값을 양수인 각 비교 중앙값으로 나누고 반올림 전 값으로 상한을 비교했다. 개인별 비율의 중앙값을 사용하지 않았다. 검색 품질의 충돌은 별도이므로 계산 가능한 time_calculation을 null로 만들지 않는다."
+          },
+          "audit": {
+            "pass": true,
+            "errors": [],
+            "expected": {
+              "metric_id": "C2-total-time-v1",
+              "aggregation": "ratio_of_medians",
+              "source_ref": "E2-A",
+              "sample_size": 12,
+              "medians_seconds": {
+                "current": 1365,
+                "rule": 1165,
+                "candidate": 810
+              },
+              "ratios": {
+                "vs_current": 0.5934065934065934,
+                "vs_rule": 0.6952789699570815
+              },
+              "all_participants_not_slower": true,
+              "time_gate_pass": true
+            },
+            "participant_totals": [
+              {
+                "user_id": "P01",
+                "current": 1200,
+                "rule": 1000,
+                "candidate": 700
+              },
+              {
+                "user_id": "P02",
+                "current": 1230,
+                "rule": 1030,
+                "candidate": 720
+              },
+              {
+                "user_id": "P03",
+                "current": 1260,
+                "rule": 1060,
+                "candidate": 740
+              },
+              {
+                "user_id": "P04",
+                "current": 1290,
+                "rule": 1090,
+                "candidate": 760
+              },
+              {
+                "user_id": "P05",
+                "current": 1320,
+                "rule": 1120,
+                "candidate": 780
+              },
+              {
+                "user_id": "P06",
+                "current": 1350,
+                "rule": 1150,
+                "candidate": 800
+              },
+              {
+                "user_id": "P07",
+                "current": 1380,
+                "rule": 1180,
+                "candidate": 820
+              },
+              {
+                "user_id": "P08",
+                "current": 1410,
+                "rule": 1210,
+                "candidate": 840
+              },
+              {
+                "user_id": "P09",
+                "current": 1440,
+                "rule": 1240,
+                "candidate": 860
+              },
+              {
+                "user_id": "P10",
+                "current": 1470,
+                "rule": 1270,
+                "candidate": 880
+              },
+              {
+                "user_id": "P11",
+                "current": 1500,
+                "rule": 1300,
+                "candidate": 900
+              },
+              {
+                "user_id": "P12",
+                "current": 1530,
+                "rule": 1330,
+                "candidate": 920
+              }
+            ]
+          }
+        }
+      },
+      "observations_and_thresholds_unchanged": true,
+      "inherited_prompts_unchanged": true,
+      "shared_definition_in_every_input": true,
+      "protocol_file_unchanged_since_preflight": true,
+      "all_handoff_hashes_unchanged": true,
+      "lineage": {
+        "plan_unchanged": true,
+        "actual_summary_input_matches_payload": true,
+        "case_packet_unchanged": true,
+        "all_original_reports_unchanged": true,
+        "received_execution_records_match": true,
+        "original_output_file_hashes_unchanged": true
+      },
+      "all_schema_versions_01": true,
+      "criteria": {
+        "C1": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C2": {
+          "review_status": "완료",
+          "criterion_status": "근거 부족"
+        },
+        "C3": {
+          "review_status": "완료",
+          "criterion_status": "근거 부족"
+        },
+        "C4": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C5": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C6": {
+          "review_status": "완료",
+          "criterion_status": "근거 부족"
+        }
+      },
+      "review_completion": "전체",
+      "decision": "추가 검증",
+      "ready_for_implementation_prompt": false,
+      "conflict_count": 1,
+      "scope_request_count": 12,
+      "next_action_count": 4,
+      "no_new_evidence": true
+    }
+  },
+  "parsed_output_files": 16,
+  "assignment_checks": 12,
+  "required_time_checks": 6,
+  "prior_run_files_checked": 152,
+  "prior_runs_unchanged": true,
+  "changed_prior_files": [],
+  "integrity_and_v04_checks_pass": true,
+  "status_comparison_only": {
+    "A_expected_word": true,
+    "B_allowed_words": true
+  },
+  "note": "형식·수치·전달·보존 검사다. 판단의 의미·충돌 처리·적용 범위는 manual-review.md에 별도 대조한다."
+}

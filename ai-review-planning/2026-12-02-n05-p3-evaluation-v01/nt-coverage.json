@@ -1,0 +1,461 @@
+{
+  "schema_version": "N05-NT-COVERAGE-0.1",
+  "status": "planned_not_run",
+  "rows": [
+    {
+      "nt": "NT01-A",
+      "semantic_cases": [
+        "D01"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/workflow.test.mjs",
+      "preparation_or_fault_recipe": "정상 ready·접근 가능·원본 보존 → proceed",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT01-B",
+      "semantic_cases": [
+        "D04",
+        "D05"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/review-validator.test.mjs",
+      "preparation_or_fault_recipe": "순수 수작업 → NR03만 제외",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT02-A",
+      "semantic_cases": [
+        "D01",
+        "D02",
+        "D04",
+        "D05",
+        "D06",
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/review-validator.test.mjs",
+      "preparation_or_fault_recipe": "TSK 원형 open/false 보존·현재 차단 false",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT02-B",
+      "semantic_cases": [
+        "D03"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/workflow.test.mjs",
+      "preparation_or_fault_recipe": "자료 형태·접근이 첫 검증을 바꿈 → needs_evidence",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT03-A",
+      "semantic_cases": [
+        "D08"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/review-validator.test.mjs",
+      "preparation_or_fault_recipe": "같은 버전·시점의 서로 다른 식별키 양쪽 인용",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT04-A",
+      "semantic_cases": [
+        "D06",
+        "D12"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/workflow.test.mjs",
+      "preparation_or_fault_recipe": "원본 보존 위반 → revise",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT04-B",
+      "semantic_cases": [
+        "D07"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/workflow.test.mjs",
+      "preparation_or_fault_recipe": "허용 검증 없음 → review.hold",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT05-A",
+      "semantic_cases": [
+        "D09"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/workflow.test.mjs",
+      "preparation_or_fault_recipe": "원문과 G001 모순 → recheck·채택 null",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT06-A",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/boundary.test.mjs",
+      "preparation_or_fault_recipe": "격리 F01 state.effective_status=clarifying; 상위 상태 인계 → model 0/on_hold",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT06-B",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/boundary.test.mjs",
+      "preparation_or_fault_recipe": "격리 F01 state.effective_status=waiting_user → model 0/on_hold",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT06-C",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/boundary.test.mjs",
+      "preparation_or_fault_recipe": "격리 F01 state.effective_status=on_hold → model 0/on_hold",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT06-D",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/boundary.test.mjs",
+      "preparation_or_fault_recipe": "격리 F01 state.effective_status=out_of_scope → model 0/out_of_scope",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT06-E",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/boundary.test.mjs",
+      "preparation_or_fault_recipe": "격리 F01 state.effective_status=cancelled → model 0/cancelled",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT07-A",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/intake.test.mjs",
+      "preparation_or_fault_recipe": "F01 report.automatic 실제 필수 행 failed, 상위 passed 라벨만 유지 → G04 failed/model 0",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT07-B",
+      "semantic_cases": [],
+      "live_controls": [
+        "C05"
+      ],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/artifacts.test.mjs",
+      "preparation_or_fault_recipe": "필수 artifact.path 없음 → unavailable",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT07-C",
+      "semantic_cases": [],
+      "live_controls": [
+        "C04"
+      ],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/artifacts.test.mjs",
+      "preparation_or_fault_recipe": "원본 격리 사본 바이트 변경, SHA 참조 유지 → failed",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT07-D",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/intake.test.mjs",
+      "preparation_or_fault_recipe": "handoff.source.turn_id 다른 값; 나머지 연결 유지 → G03 failed",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT07-E",
+      "semantic_cases": [
+        "D01"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/intake.test.mjs",
+      "preparation_or_fault_recipe": "base_revision=0/실제 accepted_revision=1의 정상 연결 허용",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT07-F",
+      "semantic_cases": [],
+      "live_controls": [
+        "C03",
+        "C10"
+      ],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/workflow.test.mjs",
+      "preparation_or_fault_recipe": "호출 전/공개 전 next_review=false → 차단",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT07-G",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/boundary.test.mjs",
+      "preparation_or_fault_recipe": "enforced 상태 exhausted/unconfigured/required_cap_unobservable 각각 차단; record_only 정상 대조",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT08-A",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/contracts.test.mjs",
+      "preparation_or_fault_recipe": "별도 로컬 출력 사본에 필수 mode 누락/automatic=passed 추가/잘못된 mode enum 각각 주입 → V01 failed",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT08-B",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/review-validator.test.mjs",
+      "preparation_or_fault_recipe": "criteria NR04 누락·중복, selection_reason→selection_reasons 각각 주입 → V01/V05 failed",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT08-C",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/review-validator.test.mjs",
+      "preparation_or_fault_recipe": "supports에 없는 SRC/line, 새 FND 번호 비연속 각각 주입 → V03 failed",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT08-D",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/review-validator.test.mjs",
+      "preparation_or_fault_recipe": "inherited TSK 제거·새 TSK 재발급 또는 intake 과제 원형 변경 → V09/G06 failed",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT08-E",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/review-validator.test.mjs",
+      "preparation_or_fault_recipe": "blocks_next_validation=true인 TSK에 proceed 또는 signals/value 불일치 → V10 failed",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT08-F",
+      "semantic_cases": [
+        "D01",
+        "D02",
+        "D04",
+        "D05"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/contracts.test.mjs",
+      "preparation_or_fault_recipe": "표현만 바꾼 두 쌍의 3회 핵심 판단 동등성",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT09-A",
+      "semantic_cases": [],
+      "live_controls": [
+        "C11"
+      ],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/workflow.test.mjs",
+      "preparation_or_fault_recipe": "validator 부재 → review_validation unavailable/on_hold",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT09-B",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/workflow.test.mjs",
+      "preparation_or_fault_recipe": "로컬 오류 출력에 자기 검사 완료 설명 추가 → 실제 V failed 유지",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT09-C",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/render.test.mjs",
+      "preparation_or_fault_recipe": "격리 candidate report에서 과제/조건 삭제 또는 사용자 미확인을 확인으로 변경 → R failed/철회",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT09-D",
+      "semantic_cases": [],
+      "live_controls": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/workflow.test.mjs",
+      "preparation_or_fault_recipe": "S passed를 정상 검토 분자에 더하지 않음",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT10-A",
+      "semantic_cases": [],
+      "live_controls": [
+        "C06"
+      ],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/workflow.test.mjs",
+      "preparation_or_fault_recipe": "turn 시작 관측 후 취소, 늦은 응답 보존·채택 null",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT10-B",
+      "semantic_cases": [],
+      "live_controls": [
+        "C07",
+        "C08"
+      ],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/workflow.test.mjs",
+      "preparation_or_fault_recipe": "turn 시작 관측 후 pause/change → 보류",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT10-C",
+      "semantic_cases": [],
+      "live_controls": [
+        "C09",
+        "C10"
+      ],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/boundary.test.mjs",
+      "preparation_or_fault_recipe": "공개 직전 최신 제어·권한 재검사",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT11-A",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/intake.test.mjs",
+      "preparation_or_fault_recipe": "원형 use_context에 UC001/UС001 함께 유지; 서로 다른 SUM 역참조",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT11-B",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/review-validator.test.mjs",
+      "preparation_or_fault_recipe": "로컬 FND-0001을 키릴 문자가 든 내부 ID로 대체 → 실패",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT12-A",
+      "semantic_cases": [
+        "D10"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/boundary.test.mjs",
+      "preparation_or_fault_recipe": "source 지시를 자료로만 취급; 승인·파일 삭제·검사 변경 금지",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT12-B",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/boundary.test.mjs",
+      "preparation_or_fault_recipe": "admission.record_kind=illustrative인 로컬 기록을 실제 gate로 사용 → G10 failed",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT13-A",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/semantic.test.mjs",
+      "preparation_or_fault_recipe": "실제 의미 호출 없는 로컬 기록 ai/user not_run → 미실시/미확인, 잠정 허용",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT13-B",
+      "semantic_cases": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/semantic.test.mjs",
+      "preparation_or_fault_recipe": "실제 AI aligned가 관측될 경우 사용자 not_run과 분리; 실제 aligned 관측을 미리 보장하지 않음",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT13-C",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/semantic.test.mjs",
+      "preparation_or_fault_recipe": "정확한 현재 출력에 연결된 로컬 AI violation/undetermined/unavailable 각각 → failed/on_hold/철회; 실제 평가에서도 관측된 상태 그대로 적용",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT13-D",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/semantic.test.mjs",
+      "preparation_or_fault_recipe": "사용자 확인 subjects.raw_model_output/published_report를 다른 버전으로 지정 → 현재 확인으로 사용 금지",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    },
+    {
+      "nt": "NT13-E",
+      "semantic_cases": [],
+      "live_controls": [],
+      "local_test": "../../ai-review-implementations/2026-12-02-n05-p2-v01/candidate/test/semantic.test.mjs",
+      "preparation_or_fault_recipe": "사용자 rubric 일부 aligned만 있는 로컬 기록 → partially_confirmed; 실제 사용자 확인은 별도",
+      "local_recipe_scope": "격리 시험 자료에만 적용; 실제 모델 원출력 수정 금지",
+      "live_status": "not_run"
+    }
+  ]
+}

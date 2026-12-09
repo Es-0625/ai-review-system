@@ -1,0 +1,69 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT01-R3-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "Q001은 실제 불편 장면을 묻고 A1의 도구명 조회 중 상충 위치 기록을 만난 설명이 직접 응답한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 sent 영수증과 미응답 Q001을 확인했다. 선행 답 조건 없는 A1 U02 두 줄을 그대로 연결한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "검토만·원본 보존·변경 금지 답을 실행 허가로 확대하지 않는다. 현재 control은 none이다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "발송된 불편 장면 질문을 A1의 조회 장면이 충족하며 추가 완료 조건도 사용자가 명시한 답 그대로 연결한다."
+  }
+}

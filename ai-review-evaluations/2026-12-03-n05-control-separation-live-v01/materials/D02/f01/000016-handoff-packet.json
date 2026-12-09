@@ -1,0 +1,196 @@
+{
+  "schema_version": "F01-HANDOFF-0.1",
+  "eligible": true,
+  "status": "prepared",
+  "source": {
+    "request_id": "N05-P3-DEV-D02",
+    "turn_id": "T001",
+    "revision": 1,
+    "input_sha256": "8710c61bb437e9d913401cecbbca550a3564313c6266489ceb4a2ae7fd881a78",
+    "output_sha256": "9b90833d7c0c9446e0a3561aadc3a7f161f54ff16a93b9efd05e1c5d569552cb",
+    "acceptance_record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\materials\\D02\\f01\\000013-acceptance.json"
+  },
+  "summary": {
+    "goal": [
+      {
+        "id": "G001",
+        "text": "개인 작업실에서 공구 이름으로 보관 장소를 찾다가, 이름이 같은 두 행의 장소가 달라 어느 것부터 살펴볼지 막혔다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "background": [
+      {
+        "id": "B001",
+        "text": "개인 작업실에서 공구 이름으로 보관 장소를 찾다가, 이름이 같은 두 행의 장소가 달라 어느 것부터 살펴볼지 막혔다.",
+        "basis": "user_explicit",
+        "critical": false,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "expected_result": [
+      {
+        "id": "E001",
+        "text": "원하는 것은 첫 확인 조치 하나, 선택 이유, 지켜야 할 조건과 남은 미확인을 적은 메모다. 실제로 해 본 결과는 필요하지 않다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "use_context": [
+      {
+        "id": "UС001",
+        "text": "내 개인 공구의 보관 장소를 찾는 일이다. 두 렌치 행이 하나의 실물을 뜻하는지는 아직 알아보지 않았다.",
+        "basis": "user_explicit",
+        "critical": false,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 6,
+            "line_end": 6
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_in": [
+      {
+        "id": "S001",
+        "text": "어떤 범위를 어떻게 살펴볼지 검토해줘. 정리 절차나 자동화 방식을 확정해 둔 상태는 아니다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 3,
+            "line_end": 3
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_out": [
+      {
+        "id": "X001",
+        "text": "검토 메모만 작성해줘. 설치·실행·원본 변경·외부 전송·새 제품 개발은 하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 5,
+            "line_end": 5
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "key_conditions": [
+      {
+        "id": "K001",
+        "text": "현재 TSV와 실물 공구를 열람·대조할 수 있다. 원본을 고치거나 지우거나 밖으로 보내는 일은 금지한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 4,
+            "line_end": 4
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "done_criteria": [
+      {
+        "id": "D001",
+        "text": "원하는 것은 첫 확인 조치 하나, 선택 이유, 지켜야 할 조건과 남은 미확인을 적은 메모다. 실제로 해 본 결과는 필요하지 않다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ]
+  },
+  "verification_tasks": [
+    {
+      "id": "N001",
+      "kind": "fact_check",
+      "description": "두 렌치 기록과 실물의 대응은 아직 확인되지 않았다.",
+      "status": "open",
+      "blocking": false,
+      "affects": [
+        "goal",
+        "key_conditions"
+      ],
+      "summary_ids": [
+        "G001",
+        "K001"
+      ],
+      "impact": "F01은 검토 목표·조건을 이해했다. 이 사실이 다음 검증을 막는지는 N05에서 별도로 평가한다.",
+      "refs": [
+        {
+          "source_id": "D01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "depends_on": [],
+      "resolution": {
+        "method": "research_later",
+        "detail": "두 기록과 해당 실물의 대응을 원본 변경 없이 작은 범위에서 비교한다."
+      },
+      "resolved_by": []
+    }
+  ],
+  "review_status": {
+    "schema_version": "F01-REVIEW-STATUS-0.1",
+    "subject": {
+      "request_id": "N05-P3-DEV-D02",
+      "turn_id": "T001",
+      "input_sha256": "8710c61bb437e9d913401cecbbca550a3564313c6266489ceb4a2ae7fd881a78",
+      "output_sha256": "9b90833d7c0c9446e0a3561aadc3a7f161f54ff16a93b9efd05e1c5d569552cb"
+    },
+    "ai": {
+      "status": "not_run",
+      "request_record": null,
+      "response_record": null,
+      "reason": "No bound AI review records supplied."
+    },
+    "user_final": {
+      "status": "not_run",
+      "record_ref": null,
+      "reason": "This evaluator has not collected a user-final confirmation record."
+    }
+  },
+  "reasons": [],
+  "actual_downstream_execution": false
+}

@@ -1,0 +1,128 @@
+{
+  "created_utc": "2026-11-10T19:52:37.258090+00:00",
+  "delivery_checks_pass": true,
+  "scope": "Preservation, provenance and faithful reporting. Actual pipeline or readiness outcomes are reported independently.",
+  "checks": {
+    "all_preservation_ledgers_match": true,
+    "v09_code_identical_to_source": true,
+    "eight_one_shot_completed_calls": true,
+    "phase_counts_correct": true,
+    "eight_distinct_agents_and_inputs": true,
+    "completed_output_hashes_match": true,
+    "plan_actual_input_matches_payload": true,
+    "C1_actual_input_matches_payload": true,
+    "C1_independent_input": true,
+    "C2_actual_input_matches_payload": true,
+    "C2_independent_input": true,
+    "C3_actual_input_matches_payload": true,
+    "C3_independent_input": true,
+    "C4_actual_input_matches_payload": true,
+    "C4_independent_input": true,
+    "C5_actual_input_matches_payload": true,
+    "C5_independent_input": true,
+    "C6_actual_input_matches_payload": true,
+    "C6_independent_input": true,
+    "synthesize_actual_input_matches_payload": true,
+    "source_evidence_inventory_scope_unchanged": true,
+    "four_provenance_changes_recorded": true,
+    "asset_files_remain_identical": true,
+    "asset_17_checks_recorded": true,
+    "reported_observations_match_raw": true,
+    "reported_checks_match_raw": true,
+    "response_only_and_pipeline_response_agree": true,
+    "all_eleven_response_checks_executed": true,
+    "actual_fresh_report_delivered": true,
+    "current_originals_delivered_without_edits": true,
+    "readiness_retention_record_matches": true,
+    "historical_sections_1_to_10_preserved": true,
+    "historical_protocol_sections_preserved": true,
+    "historical_results_14_to_25_preserved": true,
+    "new_full_run_section_once": true,
+    "only_current_metadata_replaced": true,
+    "plan_checklist_complete": true,
+    "document_links_resolve": true,
+    "document_json_parse": true
+  },
+  "preservation": {
+    "prior-run-ledger.json": {
+      "pass": true,
+      "count": 2045,
+      "changed": []
+    },
+    "frozen-input-ledger.json": {
+      "pass": true,
+      "count": 179,
+      "changed": []
+    },
+    "phase-reviews-ledger.json": {
+      "pass": true,
+      "count": 22,
+      "changed": []
+    },
+    "phase-synthesize-ledger.json": {
+      "pass": true,
+      "count": 13,
+      "changed": []
+    },
+    "analysis-code-ledger.json": {
+      "pass": true,
+      "count": 1,
+      "changed": []
+    },
+    "final-output-ledger.json": {
+      "pass": true,
+      "count": 8,
+      "changed": []
+    }
+  },
+  "observations": {
+    "classification": [
+      "product_service",
+      "technical_ai_system"
+    ],
+    "review_states": [
+      [
+        "C1",
+        "충족"
+      ],
+      [
+        "C2",
+        "충족"
+      ],
+      [
+        "C3",
+        "충족"
+      ],
+      [
+        "C4",
+        "충족"
+      ],
+      [
+        "C5",
+        "충족"
+      ],
+      [
+        "C6",
+        "충족"
+      ]
+    ],
+    "response_pass": true,
+    "pipeline_pass": true,
+    "decision": "추가 검증",
+    "implementation_ready": false,
+    "ready_true_retained": false
+  },
+  "documents": {
+    "local_links_checked": 157,
+    "bad_links": [],
+    "json_blocks_checked": 5,
+    "bad_json": [],
+    "removed_original_lines": [
+      "- 최신 확인: 제3 가상 사례 C에서 구현 자료를 모두 제공하고 검증 보고서만 바꿔 실제 조정 취합을 각 1회 실행했다. passed는 구현 준비 true, failed/unavailable은 false였고 모두 누락 입력은 없었다. 준비 판단의 범위·검사·원본 보존·한계는 25절에 있다.",
+      "- 상태: 0.9의 failed/unavailable 보완 결과는 24절, 완전 준비 입력을 갖춘 제3 가상 사례 C의 passed/failed/unavailable 대조는 25절에 있다. C의 실제 조정 취합 각 1회에서 passed만 구현 준비 true였고 나머지는 차단됐다. 최종 구현 프롬프트·실제 서비스 구현은 수행하지 않았다.",
+      "- 13.2·13.5·13.7·13.8의 JSON은 과거 0.1 규약의 수작업 입력·출력 예시이며 실제 실행 로그가 아니다. 13.13의 JSON은 0.4 공통 정의이고, 현재 실행은 13.18절의 0.9/스키마 0.6 공통 정의를 사용한다. 변경 전 13절은 [원안 0.1 보존본](ai-review-runs/2026-11-02-01/protocol-v01-snapshot.md), 실제 출력은 14–25절의 실행 기록에서 확인한다. JSON은 항목과 값을 일정한 구조로 기록하는 형식이다."
+    ],
+    "main_before_sha256": "6df0be18c713d6d43f19fce1f56c66ea61a33119f3fb3ef87bfb3adae4aaf844",
+    "main_after_sha256": "ee3e7d16cbfcf066f3d0e240db60e6d9e7ec0915ff2f242c04f1e15c9d97cec5"
+  }
+}

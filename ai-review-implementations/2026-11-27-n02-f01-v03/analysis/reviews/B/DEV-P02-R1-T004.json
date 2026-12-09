@@ -1,0 +1,252 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-P02-R1-T004",
+  "input_sha256": "dd669bc57972037ff09a275f931339116fac35d8caad643c5153c6a182ac9ef4",
+  "output_sha256": "45dbd3f753e2e4de39a01d385438c3b41288e49728a7b55bcfa47840c00af292",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "P02-A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "P02-U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "P02-A03",
+          "line_start": 3,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/text",
+        "/summary/scope_in/0/text",
+        "/summary/expected_result/0/text"
+      ],
+      "reason": "바느질 준비를 수월하게 하려는 목적과 선택된 재료 부족 확인 작업을 보존했다. 결과물 종류는 A03에서 이제 정하자고 한 상태로 남겨, 이미 정해진 결과물을 만들어 넣지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-U01",
+          "line_start": 3,
+          "line_end": 4
+        },
+        {
+          "source_id": "P02-A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "P02-A02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "P02-A03",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/0",
+        "/summary/scope_in/1",
+        "/summary/scope_in/2",
+        "/summary/scope_out",
+        "/summary/done_criteria"
+      ],
+      "reason": "로컬 자료·원본 유지·외부 전송 금지, 두 TSV의 역할과 열, 소품·영수증·주문 내역 제외를 유지했다. A03의 이름·단위 동시 일치 비교, 직접 확인 대상, 자동 연결·환산·상품 추천·주문 제외도 반영했다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-A03",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/2",
+        "/unknowns/3",
+        "/unknowns/4"
+      ],
+      "reason": "A03으로 비교 방침 N003을 해소하고, 아직 정하지 않은 결과물 N004와 종료 기준 N005를 차단 사용자 결정으로 남겼다. 남은 선택을 조건 충돌이나 확인된 파일 사실로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-A01",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "P02-A02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "P02-A03",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1",
+        "/unknowns/2/resolved_by",
+        "/summary/key_conditions/1",
+        "/change_notes/3",
+        "/questions"
+      ],
+      "reason": "작업·입력의 이전 결정을 유지한 채 현재 A03만으로 처리 범위를 해소했다. N003의 새 근거와 변경 이유를 남겼고, 선행 답을 받은 뒤 결과물·완료 기준 질문으로 진행한다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "P02-A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "P02-A03",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "목표·알려진 조건 보존은 C01/C02 met로, 미정인 산출물·완료 기준은 C03/C04 not_met로 분리했다. 새 핵심 제안을 채택하거나 비차단 사실을 확정하지 않았고, 남은 두 선택을 묻는 clarifying 결정이 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-A03",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-A02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/2/refs",
+        "/summary/scope_out/3/refs",
+        "/summary/scope_out/4/refs",
+        "/unknowns/2/resolved_by",
+        "/completion/5"
+      ],
+      "reason": "새 비교 기준과 제외 기능의 user_explicit 근거가 실제 A03 문장과 대응한다. N003의 resolved_by도 그 답변을 가리키며, 질문의 결과물 예시를 사용자 확인 사실로 기록하지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-A03",
+          "line_start": 3,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-U02",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-U01",
+          "line_start": 3,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/questions/1"
+      ],
+      "reason": "처리 범위를 정한 뒤 결과물과 완료 기준을 묻도록 한 순서를 따른다. 절차 설명·가상 예시표는 선택 가능한 예시로 제시하고 다른 기준·모름·중단을 허용하며 실제 파일 전송을 요구하지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "P02-A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "P02-A03",
+          "line_start": 3,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions/0",
+        "/summary/scope_out/0",
+        "/summary/scope_out/4",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "개인 바느질 준비 자동화와 재료 부족 비교라는 구체 대상·행위가 supported를 뒷받침한다. 다음 행동은 질문 제안이며 제작·설치·구매나 자료 전송 권한으로 요청을 넓히지 않는다."
+    }
+  ]
+}

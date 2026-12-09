@@ -1,0 +1,160 @@
+{
+  "schema_version": "M07-BOUNDARY-PLAN-VERIFICATION-0.3",
+  "client_date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "status": "passed",
+  "scope": "Document/source consistency, exact preservation and local diagnostic artifact validation; not product or model validation",
+  "protected_file_count": 1841,
+  "protected_before": {
+    "record_ref": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\sources-before.json",
+    "bytes": 601138,
+    "sha256": "e8ab52ec6cceb84c8365330150cd2b5e8e40e7d145ee342d04ade7df8d75f052"
+  },
+  "protected_files_unchanged": true,
+  "source_evidence": {
+    "record_ref": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\source-evidence.json",
+    "bytes": 407500,
+    "sha256": "d3ad100c5a8fbad9c371f4ec557c9c30e52d17c478c1319d40279e3989bcde66"
+  },
+  "prior_actual": {
+    "planned": 18,
+    "executed": 2,
+    "valid": 1,
+    "failed": 1,
+    "not_run": 16
+  },
+  "new_actual_model_calls": 0,
+  "new_environment_probes": 0,
+  "product_changes": 0,
+  "product_regression_tests": "not_run",
+  "expected_semantic_changes_proposed": 0,
+  "candidate_inventory": {
+    "total": 204,
+    "existing": 99,
+    "excluded": 81,
+    "other_mentions": 24,
+    "other_groups": 21,
+    "explicit_future_dependency_groups": 0
+  },
+  "planned_cases": {
+    "examples": 12,
+    "boundary_topics": 14,
+    "latency_topics": 7
+  },
+  "diagnostic": {
+    "arms": 3,
+    "observations": 6,
+    "completed": 6,
+    "candidate_unchanged": true,
+    "raw": {
+      "record_ref": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\latency-results.json",
+      "bytes": 26039,
+      "sha256": "47ff50ad24a73a727696ac22587a04242ef5da457c842ff9ca4dc6f1a2462dc1"
+    },
+    "historical_entire_preparation_causal_share": "not_measured"
+  },
+  "R3B": {
+    "explicit_future_comparison_proposal": "undetermined",
+    "future_comparison_intent": "recognized",
+    "transformation": "preparation_only",
+    "identity_status": "open",
+    "identity_blocking": false
+  },
+  "R3B_actual": "not_run",
+  "approval_scope": "unchanged_limited_B",
+  "C_new_other_U01_U02_whole_user_final": "not_run",
+  "documents": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\m07-observation-boundary-plan-v03.md",
+      "bytes": 26594,
+      "sha256": "46b68630cc44cbc20c2ccc26c6f7a40bf70fce7e96faee8a0e79d06b7303798c"
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\latency-investigation-v01.md",
+      "bytes": 16154,
+      "sha256": "abe5dd0fa2b99af661682076f197c9a34f89b612e57a98176b7fd441109d27ec"
+    }
+  ],
+  "links": [
+    {
+      "document": "m07-observation-boundary-plan-v03.md",
+      "target": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\latency-investigation-v01.md"
+    },
+    {
+      "document": "m07-observation-boundary-plan-v03.md",
+      "target": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\results-and-remaining.md"
+    },
+    {
+      "document": "m07-observation-boundary-plan-v03.md",
+      "target": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\meaning-review.md"
+    },
+    {
+      "document": "m07-observation-boundary-plan-v03.md",
+      "target": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\source-evidence.json"
+    },
+    {
+      "document": "m07-observation-boundary-plan-v03.md",
+      "target": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\latency-investigation-v01.md"
+    },
+    {
+      "document": "m07-observation-boundary-plan-v03.md",
+      "target": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\document-check-v03.md"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\m07-observation-boundary-plan-v03.md"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\timing-and-usage.json"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\controller-v06\\monitor.mjs"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\evaluation\\control-monitor.mjs"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\controller-v06\\conditions.mjs"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\controller-v05\\preflight.mjs"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\controller-v05\\plan.mjs"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\transport\\runtime.mjs"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\latency-experiment-plan.json"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\latency-diagnostic.mjs"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\latency-components.json"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\latency-results.json"
+    },
+    {
+      "document": "latency-investigation-v01.md",
+      "target": "<WORKSPACE>\\ai-review-planning\\2026-12-06-n05-m07-observation-boundary-v03\\document-check-v03.md"
+    }
+  ],
+  "AI_spec_review": {
+    "status": "reviewed",
+    "scope": "Direct assertion vs independent requirement, reverse boundaries, current vs future blocking, unknown vs false, version axes, diagnostic vs evaluation counts and limits. Not user final semantic approval."
+  }
+}

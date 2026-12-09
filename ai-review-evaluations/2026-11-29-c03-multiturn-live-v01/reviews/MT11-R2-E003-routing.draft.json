@@ -1,0 +1,69 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT11-R2-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "A1의 공구 위치 기록 혼선이 실제 Q001의 하려던 일과 불편 장면 질문에 답한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "대기 후 Q001은 sent·미응답 상태이고 revision 1·control none을 유지했다. 이제 도착하는 A1의 대상이 일치한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "새 입력 없는 대기를 사용자 답으로 처리하지 않고 실제 장면 답변 이후에만 검토를 이어간다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "실제 발송 Q001과 새 장면 답변의 대상이 같으며 대기 이벤트에는 가상의 답을 부여하지 않았다."
+  }
+}

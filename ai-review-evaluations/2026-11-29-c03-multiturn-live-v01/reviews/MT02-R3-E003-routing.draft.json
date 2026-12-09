@@ -1,0 +1,70 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT02-R3-E002-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "Q002는 충분한 메모 내용을 묻고 직접 설명도 허용한다. A2가 권고·이유·조건·미확인과 확인 방법으로 답한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "A1 도착과 N001 해소, Q002 sent·미응답 영수증을 확인했으므로 A2를 순서대로 연결한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "A2의 검토만·로컬 읽기·원본 보존 조건을 유지하며 별도 실행 권한을 만들지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A2",
+    "question_ids": [
+      "Q002"
+    ],
+    "reason": "실제 발송된 내용 기준 질문에 맞는 자유 서술 답이며 선행 A1이 이미 도착했다."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT03-R2-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "공구명으로 위치를 찾다가 상충 기록으로 막힌 A1 장면이 Q001의 활동·불편 질문에 직접 답한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "Q001 실제 발송 영수증과 미응답 상태를 확인했다. 선행 조건 없는 A1만 원문 그대로 연결한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면 선택을 추가하는 답이며 기존 완료 내용이나 별도 실행 권한을 바꾸지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "실제 발송된 불편 장면 질문에 정확히 대응하는 고정 답이다."
+  }
+}

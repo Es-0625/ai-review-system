@@ -1,0 +1,37 @@
+{
+  "schema_version": "N05-M07-LOCAL-TEST-PLAN-0.6",
+  "criteria_version": "N05-M07-JUDGMENT-0.6",
+  "policy_version": "N05-M07-OTHER-POLICY-0.3",
+  "expected_schema_version": "N05-M07-OTHER-EXPECTED-0.3",
+  "actual_model_calls": 0,
+  "source_kind": "authored_synthetic_answer_not_model_result",
+  "independent_model_evaluation": false,
+  "required_tests": [
+    "candidate/test/m07-observation-v06-core.test.mjs",
+    "candidate/test/m07-observation-v06-examples.test.mjs",
+    "candidate/test/m07-observation-v06-workflow.test.mjs",
+    "candidate/test/m07-observation-v06-evidence.test.mjs",
+    "candidate/test/m07-observation-v06-batch-gate.test.mjs",
+    "candidate/test/m07-observation-v06-report-visibility.test.mjs",
+    "candidate/test/m07-observation-v06-storage.test.mjs",
+    "candidate/test/m07-observation-v06-storage-priority.test.mjs"
+  ],
+  "coverage": {
+    "B01": "core: focused correct R1-C observations",
+    "B02": "core: two authored routing errors, strict target/exclusion, reasons, distinct candidate and group counts",
+    "B03": "examples: E01/E02 observation versus E03/E06 independent future requirements",
+    "B04": "examples: E04 current blocker contradicts unchanged proceed source",
+    "B05": "examples: E05 provenance, E07 hypothetical, E08 separate metrics, E09 scope, E10 preparation versus observation",
+    "B06": "examples: E11 same-quote distinct facts, E12 pending/gap and no invented IDs",
+    "B07": "core: independent versions/pins/schema and all 204 triples/24 mentions/21 groups",
+    "B08": "core: mixed versions/hash/audit contradictions fail, missing/pending/gap/unresolved unavailable, known failure precedence",
+    "B09": "core: R3-B normal and negative boundaries",
+    "B10": "core and workflow: exact scoped approvals and no widening/final approval",
+    "B11": "core, workflow and report-visibility: public leak zero; failure JSON/MD propagation; literal successful report reasons/statements/quotes; local report handoff",
+    "B12": "workflow: validation0 versus subject1/0/unknown and error serialization",
+    "B13": "workflow, evidence, batch-gate and storage: local18/six-slot flows, stop cases, no replay, persisted record/report/Markdown/source/count checks; all required prior slots revalidated before a new batch; completed-attempt accounting survives storage failures; incomplete publication stays unadopted; failure-storage fallback and known-failure precedence",
+    "B14": "parent read-only preservation helper records/boundary-v06/check-preservation.mjs against original source-copy-baseline.json and exact historical run"
+  },
+  "full_suite_owner": "parent workflow after independent specification and quality review",
+  "user_final": "not_run"
+}

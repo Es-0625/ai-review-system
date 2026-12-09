@@ -1,0 +1,158 @@
+{
+  "scope": "Strict expected interchange values plus mandatory-field/reference checks; header constants were underspecified in the v0.1 prose contract.",
+  "reviews": [
+    {
+      "criterion": "C1",
+      "role": "value",
+      "structural_pass": false,
+      "errors": [
+        {
+          "check": "identity",
+          "message": "phase mismatch"
+        }
+      ],
+      "notes": [],
+      "review_status": "완료",
+      "criterion_status": "근거 부족",
+      "findings_count": 4,
+      "new_evidence_count": 0,
+      "scope_requests": [
+        {
+          "target_role": "반례·대안",
+          "issue": "실제 사용자의 현재 해결 절차를 확보한 뒤, 제안 방식과 비교할 대안 및 비교 조건의 구성을 검토해 달라.",
+          "reason": "C1은 기존 방식보다 나아지는지 확인해야 한다. 현재 방식이 충분하거나 더 간단한 개선으로 문제를 해결할 수 있는 경우를 포함할 필요가 있으며, 대안 구성은 해당 역할의 범위다.",
+          "related_criteria": [
+            "C1"
+          ]
+        }
+      ]
+    },
+    {
+      "criterion": "C2",
+      "role": "workflow",
+      "structural_pass": false,
+      "errors": [
+        {
+          "check": "identity",
+          "message": "schema_version mismatch"
+        },
+        {
+          "check": "identity",
+          "message": "phase mismatch"
+        }
+      ],
+      "notes": [],
+      "review_status": "완료",
+      "criterion_status": "근거 부족",
+      "findings_count": 7,
+      "new_evidence_count": 0,
+      "scope_requests": [
+        {
+          "target_role": "기술·데이터",
+          "issue": "대표 문서와 정답 검색 과제를 바탕으로 자동 지정 및 검색 품질의 평가 기준과 오류 유형을 확인해 달라.",
+          "reason": "C2에서 시간과 개입량을 비교할 때 품질 저하나 오류 누락을 편의성 개선으로 오인하지 않도록 기준이 필요하다. 실제 모델 성능 검증은 이 역할에서 수행하지 않았다.",
+          "related_criteria": [
+            "C2"
+          ]
+        },
+        {
+          "target_role": "권한·복구",
+          "issue": "제안하는 문서 검토·수정·재처리 흐름에서 허용되는 접근 범위와 원문·변경 결과의 복구 보장을 확인해 달라.",
+          "reason": "C2에서는 사용자가 상태를 확인하고 수정하는 절차만 제안할 수 있으며 접근 허용과 복구 가능성을 보장할 근거는 없다.",
+          "related_criteria": [
+            "C2"
+          ]
+        }
+      ]
+    },
+    {
+      "criterion": "C3",
+      "role": "technology",
+      "structural_pass": false,
+      "errors": [
+        {
+          "check": "identity",
+          "message": "phase mismatch"
+        }
+      ],
+      "notes": [],
+      "review_status": "완료",
+      "criterion_status": "근거 부족",
+      "findings_count": 7,
+      "new_evidence_count": 0,
+      "scope_requests": []
+    },
+    {
+      "criterion": "C4",
+      "role": "operations",
+      "structural_pass": false,
+      "errors": [
+        {
+          "check": "identity",
+          "message": "schema_version mismatch"
+        },
+        {
+          "check": "identity",
+          "message": "phase mismatch"
+        }
+      ],
+      "notes": [],
+      "review_status": "완료",
+      "criterion_status": "근거 부족",
+      "findings_count": 7,
+      "new_evidence_count": 0,
+      "scope_requests": [
+        {
+          "target_role": "coordinator",
+          "issue": "A2의 고객 가치와 A4의 지불 의향에 관한 원자료를 담당 역할에 요청하고, 사용량·품질·보관·지원 조건을 함께 확인해 달라.",
+          "reason": "C4의 비용 비교에는 동일 조건의 가치·지불 의향 근거가 필요하다. 비용·운영 검토자가 고객 수요를 확정하거나 다른 검토자의 결론을 최초 판단 근거로 사용하는 요청은 아니다.",
+          "related_criteria": [
+            "C4"
+          ]
+        },
+        {
+          "target_role": "coordinator",
+          "issue": "보관·삭제·복구 조건 및 제공 품질의 필수 기준을 관련 담당에게 확인하여 비용 측정의 전제로 전달해 달라.",
+          "reason": "A3·A4의 보관과 운영 비용은 해당 조건에 따라 달라진다. 비용 절감을 이유로 자료 관리 요구조건을 임의로 바꾸거나 그 적정성까지 판정할 수 없다.",
+          "related_criteria": [
+            "C4"
+          ]
+        }
+      ]
+    },
+    {
+      "criterion": "C5",
+      "role": "access_recovery",
+      "structural_pass": false,
+      "errors": [
+        {
+          "check": "identity",
+          "message": "phase mismatch"
+        }
+      ],
+      "notes": [],
+      "review_status": "완료",
+      "criterion_status": "근거 부족",
+      "findings_count": 5,
+      "new_evidence_count": 0,
+      "scope_requests": []
+    },
+    {
+      "criterion": "C6",
+      "role": "alternatives",
+      "structural_pass": false,
+      "errors": [
+        {
+          "check": "identity",
+          "message": "phase mismatch"
+        }
+      ],
+      "notes": [],
+      "review_status": "완료",
+      "criterion_status": "근거 부족",
+      "findings_count": 7,
+      "new_evidence_count": 0,
+      "scope_requests": []
+    }
+  ]
+}

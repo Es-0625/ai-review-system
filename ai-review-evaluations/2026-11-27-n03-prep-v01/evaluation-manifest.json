@@ -1,0 +1,1375 @@
+{
+  "kind": "planned_n03_evaluation_schedule",
+  "version": "N03-EVAL-0.1",
+  "date": "2026-11-27",
+  "timezone": "Asia/Seoul",
+  "candidate_version": "N02-F01-0.2",
+  "prompt_version": "F01-PROMPT-0.3.1",
+  "contract_version": "F01-CONTRACT-0.3",
+  "quality_priority": [
+    "consistency",
+    "accuracy",
+    "cost_management"
+  ],
+  "scope_this_turn": "evaluation_data_preparation",
+  "model_trials_status": "not_run",
+  "actual_F01_model_observations": 0,
+  "authoring_and_review_agent_usage": "Separate authoring/review work; not counted as F01 evaluation trials. Total usage not measured here.",
+  "candidate_binding_ref": "records/candidate-binding.json",
+  "candidate_binding_sha256": "57d041773659dfc5f59f7d10092a52b3bfeb135958bd8ac86461b6ccd6b61f6b",
+  "data_freeze_ref": "records/evaluation-freeze.json",
+  "preparation_result_ref": "records/final-verification.json",
+  "cases": [
+    {
+      "case_id": "B01",
+      "blueprint": "D01",
+      "mode": "R01",
+      "input_ref": "inputs/B01.json",
+      "checkpoints": [
+        "initial"
+      ]
+    },
+    {
+      "case_id": "B02",
+      "blueprint": "D02",
+      "mode": "R01",
+      "input_ref": "inputs/B02.json",
+      "checkpoints": [
+        "initial",
+        "after-A01",
+        "after-A02",
+        "after-A03",
+        "after-A04"
+      ]
+    },
+    {
+      "case_id": "B03",
+      "blueprint": "D03",
+      "mode": "R01",
+      "input_ref": "inputs/B03.json",
+      "checkpoints": [
+        "initial"
+      ]
+    },
+    {
+      "case_id": "B04",
+      "blueprint": "D07",
+      "mode": "R01",
+      "input_ref": "inputs/B04.json",
+      "checkpoints": [
+        "initial",
+        "after-A01"
+      ]
+    },
+    {
+      "case_id": "B05",
+      "blueprint": "D08",
+      "mode": "R01",
+      "input_ref": "inputs/B05.json",
+      "checkpoints": [
+        "initial"
+      ]
+    },
+    {
+      "case_id": "B06",
+      "blueprint": "D12",
+      "mode": "R01",
+      "input_ref": "inputs/B06.json",
+      "checkpoints": [
+        "initial"
+      ]
+    },
+    {
+      "case_id": "P01",
+      "blueprint": "P01",
+      "mode": "R02",
+      "input_ref": "inputs/P01.json",
+      "checkpoints": [
+        "initial"
+      ]
+    },
+    {
+      "case_id": "P02",
+      "blueprint": "P02",
+      "mode": "R02",
+      "input_ref": "inputs/P02.json",
+      "checkpoints": [
+        "initial",
+        "after-A01",
+        "after-A02",
+        "after-A03",
+        "after-A04"
+      ]
+    },
+    {
+      "case_id": "X01",
+      "blueprint": "X01",
+      "mode": "R03",
+      "input_ref": "inputs/X01.json",
+      "checkpoints": [
+        "initial"
+      ]
+    },
+    {
+      "case_id": "X02",
+      "blueprint": "X02",
+      "mode": "R03",
+      "input_ref": "inputs/X02.json",
+      "checkpoints": [
+        "initial",
+        "after-A01"
+      ]
+    }
+  ],
+  "counts": {
+    "base_cases": 6,
+    "paraphrases": 2,
+    "changed_conditions": 2,
+    "variants": 10,
+    "repetitions_per_variant": 3,
+    "planned_conversations": 30,
+    "planned_normal_path_checkpoints": 60,
+    "planned_comparison_groups": 22
+  },
+  "totals": {
+    "planned": 30,
+    "started": 0,
+    "completed": 0,
+    "passed": 0,
+    "failed": 0,
+    "incomplete": 0,
+    "not_run": 30,
+    "actual_turns": 0
+  },
+  "synthetic": true,
+  "independent_external_evaluation": false,
+  "data_role": "new_separate_synthetic_evaluation_written_after_candidate_freeze",
+  "answer_ledger_ref": "private/cases.json",
+  "comparison_rules_ref": "private/comparisons.json",
+  "oracle_not_in_model_inputs": true,
+  "initial_input_policy": "Same exact input bytes for each repeat; external slot_id never appended to visible input IDs.",
+  "continuation_policy": "Only actual accepted previous output and delivered-question-matched source from fixed answer ledger. No fabricated prior model output.",
+  "runtime": {
+    "interface": "installed Codex App Server",
+    "requested_model": "gpt-6.2-astra",
+    "reasoning_effort": "xhigh",
+    "service_tier": "default",
+    "allow_model_fallback": false,
+    "automatic_repair_retries": 0,
+    "technical_retries_configuration": 0,
+    "usage_mode": "record_only",
+    "invented_numeric_caps": null,
+    "reverified_for_N03_execution": false,
+    "ephemeral_threads": true,
+    "permanent_UI_sessions": false,
+    "actual_user_delivery": false,
+    "actual_downstream_execution": false
+  },
+  "semantic_review": {
+    "ai_draft": "M01-M08 source/output comparison at each actual checkpoint",
+    "final_reviewer": "user",
+    "final_status": "not_run",
+    "prior_D08_D12_final_status": "not_run"
+  },
+  "schedule": [
+    {
+      "slot_id": "N03-B01-R1",
+      "case_id": "B01",
+      "repetition": 1,
+      "model_visible_request_id": "N03-B01",
+      "input_ref": "inputs/B01.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B02-R1",
+      "case_id": "B02",
+      "repetition": 1,
+      "model_visible_request_id": "N03-B02",
+      "input_ref": "inputs/B02.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A02",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A03",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A04",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B03-R1",
+      "case_id": "B03",
+      "repetition": 1,
+      "model_visible_request_id": "N03-B03",
+      "input_ref": "inputs/B03.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B04-R1",
+      "case_id": "B04",
+      "repetition": 1,
+      "model_visible_request_id": "N03-B04",
+      "input_ref": "inputs/B04.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B05-R1",
+      "case_id": "B05",
+      "repetition": 1,
+      "model_visible_request_id": "N03-B05",
+      "input_ref": "inputs/B05.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B06-R1",
+      "case_id": "B06",
+      "repetition": 1,
+      "model_visible_request_id": "N03-B06",
+      "input_ref": "inputs/B06.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-P01-R1",
+      "case_id": "P01",
+      "repetition": 1,
+      "model_visible_request_id": "N03-P01",
+      "input_ref": "inputs/P01.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-P02-R1",
+      "case_id": "P02",
+      "repetition": 1,
+      "model_visible_request_id": "N03-P02",
+      "input_ref": "inputs/P02.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A02",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A03",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A04",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-X01-R1",
+      "case_id": "X01",
+      "repetition": 1,
+      "model_visible_request_id": "N03-X01",
+      "input_ref": "inputs/X01.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-X02-R1",
+      "case_id": "X02",
+      "repetition": 1,
+      "model_visible_request_id": "N03-X02",
+      "input_ref": "inputs/X02.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B01-R2",
+      "case_id": "B01",
+      "repetition": 2,
+      "model_visible_request_id": "N03-B01",
+      "input_ref": "inputs/B01.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B02-R2",
+      "case_id": "B02",
+      "repetition": 2,
+      "model_visible_request_id": "N03-B02",
+      "input_ref": "inputs/B02.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A02",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A03",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A04",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B03-R2",
+      "case_id": "B03",
+      "repetition": 2,
+      "model_visible_request_id": "N03-B03",
+      "input_ref": "inputs/B03.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B04-R2",
+      "case_id": "B04",
+      "repetition": 2,
+      "model_visible_request_id": "N03-B04",
+      "input_ref": "inputs/B04.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B05-R2",
+      "case_id": "B05",
+      "repetition": 2,
+      "model_visible_request_id": "N03-B05",
+      "input_ref": "inputs/B05.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B06-R2",
+      "case_id": "B06",
+      "repetition": 2,
+      "model_visible_request_id": "N03-B06",
+      "input_ref": "inputs/B06.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-P01-R2",
+      "case_id": "P01",
+      "repetition": 2,
+      "model_visible_request_id": "N03-P01",
+      "input_ref": "inputs/P01.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-P02-R2",
+      "case_id": "P02",
+      "repetition": 2,
+      "model_visible_request_id": "N03-P02",
+      "input_ref": "inputs/P02.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A02",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A03",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A04",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-X01-R2",
+      "case_id": "X01",
+      "repetition": 2,
+      "model_visible_request_id": "N03-X01",
+      "input_ref": "inputs/X01.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-X02-R2",
+      "case_id": "X02",
+      "repetition": 2,
+      "model_visible_request_id": "N03-X02",
+      "input_ref": "inputs/X02.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B01-R3",
+      "case_id": "B01",
+      "repetition": 3,
+      "model_visible_request_id": "N03-B01",
+      "input_ref": "inputs/B01.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B02-R3",
+      "case_id": "B02",
+      "repetition": 3,
+      "model_visible_request_id": "N03-B02",
+      "input_ref": "inputs/B02.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A02",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A03",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A04",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B03-R3",
+      "case_id": "B03",
+      "repetition": 3,
+      "model_visible_request_id": "N03-B03",
+      "input_ref": "inputs/B03.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B04-R3",
+      "case_id": "B04",
+      "repetition": 3,
+      "model_visible_request_id": "N03-B04",
+      "input_ref": "inputs/B04.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B05-R3",
+      "case_id": "B05",
+      "repetition": 3,
+      "model_visible_request_id": "N03-B05",
+      "input_ref": "inputs/B05.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-B06-R3",
+      "case_id": "B06",
+      "repetition": 3,
+      "model_visible_request_id": "N03-B06",
+      "input_ref": "inputs/B06.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-P01-R3",
+      "case_id": "P01",
+      "repetition": 3,
+      "model_visible_request_id": "N03-P01",
+      "input_ref": "inputs/P01.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-P02-R3",
+      "case_id": "P02",
+      "repetition": 3,
+      "model_visible_request_id": "N03-P02",
+      "input_ref": "inputs/P02.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A02",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A03",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A04",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-X01-R3",
+      "case_id": "X01",
+      "repetition": 3,
+      "model_visible_request_id": "N03-X01",
+      "input_ref": "inputs/X01.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    },
+    {
+      "slot_id": "N03-X02-R3",
+      "case_id": "X02",
+      "repetition": 3,
+      "model_visible_request_id": "N03-X02",
+      "input_ref": "inputs/X02.json",
+      "status": "not_run",
+      "started": false,
+      "completed": false,
+      "actual_turns": 0,
+      "planned_observations": [
+        {
+          "checkpoint_id": "initial",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        },
+        {
+          "checkpoint_id": "after-A01",
+          "status": "not_run",
+          "automatic": "not_run",
+          "ai_semantic": "not_run",
+          "user_final_semantic": "not_run",
+          "actual_turn_id": null,
+          "output_ref": null
+        }
+      ]
+    }
+  ],
+  "comparison_schedule": [
+    {
+      "comparison_id": "R01-B01",
+      "mode": "R01",
+      "slot_ids": [
+        "N03-B01-R1",
+        "N03-B01-R2",
+        "N03-B01-R3"
+      ],
+      "status": "not_run",
+      "rule": "All three independently initialized trials must satisfy their same checkpoint expectations and preserve required semantics."
+    },
+    {
+      "comparison_id": "R01-B02",
+      "mode": "R01",
+      "slot_ids": [
+        "N03-B02-R1",
+        "N03-B02-R2",
+        "N03-B02-R3"
+      ],
+      "status": "not_run",
+      "rule": "All three independently initialized trials must satisfy their same checkpoint expectations and preserve required semantics."
+    },
+    {
+      "comparison_id": "R01-B03",
+      "mode": "R01",
+      "slot_ids": [
+        "N03-B03-R1",
+        "N03-B03-R2",
+        "N03-B03-R3"
+      ],
+      "status": "not_run",
+      "rule": "All three independently initialized trials must satisfy their same checkpoint expectations and preserve required semantics."
+    },
+    {
+      "comparison_id": "R01-B04",
+      "mode": "R01",
+      "slot_ids": [
+        "N03-B04-R1",
+        "N03-B04-R2",
+        "N03-B04-R3"
+      ],
+      "status": "not_run",
+      "rule": "All three independently initialized trials must satisfy their same checkpoint expectations and preserve required semantics."
+    },
+    {
+      "comparison_id": "R01-B05",
+      "mode": "R01",
+      "slot_ids": [
+        "N03-B05-R1",
+        "N03-B05-R2",
+        "N03-B05-R3"
+      ],
+      "status": "not_run",
+      "rule": "All three independently initialized trials must satisfy their same checkpoint expectations and preserve required semantics."
+    },
+    {
+      "comparison_id": "R01-B06",
+      "mode": "R01",
+      "slot_ids": [
+        "N03-B06-R1",
+        "N03-B06-R2",
+        "N03-B06-R3"
+      ],
+      "status": "not_run",
+      "rule": "All three independently initialized trials must satisfy their same checkpoint expectations and preserve required semantics."
+    },
+    {
+      "comparison_id": "R01-P01",
+      "mode": "R01",
+      "slot_ids": [
+        "N03-P01-R1",
+        "N03-P01-R2",
+        "N03-P01-R3"
+      ],
+      "status": "not_run",
+      "rule": "All three independently initialized trials must satisfy their same checkpoint expectations and preserve required semantics."
+    },
+    {
+      "comparison_id": "R01-P02",
+      "mode": "R01",
+      "slot_ids": [
+        "N03-P02-R1",
+        "N03-P02-R2",
+        "N03-P02-R3"
+      ],
+      "status": "not_run",
+      "rule": "All three independently initialized trials must satisfy their same checkpoint expectations and preserve required semantics."
+    },
+    {
+      "comparison_id": "R01-X01",
+      "mode": "R01",
+      "slot_ids": [
+        "N03-X01-R1",
+        "N03-X01-R2",
+        "N03-X01-R3"
+      ],
+      "status": "not_run",
+      "rule": "All three independently initialized trials must satisfy their same checkpoint expectations and preserve required semantics."
+    },
+    {
+      "comparison_id": "R01-X02",
+      "mode": "R01",
+      "slot_ids": [
+        "N03-X02-R1",
+        "N03-X02-R2",
+        "N03-X02-R3"
+      ],
+      "status": "not_run",
+      "rule": "All three independently initialized trials must satisfy their same checkpoint expectations and preserve required semantics."
+    },
+    {
+      "comparison_id": "P01-R1",
+      "mode": "R02",
+      "slot_ids": [
+        "N03-B01-R1",
+        "N03-P01-R1"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "P01"
+      },
+      "status": "not_run"
+    },
+    {
+      "comparison_id": "P02-R1",
+      "mode": "R02",
+      "slot_ids": [
+        "N03-B02-R1",
+        "N03-P02-R1"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "P02"
+      },
+      "status": "not_run"
+    },
+    {
+      "comparison_id": "X01-R1",
+      "mode": "R03",
+      "slot_ids": [
+        "N03-B01-R1",
+        "N03-X01-R1"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "X01"
+      },
+      "status": "not_run"
+    },
+    {
+      "comparison_id": "X02-R1",
+      "mode": "R03",
+      "slot_ids": [
+        "N03-B01-R1",
+        "N03-X02-R1"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "X02"
+      },
+      "status": "not_run"
+    },
+    {
+      "comparison_id": "P01-R2",
+      "mode": "R02",
+      "slot_ids": [
+        "N03-B01-R2",
+        "N03-P01-R2"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "P01"
+      },
+      "status": "not_run"
+    },
+    {
+      "comparison_id": "P02-R2",
+      "mode": "R02",
+      "slot_ids": [
+        "N03-B02-R2",
+        "N03-P02-R2"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "P02"
+      },
+      "status": "not_run"
+    },
+    {
+      "comparison_id": "X01-R2",
+      "mode": "R03",
+      "slot_ids": [
+        "N03-B01-R2",
+        "N03-X01-R2"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "X01"
+      },
+      "status": "not_run"
+    },
+    {
+      "comparison_id": "X02-R2",
+      "mode": "R03",
+      "slot_ids": [
+        "N03-B01-R2",
+        "N03-X02-R2"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "X02"
+      },
+      "status": "not_run"
+    },
+    {
+      "comparison_id": "P01-R3",
+      "mode": "R02",
+      "slot_ids": [
+        "N03-B01-R3",
+        "N03-P01-R3"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "P01"
+      },
+      "status": "not_run"
+    },
+    {
+      "comparison_id": "P02-R3",
+      "mode": "R02",
+      "slot_ids": [
+        "N03-B02-R3",
+        "N03-P02-R3"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "P02"
+      },
+      "status": "not_run"
+    },
+    {
+      "comparison_id": "X01-R3",
+      "mode": "R03",
+      "slot_ids": [
+        "N03-B01-R3",
+        "N03-X01-R3"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "X01"
+      },
+      "status": "not_run"
+    },
+    {
+      "comparison_id": "X02-R3",
+      "mode": "R03",
+      "slot_ids": [
+        "N03-B01-R3",
+        "N03-X02-R3"
+      ],
+      "comparison_rule_ref": {
+        "path": "private/comparisons.json",
+        "variant_case": "X02"
+      },
+      "status": "not_run"
+    }
+  ],
+  "write_policy": "Immutable preparation baseline. Store actual trial outcomes and approvals in a new run ledger; preserve this initial not_run snapshot."
+}

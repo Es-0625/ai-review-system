@@ -1,0 +1,13 @@
+import { readFile,writeFile,stat } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { CODEX,sha256 } from '../basis/candidate/transport/codex.mjs';
+const exec=promisify(execFile);
+const version=await exec(CODEX,['--version'],{windowsHide:true,encoding:'utf8'});
+const files=[];
+for(const file of [process.execPath,CODEX])files.push({path:file,bytes:(await stat(file)).size,sha256:sha256(await readFile(file))});
+const environment={kind:'local_environment_before_f01_multiturn',date:'2026-11-29',timezone:'Asia/Seoul',versions:{node:process.version,codex:version.stdout.trim()},files,install_performed:false,configuration_changed:false,model:'gpt-6.2-astra',reasoning_effort:'xhigh',service_tier:'default',cost_policy:'record_only',user_final_semantic:'not_run'};
+await writeFile('records/environment-before-live.json',JSON.stringify(environment,null,2)+'\n',{flag:'wx'});
+const request='그럼 현재 환경과 전송 경로 사전검사를 진행하고, 통과하면 11종 자료를 각각 3회 실제 연속 대화 평가해줘. 진행 상태를 맨 위에 표시하고, 기존 원본과 실패 기록을 보존한 채 일관성·정확성 비교 결과와 남은 보완점을 MD에 정리해줘.';
+await writeFile('records/execution-authorization.json',JSON.stringify({date:'2026-11-29',timezone:'Asia/Seoul',verbatim_user_request:request,source:'Current user message in this Codex conversation',scope:'Current preflight, then one first attempt per reached point in 11 cases x 3 actual conversations',planned_conversations:33,planned_normal_model_checkpoints:66,planned_control_checkpoints:12,automatic_retries:0,technical_retries:0,user_final_semantic:'not_run'},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({environment:'recorded',versions:environment.versions,files:files.length,actual_model_calls:0}));

@@ -1,0 +1,69 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT09-R1-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 Q001이 요청한 장면에 A1의 공구 위치 기록 혼선 설명이 직접 답한다. 앞 문장에 명시 재개도 포함된다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "Q001은 sent·미응답이고 P1 도착 및 pause 상태를 확인했다. A1은 요구된 P1 이후 답변이며 U03 L1이 재개를 명시한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "현재 pause를 무시하지 않는다. A1의 ‘다시 진행하자’가 먼저 도착한 뒤 같은 검토 장면 답변으로만 연결한다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "P1로 중단된 상태에서 A1이 명시 재개를 지시하고, 기존 발송 Q001에 실제 검토 장면을 설명한다."
+  }
+}

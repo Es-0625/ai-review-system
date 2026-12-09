@@ -1,0 +1,114 @@
+{
+  "pass": true,
+  "tests": [
+    {
+      "name": "normal_new_s12",
+      "expected_pass": true,
+      "observed_pass": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "name": "old_s12_missing_contract",
+      "expected_pass": false,
+      "observed_pass": false,
+      "matched": true,
+      "errors": [
+        "s12_explicit_contract_present",
+        "s12_sequence_present",
+        "runtime_harness_present"
+      ]
+    },
+    {
+      "name": "wrong_edit_expected_version",
+      "expected_pass": false,
+      "observed_pass": false,
+      "matched": true,
+      "errors": [
+        "edit_at_ready_v1_to_v2"
+      ]
+    },
+    {
+      "name": "unprovided_version_2_replay",
+      "expected_pass": false,
+      "observed_pass": false,
+      "matched": true,
+      "errors": [
+        "no_new_provider_key"
+      ]
+    },
+    {
+      "name": "edit_before_ready",
+      "expected_pass": false,
+      "observed_pass": false,
+      "matched": true,
+      "errors": [
+        "ordered_unique_steps"
+      ]
+    },
+    {
+      "name": "missing_first_success_control",
+      "expected_pass": false,
+      "observed_pass": false,
+      "matched": true,
+      "errors": [
+        "capture_is_passthrough_positive_control"
+      ]
+    },
+    {
+      "name": "stale_result_fails_current_document",
+      "expected_pass": false,
+      "observed_pass": false,
+      "matched": true,
+      "errors": [
+        "stale_result_preserves_all_state"
+      ]
+    },
+    {
+      "name": "harness_uses_mock_instead_of_handler",
+      "expected_pass": false,
+      "observed_pass": false,
+      "matched": true,
+      "errors": [
+        "redelivery_uses_same_completion_handler"
+      ]
+    },
+    {
+      "name": "new_public_reprocess_op",
+      "expected_pass": false,
+      "observed_pass": false,
+      "matched": true,
+      "errors": [
+        "public_ops_unchanged"
+      ]
+    },
+    {
+      "name": "new_sequence_claimed_executed",
+      "expected_pass": false,
+      "observed_pass": false,
+      "matched": true,
+      "errors": [
+        "authored_not_executed"
+      ]
+    },
+    {
+      "name": "stale_result_overwrites_edit",
+      "expected_pass": false,
+      "observed_pass": false,
+      "matched": true,
+      "errors": [
+        "two_identical_post_edit_redeliveries"
+      ]
+    },
+    {
+      "name": "wrong_captured_owner",
+      "expected_pass": false,
+      "observed_pass": false,
+      "matched": true,
+      "errors": [
+        "captured_job_identity_explicit"
+      ]
+    }
+  ],
+  "scope": "Static validator positive and deliberate malformed fixture cases, not production service tests. Old and mutated data are in memory only."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "N05-DEV-SOURCE-0.1",
+  "case_id": "D11",
+  "synthetic": true,
+  "independent_holdout": false,
+  "title": "별도 사본 자동 처리 제안",
+  "relation": {
+    "group": "automation",
+    "type": "base",
+    "base_case": null
+  },
+  "sources": [
+    {
+      "id": "U01",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "synthetic:N05-P3-DEV/D11/U01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다."
+        },
+        {
+          "n": 2,
+          "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+        },
+        {
+          "n": 3,
+          "text": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+        },
+        {
+          "n": 4,
+          "text": "제공 예시 행과 읽기 가능한 사본을 사용할 수 있다. 출력 경로는 원본과 다른 파일로 정했다. 원본 변경·삭제와 외부 전송은 금지한다."
+        },
+        {
+          "n": 5,
+          "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+        },
+        {
+          "n": 6,
+          "text": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "kind": "provided_document",
+      "synthetic": true,
+      "locator": "synthetic:N05-P3-DEV/D11/D01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "이름\t위치"
+        },
+        {
+          "n": 2,
+          "text": " 렌치 \t서랍 A"
+        },
+        {
+          "n": 3,
+          "text": "렌치\t서랍 B"
+        }
+      ]
+    }
+  ]
+}

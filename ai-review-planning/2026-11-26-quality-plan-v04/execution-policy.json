@@ -1,0 +1,65 @@
+{
+  "kind": "contract_definition_not_runtime_configuration",
+  "version": "F01-USAGE-POLICY-0.1",
+  "contract_version": "F01-CONTRACT-0.3",
+  "default_mode": "record_only",
+  "budget_keys": [
+    "mode",
+    "policy_id",
+    "status"
+  ],
+  "allowed_combinations": [
+    {
+      "mode": "record_only",
+      "status": "not_applicable",
+      "policy_id": "null",
+      "budget_blocks": false
+    },
+    {
+      "mode": "enforced",
+      "status": "available",
+      "policy_id": "nonempty_string",
+      "budget_blocks": false
+    },
+    {
+      "mode": "enforced",
+      "status": "exhausted",
+      "policy_id": "nonempty_string",
+      "budget_blocks": true
+    },
+    {
+      "mode": "enforced",
+      "status": "unconfigured",
+      "policy_id": "null_or_nonempty_string",
+      "budget_blocks": true
+    },
+    {
+      "mode": "enforced",
+      "status": "required_cap_unobservable",
+      "policy_id": "nonempty_string",
+      "budget_blocks": true
+    }
+  ],
+  "hold_reason_by_enforced_status": {
+    "exhausted": "budget_exhausted",
+    "unconfigured": "budget_unconfigured",
+    "required_cap_unobservable": "required_cap_unobservable"
+  },
+  "invented_numeric_caps_required": false,
+  "record_only_is_execution_authorization": false,
+  "record_only_overrides_existing_limits": false,
+  "missing_mode_defaults_to_record_only": false,
+  "mandatory_limit_record_required_for_enforced": true,
+  "required_limit_downgrade_check": "V12",
+  "invalid_mode_status_check": "V01",
+  "record_only_budget_hold_check": "V10",
+  "usage_unavailable_blocks_understanding": false,
+  "usage_unavailable_value": null,
+  "automatic_retries": 0,
+  "priority": [
+    "consistency",
+    "accuracy",
+    "cost_management"
+  ],
+  "implementation_status": "not_implemented"
+}

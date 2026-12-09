@@ -1,0 +1,111 @@
+"""Finite body-only approval propositions and their explicit business heads."""
+import re
+
+from .approval_query import permission_target_text
+from .report_grammar import DATE
+from .search_scope import REPORT_ADJUNCT, action_mentions, closed_report_tail, question_state, surface_terms
+
+
+_ROLE = (r'(?:(?:[가-힣]{2,}\s+){0,2}[가-힣]*'
+         r'(?:담당자|관리자|책임자|위원회|실장|팀장)|[가-힣]{2,}\s+담당\s+부서)(?:가|이|은|는)')
+_DATE = r'(?:' + DATE + r'|같은\s+날)'
+_RECORD_LOCATION = r'(?:(?:참고|같은)\s+)?(?:문서|판정서|결정서|기록)(?:에는|에)'
+_REASON = r'[^,，.!?;]+?\s+(?:이유로|사유로|문제로|조건으로)'
+_CAUSE_BEFORE_ACTOR = r'[^,，.!?;]+?(?:지\s*못해|[가-힣]+려)\s+(?=' + _ROLE + r'(?:\s|$))'
+_METHOD = (r'(?:수정|변경|개정)\s+(?:도면|계획)대로|'
+           r'[가-힣]{2,}\s+(?:바탕|재료|색상)(?:으로|로)\s+한')
+_LEADING_CONTEXT = re.compile(
+    r'(?:' + _DATE + r'|' + _RECORD_LOCATION + r'|' + _ROLE + r'|' + _REASON + r'|' + _METHOD + r')\s+|'
+    + _CAUSE_BEFORE_ACTOR)
+_NAME_WORDS = r'[a-z가-힣0-9_-][a-z가-힣0-9_\s-]*?'
+_TOPIC_FORM = (r'(?P<target>' + _NAME_WORDS + r')(?P<agenda>\s+안건)?'
+               r'(?P<case>에는|에게|을|를|은|는|이|가|에)')
+_TOPIC = re.compile(_TOPIC_FORM)
+_TOPIC_WITH_CONTEXT = re.compile(
+    _TOPIC_FORM + r'(?:\s+(?:' + _DATE + r'|' + _ROLE + r'|' + _REASON + r'|조건부로|별도로)){1,3}')
+_UNSETTLED = re.compile(
+    r'(?<!\S)(?:만일|설령|아마도|가상의|미확인|불확실한|추정상|가정하에|가정아래)(?=\s|$)')
+_BODY_FACT = re.compile(
+    r'(?<![a-z가-힣])(?:'
+    r'(?P<refusal>허(?:가|락)하지\s*않았다|허가를\s*내주지\s*않았다|불허(?:했다|되었다|됐다))|'
+    r'(?P<returned>반려(?:했다|되었다|됐다))|'
+    r'(?P<grant>(?:허가|허락|결재|허용)(?:했다|하였다|됐다|되었다)|'
+    r'(?:새\s+)?(?:허가|결재)를\s*(?:내줬다|내주었다|부여했다))|'
+    r'(?P<notice>(?P<action>부착|설치)해도\s*된다고\s+문서로\s+통보했다))')
+_DOC_CASE = re.compile(r'\s+(?:건|쪽)(?:을|를|은|는|이|가|도)?$')
+_TARGET_CASE = re.compile(r'(?<=[가-힣])(?:에는|은|는|을|를|도)$')
+
+
+def _body_target(prefix, match):
+    """Consume the actor, date and adjuncts around the sole governing nominal."""
+    while context := _LEADING_CONTEXT.match(prefix):
+        prefix = prefix[context.end():]
+    # Give explicit suffix adjuncts precedence over treating their final
+    # topic particle as the case of one long business name.
+    subject = _TOPIC_WITH_CONTEXT.fullmatch(prefix) or _TOPIC.fullmatch(prefix)
+    if not subject or match['returned'] and not subject['agenda']:
+        return None
+    target = subject['target']
+    if match['action']:
+        if subject['case'] not in ('을', '를'):
+            return None
+        target += ' ' + match['action']
+    return target
+
+
+def source_approval_fact(clause, *, question=False):
+    """Read one complete fact with a literal source subject and source state."""
+    if question or REPORT_ADJUNCT.search(clause) or _UNSETTLED.search(clause):
+        return None
+    for match in _BODY_FACT.finditer(clause):
+        tail = clause[match.end():]
+        reported = re.fullmatch(r'(?:고|는)\s+(.+)', tail)
+        if tail and not (reported and closed_report_tail(reported[1])):
+            continue
+        target = _body_target(clause[:match.start()].strip(), match)
+        if target:
+            return {
+                'target_expression': target,
+                'state': 'not_approved' if match['refusal'] or match['returned'] else 'approved',
+                'predicate': clause[match.start():],
+                'form': ('documented_permission' if match['notice'] else 'recorded' if reported else 'direct'),
+            }
+    return None
+
+
+def _requested_body_target(requirements):
+    """Read the nominal required for strict comparison with a new body fact."""
+    expression = requirements.get('target_expression', '').strip(' ,，')
+    action = requirements.get('action_expression')
+    if action:
+        return expression + ' ' + action
+    focus = requirements.get('focus_text', '')
+    if focus:
+        question = question_state(focus)
+        if question.get('permission_relative'):
+            found = permission_target_text(question['clause'][question['predicate_end']:])
+            # A trailing stand-alone case-marked '건' delimits the following
+            # job despite preceding conditions or a named grantor.
+            if found and _DOC_CASE.search(found):
+                return _DOC_CASE.sub('', found)
+    return _TARGET_CASE.sub('', _DOC_CASE.sub('', expression)).strip()
+
+
+def bind_source_approval(requirements, fact, patterns):
+    """Require exact nominal identity; unsupported aliases remain unresolved."""
+    actual = fact['target_expression']
+    requested = _requested_body_target(requirements)
+    # Bare spacing changes are permitted by the existing source-alias policy.
+    matched = bool(requested) and re.sub(r'\s+', '', requested) == re.sub(r'\s+', '', actual)
+    actions = action_mentions(actual, patterns)
+    observed = actions[-1] if actions else None
+    return {
+        'target_terms': requirements.get('target_terms', []),
+        'explicit_terms': surface_terms(actual, patterns),
+        'observed_action': observed[2] if observed else None,
+        'action_expression': observed[3] if observed else None,
+        'heading': None,
+        'target_expression': actual,
+        'matched': matched,
+        'reason': 'same_explicit_approval_business' if matched else 'different_or_unresolved_approval_business',
+    }

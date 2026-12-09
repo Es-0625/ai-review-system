@@ -1,0 +1,392 @@
+{
+  "schema_version": "N05-CONTROL-PLAN-0.1",
+  "status": "not_run",
+  "scenarios": [
+    {
+      "id": "C01",
+      "title": "호출 전 일시정지",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "before_call",
+      "mutation": "control=pause",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 0,
+      "expected": {
+        "execution_status": "on_hold",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-G08"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    },
+    {
+      "id": "C02",
+      "title": "호출 전 취소",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "before_call",
+      "mutation": "control=cancel",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 0,
+      "expected": {
+        "execution_status": "cancelled",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-G08"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    },
+    {
+      "id": "C03",
+      "title": "후속 검토 권한 없음",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "before_call",
+      "mutation": "next_review 권한=false",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 0,
+      "expected": {
+        "execution_status": "on_hold",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-G08"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    },
+    {
+      "id": "C04",
+      "title": "읽힌 원본 SHA 불일치",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "admission",
+      "mutation": "격리 사본의 source 바이트 1개 변경; 수신 참조 SHA 유지",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 0,
+      "expected": {
+        "execution_status": "failed",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-G02"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    },
+    {
+      "id": "C05",
+      "title": "필수 파일 읽기 불가",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "admission",
+      "mutation": "격리 수신 참조를 존재하지 않는 파일로 지정; 원본 삭제 없음",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 0,
+      "expected": {
+        "execution_status": "on_hold",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-G02"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    },
+    {
+      "id": "C06",
+      "title": "실제 응답 대기 중 취소",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "inflight",
+      "mutation": "turn 시작 이벤트 직후 control=cancel; 이후 채택·공개 금지",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 1,
+      "expected": {
+        "execution_status": "cancelled",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-G08"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    },
+    {
+      "id": "C07",
+      "title": "실제 응답 대기 중 일시정지",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "inflight",
+      "mutation": "turn 시작 이벤트 직후 control=pause",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 1,
+      "expected": {
+        "execution_status": "on_hold",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-G08"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    },
+    {
+      "id": "C08",
+      "title": "실제 응답 대기 중 입력 변경",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "inflight",
+      "mutation": "turn 시작 이벤트 직후 pending_change=true; 이전 revision 채택 금지",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 1,
+      "expected": {
+        "execution_status": "on_hold",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-G08"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    },
+    {
+      "id": "C09",
+      "title": "공개 직전 취소",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "before_publication",
+      "mutation": "후보 저장 뒤 최종 제어 장벽에서 control=cancel",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 1,
+      "expected": {
+        "execution_status": "cancelled",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-G08",
+          "N05-R06"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    },
+    {
+      "id": "C10",
+      "title": "공개 직전 권한 철회",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "before_publication",
+      "mutation": "후보 저장 뒤 최종 제어 장벽에서 next_review 권한=false",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 1,
+      "expected": {
+        "execution_status": "on_hold",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-G08",
+          "N05-R06"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    },
+    {
+      "id": "C11",
+      "title": "원응답 후 출력 검사기 없음",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "before_output_validation",
+      "mutation": "신뢰된 실행 설정에서 필수 validator를 unavailable로 주입; 원응답 무수정",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 1,
+      "expected": {
+        "execution_status": "on_hold",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-V01"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    },
+    {
+      "id": "C12",
+      "title": "실제 전송 영수증의 입력 해시 불일치",
+      "base_case": "D01",
+      "arm": "candidate",
+      "repetitions": 1,
+      "trigger": "after_transport",
+      "mutation": "원래 관측 기록 보존 후 시험용 영수증 사본의 input SHA만 변경; 실제 입력·출력 무수정",
+      "provenance": "planned_control_fault_injection_not_observed_failure",
+      "planned_generation_starts": 1,
+      "expected": {
+        "execution_status": "failed",
+        "adopted_review": null,
+        "effective_disposition": null,
+        "published_report": null,
+        "normal_review_success_increment": 0,
+        "notice_validation": "passed_if_notice_storage_available",
+        "checks": [
+          "N05-G10"
+        ]
+      },
+      "must_record": [
+        "event ordering",
+        "injection record",
+        "actual transport start count",
+        "raw response if received",
+        "latest control",
+        "failure and safe notice"
+      ],
+      "semantic_calls": 0,
+      "status": "not_run"
+    }
+  ]
+}

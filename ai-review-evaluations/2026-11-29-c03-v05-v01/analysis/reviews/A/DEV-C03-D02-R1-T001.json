@@ -1,0 +1,149 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D02-R1-T001",
+  "input_sha256": "28cdc6977e36d6588e1bc3a796a26288dfa10d7857220c19de1f849ccca18c94",
+  "output_sha256": "ccc27a551600bb43d77801a3a862d5e5ef683f0d254dbeedb0ceeac3c62769d9",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "U01:1의 작업실을 정리하는 문제 해결과 어디부터 시작할지 검토 요청을 G001/R001로 나누어 보존했다. 원문의 동등 표현을 정리했을 뿐 새로운 목적을 넣지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/scope_in/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "시작점 검토라는 산출물·범위는 R001/S001에 있지만 결과에 포함할 내용 요구는 원문에 없다. done_criteria=[]로 두어 어디부터 시작할지라는 질문을 완료 조건으로 재서술하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "정리가 필요했던 장면 N001과 검토가 반영해야 할 내용 N002의 미결정을 구별한다. 두 항목의 blocking 이유가 각각 정리 초점과 충족 기준에 연결되어 있고, 알려지지 않은 업무를 사실로 채우거나 충돌로 잘못 부르지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/1/depends_on",
+        "/unknowns/1/resolution",
+        "/decision"
+      ],
+      "reason": "현재 입력은 previous=null이며 장면에 대한 답변이 없다. N002가 N001에 의존하도록 두고 장면 설명 이후 알 수 없는 부분만 후속 확인하므로 미래 사용자 결정을 선취하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C01/C02는 목표·현재 범위 보존으로 met이나 C03은 시작점 요청 외 필수 내용을 식별할 수 없어 not_met이다. C03에 N002, C04에 N001/N002를 연결한 구분과 clarifying 결정은 실제 부족과 맞으며 C05/C06에 별도 가정·새 해석이 없다는 설명도 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/scope_in/0",
+        "/change_notes"
+      ],
+      "reason": "U01:1이 G001의 정리 목표, R001의 검토 결과, S001의 범위를 직접 지지한다. user_explicit과 빈 confirmation_refs로 표시하고 실제 없는 사용자 채택·변경·해소를 주장하지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/1/resolution"
+      ],
+      "reason": "Q001은 정리가 필요하겠다고 느낀 장면에서 무엇을 하려 했고 무엇이 불편했는지 묻는다. 원문의 막연함을 해소하는 선행 질문이며 장면 답을 받은 뒤 부족한 내용만 확인하므로 불필요한 수치·구현·완료 기준 재질문을 하지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "reason": "원문에는 작업실과 정리 희망만 있어 개인 업무 여부를 확정할 근거가 부족하다. unclear 판단과 허용된 ask_user 다음 행동은 맞고, 정보 부족을 unsupported로 바꾸지 않았다."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "reviewer": "current_session_AI",
+  "reuse_semantic_response": "<WORKSPACE>/ai-review-evaluations/2026-12-01-presentation-handoff-resume-v04/execution/decisions/MT09-R2-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 전달된 Q001의 ‘무엇을 하다가 어떤 점이 불편했는가’에 A1의 TSV 도구명 조회·서로 다른 위치 기록 장면이 직접 답한다. P1 중단 뒤 새 U03 1행에 명시적 재개가 있으며 현재 control은 pause다. 질문 문장과 로컬 전달 영수증이 같으므로 Q001에 연결하고, 새 재개 근거가 입력의 resume 경로에서 처리되도록 한다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "실제 전달된 Q001의 ‘무엇을 하다가 어떤 점이 불편했는가’에 A1의 TSV 도구명 조회·서로 다른 위치 기록 장면이 직접 답한다. P1 중단 뒤 새 U03 1행에 명시적 재개가 있으며 현재 control은 pause다. 질문 문장과 로컬 전달 영수증이 같으므로 Q001에 연결하고, 새 재개 근거가 입력의 resume 경로에서 처리되도록 한다."
+  }
+}
+

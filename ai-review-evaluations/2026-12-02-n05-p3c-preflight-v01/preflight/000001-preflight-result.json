@@ -1,0 +1,41 @@
+{
+  "schema_version": "N05-PREFLIGHT-0.1",
+  "status": "unavailable",
+  "execution_mode": "live",
+  "plan_sha256": "355fb1d4e78fc032b5c6eb3be22d314d4e2604e20e21c7b461b26430b847b04a",
+  "candidate_sha256": "9935055fafb90d1c954b9b451044eb544449ec006c06734dde32d8720e44e7c9",
+  "checks": [
+    {
+      "id": "PLAN_HASH",
+      "status": "passed",
+      "reason": "고정 계획 묶음 바이트 확인"
+    },
+    {
+      "id": "SCHEDULE",
+      "status": "passed",
+      "reason": "72 생성 슬롯·12 제어·12 자료 확인"
+    },
+    {
+      "id": "CODE_SNAPSHOT",
+      "status": "passed",
+      "reason": "현재 적용본 해시 계산"
+    },
+    {
+      "id": "LIVE_AUTHORIZATION",
+      "status": "unavailable",
+      "reason": "실제 모델 평가 권한 기록 없음"
+    },
+    {
+      "id": "LOCAL_CHECK",
+      "status": "passed",
+      "reason": "현재 코드의 전체 로컬 회귀 검사 원기록 연결"
+    },
+    {
+      "id": "LIVE_ENVIRONMENT",
+      "status": "unavailable",
+      "reason": "현재 환경 관측 대상/설정/인증 불일치"
+    }
+  ],
+  "live_environment_verified": false,
+  "actual_model_calls": 0
+}

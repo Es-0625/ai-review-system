@@ -1,0 +1,54 @@
+{
+  "contract_version": "F01-CONTRACT-0.3",
+  "request_id": "REQ-DEV-C03-D04",
+  "turn_id": "T001",
+  "base_revision": 0,
+  "event": {
+    "kind": "new_request",
+    "source_ids": [
+      "U01"
+    ],
+    "reply_to": []
+  },
+  "sources": [
+    {
+      "id": "U01",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "synthetic:C03-D04:U01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "작업실 정리 문제를 풀고 싶어. 무엇부터 손대면 좋을지 검토해 줘."
+        },
+        {
+          "n": 2,
+          "text": "실제로 어떤 장면이 불편한지는 먼저 나에게 물어봐 줘."
+        },
+        {
+          "n": 3,
+          "text": "그 장면이 정해지면 첫 조치 하나를 권고하는 검토 메모를 원해. 메모에 선택 이유, 지켜야 할 조건, 아직 확인하지 못한 점이 포함되면 이번 검토는 완료야."
+        }
+      ]
+    }
+  ],
+  "previous": null,
+  "question_log": [],
+  "runtime": {
+    "control": "none",
+    "control_refs": [],
+    "authorization": {
+      "clarify": true,
+      "next_review": true,
+      "external_lookup": false,
+      "execute_changes": false,
+      "new_sessions": false
+    },
+    "budget": {
+      "mode": "record_only",
+      "policy_id": null,
+      "status": "not_applicable"
+    },
+    "input_status": "complete"
+  }
+}

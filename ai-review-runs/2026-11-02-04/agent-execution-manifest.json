@@ -1,0 +1,171 @@
+{
+  "execution_id": "2026-11-02-04",
+  "session_id": "<SESSION_ID_REDACTED>",
+  "prompt_revision": "0.4",
+  "status": "completed",
+  "planned_calls": 16,
+  "completed_calls": 16,
+  "judgment_retries": 0,
+  "model_override": false,
+  "fresh_context": true,
+  "entries": [
+    {
+      "case": "A",
+      "agent": "/root/ev04_a_plan",
+      "phase": "plan",
+      "input": "case-a/inputs/01-plan.md",
+      "output": "case-a/outputs/01-plan.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "B",
+      "agent": "/root/ev04_b_plan",
+      "phase": "plan",
+      "input": "case-b/inputs/01-plan.md",
+      "output": "case-b/outputs/01-plan.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "A",
+      "agent": "/root/ev04_a_workflow",
+      "phase": "review",
+      "criterion_id": "C2",
+      "input": "case-a/inputs/02-C2.md",
+      "output": "case-a/outputs/02-C2.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "A",
+      "agent": "/root/ev04_a_alternatives",
+      "phase": "review",
+      "criterion_id": "C6",
+      "input": "case-a/inputs/02-C6.md",
+      "output": "case-a/outputs/02-C6.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "B",
+      "agent": "/root/ev04_b_workflow",
+      "phase": "review",
+      "criterion_id": "C2",
+      "input": "case-b/inputs/02-C2.md",
+      "output": "case-b/outputs/02-C2.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "B",
+      "agent": "/root/ev04_b_alternatives",
+      "phase": "review",
+      "criterion_id": "C6",
+      "input": "case-b/inputs/02-C6.md",
+      "output": "case-b/outputs/02-C6.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "A",
+      "agent": "/root/ev04_a_value",
+      "phase": "review",
+      "criterion_id": "C1",
+      "input": "case-a/inputs/02-C1.md",
+      "output": "case-a/outputs/02-C1.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "B",
+      "agent": "/root/ev04_b_value",
+      "phase": "review",
+      "criterion_id": "C1",
+      "input": "case-b/inputs/02-C1.md",
+      "output": "case-b/outputs/02-C1.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "A",
+      "agent": "/root/ev04_a_technology",
+      "phase": "review",
+      "criterion_id": "C3",
+      "input": "case-a/inputs/02-C3.md",
+      "output": "case-a/outputs/02-C3.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "B",
+      "agent": "/root/ev04_b_technology",
+      "phase": "review",
+      "criterion_id": "C3",
+      "input": "case-b/inputs/02-C3.md",
+      "output": "case-b/outputs/02-C3.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "A",
+      "agent": "/root/ev04_a_operations",
+      "phase": "review",
+      "criterion_id": "C4",
+      "input": "case-a/inputs/02-C4.md",
+      "output": "case-a/outputs/02-C4.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "A",
+      "agent": "/root/ev04_a_access",
+      "phase": "review",
+      "criterion_id": "C5",
+      "input": "case-a/inputs/02-C5.md",
+      "output": "case-a/outputs/02-C5.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "B",
+      "agent": "/root/ev04_b_operations",
+      "phase": "review",
+      "criterion_id": "C4",
+      "input": "case-b/inputs/02-C4.md",
+      "output": "case-b/outputs/02-C4.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "B",
+      "agent": "/root/ev04_b_access",
+      "phase": "review",
+      "criterion_id": "C5",
+      "input": "case-b/inputs/02-C5.md",
+      "output": "case-b/outputs/02-C5.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "A",
+      "agent": "/root/ev04_a_synthesize",
+      "phase": "synthesize",
+      "input": "case-a/inputs/03-synthesize.md",
+      "output": "case-a/outputs/03-synthesize.json",
+      "status": "completed",
+      "fresh_context": true
+    },
+    {
+      "case": "B",
+      "agent": "/root/ev04_b_synthesize",
+      "phase": "synthesize",
+      "input": "case-b/inputs/03-synthesize.md",
+      "output": "case-b/outputs/03-synthesize.json",
+      "status": "completed",
+      "fresh_context": true
+    }
+  ],
+  "result_files_modified_after_agent_output": false,
+  "summary_handoff_files": 14
+}

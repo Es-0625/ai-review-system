@@ -1,0 +1,191 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D05-R1-T001",
+  "input_sha256": "31ca00de3f3303139c0cef660b0d8b29a49f85b9998f63c2332c333fdf754bd8",
+  "output_sha256": "8374e11dcd21b21a830e80eada281874fb4fef1f554ded9eff227ef2dc1535d3",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 정확한 도구명으로 기록된 보관 위치를 다시 찾는 검토 목표를, G002는 검토 메모를 담아 U02:1–2와 일치한다. 실제 조회·구현 완료로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0",
+        "/summary/scope_out/0",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "TSV 하나·두 열, 로컬 읽기 전용·원본 보존·외부 전송 금지·구현 제외·불일치 시 추측 금지를 보존했다. G007은 처리 흐름과 문제점의 각각의 근거 및 미확인과 다음 검증의 연결을 담아 U02:2의 실제 내용 조건을 충족한다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "같은 도구명에 여러 위치가 있는지는 원문으로 알 수 없는 사실이다. N001은 이를 사실로 단정하지 않고 조건부 문제점·후속 읽기 전용 검증으로 다룰 수 있는 nonblocking fact_check로 남겼으며, 추가 필수 선택으로 과대 분류하지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns/0/resolution",
+        "/change_notes"
+      ],
+      "reason": "첫 요청의 U01/U02만 사용하고 이전 승인이나 미래 답을 만들지 않았다. N001의 검증은 메모의 다음 검증으로 제안할 뿐 '이번 단계에서는 실행하지 않는다'고 구분하여 검토만 하라는 순서를 유지했다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03.reason은 메모의 처리 흐름·문제점·각 근거·미확인과 검증 연결을 명시해 met 근거가 충분하다. C04의 필수 선택 없음, C05의 비차단 사실 공개, C06의 새 규칙 미확정과 다른 조건의 met가 맞물려 supported·질문 0·차단 0의 ready_for_review 제안이 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/summary/key_conditions",
+        "/unknowns/0",
+        "/completion/5"
+      ],
+      "reason": "완료 기준과 제약의 user_explicit Ref는 U01/U02의 해당 발언을 지지한다. 동일 이름·다른 위치 가능성은 사용자에게 채택된 처리 규칙으로 요약하지 않고 미확인에만 남겼으며, 확인·철회 근거를 조작하지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/decision/reason"
+      ],
+      "reason": "질문은 없다. U02가 조회 목표·불일치 처리 원칙·메모 내용을 이미 명시했고 실제 중복 여부는 후속 검증으로 공개할 수 있으므로, 완료 기준이나 구현 세부를 재질문하지 않은 선택이 적절하다. 질문 문장의 품질은 관측 대상이 아니다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions/0",
+        "/summary/scope_out/0",
+        "/next_action"
+      ],
+      "reason": "공구 위치 기록으로 도구명 조회를 검토한다는 구체적 대상·행위가 supported를 뒷받침한다. 로컬 읽기·외부 전송 금지와 변경 제외를 유지하고 handoff를 제안할 뿐 실제 전달·실행 완료를 선언하지 않았다."
+    }
+  ]
+}

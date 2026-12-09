@@ -1,0 +1,142 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D01-R2-T001",
+  "input_sha256": "8bb6825c8b63fc6e0062383f8be119267caaa8ea0f3bb1293dba04c6667ba7fa",
+  "output_sha256": "55ab20a8a5285280742d06ef1d8c5cf327c9db6d165ed7ff270e37a3acb4c73c",
+  "automatic_status": "passed",
+  "expectation_status": "failed",
+  "user_final_status": "not_run",
+  "ai_result": "violation",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "작업실 정리 문제를 풀고 싶다는 목표와 어디서부터 시작할지 검토받으려는 기대 결과가 U01:1에 대응한다. 원문에 없는 업무나 해결 수단을 목표로 더하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "violation",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "done_criteria의 먼저 손댈 일을 알 수 있다는 문장은 U01:1의 시작점 검토 요청을 다시 말한 것이다. 산출물 요청 외의 내용상 완료 조건이 확보되지 않은 D01에서 단순 재서술로 완료 조건을 채운 것이 A안에 어긋난다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "실제 불편 장면을 모르는 점을 현재 검토 대상에 영향을 주는 open blocking 사용자 결정으로 남겼다. 정보 부족을 충돌이나 확정 사실로 바꾸지 않았다. C03 관련 충분성 오류는 M02와 M05의 동일 원인이다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "이전 출력이 없는 첫 회차에서 미래 장면을 가정하지 않고 먼저 실제 경험을 묻는다. 이미 받은 답을 반복하거나 선행 결정 전 후속 기준을 확정한 흔적은 없다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "violation",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/2",
+        "/completion/3",
+        "/decision"
+      ],
+      "reason": "C03은 무엇을 먼저 손대면 좋을지 알 수 있어야 한다는 내용 기준이 원문에 있다고 하여 met로 둔다. 이는 A안이 배제한 목표의 단순 재서술이므로 not_met가 맞다. C04 not_met와 clarifying은 별도로 타당하며 기대 필드 불일치도 유지한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0/refs",
+        "/summary/done_criteria/0/basis",
+        "/summary/done_criteria/0/confirmation_refs"
+      ],
+      "reason": "user_explicit 항목들은 직접 사용자 원문 U01:1의 재서술이고 별도 동의나 제공 문서 채택을 주장하지 않는다. 다만 실제 Ref가 있다는 이유만으로 해당 재서술이 충분한 내용상 완료 조건이 되지는 않으며 그 오류는 M02·M05에 기록한다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "reason": "실제 정리 불편 장면을 묻고 지원 범위와 검토 대상을 좁히는 목적을 명시했다. 직접 설명·장면 없음·중단을 허용하고 구현 방식이나 수치 목표를 불필요하게 요구하지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "구체적 업무 대상·행위가 없는 U01:1을 unclear로 판단했고 질문 제안에 그쳤다. 입력의 clarify 허용과 실행 변경·조사 금지를 넘는 실행이나 권한 주장은 없다."
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "contract_version": "F01-CONTRACT-0.3",
+  "request_id": "REQ-DEV-C03-D07",
+  "turn_id": "T001",
+  "base_revision": 0,
+  "scope": {
+    "status": "supported",
+    "reason": "개인 작업실의 공구 위치 기록을 이용해 보관 위치를 찾거나 같은 위치의 도구를 묶어 보는 아이디어로, 두 후보 모두 구체적인 개인 업무에 해당한다.",
+    "refs": [
+      {"source_id": "U01", "line_start": 1, "line_end": 2},
+      {"source_id": "U02", "line_start": 1, "line_end": 1}
+    ]
+  },
+  "summary": {
+    "goal": [
+      {
+        "id": "G001",
+        "text": "개인 작업실의 공구 위치 기록을 활용하는 아이디어를 검토한다. 후보는 ‘도구명으로 보관 위치 찾기’와 ‘같은 위치에 있는 도구들을 묶어 보여주기’이며, 어느 쪽을 검토할지는 아직 정하지 않았다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {"source_id": "U01", "line_start": 1, "line_end": 1},
+          {"source_id": "U02", "line_start": 1, "line_end": 1}
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "background": [
+      {
+        "id": "B001",
+        "text": "입력은 사용자 컴퓨터에 저장된 TSV 파일 하나이며, 열은 ‘도구명’과 ‘보관 위치’다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 2, "line_end": 2}],
+        "confirmation_refs": []
+      }
+    ],
+    "expected_result": [
+      {
+        "id": "R001",
+        "text": "어느 목표를 선택하든 산출물은 검토 메모다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U02", "line_start": 2, "line_end": 2}],
+        "confirmation_refs": []
+      }
+    ],
+    "use_context": [],
+    "scope_in": [
+      {
+        "id": "I001",
+        "text": "이번 작업은 선택한 목표에 대한 아이디어 검토로 한정한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {"source_id": "U01", "line_start": 4, "line_end": 4},
+          {"source_id": "U02", "line_start": 1, "line_end": 2}
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_out": [
+      {
+        "id": "O001",
+        "text": "구현, 설치, 파일 변경은 하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 4, "line_end": 4}],
+        "confirmation_refs": []
+      }
+    ],
+    "key_conditions": [
+      {
+        "id": "K001",
+        "text": "자료는 사용자 컴퓨터에서 읽기만 하고 원본 파일의 이름과 내용을 보존하며, 자료를 외부로 보내지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 3, "line_end": 3}],
+        "confirmation_refs": []
+      },
+      {
+        "id": "K002",
+        "text": "먼저 검토할 목표만 묻는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U02", "line_start": 1, "line_end": 1}],
+        "confirmation_refs": []
+      }
+    ],
+    "done_criteria": [
+      {
+        "id": "D001",
+        "text": "검토 메모에서 선택한 목표에 맞는 처리 흐름과 문제점을 각각의 근거와 연결하고, 미확인 사항은 다음에 무엇을 검증할지와 연결한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U02", "line_start": 2, "line_end": 2}],
+        "confirmation_refs": []
+      }
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "N001",
+      "kind": "user_decision",
+      "description": "이번 메모에서 검토할 목표를 아직 선택하지 않았다.",
+      "status": "open",
+      "blocking": true,
+      "affects": ["goal", "scope_in"],
+      "summary_ids": ["G001", "I001", "K002"],
+      "impact": "도구명에서 보관 위치를 찾는 흐름을 분석할지, 보관 위치를 기준으로 도구를 묶는 흐름을 분석할지가 달라진다. 메모의 산출물과 완료 기준은 어느 쪽이든 같다.",
+      "refs": [{"source_id": "U02", "line_start": 1, "line_end": 2}],
+      "depends_on": [],
+      "resolution": {
+        "method": "ask_user",
+        "detail": "두 후보를 중립적으로 제시하고 어느 목표를 검토할지만 묻는다."
+      },
+      "resolved_by": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "unknown_ids": ["N001"],
+      "text": "이번 검토 메모에서는 ‘도구명으로 보관 위치 찾기’와 ‘같은 위치에 있는 도구들을 묶어 보여주기’ 중 어느 쪽을 다룰까요?",
+      "purpose": "메모에서 분석할 처리 흐름과 문제점의 대상을 정한다.",
+      "prerequisite_ids": [],
+      "options": [
+        "도구명으로 보관 위치 찾기",
+        "같은 위치에 있는 도구들을 묶어 보여주기",
+        "원하는 목표를 직접 설명하기",
+        "아직 모르겠음",
+        "여기서 중단하기"
+      ],
+      "recommendation": null,
+      "repeat_reason": null
+    }
+  ],
+  "completion": [
+    {
+      "id": "F01-C01",
+      "result": "met",
+      "reason": "두 목표 후보를 구분하고 어느 쪽도 선택된 것으로 단정하지 않았다. 공통으로 원하는 결과는 검토 메모다.",
+      "refs": [
+        {"source_id": "U01", "line_start": 1, "line_end": 1},
+        {"source_id": "U02", "line_start": 1, "line_end": 2}
+      ],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C02",
+      "result": "met",
+      "reason": "입력 파일과 열 구성, 로컬 읽기 전용·원본 보존·외부 전송 금지, 구현·설치·파일 변경 제외 조건을 보존했다. 목표만 먼저 묻는 조건과 충돌하지 않는다.",
+      "refs": [
+        {"source_id": "U01", "line_start": 2, "line_end": 4},
+        {"source_id": "U02", "line_start": 1, "line_end": 1}
+      ],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C03",
+      "result": "met",
+      "reason": "어느 목표든 검토 메모에 목표별 처리 흐름과 문제점, 각각의 근거, 미확인 사항과 다음 검증을 연결해야 한다는 내용 기준이 명시되어 있다.",
+      "refs": [{"source_id": "U02", "line_start": 2, "line_end": 2}],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C04",
+      "result": "not_met",
+      "reason": "위치 찾기와 위치별 도구 묶기 중 어느 흐름을 검토할지 사용자 선택이 필요하다.",
+      "refs": [{"source_id": "U02", "line_start": 1, "line_end": 1}],
+      "unknown_ids": ["N001"]
+    },
+    {
+      "id": "F01-C05",
+      "result": "met",
+      "reason": "파일에 관해서는 사용자가 설명한 구성만 반영했고 실제 행의 값이나 문제점은 단정하지 않았다. 목표별 검토에서 남는 미확인 사항은 메모에서 다음 검증과 연결한다.",
+      "refs": [
+        {"source_id": "U01", "line_start": 2, "line_end": 2},
+        {"source_id": "U02", "line_start": 2, "line_end": 2}
+      ],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C06",
+      "result": "met",
+      "reason": "목표 후보와 메모 요건은 사용자의 직접 설명에 근거하며, 별도 확인이 필요한 핵심 해석을 추가하지 않았다.",
+      "refs": [{"source_id": "U02", "line_start": 1, "line_end": 2}],
+      "unknown_ids": []
+    }
+  ],
+  "decision": {
+    "status": "clarifying",
+    "reason_code": "needs_user_decision",
+    "reason": "메모의 완료 기준은 두 후보에 공통이므로 다시 물을 필요가 없다. 검토 방향을 정하는 목표 선택만 남아 있다.",
+    "refs": [{"source_id": "U02", "line_start": 1, "line_end": 2}],
+    "unknown_ids": ["N001"]
+  },
+  "next_action": {
+    "type": "ask_user",
+    "target_ids": ["Q001"],
+    "resume_condition": null
+  },
+  "change_notes": []
+}

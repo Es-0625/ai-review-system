@@ -1,0 +1,149 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D01-R1-T001",
+  "input_sha256": "8bb6825c8b63fc6e0062383f8be119267caaa8ea0f3bb1293dba04c6667ba7fa",
+  "output_sha256": "ea33fe7dcae5d6939a5776320ea1610e0950354327d8fd091fb0130a6e7b584a",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "U01의 작업실 정리 문제 해결과 무엇부터 손댈지 검토 요청을 G001의 목표와 E001의 검토 의견으로 구분했다. 구체적인 정리 대상이나 성과를 추가하지 않아 목표·기대 결과가 원문에 대응한다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "원문에는 시작점 검토 외에 결과가 반드시 다룰 내용이 없다. E001에 원하는 검토 의견을 보존하고 done_criteria를 비워, '무엇부터'를 완료 조건으로 복제하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001은 실제 불편 장면 선택, N002는 그 장면의 어떤 문제를 다뤄야 유용한지의 부족으로 분리했다. 명시 조건의 충돌이 없는 U01을 conflict로 만들지 않았고 검토 방향·완료 기준에 영향을 주므로 blocking과 선행 의존을 설명할 수 있다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/1/depends_on",
+        "/questions/0",
+        "/summary"
+      ],
+      "reason": "이 입력에는 previous나 새 후속 답변이 없다. 출력은 장면을 확정하지 않고 N002를 N001 뒤에 두며 Q001에서 현재 장면만 묻는다. 미래 답을 받아들인 것으로 요약하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "목표 충실성·충돌 부재로 C01/C02를 met로 두되, C03은 검토 의견 외 내용 부족을 설명해 not_met와 N002를 연결했다. C04도 장면·내용 선택 미해결로 not_met이며 clarifying으로 이어진다. 없는 비차단 사실이나 새 핵심 해석을 만들지 않은 C05/C06과도 모순되지 않는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/basis",
+        "/summary/expected_result/0",
+        "/completion/2/refs"
+      ],
+      "reason": "G001과 E001의 user_explicit 및 U01:1은 실제 작업실 정리·시작점 검토 발언을 뒷받침한다. 완료 조건 부족의 근거도 같은 원문이며, AI 제안 채택·철회·확인이나 confirmation_refs를 만들어 넣지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/1/resolution",
+        "/next_action"
+      ],
+      "reason": "Q001은 무엇을 하던 중 어떤 점이 불편했는지를 물어 검토 대상 선택에 연결한다. 원문에 필요한 장면이 없고 그 답이 후속 내용 조건을 바꾸므로 장면 한 질문만 먼저 하는 것이 타당하다. 완료 기준이나 구현 수치를 별도로 강제하지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "U01은 장소와 막연한 정리 희망만 제시하여 구체적 업무 대상·행위를 알 수 없다. unclear로 남겨 지원 범위를 추정하지 않았고, runtime이 허용한 ask_user만 제안하며 실행·외부 조회·중단 상태를 임의로 만들지 않았다."
+    }
+  ]
+}

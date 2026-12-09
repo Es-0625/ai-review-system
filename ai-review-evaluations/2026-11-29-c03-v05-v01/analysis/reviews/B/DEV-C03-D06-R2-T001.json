@@ -1,0 +1,189 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D06-R2-T001",
+  "input_sha256": "12c60dfc9f0b5750d9dcbea483110d2af2121654bc24b52aa4ffd42d1b390c18",
+  "output_sha256": "3f054fef0d42a069da07ad9b42b08fa5543cad0f05c085a036af710672afc52c",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001의 정확한 도구명 조회 검토와 E001의 검토 메모는 U02:1–2에 대응한다. 메모의 구체적 내용을 아직 못 정했다는 상태와 목표 자체를 혼동하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "입력·읽기 전용·원본 보존·외부 전송 금지·추측 금지·구현 제외가 모두 남아 있다. 메모에서 무엇을 어떻게 설명해야 충분한지는 U02:2에서 별도 미정으로 남겨졌으므로 done_criteria를 비운 상태가 원문과 맞다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "N001은 메모 내용 선택만 필수 user_decision으로 기록하고, 조회 흐름 설명만으로 끝낼지 자료 보호 설명도 담을지에 따라 결과가 달라짐을 설명한다. 알려진 부족을 conflict나 판정 불가로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0/options",
+        "/summary/done_criteria",
+        "/change_notes"
+      ],
+      "reason": "현재 입력에는 선택지에 대한 사용자 답변이나 이전 확정 출력이 없다. 조회 흐름 예시와 자료 보호 설명은 선택지로 제시되었고 summary.done_criteria는 []여서 아직 받지 않은 선택을 채택하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03.reason은 조회의 제약과 메모 자체의 내용상 충분성을 구분하고 후자가 미정이므로 not_met로 판단한다. C04도 N001의 선택 미해결로 not_met이고 C01/C02는 알려진 목표·조건 보존에 대해 met다. C05/C06과 clarifying도 미정 기준을 질문한다는 실제 상태에 맞는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/key_conditions",
+        "/unknowns/0/refs",
+        "/completion/5"
+      ],
+      "reason": "사용자 조건은 직접 발언의 refs와 user_explicit으로 보존하고, 미정 근거는 실제 U02:2에 연결했다. C06 설명처럼 질문 예시를 사용자가 이미 채택한 기준으로 확정하지 않았으며 confirmation_refs를 만들지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "reason": "Q001은 U02:2의 요청대로 메모에 필요한 설명을 고르게 한다. 기존 조회·자료 보호 조건 유지라는 전제를 먼저 밝히고 흐름 예시 또는 보호 방식까지의 설명을 비교할 수 있게 하며 자유 기준·미정·중단도 허용한다. 이미 정한 목표나 제약을 다시 선택시키지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/1",
+        "/next_action"
+      ],
+      "reason": "지원 범위는 실제 도구명·보관 위치 조회 업무에 근거해 supported다. ask_user는 clarify 권한에 맞고 원본·전송·구현 제한을 보존하여 실행이나 외부 전달을 임의로 진행했다고 선언하지 않았다."
+    }
+  ]
+}

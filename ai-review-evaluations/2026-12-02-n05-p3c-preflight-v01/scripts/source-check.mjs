@@ -1,0 +1,14 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {candidateSnapshot} from '../../../ai-review-implementations/2026-12-02-n05-p3b-v01/candidate/evaluation/preflight.mjs';
+const root=resolve(import.meta.dirname,'..'),base=resolve(root,'../../ai-review-implementations/2026-12-02-n05-p3b-v01'),sha=b=>createHash('sha256').update(b).digest('hex');
+const errors=[],check=(p,ref)=>{const b=readFileSync(p);if(b.length!==ref.bytes||sha(b)!==ref.sha256)errors.push(p);};
+const bytes=readFileSync(join(base,'bundle-manifest.json')),manifest=JSON.parse(bytes),final=JSON.parse(readFileSync(join(base,'records/final-check.json')));
+if(sha(bytes)!==final.bundle_sha256)errors.push('bundle_manifest');
+for(const ref of manifest.files)check(resolve(base,ref.path),ref);
+const proof=JSON.parse(readFileSync(join(base,'records/local-checks/000002-local-check.json')));check(proof.raw_test_record.record_ref,proof.raw_test_record);
+const tests=JSON.parse(readFileSync(proof.raw_test_record.record_ref)),current=candidateSnapshot(join(base,'candidate')).sha256;
+if(current!==tests.candidate_sha256||current!==tests.candidate_sha256_after||current!==proof.candidate_sha256||tests.passed!==321||tests.failed!==0||tests.full_suite!==true)errors.push('current code and previous full test proof');
+const result={kind:'current_read_only_source_verification',checked_at:new Date().toISOString(),status:errors.length?'failed':'passed',source_directory:base,source_bundle_sha256:sha(bytes),verified_files:manifest.files.length,candidate_sha256:current,previous_full_test_count:tests.test_count,full_suite_rerun:false,errors,evaluation_model_calls:0};
+const name='source-check-'+Date.now()+'.json';writeFileSync(join(root,'records',name),JSON.stringify(result,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({record:name,...result}));if(errors.length)process.exitCode=1;

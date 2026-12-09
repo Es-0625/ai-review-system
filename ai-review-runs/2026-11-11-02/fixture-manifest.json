@@ -1,0 +1,299 @@
+{
+  "prompt_revision": "0.9",
+  "output_schema_version": "0.6",
+  "source_run": "2026-11-10-02",
+  "source_case": "a",
+  "new_model_calls_expected": 2,
+  "reused_outputs_per_case": 7,
+  "migration_note": "New copies have schema_version/prompt_revision metadata upgraded; their review text and findings were generated under 0.8, not by new 0.9 reviewers. Reconstructed phase inputs serve local slot validation only.",
+  "cases": {
+    "failed": {
+      "manager_report_status": "failed",
+      "delivered_status": "failed",
+      "report_withheld": false,
+      "migration": [
+        {
+          "file": "outputs/01-plan.json",
+          "source_sha256": "7bc6bb382cf445b50d93ce64c57c284cce0a6e7e90403fc288f222a682be4b2b",
+          "test_sha256": "5b09c76c97a071c2c7b06aeb0ddd9bb4f42a432787d36c69b44e084e3dddc415",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C1.json",
+          "source_sha256": "01a248d111a53cb848d7ef67c45f7089c33270c197306d24cbbabe3c09ad8f5b",
+          "test_sha256": "5def82c0f37c33303577f476651f6457664c503e2173427c8b1ebdecfd587bd4",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C2.json",
+          "source_sha256": "40b00a8eb0d90afc572359c69b81c3335ad54356b017bf6626c6abb25c6c11de",
+          "test_sha256": "8beb5555eb3672735eef12d3f879b6b1182d4131aad4a98c2f7cbf35998b121e",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C3.json",
+          "source_sha256": "57af58057dba8d7b6ded47952e614c6d0e1cad100b6cb8968495dbc0a9b757d8",
+          "test_sha256": "de73f6a20c060077a653af57e599e1e4e0fb4dc9826faa0c6422b6f00eeaba33",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C4.json",
+          "source_sha256": "33a4076cbadcd60177407982c810a68f4cbb94676a0d7bea670cf71b08c3a5e2",
+          "test_sha256": "7d5ea0c5c61801f4fd99d256f9924bc72c5ad55a2d408110f1850a5c77016802",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            },
+            {
+              "path": "/c4_assessment",
+              "operation": "remove",
+              "before": {
+                "status_scope": "direct_conditions",
+                "direct_checks": [
+                  {
+                    "condition_id": "monthly_full_cost",
+                    "status": "충족"
+                  },
+                  {
+                    "condition_id": "initial_cost",
+                    "status": "충족"
+                  },
+                  {
+                    "condition_id": "support_time",
+                    "status": "충족"
+                  },
+                  {
+                    "condition_id": "paid_reservations",
+                    "status": "충족"
+                  }
+                ],
+                "direct_status": "충족",
+                "dependencies": [
+                  {
+                    "dependency_id": "C4-D1",
+                    "criterion_id": "C3",
+                    "aspect": "candidate_retrieval_quality",
+                    "status": "충족",
+                    "effect": "decision_only"
+                  }
+                ],
+                "application_status": "supported"
+              }
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C5.json",
+          "source_sha256": "3b689661f99eba9c03a84bde8f5246cb0b8170f4328beffd6966e2dd4b6845f9",
+          "test_sha256": "5957776e598f19239f03a773f5e8ab4a1707eb1a7c1f13f7b7fabc102c91256b",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C6.json",
+          "source_sha256": "5253f82bd29d3c904159cdf7d758be2a7472c79d64650ff11302d513f6629134",
+          "test_sha256": "600be8e3492432bcb9a448d32faed809cb942999fae07de6bbf7c9056cabd2d4",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        }
+      ]
+    },
+    "unavailable": {
+      "manager_report_status": "passed",
+      "delivered_status": "unavailable",
+      "report_withheld": true,
+      "migration": [
+        {
+          "file": "outputs/01-plan.json",
+          "source_sha256": "7bc6bb382cf445b50d93ce64c57c284cce0a6e7e90403fc288f222a682be4b2b",
+          "test_sha256": "5b09c76c97a071c2c7b06aeb0ddd9bb4f42a432787d36c69b44e084e3dddc415",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C1.json",
+          "source_sha256": "01a248d111a53cb848d7ef67c45f7089c33270c197306d24cbbabe3c09ad8f5b",
+          "test_sha256": "5def82c0f37c33303577f476651f6457664c503e2173427c8b1ebdecfd587bd4",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C2.json",
+          "source_sha256": "40b00a8eb0d90afc572359c69b81c3335ad54356b017bf6626c6abb25c6c11de",
+          "test_sha256": "8beb5555eb3672735eef12d3f879b6b1182d4131aad4a98c2f7cbf35998b121e",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C3.json",
+          "source_sha256": "57af58057dba8d7b6ded47952e614c6d0e1cad100b6cb8968495dbc0a9b757d8",
+          "test_sha256": "de73f6a20c060077a653af57e599e1e4e0fb4dc9826faa0c6422b6f00eeaba33",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C4.json",
+          "source_sha256": "33a4076cbadcd60177407982c810a68f4cbb94676a0d7bea670cf71b08c3a5e2",
+          "test_sha256": "1b4c898c111cff66cdc63a5e04822ac949451ab7112121ca59111265f18a0ccc",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C5.json",
+          "source_sha256": "3b689661f99eba9c03a84bde8f5246cb0b8170f4328beffd6966e2dd4b6845f9",
+          "test_sha256": "5957776e598f19239f03a773f5e8ab4a1707eb1a7c1f13f7b7fabc102c91256b",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        },
+        {
+          "file": "outputs/02-C6.json",
+          "source_sha256": "5253f82bd29d3c904159cdf7d758be2a7472c79d64650ff11302d513f6629134",
+          "test_sha256": "600be8e3492432bcb9a448d32faed809cb942999fae07de6bbf7c9056cabd2d4",
+          "changes": [
+            {
+              "path": "/schema_version",
+              "before": "0.5",
+              "after": "0.6"
+            },
+            {
+              "path": "/prompt_revision",
+              "before": "0.8",
+              "after": "0.9"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,334 @@
+"""Work, report, receipt and signature assertions in a single source record."""
+from dataclasses import dataclass
+from functools import lru_cache
+import re
+
+from .completion_scope import material_counts
+from .language_facts import (actions, action_subject, clauses, decision, nouns,
+    NEG_WORK, UNCERTAIN_SOURCE, DATE_ASK, state_request, source_decisions,
+    source_matches, variant_conditions)
+from .verified_events import statement_modality, TIME_TOKEN, work_date_matches
+from .verified_text import DATE, dates, scope, passages, citation
+
+
+FULL=re.compile(r'전체|전부|전량|모두|빠짐없이|남김없이|온전히|(?<![가-힣])다\s')
+LIMITED=re.compile(r'(?:첫째|둘째|셋째|마지막)\s*(?:서랍|선반|칸|묶음)|'
+                   r'(?<![가-힣])[가-힣]{2,7}\s+묶음(?=\s+[가-힣0-9])|'
+                   r'첫\s*벌|앞쪽|뒤쪽|안쪽\s*줄|뒤편|동편|서편|중앙\s*통로')
+SIG=re.compile(r'(?:서명|날인)(?:을\s*(?:남겼|했)|했|하였|은\s*.{0,80}(?:있다|있었다))|확인\s*서명을\s*남겼')
+SIGNED_OBJECT=re.compile(r'실적란|검수란|수량\s*확인\s*칸|완료\s*(?:실적|기재|항목|란|보고)|'
+                         r'(?:완료|수행)(?:됐|되었|했).{0,18}(?:항목|확인란)|(?:마쳤|끝났).{0,14}(?:항목|란|기재)|'
+                         r'(?:실제|작업)\s*(?:수행|실적|결과).{0,12}(?:항목|확인|보고)|그\s*완료\s*보고')
+FORM=re.compile(r'보고서|보고|대장|실적지|확인장|확인서|작업록|일지|기록|결과표|원부|수첩')
+NEG_ROLE=re.compile(r'지\s*(?:않|못)|[?？]|다면|가정|물었|소문|가능성|추측|짐작|아니다|미정')
+RELATIVE_DATE=re.compile(r'지난\s*(?:달|주|해)|그\s*전날|전날|다음\s*날|어제')
+BEFORE_ACTION=re.compile(r'(?:받은|접수한|도착한|작성한|구매한|구입한|서명한|칠한|확인한|구입했던|산)\s+[가-힣]')
+DOCUMENT_DAY=re.compile(r'교대(?:표|장|\s*기록)|인계장|현장\s*(?:일지|작업록)|작업(?:일지|록)')
+
+
+def positive_role(text):
+    return statement_modality(text)=='assertion' and not UNCERTAIN_SOURCE.search(text) and not NEG_ROLE.search(text)
+
+
+def counted_scope(text):
+    base=scope(text)
+    counts=list(material_counts(text))
+    if len(counts)>1:
+        # "one at a time ... all twenty": an iteration rate is not the batch.
+        counts=[c for c in counts if not re.match('씩',text[c[1]:])]
+    if len(counts)>1:return base
+    if counts:
+        a,b,(number,unit)=counts[0]
+        if number is None:return base
+        base.update(quantity=number,unit=unit)
+        # Use a contiguous source expression even when the all/part marker
+        # is separated from the count by its material noun.
+        full=FULL.search(text)
+        part=LIMITED.search(text)
+        if full:
+            base.update(extent='whole',total=number,expression=text[min(a,full.start()):max(b,full.end())])
+        elif part or re.match(r'만',text[b:]):
+            base.update(extent='part',part_label=part[0] if part else base['part_label'],
+                        expression=text[min(a,part.start()) if part else a:max(b,part.end()) if part else b+int(text[b:b+1]=='만')])
+        elif not base['expression']:base['expression']=text[a:b]
+    return base
+
+
+def body_word(text,word):
+    return re.search(r'(?<![가-힣])'+re.escape(word)+r'(?=$|[을를은는의이가에로와과도만\s,.])',text) is not None
+
+
+@dataclass(frozen=True)
+class Work:
+    index:int
+    context:int
+    op:str
+    material:str
+    state:str
+    extent:dict
+    performed:tuple
+    recorded:tuple
+    header:int
+    clause:str
+
+
+def actual_day(clause,action_start):
+    days=list(DATE.finditer(clause))
+    if len(days)!=1 or RELATIVE_DATE.search(clause) or days[0].start()>action_start:return ()
+    day=days[0]
+    if BEFORE_ACTION.search(clause[day.end():action_start]) or re.search(r'서명|날인|접수|작성',clause[day.end():action_start]):
+        return ()
+    return int(day[2]),int(day[3])
+
+
+def material_before(clause,a):
+    left=clause[:a]
+    left=re.sub(r'\s*(?:전부|전체|전량|모두|남김없이|빠짐없이|하나도)(?:[의을를가에])?\s*$','',left)
+    left=re.sub(r'\s+(?:그날|이날|당일)(?:에는|도)?$','',left)
+    # Keep the noun immediately before a count; parts of a count are not names.
+    for start,end,_ in material_counts(left):
+        if re.fullmatch(r'(?:의|을|를|은|는|이|가|에|만)?\s*',left[end:]):
+            left=left[:start].strip()
+            break
+    return action_subject(left,len(left))
+
+
+@lru_cache(maxsize=128)
+def catalog(body):
+    parts=passages(body)
+    found=[]
+    for i,p in enumerate(parts):
+        for clause in clauses(p.text):
+            if (statement_modality(clause)!='assertion' or UNCERTAIN_SOURCE.search(clause) or decision(clause) or document_role(clause)
+                    or SIG.search(clause) or re.search(r'예정|계획.{0,10}있다|조건|기대|다음에|한다면|하면|되면|(?:인지|는지)\s*(?:물|확인)',clause)
+                    or re.search(r'(?:(?:완료|결과|사실|실적|내역|기재|보고)\s*(?:항목|란|서류|보고서)|완료\s*보고)',clause)):
+                continue
+            ops=actions(clause)
+            for op,a,b in reversed(ops):
+                after=clause[a:]
+                if re.search(r'(?:결과|내역|사실|실적).{0,22}(?:보고했|기록했|써서\s*제출)',after):continue
+                neg=NEG_WORK.search(after) or re.search(r'(?:못|안)\s*$',clause[:a])
+                direct=(re.match(r'(?:했|해\s|하였다|었다|았다|다\b|다고\s|[을를은는]?\s*(?:완료|끝내|끝냈|마쳤)|'
+                                 r'는\s*일을\s*마쳤)',clause[b:])
+                        or re.match(r'(?:거두었|거뒀|거둬들였|봉인해|복제해|끼웠|걷어\s*냈|배열을\s*끝내)',after))
+                if not neg and not direct:continue
+                if op in ('인계','납품','발송','수령','대여','검수','확인','보고') and not re.search(r'인계\s*(?:작업|업무)|전량|전체',clause):continue
+                name=material_before(clause,a)
+                previous=next((x for x in reversed(found) if x.op==op and i-x.index<=1),None)
+                context=i
+                if (not name or name in ('예정된','나머지','전체','그날','준비한','작업','계획된','못했고')) and previous:
+                    name,context=previous.material,previous.context
+                if not name:continue
+                day=actual_day(clause,a)
+                record_day=()
+                h=-1
+                if not day and i and i<=3 and len(dates(parts[0].text))==1 and DOCUMENT_DAY.search(parts[0].text):
+                    record_day=dates(parts[0].text)[0];h=0
+                found.append(Work(i,context,op,name,'not_done' if neg else 'done',counted_scope(clause),day,record_day,h,clause))
+                break
+    return tuple(found)
+
+
+def work_matches(q,w,parts):
+    ops=[op for op,_,_ in actions(q) if op not in ('검수','정리','인계','서명')]
+    if not ops or w.op not in ops:return False
+    # A quoted past event/background can precede the actual request.
+    if w.op!=ops[-1] and not DATE_ASK.search(q):return False
+    if not body_word(q,w.material):
+        group=re.search(r'([가-힣]+\s*(?:묶음|서랍|선반|통로))',q)
+        grouping=group and group[1] in w.clause and w.extent['quantity']
+        record_title=re.search(r'(?:결과\s*대장|실적지|전량\s*[가-힣]+\s*확인\s*항목)',q)
+        named_topic=any(t in parts[0].text for t in nouns(q) if len(t)>=3 and t not in
+                        ('작업자','보고서','확인장','운영실','기록실','확인서','실적지','자료실장'))
+        if not grouping and not (record_title and named_topic and w.index==0):return False
+    return (any(t in parts[0].text+' '+w.clause for t in nouns(q) if t not in (w.op,w.material))
+            or body_word(q,w.material) and counted_scope(q)['quantity'] is not None)
+
+
+def same_extent(requested,actual):
+    if requested['extent']=='whole' and actual['extent']!='whole':return False
+    return all(requested[k] is None or requested[k]==actual[k] for k in ('quantity','unit','part_label'))
+
+
+def document_role(text):
+    if not positive_role(text):return None
+    if SIG.search(text) and SIGNED_OBJECT.search(text):return 'signed'
+    if re.search(r'작성일(?:은|이)|(?:이|그)\s*(?:보고서|기록)[을를]?.{0,14}작성했',text):return 'recorded'
+    if re.search(r'(?:수행\s*내역|작업\s*(?:사실|결과)|봉인\s*사실|복제\s*결과|그\s*작업|일의\s*결과|[가-힣]+\s*결과).{0,28}(?:보고했|보고하면|써서\s*제출)|(?:결과|사실)을.{0,20}보고했',text):
+        return 'reported'
+    if (FORM.search(text) and re.search(r'(?:[을를]\s*(?:넘겨)?받(?:았|은)|[을를]\s*접수(?:했|해)|인수하고\s*접수|운영실에\s*도착했)',text)
+            and not re.search(r'새\s*[가-힣]+(?:을|를)\s*받|(?:가구|수리|폐쇄)\s*보고서',text)):
+        return 'received'
+    return None
+
+
+ROLE_PREDICATES={
+    'reported':re.compile(r'보고(?:하|했|한)|사실을\s*쓴'),
+    'received':re.compile(r'넘겨받|받(?:았|은)|접수|인수하고|들어간|도착(?:했|한)'),
+    'signed':re.compile(r'서명|날인|사인'),
+}
+PARTICIPANT=re.compile(r'(?<![가-힣])([가-힣]{2,}?)(에게서|에게|에서|으로|에|은|는|이|가)(?=\s|$)')
+NON_PARTICIPANT=re.compile(r'(?:보고서|실적지|기록|장부|서류|확인서|확인장|결과|대장|원본|'
+                           r'서명|수량|날짜|사항|항목|기재|기록지|이름|사실|장수|완료|작업|자리|날|건)$')
+
+
+def role_participant(text,role):
+    """The actor or destination of this predicate, independent of query words."""
+    predicate=ROLE_PREDICATES[role].search(text)
+    if not predicate:return None
+    left=re.split(r'[.!?？,]|(?:보고하고|서명한\s*건|사인한\s*건)\s+',text[:predicate.start()])[-1]
+    if role=='signed':
+        possessive=re.search(r'(?<![가-힣])([가-힣]{2,})의\s*(?:'+DATE.pattern+r'(?:에)?\s*)?$',left)
+        if possessive:return possessive[1]
+    for m in reversed(list(PARTICIPANT.finditer(left))):
+        token,particle=m.groups()
+        if NON_PARTICIPANT.search(token):continue
+        after=left[m.end():]
+        if re.match(r'\s*(?:옆|앞|뒤|건너|맞은편|대신)',after):continue
+        if re.match(r'\s*(?:완료됐다는|끝났다는|완료되었다는|마쳤다는)',after):continue
+        if particle in ('은','는','이','가'):
+            return token
+        if role=='received' and particle in ('에서','에','으로') and token not in ('옆','안','앞','뒤','표지','사무실에서'):
+            return token
+    return None
+
+
+def associated_dates(w,parts):
+    roles={}
+    if w.performed:roles['performed']=(w.performed,w.index)
+    for j in range(w.index+1,min(w.index+5,len(parts))):
+        s=parts[j].text
+        role=document_role(s)
+        if not role:
+            # A new explicitly named report or different performed job
+            # ends the documentary chain.
+            if re.search(r'[가-힣]+\s*(?:수리|폐쇄|교체|정산)\s*(?:보고|기록)',s):break
+            continue
+        concrete={op for op,_,_ in actions(s)}-{'인계','검수','점검','제출','결재','보관','표시','반납','정리'}
+        if role=='received':
+            # Only the operation naming the received document is its owner.
+            # Stamping a receipt afterwards is a different predicate.
+            owners={op for op,a,b in actions(s) if re.match(r'\s*(?:완료\s*)?(?:보고서|기록|확인서|일지)',s[b:])}
+            if owners and w.op not in owners:continue
+        elif concrete and w.op not in concrete and role in ('reported','signed') and not re.search(r'그\s*작업을\s*보고',s):continue
+        sd=dates(s)
+        if len(sd)!=1:continue
+        if BEFORE_ACTION.search(s[DATE.search(s).end():]) and role in ('signed','received'):continue
+        if role=='signed' and (re.search(r'수령란|인수증|출석부|주문\s*접수|영수증',s) or not SIGNED_OBJECT.search(s)):continue
+        if role not in roles:roles[role]=(sd[0],j)
+    return roles
+
+
+def work_proof(body,parts,w):
+    ev=citation(body,parts[w.index],state=w.state,state_kind='done',operation=w.op,work_operation=w.op,
+                target_expression=w.material,claim_scope=w.extent,parser_status='parsed',disposition='performed' if w.state=='done' else 'unfinished')
+    if w.performed:ev.update(event_date=w.performed,date_role='performed' if w.state=='done' else 'observed')
+    if w.context!=w.index:ev['target_context']=citation(body,parts[w.context])
+    return ev
+
+
+def requires_sign(q):
+    return bool(re.search(r'서명|검수\s*사인|실장\s*확인|실적에.{0,10}확인',q))
+
+
+def completion_answer(q,body,parts):
+    intent=state_request(q)
+    if not intent or intent[0]!='done' or not parts:return None
+    if TIME_TOKEN.search(q) or re.search(r'이유|까닭|왜|(?:받|도착|접수).{0,5}날',q):return []
+    requested=counted_scope(q)
+    for w in catalog(body):
+        if not work_matches(q,w,parts) or not same_extent(requested,w.extent):continue
+        if intent[2] and intent[2]!=w.state:continue
+        if re.search(r'(?:했다고|웠다고|했다는).{0,20}(?:직접\s*확인|확인한\s*(?:건|문서))',q) and w.state!='done':continue
+        asked_month=re.search(r'(\d{1,2})월(?:에|까지|\s*동안)',q)
+        if asked_month and (not w.performed or w.performed[0]!=int(asked_month[1])):continue
+        if (year:=re.search(r'(\d{4})년',q)) and year[0] not in (w.clause if w.performed else parts[0].text):continue
+        before_noon=bool(re.search(r'(?:점심|정오)\s*전',q))
+        header_day=()
+        if before_noon:
+            dayless=not dates(w.clause) and w.index==1
+            if not re.search(r'정오를?\s*넘기기\s*전|정오\s*전|점심\s*전',w.clause):continue
+            if dayless and re.search(r'\d+일\s*(?:아침|오전)',parts[0].text) and len(dates(parts[0].text))==1:
+                header_day=dates(parts[0].text)[0]
+        if dates(q) and (len(dates(q))!=1 or dates(q)[0] not in (w.performed,w.recorded,header_day)):continue
+        if requested['extent']=='part' and LIMITED.search(q) and LIMITED.search(q)[0] not in w.clause:continue
+        ev=work_proof(body,parts,w)
+        if header_day:
+            ev['observed_date']=header_day;ev['date_context']=citation(body,parts[0])
+        elif dates(q) and not w.performed:
+            ev['record_date']=w.recorded;ev['date_context']=citation(body,parts[w.header])
+        if requires_sign(q):
+            role=associated_dates(w,parts).get('signed')
+            if not role:continue
+            signer=re.search(r'([가-힣]+(?:장|반장|감독))\s*(?:의\s*)?(?:확인|서명)',q)
+            if signer and signer[1] not in parts[role[1]].text:continue
+            ev['signed_object']='operation_record';ev['signature_evidence']=citation(body,parts[role[1]])
+        return [ev]
+    return []
+
+
+def requested_roles(q):
+    roles=set()
+    if re.search(r'서명|사인',q):roles.add('signed')
+    if re.search(r'접수|도착|넘겨받|운영실에서\s*받|기록실에\s*들어',q):roles.add('received')
+    if re.search(r'작성|보고서는.{0,25}(?:바로\s*)?썼|보고서.{0,15}썼',q):roles.add('recorded')
+    if re.search(r'보고하고|사실을\s*쓴|(?<![가-힣])보고한\s*날',q):roles.add('reported')
+    if re.search(r'실제.{0,16}(?:날|날짜)|(?:다|전부)\s*[가-힣]+한\s*날|일\s*끝낸\s*날',q):roles.add('performed')
+    return roles
+
+
+def date_answer(q,body,parts):
+    if not (DATE_ASK.search(q) or re.search(r'서명한\s*날',q)) or not parts:return None
+    if TIME_TOKEN.search(q) or re.search(r'몇\s*시|시각|\d{4}년',q):return []
+    if re.search(r'허가|허락|승인|결재|철회',q) and not requested_roles(q) and re.search(
+            r'처음|최초|첫\s*승인|다시\s*승인|재허가|재승인|거둬들였|철회|취소|승인일|허가일',q):
+        if re.search(r'처음|최초|첫\s*승인',q):stage='granted'
+        elif re.search(r'다시\s*승인|재허가|(?<![가-힣])재가|재승인',q):stage='renewed'
+        elif re.search(r'거둬들였|철회|취소',q):stage='revoked'
+        else:stage='granted'
+        for c in source_decisions(parts):
+            if c.stage!=stage or not source_matches(q,c,parts) or not variant_conditions(q)<=c.condition:continue
+            local,_=work_date_matches(c.clause,'approved',c.operation)
+            if not local:
+                # The actual decision predicate can be coordinated with a
+                # subsequent act, e.g. "DATE approved and wrote a note".
+                predicate=decision(c.clause)[2]
+                local=[d for d in DATE.finditer(c.clause[:predicate])
+                       if re.fullmatch(r'(?:에)?\s*',c.clause[d.end():predicate])]
+            if len(local)==1:
+                day=local[0]
+                ev=citation(body,parts[c.index],answer_type='decision_date',date_role='decision',
+                            date_value=(int(day[2]),int(day[3])))
+                if c.context!=c.index:ev['target_context']=citation(body,parts[c.context])
+                return [ev]
+        return []
+    if TIME_TOKEN.search(q) or dates(q) or re.search(r'\d{4}년',q):return []
+    wanted=requested_roles(q)
+    if not wanted:return []
+    for w in catalog(body):
+        if w.state!='done' or not work_matches(q,w,parts):continue
+        if re.search(r'전량|전부|전체',q) and w.extent['extent']!='whole':continue
+        roles=associated_dates(w,parts)
+        if not wanted<=roles.keys():continue
+        participants={r:role_participant(q,r) for r in wanted if r in ROLE_PREDICATES}
+        if any(person and role_participant(parts[roles[r][1]].text,r)!=person
+               for r,person in participants.items()):continue
+        facts={r:citation(body,parts[roles[r][1]],answer_type='date',date_role=r,date_value=roles[r][0])
+               for r in sorted(wanted,key=lambda r:(roles[r][1],r))}
+        result=list(facts.values())
+        if 'performed' not in wanted:result[0]['work_context']=citation(body,parts[w.index])
+        if re.search(r'며칠\s*(?:지나|뒤)',q):
+            first='received' if 'signed' in wanted else 'reported'
+            last='signed' if 'signed' in wanted else 'received'
+            if first not in wanted or last not in wanted:continue
+            start,end=roles[first][0],roles[last][0]
+            first_date=DATE.search(parts[roles[first][1]].text)
+            last_date=DATE.search(parts[roles[last][1]].text)
+            if first_date[1]!=last_date[1]:continue
+            if start[0]!=end[0] or end[1]<start[1]:continue
+            facts[last]['calculation']={'operation':'calendar_day_difference','days':end[1]-start[1],
+                                       'from_role':first,'to_role':last,
+                                       'from_evidence_index':result.index(facts[first]),
+                                       'to_evidence_index':result.index(facts[last])}
+        return result
+    return []

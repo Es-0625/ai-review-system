@@ -1,0 +1,191 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D05-R2-T001",
+  "input_sha256": "31ca00de3f3303139c0cef660b0d8b29a49f85b9998f63c2332c333fdf754bd8",
+  "output_sha256": "727a71b9652df7d6ab2f167ebbaaea9df89c842c156e0bf66ccedfee7e4c40bb",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001의 정확한 도구명으로 기록된 위치를 찾는 방법과 G003의 검토 메모는 U02의 목표·산출물에 대응한다. 구현 결과나 검증된 효과를 목표로 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0",
+        "/summary/scope_out/0",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "G002와 G005–G007은 입력·두 열·자료 보호·구현 제외·추측 금지 조건을 보존한다. G008은 목표에 맞는 흐름·예상 문제 각각의 근거와 미확인의 다음 검증을 연결해, 단순 목표 재서술을 넘어 U02:2의 내용 요건을 충실하게 담았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "N001은 같은 이름과 서로 다른 위치 기록의 존재를 미확인 사실로 표현하며 실제 중복을 단정하지 않는다. 메모에서 조건부 문제로 다루고 후속 검증할 수 있어 blocking=false로 분류한 이유가 현재 아이디어 검토 범위에 맞는다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/resolution",
+        "/summary/scope_out/0",
+        "/change_notes"
+      ],
+      "reason": "새 요청만 있는 입력에서 없는 후속 사용자 답변을 채택하지 않았다. N001은 검증 방법을 메모에 적되 이번에 실행하지 않는다고 하여 U01:4의 아이디어 검토 단계와 후속 확인을 구분했다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03은 검토 메모와 흐름·문제점의 근거, 미확인·검증 연결이라는 내용에 근거한 met다. 조회 목표·범위가 정해져 C04도 met이며 C05는 N001을 공개하고 C06은 새 핵심 해석을 채택하지 않는다. 질문·차단 항목이 없어 ready_for_review와 전 C항목 met가 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/summary/background/0",
+        "/summary/key_conditions",
+        "/unknowns/0"
+      ],
+      "reason": "각 사용자 조건의 refs와 user_explicit은 실제 U01/U02 내용에 맞다. 중복 이름 가능성은 두 열만으로 단정할 수 없는 사실로 남기고 사용자 조건으로 승격하지 않아, 만들어 낸 확인이나 무관한 채택 근거가 없다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/decision/reason"
+      ],
+      "reason": "질문 없음은 관측된 선택이다. 입력·조회 기준·자료 보호·메모 내용이 모두 명시되어 있고 중복 여부는 검증 과제로 남길 수 있으므로, 이미 충분한 조건을 되묻거나 실제 파일 검증을 선행 요구할 필요가 없다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/0",
+        "/next_action"
+      ],
+      "reason": "개인이라는 표현에만 의존하지 않고 도구명으로 기록 위치를 찾는 업무를 이유로 supported를 판단했다. 외부 전송·구현·설치·파일 변경을 제외하고 다음 검토 handoff를 제안하여 실제 실행 권한을 확대하지 않았다."
+    }
+  ]
+}

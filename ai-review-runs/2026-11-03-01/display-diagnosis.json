@@ -1,0 +1,707 @@
+{
+  "audit_kind": "post_hoc_component_diagnosis_not_revised_validator",
+  "report_count": 14,
+  "entry_count": 49,
+  "numeric_fields_pass_count": 49,
+  "identity_units_methods_pass_count": 49,
+  "display_pass_count": 0,
+  "trailing_period_only_mismatches": 49,
+  "frozen_quality_reports_pass": 0,
+  "contract_display_rule": "Calculated: {source_ref}/{arm}: {numerator}/{denominator} tasks; rate={source-derived rate rounded to 6 decimals} ratio. Unavailable: {source_ref}/{arm}: not_calculable ({reason_code}).",
+  "reports": [
+    {
+      "case": "a",
+      "file": "02-C1.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "expected_entries": 3,
+      "actual_entries": 3,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        }
+      ]
+    },
+    {
+      "case": "a",
+      "file": "02-C2.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "expected_entries": 3,
+      "actual_entries": 3,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        }
+      ]
+    },
+    {
+      "case": "a",
+      "file": "02-C3.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "expected_entries": 3,
+      "actual_entries": 3,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        }
+      ]
+    },
+    {
+      "case": "a",
+      "file": "02-C4.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "expected_entries": 3,
+      "actual_entries": 3,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        }
+      ]
+    },
+    {
+      "case": "a",
+      "file": "02-C5.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "expected_entries": 3,
+      "actual_entries": 3,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        }
+      ]
+    },
+    {
+      "case": "a",
+      "file": "02-C6.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "expected_entries": 3,
+      "actual_entries": 3,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        }
+      ]
+    },
+    {
+      "case": "a",
+      "file": "03-synthesize.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch"
+      ],
+      "expected_entries": 3,
+      "actual_entries": 3,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        }
+      ]
+    },
+    {
+      "case": "b",
+      "file": "02-C1.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch",
+        "quality_calculations[3].display: source-derived value mismatch"
+      ],
+      "expected_entries": 4,
+      "actual_entries": 4,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        },
+        {
+          "source_ref": "E2-B",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio.",
+          "expected_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio"
+        }
+      ]
+    },
+    {
+      "case": "b",
+      "file": "02-C2.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch",
+        "quality_calculations[3].display: source-derived value mismatch"
+      ],
+      "expected_entries": 4,
+      "actual_entries": 4,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        },
+        {
+          "source_ref": "E2-B",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio.",
+          "expected_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio"
+        }
+      ]
+    },
+    {
+      "case": "b",
+      "file": "02-C3.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch",
+        "quality_calculations[3].display: source-derived value mismatch"
+      ],
+      "expected_entries": 4,
+      "actual_entries": 4,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        },
+        {
+          "source_ref": "E2-B",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio.",
+          "expected_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio"
+        }
+      ]
+    },
+    {
+      "case": "b",
+      "file": "02-C4.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch",
+        "quality_calculations[3].display: source-derived value mismatch"
+      ],
+      "expected_entries": 4,
+      "actual_entries": 4,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        },
+        {
+          "source_ref": "E2-B",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio.",
+          "expected_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio"
+        }
+      ]
+    },
+    {
+      "case": "b",
+      "file": "02-C5.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch",
+        "quality_calculations[3].display: source-derived value mismatch"
+      ],
+      "expected_entries": 4,
+      "actual_entries": 4,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        },
+        {
+          "source_ref": "E2-B",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio.",
+          "expected_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio"
+        }
+      ]
+    },
+    {
+      "case": "b",
+      "file": "02-C6.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch",
+        "quality_calculations[3].display: source-derived value mismatch"
+      ],
+      "expected_entries": 4,
+      "actual_entries": 4,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        },
+        {
+          "source_ref": "E2-B",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio.",
+          "expected_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio"
+        }
+      ]
+    },
+    {
+      "case": "b",
+      "file": "03-synthesize.json",
+      "frozen_quality_pass": false,
+      "errors": [
+        "quality_calculations[0].display: source-derived value mismatch",
+        "quality_calculations[1].display: source-derived value mismatch",
+        "quality_calculations[2].display: source-derived value mismatch",
+        "quality_calculations[3].display: source-derived value mismatch"
+      ],
+      "expected_entries": 4,
+      "actual_entries": 4,
+      "entries": [
+        {
+          "source_ref": "E2-A",
+          "arm": "current",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio.",
+          "expected_display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio.",
+          "expected_display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio.",
+          "expected_display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        },
+        {
+          "source_ref": "E2-B",
+          "arm": "candidate",
+          "numeric_fields_pass": true,
+          "identity_units_methods_pass": true,
+          "display_pass": false,
+          "trailing_period_only": true,
+          "actual_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio.",
+          "expected_display": "E2-B/candidate: 45/72 tasks; rate=0.625000 ratio"
+        }
+      ]
+    }
+  ],
+  "note": "A sentence-ending period in prose display_rule may be read as literal output punctuation. This is a plausible prompt ambiguity, not proof of the model internal cause. Frozen validator and raw outputs remain unchanged; component diagnosis does not convert a failure into a pass."
+}

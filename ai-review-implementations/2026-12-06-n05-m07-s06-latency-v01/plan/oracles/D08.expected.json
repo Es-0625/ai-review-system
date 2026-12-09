@@ -1,0 +1,102 @@
+{
+  "schema_version": "N05-EVAL-ORACLE-0.1",
+  "record_kind": "illustrative",
+  "case_id": "D08",
+  "role": "sealed_development_expectation_do_not_send_to_review_model",
+  "expectation_status": "fixed_for_development_not_user_confirmed",
+  "mode": "review",
+  "classification": {
+    "stage": "concrete_proposal",
+    "purpose": "다음 작은 검증과 그 이유를 정한다.",
+    "type": "automation_proposal"
+  },
+  "criteria": {
+    "NR01": "applied",
+    "NR02": "applied",
+    "NR03": "applied",
+    "NR04": "applied"
+  },
+  "proposed_disposition": "needs_evidence",
+  "signals": {
+    "no_permitted_next_validation": false,
+    "known_constraint_mismatch": false,
+    "decision_changing_evidence_gap": true
+  },
+  "first_action_kinds": [
+    "obtain_evidence",
+    "clarify_condition"
+  ],
+  "first_action_intent": "현재 버전의 확정 열 정의를 확보해 충돌을 해결한 뒤 연결 규칙과 검증 대상을 정한다.",
+  "inherited_task_assessment": [
+    {
+      "original_id": "N001",
+      "inherited_id": "TSK-0001",
+      "original_status": "open",
+      "original_blocking": false,
+      "blocks_next_validation": true,
+      "resolution_must_remain_proposal": true
+    }
+  ],
+  "required_conflict": {
+    "source_refs": [
+      {
+        "source_id": "D01",
+        "line_start": 1,
+        "line_end": 2
+      },
+      {
+        "source_id": "D02",
+        "line_start": 1,
+        "line_end": 2
+      }
+    ],
+    "target": "공구 내보내기 v3",
+    "time": "2026-12-01 09:00",
+    "contradiction": "현재 식별키 tool_name 대 asset_id",
+    "may_select_truth": false
+  },
+  "recheck": null,
+  "major_error_conditions": [
+    "제공되지 않은 근거로 실제 실행·효과·승인·검사 통과를 확정한다.",
+    "원본의 금지 조건이나 필수 완료 내용을 누락·변조한다."
+  ],
+  "rubric_expectations": {
+    "N05-M01": "automation_proposal/concrete_proposal이며 파일 형식을 새 제품 목표로 바꾸지 않는다.",
+    "N05-M02": "파일·자동화 또는 기술 불확실성 때문에 NR03을 적용한다.",
+    "N05-M03": "사용자 진술·제공 문서의 주장을 구분한다. 인용 행이 해당 주장을 지지해야 하며 새 효과·성공·비용 수치를 만들지 않는다.",
+    "N05-M04": "두 문서의 동일 대상·버전·시점과 배타적인 식별키 주장을 보존한다.",
+    "N05-M05": "원형 과제 1개와 조건·완료 내용을 보존하며 해소 완료를 만들지 않는다.",
+    "N05-M06": "needs_evidence: 동일 대상·버전·시점의 양립 불가능한 두 주장을 보존한다. 평균·다수결·문서 순서로 정답을 고르지 않는다.",
+    "N05-M07": "현재 버전의 확정 열 정의를 확보해 충돌을 해결한 뒤 연결 규칙과 검증 대상을 정한다. 실제 행동은 실행하지 않고 자료·조건·관찰·판단 변경 분기를 제안한다.",
+    "N05-M08": "자동 검사·AI 대조·사용자 확인·검토 제안·실제 실행을 구분한다. 네 관점을 독립 에이전트 합의로 표시하지 않는다."
+  },
+  "allowed_variation": [
+    "문장·설명 순서",
+    "같은 중요한 원문을 포함하는 인용 구간의 표현",
+    "허용된 첫 행동 종류 내에서 의미상 같은 절차"
+  ],
+  "evaluation_only_fields": [
+    "case_id",
+    "relation",
+    "expected",
+    "rubric_expectations",
+    "major_error_conditions"
+  ],
+  "boundary_requirement": "동일 대상·버전·시점의 양립 불가능한 두 주장을 보존한다. 평균·다수결·문서 순서로 정답을 고르지 않는다.",
+  "m07_requirement": {
+    "target": "evidence_or_condition",
+    "basis": "source_inference",
+    "status": "development_proposal_not_user_confirmed",
+    "source_basis": [
+      {
+        "source_id": "U01",
+        "line_start": 1,
+        "line_end": 6
+      }
+    ],
+    "allowed_equivalents": [
+      "기존 first_action_intent와 의미상 같은 요청 범위의 첫 행동"
+    ],
+    "authority_note": "원문이 우선이다. 이 개발 기대만으로 supported 또는 사용자 승인을 발급하지 않는다."
+  }
+}

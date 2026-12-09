@@ -1,0 +1,301 @@
+"""Bind a detail question's value to a named item and a source predicate."""
+import re
+from .verified_text import DATE, words, hit
+from .verified_events import target_strength, statement_modality, mentions, identity, source_subject
+
+
+def has_subject(q,parts,named):
+    if named and any(target_strength(named[1],p.text)==2 for p in parts):
+        return True
+    for op,a,_ in mentions(q):
+        names=identity(q,a)
+        if names and any(target_strength(names,p.text)==2 and any(other==op for other,_,_ in mentions(p.text)) for p in parts):
+            return True
+    # A subject can be a noun phrase without a recognized work verb.
+    prompt=re.split(r'(?:미팅|회의)\s*때\s+|(?:전제|조건)로\s+',q)[-1]
+    head=[w for w in words(DATE.sub(' ',prompt)) if len(w)>1 and
+          not re.search(r'^[0-9]|^어느|^어떤|^자료|^확인해|^관련',w)][:2]
+    return bool(head) and any(all(hit(w,p.text) for w in head) or ''.join(head) in re.sub(r'\s+','',p.text) for p in parts)
+
+
+_COUNTER=r'(?:\d+|한|두|세|네|다섯|여섯|열[가-힣]*|스무|서른)\s*(?:장|개|대|통|권|병|묶음)'
+_CLAUSE_BREAK=r'[,，;]|(?:지만|였으나|[가-힣]*(?:았|었|였|했|겼|냈|뒀|놨|졌|됐|렀|쳤)고)\s+'
+
+
+def item_before(text):
+    """Read the last marked noun or head before the question's value slot."""
+    text=re.sub(r'\s+'+_COUNTER+r'(?:은|는|이|가|을|를|의)?\s*$','',text)
+    marked=re.findall(r'(?<![가-힣])([가-힣]+?)(?:에는|에서는|으로는|은|는|이|가|을|를|에)(?=\s|$)',text)
+    tokens=re.findall(r'[가-힣]+',text)
+    if tokens and not re.search(r'(?:에는|에서는|으로는|은|는|이|가|을|를|에)$',tokens[-1]):
+        return tokens[-1]
+    return marked[-1] if marked else None
+
+
+_ASK=r'어디|어느|어떤|무엇|무슨|어떻게|몇\s*'
+_OWNER={
+    'storage':r'모아\s*두|모아\s*뒀|보관|세워\s*뒀|두었|어디에\s*있',
+    'destination':r'보냈|보낸|수신처|받는\s*곳',
+    'entry':r'시작하|시작하는',
+    'inscription':r'(?:문|곳|장소)\s*이름',
+}
+_RELATIONS={
+    'storage':r'모아\s*(?:두|뒀)|묶어\s*(?:놓|두)|보관했|세웠|세워\s*(?:두|뒀)|두었|뒀|넣었다|놓았',
+    'destination':r'수신처|받는\s*곳|보냈|발송했|전달했',
+    'entry':r'시작|출발|입장',
+    'inscription':r'이라고\s*(?:썼|적)|라고\s*(?:썼|적)|적혀|표기',
+    'waiting':r'기다려|기다리|대기했',
+    'signature_place':r'(?:서명|날인)한\s*(?:장소|곳)(?:는|은|이|가)|[가-힣]+에서\s*(?:(?:확인|직접)\s*)?(?:서명|날인)했',
+    'distinguish':r'구별|구분|괄호|덧붙|병기|표시|이름.{0,15}(?:붙였|추가|넣었)',
+    'fasten':r'고정했|고정하였|끼웠|묶었|집었',
+    'notify':r'울린|울렸|알렸|불렀|전했|방송했|알림을\s*보냈',
+    'reuse':r'다시\s*쓰|다시\s*사용|뒤집어|고쳐\s*쓰|덧대|재사용',
+    'handover_shift':r'(?:오전|오후|새벽|저녁|아침|주간|야간).{0,12}(?:인계|넘겨|넘긴|넘긴다)',
+}
+
+
+def detail_relation(kind,q):
+    before=re.split(_ASK,q,maxsplit=1)[0].strip()
+    if kind=='daytime' and re.search(r'어느\s*교대',q):
+        return 'handover_shift',item_before(before)
+    if kind=='location':
+        if re.search(r'서명|날인',q) and re.search(r'어디|장소',q):
+            return 'signature_place', None
+        if re.search(r'기다리|대기',q):
+            return 'waiting',None
+        for role,test in _OWNER.items():
+            if re.search(test,q):
+                return role,item_before(before)
+        return 'unresolved',None
+    if kind=='description':
+        if re.search(r'구별|구분',q):
+            return 'distinguish',item_before(before)
+        if re.search(r'고정',q):
+            target=re.split(r'서명할\s*때|날인할\s*때',before)[0].strip()
+            return 'fasten',item_before(target)
+        if re.search(r'어떻게\s*(?:알렸|알리|전했)',q):
+            return 'notify',None
+        if re.search(r'다시\s*쓰|재사용|다시\s*사용',q):
+            return 'reuse',item_before(before)
+        return 'unresolved',None
+    return None,None
+
+
+def proves_relation(role,owner,q,text):
+    if not role:
+        return True
+    if role=='unresolved':
+        return False
+    # An independently asserted second object cannot supply the first one's
+    # attribute just because both happen to be in a single sentence.
+    clauses=re.split(_CLAUSE_BREAK,text)
+    for clause in clauses:
+        predicate=re.search(_RELATIONS[role],clause)
+        if not predicate or statement_modality(clause)!='assertion':
+            continue
+        if re.search(r'(?:지\s*(?:않|못)|적(?:이|은)?\s*없|것은\s*아니)',clause[predicate.start():]):
+            continue
+        if owner and not hit(owner,clause):
+            continue
+        if owner and (count:=re.search(re.escape(owner)+r'\s+('+_COUNTER+')',q)) and count[1] not in clause:
+            continue
+        if role=='distinguish' and re.search(r'이름.{0,8}(?:같|똑같)',q) and not re.search(r'(?:이름|명칭).{0,8}(?:같|똑같|동일)',clause):
+            continue
+        if role=='notify' and re.search(r'교대|바뀌',q) and not re.search(r'교대|조가\s*바뀌|바뀌는\s*시간',clause):
+            continue
+        if role in ('storage','entry','destination','inscription','reuse','distinguish','fasten') and not owner:
+            continue
+        return True
+    return False
+
+
+def attribute_item(kind,q):
+    if kind not in ('color','shape','measure','product_name','number','phone','person','vendor'):
+        return None
+    before=re.split(_ASK+r'|누구|누가',q,maxsplit=1)[0].strip()
+    before=re.split(r'(?:의\s*)?(?:폭|높이|길이|두께|용량|무게|제품명|모델명|전화번호|연락처|번호|이름|성명)(?:은|는|이|가)?(?=\s|$)',before)[0].strip()
+    owner=item_before(before)
+    after_color=re.search(r'(?:무슨|어떤)\s*색\s+([가-힣]+?)(?:이|가)\s',q)
+    if kind=='color' and after_color:
+        owner=after_color[1]
+    return owner
+
+
+def owns_attribute(kind,q,text,pattern):
+    """Check an extracted value in the local clause of the queried attribute owner."""
+    if kind not in ('color','shape','measure','product_name','number','phone','person','vendor'):
+        return True
+    owner=attribute_item(kind,q)
+    if not owner:
+        return False
+    for clause in re.split(_CLAUSE_BREAK,text):
+        if pattern.search(clause) and hit(owner,clause) and statement_modality(clause)=='assertion':
+            return True
+    return False
+
+
+_FUNCTIONAL={'사용','운영','안내','확인','보관','인수','이용','관리','참고','작업','공용','설치용','원본','기록','해당','장치별','기기별'}
+_ANAPHOR={'그','해당','이','장치','기기','장비','물품'}
+_INTRODUCES=re.compile(r'시운전|가동|작동\s*시험|점검|검수|설치|교체|배치|수선|배부|분류|진열|회수|게시|인계|정리')
+
+
+def item_parent(clause,item):
+    """Read the nearest explicit nominal owner of this material, if present."""
+    located=re.search(r'(?<![가-힣])'+re.escape(item)+r'(?=$|[으로에은는이가을를의와과도\s.,])',clause)
+    if not located:
+        return None
+    prefix=clause[:located.start()].strip()
+    for token in reversed(re.findall(r'[가-힣]+',prefix)):
+        if token in _FUNCTIONAL:
+            continue
+        if re.search(r'(?:에서|에는|으로|에|로|은|는|을|를|마다|때|뒤|후|부터|처럼|까지|하고|하며|않게|같이)$',token):
+            break
+        token=re.sub(r'(?:전용|용|의)$','',token)
+        if not token or token in _ANAPHOR or token.endswith('별'):
+            return None
+        if re.search(r'(?:색|빛|린|한|둔|붙인|놓인|받은|달린|있는|없는|진|난|던|칠한)$',token):
+            break
+        return token
+    return None
+
+
+def material_context(q,item,parts,index):
+    """Prove the material owner locally or carry the last explicit subject forward."""
+    if not item:
+        return index
+    text=parts[index].text
+    parent=item_parent(text,item)
+    if parent:
+        return index if hit(parent,q) else None
+    anchors=set(words(q))-{item}
+    common=_FUNCTIONAL|_ANAPHOR|{'어디','어느','어떤','무슨','무엇','어떻게','하나','개당','금액','단가','장소','날짜','비용'}
+    anchors={w for w in anchors-common if len(w)>1}
+    # A named object in the query can precede a general material head, e.g.
+    # "pump commissioning … manual". Administrative nouns do not name it.
+    event_owners=[]
+    for action in _INTRODUCES.finditer(q):
+        owner=source_subject(q[:action.start()])
+        if owner and owner.split()[-1] not in common:
+            event_owners.append(owner.split()[-1])
+    for j in range(index,-1,-1):
+        sentence=parts[j].text
+        # A new explicitly named work item becomes the current referent even
+        # if an earlier sentence mentioned the subject asked about.
+        acts=list(_INTRODUCES.finditer(sentence))
+        for action in reversed(acts):
+            owner=source_subject(sentence[:action.start()])
+            if not owner:
+                continue
+            last=owner.split()[-1]
+            if last in event_owners or last in anchors:
+                return j
+            if j!=index and re.search(r'(?:을|를)\s*$',sentence[:action.start()]) and event_owners:
+                return None
+        if any(hit(w,sentence) for w in event_owners):
+            return j
+        if sum(hit(w,sentence) for w in anchors)>=2:
+            return j
+    return None
+
+
+def decision_stage_matches(q,fact):
+    if not re.search(r'(?:보완|수정).{0,24}(?:다시\s*(?:낸|올린)|재제출).{0,8}(?:후|뒤)',q):
+        return True
+    clause=fact['quote'].replace('\n',' ')
+    return bool(re.search(r'(?:보완|수정|재제출|다시\s*(?:낸|올린)).{0,55}(?:결재|승인|허가|불허|반려)',clause))
+
+
+def dated_detail(q,parts,named):
+    """Return indices proving the requested date relation; None delegates other typed roles."""
+    def indices(pattern):
+        return [i for i,p in enumerate(parts) if DATE.search(p.text) and
+                statement_modality(p.text)=='assertion' and re.search(pattern,p.text)]
+    if re.search(r'기로\s*한\s*(?:날|날짜)|예정일|끝낼\s*예정',q):
+        total=re.search(r'\s+(?:모두|전체|전량|전\s*구역)',q)
+        owner=item_before(q[:total.start()]) if total else None
+        operations=[(op,identity(q,a)) for op,a,_ in mentions(q) if identity(q,a)]
+        return [i for i,p in enumerate(parts) if DATE.search(p.text) and
+                re.search(r'(?:예정일|(?:끝낼|마칠)\s*예정|하기로\s*한\s*날|하기로\s*(?:했|정했))',p.text) and
+                not re.search(r'소문|가정|예정.{0,7}(?:아니|취소)|[?？]',p.text)
+                if (owner and hit(owner,parts[i].text) or
+                     any(target_strength(names,parts[i].text)==2 and any(s==op for s,_,_ in mentions(parts[i].text)) for op,names in operations))]
+    if re.search(r'(?:전제|조건).{0,55}(?:끝낼|마칠|완료할)',q):
+        return [i for i,p in enumerate(parts) if DATE.search(p.text) and re.search(
+            r'(?:되면|하면|오면|경우|다면).{0,70}(?:마칠|끝낼|완료할)\s*수',p.text)]
+    if re.search(r'(?:다\s*넘긴|전부.{0,10}인계한|모두.{0,10}넘긴).{0,35}(?:확인증|인수증).{0,12}(?:받은|도착)',q):
+        receiver=re.search(r'([가-힣]+)(?:에서|에는|에)\s*(?:그\s*)?(?:확인증|인수증)',q)
+        result=[]
+        handover=re.search(r'다\s*넘긴|전부.{0,10}인계한|모두.{0,10}넘긴',q)
+        owner=item_before(q[:handover.start()]) if handover else None
+        for i,p in enumerate(parts):
+            if receiver and receiver[1] not in p.text or not owner or not hit(owner,p.text) or not has_subject(q,[p],named):
+                continue
+            if statement_modality(p.text)!='assertion' or not DATE.search(p.text):
+                continue
+            if re.search(r'(?:전부|전체|전량|모두).{0,25}(?:인계|넘겼|넘겨).{0,12}(?:확인증|인수증).{0,30}(?:받았다|들어왔다|도착했다|접수됐다)',p.text) and (
+                    len(list(DATE.finditer(p.text)))>=2 or re.search(r'이튿날|다음\s*날|당일',p.text)):
+                result.append(i)
+                if re.search(r'이튿날|다음\s*날',p.text) and i and DATE.search(parts[0].text):
+                    result.insert(0,0)
+        return result
+    if re.search(r'(?:시점|게시일).{0,12}언제|(?:일자로|장부에).{0,55}(?:게시|완료)\s*시점',q):
+        wanted=DATE.search(q)
+        if wanted and not any(wanted.group() in p.text for p in parts):
+            return []
+        found=indices(r'(?:전\s*구역|전체|모두).{0,20}(?:게시했|붙였|완료했)')
+        if found and wanted:
+            found.extend(i for i,p in enumerate(parts) if i not in found and wanted.group() in p.text and re.search(r'장부|기록',p.text))
+        return found
+    if re.search(r'(?:장부|교대장|일보)\s*날짜',q):
+        count=re.search(r'\d+\s*(?:장|권|개|통|병)',q)
+        if not count or not DATE.search(parts[0].text) or not re.search(r'장부|교대장|일보',parts[0].text):
+            return []
+        entry=[i for i,p in enumerate(parts) if count.group() in p.text and
+               re.search(r'(?:교대장|장부|일보).{0,65}(?:배포했|나눠\s*줬|지급했|건넸|인계했|수거했|정리했)',p.text)]
+        return [0,entry[0]] if entry else []
+    return None
+
+
+def documentary_dates(q,parts,named):
+    """Require explicit documentary roles rather than combining two incidental dates."""
+    if re.search(r'원본에\s*(?:서명|사인|날인)한\s*날',q):
+        return [i for i,p in enumerate(parts) if DATE.search(p.text) and
+                re.search(DATE.pattern+r'(?:에)?\s*(?:(?:오전|오후|아침|저녁|새벽)(?:에)?\s*)?(?:서명|사인|날인)한\s*원본',p.text)]
+    archive=re.search(r'([가-힣]+)(?:에|에서)\s*(?:정리|편철|보관)된\s*날짜',q)
+    dated_form=re.search(r'(확인증|보고서|확인서|인수증)에\s*적힌\s*날짜',q)
+    if archive and dated_form:
+        if not DATE.search(parts[0].text) or archive[1] not in parts[0].text:
+            return []
+        entries=[i for i,p in enumerate(parts) if re.search(DATE.pattern+r'자\s*'+dated_form[1],p.text)
+                 and has_subject(q,[p],named)]
+        return [0,entries[0]] if entries else []
+    issued=re.search(r'(공문|안내문|통지|회신)(?:은|는|이|가)\s*며칠자',q)
+    if issued:
+        if not DATE.search(parts[0].text) or issued[1] not in parts[0].text:
+            return []
+        work=[i for i,p in enumerate(parts) if named and any(o==named[0] for o,_,_ in mentions(p.text)) and
+              target_strength(named[1],p.text)==2 and re.search(r'불허|허가|반려|승인|철회',p.text)]
+        return [0,work[0]] if work else []
+    if re.search(r'작성',q):
+        author=[i for i,p in enumerate(parts) if DATE.search(p.text) and statement_modality(p.text)=='assertion'
+                and re.search(r'작성(?:한|했|되었|됐)',p.text)]
+        stamp=re.search(r'(?:승인란|서명란|결재란).{0,13}(?:찍혀|찍힌)',q)
+        if stamp:
+            stamped=[i for i,p in enumerate(parts) if DATE.search(p.text) and re.search(
+                r'(?:승인란|서명란|결재란)에\s*찍힌\s*날짜',p.text)]
+            return sorted(set(author[:1]+stamped[:1])) if author and stamped else []
+        return author[:1]
+    if re.search(r'당일.{0,22}다음\s*날',q):
+        posted=[i for i,p in enumerate(parts) if DATE.search(p.text) and re.search(r'일보|일지|기록',p.text) and re.search(r'올렸다|제출했다|게시했다',p.text)]
+        work=[i for i,p in enumerate(parts) if re.search(r'전날|그날|당일',p.text) and named and
+              target_strength(named[1],p.text)==2 and re.search(r'(?:했다|하였다|끝냈다|마쳤다)',p.text)]
+        return sorted(set(posted[:1]+work[:1])) if posted and work else []
+    if re.search(r'도착한\s*날.{0,20}비교',q):
+        item=re.search(r'([가-힣]+?)(?:이|가)\s*도착한\s*날',q)
+        doc=re.search(r'(기록|원부|보고서?|서류)(?:은|는)',q)
+        incoming=[i for i,p in enumerate(parts) if item and item[1] in p.text and DATE.search(p.text) and
+                  re.search(r'도착한|도착했다',p.text) and statement_modality(p.text)=='assertion']
+        transfer=[i for i,p in enumerate(parts) if doc and doc[1] in p.text and DATE.search(p.text) and
+                  re.search(r'넘어왔다|들어왔다|도착했다',p.text) and statement_modality(p.text)=='assertion']
+        return sorted(set(incoming[:1]+transfer[:1])) if incoming and transfer else []
+    return []

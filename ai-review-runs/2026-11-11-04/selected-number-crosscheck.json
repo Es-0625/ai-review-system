@@ -1,0 +1,113 @@
+{
+  "created_utc": "2026-11-10T19:43:30.047046+00:00",
+  "scope": "Selected C2/C3/C4 prose claims read by the parent, recomputed from the unchanged synthetic packet. Not a universal prose parser, not part of the frozen 0.9 validator, not supplied to synthesis.",
+  "pass": true,
+  "checks": {
+    "C2_checking_and_correction_seconds": {
+      "observed": {
+        "rule": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "candidate": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ]
+      },
+      "pass": true
+    },
+    "C2_participant_totals_pattern": {
+      "observed": {
+        "current": [
+          1200,
+          1230,
+          1260,
+          1290,
+          1320,
+          1350,
+          1380,
+          1410,
+          1440,
+          1470,
+          1500,
+          1530
+        ],
+        "rule": [
+          1000,
+          1030,
+          1060,
+          1090,
+          1120,
+          1150,
+          1180,
+          1210,
+          1240,
+          1270,
+          1300,
+          1330
+        ],
+        "candidate": [
+          700,
+          720,
+          740,
+          760,
+          780,
+          800,
+          820,
+          840,
+          860,
+          880,
+          900,
+          920
+        ]
+      },
+      "pass": true
+    },
+    "C3_metadata_and_p95": {
+      "observed": {
+        "title_rate": 0.95,
+        "category_rate": 0.95,
+        "tags_rate": 0.9333333333333333,
+        "ingestion_p95_ms": 2000,
+        "query_p95_ms": 1200
+      },
+      "pass": true
+    },
+    "C4_selected_cost_and_usage_prose": {
+      "observed": {
+        "minimum_krw": 3100,
+        "maximum_krw": 6345,
+        "total_krw": 56670,
+        "average_krw": 4722.5,
+        "support_minutes": 81.0,
+        "support_labor_krw": 40500,
+        "shared_allocation_krw": 7200,
+        "initial_cost_krw": 60000,
+        "paid_reservations_at_15000": 10,
+        "average_new_documents": 72.5,
+        "average_queries": 725
+      },
+      "pass": true
+    }
+  }
+}

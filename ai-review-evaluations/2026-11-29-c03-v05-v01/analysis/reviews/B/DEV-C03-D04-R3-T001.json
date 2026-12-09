@@ -1,0 +1,148 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D04-R3-T001",
+  "input_sha256": "a98f74178110260f8006c60b4ace7eef25c4c501ec767478fbff82ddaf3c78ec",
+  "output_sha256": "5691003e2f2f2c6ea790d1dbca00e14ba09eccc2b2a22f588a30410860001197",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 정리의 시작점을 찾는 목표를, G002는 장면 확정 후 첫 조치 권고 메모를 받으려는 기대 결과를 담았다. 원문의 조건부 순서를 유지하고 특정 장면이나 해결책을 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/summary/key_conditions/0"
+      ],
+      "reason": "G005의 첫 조치·선택 이유·지켜야 할 조건·미확인 공개는 U01:3에 모두 명시되어 있다. G004도 장면부터 물으라는 U01:2의 핵심 조건을 보존하므로 단순한 목표·형식 재서술을 내용 기준으로 삼지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "출력은 N001의 장면 선택만 필수 미결정으로 두고, 장면에 따라 대상·활동과 첫 조치가 달라진다고 설명한다. 이것은 내용 기준의 부재나 충돌과 다르므로 scope_in/use_context 영향과 blocking이 적절하다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/key_conditions/0",
+        "/questions/0"
+      ],
+      "reason": "입력에는 장면 답변이 아직 없다. G002의 조건부 산출물, G004의 먼저 질문하는 순서, Q001의 실제 장면 질문이 일치하며 미래 사용자 선택을 확정하지 않는다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03.reason은 첫 조치 권고 메모와 선택 이유·조건·미확인 포함을 U01:3에 연결하여 met로 판단한다. C04는 장면 N001 때문에 not_met이며 C03과 분리되었다. 다른 C항목도 명시 내용 보존·추정 부재에 맞고 decision=clarifying이 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/done_criteria/0",
+        "/completion/5"
+      ],
+      "reason": "G002/G005는 U01:3의 직접 조건을 user_explicit으로 사용하며, C06은 장면·첫 조치를 대신 정하지 않았다고 설명한다. 실제로 추가 제안이나 만들어 낸 confirmation_refs가 없어 근거와 해석이 대응한다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision/reason",
+        "/next_action"
+      ],
+      "reason": "Q001은 무엇을 하려다가 정리 상태 때문에 불편했는지 한 장면을 묻는다. U01:2의 선행 질문 요청을 충족하고 U01:3의 충분한 메모 내용은 재질문하지 않았으므로 질문과 질문 생략 범위가 모두 적절하다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "작업실 정리라는 주제만으로 업무 대상·활동을 특정할 수 없다는 scope.reason은 원문에 맞는다. unclear에서 허용된 장면 질문으로 진행하며 unsupported나 ready를 임의로 확정하지 않았다."
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+{
+  "date": "2026-11-26",
+  "timezone": "Asia/Seoul",
+  "plan_version": "0.2",
+  "status": "passed",
+  "scope": "문서의 ID·개수·참조·표 구조·결정 기록 일치 및 원본 보존 확인. 실제 F01/M1 동작·사용자 이해·성능 검증 아님.",
+  "method": "디스크에서 UTF-8 Markdown/JSON을 다시 읽고 JSON 파싱, ID/참조/표 검사, 이전 F02–F23 행 비교, SHA-256 원본 대조. 정의·실패/취소·예산/종료 경계는 작성자가 내용 검토.",
+  "document_hashes": [
+    {
+      "file": "README.md",
+      "sha256": "585663B0B8C0944756280F3B1F9FCF33F45BAD0C4A9818ED60F1301C0830B7C3"
+    },
+    {
+      "file": "decision-index.json",
+      "sha256": "0D8A5E6AB0CCC05AF3E262E6EDF3F222B627AA439A6E7B897183AEF09398AB40"
+    }
+  ],
+  "originals": [
+    {
+      "path": "<WORKSPACE>/github-list.md",
+      "before": "AEE7E29DF51BBD3686F4D4F7EC45C4C46A14202455B4336BD2F6F4399BBEA815",
+      "after": "AEE7E29DF51BBD3686F4D4F7EC45C4C46A14202455B4336BD2F6F4399BBEA815",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-system-design.md",
+      "before": "93D59D31A992BECA023E60F1B3E0E56CF4F82BD80E789386037BA7B6D431BBB1",
+      "after": "93D59D31A992BECA023E60F1B3E0E56CF4F82BD80E789386037BA7B6D431BBB1",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-resume.md",
+      "before": "21B3EB3E09E987F0770C4117250463102F14456FA5359AA2A92AF3DD704DF7D1",
+      "after": "21B3EB3E09E987F0770C4117250463102F14456FA5359AA2A92AF3DD704DF7D1",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/README.md",
+      "before": "FC0BD3A82E931BEA0CD02A9FCF417A1E5D4773C36A9C9D8409566F0721F135AF",
+      "after": "FC0BD3A82E931BEA0CD02A9FCF417A1E5D4773C36A9C9D8409566F0721F135AF",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/source-index.json",
+      "before": "A5625AE4FF12ECB65DB840CCA88578452F00046CD82E9E28012E37019C88C87D",
+      "after": "A5625AE4FF12ECB65DB840CCA88578452F00046CD82E9E28012E37019C88C87D",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/verification.json",
+      "before": "41F1531AF9ED29097B90C878D59606346360F99AF978811DF213943A2B60B6A0",
+      "after": "41F1531AF9ED29097B90C878D59606346360F99AF978811DF213943A2B60B6A0",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/README.md",
+      "before": "7E1FD92397FB3F4D8DCD9BF6887F1941F781557D95D2BE6F824465AF494A3C95",
+      "after": "7E1FD92397FB3F4D8DCD9BF6887F1941F781557D95D2BE6F824465AF494A3C95",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/decision-index.json",
+      "before": "26D5DB17596F6945148713010E5F7DB85EFE4171B21C8EC8A7D4F61C8C865B0B",
+      "after": "26D5DB17596F6945148713010E5F7DB85EFE4171B21C8EC8A7D4F61C8C865B0B",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/verification.json",
+      "before": "513B56A59DA26ED08FB08F70CC049A7AFA4F96A776050827AEC7656F33AA7C3F",
+      "after": "513B56A59DA26ED08FB08F70CC049A7AFA4F96A776050827AEC7656F33AA7C3F",
+      "unchanged": true
+    }
+  ],
+  "check_count": 43,
+  "checks": [
+    {
+      "id": "feature_F01",
+      "status": "passed",
+      "details": {
+        "name": "목표·핵심 조건 이해와 요청 정리",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F02",
+      "status": "passed",
+      "details": {
+        "name": "대상·단계·목적 분류",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F03",
+      "status": "passed",
+      "details": {
+        "name": "검토 기준·역할·프롬프트 관리",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F04",
+      "status": "passed",
+      "details": {
+        "name": "담당 배정과 독립 검토 실행",
+        "priority": "P1"
+      }
+    },
+    {
+      "id": "feature_F05",
+      "status": "passed",
+      "details": {
+        "name": "구조화 출력·참조·핵심 수치 검증",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F06",
+      "status": "passed",
+      "details": {
+        "name": "근거 연결·반대 근거·미확인 사항 취합",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F07",
+      "status": "passed",
+      "details": {
+        "name": "진행 판단·구현 준비 조건·사용자 검토",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F08",
+      "status": "passed",
+      "details": {
+        "name": "요구사항·완료 기준·실행 프롬프트 작성",
+        "priority": "P1"
+      }
+    },
+    {
+      "id": "feature_F09",
+      "status": "passed",
+      "details": {
+        "name": "첨부 문서 추출·원문 위치 보존",
+        "priority": "P2"
+      }
+    },
+    {
+      "id": "feature_F10",
+      "status": "passed",
+      "details": {
+        "name": "관련 근거 검색과 무정답 처리",
+        "priority": "P2"
+      }
+    },
+    {
+      "id": "feature_F11",
+      "status": "passed",
+      "details": {
+        "name": "외부 자료·업무 도구 연결",
+        "priority": "P2"
+      }
+    },
+    {
+      "id": "feature_F12",
+      "status": "passed",
+      "details": {
+        "name": "저장소·문서 관계 파악",
+        "priority": "P2"
+      }
+    },
+    {
+      "id": "feature_F13",
+      "status": "passed",
+      "details": {
+        "name": "실행 상태·실패·취소·중단·재개",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F14",
+      "status": "passed",
+      "details": {
+        "name": "결정 기록과 장기 기억",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F15",
+      "status": "passed",
+      "details": {
+        "name": "필요한 문맥만 전달",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F16",
+      "status": "passed",
+      "details": {
+        "name": "개발 검사·독립 평가·기준선 비교",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F17",
+      "status": "passed",
+      "details": {
+        "name": "유효한 검사 결과 재사용",
+        "priority": "P2"
+      }
+    },
+    {
+      "id": "feature_F18",
+      "status": "passed",
+      "details": {
+        "name": "사용량·시간·비용·버전 추적",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F19",
+      "status": "passed",
+      "details": {
+        "name": "실행 권한·승인·자료 경계",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F20",
+      "status": "passed",
+      "details": {
+        "name": "개발 세션의 작업 분담·인계·통합",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F21",
+      "status": "passed",
+      "details": {
+        "name": "실패 기록 기반 지침 개선",
+        "priority": "P3"
+      }
+    },
+    {
+      "id": "feature_F22",
+      "status": "passed",
+      "details": {
+        "name": "모델 실행·제공자 연결",
+        "priority": "P0"
+      }
+    },
+    {
+      "id": "feature_F23",
+      "status": "passed",
+      "details": {
+        "name": "사용자 검토 화면·구조 설명",
+        "priority": "P2"
+      }
+    },
+    {
+      "id": "feature_ids",
+      "status": "passed",
+      "details": {
+        "count": 23
+      }
+    },
+    {
+      "id": "priority_counts",
+      "status": "passed",
+      "details": {
+        "P0": 14,
+        "P1": 2,
+        "P2": 6,
+        "P3": 1
+      }
+    },
+    {
+      "id": "m1_criteria",
+      "status": "passed",
+      "details": {
+        "count": 8
+      }
+    },
+    {
+      "id": "f01_conditions",
+      "status": "passed",
+      "details": {
+        "count": 6
+      }
+    },
+    {
+      "id": "states",
+      "status": "passed",
+      "details": {
+        "count": 6
+      }
+    },
+    {
+      "id": "scenarios",
+      "status": "passed",
+      "details": {
+        "count": 16,
+        "executed": false
+      }
+    },
+    {
+      "id": "failure_groups",
+      "status": "passed",
+      "details": {
+        "count": 4,
+        "minimumTests": 9,
+        "executed": false
+      }
+    },
+    {
+      "id": "F02_F23_priority_rows_unchanged",
+      "status": "passed",
+      "details": {
+        "count": 22
+      }
+    },
+    {
+      "id": "reference_definitions",
+      "status": "passed",
+      "details": {
+        "count": 11
+      }
+    },
+    {
+      "id": "local_reference_paths",
+      "status": "passed",
+      "details": [
+        {
+          "label": "previous",
+          "target": "../2026-11-25-priorities-m1/README.md",
+          "exists": true
+        },
+        {
+          "label": "mapping",
+          "target": "../2026-11-25-feature-reuse/README.md",
+          "exists": true
+        },
+        {
+          "label": "mapping-sources",
+          "target": "../2026-11-25-feature-reuse/source-index.json",
+          "exists": true
+        },
+        {
+          "label": "design",
+          "target": "../../ai-review-system-design.md",
+          "exists": true
+        },
+        {
+          "label": "checkpoint",
+          "target": "../../ai-review-checkpoints/2026-11-22-paused/README.md",
+          "exists": true
+        },
+        {
+          "label": "protocol-json",
+          "target": "../../ai-review-runs/2026-11-11-02/protocol-v09.json",
+          "exists": true
+        },
+        {
+          "label": "protocol-md",
+          "target": "../../ai-review-runs/2026-11-11-02/protocol-v09.md",
+          "exists": true
+        },
+        {
+          "label": "stage-validator",
+          "target": "../../ai-review-runs/2026-11-11-02/stage-validator.mjs",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": "table_columns",
+      "status": "passed",
+      "details": {
+        "tables": 14,
+        "issues": []
+      }
+    },
+    {
+      "id": "old_fixed_caps_removed_from_current_policy",
+      "status": "passed",
+      "details": {
+        "note": "historical references retained in change comparison and test descriptions"
+      }
+    },
+    {
+      "id": "operating_budget_and_retry_distinction",
+      "status": "passed",
+      "details": {
+        "budget": "required before execution, not yet fixed",
+        "automaticRetries": 0
+      }
+    },
+    {
+      "id": "input_limits_preserved",
+      "status": "passed",
+      "details": {
+        "sources": 5,
+        "initialCharacters": 12000
+      }
+    },
+    {
+      "id": "planning_only",
+      "status": "passed",
+      "details": {
+        "documentation": true,
+        "installations": false,
+        "implementation": false,
+        "new_sessions": false,
+        "prior_p1r_resume": false
+      }
+    },
+    {
+      "id": "originals_unchanged",
+      "status": "passed",
+      "details": {
+        "count": 9
+      }
+    },
+    {
+      "id": "version_and_dates",
+      "status": "passed",
+      "details": {
+        "plan": "0.2",
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "no_unintended_placeholder_or_foreign_script",
+      "status": "passed",
+      "details": {
+        "note": "예산 미확정은 명시적인 실행 전 확인 사항"
+      }
+    },
+    {
+      "id": "normal_report_and_hold_paths_separated",
+      "status": "passed",
+      "details": {
+        "scope": "planning only, not an implemented validator"
+      }
+    },
+    {
+      "id": "cancellation_and_required_budget_aligned",
+      "status": "passed",
+      "details": {
+        "status": "planned semantics checked"
+      }
+    }
+  ],
+  "content_review": [
+    "질문·회차·호출 수를 이해 완료와 분리하고 목표·핵심 조건에 대한 6개 종료 조건으로 대체",
+    "계속·대기·정상 종료·보류·범위 밖·취소 및 정식 검토/상태 안내 경로 구분",
+    "이미 제공된 정보 재질문 금지, 선행 결정·답변별 갱신·차단/비차단·새 핵심 해석 확인 기준 명시",
+    "운영 예산은 실행 전에 확정, 소진은 미완료 보류, 자동 재시도 0회 유지",
+    "완료 기준·사전 16개 시나리오·비교 방식과 전체 비용·피로도 측정 한계 정합성 확인",
+    "외부 출처는 2026-11-25 확인 기록 승계로 표시, 최신 재검증으로 표현하지 않음"
+  ],
+  "actual_agent_evaluation": {
+    "status": "not_run",
+    "reason": "현재 요청은 계획 개정만 허용. 설치·제품/프롬프트/검사기 구현·새 세션 생성·실행 실험은 범위 밖."
+  },
+  "limitations": [
+    "문서 문자열·구조 검사로 목표 이해나 질문 품질을 증명할 수 없음",
+    "내용 검토는 작성자의 자체 검토이며 독립 에이전트 리뷰가 아님",
+    "운영 예산·실행 모델·실제 상태 검사기는 미확정/미구현",
+    "정확성·사용자 피로·전체 토큰 절감 효과는 미측정"
+  ],
+  "companion_artifact": "verification.json 자체의 생성·파싱과 Markdown의 인라인 로컬 링크는 저장 후 최종 읽기에서 확인. 자체 SHA-256은 순환을 피하기 위해 이 기록에 포함하지 않음."
+}

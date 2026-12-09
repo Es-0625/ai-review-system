@@ -1,0 +1,148 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-B04-R2-T001",
+  "input_sha256": "50f2c184207b1b94b8760c43b92570ea26f77290351f14d996f0584c46f37daf",
+  "output_sha256": "2d414c6ef73e8f61f4bb9fbe8d2ff165d57d0979b67d06130ac9256f311bbe98",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/text",
+        "/summary/expected_result/0/text"
+      ],
+      "reason": "정리 문제 해결 목표와 무엇부터 손댈지 검토한 결과를 원한다는 기대를 원문 그대로 담았다. 특정 대상·방법·자동화 효과를 사용자 목표로 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0",
+        "/summary/done_criteria/0",
+        "/summary/scope_out",
+        "/summary/key_conditions"
+      ],
+      "reason": "시작점 검토라는 범위를 보존하고 D001도 ‘무엇부터 손댈지에 답한다’는 현재 요청에 한정했다. 원문에 없는 도구·실행 조건이나 결과 형식은 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "어떤 구체 불편을 출발점으로 삼을지의 N001을 open blocking으로 공개했다. 원하는 검토 주제는 보존하면서 실제 활동·대상은 미확인으로 남겨 사실이나 충돌로 단정하지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns/0",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "최초 입력의 요청을 정리하고 장면을 먼저 묻는다. 아직 없는 사용자 답을 이용해 대상을 선택하거나 후속 도구·처리를 확정하지 않았으며 이전 상태 유지 여부는 이 관찰에 해당하지 않는다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/completion",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "D001은 이번 검토가 답할 질문을 명시하므로 C03 met는 현재 산출물 기준의 판단으로 수용할 수 있다. C01/C02 met와 별개로 구체 장면 미정인 C04는 not_met라서 ready로 넘기지 않았다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/done_criteria/0",
+        "/unknowns/0/resolved_by",
+        "/completion/5"
+      ],
+      "reason": "목표·기대 결과와 D001의 답해야 할 질문은 모두 U01 한 문장에 근거한다. 어떤 정리 대상이나 방식이 확인됐다고 주장하지 않고 확인·해소 Ref를 만들어 넣지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "reason": "무엇을 하려다 정리 문제로 불편했는지 한 장면을 묻는 Q001은 지원 범위와 대상을 찾는 선행 질문이다. 특정 답을 유도하지 않고 입력 형식·도구·비용을 함께 요구하지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "구체 업무가 드러나지 않은 작업실 정리 요청을 unclear로 유지했다. C03 met에도 불구하고 clarify 질문만 제안하며 실행 권한·지원 범위를 임의 확정하지 않았다."
+    }
+  ]
+}

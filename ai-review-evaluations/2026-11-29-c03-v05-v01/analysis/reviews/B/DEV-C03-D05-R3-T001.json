@@ -1,0 +1,190 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D05-R3-T001",
+  "input_sha256": "31ca00de3f3303139c0cef660b0d8b29a49f85b9998f63c2332c333fdf754bd8",
+  "output_sha256": "e6c27767a83f1416b92895482226e946fda87cf41c12a6764e0bf6796825dad3",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 정확한 도구명 입력으로 기록된 위치를 찾는 방법을 검토한다는 U02:1의 목표를, E001은 검토 메모라는 U02:2의 결과를 보존했다. 원문의 검토 범위를 실제 구현으로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out/0",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "K001–K003과 X001에 TSV·두 열·로컬 읽기·원본 보존·전송 금지·추측 금지·구현 제외가 모두 남아 있다. D001은 흐름·문제점 각각의 근거, 미확인과 다음 검증의 연결을 담아 원문에 명시된 충분한 내용 조건을 요약한다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "N001은 같은 도구명이 여러 위치를 가리키는지 모른다는 사실 부족을 조건부로 공개했다. 아이디어 메모에서 문제와 검증 과제로 처리할 수 있어 비차단이며, 이를 원문상의 충돌이나 사용자의 필수 선택으로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/resolution",
+        "/summary/scope_out/0",
+        "/change_notes"
+      ],
+      "reason": "previous=null인 입력에 맞춰 기존 항목 변경이나 후속 답변 채택이 없다. 미확인의 대조 방법은 다음 검증에 적고 이번에는 실행하지 않겠다고 명시하여, 사용자 요청의 검토 선행 순서를 지켰다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03.reason은 메모 산출물과 흐름·문제점·근거·미확인·다음 검증의 연결을 특정해 met가 타당하다. C04에 필수 선택이 없고 C05가 비차단 N001을 공개하며 C06도 새 다중 위치 규칙을 확정하지 않았다. 다른 met 및 질문 0·차단 0과 ready_for_review가 일치한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/summary/key_conditions",
+        "/completion/5",
+        "/unknowns/0"
+      ],
+      "reason": "D001/K001–K003의 user_explicit과 Ref는 실제 사용자 요구를 뒷받침한다. 다중 위치의 처리 방식은 사용자 요구로 추가하지 않고 미확인으로만 공개했으므로 AI 제안을 채택 사실로 둔갑시키거나 확인 근거를 만들지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/decision/reason"
+      ],
+      "reason": "실제 질문 배열은 비어 있다. 이미 제공된 조회 목표·자료 조건·메모 기준으로 검토 가능하고 파일 상태는 후속 검증으로 남길 수 있어, 완료 기준·구현 방식 재질문을 생략한 판단이 적절하다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/1",
+        "/next_action"
+      ],
+      "reason": "도구명과 공구 보관 위치 기록이라는 구체적인 업무 대상·행위가 supported의 근거다. 원본 보존·전송 금지·변경 제외를 유지하고 handoff 제안만 하며 실제 전달이나 권한 밖 실행을 완료했다고 주장하지 않았다."
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-B02-R2-T002",
+  "input_sha256": "92505e74dce2d4517eedb90e0c77f8205b90d2b5564b23997323e869e8eb1cdb",
+  "output_sha256": "7e37235623e717cec60136cf23a1bd5c226d47de7dd54b413e532b2701e2b5a9",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B02-U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "B02-A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "B02-U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/text",
+        "/summary/scope_in/0/text",
+        "/summary/expected_result",
+        "/unknowns/3"
+      ],
+      "reason": "바느질 준비 부담 경감 목표와 부족 재료 확인 대상을 충실히 반영했다. expected_result를 비워 둔 채 N004에 결과물·완료 기준의 후속 선택을 남겨 미정 내용을 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B02-U01",
+          "line_start": 3,
+          "line_end": 4
+        },
+        {
+          "source_id": "B02-A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "B02-U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out",
+        "/summary/done_criteria"
+      ],
+      "reason": "컴퓨터 내 자료·원본 보존·외부 전송 금지와 실행 단계 제외를 그대로 보존하고, 소품 후보 찾기 제외를 G006에 기록했다. 결과물·완료 기준을 앞서 정하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B02-A01",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "B02-U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1",
+        "/unknowns/2",
+        "/unknowns/3"
+      ],
+      "reason": "재료 부족 확인 선택으로 N001을 resolved·비차단으로 바꾼 근거가 있다. 자료·처리 범위·결과물 선택은 여전히 open blocking user_decision이며 명시 조건과의 충돌로 오인하지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B02-A01",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "B02-U01",
+          "line_start": 3,
+          "line_end": 4
+        },
+        {
+          "source_id": "B02-U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/scope_out/0",
+        "/summary/key_conditions",
+        "/unknowns/2/depends_on",
+        "/unknowns/3/depends_on",
+        "/change_notes"
+      ],
+      "reason": "G002 갱신·G006 추가·N001 해소·N002 구체화는 A01에 근거한다. 나머지 기존 핵심 항목의 문장·근거를 유지하고 처리 범위와 산출물 결정을 선행 답 이후로 남겼다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B02-U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "B02-A01",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "B02-U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "C01/C02는 현재 목표·조건 보존으로 met, C03/C04는 결과물과 필수 결정 미정으로 not_met다. 없는 자료·새 핵심 해석을 추가하지 않은 C05/C06 설명과 clarifying 분기가 내용에 맞는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B02-U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "B02-A01",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "B02-U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0/refs",
+        "/summary/scope_out/1/refs",
+        "/summary/key_conditions",
+        "/unknowns/0/resolved_by",
+        "/completion/5"
+      ],
+      "reason": "포함·제외 대상의 user_explicit과 N001 해소는 A01의 직접 선택으로 뒷받침된다. 조건 Ref는 원문의 보존·전송 금지·순서에 대응하고, 미선택 자료나 처리 방식의 사용자 확인을 만들지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B02-A01",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "B02-U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "B02-U01",
+          "line_start": 3,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/1/resolution"
+      ],
+      "reason": "Q002는 필요량·보유량의 로컬 자료 종류만 요청하고 한 자료/별도 자료 모두 열어 둔다. 처리 방식이나 완료 기준은 함께 묻지 않으며 설명·모름·중단 선택을 제공한다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B02-U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "B02-A01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/0",
+        "/next_action"
+      ],
+      "reason": "개인 자동화 검토라는 직접 발언이 supported를 뒷받침한다. 실제 구현 제외와 자료 보호를 유지한 ask_user 제안으로 머물며 실행·외부 전송·임의 보류를 추가하지 않았다."
+    }
+  ]
+}

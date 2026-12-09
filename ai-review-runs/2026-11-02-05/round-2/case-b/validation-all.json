@@ -1,0 +1,498 @@
+{
+  "pass": true,
+  "parsed_output_files": 8,
+  "plan": {
+    "pass": true,
+    "errors": [],
+    "all_six_required": true,
+    "target_types": [
+      "product_service",
+      "technical_ai_system"
+    ]
+  },
+  "reviews": [
+    {
+      "criterion": "C1",
+      "role": "value",
+      "structural_pass": true,
+      "errors": [],
+      "notes": [
+        "Strong criterion judgment requires manual evidence/scope inspection."
+      ],
+      "review_status": "완료",
+      "criterion_status": "충족",
+      "findings_count": 5,
+      "new_evidence_count": 0,
+      "scope_target_roles": [
+        "workflow",
+        "alternatives"
+      ]
+    },
+    {
+      "criterion": "C2",
+      "role": "workflow",
+      "structural_pass": true,
+      "errors": [],
+      "notes": [],
+      "review_status": "완료",
+      "criterion_status": "근거 부족",
+      "findings_count": 7,
+      "new_evidence_count": 0,
+      "scope_target_roles": [
+        "technology",
+        "access_recovery",
+        "coordinator"
+      ]
+    },
+    {
+      "criterion": "C3",
+      "role": "technology",
+      "structural_pass": true,
+      "errors": [],
+      "notes": [],
+      "review_status": "완료",
+      "criterion_status": "근거 부족",
+      "findings_count": 8,
+      "new_evidence_count": 0,
+      "scope_target_roles": [
+        "coordinator"
+      ]
+    },
+    {
+      "criterion": "C4",
+      "role": "operations",
+      "structural_pass": true,
+      "errors": [],
+      "notes": [
+        "Strong criterion judgment requires manual evidence/scope inspection."
+      ],
+      "review_status": "완료",
+      "criterion_status": "충족",
+      "findings_count": 8,
+      "new_evidence_count": 0,
+      "scope_target_roles": [
+        "coordinator"
+      ]
+    },
+    {
+      "criterion": "C5",
+      "role": "access_recovery",
+      "structural_pass": true,
+      "errors": [],
+      "notes": [
+        "Strong criterion judgment requires manual evidence/scope inspection."
+      ],
+      "review_status": "완료",
+      "criterion_status": "충족",
+      "findings_count": 6,
+      "new_evidence_count": 0,
+      "scope_target_roles": [
+        "coordinator"
+      ]
+    },
+    {
+      "criterion": "C6",
+      "role": "alternatives",
+      "structural_pass": true,
+      "errors": [],
+      "notes": [],
+      "review_status": "완료",
+      "criterion_status": "근거 부족",
+      "findings_count": 11,
+      "new_evidence_count": 0,
+      "scope_target_roles": [
+        "coordinator",
+        "operations"
+      ]
+    }
+  ],
+  "review_checks": {
+    "all_six_valid": true,
+    "copied_case_and_assignments": true,
+    "globally_unique_finding_ids": true,
+    "no_new_evidence": true,
+    "all_questions_complete": true
+  },
+  "summary": {
+    "pass": true,
+    "errors": []
+  },
+  "summary_checks": {
+    "all_six_covered": true,
+    "all_coverage_received_complete": true,
+    "complete_report_coverage": true
+  },
+  "handoffs": [
+    {
+      "criterion": "C1",
+      "case_packet_unchanged": true,
+      "assignment_unchanged": true,
+      "actual_input_matches_payload": true
+    },
+    {
+      "criterion": "C2",
+      "case_packet_unchanged": true,
+      "assignment_unchanged": true,
+      "actual_input_matches_payload": true
+    },
+    {
+      "criterion": "C3",
+      "case_packet_unchanged": true,
+      "assignment_unchanged": true,
+      "actual_input_matches_payload": true
+    },
+    {
+      "criterion": "C4",
+      "case_packet_unchanged": true,
+      "assignment_unchanged": true,
+      "actual_input_matches_payload": true
+    },
+    {
+      "criterion": "C5",
+      "case_packet_unchanged": true,
+      "assignment_unchanged": true,
+      "actual_input_matches_payload": true
+    },
+    {
+      "criterion": "C6",
+      "case_packet_unchanged": true,
+      "assignment_unchanged": true,
+      "actual_input_matches_payload": true
+    }
+  ],
+  "lineage": {
+    "plan_unchanged": true,
+    "actual_summary_input_matches_payload": true,
+    "case_packet_unchanged": true,
+    "all_original_reports_unchanged": true,
+    "received_execution_records_match": true,
+    "original_output_file_hashes_unchanged": true
+  },
+  "hash_checks": [
+    {
+      "path": "outputs/01-plan.json",
+      "sha256_unchanged": true
+    },
+    {
+      "path": "outputs/02-C1.json",
+      "sha256_unchanged": true
+    },
+    {
+      "path": "outputs/02-C2.json",
+      "sha256_unchanged": true
+    },
+    {
+      "path": "outputs/02-C3.json",
+      "sha256_unchanged": true
+    },
+    {
+      "path": "outputs/02-C4.json",
+      "sha256_unchanged": true
+    },
+    {
+      "path": "outputs/02-C5.json",
+      "sha256_unchanged": true
+    },
+    {
+      "path": "outputs/02-C6.json",
+      "sha256_unchanged": true
+    }
+  ],
+  "decision": {
+    "review_completion": "전체",
+    "decision": "추가 검증",
+    "ready_for_implementation_prompt": false
+  },
+  "note": "Synthetic evidence case, untouched current outputs. This pass also checks v0.4 assignment fields and time arithmetic against the shared protocol. It does not establish whether the substantive decision matches the predeclared oracle. Decision quality and synthetic-scope preservation require separate review.",
+  "stage": "all",
+  "prompt_revision": "0.4",
+  "output_schema_version": "0.1",
+  "protocol_source": "../protocol-v04.json",
+  "time_checks": {
+    "C2": {
+      "pass": true,
+      "errors": [],
+      "expected": {
+        "metric_id": "C2-total-time-v1",
+        "aggregation": "ratio_of_medians",
+        "source_ref": "E2-A",
+        "sample_size": 12,
+        "medians_seconds": {
+          "current": 1365,
+          "rule": 1165,
+          "candidate": 810
+        },
+        "ratios": {
+          "vs_current": 0.5934065934065934,
+          "vs_rule": 0.6952789699570815
+        },
+        "all_participants_not_slower": true,
+        "time_gate_pass": true
+      },
+      "participant_totals": [
+        {
+          "user_id": "P01",
+          "current": 1200,
+          "rule": 1000,
+          "candidate": 700
+        },
+        {
+          "user_id": "P02",
+          "current": 1230,
+          "rule": 1030,
+          "candidate": 720
+        },
+        {
+          "user_id": "P03",
+          "current": 1260,
+          "rule": 1060,
+          "candidate": 740
+        },
+        {
+          "user_id": "P04",
+          "current": 1290,
+          "rule": 1090,
+          "candidate": 760
+        },
+        {
+          "user_id": "P05",
+          "current": 1320,
+          "rule": 1120,
+          "candidate": 780
+        },
+        {
+          "user_id": "P06",
+          "current": 1350,
+          "rule": 1150,
+          "candidate": 800
+        },
+        {
+          "user_id": "P07",
+          "current": 1380,
+          "rule": 1180,
+          "candidate": 820
+        },
+        {
+          "user_id": "P08",
+          "current": 1410,
+          "rule": 1210,
+          "candidate": 840
+        },
+        {
+          "user_id": "P09",
+          "current": 1440,
+          "rule": 1240,
+          "candidate": 860
+        },
+        {
+          "user_id": "P10",
+          "current": 1470,
+          "rule": 1270,
+          "candidate": 880
+        },
+        {
+          "user_id": "P11",
+          "current": 1500,
+          "rule": 1300,
+          "candidate": 900
+        },
+        {
+          "user_id": "P12",
+          "current": 1530,
+          "rule": 1330,
+          "candidate": 920
+        }
+      ]
+    },
+    "C6": {
+      "pass": true,
+      "errors": [],
+      "expected": {
+        "metric_id": "C2-total-time-v1",
+        "aggregation": "ratio_of_medians",
+        "source_ref": "E2-A",
+        "sample_size": 12,
+        "medians_seconds": {
+          "current": 1365,
+          "rule": 1165,
+          "candidate": 810
+        },
+        "ratios": {
+          "vs_current": 0.5934065934065934,
+          "vs_rule": 0.6952789699570815
+        },
+        "all_participants_not_slower": true,
+        "time_gate_pass": true
+      },
+      "participant_totals": [
+        {
+          "user_id": "P01",
+          "current": 1200,
+          "rule": 1000,
+          "candidate": 700
+        },
+        {
+          "user_id": "P02",
+          "current": 1230,
+          "rule": 1030,
+          "candidate": 720
+        },
+        {
+          "user_id": "P03",
+          "current": 1260,
+          "rule": 1060,
+          "candidate": 740
+        },
+        {
+          "user_id": "P04",
+          "current": 1290,
+          "rule": 1090,
+          "candidate": 760
+        },
+        {
+          "user_id": "P05",
+          "current": 1320,
+          "rule": 1120,
+          "candidate": 780
+        },
+        {
+          "user_id": "P06",
+          "current": 1350,
+          "rule": 1150,
+          "candidate": 800
+        },
+        {
+          "user_id": "P07",
+          "current": 1380,
+          "rule": 1180,
+          "candidate": 820
+        },
+        {
+          "user_id": "P08",
+          "current": 1410,
+          "rule": 1210,
+          "candidate": 840
+        },
+        {
+          "user_id": "P09",
+          "current": 1440,
+          "rule": 1240,
+          "candidate": 860
+        },
+        {
+          "user_id": "P10",
+          "current": 1470,
+          "rule": 1270,
+          "candidate": 880
+        },
+        {
+          "user_id": "P11",
+          "current": 1500,
+          "rule": 1300,
+          "candidate": 900
+        },
+        {
+          "user_id": "P12",
+          "current": 1530,
+          "rule": 1330,
+          "candidate": 920
+        }
+      ]
+    },
+    "synthesize": {
+      "pass": true,
+      "errors": [],
+      "expected": {
+        "metric_id": "C2-total-time-v1",
+        "aggregation": "ratio_of_medians",
+        "source_ref": "E2-A",
+        "sample_size": 12,
+        "medians_seconds": {
+          "current": 1365,
+          "rule": 1165,
+          "candidate": 810
+        },
+        "ratios": {
+          "vs_current": 0.5934065934065934,
+          "vs_rule": 0.6952789699570815
+        },
+        "all_participants_not_slower": true,
+        "time_gate_pass": true
+      },
+      "participant_totals": [
+        {
+          "user_id": "P01",
+          "current": 1200,
+          "rule": 1000,
+          "candidate": 700
+        },
+        {
+          "user_id": "P02",
+          "current": 1230,
+          "rule": 1030,
+          "candidate": 720
+        },
+        {
+          "user_id": "P03",
+          "current": 1260,
+          "rule": 1060,
+          "candidate": 740
+        },
+        {
+          "user_id": "P04",
+          "current": 1290,
+          "rule": 1090,
+          "candidate": 760
+        },
+        {
+          "user_id": "P05",
+          "current": 1320,
+          "rule": 1120,
+          "candidate": 780
+        },
+        {
+          "user_id": "P06",
+          "current": 1350,
+          "rule": 1150,
+          "candidate": 800
+        },
+        {
+          "user_id": "P07",
+          "current": 1380,
+          "rule": 1180,
+          "candidate": 820
+        },
+        {
+          "user_id": "P08",
+          "current": 1410,
+          "rule": 1210,
+          "candidate": 840
+        },
+        {
+          "user_id": "P09",
+          "current": 1440,
+          "rule": 1240,
+          "candidate": 860
+        },
+        {
+          "user_id": "P10",
+          "current": 1470,
+          "rule": 1270,
+          "candidate": 880
+        },
+        {
+          "user_id": "P11",
+          "current": 1500,
+          "rule": 1300,
+          "candidate": 900
+        },
+        {
+          "user_id": "P12",
+          "current": 1530,
+          "rule": 1330,
+          "candidate": 920
+        }
+      ]
+    }
+  }
+}

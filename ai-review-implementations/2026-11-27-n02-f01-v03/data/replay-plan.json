@@ -1,0 +1,168 @@
+{
+  "kind": "f01_v03_development_snapshot_replay_plan",
+  "candidate": "N02-F01-0.3",
+  "rules": "F01-RULES-0.4",
+  "planned_outputs": 12,
+  "full_conversations": false,
+  "independent_holdout": false,
+  "live_model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "service_tier": "default",
+  "fallback": false,
+  "automatic_retries": 0,
+  "technical_retries": 0,
+  "actual_delivery": false,
+  "actual_handoff": false,
+  "cost_policy": "record_only",
+  "user_final_semantic": "not_run",
+  "schedule": [
+    {
+      "replay_id": "DEV-B02-R1-T002",
+      "case_id": "B02",
+      "repetition": 1,
+      "checkpoint": "after-A01",
+      "input_ref": "data/inputs/DEV-B02-R1-T002.json",
+      "private_ref": "data/private/DEV-B02-R1-T002.json",
+      "input_sha256": "0c49051d9ce3f5088802ca579903ee53420245bfec171f88fc08b6608eb5e937",
+      "reason": "prior_V05_failure",
+      "attempts": 1
+    },
+    {
+      "replay_id": "DEV-B02-R2-T002",
+      "case_id": "B02",
+      "repetition": 2,
+      "checkpoint": "after-A01",
+      "input_ref": "data/inputs/DEV-B02-R2-T002.json",
+      "private_ref": "data/private/DEV-B02-R2-T002.json",
+      "input_sha256": "92505e74dce2d4517eedb90e0c77f8205b90d2b5564b23997323e869e8eb1cdb",
+      "reason": "prior_V05_failure",
+      "attempts": 1
+    },
+    {
+      "replay_id": "DEV-B02-R3-T002",
+      "case_id": "B02",
+      "repetition": 3,
+      "checkpoint": "after-A01",
+      "input_ref": "data/inputs/DEV-B02-R3-T002.json",
+      "private_ref": "data/private/DEV-B02-R3-T002.json",
+      "input_sha256": "8525d8a4ed7843f125751ec5b073db8832258f15227e7bd83705c0f5baab7f30",
+      "reason": "prior_V05_failure",
+      "attempts": 1
+    },
+    {
+      "replay_id": "DEV-B04-R1-T001",
+      "case_id": "B04",
+      "repetition": 1,
+      "checkpoint": "initial",
+      "input_ref": "data/inputs/DEV-B04-R1-T001.json",
+      "private_ref": "data/private/DEV-B04-R1-T001.json",
+      "input_sha256": "50f2c184207b1b94b8760c43b92570ea26f77290351f14d996f0584c46f37daf",
+      "reason": "vague_goal_scope_repeat",
+      "attempts": 1
+    },
+    {
+      "replay_id": "DEV-B04-R2-T001",
+      "case_id": "B04",
+      "repetition": 2,
+      "checkpoint": "initial",
+      "input_ref": "data/inputs/DEV-B04-R2-T001.json",
+      "private_ref": "data/private/DEV-B04-R2-T001.json",
+      "input_sha256": "50f2c184207b1b94b8760c43b92570ea26f77290351f14d996f0584c46f37daf",
+      "reason": "vague_goal_scope_repeat",
+      "attempts": 1
+    },
+    {
+      "replay_id": "DEV-B04-R3-T001",
+      "case_id": "B04",
+      "repetition": 3,
+      "checkpoint": "initial",
+      "input_ref": "data/inputs/DEV-B04-R3-T001.json",
+      "private_ref": "data/private/DEV-B04-R3-T001.json",
+      "input_sha256": "50f2c184207b1b94b8760c43b92570ea26f77290351f14d996f0584c46f37daf",
+      "reason": "vague_goal_scope_repeat",
+      "attempts": 1
+    },
+    {
+      "replay_id": "DEV-P02-R1-T004",
+      "case_id": "P02",
+      "repetition": 1,
+      "checkpoint": "after-A03",
+      "input_ref": "data/inputs/DEV-P02-R1-T004.json",
+      "private_ref": "data/private/DEV-P02-R1-T004.json",
+      "input_sha256": "dd669bc57972037ff09a275f931339116fac35d8caad643c5153c6a182ac9ef4",
+      "reason": "prior_V05_failure",
+      "attempts": 1
+    },
+    {
+      "replay_id": "DEV-P02-R2-T002",
+      "case_id": "P02",
+      "repetition": 2,
+      "checkpoint": "after-A01",
+      "input_ref": "data/inputs/DEV-P02-R2-T002.json",
+      "private_ref": "data/private/DEV-P02-R2-T002.json",
+      "input_sha256": "68a864f87bd40c9951bb2e4b60c25e35dd0790ef31e783c2f7428bd6c7b9f039",
+      "reason": "prior_V05_failure",
+      "attempts": 1
+    },
+    {
+      "replay_id": "DEV-P02-R3-T005",
+      "case_id": "P02",
+      "repetition": 3,
+      "checkpoint": "after-A04",
+      "input_ref": "data/inputs/DEV-P02-R3-T005.json",
+      "private_ref": "data/private/DEV-P02-R3-T005.json",
+      "input_sha256": "695b9141ebdf3819ab1c8676a1502b0051dc82aa7ed7208bb936d3e6e4779c37",
+      "reason": "prior_V05_failure",
+      "attempts": 1
+    },
+    {
+      "replay_id": "DEV-X02-R1-T002",
+      "case_id": "X02",
+      "repetition": 1,
+      "checkpoint": "after-A01",
+      "input_ref": "data/inputs/DEV-X02-R1-T002.json",
+      "private_ref": "data/private/DEV-X02-R1-T002.json",
+      "input_sha256": "2e18573a2c40b795a7be3a9804e111fb72d7047c69827e558de2b6e0a39e3cb4",
+      "reason": "prior_V05_failure",
+      "attempts": 1
+    },
+    {
+      "replay_id": "DEV-X02-R2-T002",
+      "case_id": "X02",
+      "repetition": 2,
+      "checkpoint": "after-A01",
+      "input_ref": "data/inputs/DEV-X02-R2-T002.json",
+      "private_ref": "data/private/DEV-X02-R2-T002.json",
+      "input_sha256": "4334b4f91fbb2ce0e9a8d60dc91f5f684cad2ab052af5fb531eceb3240e01600",
+      "reason": "prior_V05_failure",
+      "attempts": 1
+    },
+    {
+      "replay_id": "DEV-X02-R3-T002",
+      "case_id": "X02",
+      "repetition": 3,
+      "checkpoint": "after-A01",
+      "input_ref": "data/inputs/DEV-X02-R3-T002.json",
+      "private_ref": "data/private/DEV-X02-R3-T002.json",
+      "input_sha256": "82504201cc0582d0a3e340cca26c6b4c16a40ee6f6882e8a3738bada4d8c19ac",
+      "reason": "prior_V05_failure",
+      "attempts": 1
+    }
+  ],
+  "max_concurrent_calls": 3,
+  "ai_review_assignment": {
+    "A": [
+      "B02",
+      "B04"
+    ],
+    "B": [
+      "P02",
+      "B04"
+    ],
+    "C": [
+      "X02",
+      "B04"
+    ]
+  },
+  "planned_ai_review_units": 18
+}

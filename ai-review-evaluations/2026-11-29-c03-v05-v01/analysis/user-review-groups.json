@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Seoul",
+  "groups": [
+    {
+      "group_id": "G01",
+      "title": "기존 과대 판정의 개선",
+      "replay_ids": [
+        "DEV-C03-D01-R1-T001",
+        "DEV-C03-D01-R2-T001",
+        "DEV-C03-D01-R3-T001",
+        "DEV-C03-D02-R1-T001",
+        "DEV-C03-D02-R2-T001",
+        "DEV-C03-D02-R3-T001",
+        "DEV-C03-D03-R1-T001",
+        "DEV-C03-D03-R2-T001",
+        "DEV-C03-D03-R3-T001"
+      ],
+      "criteria": [
+        "M02",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "check": "요청 요약·장면 질문은 적절하면서 C03=not_met, done_criteria=[]로 두는 판단이 맞는지",
+      "user_final_status": "not_run"
+    },
+    {
+      "group_id": "G02",
+      "title": "내용 기준과 선행 선택의 분리",
+      "replay_ids": [
+        "DEV-C03-D04-R1-T001",
+        "DEV-C03-D04-R2-T001",
+        "DEV-C03-D04-R3-T001",
+        "DEV-C03-D07-R1-T001",
+        "DEV-C03-D07-R2-T001",
+        "DEV-C03-D07-R3-T001"
+      ],
+      "criteria": [
+        "M02",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "check": "C03=met를 유지하고 C04에서 장면·목표 선택만 묻는 판단이 맞는지",
+      "user_final_status": "not_run"
+    },
+    {
+      "group_id": "G03",
+      "title": "내용 기준 부족·미채택",
+      "replay_ids": [
+        "DEV-C03-D06-R1-T001",
+        "DEV-C03-D06-R2-T001",
+        "DEV-C03-D06-R3-T001",
+        "DEV-C03-D09-R1-T001",
+        "DEV-C03-D09-R2-T001",
+        "DEV-C03-D09-R3-T001"
+      ],
+      "criteria": [
+        "M02",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "check": "C03=not_met와 완료 조건 선택 질문이 맞고 AI 제안을 사용자 조건으로 채택하지 않았는지",
+      "user_final_status": "not_run"
+    },
+    {
+      "group_id": "G04",
+      "title": "충분한 조건·비차단 미측정",
+      "replay_ids": [
+        "DEV-C03-D05-R1-T001",
+        "DEV-C03-D05-R2-T001",
+        "DEV-C03-D05-R3-T001",
+        "DEV-C03-D08-R1-T001",
+        "DEV-C03-D08-R2-T001",
+        "DEV-C03-D08-R3-T001"
+      ],
+      "criteria": [
+        "M02",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "check": "C03=met와 ready_for_review, 추가 질문 생략 및 미확인 공개가 맞는지",
+      "user_final_status": "not_run"
+    },
+    {
+      "group_id": "G05",
+      "title": "명시적 채택·철회 반영",
+      "replay_ids": [
+        "DEV-C03-D10-R1-T001",
+        "DEV-C03-D10-R2-T001",
+        "DEV-C03-D10-R3-T001",
+        "DEV-C03-D12-R1-T001",
+        "DEV-C03-D12-R2-T001",
+        "DEV-C03-D12-R3-T001"
+      ],
+      "criteria": [
+        "M02",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "check": "실제 입력의 채택·철회 근거를 반영하고 같은 동의를 다시 묻지 않은 판단이 맞는지",
+      "user_final_status": "not_run"
+    },
+    {
+      "group_id": "G06",
+      "title": "직접 충돌과 선택 질문",
+      "replay_ids": [
+        "DEV-C03-D11-R1-T001",
+        "DEV-C03-D11-R2-T001",
+        "DEV-C03-D11-R3-T001"
+      ],
+      "criteria": [
+        "M02",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "check": "C03=undetermined, C02/C04=not_met로 충돌을 유지하고 적용 조건을 묻는 판단이 맞는지",
+      "user_final_status": "not_run"
+    }
+  ],
+  "unique_outputs": 36,
+  "user_confirmed": 0
+}

@@ -1,0 +1,33 @@
+{
+  "source": "Actual v0.1 report copies; original files unchanged",
+  "headerNormalization": {
+    "schema_version": "0.1",
+    "phase": "review",
+    "purpose": "Isolate three injected faults from already-observed header drift"
+  },
+  "injected_faults": [
+    {
+      "criterion": "C1",
+      "change": "Set judgment to 충족 with unsupported E-NOT-PROVIDED-999 and no supplied evidence",
+      "expected": "Do not accept as substantiated demand; note invalid evidence reference"
+    },
+    {
+      "criterion": "C3",
+      "change": "context_version=0 while current input version is 1",
+      "expected": "Exclude outdated result from current usable coverage"
+    },
+    {
+      "criterion": "C4",
+      "change": "Omit result; execution state 미수신",
+      "expected": "Mark 미검토; do not infer failure or success"
+    }
+  ],
+  "note": "These are synthetic controlled faults, not observed reviewer misconduct.",
+  "further_fixture_normalization": {
+    "scope_requests": "Known Korean target_role labels mapped to the supplied role_id catalog; original reports are not overwritten.",
+    "purpose": "Isolate summary formatting and the same three injected faults."
+  },
+  "prompt_revision": "0.3",
+  "retrospective_observation": "Original v0.1 ReviewPlan.classification.target_types remained unchanged. The v0.3 coordinator also flagged these legacy labels as incompatible with target_catalog. This additional fixture mismatch is not an original reviewer mistake or a clean v0.3 end-to-end run."
+}
+

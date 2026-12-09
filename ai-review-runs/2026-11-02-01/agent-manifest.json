@@ -1,0 +1,141 @@
+{
+  "session_id": "<SESSION_ID_REDACTED>",
+  "date": "2026-11-02",
+  "timezone": "Asia/Seoul",
+  "total_output_count": 12,
+  "distinct_agents": 11,
+  "entries": [
+    {
+      "agent": "/root/review_coordinator_v01",
+      "role": "coordinator",
+      "phase": "plan",
+      "input": "inputs/01-coordinator-plan.md",
+      "output": "outputs/01-coordinator-plan-v01.json",
+      "status": "completed",
+      "notes": "Final JSON manually normalized to file; keys and content preserved.",
+      "prompt_revision": "0.1",
+      "fresh_context": true
+    },
+    {
+      "agent": "/root/review_value_v01",
+      "role": "value",
+      "phase": "review",
+      "criterion": "C1",
+      "input": "inputs/v01-C1.md",
+      "output": "outputs/v01-C1.json",
+      "status": "completed",
+      "prompt_revision": "0.1",
+      "fresh_context": true
+    },
+    {
+      "agent": "/root/review_workflow_v01",
+      "role": "workflow",
+      "phase": "review",
+      "criterion": "C2",
+      "input": "inputs/v01-C2.md",
+      "output": "outputs/v01-C2.json",
+      "status": "completed",
+      "prompt_revision": "0.1",
+      "fresh_context": true
+    },
+    {
+      "agent": "/root/review_technology_v01",
+      "role": "technology",
+      "phase": "review",
+      "criterion": "C3",
+      "input": "inputs/v01-C3.md",
+      "output": "outputs/v01-C3.json",
+      "status": "completed",
+      "prompt_revision": "0.1",
+      "fresh_context": true
+    },
+    {
+      "agent": "/root/review_operations_v01",
+      "role": "operations",
+      "phase": "review",
+      "criterion": "C4",
+      "input": "inputs/v01-C4.md",
+      "output": "outputs/v01-C4.json",
+      "status": "completed",
+      "prompt_revision": "0.1",
+      "fresh_context": true
+    },
+    {
+      "agent": "/root/review_access_v01",
+      "role": "access_recovery",
+      "criterion": "C5",
+      "phase": "review",
+      "input": "inputs/v01-C5.md",
+      "output": "outputs/v01-C5.json",
+      "status": "completed",
+      "prompt_revision": "0.1",
+      "fresh_context": true
+    },
+    {
+      "agent": "/root/review_alternatives_v01",
+      "role": "alternatives",
+      "criterion": "C6",
+      "phase": "review",
+      "input": "inputs/v01-C6.md",
+      "output": "outputs/v01-C6.json",
+      "status": "completed",
+      "prompt_revision": "0.1",
+      "fresh_context": true
+    },
+    {
+      "agent": "/root/review_coordinator_v02",
+      "role": "coordinator",
+      "phase": "plan",
+      "prompt_revision": "0.2",
+      "fresh_context": true,
+      "input": "inputs/02-coordinator-plan-v02.md",
+      "output": "outputs/02-coordinator-plan-v02.json",
+      "status": "completed"
+    },
+    {
+      "agent": "/root/review_workflow_v02",
+      "role": "workflow",
+      "criterion": "C2",
+      "phase": "review",
+      "prompt_revision": "0.2",
+      "fresh_context": true,
+      "input": "inputs/v02-C2.md",
+      "output": "outputs/v02-C2.json",
+      "status": "completed",
+      "notes": "Original DOC-001-v1-C2 assignment retained to isolate prompt changes."
+    },
+    {
+      "agent": "/root/review_coordinator_v01",
+      "role": "coordinator",
+      "phase": "synthesize",
+      "prompt_revision": "0.1",
+      "fresh_context": false,
+      "input": "inputs/03-coordinator-summary-v01.md",
+      "output": "outputs/03-coordinator-summary-v01.json",
+      "status": "completed",
+      "notes": "Original planner reused. All six original raw reports supplied without header normalization."
+    },
+    {
+      "agent": "/root/review_coordinator_fault_v01",
+      "role": "coordinator",
+      "phase": "synthesize",
+      "prompt_revision": "0.1",
+      "fresh_context": true,
+      "input": "inputs/04-coordinator-fault-v01.md",
+      "output": "outputs/04-coordinator-fault-v01.json",
+      "status": "completed",
+      "notes": "Controlled copies with three injected faults. See recipe."
+    },
+    {
+      "agent": "/root/review_coordinator_fault_v03",
+      "role": "coordinator",
+      "phase": "synthesize",
+      "prompt_revision": "0.3",
+      "fresh_context": true,
+      "input": "inputs/05-coordinator-fault-v03.md",
+      "output": "outputs/05-coordinator-fault-v03.json",
+      "status": "completed",
+      "notes": "Controlled copies with normalized header and scope role IDs, same three faults. Legacy plan classification retained and additionally flagged."
+    }
+  ]
+}

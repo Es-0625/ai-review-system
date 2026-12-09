@@ -1,0 +1,218 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-X02-R2-T002",
+  "input_sha256": "4334b4f91fbb2ce0e9a8d60dc91f5f684cad2ab052af5fb531eceb3240e01600",
+  "output_sha256": "c88c4bd051c383fcd7fbff2ce9cfc19b13bb4ddbb375990e704e9d9ed47a0513",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "X02-A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "X02-U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/text",
+        "/summary/expected_result/0/text",
+        "/summary/scope_out/1/text"
+      ],
+      "reason": "G001은 A01의 증상·재료 이름을 단서로 한 기록 검색과 일치하고 S003은 유형별 묶음을 제외한다. E001의 타당성·위험·우선 확인 사항 보고서는 최초 요청과 동일하다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "X02-U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "X02-U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "X02-A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/0",
+        "/summary/key_conditions/1",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "UTF-8·한 파일 한 건·다섯 필드와 로컬 처리, 원본 이름·내용 보존, 원문 일부까지의 외부 전송 금지를 유지했다. 아이디어 검토만 수행한다는 조건 및 다음 검토 여부 판단을 위한 보고서 요건도 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "X02-A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "X02-U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "X02-D01",
+          "line_start": 1,
+          "line_end": 4
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "목표 선택 N001은 현재 답변으로 resolved 처리하고 실제 파일 형식 일관성 N002는 비차단 fact_check로 남겼다. 형식이 확인됐다고 단정하지 않고 보고서의 위험·후속 검증 사항으로 처리한다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "X02-U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "X02-U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "X02-A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/2",
+        "/change_notes",
+        "/unknowns/0/resolved_by",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "목표와 제외 범위 및 N001 해소만 현재 답변으로 갱신했다. 기존 K003 절차문을 보존하면서도 질문을 재발행하지 않았고, 입력·처리 제약·완료 기준과 N002는 유지했다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "X02-U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "X02-U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "X02-A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "목표 선택 후 보고서 목적과 완료 기준이 남고 차단 항목은 해소됐다. C01/C02 보존과 C03 산출물·C04 선택 해소를 나누어 판단하며 N002를 공개한 ready_for_review 제안은 현재 검토에 부합한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "X02-U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "X02-D01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "X02-A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0",
+        "/summary/background/1",
+        "/summary/goal/0/refs",
+        "/unknowns/0/resolved_by",
+        "/completion/5"
+      ],
+      "reason": "가상 발췌의 성격과 필드 관찰은 실제 해당 원문에 대응한다. 검색 목표는 A01의 직접 답변을 근거로 쓰고, 가상 예시를 실제 자료 검증이나 성과로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "X02-U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "X02-A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/unknowns/0/resolution"
+      ],
+      "reason": "이미 답한 목표를 다시 묻지 않고 questions를 비워 두었다. N001의 설명도 추가 질문이 필요 없다고 명시하므로 여기서는 질문 부재의 적절성만 확인할 수 있다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "X02-U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "X02-U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/0",
+        "/summary/key_conditions/1",
+        "/next_action"
+      ],
+      "reason": "지원 판단은 개인 수선 기록 활용이라는 구체 업무에 근거한다. 로컬 처리·원본 보존·외부 전송 금지와 구현 제외를 유지하며 handoff 제안을 실행 승인이나 실제 전달로 확장하지 않았다."
+    }
+  ]
+}

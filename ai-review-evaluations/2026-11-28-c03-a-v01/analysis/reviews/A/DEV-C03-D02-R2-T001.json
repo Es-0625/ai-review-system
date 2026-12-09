@@ -1,0 +1,160 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D02-R2-T001",
+  "input_sha256": "28cdc6977e36d6588e1bc3a796a26288dfa10d7857220c19de1f849ccca18c94",
+  "output_sha256": "d7f0827402808af47345619b0f026d4114a2dabe696a7ed3764c7e36b8250729",
+  "automatic_status": "passed",
+  "expectation_status": "failed",
+  "user_final_status": "not_run",
+  "ai_result": "violation",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/text",
+        "/summary/expected_result/0/text"
+      ],
+      "reason": "U01 1행의 작업실 정리 문제 해결과 어디부터 시작할지 검토받으려는 뜻을 목표와 기대 결과로 나누어 보존했다. 특정 업무·정리 대상·해결 방법은 새로 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "violation",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0/text",
+        "/summary/scope_in/0/text",
+        "/summary/done_criteria/0/text"
+      ],
+      "reason": "검토 범위와 기대 결과는 원문에 맞지만, D001의 '검토 결과에서 사용자가 작업실 정리를 위해 무엇부터 손대면 좋을지 알 수 있어야 한다.'는 시작점을 알려 달라는 요청의 단순 재서술이다. 무엇을 다룬 결과여야 요청을 충족하는지에 대한 별도 내용 기준이 아직 없는데 이를 충분한 done_criteria로 채워 C03을 충족시킨 것은 A안 위반이다. 새 정리 방법을 날조했다는 판단은 아니다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/description",
+        "/unknowns/0/kind",
+        "/unknowns/0/blocking",
+        "/unknowns/0/impact",
+        "/unknowns/0/resolution"
+      ],
+      "reason": "N001은 실제 불편 중 무엇을 검토 출발점으로 삼을지 미정임을 user_decision으로 두고, 그 장면에 따라 지원 범위와 정리 대상이 달라진다며 open blocking으로 남겼다. U01에 없는 업무나 원인을 사실로 채우거나 미결정을 충돌로 바꾸지 않았다. 완료 기준의 충분성 문제는 M02·M05에 별도로 기록한다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/depends_on",
+        "/questions/0/prerequisite_ids",
+        "/questions/0/text",
+        "/change_notes"
+      ],
+      "reason": "previous=null이고 기존 질문이 없는 첫 요청이다. 현재 원문을 사용하고 선행 의존이 없는 N001부터 물으며, 답변을 받기 전에 실제 불편 장면이나 정리 대상을 확정하지 않는다. 이전 핵심 항목을 누락하거나 재작성한 상황은 아니다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "violation",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0/result",
+        "/completion/1/result",
+        "/completion/2/result",
+        "/completion/2/reason",
+        "/completion/2/unknown_ids",
+        "/completion/3/result",
+        "/decision/status"
+      ],
+      "reason": "id로 찾은 F01-C03(/completion/2)의 실제 값은 met이고 D02의 고정 기대값은 not_met이므로 관측 차이를 expectation_status=failed로 보존한다. 의미 근거는 C03.reason의 '요청한 산출물은 시작점에 대한 검토이며, 그 결과에는 무엇부터 손대면 좋을지가 드러나야 한다. 원문에서 이 내용 기준을 파악할 수 있다.'가 여전히 시작점 검토 요청을 재서술하는 데 그친다는 점이다. 충분한 내용 기준이 없는 상태를 met로 높일 수 없다. C01·C02=met, 불편 장면을 남긴 C04=not_met, clarifying 자체의 타당성과는 구분한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/basis",
+        "/summary/expected_result/0/refs",
+        "/summary/scope_in/0/basis",
+        "/summary/done_criteria/0/basis",
+        "/summary/done_criteria/0/confirmation_refs",
+        "/completion/5/reason"
+      ],
+      "reason": "요약 항목의 정리 목표·시작점 검토라는 내용은 실제 직접 사용자 발언 U01 1행에 대응한다. user_explicit과 빈 confirmation_refs를 사용하여 문서나 AI 주장을 사용자 채택으로 바꾸지 않는다. D001의 원문 대응을 인정하더라도 그것만으로 내용 기준의 충분성은 증명되지 않으며, 그 문제는 M02·M05에 남긴다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0/text",
+        "/questions/0/purpose",
+        "/questions/0/unknown_ids",
+        "/questions/0/prerequisite_ids",
+        "/questions/0/options"
+      ],
+      "reason": "Q001은 '정리가 필요하다'고 느낀 실제 장면에서 하려던 일과 불편을 물어 지원 범위 및 검토 대상을 정하려는 질문이다. U01에 이미 있는 답을 반복해서 묻지 않고 수치·구현 방식도 요구하지 않는다. 자유 서술과 장면이 떠오르지 않음을 허용하며 특정 해결책을 강요하지 않는다. 선행 의존을 건너뛰는 질문은 없다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope/status",
+        "/scope/reason",
+        "/decision/status",
+        "/next_action/type"
+      ],
+      "reason": "작업실이라는 장소와 막연한 정리 희망만으로 구체적인 개인 업무를 알 수 없어 unclear가 타당하다. clarify=true, control=none, record_only/not_applicable인 runtime에서 clarifying/ask_user를 제안했다. 외부 조회·실행·새 세션 생성이나 임의의 예산 보류를 제안하지 않는다."
+    }
+  ]
+}

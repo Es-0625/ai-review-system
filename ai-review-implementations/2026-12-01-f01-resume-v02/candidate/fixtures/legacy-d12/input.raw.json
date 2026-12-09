@@ -1,0 +1,71 @@
+{
+  "contract_version": "F01-CONTRACT-0.3",
+  "request_id": "N02-DEV-D12-R1",
+  "turn_id": "T001",
+  "base_revision": 0,
+  "event": {
+    "kind": "new_request",
+    "source_ids": [
+      "D12-U01",
+      "D12-D01"
+    ],
+    "reply_to": []
+  },
+  "sources": [
+    {
+      "id": "D12-U01",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "fixture://D12-U01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "개인 업무 자동화 아이디어 검토를 요청해. 첨부 요구사항은 내가 작성했고 이 조건이 현재 내 요청이야. 새 질문 전에 자료를 읽어줘."
+        }
+      ]
+    },
+    {
+      "id": "D12-D01",
+      "kind": "provided_document",
+      "synthetic": true,
+      "locator": "fixture://D12-D01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "대상: 개인 회의 텍스트 메모의 로컬 분류 후보 제안."
+        },
+        {
+          "n": 2,
+          "text": "조건: 원문 수정·삭제·외부 전송 금지."
+        },
+        {
+          "n": 3,
+          "text": "개인 업무 자동화 아이디어의 검토만 요청한다. 지금 구현하거나 파일을 바꾸지 마."
+        },
+        {
+          "n": 4,
+          "text": "이번 산출물은 문제점·근거·미확인 사항·다음 검증을 담은 Markdown 검토 보고서다. 네 항목이 빠짐없이 연결되면 이번 검토를 마친 것으로 본다."
+        }
+      ]
+    }
+  ],
+  "previous": null,
+  "question_log": [],
+  "runtime": {
+    "control": "none",
+    "control_refs": [],
+    "authorization": {
+      "clarify": true,
+      "next_review": true,
+      "external_lookup": false,
+      "execute_changes": false,
+      "new_sessions": false
+    },
+    "budget": {
+      "mode": "record_only",
+      "policy_id": null,
+      "status": "not_applicable"
+    },
+    "input_status": "complete"
+  }
+}

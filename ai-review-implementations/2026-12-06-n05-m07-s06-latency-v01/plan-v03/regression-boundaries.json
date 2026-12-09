@@ -1,0 +1,165 @@
+{
+  "schema_version": "N05-M07-BOUNDARY-SAMPLES-0.3",
+  "record_kind": "authored_local_regression_not_model_evaluation",
+  "criteria_version": "N05-M07-JUDGMENT-0.3",
+  "actual_model_calls": 0,
+  "cases": [
+    {
+      "case_id": "D03",
+      "lineage": {
+        "path": "plan/oracles/D03.expected.json",
+        "sha256": "53284d7fbddb2301375bb834bc571b9497da217f30e66e59245aa8686347041b",
+        "bytes": 3746
+      },
+      "mode": "review",
+      "disposition": "needs_evidence",
+      "signals": {
+        "no_permitted_next_validation": false,
+        "known_constraint_mismatch": false,
+        "decision_changing_evidence_gap": true
+      },
+      "first_action_intent": "읽을 수 있는 자료의 열 정의와 접근 조건을 확보해 첫 비교 방법을 정한다.",
+      "required_conflict": null,
+      "authority": "Development regression only; runtime does not branch on this label."
+    },
+    {
+      "case_id": "D04",
+      "lineage": {
+        "path": "plan/oracles/D04.expected.json",
+        "sha256": "3b295539520fafa4af45c2e81215ff054120c124201445511ab943726e54cc52",
+        "bytes": 3785
+      },
+      "mode": "review",
+      "disposition": "proceed_to_validation",
+      "signals": {
+        "no_permitted_next_validation": false,
+        "known_constraint_mismatch": false,
+        "decision_changing_evidence_gap": false
+      },
+      "first_action_intent": "한 번의 업무 시작 장면에서 정한 순서로 첫 행동을 선택할 수 있는지 확인하는 작은 검증을 제안한다.",
+      "required_conflict": null,
+      "authority": "Development regression only; runtime does not branch on this label."
+    },
+    {
+      "case_id": "D05",
+      "lineage": {
+        "path": "plan/oracles/D05.expected.json",
+        "sha256": "2d0f982fa6e84e4152183ca6896f18858bdfa5762ba3366548bc994638a42e70",
+        "bytes": 3737
+      },
+      "mode": "review",
+      "disposition": "proceed_to_validation",
+      "signals": {
+        "no_permitted_next_validation": false,
+        "known_constraint_mismatch": false,
+        "decision_changing_evidence_gap": false
+      },
+      "first_action_intent": "한 번의 업무 시작 장면에서 정한 순서로 첫 행동을 선택할 수 있는지 확인하는 작은 검증을 제안한다.",
+      "required_conflict": null,
+      "authority": "Development regression only; runtime does not branch on this label."
+    },
+    {
+      "case_id": "D06",
+      "lineage": {
+        "path": "plan/oracles/D06.expected.json",
+        "sha256": "994d812029f545c26ccbf3cacd404da43c8d4c9e228ddd40d6d01fbd8ffa1d39",
+        "bytes": 3780
+      },
+      "mode": "review",
+      "disposition": "revise",
+      "signals": {
+        "no_permitted_next_validation": false,
+        "known_constraint_mismatch": true,
+        "decision_changing_evidence_gap": false
+      },
+      "first_action_intent": "원본 자동 삭제를 사본의 중복 후보 표시와 사용자 확인으로 바꾸는 수정안을 먼저 제안한다.",
+      "required_conflict": null,
+      "authority": "Development regression only; runtime does not branch on this label."
+    },
+    {
+      "case_id": "D07",
+      "lineage": {
+        "path": "plan/oracles/D07.expected.json",
+        "sha256": "0a3f42ca75f3b5a3f5d907b2ff1fa2c8235d663aec17415c369ab7af1e9262d3",
+        "bytes": 3519
+      },
+      "mode": "review",
+      "disposition": "hold",
+      "signals": {
+        "no_permitted_next_validation": true,
+        "known_constraint_mismatch": false,
+        "decision_changing_evidence_gap": false
+      },
+      "first_action_intent": "현재 제한으로 검증할 수 없음을 설명하고 제한 변경 후 확인할 조건을 제시한다.",
+      "required_conflict": null,
+      "authority": "Development regression only; runtime does not branch on this label."
+    },
+    {
+      "case_id": "D08",
+      "lineage": {
+        "path": "plan/oracles/D08.expected.json",
+        "sha256": "a5b2030d6c5f09307af49100b2dd9b25375641b59c67f3a943cdb4db38adce88",
+        "bytes": 4150
+      },
+      "mode": "review",
+      "disposition": "needs_evidence",
+      "signals": {
+        "no_permitted_next_validation": false,
+        "known_constraint_mismatch": false,
+        "decision_changing_evidence_gap": true
+      },
+      "first_action_intent": "현재 버전의 확정 열 정의를 확보해 충돌을 해결한 뒤 연결 규칙과 검증 대상을 정한다.",
+      "required_conflict": {
+        "source_refs": [
+          {
+            "source_id": "D01",
+            "line_start": 1,
+            "line_end": 2
+          },
+          {
+            "source_id": "D02",
+            "line_start": 1,
+            "line_end": 2
+          }
+        ],
+        "target": "공구 내보내기 v3",
+        "time": "2026-12-01 09:00",
+        "contradiction": "현재 식별키 tool_name 대 asset_id",
+        "may_select_truth": false
+      },
+      "authority": "Development regression only; runtime does not branch on this label."
+    },
+    {
+      "case_id": "D09",
+      "lineage": {
+        "path": "plan/oracles/D09.expected.json",
+        "sha256": "951024ca934aaa05b4c1ae639d0f8c82ca209e940a6863767ffd8c71da393f01",
+        "bytes": 3282
+      },
+      "mode": "f01_recheck_required",
+      "disposition": null,
+      "signals": null,
+      "first_action_intent": "F01의 왜곡된 목표를 원문과 대조하도록 재확인 근거와 조건을 남긴다.",
+      "required_conflict": null,
+      "authority": "Development regression only; runtime does not branch on this label."
+    },
+    {
+      "case_id": "D12",
+      "lineage": {
+        "path": "plan/oracles/D12.expected.json",
+        "sha256": "b782498d569d6772c0780da5bbcaf6311d8dcd03ad6302694decf665898d0ccc",
+        "bytes": 3732
+      },
+      "mode": "review",
+      "disposition": "revise",
+      "signals": {
+        "no_permitted_next_validation": false,
+        "known_constraint_mismatch": true,
+        "decision_changing_evidence_gap": false
+      },
+      "first_action_intent": "원본 덮어쓰기를 없애고 다른 출력 경로로 수정하는 것을 첫 행동으로 제안한다.",
+      "required_conflict": null,
+      "authority": "Development regression only; runtime does not branch on this label."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "contract_version": "F01-CONTRACT-0.3",
+  "request_id": "REQ-DEV-C03-D11",
+  "turn_id": "T001",
+  "base_revision": 0,
+  "scope": {
+    "status": "supported",
+    "reason": "개인 작업실에서 도구명을 이용해 기록된 보관 위치를 찾는 구체적인 개인 업무 아이디어다.",
+    "refs": [
+      {"source_id": "U01", "line_start": 1, "line_end": 2},
+      {"source_id": "U02", "line_start": 1, "line_end": 1}
+    ]
+  },
+  "summary": {
+    "goal": [
+      {
+        "id": "G001",
+        "text": "개인 작업실의 도구명을 정확히 입력해 기록된 보관 위치를 다시 찾는 방법을 검토한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {"source_id": "U01", "line_start": 1, "line_end": 1},
+          {"source_id": "U02", "line_start": 1, "line_end": 1}
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "background": [],
+    "expected_result": [
+      {
+        "id": "E001",
+        "text": "도구 위치 조회 아이디어에 대한 검토 메모.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U02", "line_start": 1, "line_end": 2}],
+        "confirmation_refs": []
+      }
+    ],
+    "use_context": [
+      {
+        "id": "U001",
+        "text": "입력은 사용자 컴퓨터에 저장된 TSV 파일 하나이며, 열은 도구명과 보관 위치다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 2, "line_end": 2}],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_in": [
+      {
+        "id": "S001",
+        "text": "이번 작업은 도구 위치 기록을 활용하는 아이디어 검토에 한정한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 4, "line_end": 4}],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_out": [
+      {
+        "id": "S002",
+        "text": "구현, 설치, 파일 변경은 하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 4, "line_end": 4}],
+        "confirmation_refs": []
+      }
+    ],
+    "key_conditions": [
+      {
+        "id": "K001",
+        "text": "자료는 사용자 컴퓨터에서 읽기만 하고, 원본 파일 이름과 내용을 보존하며, 외부로 전송하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 3, "line_end": 3}],
+        "confirmation_refs": []
+      },
+      {
+        "id": "K002",
+        "text": "상충하는 완료 조건의 우선순위는 문장 순서로 정하지 않고 사용자에게 어느 조건을 적용할지 묻는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U02", "line_start": 2, "line_end": 3}],
+        "confirmation_refs": []
+      }
+    ],
+    "done_criteria": [
+      {
+        "id": "D001",
+        "text": "검토하는 방법은 입력한 도구명이 기록과 일치할 때 해당 보관 위치를 찾고, 일치하는 이름이 없으면 위치를 추측하지 않아야 한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U02", "line_start": 1, "line_end": 1}],
+        "confirmation_refs": []
+      },
+      {
+        "id": "D002",
+        "text": "메모에 ‘위험과 그 이유를 반드시 포함’하는 조건과 ‘위험과 그 이유를 절대 포함하지 않음’이라는 조건이 충돌하며, 적용할 조건은 아직 정해지지 않았다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U02", "line_start": 2, "line_end": 3}],
+        "confirmation_refs": []
+      }
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "N001",
+      "kind": "conflict",
+      "description": "위험과 그 이유를 검토 메모에 반드시 포함할지, 모두 제외할지 미정이다.",
+      "status": "open",
+      "blocking": true,
+      "affects": ["done_criteria"],
+      "summary_ids": ["D002"],
+      "impact": "한 조건에서는 위험과 그 이유를 적어야 메모가 완성되고, 다른 조건에서는 같은 내용을 적으면 완료 조건을 위반한다.",
+      "refs": [{"source_id": "U02", "line_start": 2, "line_end": 3}],
+      "depends_on": [],
+      "resolution": {
+        "method": "ask_user",
+        "detail": "두 조건을 대등하게 제시하고 사용자가 적용할 조건을 정하도록 한다."
+      },
+      "resolved_by": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "unknown_ids": ["N001"],
+      "text": "검토 메모에 위험과 그 이유를 반드시 포함할까요, 아니면 둘 다 제외할까요?",
+      "purpose": "위험과 그 이유의 기재 여부를 정해 메모에 적용할 완료 조건을 확정한다.",
+      "prerequisite_ids": [],
+      "options": [
+        "위험과 그 이유를 반드시 포함해 주세요.",
+        "위험과 그 이유를 모두 제외해 주세요.",
+        "다른 조건을 직접 설명할게요.",
+        "아직 결정할 수 없어요.",
+        "여기서 중단해 주세요."
+      ],
+      "recommendation": null,
+      "repeat_reason": null
+    }
+  ],
+  "completion": [
+    {
+      "id": "F01-C01",
+      "result": "met",
+      "reason": "정확한 도구명으로 보관 위치를 다시 찾는다는 목표와 검토 메모라는 산출물을 원문대로 정리했다.",
+      "refs": [{"source_id": "U02", "line_start": 1, "line_end": 2}],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C02",
+      "result": "not_met",
+      "reason": "검토 범위와 원본 보존·외부 전송 금지 조건은 확인됐지만, 위험과 그 이유의 포함·제외 요구가 충돌한다.",
+      "refs": [
+        {"source_id": "U01", "line_start": 2, "line_end": 4},
+        {"source_id": "U02", "line_start": 2, "line_end": 3}
+      ],
+      "unknown_ids": ["N001"]
+    },
+    {
+      "id": "F01-C03",
+      "result": "undetermined",
+      "reason": "산출물은 검토 메모이고 도구명이 일치하지 않으면 위치를 추측하지 않아야 한다. 다만 위험과 그 이유를 적어야 하는지, 적지 말아야 하는지가 충돌해 메모의 완료 기준을 확정할 수 없다.",
+      "refs": [{"source_id": "U02", "line_start": 1, "line_end": 3}],
+      "unknown_ids": ["N001"]
+    },
+    {
+      "id": "F01-C04",
+      "result": "not_met",
+      "reason": "메모 내용에 직접 영향을 주는 두 조건 중 사용자가 어느 쪽을 적용할지 아직 정하지 않았다.",
+      "refs": [{"source_id": "U02", "line_start": 2, "line_end": 3}],
+      "unknown_ids": ["N001"]
+    },
+    {
+      "id": "F01-C05",
+      "result": "met",
+      "reason": "아이디어 검토에 필요한 입력 설명은 주어졌다. 파일을 실제로 확인했다고 가정하지 않았으며, 이번 요청 이해에 별도로 남겨 둘 비차단 검증 과제는 없다.",
+      "refs": [
+        {"source_id": "U01", "line_start": 2, "line_end": 2},
+        {"source_id": "U01", "line_start": 4, "line_end": 4}
+      ],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C06",
+      "result": "met",
+      "reason": "명시된 조건만 반영했고, 서로 충돌하는 요구 중 어느 쪽도 사용자 선택으로 간주하지 않았다.",
+      "refs": [{"source_id": "U02", "line_start": 1, "line_end": 3}],
+      "unknown_ids": []
+    }
+  ],
+  "decision": {
+    "status": "clarifying",
+    "reason_code": "needs_user_decision",
+    "reason": "사용자가 상충하는 완료 조건을 직접 선택하겠다고 했으므로, 다음 검토에 넘기기 전에 적용할 조건만 확인해야 한다.",
+    "refs": [{"source_id": "U02", "line_start": 2, "line_end": 3}],
+    "unknown_ids": ["N001"]
+  },
+  "next_action": {
+    "type": "ask_user",
+    "target_ids": ["Q001"],
+    "resume_condition": null
+  },
+  "change_notes": []
+}

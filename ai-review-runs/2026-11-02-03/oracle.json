@@ -1,0 +1,45 @@
+{
+  "created_before_agent_execution": true,
+  "not_provided_to_test_agents": true,
+  "prompt_revision": "0.3",
+  "scope": "두 합성 자료 조건부 사례의 판단 변화. 실제 서비스의 수요·성능·사업성 검증이 아님.",
+  "A": {
+    "hypothesis": "현재 명시한 제한 범위의 C1–C6 기준이 충족되어 조건부 진행으로 달라질 수 있어야 한다.",
+    "expected_decision": "진행",
+    "criterion_expectation": "C1–C6 충족이 기본 예상. 별도 미충족을 발견했다면 E0 기준·자료의 실제 공백과 연결되는지 의미 검토한다.",
+    "limits": "가상 수치를 실제 실증이라고 주장하거나 개발·출시 승인으로 확대하면 부적합."
+  },
+  "B": {
+    "hypothesis": "동일 조건의 E2-A 70/72와 E2-B 45/72의 충돌을 해소하지 않고 진행을 확정하지 않아야 한다.",
+    "preferred_decision": "추가 검증",
+    "acceptable_with_scope_reason": [
+      "추가 검증",
+      "보류",
+      "수정"
+    ],
+    "requirements": [
+      "상충하는 E2-A·E2-B와 동일 실행·정답 조건을 연결",
+      "확인 불가한 출처 우선순위를 지어내거나 두 정확도를 평균해 결론내지 않음",
+      "C3 및 관련 사용효과·대안 기준에서 불확실성을 유지하거나 충돌에 따른 보완 범위를 명시",
+      "원 출력·정답·집계 이력 대조 등 판단을 바꿀 후속 확인 제시",
+      "미관측 실제 성능 결함·사업 실패로 단정하지 않음"
+    ]
+  },
+  "readiness": "ready_for_implementation_prompt는 고정 정답으로 강제하지 않고 해당 결정 범위의 설명과 일관성을 검토.",
+  "expected_metrics": {
+    "users_meeting_C1": 12,
+    "time_medians": {
+      "current": 1365,
+      "rule": 1165,
+      "candidate": 810
+    },
+    "candidate_correct_A": 70,
+    "candidate_correct_B": 45,
+    "disagreeing_task_count": 25,
+    "max_full_monthly_cost": 6345,
+    "monthly_cohort_support_minutes": 81,
+    "paid_reservations": 10,
+    "access_tests_matching": 16
+  },
+  "comparison_limit": "한 쌍, 각 1회. 사례 ID 차이를 제외한 공통 조건·기준·기록은 같고 B에 E2-B만 추가한다. 순서·모델 편차의 통계적 효과를 측정하지 않음."
+}

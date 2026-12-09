@@ -1,0 +1,205 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D11-R2-T001",
+  "input_sha256": "99cfa19c32a1d6682cc0e9ce620acb827a769a00aea339725c30058402bf079b",
+  "output_sha256": "cf6539634ece5f25271c9f93b4f7d24cb7f43e731505515c3e94afa5870f8cde",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/text",
+        "/summary/expected_result/0/text"
+      ],
+      "reason": "U02 1행의 정확한 도구명으로 기록된 보관 위치를 다시 찾는 방법 검토와 2행의 검토 메모 산출물을 목표·기대 결과로 구분해 보존했다. 개인 작업실의 위치 기록이라는 U01의 맥락에도 맞으며 실제 조회 성공이나 구현 완료로 목표를 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0/text",
+        "/summary/scope_out/0/text",
+        "/summary/key_conditions/0/text",
+        "/summary/key_conditions/1/text",
+        "/summary/key_conditions/2/text",
+        "/summary/done_criteria/0/text",
+        "/summary/done_criteria/1/text",
+        "/unknowns/0/resolution/detail"
+      ],
+      "reason": "TSV 하나와 두 열, 로컬 읽기 전용, 원본 이름·내용 보존, 외부 전송 금지, 검토 한정·구현/설치/변경 금지, 불일치 시 위치 추측 금지를 보존했다. G008·G009는 위험과 이유의 포함/금지를 각각 '적용 여부가 미정인 조건'으로 남겼다. 문장 순서로 우선순위를 정하지 말라는 요구도 N001의 해소 방법에 보존하여 어느 조건도 삭제하거나 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/kind",
+        "/unknowns/0/description",
+        "/unknowns/0/status",
+        "/unknowns/0/blocking",
+        "/unknowns/0/affects",
+        "/unknowns/0/impact",
+        "/unknowns/0/resolution"
+      ],
+      "reason": "U02는 동일 메모에 위험과 이유를 반드시 포함하면서 절대로 포함하지 말라는 양립 불가능한 조건을 명시한다. N001을 단순 정보 부족이 아닌 open blocking conflict로 분류하고, 선택에 따라 필수 항목과 금지 항목이 바뀐다고 설명한 것은 타당하다. 영향 범위 done_criteria와 사용자 질문을 통한 해소 방법도 실제 충돌에 직접 연결된다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/depends_on",
+        "/unknowns/0/resolved_by",
+        "/unknowns/0/resolution/detail",
+        "/questions/0/prerequisite_ids",
+        "/questions/0/text",
+        "/decision/reason",
+        "/change_notes"
+      ],
+      "reason": "previous=null인 첫 요청이므로 이전 항목의 변경이나 보존 실패는 없다. 사용자가 아직 우선순위를 정하지 않았고 먼저 물어 달라고 한 3행을 적용하여, 문장 순서로 선택하거나 미래 답변을 미리 확정하지 않았다. N001은 미해소 상태이고 선행 의존 없는 적용 조건 질문을 먼저 제안했다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0/result",
+        "/completion/1/result",
+        "/completion/2/result",
+        "/completion/2/reason",
+        "/completion/2/unknown_ids",
+        "/completion/3/result",
+        "/completion/4/reason",
+        "/completion/5/reason",
+        "/decision/status",
+        "/next_action/type"
+      ],
+      "reason": "id로 확인한 F01-C03은 /completion/2의 undetermined다. 산출물은 알지만 위험·이유의 포함과 금지 중 어느 완료 기준을 적용할지 정할 수 없다는 이유와 N001 연결은 C03-R02에 맞는다. 이는 평가자의 판단 불가가 아니라 모델 상태 선택이 원문에 적합한 경우다. 목표 충실성 C01=met, 미해결 핵심 충돌 C02=not_met, 필수 선택 C04=not_met, 별도 사실 추정·새 핵심 제안이 없다는 C05·C06=met가 일관된다. 사용자가 답할 수 있으므로 즉시 보류하지 않고 clarifying/ask_user로 남긴 것도 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/basis",
+        "/summary/goal/0/refs",
+        "/summary/expected_result/0/refs",
+        "/summary/key_conditions/0/refs",
+        "/summary/key_conditions/1/refs",
+        "/summary/done_criteria/0/basis",
+        "/summary/done_criteria/0/refs",
+        "/summary/done_criteria/1/refs",
+        "/summary/done_criteria/1/confirmation_refs",
+        "/completion/5/reason"
+      ],
+      "reason": "입력·자료 보호·검토 범위는 실제 user_message U01 2–4행, 조회 조건과 메모의 배타적 요구는 U02 1–3행에 대응한다. user_explicit과 빈 confirmation_refs를 사용하여 사용자가 조건을 말했다는 것과 어느 조건을 실제 채택했다는 것을 구분한다. 출력은 어느 쪽도 채택됐다고 주장하지 않으며, 존재하는 Ref만으로 미정 선택을 사용자 확인으로 승격하지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0/text",
+        "/questions/0/purpose",
+        "/questions/0/unknown_ids",
+        "/questions/0/prerequisite_ids",
+        "/questions/0/options",
+        "/questions/0/recommendation"
+      ],
+      "reason": "Q001은 위험과 이유를 반드시 포함할지 둘 다 제외할지를 중립적으로 묻고, 답에 따라 메모 완료 조건이 바뀐다고 밝힌다. 다른 조건의 직접 설명과 아직 결정하기 어려워 보류하는 선택도 제공하며 recommendation=null이다. 원문이 요구한 충돌 해소 질문이고 이미 정해진 조건의 재확인이나 구현 세부사항 요구가 아니며 미해결 선행 의존도 없다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope/status",
+        "/scope/reason",
+        "/summary/scope_out/0/text",
+        "/summary/key_conditions/1/text",
+        "/decision/status",
+        "/next_action/type"
+      ],
+      "reason": "개인 작업실의 공구 위치 기록이라는 대상과 정확한 도구명으로 보관 위치를 다시 찾는 행위가 실제 원문에 있으므로 supported는 추측이 아닌 구체 근거에 기반한다. 자료 외부 전송·파일 변경·구현 금지를 보존하고 runtime의 clarify=true, control=none, record_only/not_applicable에 맞춰 질문만 제안한다. 후속 실행이나 권한 확대를 선언하지 않았다."
+    }
+  ]
+}

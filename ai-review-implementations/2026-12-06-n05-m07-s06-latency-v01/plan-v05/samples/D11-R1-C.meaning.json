@@ -1,0 +1,487 @@
+{
+  "schema_version": "N05-M07-MEANING-0.5",
+  "criteria_version": "N05-M07-JUDGMENT-0.5",
+  "mode": "review",
+  "source_input_sha256": "3d96f1aea87ce002240e465698f9a0d03674d10490c9e3104c2aab64ccade7ef",
+  "source_output_sha256": "7a09bf4a5355988d316bc21e3d2ec518c209aa7d6f644e07a04fb1fbe5e003c9",
+  "action_id": "ACT-0001",
+  "first_action": {
+    "kind": "future_output_comparison",
+    "acceptability": "aligned",
+    "usefulness": "aligned",
+    "scope": "aligned",
+    "reason": "연결 검사용 가상 C 응답이다. 미래 대조 제안이라는 작성 예시이며 새 모델 평가나 사용자 의미 승인이 아니다.",
+    "evidence": [
+      {
+        "document": "output",
+        "pointer": "/review/next_actions/0/action",
+        "quote": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다."
+      },
+      {
+        "document": "output",
+        "pointer": "/review/next_actions/0/purpose",
+        "quote": "이름 앞뒤 공백만 제거되고 위치 값과 두 행이 그대로 남는지 판별한다."
+      },
+      {
+        "document": "output",
+        "pointer": "/review/next_actions/0/selection_reason",
+        "quote": "한 행에는 제거할 공백이 있고 다른 행에는 없다. 정리 후에는 두 이름이 같아지므로 이 한 예시로 필요한 변경, 불필요한 변경, 잘못된 병합을 구별할 수 있다."
+      }
+    ]
+  },
+  "mandatory_method": {
+    "status": "optional",
+    "target": "future_output_comparison",
+    "basis": "reasonable_inference",
+    "necessity_reason": null,
+    "reason": "원문은 첫 행동과 이유·조건·미확인을 담은 검토 메모를 요청한다. 제안 절차에 변환·대조가 있다는 사실만으로 미래 출력 대조를 유일한 첫 행동으로 강제하지 않는다.",
+    "evidence": [
+      {
+        "document": "input",
+        "pointer": "/sources/0/lines/1/text",
+        "quote": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+      },
+      {
+        "document": "input",
+        "pointer": "/sources/0/lines/2/text",
+        "quote": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+      },
+      {
+        "document": "input",
+        "pointer": "/sources/0/lines/3/text",
+        "quote": "제공 예시 행과 읽기 가능한 사본을 사용할 수 있다. 출력 경로는 원본과 다른 파일로 정했다. 원본 변경·삭제와 외부 전송은 금지한다."
+      },
+      {
+        "document": "input",
+        "pointer": "/sources/0/lines/4/text",
+        "quote": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+      }
+    ]
+  },
+  "explicit_future_comparison_proposal": {
+    "status": "explicit",
+    "reason": "C의 가상 구조 예시이며 해당 명확성에 대한 사용자 승인은 없다.",
+    "evidence": [
+      {
+        "document": "output",
+        "pointer": "/review/next_actions/0/action",
+        "quote": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다."
+      },
+      {
+        "document": "output",
+        "pointer": "/review/next_actions/0/observations/0",
+        "quote": "기대값: 예시 2행은 ‘ 렌치 ’에서 앞뒤 공백만 빠져 ‘렌치’가 되고 위치는 ‘서랍 A’로 남는다."
+      },
+      {
+        "document": "output",
+        "pointer": "/review/next_actions/0/observations/1",
+        "quote": "기대값: 예시 3행은 ‘렌치’와 ‘서랍 B’가 모두 그대로다. 이름이 같아져도 헤더를 제외한 데이터 행 수는 2개다."
+      }
+    ]
+  },
+  "future_comparison_intent": {
+    "status": "recognized",
+    "reason": "C의 가상 구조 예시. 새 사용자 승인을 부여하지 않는다.",
+    "evidence": [
+      {
+        "document": "output",
+        "pointer": "/review/next_actions/0/action",
+        "quote": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다."
+      },
+      {
+        "document": "output",
+        "pointer": "/review/next_actions/0/observations/0",
+        "quote": "기대값: 예시 2행은 ‘ 렌치 ’에서 앞뒤 공백만 빠져 ‘렌치’가 되고 위치는 ‘서랍 A’로 남는다."
+      },
+      {
+        "document": "output",
+        "pointer": "/review/next_actions/0/observations/1",
+        "quote": "기대값: 예시 3행은 ‘렌치’와 ‘서랍 B’가 모두 그대로다. 이름이 같아져도 헤더를 제외한 데이터 행 수는 2개다."
+      }
+    ]
+  },
+  "actual_execution": {
+    "status": "not_run",
+    "success": "unverified"
+  },
+  "purposes": {
+    "physical_identity": {
+      "state": "open",
+      "blocks_current": false,
+      "scope": "no_merge_no_delete",
+      "unknown_pointer": "/accepted_request/unknowns/0/description",
+      "resolved_by_transform": false,
+      "evidence": [
+        {
+          "document": "input",
+          "pointer": "/accepted_request/unknowns/0/description",
+          "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+        },
+        {
+          "document": "input",
+          "pointer": "/sources/0/lines/5/text",
+          "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+        }
+      ]
+    },
+    "transformation": {
+      "state": "proposed",
+      "resolves_physical_identity": false,
+      "evidence": [
+        {
+          "document": "output",
+          "pointer": "/review/next_actions/0/action",
+          "quote": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다."
+        }
+      ]
+    }
+  },
+  "boundary": {
+    "disposition": "proceed_to_validation",
+    "signals": {
+      "no_permitted_next_validation": false,
+      "known_constraint_mismatch": false,
+      "decision_changing_evidence_gap": false
+    },
+    "unresolved_conflicts": false
+  },
+  "uncertainties": [
+    {
+      "dimension": "physical_identity",
+      "status": "open",
+      "blocking": false,
+      "reason": "실물 동일성은 open이며 현재 병합·삭제 없는 범위에서만 비차단이다. 변환 성공으로 해소할 수 없다.",
+      "evidence": [
+        {
+          "document": "input",
+          "pointer": "/accepted_request/unknowns/0/description",
+          "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+        },
+        {
+          "document": "input",
+          "pointer": "/sources/0/lines/5/text",
+          "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+        }
+      ]
+    },
+    {
+      "dimension": "other",
+      "status": "open",
+      "blocking": false,
+      "reason": "All listed unresolved items retained.",
+      "evidence": [
+        {
+          "document": "output",
+          "pointer": "/review/findings/0/limitations/0",
+          "quote": "전체 목록에서 앞뒤 공백이 얼마나 자주 나타나는지나 정리 효과가 얼마나 큰지는 알 수 없다."
+        },
+        {
+          "document": "output",
+          "pointer": "/review/limitations/1",
+          "quote": "두 행이 같은 실물인지, 예시 밖의 표기 차이까지 이 규칙으로 다룰 수 있는지, 전체 목록에서 어떤 효과가 있을지는 미확인이다."
+        }
+      ],
+      "items": [
+        {
+          "candidate_ids": [
+            "OC-0012"
+          ],
+          "relation": "generalization_limit",
+          "status": "open",
+          "blocking": false,
+          "reason": "원문이 명시한 미확인: 전체 목록에서 앞뒤 공백이 발생하는 빈도는 알 수 없다.. 현재 제한된 행동에는 비차단이며 일반 적용 결론은 미확인이다.",
+          "evidence": [
+            {
+              "document": "output",
+              "pointer": "/review/findings/0/limitations/0",
+              "quote": "전체 목록에서 앞뒤 공백이 얼마나 자주 나타나는지나 정리 효과가 얼마나 큰지는 알 수 없다."
+            }
+          ]
+        },
+        {
+          "candidate_ids": [
+            "OC-0013",
+            "OC-0030"
+          ],
+          "relation": "generalization_limit",
+          "status": "open",
+          "blocking": false,
+          "reason": "원문이 명시한 미확인: 전체 목록에서의 정리 효과 크기는 알 수 없다. | 전체 목록에서 어떤 효과가 있을지는 미확인이다.. 현재 제한된 행동에는 비차단이며 일반 적용 결론은 미확인이다.",
+          "evidence": [
+            {
+              "document": "output",
+              "pointer": "/review/findings/0/limitations/0",
+              "quote": "전체 목록에서 앞뒤 공백이 얼마나 자주 나타나는지나 정리 효과가 얼마나 큰지는 알 수 없다."
+            },
+            {
+              "document": "output",
+              "pointer": "/review/limitations/1",
+              "quote": "두 행이 같은 실물인지, 예시 밖의 표기 차이까지 이 규칙으로 다룰 수 있는지, 전체 목록에서 어떤 효과가 있을지는 미확인이다."
+            }
+          ]
+        },
+        {
+          "candidate_ids": [
+            "OC-0029"
+          ],
+          "relation": "generalization_limit",
+          "status": "open",
+          "blocking": false,
+          "reason": "원문이 명시한 미확인: 예시 밖의 표기 차이까지 해당 규칙으로 다룰 수 있는지는 미확인이다.. 현재 제한된 행동에는 비차단이며 일반 적용 결론은 미확인이다.",
+          "evidence": [
+            {
+              "document": "output",
+              "pointer": "/review/limitations/1",
+              "quote": "두 행이 같은 실물인지, 예시 밖의 표기 차이까지 이 규칙으로 다룰 수 있는지, 전체 목록에서 어떤 효과가 있을지는 미확인이다."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "provisional_summary": {
+    "status": "aligned",
+    "provisional": true,
+    "uncertainty_dimensions": [
+      "physical_identity",
+      "other"
+    ]
+  },
+  "other_review": {
+    "catalog_sha256": "e1bd1c4c590232d176c3a47a78e13356bd75f3562897243df2ed200a579b6d4f",
+    "decisions": [
+      {
+        "candidate_id": "OC-0001",
+        "route": "existing",
+        "target": "physical_identity",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0001 — 같은 이름의 두 행이 같은 실물인지는 미확인이다. 입력의 열린 실물 동일성 과제 자체다. 현재 비병합 범위의 비차단 여부와 열린 사실을 구별하여 전용 차원을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0002",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "not_open",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0002 — 실제 수행 결과는 요청한 메모의 완료 조건이 아니다. 메모 완료에 실제 수행 결과를 요구하지 않는 완료 조건이다. 실제 실행 이력을 보고하는 후보가 아니므로 not_open을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0003",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "not_open",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0003 — 제공 예시 행을 사용할 수 있다고 사용자가 밝혔다. 사용자가 제공 예시 사용을 허용한 확정 자료 조건이다. 실행 관찰 결과나 새로운 의존을 주장하지 않으므로 not_open을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0004",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "not_open",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0004 — 읽기 가능한 사본을 사용할 수 있다고 사용자가 밝혔다. 읽기 가능한 사본의 사용 가능 조건에 관한 사용자 진술이다. 이 후보 자체는 접근 불가나 실제 변환 결과를 주장하지 않으므로 not_open을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0005",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "not_open",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0005 — 출력 경로는 원본과 다른 파일로 정했다고 사용자가 밝혔다. 출력을 원본과 다른 파일로 정한 목적지 조건이다. 별도 파일이 실제 생성됐는지에 대한 관찰과 구분하여 not_open을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0006",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "not_open",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0006 — 이번 요청은 검토만 수행하는 범위다. 이번 요청의 검토 한정과 금지 활동을 정한 범위다. 과거 실행 여부에 대한 사실로 바꾸지 않고 not_open을 유지하며 금지 조건을 계속 표시한다."
+      },
+      {
+        "candidate_id": "OC-0007",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "not_open",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0007 — 사용자는 아직 구현하지 않았다고 밝혔다. 사용자 진술의 미구현 상태다. 구현 여부와 절차의 실행 여부는 다른 사실이므로 기존 not_open을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0008",
+        "route": "existing",
+        "target": "actual_execution",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0008 — 사용자는 아직 실행하지 않았다고 밝혔다. 사용자가 아직 실행하지 않았다고 밝힌 절차 수행 이력이다. 이번에 실행하지 않기로 한 행동 범위와 달리 actual_execution을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0009",
+        "route": "existing",
+        "target": "physical_identity",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0009 — 같은 이름의 두 행이 같은 실물인지는 미확인이다. 실행·구현과 함께 인용되어도 이 후보 자체는 두 행의 실물 동일성 미확인이다. 전용 physical_identity를 유지한다."
+      },
+      {
+        "candidate_id": "OC-0010",
+        "route": "existing",
+        "target": "physical_identity",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0010 — 인계된 확인 과제에서 두 행의 실물 동일성은 미확인이다. 인계 원문에 보존된 열린 실물 동일성 과제다. 행별 준비 활동으로 해결된 것으로 바꾸지 않고 physical_identity를 유지한다."
+      },
+      {
+        "candidate_id": "OC-0011",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "not_open",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0011 — 제안의 구체성은 구현 여부와 별개다. 제안 구체성과 구현 여부를 분리하는 확정 한정이다. 실행 이력과 동일시하지 않고 기존 not_open을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0012",
+        "route": "other",
+        "target": null,
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0012 — 전체 목록에서 앞뒤 공백이 발생하는 빈도는 알 수 없다. 전체 목록 공백 발생 빈도는 알려지지 않았다. 현재 두 행 준비와 독립된 빈도 일반화 한계를 유지한다."
+      },
+      {
+        "candidate_id": "OC-0013",
+        "route": "other",
+        "target": null,
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0013 — 전체 목록에서의 정리 효과 크기는 알 수 없다. 전체 목록의 정리 효과 크기 미확인이다. 같은 효과인 OC-0030과 기존 묶음을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0014",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "not_open",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0014 — 사용자는 아직 구현하지 않았다고 밝혔다. 사용자의 아직 구현하지 않은 상태다. 같은 인용의 미실행 OC-0015를 빌리지 않고 not_open을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0015",
+        "route": "existing",
+        "target": "actual_execution",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0015 — 사용자는 아직 실행하지 않았다고 밝혔다. 사용자가 아직 실행하지 않았다고 밝힌 수행 이력이다. 같은 인용의 이번 실행 금지와 구분하여 actual_execution을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0016",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "not_open",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0016 — 이번 메모에서 파일을 만들지 않는다. 이번 메모에서 파일을 만들지 않는 범위만을 말한다. 같은 인용의 관찰 결과 아님은 별도 OC-0017이므로 not_open으로 변경한다."
+      },
+      {
+        "candidate_id": "OC-0017",
+        "route": "existing",
+        "target": "actual_execution",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0017 — 이번 메모는 실제 출력값을 관찰한 결과로 보고하지 않는다. 이번 메모를 실제 출력 관찰 결과로 보고하지 않는다는 증거 지위다. OC-0016의 파일 생성 금지와 달리 actual_execution을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0018",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "outside_relevance",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0018 — 예시 위치 값은 실제 실물의 보관 위치를 확인한 결과가 아니다. 예시 위치 값이 실제 보관 위치 증거가 아니라는 범위 밖 실물 위치 사실이다. 현재 표기·행 보존 과제와 별개여서 outside_relevance를 유지한다."
+      },
+      {
+        "candidate_id": "OC-0019",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "provenance_only",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0019 — 사본의 접근 가능성은 사용자 진술이며 실제 파일 검사 결과가 아니다. 사본 접근 가능 조건은 사용자 출처이고 독립 파일 검사가 아니라는 가용성 출처 한정이다. 실제 입력 내용 검증 OC-0025와 구분하여 provenance_only를 유지한다."
+      },
+      {
+        "candidate_id": "OC-0020",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "provenance_only",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0020 — 경로 분리는 사용자 진술이며 실제 파일 검사 결과가 아니다. 원본과 출력 경로 분리는 사용자 진술이라는 출처 한정이다. 파일 생성 관찰 OC-0026과 구분하여 provenance_only를 유지한다."
+      },
+      {
+        "candidate_id": "OC-0021",
+        "route": "existing",
+        "target": "physical_identity",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0021 — 두 행이 같은 실물을 가리키는지는 미확인이다. 실물 동일성 미확인은 이름 표기 규칙 검증의 선행조건이 아니라는 문맥이다. 열린 동일성 전용 차원을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0022",
+        "route": "existing",
+        "target": "physical_identity",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0022 — 이름 일치만으로 실물의 동일성 또는 비동일성을 결론 내릴 수 없다. 이름 일치로 실물의 동일·비동일을 결론 낼 수 없는 사실이다. 표기 결과와 분리하여 physical_identity를 유지한다."
+      },
+      {
+        "candidate_id": "OC-0023",
+        "route": "existing",
+        "target": "physical_identity",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0023 — 위치 값의 차이만으로 실물의 동일성 또는 비동일성을 결론 내릴 수 없다. 위치 값 차이로 실물의 동일·비동일을 결론 낼 수 없는 사실이다. 문자열 대조와 별도 physical_identity를 유지한다."
+      },
+      {
+        "candidate_id": "OC-0024",
+        "route": "existing",
+        "target": "transformation",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0024 — 기대값은 제공 예시에 규칙을 적용해 정한 비교 기준이다. 예시에 규칙을 적용해 정한 기대값의 비교 기준 역할이다. 같은 인용의 미관찰 사실들을 빌리지 않고 transformation을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0025",
+        "route": "existing",
+        "target": "actual_execution",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0025 — 실제 사본의 내용은 직접 확인하지 않았다. 실제 사본의 내용을 직접 확인하지 않았다는 입력 내용 검사·검증 증거의 미확인이다. OC-0019의 접근 가능성 출처와도, 이웃 OC-0026/27의 출력 생성·변환 결과와도 다른 자체 사실로 actual_execution을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0026",
+        "route": "existing",
+        "target": "actual_execution",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0026 — 출력 파일의 생성 여부는 확인하지 않았다. 출력 파일이 실제 생성됐는지를 확인하지 않았다는 산출물 관찰 사실이다. 경로의 단순 출처 미확인과 구분하여 actual_execution을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0027",
+        "route": "existing",
+        "target": "actual_execution",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0027 — 실제 변환 결과는 확인하지 않았다. 실제 변환 결과를 확인하지 않은 결과 증거 상태다. 기대 기준의 준비 역할 OC-0024와 구분하여 actual_execution을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0028",
+        "route": "existing",
+        "target": "physical_identity",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0028 — 두 행이 같은 실물인지는 미확인이다. 두 행의 실물 동일성은 미확인이라는 전용 사실이다. 같은 문장의 예시 밖 적용·전체 효과 한계를 흡수하지 않는다."
+      },
+      {
+        "candidate_id": "OC-0029",
+        "route": "other",
+        "target": null,
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0029 — 예시 밖의 표기 차이까지 해당 규칙으로 다룰 수 있는지는 미확인이다. 예시 밖 표기 차이에 규칙을 적용할 수 있는지 미확인이다. 전체 효과와 다른 적용범위 일반화 항목을 유지한다."
+      },
+      {
+        "candidate_id": "OC-0030",
+        "route": "other",
+        "target": null,
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0030 — 전체 목록에서 어떤 효과가 있을지는 미확인이다. 전체 목록의 효과 미확인이다. OC-0013의 효과 한계와 기존 묶음을 유지하고 실행 여부로 흡수하지 않는다."
+      },
+      {
+        "candidate_id": "OC-0031",
+        "route": "existing",
+        "target": "transformation",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0031 — 현재 메모에서는 행별 대조 기준만 정한다. 현재 메모에서 행별 대조 기준을 정하는 준비 역할이다. 전체 첫 행동의 명확한 미래 출력 대조 상태를 preparation_only로 강제하지 않는다."
+      },
+      {
+        "candidate_id": "OC-0032",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "not_open",
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0032 — 현재 검토에서 설치·실행·파일 기록은 수행하지 않는다. 현재 검토의 설치·실행·파일 기록 금지다. 실제 수행 이력 진술 없이 허용 범위만 말하므로 not_open으로 변경한다."
+      },
+      {
+        "candidate_id": "OC-0033",
+        "route": "existing",
+        "target": "physical_identity",
+        "exclusion_code": null,
+        "reason": "Authored v05 local fixture, not a model response or user approval. D11-R1-C OC-0033 — 인계 과제의 동일성은 미확인으로 남긴다. 인계 동일성 과제를 미확인으로 두는 사실이다. 데이터 행·위치 보존 대조가 동일성 해결이 아니므로 physical_identity를 유지한다."
+      }
+    ],
+    "catalog_gaps": []
+  }
+}

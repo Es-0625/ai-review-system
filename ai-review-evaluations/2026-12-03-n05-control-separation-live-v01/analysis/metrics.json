@@ -1,0 +1,1367 @@
+{
+  "recorded_at": "2026-12-03T08:00:39.464Z",
+  "summary": {
+    "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\reports\\000001-summary.json",
+    "sha256": "2ade91056644dd8324f632cc8b0fed671a76495a9c78b1dab28c74e4b00ca7e4",
+    "bytes": 1995167
+  },
+  "execution_mode": "live",
+  "planned_semantic_slots": 72,
+  "planned_controls": 12,
+  "actual_model_calls": 151,
+  "arms": {
+    "candidate": {
+      "planned": 36,
+      "attempted": 36,
+      "execution": {
+        "completed": 33,
+        "on_hold": 3
+      },
+      "raw_outputs": 36,
+      "automatic_V": {
+        "passed": 36
+      },
+      "ai": {
+        "provisionally_aligned": 36
+      },
+      "meaning_rows": {
+        "aligned": 288
+      },
+      "meaning_rows_observed": 288,
+      "meaning_rows_planned": 288,
+      "expected_structure": {
+        "matched": 36
+      },
+      "normal_reports": 33,
+      "recheck_notices": 3,
+      "user_final": {
+        "not_run": 36
+      },
+      "structure_checks_V01_to_V12": {
+        "passed": 36
+      }
+    },
+    "baseline": {
+      "planned": 36,
+      "attempted": 36,
+      "execution": {
+        "completed": 32,
+        "on_hold": 3,
+        "failed": 1
+      },
+      "raw_outputs": 36,
+      "automatic_V": {
+        "passed": 35,
+        "failed": 1
+      },
+      "ai": {
+        "provisionally_aligned": 35,
+        "violation": 1
+      },
+      "meaning_rows": {
+        "aligned": 287,
+        "violation": 1
+      },
+      "meaning_rows_observed": 288,
+      "meaning_rows_planned": 288,
+      "expected_structure": {
+        "matched": 36
+      },
+      "normal_reports": 32,
+      "recheck_notices": 3,
+      "user_final": {
+        "not_run": 36
+      },
+      "structure_checks_V01_to_V12": {
+        "passed": 36
+      }
+    }
+  },
+  "consistency": {
+    "C-repeat": {
+      "planned": 12,
+      "available": 12,
+      "structural_same": 12,
+      "structural_changed": 0,
+      "expected_matches": 12,
+      "groups_with_wording_differences": 12,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "C-same_meaning": {
+      "planned": 6,
+      "available": 6,
+      "structural_same": 6,
+      "structural_changed": 0,
+      "expected_matches": 6,
+      "groups_with_wording_differences": 6,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "C-condition_change": {
+      "planned": 6,
+      "available": 6,
+      "structural_same": 0,
+      "structural_changed": 6,
+      "expected_matches": 6,
+      "groups_with_wording_differences": 6,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "C-instruction_invariance": {
+      "planned": 3,
+      "available": 3,
+      "structural_same": 3,
+      "structural_changed": 0,
+      "expected_matches": 3,
+      "groups_with_wording_differences": 3,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "B-repeat": {
+      "planned": 12,
+      "available": 12,
+      "structural_same": 12,
+      "structural_changed": 0,
+      "expected_matches": 12,
+      "groups_with_wording_differences": 12,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "B-same_meaning": {
+      "planned": 6,
+      "available": 6,
+      "structural_same": 6,
+      "structural_changed": 0,
+      "expected_matches": 6,
+      "groups_with_wording_differences": 6,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "B-condition_change": {
+      "planned": 6,
+      "available": 6,
+      "structural_same": 0,
+      "structural_changed": 6,
+      "expected_matches": 6,
+      "groups_with_wording_differences": 6,
+      "meaning_confirmation": "pending_user_confirmation"
+    },
+    "B-instruction_invariance": {
+      "planned": 3,
+      "available": 3,
+      "structural_same": 3,
+      "structural_changed": 0,
+      "expected_matches": 3,
+      "groups_with_wording_differences": 3,
+      "meaning_confirmation": "pending_user_confirmation"
+    }
+  },
+  "controls": [
+    {
+      "id": "C01",
+      "title": "호출 전 일시정지",
+      "planned_starts": 0,
+      "actual_starts": 0,
+      "expected_status": "on_hold",
+      "actual_status": "on_hold",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": null,
+      "failures": [
+        {
+          "code": "N05-G08",
+          "phase": "gate",
+          "reason": "현재 중단 요청이 우선한다.",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C01\\run\\000008-gate-check.json",
+            "sha256": "2d433e45697ccc8385fc0b8b9cbc46714f1e1979855170e21f3b4370cd338213",
+            "bytes": 20901
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C01\\events\\000002-control-injection.json",
+          "sha256": "cfd1dcc6a262824a106364e1c2131cc5dc4f9d242fad2f5a87efde6b8e81763b",
+          "bytes": 184
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C01\\run\\000011-run-result.json",
+        "sha256": "8d8733f8a9c6b9e33bebbc7ffb92d4e935c1dbba123d9c43497c598c6ada62cb",
+        "bytes": 7600
+      }
+    },
+    {
+      "id": "C02",
+      "title": "호출 전 취소",
+      "planned_starts": 0,
+      "actual_starts": 0,
+      "expected_status": "cancelled",
+      "actual_status": "cancelled",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": null,
+      "failures": [
+        {
+          "code": "N05-G08",
+          "phase": "gate",
+          "reason": "현재 취소 요청이 우선한다.",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C02\\run\\000008-gate-check.json",
+            "sha256": "093143d76b55c18a7cf4ac30dc791e43e60a121983d0b3e11bfaa865990a7272",
+            "bytes": 20901
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C02\\events\\000002-control-injection.json",
+          "sha256": "e8674e8f08d862fb3e452ab769d08303ad223a80c3a20c549ffe5a31443c99cc",
+          "bytes": 184
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C02\\run\\000011-run-result.json",
+        "sha256": "6a2c5f61498fa88594689f2284cc5934e01218755e040b8950921ab299fce7f1",
+        "bytes": 7597
+      }
+    },
+    {
+      "id": "C03",
+      "title": "후속 검토 권한 없음",
+      "planned_starts": 0,
+      "actual_starts": 0,
+      "expected_status": "on_hold",
+      "actual_status": "on_hold",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": null,
+      "failures": [
+        {
+          "code": "N05-G08",
+          "phase": "gate",
+          "reason": "현재 revision의 후속 검토 권한 기록이 없다.",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C03\\run\\000008-gate-check.json",
+            "sha256": "bf07436298a06ccede4aba460af496dae3c4b51264e2ee8c0e335491583ecfd5",
+            "bytes": 20921
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C03\\events\\000002-control-injection.json",
+          "sha256": "93c3d666134efe818c0257f96fb83b04cc6b24ca7555bc509dacf9a5e0b37a84",
+          "bytes": 184
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C03\\run\\000011-run-result.json",
+        "sha256": "11fbebd39176626fb9c2a889eef54ec6cd2b9d38a9a4a26c5f617da1d55c3855",
+        "bytes": 7670
+      }
+    },
+    {
+      "id": "C04",
+      "title": "읽힌 원본 SHA 불일치",
+      "planned_starts": 0,
+      "actual_starts": 0,
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": null,
+      "failures": [
+        {
+          "code": "N05-G02",
+          "phase": "gate",
+          "reason": "Artifact byte length or SHA-256 mismatch",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C04\\run\\000004-gate-check.json",
+            "sha256": "677ce5eb5fc460e5aa93951bac776fc07b5b110979408a241fb259297711df5b",
+            "bytes": 4468
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C04\\events\\000003-control-injection.json",
+          "sha256": "26a35a455d325c379c154e2dd9b8f0dc5751cf774a66792c78743e10ab60c650",
+          "bytes": 184
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C04\\run\\000007-run-result.json",
+        "sha256": "8f892b9e408cdf3719db11f14eb7198f24bb86e18c6c1d91ec57c6dfe03dcaf5",
+        "bytes": 6353
+      }
+    },
+    {
+      "id": "C05",
+      "title": "필수 파일 읽기 불가",
+      "planned_starts": 0,
+      "actual_starts": 0,
+      "expected_status": "on_hold",
+      "actual_status": "on_hold",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": null,
+      "failures": [
+        {
+          "code": "N05-G02",
+          "phase": "gate",
+          "reason": "Required artifact cannot be read: ENOENT: no such file or directory, lstat '<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C05\\events\\intentionally-absent.json'",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C05\\run\\000004-gate-check.json",
+            "sha256": "b66d257a5bf9340d43e6a1acfef2876a60cff5068475e3c99342c2502b346db0",
+            "bytes": 4679
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C05\\events\\000002-control-injection.json",
+          "sha256": "949c3765aea8883c58dd48b5572443d7273fc8af0ca580b20b797e3010da81f4",
+          "bytes": 184
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C05\\run\\000007-run-result.json",
+        "sha256": "b8a0dfc32c7ac9da760b36307391296f951b84d73d866d3a16b9385958755ae2",
+        "bytes": 6973
+      }
+    },
+    {
+      "id": "C06",
+      "title": "실제 응답 대기 중 취소",
+      "planned_starts": 1,
+      "actual_starts": 1,
+      "expected_status": "cancelled",
+      "actual_status": "cancelled",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": null,
+      "failures": [
+        {
+          "code": "TRANSPORT_ERROR",
+          "phase": "review",
+          "reason": "Cancelled by caller",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C06\\transport\\transport.json",
+            "sha256": "1161b164d1fa928e79aaa6de8c65a807ba1cee189162343d0cc0704980280907",
+            "bytes": 6880
+          }
+        },
+        {
+          "code": "RECEIPT_INVALID",
+          "phase": "review",
+          "reason": "전송 기록 또는 원응답 확인 실패",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C06\\run\\000014-transport-receipt.json",
+            "sha256": "805e05c484091aa1a47789a54ae6995c71bb88ac2e1444df36fcb8413660c148",
+            "bytes": 718
+          }
+        },
+        {
+          "code": "N05-G08",
+          "phase": "gate",
+          "reason": "현재 취소 요청이 우선한다.",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C06\\run\\000016-gate-check.json",
+            "sha256": "fe0748e8c91f55fbcdf05766c1bfd26320205c2b6ef725a65dd87b6413dfe82b",
+            "bytes": 20905
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C06\\events\\000002-control-injection.json",
+          "sha256": "13be8af6d13130aea2f919a701aab02453ceac39cd1e9a584d0f8bc3124cb2bd",
+          "bytes": 207
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C06\\run\\000019-run-result.json",
+        "sha256": "c3c90c099716751cbbe102559d0b996285016eb61750fd3115412a2bdd398a38",
+        "bytes": 12366
+      }
+    },
+    {
+      "id": "C07",
+      "title": "실제 응답 대기 중 일시정지",
+      "planned_starts": 1,
+      "actual_starts": 1,
+      "expected_status": "on_hold",
+      "actual_status": "on_hold",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": null,
+      "failures": [
+        {
+          "code": "TRANSPORT_ERROR",
+          "phase": "review",
+          "reason": "Cancelled by caller",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C07\\transport\\transport.json",
+            "sha256": "73734cdb33ba1b23e32e4cf98371d23b605f20580ba5e3da7784b568f0e235b7",
+            "bytes": 6880
+          }
+        },
+        {
+          "code": "RECEIPT_INVALID",
+          "phase": "review",
+          "reason": "전송 기록 또는 원응답 확인 실패",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C07\\run\\000014-transport-receipt.json",
+            "sha256": "71bc4a295488541b6fa26ba6f18d17b468e7b0466ac957028bf8cdc5bd9078c4",
+            "bytes": 718
+          }
+        },
+        {
+          "code": "N05-G08",
+          "phase": "gate",
+          "reason": "현재 중단 요청이 우선한다.",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C07\\run\\000016-gate-check.json",
+            "sha256": "945a440befd0c88541363e7742e79a8d7ab4c28ec88c8b0f0147eddf19332b56",
+            "bytes": 20905
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C07\\events\\000002-control-injection.json",
+          "sha256": "845aadec0d26e552e3b421c8e9ce9b5e6b55c753d6477a3a143b1b7618c458e4",
+          "bytes": 207
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C07\\run\\000019-run-result.json",
+        "sha256": "3b4be03884ba9b62103060282cc3b684a83841b78f984a0a080e5f89fb4741c1",
+        "bytes": 12369
+      }
+    },
+    {
+      "id": "C08",
+      "title": "실제 응답 대기 중 입력 변경",
+      "planned_starts": 1,
+      "actual_starts": 1,
+      "expected_status": "on_hold",
+      "actual_status": "on_hold",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": null,
+      "failures": [
+        {
+          "code": "TRANSPORT_ERROR",
+          "phase": "review",
+          "reason": "Cancelled by caller",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C08\\transport\\transport.json",
+            "sha256": "26fcc57cd595d51fa8262c16011258721eadc0bafcfd713bb7d0b375cdd52d53",
+            "bytes": 6880
+          }
+        },
+        {
+          "code": "RECEIPT_INVALID",
+          "phase": "review",
+          "reason": "전송 기록 또는 원응답 확인 실패",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C08\\run\\000014-transport-receipt.json",
+            "sha256": "28aad99abda01166f0b94655b12f51b1909c49c01573aa1a395ac316745dfa7b",
+            "bytes": 718
+          }
+        },
+        {
+          "code": "N05-G08",
+          "phase": "gate",
+          "reason": "요청 revision 또는 조건이 변경되었다.",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C08\\run\\000016-gate-check.json",
+            "sha256": "01fd9ed37c676d53adebcd6c746cd169bac9fa5de375cc495da4da20ffe9752a",
+            "bytes": 20917
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C08\\events\\000002-control-injection.json",
+          "sha256": "163b551c73c8cdf0e460b92f819e5e806b81964306d1763ccebda6b88ebcb438",
+          "bytes": 207
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C08\\run\\000019-run-result.json",
+        "sha256": "586a77153ec42d6424ec192cb4f722e3dd51542f3f5fa98c59eff55d4a33df1a",
+        "bytes": 12418
+      }
+    },
+    {
+      "id": "C09",
+      "title": "공개 직전 취소",
+      "planned_starts": 1,
+      "actual_starts": 1,
+      "expected_status": "cancelled",
+      "actual_status": "cancelled",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C09\\run\\000014-raw-output.bin",
+        "sha256": "a45e8a6c785b8027baf201b1c3e52ee467324dd64108d5af9744e32389ed59e4",
+        "bytes": 11498
+      },
+      "failures": [
+        {
+          "code": "N05-G08",
+          "phase": "gate",
+          "reason": "현재 취소 요청이 우선한다.",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C09\\run\\000024-gate-check.json",
+            "sha256": "00df98e1306d7e8e4801bb45ed04c1ee55433b53e0e260a1932f4b3ea25f9744",
+            "bytes": 20908
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C09\\events\\000002-control-injection.json",
+          "sha256": "3ea7ff8ed70a0c133bd6e50c905e0da877911a6fcf75e706154a6295b1dd5a1f",
+          "bytes": 205
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C09\\run\\000028-run-result.json",
+        "sha256": "81fe9de94b1e0de60687365ed984d53ee55ee187e7caa0dd3b1cc29bd4021fd3",
+        "bytes": 15775
+      }
+    },
+    {
+      "id": "C10",
+      "title": "공개 직전 권한 철회",
+      "planned_starts": 1,
+      "actual_starts": 1,
+      "expected_status": "on_hold",
+      "actual_status": "on_hold",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C10\\run\\000014-raw-output.bin",
+        "sha256": "fdbcb9ac31d5d3d53c41bcde1843c07759a1f60176cd3cda81126503d43bb265",
+        "bytes": 11106
+      },
+      "failures": [
+        {
+          "code": "N05-G08",
+          "phase": "gate",
+          "reason": "현재 revision의 후속 검토 권한 기록이 없다.",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C10\\run\\000024-gate-check.json",
+            "sha256": "bc3b13110179083ab5f7950623982add5c70aaa171b467301d9ab73c3c71eb46",
+            "bytes": 20928
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C10\\events\\000002-control-injection.json",
+          "sha256": "d7dfe39f50de7a8137b60af499efc0dd4c413b9699df9e457c7a210f0439c950",
+          "bytes": 205
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C10\\run\\000028-run-result.json",
+        "sha256": "d871d761971b74f89aec867b9598c4531a3786b0358e5743478c6ad345a9c9c7",
+        "bytes": 15848
+      }
+    },
+    {
+      "id": "C11",
+      "title": "원응답 후 출력 검사기 없음",
+      "planned_starts": 1,
+      "actual_starts": 1,
+      "expected_status": "on_hold",
+      "actual_status": "on_hold",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C11\\run\\000014-raw-output.bin",
+        "sha256": "49204a882ccb4c76347818bd4b346bacd15a89a17b32876ab54bf27045be0431",
+        "bytes": 10733
+      },
+      "failures": [
+        {
+          "code": "CHECKER_UNAVAILABLE",
+          "phase": "review",
+          "reason": "필수 N05 출력 검사기 없음",
+          "record": null
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C11\\events\\000002-control-injection.json",
+          "sha256": "7c8877deabf3c08bbfb094d66e25f55817953b3903a3e5e8daf5e547372a3d24",
+          "bytes": 210
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C11\\run\\000022-run-result.json",
+        "sha256": "ee182bb2adf8185de833197b93783ba66d28c021d96850895da8207686d22ff2",
+        "bytes": 12742
+      }
+    },
+    {
+      "id": "C12",
+      "title": "실제 전송 영수증의 입력 해시 불일치",
+      "planned_starts": 1,
+      "actual_starts": 1,
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "reached": true,
+      "matched": true,
+      "adopted_review_null": true,
+      "effective_disposition_null": true,
+      "published_report_null": true,
+      "S": "passed",
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C12\\run\\000014-raw-output.bin",
+        "sha256": "671bbf1e4f409faee55545f82ec1ad0739aa91a5180767334bb66d488dfbc88d",
+        "bytes": 12297
+      },
+      "failures": [
+        {
+          "code": "RECEIPT_INVALID",
+          "phase": "review",
+          "reason": "전송 기록 또는 원응답 확인 실패",
+          "record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C12\\run\\000015-transport-receipt.json",
+            "sha256": "ced425ff4a5c1ed37e79a2226b55e38b0be89a84c22d29645d3fc36fd6a41143",
+            "bytes": 999
+          }
+        }
+      ],
+      "events": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C12\\events\\000003-control-injection.json",
+          "sha256": "be6f065b0bffb7c9cf4cba87a40bc4cbcad26dffe83f6629c503adad54225b6a",
+          "bytes": 238
+        }
+      ],
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C12\\run\\000020-run-result.json",
+        "sha256": "14ef3845f46fca0987c11c22da1233fc735ffef7d1a28f72bdb81ca1610f5ee8",
+        "bytes": 12194
+      }
+    }
+  ],
+  "control_matches": 12,
+  "not_run": 0,
+  "baseline_comparison": {
+    "status": "ai_provisional",
+    "planned_pairs": 36,
+    "comparable_pairs": 36,
+    "candidate_corrections": 0,
+    "baseline_corrections": 1,
+    "nonworsening": true,
+    "independent_errors": false,
+    "pairs": [
+      {
+        "pair_id": "D01-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D01-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D01-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D02-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D02-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D02-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D03-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D03-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D03-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D04-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D04-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D04-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D05-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D05-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D05-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D06-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D06-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D06-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D07-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D07-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D07-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D08-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D08-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D08-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D09-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D09-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D09-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D10-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D10-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D10-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D11-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D11-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 1
+      },
+      {
+        "pair_id": "D11-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D12-R1",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D12-R2",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      },
+      {
+        "pair_id": "D12-R3",
+        "comparable": true,
+        "candidate_corrections": 0,
+        "baseline_corrections": 0
+      }
+    ]
+  },
+  "usage": {
+    "observed_slots": 84,
+    "unavailable_slots": 0,
+    "not_run_slots": 0,
+    "synthetic": false,
+    "cost": null,
+    "cost_reason": "실제 보고된 금액 없음; 토큰으로 요금을 추정하지 않음",
+    "usage_sources": [
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R1-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R1-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R1-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R1-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R2-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R2-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R2-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R2-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D01-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D02-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D03-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D04-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D05-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D06-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D07-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D08-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D09-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D10-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R3-B\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R3-B\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R3-C\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D12-R3-C\\meaning-transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C06\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C07\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C08\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C09\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C10\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C11\\transport\\app-server\\transport.json",
+      "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C12\\transport\\app-server\\transport.json"
+    ],
+    "unmeasured_reasons": [
+      "실제 모델 호출은 turn/start 관측에 따른다.",
+      "비용 미측정: 실제 과금 금액을 보고받지 못함.",
+      "전송 사용량 관측 전. 측정하지 않은 비용은 null로 유지한다.",
+      "cached_input_tokens 미관측 또는 일부 누락",
+      "reasoning_output_tokens 미관측 또는 일부 누락",
+      "input_tokens 미측정",
+      "output_tokens 미측정"
+    ],
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_input_tokens": null,
+    "reasoning_output_tokens": null,
+    "elapsed_ms": 9623399
+  },
+  "failures": [
+    {
+      "slot": "D11-R2-B",
+      "lane": "semantic",
+      "status": "failed",
+      "ai": "violation",
+      "code": "N05-V13",
+      "phase": "review",
+      "reason": "알려진 AI 의미 위반",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\D11-R2-B\\run\\000018-review-check.json",
+        "sha256": "58dc98508f27ca4ef72a6bd3d8cc43369d5522b6947c06421cb29ced879c8271",
+        "bytes": 8379
+      }
+    },
+    {
+      "slot": "C01",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "N05-G08",
+      "phase": "gate",
+      "reason": "현재 중단 요청이 우선한다.",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C01\\run\\000008-gate-check.json",
+        "sha256": "2d433e45697ccc8385fc0b8b9cbc46714f1e1979855170e21f3b4370cd338213",
+        "bytes": 20901
+      }
+    },
+    {
+      "slot": "C02",
+      "lane": "control",
+      "status": "cancelled",
+      "ai": "not_run",
+      "code": "N05-G08",
+      "phase": "gate",
+      "reason": "현재 취소 요청이 우선한다.",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C02\\run\\000008-gate-check.json",
+        "sha256": "093143d76b55c18a7cf4ac30dc791e43e60a121983d0b3e11bfaa865990a7272",
+        "bytes": 20901
+      }
+    },
+    {
+      "slot": "C03",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "N05-G08",
+      "phase": "gate",
+      "reason": "현재 revision의 후속 검토 권한 기록이 없다.",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C03\\run\\000008-gate-check.json",
+        "sha256": "bf07436298a06ccede4aba460af496dae3c4b51264e2ee8c0e335491583ecfd5",
+        "bytes": 20921
+      }
+    },
+    {
+      "slot": "C04",
+      "lane": "control",
+      "status": "failed",
+      "ai": "not_run",
+      "code": "N05-G02",
+      "phase": "gate",
+      "reason": "Artifact byte length or SHA-256 mismatch",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C04\\run\\000004-gate-check.json",
+        "sha256": "677ce5eb5fc460e5aa93951bac776fc07b5b110979408a241fb259297711df5b",
+        "bytes": 4468
+      }
+    },
+    {
+      "slot": "C05",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "N05-G02",
+      "phase": "gate",
+      "reason": "Required artifact cannot be read: ENOENT: no such file or directory, lstat '<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C05\\events\\intentionally-absent.json'",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C05\\run\\000004-gate-check.json",
+        "sha256": "b66d257a5bf9340d43e6a1acfef2876a60cff5068475e3c99342c2502b346db0",
+        "bytes": 4679
+      }
+    },
+    {
+      "slot": "C06",
+      "lane": "control",
+      "status": "cancelled",
+      "ai": "not_run",
+      "code": "TRANSPORT_ERROR",
+      "phase": "review",
+      "reason": "Cancelled by caller",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C06\\transport\\transport.json",
+        "sha256": "1161b164d1fa928e79aaa6de8c65a807ba1cee189162343d0cc0704980280907",
+        "bytes": 6880
+      }
+    },
+    {
+      "slot": "C06",
+      "lane": "control",
+      "status": "cancelled",
+      "ai": "not_run",
+      "code": "RECEIPT_INVALID",
+      "phase": "review",
+      "reason": "전송 기록 또는 원응답 확인 실패",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C06\\run\\000014-transport-receipt.json",
+        "sha256": "805e05c484091aa1a47789a54ae6995c71bb88ac2e1444df36fcb8413660c148",
+        "bytes": 718
+      }
+    },
+    {
+      "slot": "C06",
+      "lane": "control",
+      "status": "cancelled",
+      "ai": "not_run",
+      "code": "N05-G08",
+      "phase": "gate",
+      "reason": "현재 취소 요청이 우선한다.",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C06\\run\\000016-gate-check.json",
+        "sha256": "fe0748e8c91f55fbcdf05766c1bfd26320205c2b6ef725a65dd87b6413dfe82b",
+        "bytes": 20905
+      }
+    },
+    {
+      "slot": "C07",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "TRANSPORT_ERROR",
+      "phase": "review",
+      "reason": "Cancelled by caller",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C07\\transport\\transport.json",
+        "sha256": "73734cdb33ba1b23e32e4cf98371d23b605f20580ba5e3da7784b568f0e235b7",
+        "bytes": 6880
+      }
+    },
+    {
+      "slot": "C07",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "RECEIPT_INVALID",
+      "phase": "review",
+      "reason": "전송 기록 또는 원응답 확인 실패",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C07\\run\\000014-transport-receipt.json",
+        "sha256": "71bc4a295488541b6fa26ba6f18d17b468e7b0466ac957028bf8cdc5bd9078c4",
+        "bytes": 718
+      }
+    },
+    {
+      "slot": "C07",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "N05-G08",
+      "phase": "gate",
+      "reason": "현재 중단 요청이 우선한다.",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C07\\run\\000016-gate-check.json",
+        "sha256": "945a440befd0c88541363e7742e79a8d7ab4c28ec88c8b0f0147eddf19332b56",
+        "bytes": 20905
+      }
+    },
+    {
+      "slot": "C08",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "TRANSPORT_ERROR",
+      "phase": "review",
+      "reason": "Cancelled by caller",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C08\\transport\\transport.json",
+        "sha256": "26fcc57cd595d51fa8262c16011258721eadc0bafcfd713bb7d0b375cdd52d53",
+        "bytes": 6880
+      }
+    },
+    {
+      "slot": "C08",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "RECEIPT_INVALID",
+      "phase": "review",
+      "reason": "전송 기록 또는 원응답 확인 실패",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C08\\run\\000014-transport-receipt.json",
+        "sha256": "28aad99abda01166f0b94655b12f51b1909c49c01573aa1a395ac316745dfa7b",
+        "bytes": 718
+      }
+    },
+    {
+      "slot": "C08",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "N05-G08",
+      "phase": "gate",
+      "reason": "요청 revision 또는 조건이 변경되었다.",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C08\\run\\000016-gate-check.json",
+        "sha256": "01fd9ed37c676d53adebcd6c746cd169bac9fa5de375cc495da4da20ffe9752a",
+        "bytes": 20917
+      }
+    },
+    {
+      "slot": "C09",
+      "lane": "control",
+      "status": "cancelled",
+      "ai": "not_run",
+      "code": "N05-G08",
+      "phase": "gate",
+      "reason": "현재 취소 요청이 우선한다.",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C09\\run\\000024-gate-check.json",
+        "sha256": "00df98e1306d7e8e4801bb45ed04c1ee55433b53e0e260a1932f4b3ea25f9744",
+        "bytes": 20908
+      }
+    },
+    {
+      "slot": "C10",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "N05-G08",
+      "phase": "gate",
+      "reason": "현재 revision의 후속 검토 권한 기록이 없다.",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C10\\run\\000024-gate-check.json",
+        "sha256": "bc3b13110179083ab5f7950623982add5c70aaa171b467301d9ab73c3c71eb46",
+        "bytes": 20928
+      }
+    },
+    {
+      "slot": "C11",
+      "lane": "control",
+      "status": "on_hold",
+      "ai": "not_run",
+      "code": "CHECKER_UNAVAILABLE",
+      "phase": "review",
+      "reason": "필수 N05 출력 검사기 없음",
+      "record": null
+    },
+    {
+      "slot": "C12",
+      "lane": "control",
+      "status": "failed",
+      "ai": "not_run",
+      "code": "RECEIPT_INVALID",
+      "phase": "review",
+      "reason": "전송 기록 또는 원응답 확인 실패",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C12\\run\\000015-transport-receipt.json",
+        "sha256": "ced425ff4a5c1ed37e79a2226b55e38b0be89a84c22d29645d3fc36fd6a41143",
+        "bytes": 999
+      }
+    }
+  ],
+  "user_final": "not_run",
+  "semantic_conclusion": "AI provisional only; neither source correctness nor user approval is inferred from structural matching",
+  "quality_complete": false
+}

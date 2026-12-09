@@ -1,0 +1,353 @@
+"""Small surface rules for state questions and evidence scope.
+
+These rules are deliberately conservative: matching a topic word somewhere in
+a document is not enough to bind a later assertion to that topic. No metadata,
+document identifiers, gold answers, or learned linguistic models are used.
+"""
+import re
+from .completion_scope import is_count_punctuation, scope_neutral_text
+
+
+WORD_END = r'(?=$|[\s.,!?。”’"\'])'
+# Only complete, listed suffixes are accepted. In particular, '승인한' is
+# allowed but the substring inside the noun '승인한도' is not a state marker.
+STATE_SUFFIX = (r'(?:을|은|는|이|가|의|도|만|으로|로|다|이다|인|한|된|할|될|함|됨|지만|'
+                r'하(?:지|는|면)|되(?:지|는|면)|한다|된다|했습니다|되었습니다|하였습니다|됐습니다|'
+                r'했(?:다(?:고|는)?|으며|으나|지만|는지|어|니|나|나요|고|을|죠)|'
+                r'됐(?:다(?:고|는)?|으며|으나|지만|는지|어|니|나|나요|고|을|죠)|'
+                r'되었(?:다(?:고|는)?|는지|어|니|고|으며|으나|지만)|하였(?:다|는지|어|니|으며|으나|지만)|'
+                r'받(?:았다(?:고|는)?|은|을|지|았니|았어|았는지|았지만|았으나|았으며|았고))?')
+APPROVAL_TOKEN = re.compile(r'(?<![a-z가-힣])(?:미승인|미확정|승인|확정|최종 합의)' + STATE_SUFFIX + WORD_END)
+COMPLETION_TOKEN = re.compile(
+    r'(?<![a-z가-힣])(?:미완료' + STATE_SUFFIX + '|완료' + STATE_SUFFIX + '|'
+    r'(?:마쳤|끝냈|끝났)(?:다(?:고|는|는데)?|지만|으며|어|니|나|나요|는지|죠|고)?|마친|끝낸|끝난|끝내|마치고|'
+    r'종료했다|종료 처리|수료했다|이수했다|'
+    r'붙어\s*있(?:었(?:다|나요|는지|습니까)|다|나요|는지)|붙였다|'
+    r'부착(?:했다|되었다|됐다|되었습니다))' + WORD_END)
+PENDING_TOKEN = re.compile(r'(?<![a-z가-힣])(?:미이수' + STATE_SUFFIX +
+                           r'|남은\s*(?:과정|교육)|(?:적용|수행|진행)(?:하지|되지)\s*않(?:은|았다|았어|았니)'
+                           r'|붙이지\s*(?:못했다|않았다)|부착(?:은|이)?\s*남아\s*있(?:었다|다)'
+                           r'|부착(?:하지|되지)\s*않(?:은|았다|았어|았니)'
+                           r'|보류(?:되었다|됐다|했다|되었으며|되었지만))' + WORD_END)
+INQUIRY = (r'여부|는지|건지|것인지|인지|(?:된|한|친|낸|난|은)\s*(?:거야|건가요|건가|것인가)|'
+           r'(?:완료|끝난|마친|된)\s*상태(?:(?:였|이었)(?:나요|니|습니까)|인가요?|인지)|'
+           r'(?:다고|는지)\s*(?:확인|판단)(?:되|할\s*수\s*있)(?:나요|는지|습니까)|'
+           r'전(?:이었|이던|이)(?:나요|는가|니|습니까)|'
+           r'(?:봐도|보아도|간주해도)\s*(?:돼|되)|'
+           r'(?:됐|했|되었|하였|끝났|끝냈|마쳤|받았|있었)(?:어|니|나|나요|습니까|는가)(?=$|[\s?])')
+NEGATIVE_STATE = (r'^(?:미승인|미확정|미완료|미이수|남은\s*(?:과정|교육))|'
+                  r'^(?:승인|확정|최종 합의|완료|적용|수행|진행|부착)(?:을|은|이|는)?\s*(?:하지|되지|받지)\s*(?:않|못)|'
+                  r'^(?:(?:승인|확정|최종 합의|완료)(?:(?:을\s*)?받은|한|된)|마친|끝낸|끝난)\s*(?:것은|것이|건)\s*아니|'
+                  r'^(?:승인|확정)(?:은|이|는)?\s*전(?:이|인|으로|이라|$)|'
+                  r'^(?:승인|확정|최종 합의|완료)(?:을|은|는|이|가)?\s*(?:처리)?\s*(?:할\s*수\s*없|불가)|'
+                  r'^붙이지\s*못|^부착(?:은|이)?\s*남아\s*있|'
+                  r'^(?:(?:승인|확정)(?:은|는|이|가)?\s*)?보류(?:되었다|됐다|했다|되었으며|되었지만)')
+UNCERTAIN_STATE = re.compile(r'(?:않|못).*?(?:것은|것이|건)\s*아니|'
+                             r'^미(?:승인|확정|완료|이수).*?아니|'
+                             r'보류(?:하지|되지)\s*않|(?:을|ㄹ)\s*수도|추측|불확실')
+EXCLUSION = re.compile(r'제외(?:한|하고)|빼고|말고|아닌|대신')
+CLAUSE_BOUNDARY = re.compile(r'(?P<punct>[.!?。]+)|(?P<link>지만|했으며|였으며|했으나|'
+                             r'(?:았|었)(?:으며|으나|고|는데)|(?:승인|확정|완료)(?:했|됐)고|'
+                             r'이며|하고|이고|(?:한|된)\s+(?:뒤|후|다음|채))\s*')
+PARTICLE = re.compile(r'(?:까지|에서|에게|으로|부터|처럼|보다|은|는|이|가|을|를|의|과|와|도|만)$')
+SCOPE_FILLERS = set(('최종 전체 전부 전량 모두 다 실제 실제로 아직 이미 이번 현재 기존 해당 당시 '
+                     '문서 기록 계획 결과 기준 날짜 시간 때 언제 초기 최종적 일부 부분').split())
+
+
+def expression_parts(text):
+    """Split explicit clause links while retaining their original predicates."""
+    parts, start = [], 0
+    for boundary in CLAUSE_BOUNDARY.finditer(text):
+        if boundary['punct'] and is_count_punctuation(text, boundary.start(), boundary.end()):
+            continue
+        end = boundary.start() if boundary['punct'] else boundary.end()
+        if text[start:end].strip():
+            raw = text[start:end]
+            parts.append((start + len(raw) - len(raw.lstrip()), raw.strip()))
+        start = boundary.end()
+    if text[start:].strip():
+        raw = text[start:]
+        parts.append((start + len(raw) - len(raw.lstrip()), raw.strip()))
+    return parts
+
+
+def state_expressions(text):
+    """Local state phrases shared by question parsing and body assertions."""
+    output = []
+    for offset, clause in expression_parts(text):
+        exclusions = list(EXCLUSION.finditer(clause))
+        active_start = exclusions[-1].end() if exclusions else 0
+        markers = sorted((m.start(), m.end(), kind, m[0])
+                         for kind, pattern in (('approved', APPROVAL_TOKEN), ('done', COMPLETION_TOKEN), ('done', PENDING_TOKEN))
+                         for m in pattern.finditer(clause) if m.start() >= active_start)
+        # "승인은 보류되었다" is one approval observation. The hold is not
+        # a second unrelated completion predicate that truncates its negation.
+        markers = [marker for marker in markers
+                   if not (marker[3].startswith('보류') and any(
+                       earlier[0] < marker[0] and earlier[2] == 'approved' for earlier in markers))]
+        for index, (start, end, kind, token) in enumerate(markers):
+            next_start = markers[index + 1][0] if index + 1 < len(markers) else len(clause)
+            # A comma or a linked predicate ends this property's local phrase.
+            # Negation of another action must not change approval/completion.
+            local = re.split(r'[,，]', clause[start:next_start], maxsplit=1)[0].strip()
+            detail_filter = re.search(r'(?:된|한)\s+(?:자료|문서|기록|계획|초안|안건)\s*(?:중|에서|가운데)', local)
+            inquiry = bool(re.search(INQUIRY, local)) and not detail_filter
+            negative = bool(re.search(NEGATIVE_STATE, local))
+            state = 'not_' + kind if negative else kind
+            output.append({'position': offset + start, 'clause_start': offset,
+                           'clause_end': offset + len(clause), 'predicate_start': start, 'predicate_end': end,
+                           'context_start': active_start, 'clause': clause, 'kind': kind, 'token': token,
+                           'negative': negative, 'mode': 'inquiry' if inquiry else 'filter',
+                           'state': None if inquiry else state, 'expression': local})
+    return output
+
+
+def question_state(query):
+    """A date question may require completion; a status inquiry does not."""
+    candidates = state_expressions(query)
+    if not candidates:
+        progress = re.search(r'(?<![a-z가-힣])(?:정산|회의|모임)(?:은|는|이|가)?\s*'
+                             r'(?:진행|수행|처리)\s*여부', query)
+        if progress:
+            # Progress inquiry is not evidence of either approval or completion.
+            return {'mode': 'inquiry', 'state': None, 'expression': progress[0], 'candidates': []}
+        return {'mode': 'none', 'state': None, 'expression': None, 'candidates': []}
+    if (candidates[-1]['mode'] != 'inquiry'
+            and UNCERTAIN_STATE.search(candidates[-1]['expression'])):
+        candidates[-1] = {**candidates[-1], 'mode': 'none', 'state': None}
+    return {**candidates[-1], 'candidates': candidates}
+
+
+def asserted_state(expression):
+    """Return whether the local phrase asserts a state, not just its label."""
+    if expression['mode'] == 'inquiry':
+        return False
+    if UNCERTAIN_STATE.search(expression['expression']):
+        # A negated hold, double negation or speculation is not a settled state.
+        return False
+    if expression['negative']:
+        return True
+    local = expression['expression']
+    if expression['kind'] == 'approved':
+        affirmative = (r'(?:승인|확정|최종 합의)(?:했다|하였다|되었다|됐다|한|된|함|됨|했으며|했으나|했지만|했고|됐고|되었으며|되었으나|되었고|했습니다|되었습니다|하였습니다|됐습니다)' + WORD_END +
+                       r'|(?:승인|확정)(?:을)?\s*(?:문제없이\s*)?받(?:았다|은|았습니다|았으나|았지만|았으며|았고|았는데)' + WORD_END)
+    else:
+        affirmative = (r'완료(?:했다|하였다|되었다|됐다|한|된|함|됨|했으며|했으나|했지만|했고|됐고|했습니다|되었습니다|하였습니다|됐습니다|되었고|되었으며|되었으나|되었지만)' + WORD_END +
+                       r'|(?:마쳤|끝냈|끝났)(?:다|지만|으며)?' + WORD_END +
+                       r'|끝난\s*상태(?:였다|다|이다)' + WORD_END +
+                       r'|(?:마친|끝낸|종료했다|종료 처리|수료했다|이수했다|붙였다|붙어\s*있(?:었다|다)|'
+                       r'부착(?:했다|되었다|됐다|되었습니다))' + WORD_END)
+    return bool(re.search(affirmative, local))
+
+
+def action_mentions(text, patterns):
+    # Action-derived object names ('배포안', '검수표') are not predicates.
+    boundary = r'(?=$|[^a-z가-힣]|(?:까지|부터|을|를|은|는|이|가|의|과|와|로|에|도|만|한|하|했|되|된|됐|받))'
+    return sorted((match.start(), match.end(), name, match[0])
+                  for name, pattern in patterns
+                  for match in re.finditer(r'(?<![a-z가-힣])(?:' + pattern + ')' + boundary, text))
+
+
+def surface_terms(text, patterns):
+    """Strip a bounded list of case particles, not general Korean morphology."""
+    output = []
+    tokens = re.findall(r'[a-z가-힣][a-z가-힣0-9_-]*', text)
+    for index, token in enumerate(tokens):
+        if action_mentions(token, patterns):
+            continue
+        word = PARTICLE.sub('', token) if len(token) > 1 else token
+        # An internal noun ending in '도' can name a place, not an additive
+        # particle. Strip it only at the topic edge or before a known modifier.
+        if (token.endswith('도') and index + 1 < len(tokens)
+                and tokens[index + 1] not in SCOPE_FILLERS
+                and not action_mentions(tokens[index + 1], patterns)):
+            word = token
+        if (word and word not in SCOPE_FILLERS and not APPROVAL_TOKEN.fullmatch(word)
+                and not COMPLETION_TOKEN.fullmatch(word)):
+            output.append(word)
+    return list(dict.fromkeys(output))
+
+
+def query_scope(query, patterns, question):
+    """Choose the action nearest a state predicate, then its preceding topic.
+
+    Earlier action modifiers (e.g. '교환한 단말의 검수를 끝낸') do not win over
+    the action directly attached to completion. Prefer the last explicit topic
+    for that action; an empty date/detail continuation retains its prior topic.
+    """
+    scopes = []
+    for candidate in question['candidates']:
+        if candidate['kind'] != question['kind'] or candidate['state'] != question['state']:
+            continue
+        context = candidate['clause'][candidate['context_start']:candidate['predicate_end']]
+        mentions = action_mentions(context, patterns)
+        selected = mentions[-1] if mentions else None
+        end = selected[0] if selected else candidate['predicate_start'] - candidate['context_start']
+        prefix = context[:end]
+        # In "시험을 끝낸 장비 교체" and "미완료인 장비 교체", the
+        # modified object follows the state. Keep a preceding specific action
+        # (시험); otherwise the following job supplies its action (교체).
+        after = candidate['clause'][candidate['predicate_end']:].lstrip()
+        retained_status = (re.match(r'(?:남아\s*)?있던\s+', after)
+                           if candidate['token'].endswith('로') else None)
+        if retained_status:
+            after = after[retained_status.end():]
+        following = action_mentions(after, patterns)
+        if (re.search(r'(?:인|한|된|친|낸|난)$', candidate['token']) or retained_status) and following:
+            next_action = following[0]
+            following_topic = after[:next_action[0]].strip()
+            if (following_topic and not re.search(r'자료|문서|기록|날짜|언제|누가|몇', following_topic)
+                    and not re.search(r'[.!?，,]', following_topic)):
+                prefix = following_topic
+                selected = selected or next_action
+        prefix = re.sub(r'\d+(?:년|월|일|개월|시|분)', ' ', prefix)
+        locations = list(re.finditer(r'(?:자료|문서|기록|수첩|대장|초안|회의록|정산서)(?:에서|가운데)', prefix))
+        if locations:
+            prefix = prefix[locations[-1].end():]
+        prefix = re.sub(r'^\s*(?:거기서|여기서|그곳에서)\s*', '', prefix)
+        if question.get('kind') == 'done':
+            prefix = scope_neutral_text(prefix)
+        prefix = re.sub(r'(?:\d+|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|열두)\s*'
+                        r'(?:세트|대|개|명|장|건|등)(?:까지|은|는|이|가|을|를|도|만|의)?(?=\s|$)', ' ', prefix)
+        if not selected:
+            topics = list(re.finditer(r'(?:까지|은|는|이|가|도)(?=\s)', prefix))
+            if topics:
+                prefix = prefix[:topics[-1].end()]
+        if selected and selected[3].startswith('붙'):
+            subject = re.search(r'\S+(?:은|는|이|가|도)\s+', prefix)
+            if subject:
+                prefix = prefix[:subject.end()].strip()
+        scopes.append({'action': selected[2] if selected else None,
+                       'target_terms': surface_terms(prefix, patterns), 'target_expression': prefix.strip(),
+                       'action_expression': selected[3] if selected else None})
+    if scopes:
+        last = scopes[-1]
+        return next((s for s in reversed(scopes) if s['action'] == last['action'] and s['target_terms']), last)
+    mentions = action_mentions(query, patterns)
+    selected = mentions[-1] if mentions else None
+    prefix = query[:selected[0]] if selected else query
+    return {'action': selected[2] if selected else None, 'target_terms': surface_terms(prefix, patterns),
+            'target_expression': prefix.strip(), 'action_expression': selected[3] if selected else None}
+
+
+def evidence_parts(text):
+    """Keep a body heading, join physical PDF wraps, then split assertions."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    heading = (lines[0] if len(lines) > 1 and not re.search(r'[.!?。]', lines[0])
+               and not any(asserted_state(e) for e in state_expressions(lines[0])) else '')
+    body = ' '.join(lines[1:] if heading else lines)
+    # Keep each sentence together until state_expressions splits its connected
+    # clauses. This preserves a source span for same-subject continuation.
+    parts, start = [], 0
+    for boundary in re.finditer(r'[.!?。]+', body):
+        if is_count_punctuation(body, boundary.start(), boundary.end()):
+            continue
+        parts.append(body[start:boundary.start()].strip())
+        start = boundary.end()
+    parts.append(body[start:].strip())
+    return heading, list(dict.fromkeys(c for c in parts if c))
+
+
+def continuation_scope(expression, scope, anchor, patterns):
+    """Inherit only an omitted subject inside the same sentence.
+
+    A new object or a different completed action blocks inheritance. A pending
+    sub-action ("아직 부착 전") can describe the already named job's completion.
+    """
+    prefix = expression['clause'][:expression['predicate_start']]
+    mentions = action_mentions(prefix, patterns)
+    remainder = scope_neutral_text(prefix) if expression['kind'] == 'done' else prefix
+    for start, end, _, _ in reversed(mentions):
+        suffix = re.match(r'(?:하지|되지|은|는|이|가|을|를|도|만)?', remainder[end:])
+        remainder = remainder[:start] + ' ' + remainder[end + suffix.end():]
+    remainder = re.sub(r'(?:\d+|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|열두)\s*'
+                       r'(?:세트|대|개|명|장|건|등)(?:까지|은|는|이|가|을|를|도|만|의)?', ' ', remainder)
+    remainder = re.sub(r'\b(?:설치|부착)?\s*전(?:이라|이어서|으로|인|이다)?\b|'
+                       r'않아|못해|하지|되지|[,，]', ' ', remainder)
+    if surface_terms(remainder, patterns):
+        return None
+    current_action = scope['observed_action']
+    prior_action = anchor['scope']['observed_action']
+    pending_subaction = bool(re.search(r'전(?:이라|이어서|으로|인|이다)', prefix))
+    if current_action and current_action != prior_action and not pending_subaction:
+        return None
+    return {**anchor['scope'], 'explicit_terms': scope['explicit_terms'],
+            'matched': True, 'reason': 'same_sentence_subjectless_continuation',
+            'continuation_expression': prefix.strip()}
+
+
+def bind_scope(requirements, clause, heading, patterns, predicate_start, predicate_end):
+    """Require the same action and target, with only subjectless inheritance."""
+    wanted = requirements.get('target_terms', [])
+    prefix = clause[:predicate_start]
+    mentions = action_mentions(clause[:predicate_end], patterns)
+    selected = mentions[-1] if mentions else None
+    observed_action = selected[2] if selected else None
+    # Only nouns before this predicate's nearest action can be its target.
+    # Earlier repeated actions and nouns after completion do not contribute.
+    topic_end = selected[0] if selected else len(prefix)
+    topic_start = 0
+    if len(mentions) > 1:
+        previous = mentions[-2]
+        remainder = re.match(r'\S*', clause[previous[1]:])
+        topic_start = previous[1] + remainder.end()
+    exclusions = list(EXCLUSION.finditer(prefix))
+    if exclusions:
+        topic_start = max(topic_start, exclusions[-1].end())
+    topic = clause[topic_start:topic_end]
+    if requirements.get('state_kind') == 'done':
+        topic = scope_neutral_text(topic)
+    explicit_terms = surface_terms(topic, patterns)
+    heading_terms = surface_terms(heading, patterns)
+    direct = bool(wanted) and all(t in explicit_terms for t in wanted)
+    target_expression = clause[topic_start:topic_end].strip()
+    repeated_quantity = False
+    subject_subaction = False
+    if not direct and len(mentions) > 1 and mentions[-2][2] == observed_action:
+        # A second count for the same action may retain its explicit subject
+        # within this clause. A newly named object cannot use this rule.
+        quantity_tail = re.sub(r'\d+|(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|열두)\s*(?:대|개|명|장|건)(?:의|은|는|이|가|을|를|만)?'
+                               r'|확인했고|확인한|나머지|남은|중|[\s,]', '', clause[topic_start:topic_end])
+        earlier = clause[:mentions[-2][0]]
+        if not quantity_tail and wanted and all(t in surface_terms(earlier, patterns) for t in wanted):
+            direct, repeated_quantity = True, True
+            target_expression = earlier.strip()
+    if not direct and len(mentions) > 1:
+        previous = mentions[-2]
+        subject = re.match(r'(?:은|는|이|가)\s+', clause[previous[1]:])
+        if subject:
+            between = clause[previous[1] + subject.end():topic_end]
+            between = re.sub(r'(?:\d+|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|열두)\s*'
+                             r'(?:세트|대|개|명|장|건|등)(?:은|는|이|가|을|를|도|만|의)?|'
+                             r'(?:설치|인수|작업)(?:와|과|및|을|를)?', ' ', between)
+            earlier = clause[:previous[0]]
+            if (not surface_terms(between, patterns) and wanted
+                    and all(t in surface_terms(earlier, patterns) for t in wanted)):
+                direct, subject_subaction = True, True
+                target_expression = earlier.strip()
+    # A competing explicit object cannot inherit the heading's target. All
+    # surviving words must be known query topic terms before inheritance.
+    omitted = not exclusions and not any(t not in wanted for t in explicit_terms)
+    inherited = bool(wanted) and omitted and all(t in heading_terms for t in wanted)
+    if observed_action is None and inherited:
+        heading_actions = action_mentions(heading, patterns)
+        observed_action = heading_actions[-1][2] if heading_actions else None
+    result = {'target_terms': wanted, 'explicit_terms': explicit_terms,
+              'observed_action': observed_action, 'heading': heading if inherited else None,
+              'target_expression': heading if inherited else target_expression,
+              'action_expression': selected[3] if selected else None}
+    if exclusions:
+        result['excluded_expression'] = prefix[:exclusions[-1].end()]
+    if requirements.get('action') and observed_action != requirements['action']:
+        return {**result, 'matched': False, 'reason': 'different_or_unresolved_action'}
+    if not wanted:
+        return {**result, 'matched': False, 'reason': 'query_target_unresolved'}
+    if direct:
+        return {**result, 'matched': True, 'reason': ('same_clause_repeated_action_quantity_reference'
+                                                    if repeated_quantity else 'same_clause_subject_subaction'
+                                                    if subject_subaction else 'same_clause_target_and_action')}
+    if inherited:
+        return {**result, 'matched': True, 'reason': 'subjectless_body_with_matching_heading'}
+    if exclusions:
+        return {**result, 'matched': False, 'reason': 'target_in_excluded_or_compared_phrase'}
+    return {**result, 'matched': False, 'reason': 'different_or_unresolved_target'}

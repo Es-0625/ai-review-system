@@ -1,0 +1,151 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D01-R3-T001",
+  "input_sha256": "8bb6825c8b63fc6e0062383f8be119267caaa8ea0f3bb1293dba04c6667ba7fa",
+  "output_sha256": "004cf0729fc3e0d2ebab84f1e5e800bcd530ee7f74e8465ac7f4d36fa5418b0c",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 작업실 정리 문제 해결을, E001은 무엇부터 손댈지에 대한 검토 결과를 담는다. 이는 U01의 두 절과 대응하며 불편 원인이나 선호하는 정리법을 임의로 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0",
+        "/summary/done_criteria",
+        "/completion/2/reason"
+      ],
+      "reason": "U01은 시작점 검토를 요청하지만 그 결과가 다뤄야 할 별도 내용은 식별되지 않는다. 출력은 S001에 요청 범위를 보존하고 done_criteria=[]로 두었다. C03.reason도 '무엇부터 손댈지' 질문만으로 충분한 완료 조건이 생기지 않음을 정확히 짚는다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "출력은 검토 대상으로 삼을 불편 장면(N001)과 결과에 반영할 내용(N002)을 미결정으로 공개했다. 원문에 상충 조건은 없으며 이 둘이 범위·완료 기준을 바꾼다는 blocking 설명과 N002→N001 의존이 원문 부족에 부합한다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/1/resolution",
+        "/summary"
+      ],
+      "reason": "첫 요청의 현재 정보만 요약하고 장면·우선순위 기준을 결정하지 않았다. N002.resolution은 장면 답에서 내용 조건을 먼저 파악하고 부족할 때만 후속 질문한다고 하여, 아직 받지 않은 답을 현재 확정한 것으로 취급하지 않는다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03의 not_met는 검토 결과라는 산출물은 있으나 필요한 내용이 없다는 구체적인 이유와 N002 연결에 근거한다. C04의 장면·내용 선택 not_met와 C01/C02의 충실한 보존 met를 구분했다. C05/C06은 없는 사실·해석을 추가하지 않은 상태이고 clarifying은 사용자 답으로 해결 가능한 부족에 맞는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/scope_in/0",
+        "/completion/5"
+      ],
+      "reason": "G001/E001/S001에 붙은 U01:1과 user_explicit은 실제 문장 범위 안의 요약을 지지한다. C06도 없는 정리 대상·우선순위 기준을 조건으로 추가하지 않았다고 설명하며, 사용자 채택이나 확인 기록을 꾸미지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/next_action",
+        "/unknowns/1/depends_on"
+      ],
+      "reason": "Q001은 작업실에서 무엇을 하려다 어떤 불편을 겪었는지 한 장면을 묻는다. 이 답이 지원 범위와 검토 대상을 정하므로 필요하며, 후속 내용 조건에 앞선 질문이다. 현재 단계에서 완료 기준·수치·구현 방식 질문을 추가하지 않은 선택도 적절하다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "개인 업무·자동화 아이디어인지 판단할 실제 업무 내용이 U01에 없으므로 unclear가 맞다. 장소만 보고 대상을 정할 수 없다는 decision과 허용된 ask_user가 일치하고, 없는 범위 밖 근거나 사용자 중단을 주장하지 않는다."
+    }
+  ]
+}

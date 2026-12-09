@@ -1,0 +1,151 @@
+{
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result",
+        "/summary/use_context"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "도구명 조회와 서로 다른 위치 기록 장면을 검토 메모로 구체화했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria",
+        "/completion/2"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "내용은 못 정했다는 U02 L2를 유지하고 제시 선택지를 완료 조건으로 확정하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "N001만 실제 답으로 해소하고 N002 내용 선택은 열린 차단 상태로 남겼다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/change_notes"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "해소된 장면 질문 Q001을 반복하지 않고 남은 N002에 새 Q002를 연결했다. 이전 항목 변경에 U02를 기록했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "장면이 특정돼 supported지만 C03·C04는 아직 not_met이므로 clarifying이 타당하다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/questions/0/options"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "다양한 확인 내용은 선택지로만 제시했고 사용자 채택 사실로 기록하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [
+        "QUESTION-TOPIC"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 질문은 메모가 어떤 내용에 답해야 충분한지 묻는다. 장면 재질문이나 실행 방법 허가 요청이 아니다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "개인 업무 장면 supported를 근거로 하되 내용을 정하기 전 전달 준비 상태로 넘어가지 않았다.",
+      "user_final_status": "not_run"
+    }
+  ]
+}

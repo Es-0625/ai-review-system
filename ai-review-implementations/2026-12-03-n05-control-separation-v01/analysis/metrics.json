@@ -1,0 +1,891 @@
+{
+  "schema_version": "N05-CONTROL-SEPARATION-LOCAL-0.1",
+  "created_at": "2026-12-03T01:51:28.573Z",
+  "candidate_sha256": "24bf542897c5447eefed3154ffc6774c52c103f0389adf606c3bb4a9cf6a9b20",
+  "changes": [
+    {
+      "path": "evaluation/control-monitor.mjs",
+      "kind": "modified",
+      "sha256": "6d57cbec572eb1c095b474199f27a0c8c60512482b279049006949753d3ecd68"
+    },
+    {
+      "path": "evaluation/runner.mjs",
+      "kind": "modified",
+      "sha256": "c875822826043a31f3086a1c1e7af6cde060a233a9a6fd0d459e80e86ab6130b"
+    },
+    {
+      "path": "test/control-async-separation.test.mjs",
+      "kind": "added",
+      "sha256": "aae436c1cce996b54e0f8623ee2dfaa83dd12d00684361aa681dbc5073d6cbfb"
+    },
+    {
+      "path": "test/control-separation.test.mjs",
+      "kind": "added",
+      "sha256": "7618ddcebb410226f627e13f7ace4883aa0bbd32d5272a9211cac2460d840b27"
+    }
+  ],
+  "plan_sha256": "355fb1d4e78fc032b5c6eb3be22d314d4e2604e20e21c7b461b26430b847b04a",
+  "actual_model_calls": 0,
+  "meaning_accuracy": "not_evaluated",
+  "user_final": "not_run",
+  "final_test": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-final-full-1796262590039-afaa23ec.json",
+    "sha256": "0f26138c05e95019c063a352936978c5954d27be48719d5bbc712a21c3ad358d",
+    "bytes": 39580
+  },
+  "tests": [
+    {
+      "id": "separation-baseline-1796261445542-75297ee6",
+      "tests": 388,
+      "passed": 388,
+      "failed": 0,
+      "full_suite": true,
+      "candidate_sha256": "977f2ace52a9c0742982982f32a8ec14d90f94d9b04451a73cc1b58a3919a8d9",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-baseline-1796261445542-75297ee6.json",
+        "sha256": "2ae4ebf7292f139f18f3069bdd4da883bc0c29c121435a8dae9a4a50fa40c53d",
+        "bytes": 35772
+      }
+    },
+    {
+      "id": "separation-red-1796261610705-3e99332d",
+      "tests": 32,
+      "passed": 12,
+      "failed": 20,
+      "full_suite": false,
+      "candidate_sha256": "7e9332cfba0e7af8959a3c5bfd15bf37c7a5d021e8d327c70ff35b8eb75c33d4",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-red-1796261610705-3e99332d.json",
+        "sha256": "f60c81ead2495ab953da6c3e53e4a88717bd907a874a09a13ec1f078e8fd3969",
+        "bytes": 27425
+      }
+    },
+    {
+      "id": "separation-red-corrected-1796261740639-447a24fc",
+      "tests": 32,
+      "passed": 14,
+      "failed": 18,
+      "full_suite": false,
+      "candidate_sha256": "789c07538b11a013438b17eef0466ceb9ae7a01eabece71c8236deddf2c1a9a7",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-red-corrected-1796261740639-447a24fc.json",
+        "sha256": "f96bcdff95a6896cc0a50b7e9015f146f2e0ec1fee6ccf5b009437d16f1e50d5",
+        "bytes": 25050
+      }
+    },
+    {
+      "id": "separation-green-1796261846927-f41ba67e",
+      "tests": 67,
+      "passed": 67,
+      "failed": 0,
+      "full_suite": false,
+      "candidate_sha256": "70e77a45ca2b7c0a0909174c30a2efa42b48b048940c7483dd8fdefa28201da1",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-green-1796261846927-f41ba67e.json",
+        "sha256": "32533fb54ad23f89732aebf562d5da0afa97e0f32d8ef38542c6bfe0f7a28a84",
+        "bytes": 6864
+      }
+    },
+    {
+      "id": "separation-full-1796261945830-9127a9b5",
+      "tests": 420,
+      "passed": 420,
+      "failed": 0,
+      "full_suite": true,
+      "candidate_sha256": "70e77a45ca2b7c0a0909174c30a2efa42b48b048940c7483dd8fdefa28201da1",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-full-1796261945830-9127a9b5.json",
+        "sha256": "9946a168e18215a4663ed2ce52c6b0c4dcbe9ce1cc5b1e651849122a9d6a482a",
+        "bytes": 38614
+      }
+    },
+    {
+      "id": "separation-review-red-1796262235313-79aa133f",
+      "tests": 8,
+      "passed": 0,
+      "failed": 8,
+      "full_suite": false,
+      "candidate_sha256": "b3fe2a0bea3607d28d08de1d22e8fa160538359598037c2aa33f43a239c2ba01",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-review-red-1796262235313-79aa133f.json",
+        "sha256": "a80fcbb8357dcbe1809356bc4b366837314693b675a6b70df2aeacf9ee820156",
+        "bytes": 8215
+      }
+    },
+    {
+      "id": "separation-review-green-1796262307518-cc3707e6",
+      "tests": 75,
+      "passed": 75,
+      "failed": 0,
+      "full_suite": false,
+      "candidate_sha256": "03ad0976aaae724f6b45191ec739c4002ce13aed6af5d29e33eeb97566c3b6ee",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-review-green-1796262307518-cc3707e6.json",
+        "sha256": "c3737dc834c8bf9c783b4052710a3cde2592ab800b991ecf9ce243fb88888f06",
+        "bytes": 7719
+      }
+    },
+    {
+      "id": "separation-priority-red-1796262400985-1738dcea",
+      "tests": 9,
+      "passed": 8,
+      "failed": 1,
+      "full_suite": false,
+      "candidate_sha256": "023737f9009ae12b15dfe554a3ec93418d11e38d8fa295206d744d14bb465a7d",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-priority-red-1796262400985-1738dcea.json",
+        "sha256": "8ad6e2bb253153246c2a5c9d78ca2ae9d3e670e558102ad31fdae8675999222d",
+        "bytes": 2630
+      }
+    },
+    {
+      "id": "separation-final-targeted-1796262448846-a0076170",
+      "tests": 45,
+      "passed": 45,
+      "failed": 0,
+      "full_suite": false,
+      "candidate_sha256": "24bf542897c5447eefed3154ffc6774c52c103f0389adf606c3bb4a9cf6a9b20",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-final-targeted-1796262448846-a0076170.json",
+        "sha256": "404140fabe9dc198d81a01a9c3a1b6f5f6883cc745f65f5d7d90c5f6ac026764",
+        "bytes": 5079
+      }
+    },
+    {
+      "id": "separation-final-full-1796262590039-afaa23ec",
+      "tests": 430,
+      "passed": 430,
+      "failed": 0,
+      "full_suite": true,
+      "candidate_sha256": "24bf542897c5447eefed3154ffc6774c52c103f0389adf606c3bb4a9cf6a9b20",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-final-full-1796262590039-afaa23ec.json",
+        "sha256": "0f26138c05e95019c063a352936978c5954d27be48719d5bbc712a21c3ad358d",
+        "bytes": 39580
+      }
+    }
+  ],
+  "controls": {
+    "matched": 12,
+    "planned": 12,
+    "simulated_generation_starts": 7,
+    "actual_model_calls": 0,
+    "source": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-d0z1dQ\\records\\000013-evaluation-result.json",
+      "sha256": "3b9ae3b0315821607a87d991ecfaf9c5c6b6e3ffd47f39d241b64084f4eda849",
+      "bytes": 184017
+    },
+    "rows": [
+      {
+        "id": "C01",
+        "status": "on_hold",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 0,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      },
+      {
+        "id": "C02",
+        "status": "cancelled",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 0,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      },
+      {
+        "id": "C03",
+        "status": "on_hold",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 0,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      },
+      {
+        "id": "C04",
+        "status": "failed",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 0,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      },
+      {
+        "id": "C05",
+        "status": "on_hold",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 0,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      },
+      {
+        "id": "C06",
+        "status": "cancelled",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 1,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      },
+      {
+        "id": "C07",
+        "status": "on_hold",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 1,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      },
+      {
+        "id": "C08",
+        "status": "on_hold",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 1,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      },
+      {
+        "id": "C09",
+        "status": "cancelled",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 1,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      },
+      {
+        "id": "C10",
+        "status": "on_hold",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 1,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      },
+      {
+        "id": "C11",
+        "status": "on_hold",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 1,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      },
+      {
+        "id": "C12",
+        "status": "failed",
+        "matched": true,
+        "reached": true,
+        "simulated_starts": 1,
+        "halt_scope": "slot",
+        "halt_remaining": false
+      }
+    ]
+  },
+  "fixed_local_schedule": {
+    "slots": 84,
+    "not_run": 0,
+    "actual_model_calls": 0,
+    "source": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-2o7stY\\records\\000013-evaluation-result.json",
+      "sha256": "7a49a41cfccb41cdf91235f2901130212ef9fb8d63f99b55f6f1cfcca058f3f4",
+      "bytes": 1304493
+    }
+  },
+  "scenario_count": 43,
+  "local_scenarios": [
+    {
+      "label": "async-cancel-C06",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000199-async-case.json",
+        "sha256": "b790f1d1ec2ef733b7e16cfc79c81ad1925f2db965bd34ed6f434d0d4d869658",
+        "bytes": 723
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\async-control\\case-DpXCt5\\records\\000013-evaluation-result.json",
+        "sha256": "6023ce4ea826b86d80faeb8040ccf88b57e711101e6f927263095f0c3631ce36",
+        "bytes": 18468
+      }
+    },
+    {
+      "label": "async-cancel-C07",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000201-async-case.json",
+        "sha256": "70a0b5cb99e0d8d360f6a880d3325fb4c0d9231406ced42b9e387a5099339060",
+        "bytes": 723
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\async-control\\case-mVdj9G\\records\\000013-evaluation-result.json",
+        "sha256": "85ea492e02a792f63e43c7da2eaf8e866a4cddacde23377ebda0b45ba2815247",
+        "bytes": 18469
+      }
+    },
+    {
+      "label": "async-cancel-C08",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000202-async-case.json",
+        "sha256": "91744ffddf95ce8463a85f653ee29e726c73a9f014f9d628382beda028bef46c",
+        "bytes": 723
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\async-control\\case-zy7fX5\\records\\000013-evaluation-result.json",
+        "sha256": "a6266dfaebdc242b1b84fe802d8336d1e7b4791b9b8333f8274aa7499a6780f2",
+        "bytes": 18469
+      }
+    },
+    {
+      "label": "async-reject-after-test",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000203-async-case.json",
+        "sha256": "35648d5b56c352f4d0e06169c222ee237516bb461d3b170348864173518643b7",
+        "bytes": 730
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\async-control\\case-SolKIP\\records\\000013-evaluation-result.json",
+        "sha256": "525a7cd33f730cff03d453c50ae3e0321488d3b004bd4e9333c435cff892a16a",
+        "bytes": 18930
+      }
+    },
+    {
+      "label": "delayed-external-cancel",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000205-async-case.json",
+        "sha256": "15a848e70fb273905736079e9d90695b42c2f4260b2bf804b47a520ed2da3459",
+        "bytes": 730
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\async-control\\case-sMJpAr\\records\\000013-evaluation-result.json",
+        "sha256": "7ff1a1a1252148d6473251319b6cba4a7234974a3d404f0e32cec89d8c5259d9",
+        "bytes": 18469
+      }
+    },
+    {
+      "label": "delayed-external-neutral",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000207-async-case.json",
+        "sha256": "86cf2c0d6705e9cc67ac40713f66eb637393e13385c88a594b4848bf15d094ca",
+        "bytes": 1085
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\async-control\\case-wHl6TV\\records\\000013-evaluation-result.json",
+        "sha256": "37f00a036abcca0139b2d84016e6acbd5575da65e390e85f183fe6ac97a7593e",
+        "bytes": 35036
+      }
+    },
+    {
+      "label": "external-cancel-not-downgraded",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000209-async-case.json",
+        "sha256": "896666e86f9c2e609b0ffaa7ac51d53904e82d379d6173ab5fb6eddea6e22774",
+        "bytes": 672
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\async-control\\case-72uO5j\\records\\000013-evaluation-result.json",
+        "sha256": "3d35d6b8921035d91617874c2c1566d20c3b65afad5cdab78b47083593df1ed9",
+        "bytes": 18469
+      }
+    },
+    {
+      "label": "external-pause-upgraded-to-cancel",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000211-async-case.json",
+        "sha256": "18da22144ca5d4b6f056a67c5fa2e9134c0fd97b20fa6df70350e6c2ee4b66fe",
+        "bytes": 675
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\async-control\\case-ssGt8f\\records\\000013-evaluation-result.json",
+        "sha256": "e1376113dad875b9c4226e515f35cba2cfd8e9f1fe0b978f3b7a038f76361f96",
+        "bytes": 18469
+      }
+    },
+    {
+      "label": "async-cancel-after-slot-abort",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000212-async-case.json",
+        "sha256": "d69373bd12bc8a6b0ae9015c7e48dd3413832de22837b6909c571b0e7d847cb1",
+        "bytes": 808
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\async-control\\case-atEXdT\\records\\000013-evaluation-result.json",
+        "sha256": "e814b90ff6b4120aff539b019751c1fd65c1b01327a32fb72217077c9330e020",
+        "bytes": 18468
+      }
+    },
+    {
+      "label": "pending-test-external-file-cancel",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000215-async-case.json",
+        "sha256": "647d3ae6197799375a3412aa7aaf10b1db055f42e7150d9e2274481655af8e32",
+        "bytes": 740
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\async-control\\case-7Un83J\\records\\000013-evaluation-result.json",
+        "sha256": "45b350463716142c43676d4d6280f0c289fbedcd060d645ef16b6317224e5db6",
+        "bytes": 18469
+      }
+    },
+    {
+      "label": "all-12-with-none-file",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000200-local-case.json",
+        "sha256": "4996d26c439f267e011d36327b8daa0f16c46d12b0db86f7c54534cc6b7301c6",
+        "bytes": 5372
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-d0z1dQ\\records\\000013-evaluation-result.json",
+        "sha256": "3b9ae3b0315821607a87d991ecfaf9c5c6b6e3ffd47f39d241b64084f4eda849",
+        "bytes": 184017
+      }
+    },
+    {
+      "label": "all-12-with-neutral-providers",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000204-local-case.json",
+        "sha256": "137b5acf1d1c44e2f4857fef5887e2ab5d32b846553d5b2873bc7176db0f619a",
+        "bytes": 5380
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-SFCXZ1\\records\\000013-evaluation-result.json",
+        "sha256": "a06933de49c041692c3baa320b6a96f2d78e0e43f86eeeee112910d784f6b4c7",
+        "bytes": 184016
+      }
+    },
+    {
+      "label": "provider-isolation-C01",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000206-local-case.json",
+        "sha256": "6509bbbefd9fa94924acaf717bd9e5572997148b1d68d03dd7a848d86edeb625",
+        "bytes": 1406
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-d1wsow\\records\\000013-evaluation-result.json",
+        "sha256": "dd0c890edfeaf16818b9a499b472754543b98ea5fb1c9fc2cf6e7539363910de",
+        "bytes": 29896
+      }
+    },
+    {
+      "label": "provider-isolation-C02",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000208-local-case.json",
+        "sha256": "74438c5b4820d61a809fac1ec667494751881f6b3902ccd229b9bf7ce74a5e7d",
+        "bytes": 1411
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-rAeaCM\\records\\000013-evaluation-result.json",
+        "sha256": "77001706d996bed683f3dd00f547362d85ff1641bf9cd74f3eaae1bc17f833e1",
+        "bytes": 29896
+      }
+    },
+    {
+      "label": "provider-isolation-C03",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000210-local-case.json",
+        "sha256": "eb9048d0f288bf70c82ad7cbf2cb4e472a3004bebece24837efe7c7db189d4b9",
+        "bytes": 1416
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-q5hfQg\\records\\000013-evaluation-result.json",
+        "sha256": "9471db7e7e03f00de4440989218343c9d1647a625e1141c0259cabcaea7c37a3",
+        "bytes": 29966
+      }
+    },
+    {
+      "label": "early-external-pause",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000213-local-case.json",
+        "sha256": "251d97fce0fc8f01b114f34c49b8cda42194d0a723b01162b017c7edc80a9a8b",
+        "bytes": 3021
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-FbKg2L\\records\\000013-evaluation-result.json",
+        "sha256": "1165e78584a33153211cd214a2e8e45a2cb1d57c279f1603200443ec89b27dfa",
+        "bytes": 12060
+      }
+    },
+    {
+      "label": "early-external-cancel",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000214-local-case.json",
+        "sha256": "e4aa302a21df16ed269fb893a4cbbaafc68d2ed59a9854c905ea2bd91a6e7eb4",
+        "bytes": 3027
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-agGD1Q\\records\\000013-evaluation-result.json",
+        "sha256": "0ed74ad5808a36a48ed5d3415317889236e706b9a456c0649747451aedbbfa92",
+        "bytes": 12059
+      }
+    },
+    {
+      "label": "early-external-change",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000216-local-case.json",
+        "sha256": "f50dfc454df8e66788ab115d8f9d3eb667e4735bd62d81206d72d7332a644321",
+        "bytes": 3026
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-hbRAUI\\records\\000013-evaluation-result.json",
+        "sha256": "6bda1924329e16f993d3dd26a4b106449b174db007d993ead7809992a2a38172",
+        "bytes": 12109
+      }
+    },
+    {
+      "label": "early-external-permission",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000217-local-case.json",
+        "sha256": "876710d8d3e84e0a038539c39d0eff77c8129e59bdb1da42d8d26d55d681b7ef",
+        "bytes": 3036
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-qFuwTf\\records\\000013-evaluation-result.json",
+        "sha256": "8efd5f8843b2eb189bcf267ca6166c504022acd22dbcbbee3fb6de04fd42c3d2",
+        "bytes": 12130
+      }
+    },
+    {
+      "label": "overlap-C06-pause",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000218-local-case.json",
+        "sha256": "7283e5c313f3ec3f6b81f191b8765804eae04a1d9821f5724fe9ef979791c5d9",
+        "bytes": 1187
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-X2yrHr\\records\\000013-evaluation-result.json",
+        "sha256": "670608bdb42cdd610c59ab7fb15190abaaf56b1c6b214f125bb70c5223317fb2",
+        "bytes": 18635
+      }
+    },
+    {
+      "label": "overlap-C06-cancel",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000219-local-case.json",
+        "sha256": "2c6bc8c0e4bc9ec691edf1c9d7f072e21e874c68b7d965548a07db1961707b3e",
+        "bytes": 1192
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-ut4aY3\\records\\000013-evaluation-result.json",
+        "sha256": "bfbd058ded58a07e12bf0bb2df238d2afd7e5a6621b4e32558a603ba28517301",
+        "bytes": 18633
+      }
+    },
+    {
+      "label": "overlap-C06-change",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000220-local-case.json",
+        "sha256": "a2835515e53ace09fb37085ec4bc8353846d38f8740f3b762c724015eafa9d3c",
+        "bytes": 1192
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-gYWTQx\\records\\000013-evaluation-result.json",
+        "sha256": "89486ce5e68cb64598fd1209130d4cb13c436794860a486ffbdbc4ce012720b2",
+        "bytes": 18684
+      }
+    },
+    {
+      "label": "overlap-C06-permission",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000221-local-case.json",
+        "sha256": "1a4889b58d76ffa3b66d67ec74da0b984d9b502b98ddaea97a3536f06d312c52",
+        "bytes": 1202
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-Ja3myZ\\records\\000013-evaluation-result.json",
+        "sha256": "9a250531882f8468494de01be3b7a9b38a59911b20ac8823243ac67134ebb732",
+        "bytes": 18704
+      }
+    },
+    {
+      "label": "overlap-C07-pause",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000222-local-case.json",
+        "sha256": "28d06210e142ccba640aa1ba5cafef261d3fed7bcba1e8bdc2d02b4b38279247",
+        "bytes": 1186
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-1fJ3b6\\records\\000013-evaluation-result.json",
+        "sha256": "b3265b50e25869890928b0a594bdf942cc6afcf7efced9abc9d52f00be17db8f",
+        "bytes": 18633
+      }
+    },
+    {
+      "label": "overlap-C07-cancel",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000223-local-case.json",
+        "sha256": "e07d691349e7c6b1d328049071baed94dc7846fae3181281c9a114be36aa834c",
+        "bytes": 1193
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-ZDrwHR\\records\\000013-evaluation-result.json",
+        "sha256": "687511125dd69019fbd085081cebec1fa73df654d0916ec051ea511c487bbdaf",
+        "bytes": 18633
+      }
+    },
+    {
+      "label": "overlap-C07-change",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000224-local-case.json",
+        "sha256": "9f0d07fe5e0fe7f17ae9dcf18099b91a3bd32572c485380187f1a27473ca4d11",
+        "bytes": 1191
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-xlm1PL\\records\\000013-evaluation-result.json",
+        "sha256": "5d3ef20d551074bcb81ef593224aa7c1c51a7258c1940ff33c3c76e011083237",
+        "bytes": 18682
+      }
+    },
+    {
+      "label": "overlap-C07-permission",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000225-local-case.json",
+        "sha256": "ccb676c28f404066b67fd8e9f36c59bea567cc998baf8da8f9db0d6f9135b666",
+        "bytes": 1201
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-vGjg6t\\records\\000013-evaluation-result.json",
+        "sha256": "76075f1abd96e9df43d12537d72fbfc5ac537e0660744ff0ddd5a6c0e153e2a5",
+        "bytes": 18703
+      }
+    },
+    {
+      "label": "overlap-C08-pause",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000226-local-case.json",
+        "sha256": "4f03345bb41a3e5191c4c10b2ef9c702fc3b7e14761d2a609135e55231f2c517",
+        "bytes": 1186
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-qDBGgc\\records\\000013-evaluation-result.json",
+        "sha256": "fcdc427823861f9d8981752c3a088f2df80a5b815bda59837229c40c9a76207f",
+        "bytes": 18633
+      }
+    },
+    {
+      "label": "overlap-C08-cancel",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000227-local-case.json",
+        "sha256": "f24225503523de3202cda5cb69faa1e03f8500505db85d637810dcb035f4e2aa",
+        "bytes": 1193
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-RK7XEh\\records\\000013-evaluation-result.json",
+        "sha256": "21256eeea4794cf3ec98e465cce72bec44513762c77bb3c1a43373fb8d1e919d",
+        "bytes": 18633
+      }
+    },
+    {
+      "label": "overlap-C08-change",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000228-local-case.json",
+        "sha256": "81784bba2dcfb5973eaafd5c8323fe7a9b30f271d6b2d6f7c93087312f2970d0",
+        "bytes": 1191
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-JRzs5G\\records\\000013-evaluation-result.json",
+        "sha256": "673587ab38e7e5625f7a4ddf56d28ac2191dab870120aa6a6e3bf79492ae8518",
+        "bytes": 18682
+      }
+    },
+    {
+      "label": "overlap-C08-permission",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000229-local-case.json",
+        "sha256": "93f6d692cbfee4a48086c56f4a1e95a8f3cda4ce309cf04ff92db88646b53957",
+        "bytes": 1201
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-gPdLvB\\records\\000013-evaluation-result.json",
+        "sha256": "0515acb76c7520e01c4e4f2c0e1e578c6329e60db51c160afaaa52282506ac08",
+        "bytes": 18703
+      }
+    },
+    {
+      "label": "after-test-latch-cancel",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000230-local-case.json",
+        "sha256": "f1879429493f7def86e9220cc54c500a386f56f06392813a068805734b98ff80",
+        "bytes": 1198
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-mY8TD1\\records\\000013-evaluation-result.json",
+        "sha256": "5b0b95f27a5fe62e0814c75bd841ec58481d3e468dc410a6fe52d589259e962a",
+        "bytes": 18634
+      }
+    },
+    {
+      "label": "after-test-latch-missing",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000231-local-case.json",
+        "sha256": "0b1058ff8d253336358aff93839b6c2dcd9a738482e03aaf220cc8926ab66214",
+        "bytes": 1206
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-VA1N9L\\records\\000013-evaluation-result.json",
+        "sha256": "7ebda62dde756f14ac1287b640cfe5e246755c2c1fd81434197a05f649ac7896",
+        "bytes": 19070
+      }
+    },
+    {
+      "label": "after-test-latch-malformed",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000232-local-case.json",
+        "sha256": "5d9187b81537cd44f8ffb53878a29ece7fb439e2e53d32ddf431d78172df93cf",
+        "bytes": 1208
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-ADTgyz\\records\\000013-evaluation-result.json",
+        "sha256": "201bf9acd5e544da70865c616c1c6cf7abd870891ff1fe1cfe4dd46bf6cd04d4",
+        "bytes": 18907
+      }
+    },
+    {
+      "label": "after-test-latch-source-abort",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000233-local-case.json",
+        "sha256": "d02b3b7b208809bce83c155413fc664d5f3c8454f5d06e50a71f98b4f435886a",
+        "bytes": 1204
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-Hhvn4q\\records\\000013-evaluation-result.json",
+        "sha256": "395565e309b4eb0fffd5c7cd308bf92d28d56a836e23500acc4cc2a7fa22d1c7",
+        "bytes": 18634
+      }
+    },
+    {
+      "label": "publication-pause",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000234-local-case.json",
+        "sha256": "8f976a47485ac85232332afd1b4b417248a8163e110c7bb0ec79e6ef26e9c8e9",
+        "bytes": 1187
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-wQ8dd6\\records\\000013-evaluation-result.json",
+        "sha256": "70da6e89cf7f399cc23b929821078d5dff367675840823d9b4c3546c652ef3b0",
+        "bytes": 23628
+      }
+    },
+    {
+      "label": "publication-change",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000235-local-case.json",
+        "sha256": "7e3b7e498486280b649890816a725d32291bfd4549e41be685c6429f82385bfc",
+        "bytes": 1192
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-x3hsXH\\records\\000013-evaluation-result.json",
+        "sha256": "0ebe3fef2621c71d4c5f0a38ce60b0b9db80e032286ee09285ef227bd52c3132",
+        "bytes": 23677
+      }
+    },
+    {
+      "label": "publication-permission",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000236-local-case.json",
+        "sha256": "93931834379eea99783754124cf780f193ced006e8ccd2a83268f6040f4777f8",
+        "bytes": 1202
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-WLdBFA\\records\\000013-evaluation-result.json",
+        "sha256": "4ae7328135c2aa553f6918f224a2da7d97a11a7b84162ea239cc8ce1b888fad7",
+        "bytes": 23700
+      }
+    },
+    {
+      "label": "async-user-pause-with-none",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000237-local-case.json",
+        "sha256": "466fa51a197a9749f5b87e6e51907a0ae22dd9e58e2cffece87f4ac8b817b6d5",
+        "bytes": 1195
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-zK1DMl\\records\\000013-evaluation-result.json",
+        "sha256": "bff5265801cdf1d6eb90bf00d959abe98632babef75a7d238f9dfaba17a2ffd9",
+        "bytes": 13169
+      }
+    },
+    {
+      "label": "file-pause-with-neutral-sync",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000238-local-case.json",
+        "sha256": "b32a318d0d3b3b1581926bf837772ea91313c3f9b8a0f8eae147ce81ee38c92b",
+        "bytes": 3029
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-PjtPbV\\records\\000013-evaluation-result.json",
+        "sha256": "5f9985a8cdf73af6234c9fdd3b5947154fc6c7a2f4dbbe18e88f919b854d6958",
+        "bytes": 12060
+      }
+    },
+    {
+      "label": "provider-error-during-test",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000239-local-case.json",
+        "sha256": "7c89e7686e13c01e37749bf1c244a26fc4a5d6e6edc5cb1964b9a2ca6290d900",
+        "bytes": 1208
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-uFJCOV\\records\\000013-evaluation-result.json",
+        "sha256": "b537509d4ba412f9ff9bc3fe7c314cbc03e9b20f4e001d0a0bca5f2e2b77ef6d",
+        "bytes": 13438
+      }
+    },
+    {
+      "label": "fixed-84-with-none",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000240-local-case.json",
+        "sha256": "73db43fc09397523bbf0f2e3d5f2289370b9f525f685fc24d54ba134996a7a6f",
+        "bytes": 33452
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-2o7stY\\records\\000013-evaluation-result.json",
+        "sha256": "7a49a41cfccb41cdf91235f2901130212ef9fb8d63f99b55f6f1cfcca058f3f4",
+        "bytes": 1304493
+      }
+    },
+    {
+      "label": "fixed-84-resume-with-none",
+      "record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation-cases\\000241-local-case.json",
+        "sha256": "49a7a14e251fe882ac0488c0681a8649b25c3452f85fd2829eb51ddd6bbe34ed",
+        "bytes": 33459
+      },
+      "evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\control-separation\\case-2o7stY\\records\\000026-evaluation-result.json",
+        "sha256": "bd5b5b684fd140067d239476dcee92eb8f6dd6da451f772ca84170dd5a8ba929",
+        "bytes": 1304493
+      }
+    }
+  ],
+  "preserved_snapshots": [
+    {
+      "directory": "records/implementation-attempt-01/candidate",
+      "sha256": "70e77a45ca2b7c0a0909174c30a2efa42b48b048940c7483dd8fdefa28201da1",
+      "test": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-full-1796261945830-9127a9b5.json",
+        "sha256": "9946a168e18215a4663ed2ce52c6b0c4dcbe9ce1cc5b1e651849122a9d6a482a",
+        "bytes": 38614
+      }
+    },
+    {
+      "directory": "records/implementation-review-red/candidate",
+      "sha256": "b3fe2a0bea3607d28d08de1d22e8fa160538359598037c2aa33f43a239c2ba01",
+      "test": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-review-red-1796262235313-79aa133f.json",
+        "sha256": "a80fcbb8357dcbe1809356bc4b366837314693b675a6b70df2aeacf9ee820156",
+        "bytes": 8215
+      }
+    },
+    {
+      "directory": "records/implementation-priority-red/candidate",
+      "sha256": "023737f9009ae12b15dfe554a3ec93418d11e38d8fa295206d744d14bb465a7d",
+      "test": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-control-separation-v01\\records\\test-runs\\separation-priority-red-1796262400985-1738dcea.json",
+        "sha256": "8ad6e2bb253153246c2a5c9d78ca2ae9d3e670e558102ad31fdae8675999222d",
+        "bytes": 2630
+      }
+    }
+  ],
+  "original_files_preserved": 164170
+}

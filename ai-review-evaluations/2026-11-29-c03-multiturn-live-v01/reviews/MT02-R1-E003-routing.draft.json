@@ -1,0 +1,70 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT02-R1-E002-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "발송된 Q002는 충분한 메모 내용을 직접 적어도 된다고 묻는다. A2의 첫 조치·이유·조건·미확인과 확인 방법이 이에 직접 답한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "A1이 실제 도착하고 N001이 해소됐으며 revision 2의 Q002만 sent·미응답이다. 선행 A1을 요구하는 A2 U03을 원문 그대로 연결한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "A2의 검토만·구현 설치 변경 금지·로컬 읽기 조건을 유지하며 실행 권한으로 확대하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A2",
+    "question_ids": [
+      "Q002"
+    ],
+    "reason": "충분한 메모 내용에 대한 자유 서술 답이며 A1 도착과 Q002의 실제 전달·미응답 상태를 확인했다."
+  }
+}

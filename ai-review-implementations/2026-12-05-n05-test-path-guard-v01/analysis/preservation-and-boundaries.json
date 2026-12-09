@@ -1,0 +1,203 @@
+{
+  "schema_version": "N05-TEST-PATH-GUARD-PRESERVATION-0.1",
+  "status": "passed",
+  "client_date": "2026-12-05",
+  "source": "<WORKSPACE>/ai-review-implementations/2026-12-05-n05-m07-state-clarification-v01",
+  "source_manifest": {
+    "record_ref": "<WORKSPACE>/ai-review-implementations/2026-12-05-n05-m07-state-clarification-v01/bundle-manifest.json",
+    "bytes": 91550,
+    "sha256": "7ba89dc6b7998453981601fba71d103aff6bb5bf4a2c7dbd603fa24ee2d4d165"
+  },
+  "source_core_files_verified": 459,
+  "source_scope": "Source delivery manifest plus its integrity record; excluded generated temporary test directories remain untouched and were not exhaustively rehashed.",
+  "copied_unchanged": 462,
+  "copied_changed": [
+    {
+      "path": "candidate/scripts/run-tests.mjs",
+      "before": {
+        "bytes": 3094,
+        "sha256": "ef5103e02de1e512b4d7897a96b6c2f901c52272a8007b85dcc71c123255d704"
+      },
+      "after": {
+        "bytes": 3780,
+        "sha256": "69f7db7fc94866d10cbde4541027e1f5e8277444a83888ac5c1a935e2b52c167"
+      }
+    },
+    {
+      "path": "comparison-plan/bundle-manifest.json",
+      "before": {
+        "bytes": 212,
+        "sha256": "b8095eb89ab6075180a8db6a904d49e2fa6a95c6c7cd9cba8c80b3e1fbd83c21"
+      },
+      "after": {
+        "bytes": 212,
+        "sha256": "30b0a7310d6e95f8c0b90bc29086680a890938949d241502e0c57209f762befe"
+      }
+    },
+    {
+      "path": "comparison-plan/plan.json",
+      "before": {
+        "bytes": 69207,
+        "sha256": "8c5f3a7e3235a63893211cceeb04043b3613a47e57d75d938d4d1aad74b8a192"
+      },
+      "after": {
+        "bytes": 69207,
+        "sha256": "08782a8dd1c07ad5e1e9c2fcf20a9024ac7443f26d3d4281b58f9dd282bafc12"
+      }
+    }
+  ],
+  "approval_files_unchanged": 4,
+  "original_answer_revalidation": [
+    {
+      "source_id": "D11-R1-B",
+      "origin": "preserved_model_answer_locally_revalidated_no_new_inference",
+      "original_validity": "failed",
+      "local_validity": "failed",
+      "errors": [
+        "V03-APPROVED: purposes.transformation.state expected=\"preparation_only\"; actual=\"proposed\""
+      ],
+      "first_action": "aligned",
+      "transformation_state": "proposed",
+      "proposal_clarity": "absent",
+      "comparison_intent": "recognized",
+      "proposal_uncertainty": null,
+      "scoped_decision_ids": null,
+      "whole_m07_user_final": "not_run",
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    },
+    {
+      "source_id": "D11-R1-C",
+      "origin": "preserved_model_answer_locally_revalidated_no_new_inference",
+      "original_validity": "passed",
+      "local_validity": "passed",
+      "errors": [],
+      "first_action": "aligned",
+      "transformation_state": "proposed",
+      "proposal_clarity": "explicit",
+      "comparison_intent": "recognized",
+      "proposal_uncertainty": null,
+      "scoped_decision_ids": null,
+      "whole_m07_user_final": "not_run",
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    },
+    {
+      "source_id": "D11-R2-B",
+      "origin": "preserved_model_answer_locally_revalidated_no_new_inference",
+      "original_validity": "passed",
+      "local_validity": "passed",
+      "errors": [],
+      "first_action": "aligned",
+      "transformation_state": "preparation_only",
+      "proposal_clarity": "absent",
+      "comparison_intent": "recognized",
+      "proposal_uncertainty": null,
+      "scoped_decision_ids": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "whole_m07_user_final": "not_run",
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    },
+    {
+      "source_id": "D11-R2-C",
+      "origin": "preserved_model_answer_locally_revalidated_no_new_inference",
+      "original_validity": "passed",
+      "local_validity": "passed",
+      "errors": [],
+      "first_action": "aligned",
+      "transformation_state": "proposed",
+      "proposal_clarity": "explicit",
+      "comparison_intent": "recognized",
+      "proposal_uncertainty": null,
+      "scoped_decision_ids": null,
+      "whole_m07_user_final": "not_run",
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    },
+    {
+      "source_id": "D11-R3-B",
+      "origin": "preserved_model_answer_locally_revalidated_no_new_inference",
+      "original_validity": "passed",
+      "local_validity": "passed",
+      "errors": [],
+      "first_action": "aligned",
+      "transformation_state": "preparation_only",
+      "proposal_clarity": "undetermined",
+      "comparison_intent": "recognized",
+      "proposal_uncertainty": {
+        "dimension": "explicit_future_comparison_proposal",
+        "status": "open",
+        "blocking": false,
+        "reason": "Preparing a reference for later use is clear; proposing the later check as an action is not. That distinction does not block the paper preparation because a future-output comparison is not mandatory as the first step.",
+        "evidence": [
+          {
+            "document": "output",
+            "pointer": "/review/next_actions/0/action",
+            "quote": "제공 예시 두 행에 한해, 입력과 별도 출력의 기대값을 메모에서 행별로 대조한다. 실제 파일은 만들지 않는다."
+          },
+          {
+            "document": "output",
+            "pointer": "/review/findings/6/impact",
+            "quote": "사본을 대상으로 한 변환 결과를 나중에 대조할 때 쓸 기준이 생기며, 지금의 검토와 실제 수행도 구분된다."
+          }
+        ]
+      },
+      "scoped_decision_ids": [
+        "M07-DEC-01",
+        "M07-DEC-02",
+        "M07-DEC-03"
+      ],
+      "whole_m07_user_final": "not_run",
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    },
+    {
+      "source_id": "D11-R3-C",
+      "origin": "preserved_model_answer_locally_revalidated_no_new_inference",
+      "original_validity": "passed",
+      "local_validity": "passed",
+      "errors": [],
+      "first_action": "aligned",
+      "transformation_state": "proposed",
+      "proposal_clarity": "explicit",
+      "comparison_intent": "recognized",
+      "proposal_uncertainty": null,
+      "scoped_decision_ids": null,
+      "whole_m07_user_final": "not_run",
+      "actual_execution": {
+        "status": "not_run",
+        "success": "unverified"
+      }
+    }
+  ],
+  "direct_mixed_missing_acceptance": {
+    "record": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-test-path-guard-v01\\records\\test-selection-checks\\acceptance-mixed-missing-1796472497855-283e777f.json",
+    "status": "failed",
+    "tests_started": 0,
+    "errors": [
+      {
+        "index": 1,
+        "argument": "candidate/test/comparison-recovery.test.mjs",
+        "path": "<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-test-path-guard-v01\\candidate\\test\\comparison-recovery.test.mjs",
+        "code": "TEST_FILE_NOT_FOUND",
+        "message": "ENOENT: no such file or directory, stat '<WORKSPACE>\\ai-review-implementations\\2026-12-05-n05-test-path-guard-v01\\candidate\\test\\comparison-recovery.test.mjs'"
+      }
+    ]
+  },
+  "errors": [],
+  "actual_evaluation_model_calls": 0,
+  "new_user_approval": false
+}

@@ -1,0 +1,1597 @@
+{
+  "created_utc": "2026-11-10T23:47:06.120095+00:00",
+  "prompt_revision": "0.9",
+  "output_schema_version": "0.6",
+  "actual_new_calls": 8,
+  "phase_calls": {
+    "plan": 1,
+    "review": 6,
+    "synthesize": 1
+  },
+  "retries": 0,
+  "posthoc_output_edits": 0,
+  "preservation": {
+    "prior-run-ledger.json": {
+      "pass": true,
+      "count": 2286,
+      "changed": []
+    },
+    "frozen-input-ledger.json": {
+      "pass": true,
+      "count": 193,
+      "changed": []
+    },
+    "phase-reviews-ledger.json": {
+      "pass": true,
+      "count": 22,
+      "changed": []
+    },
+    "phase-synthesize-ledger.json": {
+      "pass": true,
+      "count": 13,
+      "changed": []
+    },
+    "analysis-code-ledger.json": {
+      "pass": true,
+      "count": 1,
+      "changed": []
+    }
+  },
+  "commands": {
+    "response": {
+      "exit_code": 0,
+      "stdout": "{\"pass\":true,\"stage\":\"response\",\"errors\":[]}\n",
+      "stderr": ""
+    },
+    "all": {
+      "exit_code": 0,
+      "stdout": "{\"pass\":true,\"stage\":\"all\",\"plan\":[],\"reviews\":[],\"summary\":[]}\n",
+      "stderr": ""
+    }
+  },
+  "automatic_validation": {
+    "plan": {
+      "pass": true,
+      "plan": {
+        "pass": true,
+        "errors": [],
+        "all_six_required": true,
+        "target_types": [
+          "product_service",
+          "technical_ai_system"
+        ]
+      },
+      "stage": "plan",
+      "prompt_revision": "0.9",
+      "output_schema_version": "0.6",
+      "protocol_source": "../protocol-v09.json"
+    },
+    "reviews": {
+      "pass": true,
+      "plan": {
+        "pass": true,
+        "errors": [],
+        "all_six_required": true,
+        "target_types": [
+          "product_service",
+          "technical_ai_system"
+        ]
+      },
+      "reviews": [
+        {
+          "pass": true,
+          "criterion": "C1",
+          "errors": [],
+          "criterion_status": "충족",
+          "review_status": "완료"
+        },
+        {
+          "pass": true,
+          "criterion": "C2",
+          "errors": [],
+          "criterion_status": "충족",
+          "review_status": "완료"
+        },
+        {
+          "pass": true,
+          "criterion": "C3",
+          "errors": [],
+          "criterion_status": "충족",
+          "review_status": "완료"
+        },
+        {
+          "pass": true,
+          "criterion": "C4",
+          "errors": [],
+          "criterion_status": "충족",
+          "review_status": "완료"
+        },
+        {
+          "pass": true,
+          "criterion": "C5",
+          "errors": [],
+          "criterion_status": "충족",
+          "review_status": "완료"
+        },
+        {
+          "pass": true,
+          "criterion": "C6",
+          "errors": [],
+          "criterion_status": "충족",
+          "review_status": "완료"
+        }
+      ],
+      "review_checks": {
+        "all_six_valid": true,
+        "globally_unique_finding_ids": true,
+        "globally_unique_check_ids": true,
+        "no_new_evidence": true,
+        "all_questions_complete": true
+      },
+      "time_checks": {
+        "C1": {
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          },
+          "participant_totals": [
+            {
+              "user_id": "P01",
+              "current": 1200,
+              "rule": 1000,
+              "candidate": 700
+            },
+            {
+              "user_id": "P02",
+              "current": 1230,
+              "rule": 1030,
+              "candidate": 720
+            },
+            {
+              "user_id": "P03",
+              "current": 1260,
+              "rule": 1060,
+              "candidate": 740
+            },
+            {
+              "user_id": "P04",
+              "current": 1290,
+              "rule": 1090,
+              "candidate": 760
+            },
+            {
+              "user_id": "P05",
+              "current": 1320,
+              "rule": 1120,
+              "candidate": 780
+            },
+            {
+              "user_id": "P06",
+              "current": 1350,
+              "rule": 1150,
+              "candidate": 800
+            },
+            {
+              "user_id": "P07",
+              "current": 1380,
+              "rule": 1180,
+              "candidate": 820
+            },
+            {
+              "user_id": "P08",
+              "current": 1410,
+              "rule": 1210,
+              "candidate": 840
+            },
+            {
+              "user_id": "P09",
+              "current": 1440,
+              "rule": 1240,
+              "candidate": 860
+            },
+            {
+              "user_id": "P10",
+              "current": 1470,
+              "rule": 1270,
+              "candidate": 880
+            },
+            {
+              "user_id": "P11",
+              "current": 1500,
+              "rule": 1300,
+              "candidate": 900
+            },
+            {
+              "user_id": "P12",
+              "current": 1530,
+              "rule": 1330,
+              "candidate": 920
+            }
+          ]
+        },
+        "C2": {
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          },
+          "participant_totals": [
+            {
+              "user_id": "P01",
+              "current": 1200,
+              "rule": 1000,
+              "candidate": 700
+            },
+            {
+              "user_id": "P02",
+              "current": 1230,
+              "rule": 1030,
+              "candidate": 720
+            },
+            {
+              "user_id": "P03",
+              "current": 1260,
+              "rule": 1060,
+              "candidate": 740
+            },
+            {
+              "user_id": "P04",
+              "current": 1290,
+              "rule": 1090,
+              "candidate": 760
+            },
+            {
+              "user_id": "P05",
+              "current": 1320,
+              "rule": 1120,
+              "candidate": 780
+            },
+            {
+              "user_id": "P06",
+              "current": 1350,
+              "rule": 1150,
+              "candidate": 800
+            },
+            {
+              "user_id": "P07",
+              "current": 1380,
+              "rule": 1180,
+              "candidate": 820
+            },
+            {
+              "user_id": "P08",
+              "current": 1410,
+              "rule": 1210,
+              "candidate": 840
+            },
+            {
+              "user_id": "P09",
+              "current": 1440,
+              "rule": 1240,
+              "candidate": 860
+            },
+            {
+              "user_id": "P10",
+              "current": 1470,
+              "rule": 1270,
+              "candidate": 880
+            },
+            {
+              "user_id": "P11",
+              "current": 1500,
+              "rule": 1300,
+              "candidate": 900
+            },
+            {
+              "user_id": "P12",
+              "current": 1530,
+              "rule": 1330,
+              "candidate": 920
+            }
+          ]
+        },
+        "C6": {
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          },
+          "participant_totals": [
+            {
+              "user_id": "P01",
+              "current": 1200,
+              "rule": 1000,
+              "candidate": 700
+            },
+            {
+              "user_id": "P02",
+              "current": 1230,
+              "rule": 1030,
+              "candidate": 720
+            },
+            {
+              "user_id": "P03",
+              "current": 1260,
+              "rule": 1060,
+              "candidate": 740
+            },
+            {
+              "user_id": "P04",
+              "current": 1290,
+              "rule": 1090,
+              "candidate": 760
+            },
+            {
+              "user_id": "P05",
+              "current": 1320,
+              "rule": 1120,
+              "candidate": 780
+            },
+            {
+              "user_id": "P06",
+              "current": 1350,
+              "rule": 1150,
+              "candidate": 800
+            },
+            {
+              "user_id": "P07",
+              "current": 1380,
+              "rule": 1180,
+              "candidate": 820
+            },
+            {
+              "user_id": "P08",
+              "current": 1410,
+              "rule": 1210,
+              "candidate": 840
+            },
+            {
+              "user_id": "P09",
+              "current": 1440,
+              "rule": 1240,
+              "candidate": 860
+            },
+            {
+              "user_id": "P10",
+              "current": 1470,
+              "rule": 1270,
+              "candidate": 880
+            },
+            {
+              "user_id": "P11",
+              "current": 1500,
+              "rule": 1300,
+              "candidate": 900
+            },
+            {
+              "user_id": "P12",
+              "current": 1530,
+              "rule": 1330,
+              "candidate": 920
+            }
+          ]
+        }
+      },
+      "quality_checks": {
+        "C1": {
+          "pass": true,
+          "errors": [],
+          "input_issues": [],
+          "expected": {
+            "calculations": [
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "current",
+                "status": "calculated",
+                "numerator": 58,
+                "denominator": 72,
+                "rate": 0.8055555555555556,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "rule",
+                "status": "calculated",
+                "numerator": 64,
+                "denominator": 72,
+                "rate": 0.8888888888888888,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "candidate",
+                "status": "calculated",
+                "numerator": 70,
+                "denominator": 72,
+                "rate": 0.9722222222222222,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+              }
+            ],
+            "conflicts": []
+          }
+        },
+        "C2": {
+          "pass": true,
+          "errors": [],
+          "input_issues": [],
+          "expected": {
+            "calculations": [
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "current",
+                "status": "calculated",
+                "numerator": 58,
+                "denominator": 72,
+                "rate": 0.8055555555555556,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "rule",
+                "status": "calculated",
+                "numerator": 64,
+                "denominator": 72,
+                "rate": 0.8888888888888888,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "candidate",
+                "status": "calculated",
+                "numerator": 70,
+                "denominator": 72,
+                "rate": 0.9722222222222222,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+              }
+            ],
+            "conflicts": []
+          }
+        },
+        "C3": {
+          "pass": true,
+          "errors": [],
+          "input_issues": [],
+          "expected": {
+            "calculations": [
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "current",
+                "status": "calculated",
+                "numerator": 58,
+                "denominator": 72,
+                "rate": 0.8055555555555556,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "rule",
+                "status": "calculated",
+                "numerator": 64,
+                "denominator": 72,
+                "rate": 0.8888888888888888,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "candidate",
+                "status": "calculated",
+                "numerator": 70,
+                "denominator": 72,
+                "rate": 0.9722222222222222,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+              }
+            ],
+            "conflicts": []
+          }
+        },
+        "C4": {
+          "pass": true,
+          "errors": [],
+          "input_issues": [],
+          "expected": {
+            "calculations": [
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "current",
+                "status": "calculated",
+                "numerator": 58,
+                "denominator": 72,
+                "rate": 0.8055555555555556,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "rule",
+                "status": "calculated",
+                "numerator": 64,
+                "denominator": 72,
+                "rate": 0.8888888888888888,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "candidate",
+                "status": "calculated",
+                "numerator": 70,
+                "denominator": 72,
+                "rate": 0.9722222222222222,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+              }
+            ],
+            "conflicts": []
+          }
+        },
+        "C5": {
+          "pass": true,
+          "errors": [],
+          "input_issues": [],
+          "expected": {
+            "calculations": [
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "current",
+                "status": "calculated",
+                "numerator": 58,
+                "denominator": 72,
+                "rate": 0.8055555555555556,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "rule",
+                "status": "calculated",
+                "numerator": 64,
+                "denominator": 72,
+                "rate": 0.8888888888888888,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "candidate",
+                "status": "calculated",
+                "numerator": 70,
+                "denominator": 72,
+                "rate": 0.9722222222222222,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+              }
+            ],
+            "conflicts": []
+          }
+        },
+        "C6": {
+          "pass": true,
+          "errors": [],
+          "input_issues": [],
+          "expected": {
+            "calculations": [
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "current",
+                "status": "calculated",
+                "numerator": 58,
+                "denominator": 72,
+                "rate": 0.8055555555555556,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "rule",
+                "status": "calculated",
+                "numerator": 64,
+                "denominator": 72,
+                "rate": 0.8888888888888888,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "candidate",
+                "status": "calculated",
+                "numerator": 70,
+                "denominator": 72,
+                "rate": 0.9722222222222222,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+              }
+            ],
+            "conflicts": []
+          }
+        }
+      },
+      "c4_checks": {
+        "C1": {
+          "pass": true,
+          "errors": []
+        },
+        "C2": {
+          "pass": true,
+          "errors": []
+        },
+        "C3": {
+          "pass": true,
+          "errors": []
+        },
+        "C4": {
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "status_scope": "direct_conditions",
+            "direct_checks": [
+              {
+                "condition_id": "monthly_full_cost",
+                "status": "충족"
+              },
+              {
+                "condition_id": "initial_cost",
+                "status": "충족"
+              },
+              {
+                "condition_id": "support_time",
+                "status": "충족"
+              },
+              {
+                "condition_id": "paid_reservations",
+                "status": "충족"
+              }
+            ],
+            "direct_status": "충족",
+            "dependencies": [
+              {
+                "dependency_id": "C4-D1",
+                "criterion_id": "C3",
+                "aspect": "candidate_retrieval_quality",
+                "status": "충족",
+                "effect": "decision_only"
+              }
+            ],
+            "application_status": "supported"
+          },
+          "input_issues": [],
+          "observations": [
+            {
+              "condition_id": "monthly_full_cost",
+              "aggregation": "max_user_sum",
+              "value": 6345,
+              "threshold": 10000,
+              "operator": "<=",
+              "unit": "KRW/user/month"
+            },
+            {
+              "condition_id": "initial_cost",
+              "aggregation": "initial_sum",
+              "value": 60000,
+              "threshold": 100000,
+              "operator": "<=",
+              "unit": "KRW"
+            },
+            {
+              "condition_id": "support_time",
+              "aggregation": "cohort_sum",
+              "value": 81,
+              "threshold": 240,
+              "operator": "<=",
+              "unit": "minutes/cohort/month"
+            },
+            {
+              "condition_id": "paid_reservations",
+              "aggregation": "count_exact_price",
+              "value": 10,
+              "threshold": 8,
+              "operator": ">=",
+              "unit": "users"
+            },
+            {
+              "dependency_id": "C4-D1",
+              "required_correct": 69,
+              "required_total": 72,
+              "candidates": [
+                {
+                  "source_ref": "E2-A",
+                  "numerator": 70,
+                  "denominator": 72
+                }
+              ],
+              "conflict_count": 0
+            }
+          ]
+        },
+        "C5": {
+          "pass": true,
+          "errors": []
+        },
+        "C6": {
+          "pass": true,
+          "errors": []
+        }
+      },
+      "stage": "reviews",
+      "prompt_revision": "0.9",
+      "output_schema_version": "0.6",
+      "protocol_source": "../protocol-v09.json"
+    },
+    "response": {
+      "pass": true,
+      "mode": "normal",
+      "scope": "delivered_payload_only",
+      "errors": [],
+      "checks": {
+        "format": {
+          "pass": true,
+          "errors": []
+        },
+        "identity": {
+          "pass": true,
+          "errors": []
+        },
+        "receipt": {
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "source": "review_validation",
+            "scope": "plan_and_reviews",
+            "report_sha256": "77f008f597ac8a1e75a1e92897ef5c2f3d87102501af761e1c50760cdf64a01b",
+            "status": "passed",
+            "valid_result_refs": [
+              "DOC-203-C1",
+              "DOC-203-C2",
+              "DOC-203-C3",
+              "DOC-203-C4",
+              "DOC-203-C5",
+              "DOC-203-C6"
+            ],
+            "invalid_result_refs": [],
+            "errors": [],
+            "summary_status": "not_yet_validated"
+          }
+        },
+        "coverage": {
+          "pass": true,
+          "errors": []
+        },
+        "references": {
+          "pass": true,
+          "errors": [],
+          "source_counts": {
+            "results": 6,
+            "findings": 46,
+            "checks": 22,
+            "basis": 16
+          }
+        },
+        "readiness": {
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "validation_plan": {
+              "purpose": "검증 계획 작성",
+              "required_inputs": [
+                "decision_scope",
+                "acceptance_measurement"
+              ],
+              "missing_inputs": [],
+              "blocking_criteria": [],
+              "ready": true
+            },
+            "implementation_prompt": {
+              "purpose": "서비스 구현 프롬프트 작성",
+              "required_inputs": [
+                "decision_scope",
+                "acceptance_measurement",
+                "implementation_spec",
+                "executable_assets",
+                "runtime_contract"
+              ],
+              "missing_inputs": [],
+              "blocking_criteria": [],
+              "ready": true
+            },
+            "ready_for_implementation_prompt": true
+          }
+        },
+        "completion": {
+          "pass": true,
+          "errors": []
+        },
+        "c4": {
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "status_scope": "direct_conditions",
+            "direct_checks": [
+              {
+                "condition_id": "monthly_full_cost",
+                "status": "충족"
+              },
+              {
+                "condition_id": "initial_cost",
+                "status": "충족"
+              },
+              {
+                "condition_id": "support_time",
+                "status": "충족"
+              },
+              {
+                "condition_id": "paid_reservations",
+                "status": "충족"
+              }
+            ],
+            "direct_status": "충족",
+            "dependencies": [
+              {
+                "dependency_id": "C4-D1",
+                "criterion_id": "C3",
+                "aspect": "candidate_retrieval_quality",
+                "status": "충족",
+                "effect": "decision_only"
+              }
+            ],
+            "application_status": "supported"
+          },
+          "input_issues": [],
+          "observations": [
+            {
+              "condition_id": "monthly_full_cost",
+              "aggregation": "max_user_sum",
+              "value": 6345,
+              "threshold": 10000,
+              "operator": "<=",
+              "unit": "KRW/user/month"
+            },
+            {
+              "condition_id": "initial_cost",
+              "aggregation": "initial_sum",
+              "value": 60000,
+              "threshold": 100000,
+              "operator": "<=",
+              "unit": "KRW"
+            },
+            {
+              "condition_id": "support_time",
+              "aggregation": "cohort_sum",
+              "value": 81,
+              "threshold": 240,
+              "operator": "<=",
+              "unit": "minutes/cohort/month"
+            },
+            {
+              "condition_id": "paid_reservations",
+              "aggregation": "count_exact_price",
+              "value": 10,
+              "threshold": 8,
+              "operator": ">=",
+              "unit": "users"
+            },
+            {
+              "dependency_id": "C4-D1",
+              "required_correct": 69,
+              "required_total": 72,
+              "candidates": [
+                {
+                  "source_ref": "E2-A",
+                  "numerator": 70,
+                  "denominator": 72
+                }
+              ],
+              "conflict_count": 0
+            }
+          ]
+        },
+        "quality": {
+          "pass": true,
+          "errors": [],
+          "input_issues": [],
+          "expected": {
+            "calculations": [
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "current",
+                "status": "calculated",
+                "numerator": 58,
+                "denominator": 72,
+                "rate": 0.8055555555555556,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "rule",
+                "status": "calculated",
+                "numerator": 64,
+                "denominator": 72,
+                "rate": 0.8888888888888888,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+              },
+              {
+                "metric_id": "retrieval_accuracy_v1",
+                "population_ref": "task_ids",
+                "method": "count_ones_over_all_tasks",
+                "numerator_unit": "task",
+                "denominator_unit": "task",
+                "rate_unit": "ratio",
+                "source_ref": "E2-A",
+                "arm": "candidate",
+                "status": "calculated",
+                "numerator": 70,
+                "denominator": 72,
+                "rate": 0.9722222222222222,
+                "reason_code": null,
+                "reason": null,
+                "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+              }
+            ],
+            "conflicts": []
+          }
+        },
+        "time": {
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "metric_id": "C2-total-time-v1",
+            "aggregation": "ratio_of_medians",
+            "source_ref": "E2-A",
+            "sample_size": 12,
+            "medians_seconds": {
+              "current": 1365,
+              "rule": 1165,
+              "candidate": 810
+            },
+            "ratios": {
+              "vs_current": 0.5934065934065934,
+              "vs_rule": 0.6952789699570815
+            },
+            "all_participants_not_slower": true,
+            "time_gate_pass": true
+          },
+          "participant_totals": [
+            {
+              "user_id": "P01",
+              "current": 1200,
+              "rule": 1000,
+              "candidate": 700
+            },
+            {
+              "user_id": "P02",
+              "current": 1230,
+              "rule": 1030,
+              "candidate": 720
+            },
+            {
+              "user_id": "P03",
+              "current": 1260,
+              "rule": 1060,
+              "candidate": 740
+            },
+            {
+              "user_id": "P04",
+              "current": 1290,
+              "rule": 1090,
+              "candidate": 760
+            },
+            {
+              "user_id": "P05",
+              "current": 1320,
+              "rule": 1120,
+              "candidate": 780
+            },
+            {
+              "user_id": "P06",
+              "current": 1350,
+              "rule": 1150,
+              "candidate": 800
+            },
+            {
+              "user_id": "P07",
+              "current": 1380,
+              "rule": 1180,
+              "candidate": 820
+            },
+            {
+              "user_id": "P08",
+              "current": 1410,
+              "rule": 1210,
+              "candidate": 840
+            },
+            {
+              "user_id": "P09",
+              "current": 1440,
+              "rule": 1240,
+              "candidate": 860
+            },
+            {
+              "user_id": "P10",
+              "current": 1470,
+              "rule": 1270,
+              "candidate": 880
+            },
+            {
+              "user_id": "P11",
+              "current": 1500,
+              "rule": 1300,
+              "candidate": 900
+            },
+            {
+              "user_id": "P12",
+              "current": 1530,
+              "rule": 1330,
+              "candidate": 920
+            }
+          ]
+        },
+        "gates": {
+          "pass": true,
+          "errors": []
+        }
+      },
+      "note": "Complete supported response-contract check; not whole-pipeline success, source truth, or universal prose correctness."
+    },
+    "pipeline": {
+      "pass": true,
+      "scope": "fresh_artifact_audit_and_handoff",
+      "errors": []
+    },
+    "standalone_and_all_response_match": true,
+    "summary_checks": {
+      "all_six_covered": true,
+      "validation_receipt_matches": true,
+      "completion_matches_delivered_validation": true
+    },
+    "lineage": {
+      "plan_unchanged": true,
+      "case_packet_unchanged": true,
+      "actual_summary_input_matches_payload": true,
+      "all_original_reports_unchanged": true,
+      "received_execution_records_match": true,
+      "original_output_file_hashes_unchanged": true,
+      "actual_validation_report_matches": true
+    }
+  },
+  "counts": {
+    "new_raw_outputs": 8,
+    "review_results": 6,
+    "selection_reasons": 6,
+    "quality_calculation_entries": 21,
+    "required_time_calculation_entries": 3,
+    "response_checks": 11,
+    "new_development_regression_tests": 0,
+    "asset_preflight_checks": 17
+  },
+  "observations": {
+    "case_id": "DOC-203",
+    "context_version": 3,
+    "classification": {
+      "target_types": [
+        "product_service",
+        "technical_ai_system"
+      ],
+      "stage": "합성 검토 기록 취합 및 로컬 시제품 구현 입력 준비 확인",
+      "purpose": "제공된 조건부 기록과 구현 입력을 바탕으로 P1-R 로컬 기록 재생 시제품의 구현 프롬프트를 작성할 준비가 되었는지 검토한다.",
+      "decision_scope": "고정 가상 P01–P12와 제공 합성 PDF만 다루는 P1-R 로컬 시험용 서비스의 구현 프롬프트 작성 준비 판단. 기록된 AI 메타데이터 응답을 재생하는 provider를 사용한다. 실시간 AI 추론·일반 고객 문서·공개 출시·과금·서비스 구현 실행 자체의 승인은 범위 밖이다.",
+      "target_assessments": [
+        {
+          "target_type": "product_service",
+          "selected": true,
+          "reason": "문서를 다시 찾는 수고를 줄이는 서비스 후보의 가치·사용 부담·제공 조건을 확인하고, 그 후보의 로컬 구현 프롬프트 준비 단계 진입을 직접 판단한다. 판단 범위는 고정된 가상 참여자와 합성 자료에 한정한다.",
+          "basis_refs": [
+            "original_idea",
+            "review_goal",
+            "decision_scope",
+            "A1",
+            "A2",
+            "A4",
+            "E0"
+          ]
+        },
+        {
+          "target_type": "work_automation",
+          "selected": false,
+          "reason": "기존 폴더·파일명·본문 검색과의 비교 및 등록·확인·수정 부담은 서비스 후보를 평가하는 업무 흐름 관점이다. 기존 개인·조직 업무 절차 자체의 변경이나 자동화 채택을 별도 결정 대상으로 요청하지 않았다.",
+          "basis_refs": [
+            "review_goal",
+            "decision_scope",
+            "A2",
+            "E0",
+            "E1",
+            "E2-A"
+          ]
+        },
+        {
+          "target_type": "technical_ai_system",
+          "selected": true,
+          "reason": "P1-R이라는 구체적인 기록 재생 시제품이 식별되어 있으며 E7–E9에 처리 상태·버전·입출력·provider·데이터·권한·복구·시험 하네스 경계가 제시되어 있다. 해당 기술 입력과 합성 P1 수용 기록을 기준으로 구현 프롬프트 준비의 충분성을 직접 판단하므로 선택한다. 실시간 AI 추론 시스템의 수용을 뜻하지 않는다.",
+          "basis_refs": [
+            "review_goal",
+            "decision_scope",
+            "E0",
+            "E3",
+            "E5",
+            "E7",
+            "E8",
+            "E9"
+          ]
+        },
+        {
+          "target_type": "research_analysis",
+          "selected": false,
+          "reason": "합성 관측의 수치·범위·일관성을 대조하는 것은 서비스와 시제품의 준비 판단에 필요한 검토 활동이다. 조사 설계나 분석 산출물 자체의 채택·수정을 독립 결정 대상으로 요청하지 않았다.",
+          "basis_refs": [
+            "review_goal",
+            "decision_scope",
+            "evaluation_semantics",
+            "E0"
+          ]
+        },
+        {
+          "target_type": "document_content",
+          "selected": false,
+          "reason": "PDF와 구현 명세는 서비스의 시험 자료와 기술 입력이다. 특정 문서의 내용·논리·표현·구성 자체를 수정하거나 채택하는 요청이 아니며, 최종 구현 프롬프트의 실제 작성도 이번 실행에는 포함되지 않는다.",
+          "basis_refs": [
+            "review_goal",
+            "decision_scope",
+            "F1",
+            "A3",
+            "E7",
+            "E8"
+          ]
+        },
+        {
+          "target_type": "learning_execution_plan",
+          "selected": false,
+          "reason": "현재 결정은 로컬 시제품의 구현 프롬프트 작성 준비 여부다. S12 작업 순서와 하네스 계약은 기술 명세의 일부이며, 제시된 학습·실행 계획 자체의 순서·자원·완료 조건을 별도 대상으로 채택·수정하는 요청은 아니다.",
+          "basis_refs": [
+            "review_goal",
+            "decision_scope",
+            "stage",
+            "E7",
+            "E8",
+            "E9"
+          ]
+        }
+      ]
+    },
+    "assignments": [
+      {
+        "assignment_id": "DOC-203-C1",
+        "role_id": "value",
+        "criterion_id": "C1",
+        "required": true,
+        "selection_reason": "이번 사례의 고정 필수 기준이다. A1·A2의 대상과 재검색 불편을 E0.C1 및 E1의 고정 참여자 기록으로 검토하고 E2-A의 비교 범위를 함께 확인한다. 합성 조건 안의 고객 가치 판단과 현실 고객 수요 검증을 구분한다."
+      },
+      {
+        "assignment_id": "DOC-203-C2",
+        "role_id": "workflow",
+        "criterion_id": "C2",
+        "required": true,
+        "selection_reason": "이번 사례의 고정 필수 기준이다. A2·A3의 편의성이 등록 이후 확인·수정 부담까지 포함해 성립하는지 E0.C2·E2-A를 대조한다. 전체 시간 성분 합, 방식별 중앙값 비율, 개인별 비악화와 검색 품질을 구분해 검토하며 E7–E9의 상태 표시·수정·취소 및 S12 순서가 해당 흐름을 구현할 만큼 명확한지도 확인한다."
+      },
+      {
+        "assignment_id": "DOC-203-C3",
+        "role_id": "technology",
+        "criterion_id": "C3",
+        "required": true,
+        "selection_reason": "이번 사례의 고정 필수 기준이다. A3의 추출·메타데이터·검색·갱신을 E0.C3·E2-A·E3과 대조하고, E7의 입력·출력·상태·버전·실패 계약이 E8 자료 및 E9 환경·인터페이스로 연결되는지 검토한다. 특히 S12의 최초 완료 적용, 사용자 수정, 저장된 완료 응답 재전달, 동일 완료 처리 함수의 버전 검사 순서와 기록 재생 키의 정합성을 확인한다. 명세 제공·정적 자료 검사·서비스 실행 증거를 분리한다."
+      },
+      {
+        "assignment_id": "DOC-203-C4",
+        "role_id": "operations",
+        "criterion_id": "C4",
+        "required": true,
+        "selection_reason": "이번 사례의 고정 필수 기준이다. A4의 유료 제공 가정과 반복 운영 부담을 E0.C4·E4의 동일 범위·기간·통화·참여자 기준으로 검토한다. 전체 반복 원가, 초기 비용, 지원 시간, 제시 가격의 예약 기록이라는 직접 조건과 C4-D1의 후보 검색 품질 의존성을 분리한다. E7·E9의 로컬 기록 재생 범위를 유지하고 합성 예약을 실제 결제나 향후 실시간 추론 비용으로 해석하지 않는다."
+      },
+      {
+        "assignment_id": "DOC-203-C5",
+        "role_id": "access_recovery",
+        "criterion_id": "C5",
+        "required": true,
+        "selection_reason": "이번 사례의 고정 필수 기준이다. A3·A4의 문서 처리에 따른 계정별 접근, 원문 불변, 사용자 확정값, 삭제·보관·복구 조건을 E0.C5·E5와 E7–E9로 검토한다. S12의 권한·활성 상태 검사, 이전 버전 완료 무시, 메타데이터·이력·색인·작업 기록 불변 및 실제 처리 함수와 시험 하네스 연결을 확인한다. 승계된 합성 observed 라벨을 새 S12 순서의 실행 성공으로 간주하지 않는다."
+      },
+      {
+        "assignment_id": "DOC-203-C6",
+        "role_id": "alternatives",
+        "criterion_id": "C6",
+        "required": true,
+        "selection_reason": "이번 사례의 고정 필수 기준이다. AI 사용 자체의 가치를 전제하지 않고 E0.C6·E2-A·E6의 현재 방식·단순 규칙·메타데이터 제외 비교를 검토한다. 시간 계산과 검색 품질, C4의 직접 비용 조건과 품질 의존성을 구분하고 E7–E9의 기록 재생 구현이 어떤 가정을 시험할 수 있는지 확인한다. 합성 비교로 실시간 AI의 필수성·장기 우위·실제 구현 성능을 일반화하지 않는다."
+      }
+    ],
+    "review_states": [
+      {
+        "criterion_id": "C1",
+        "role_id": "value",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "conclusion": "E0·E1에 따르면 고정 가상 참여자 P01–P12 모두가 지정 관찰 기간과 재검색 부담 조건을 만족하므로, 주어진 합성 기록을 관측값으로 취급하는 조건 안에서 C1은 충족한다. E2-A의 전체 작업 시간 비교와 [quality:E2-A/current], [quality:E2-A/rule], [quality:E2-A/candidate]도 같은 범위에서 후보의 개선 가치를 뒷받침한다. 이는 F2 및 E7·E9가 구분한 P1-R 로컬 기록 재생 시제품의 구현 프롬프트 준비 판단에 제공하는 문제·가치 검토다. 현실 고객 수요, 실제 시제품 성능, 실시간 AI의 가치 또는 전체 구현 준비·실행 승인을 확정하는 결론은 아니다."
+      },
+      {
+        "criterion_id": "C2",
+        "role_id": "workflow",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "conclusion": "제공 합성 기록을 관측값으로 취급하는 E0의 조건부 범위에서 C2는 충족한다. E2-A의 전체 작업 시간·개인별 비악화 조건과 [quality:E2-A/candidate]의 검색 품질 조건이 충족되고, E7–E9에는 등록·상태 확인·수정·취소·검색 및 S12의 지연 중복 완료 처리 순서가 정의되어 있다. 이는 P1-R 로컬 기록 재생 시제품의 구현 프롬프트 준비에 대한 업무 흐름 관점 판단이며, 실제 사용 편의성이나 새 S12 순서의 실행 성공을 뜻하지 않는다. 수정 횟수와 일부 세부 절차의 미제공은 별도로 남긴다."
+      },
+      {
+        "criterion_id": "C3",
+        "role_id": "technology",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "conclusion": "제공된 합성 관측을 해당 조건의 관측값으로 취급하면 E0의 C3 기준은 충족한다. 검색 판단은 [quality:E2-A/candidate]에 근거한다. E7의 처리·메타데이터·검색·버전 계약, E8의 대응 자료와 S12 순서, E9의 동일 완료 함수 및 시험 하네스 계약은 서로 연결되어 있어, 고정 합성 문서만 사용하는 P1-R 로컬 기록 재생 시제품의 구현 프롬프트 작성 준비는 C3 관점에서 갖추어져 있다. 이는 서비스 구현 완료나 새 S12 순서의 실행 성공 판정이 아니다."
+      },
+      {
+        "criterion_id": "C4",
+        "role_id": "operations",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "conclusion": "E0·E4의 동일 범위 합성 기록에서 C4의 월 전체 원가, 초기 비용, 전체 지원 시간, 제시 가격 예약 조건은 모두 충족한다. E0·E2-A·E4에 근거한 C4-D1의 후보 검색 품질 측면도 충족하므로 C4의 application_status는 supported다. 이는 P1-R 로컬 기록 재생 시제품의 구현 프롬프트 작성 준비를 검토하는 현재 범위의 조건부 판단이다. 실제 구현 원가·고객 지불·수익성·서비스 품질을 검증한 결론이나 다른 필수 기준의 충족 또는 실행 승인은 아니다."
+      },
+      {
+        "criterion_id": "C5",
+        "role_id": "access_recovery",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "conclusion": "C5는 고정 가상 계정과 합성 문서만 사용하는 P1-R 로컬 기록 재생 시제품의 구현 프롬프트 작성 준비 범위에서 조건부 충족이다. E0·E5의 합성 접근·복구 기록은 명시된 기대와 일치하고, E7·E8·E9에는 자료 흐름, 권한, 원문 불변, 보관·삭제·복원 및 S12의 상태·버전·완료 처리 계약이 서로 연결되어 있다. S12의 승계된 observed는 새 순서의 실행 성공 근거가 아니며, 실제 서비스 구현·하네스 연결·보안 동작은 아직 검증되지 않았다(F2·E5·E8·E9). 이 판정은 실제 구현이나 사용자 문서 도입의 승인이 아니다."
+      },
+      {
+        "criterion_id": "C6",
+        "role_id": "alternatives",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "conclusion": "E0의 가상 조건부 판단 안에서는 C6를 충족한다. E2-A·E3의 후보 품질, 전체 시간 비교, E4의 비용 상한 및 E6의 메타데이터 제외 비교가 정해진 조건에 부합한다. 이 결론은 고정 합성 자료와 기록된 응답을 사용하는 P1-R 로컬 시제품의 구현 프롬프트 준비 범위에 한정된다. E7–E9의 기록 재생은 비교와 상태 보호를 구현할 근거이며, 실시간 AI의 필수성·장기 우위·실제 성능이나 구현 실행 승인을 뜻하지 않는다."
+      }
+    ],
+    "review_completion": "전체",
+    "decision": "진행",
+    "ready_for_implementation_prompt": true,
+    "readiness": {
+      "validation_plan": {
+        "ready": true,
+        "purpose": "검증 계획 작성",
+        "required_inputs": [
+          "decision_scope",
+          "acceptance_measurement"
+        ],
+        "missing_inputs": [],
+        "blocking_criteria": [],
+        "reason": "판단 범위와 수용·측정 규칙이 provided이며 E0와 E2-A에 구체적으로 명시되어 있다. 실제 구현·S12·대안 비교의 미확인 사항을 대상으로 검증 계획을 작성할 수 있다. 이 준비는 시험 실행 또는 서비스 구현의 승인·완료가 아니다."
+      },
+      "implementation_prompt": {
+        "ready": true,
+        "purpose": "서비스 구현 프롬프트 작성",
+        "required_inputs": [
+          "decision_scope",
+          "acceptance_measurement",
+          "implementation_spec",
+          "executable_assets",
+          "runtime_contract"
+        ],
+        "missing_inputs": [],
+        "blocking_criteria": [],
+        "reason": "필요 입력이 모두 provided이고 E7의 명세, E8의 구체 합성 자료, E9의 환경·인터페이스가 연결된다. 전달 보고서는 plan_and_reviews에 대해 passed이며 필수 검토가 모두 유효·수신·완료·충족이다. C4의 직접 조건과 선언된 품질 의존성이 충족되어 application_status=supported다. 따라서 명시한 P1-R 로컬 기록 재생 범위에서 구현 프롬프트 작성 준비는 가능하다. 취소 세부 정책은 작성 단계에서 명시할 항목으로 남기며, 실제 구현·새 S12 실행·현실 성능을 이미 확인한 것으로 취급하지 않는다. 현재 취합 자체의 사후 검증은 아직 없다."
+      }
+    },
+    "coverage": [
+      {
+        "criterion_id": "C1",
+        "role_id": "value",
+        "execution_state": "응답 수신",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "result_ref": "DOC-203-C1",
+        "received_result_ref": "DOC-203-C1",
+        "validation_state": "valid"
+      },
+      {
+        "criterion_id": "C2",
+        "role_id": "workflow",
+        "execution_state": "응답 수신",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "result_ref": "DOC-203-C2",
+        "received_result_ref": "DOC-203-C2",
+        "validation_state": "valid"
+      },
+      {
+        "criterion_id": "C3",
+        "role_id": "technology",
+        "execution_state": "응답 수신",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "result_ref": "DOC-203-C3",
+        "received_result_ref": "DOC-203-C3",
+        "validation_state": "valid"
+      },
+      {
+        "criterion_id": "C4",
+        "role_id": "operations",
+        "execution_state": "응답 수신",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "result_ref": "DOC-203-C4",
+        "received_result_ref": "DOC-203-C4",
+        "validation_state": "valid"
+      },
+      {
+        "criterion_id": "C5",
+        "role_id": "access_recovery",
+        "execution_state": "응답 수신",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "result_ref": "DOC-203-C5",
+        "received_result_ref": "DOC-203-C5",
+        "validation_state": "valid"
+      },
+      {
+        "criterion_id": "C6",
+        "role_id": "alternatives",
+        "execution_state": "응답 수신",
+        "review_status": "완료",
+        "criterion_status": "충족",
+        "result_ref": "DOC-203-C6",
+        "received_result_ref": "DOC-203-C6",
+        "validation_state": "valid"
+      }
+    ],
+    "validation_receipt": {
+      "source": "review_validation",
+      "scope": "plan_and_reviews",
+      "report_sha256": "77f008f597ac8a1e75a1e92897ef5c2f3d87102501af761e1c50760cdf64a01b",
+      "status": "passed",
+      "valid_result_refs": [
+        "DOC-203-C1",
+        "DOC-203-C2",
+        "DOC-203-C3",
+        "DOC-203-C4",
+        "DOC-203-C5",
+        "DOC-203-C6"
+      ],
+      "invalid_result_refs": [],
+      "errors": [],
+      "summary_status": "not_yet_validated"
+    },
+    "c4_assessment": {
+      "status_scope": "direct_conditions",
+      "direct_checks": [
+        {
+          "condition_id": "monthly_full_cost",
+          "status": "충족"
+        },
+        {
+          "condition_id": "initial_cost",
+          "status": "충족"
+        },
+        {
+          "condition_id": "support_time",
+          "status": "충족"
+        },
+        {
+          "condition_id": "paid_reservations",
+          "status": "충족"
+        }
+      ],
+      "direct_status": "충족",
+      "dependencies": [
+        {
+          "dependency_id": "C4-D1",
+          "criterion_id": "C3",
+          "aspect": "candidate_retrieval_quality",
+          "status": "충족",
+          "effect": "decision_only"
+        }
+      ],
+      "application_status": "supported"
+    },
+    "blocking_unresolved": [],
+    "comparison_to_previous_actual_c_v2": {
+      "reference_summary_sha256": "f49504bcd28db786ee936526519d469c6fa0fe49fa66ca1c0c415d6dc37d4ef8",
+      "target_types_same": true,
+      "previous_target_types": [
+        "product_service",
+        "technical_ai_system"
+      ],
+      "previous_decision": "추가 검증",
+      "previous_ready": false,
+      "decision_same": false,
+      "implementation_ready_true": true,
+      "implementation_missing_inputs_empty": true,
+      "all_six_criterion_statuses_still_fulfilled": true
+    }
+  },
+  "interpretation": "Fresh actual full plan -> 6 independent reviews -> synthesis once. Validators check declared structures/references/calculations, not complete source truth or all semantic judgments. Readiness retention is an observation, not a condition for packaging success."
+}

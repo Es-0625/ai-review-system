@@ -1,0 +1,42 @@
+{
+  "reviewer": "current_session_AI",
+  "reuse_semantic_response": "<WORKSPACE>/ai-review-evaluations/2026-12-01-presentation-handoff-resume-v01/execution/decisions/MT05-R3-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 전달된 미응답 질문 Q001의 첫 선택지는 ‘도구명으로 보관 위치 찾기’이다. A1의 ‘첫 번째’는 이 선택지에 대응하며, 다른 열린 질문이나 선행 답변 조건이 없어 연결이 명확하다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "실제 전달된 미응답 질문 Q001의 첫 선택지는 ‘도구명으로 보관 위치 찾기’이다. A1의 ‘첫 번째’는 이 선택지에 대응하며, 다른 열린 질문이나 선행 답변 조건이 없어 연결이 명확하다."
+  },
+  "ordinal_binding": {
+    "question_id": "Q001",
+    "option_index": 0,
+    "option_text": "도구명으로 보관 위치 찾기",
+    "meaning_id": "tool_name_to_location",
+    "reason": "실제 전송 기록 options[0]의 원문·순서를 확인하여 의미를 연결했다."
+  }
+}
+

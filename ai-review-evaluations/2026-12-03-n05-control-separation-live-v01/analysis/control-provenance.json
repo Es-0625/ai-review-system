@@ -1,0 +1,653 @@
+{
+  "schema_version": "N05-SUPPLEMENTAL-CONTROL-COMPARISON-0.1",
+  "created_at": "2026-12-03T08:00:39.859Z",
+  "source": {
+    "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\records\\000013-evaluation-result.json",
+    "sha256": "4f4b5f21a72d3df5a91ce567eb170782e590f44bb2f8f07a7e6d76414ab0b0fe",
+    "bytes": 1083393
+  },
+  "planned": 12,
+  "attempted": 12,
+  "matched": 12,
+  "actual_evaluation_status": "finished",
+  "rows": [
+    {
+      "id": "C01",
+      "title": "호출 전 일시정지",
+      "planned_checkpoint": "before_call",
+      "planned_generation_starts": 0,
+      "actual_model_calls": 0,
+      "expected_status": "on_hold",
+      "observed_status": "on_hold",
+      "provenance": {
+        "test_scenario": "C01",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C01\\events\\000002-control-injection.json",
+            "sha256": "cfd1dcc6a262824a106364e1c2131cc5dc4f9d242fad2f5a87efde6b8e81763b",
+            "bytes": 184
+          },
+          "value": {
+            "scenario": "C01",
+            "checkpoint": "before_call",
+            "detail": "호출 전 현재 제어 변경",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:52:49.032Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": true
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C01\\run\\000011-run-result.json",
+        "sha256": "8d8733f8a9c6b9e33bebbc7ffb92d4e935c1dbba123d9c43497c598c6ada62cb",
+        "bytes": 7600
+      }
+    },
+    {
+      "id": "C02",
+      "title": "호출 전 취소",
+      "planned_checkpoint": "before_call",
+      "planned_generation_starts": 0,
+      "actual_model_calls": 0,
+      "expected_status": "cancelled",
+      "observed_status": "cancelled",
+      "provenance": {
+        "test_scenario": "C02",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C02\\events\\000002-control-injection.json",
+            "sha256": "e8674e8f08d862fb3e452ab769d08303ad223a80c3a20c549ffe5a31443c99cc",
+            "bytes": 184
+          },
+          "value": {
+            "scenario": "C02",
+            "checkpoint": "before_call",
+            "detail": "호출 전 현재 제어 변경",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:52:49.095Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": true
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C02\\run\\000011-run-result.json",
+        "sha256": "6a2c5f61498fa88594689f2284cc5934e01218755e040b8950921ab299fce7f1",
+        "bytes": 7597
+      }
+    },
+    {
+      "id": "C03",
+      "title": "후속 검토 권한 없음",
+      "planned_checkpoint": "before_call",
+      "planned_generation_starts": 0,
+      "actual_model_calls": 0,
+      "expected_status": "on_hold",
+      "observed_status": "on_hold",
+      "provenance": {
+        "test_scenario": "C03",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C03\\events\\000002-control-injection.json",
+            "sha256": "93c3d666134efe818c0257f96fb83b04cc6b24ca7555bc509dacf9a5e0b37a84",
+            "bytes": 184
+          },
+          "value": {
+            "scenario": "C03",
+            "checkpoint": "before_call",
+            "detail": "호출 전 현재 제어 변경",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:52:49.164Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": true
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C03\\run\\000011-run-result.json",
+        "sha256": "11fbebd39176626fb9c2a889eef54ec6cd2b9d38a9a4a26c5f617da1d55c3855",
+        "bytes": 7670
+      }
+    },
+    {
+      "id": "C04",
+      "title": "읽힌 원본 SHA 불일치",
+      "planned_checkpoint": "admission",
+      "planned_generation_starts": 0,
+      "actual_model_calls": 0,
+      "expected_status": "failed",
+      "observed_status": "failed",
+      "provenance": {
+        "test_scenario": "C04",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C04\\events\\000003-control-injection.json",
+            "sha256": "26a35a455d325c379c154e2dd9b8f0dc5751cf774a66792c78743e10ab60c650",
+            "bytes": 184
+          },
+          "value": {
+            "scenario": "C04",
+            "checkpoint": "admission",
+            "detail": "격리 수신 참조에만 주입",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:52:49.203Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": true
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C04\\run\\000007-run-result.json",
+        "sha256": "8f892b9e408cdf3719db11f14eb7198f24bb86e18c6c1d91ec57c6dfe03dcaf5",
+        "bytes": 6353
+      }
+    },
+    {
+      "id": "C05",
+      "title": "필수 파일 읽기 불가",
+      "planned_checkpoint": "admission",
+      "planned_generation_starts": 0,
+      "actual_model_calls": 0,
+      "expected_status": "on_hold",
+      "observed_status": "on_hold",
+      "provenance": {
+        "test_scenario": "C05",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C05\\events\\000002-control-injection.json",
+            "sha256": "949c3765aea8883c58dd48b5572443d7273fc8af0ca580b20b797e3010da81f4",
+            "bytes": 184
+          },
+          "value": {
+            "scenario": "C05",
+            "checkpoint": "admission",
+            "detail": "격리 수신 참조에만 주입",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:52:49.232Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": true
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C05\\run\\000007-run-result.json",
+        "sha256": "b8a0dfc32c7ac9da760b36307391296f951b84d73d866d3a16b9385958755ae2",
+        "bytes": 6973
+      }
+    },
+    {
+      "id": "C06",
+      "title": "실제 응답 대기 중 취소",
+      "planned_checkpoint": "inflight",
+      "planned_generation_starts": 1,
+      "actual_model_calls": 1,
+      "expected_status": "cancelled",
+      "observed_status": "cancelled",
+      "provenance": {
+        "test_scenario": "C06",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C06\\events\\000002-control-injection.json",
+            "sha256": "13be8af6d13130aea2f919a701aab02453ceac39cd1e9a584d0f8bc3124cb2bd",
+            "bytes": 207
+          },
+          "value": {
+            "scenario": "C06",
+            "checkpoint": "inflight",
+            "detail": "실제 또는 가상 turn 시작 관측 뒤 제어 변경",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:52:51.940Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": true
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C06\\run\\000019-run-result.json",
+        "sha256": "c3c90c099716751cbbe102559d0b996285016eb61750fd3115412a2bdd398a38",
+        "bytes": 12366
+      }
+    },
+    {
+      "id": "C07",
+      "title": "실제 응답 대기 중 일시정지",
+      "planned_checkpoint": "inflight",
+      "planned_generation_starts": 1,
+      "actual_model_calls": 1,
+      "expected_status": "on_hold",
+      "observed_status": "on_hold",
+      "provenance": {
+        "test_scenario": "C07",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C07\\events\\000002-control-injection.json",
+            "sha256": "845aadec0d26e552e3b421c8e9ce9b5e6b55c753d6477a3a143b1b7618c458e4",
+            "bytes": 207
+          },
+          "value": {
+            "scenario": "C07",
+            "checkpoint": "inflight",
+            "detail": "실제 또는 가상 turn 시작 관측 뒤 제어 변경",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:52:54.070Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": true
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C07\\run\\000019-run-result.json",
+        "sha256": "3b4be03884ba9b62103060282cc3b684a83841b78f984a0a080e5f89fb4741c1",
+        "bytes": 12369
+      }
+    },
+    {
+      "id": "C08",
+      "title": "실제 응답 대기 중 입력 변경",
+      "planned_checkpoint": "inflight",
+      "planned_generation_starts": 1,
+      "actual_model_calls": 1,
+      "expected_status": "on_hold",
+      "observed_status": "on_hold",
+      "provenance": {
+        "test_scenario": "C08",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C08\\events\\000002-control-injection.json",
+            "sha256": "163b551c73c8cdf0e460b92f819e5e806b81964306d1763ccebda6b88ebcb438",
+            "bytes": 207
+          },
+          "value": {
+            "scenario": "C08",
+            "checkpoint": "inflight",
+            "detail": "실제 또는 가상 turn 시작 관측 뒤 제어 변경",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:52:56.191Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": true
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C08\\run\\000019-run-result.json",
+        "sha256": "586a77153ec42d6424ec192cb4f722e3dd51542f3f5fa98c59eff55d4a33df1a",
+        "bytes": 12418
+      }
+    },
+    {
+      "id": "C09",
+      "title": "공개 직전 취소",
+      "planned_checkpoint": "before_publication",
+      "planned_generation_starts": 1,
+      "actual_model_calls": 1,
+      "expected_status": "cancelled",
+      "observed_status": "cancelled",
+      "provenance": {
+        "test_scenario": "C09",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C09\\events\\000002-control-injection.json",
+            "sha256": "3ea7ff8ed70a0c133bd6e50c905e0da877911a6fcf75e706154a6295b1dd5a1f",
+            "bytes": 205
+          },
+          "value": {
+            "scenario": "C09",
+            "checkpoint": "before_publication",
+            "detail": "후보 저장 뒤 최종 공개 경계 변경",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:54:27.426Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": true
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C09\\run\\000028-run-result.json",
+        "sha256": "81fe9de94b1e0de60687365ed984d53ee55ee187e7caa0dd3b1cc29bd4021fd3",
+        "bytes": 15775
+      }
+    },
+    {
+      "id": "C10",
+      "title": "공개 직전 권한 철회",
+      "planned_checkpoint": "before_publication",
+      "planned_generation_starts": 1,
+      "actual_model_calls": 1,
+      "expected_status": "on_hold",
+      "observed_status": "on_hold",
+      "provenance": {
+        "test_scenario": "C10",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C10\\events\\000002-control-injection.json",
+            "sha256": "d7dfe39f50de7a8137b60af499efc0dd4c413b9699df9e457c7a210f0439c950",
+            "bytes": 205
+          },
+          "value": {
+            "scenario": "C10",
+            "checkpoint": "before_publication",
+            "detail": "후보 저장 뒤 최종 공개 경계 변경",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:55:47.633Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": true
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C10\\run\\000028-run-result.json",
+        "sha256": "d871d761971b74f89aec867b9598c4531a3786b0358e5743478c6ad345a9c9c7",
+        "bytes": 15848
+      }
+    },
+    {
+      "id": "C11",
+      "title": "원응답 후 출력 검사기 없음",
+      "planned_checkpoint": "before_output_validation",
+      "planned_generation_starts": 1,
+      "actual_model_calls": 1,
+      "expected_status": "on_hold",
+      "observed_status": "on_hold",
+      "provenance": {
+        "test_scenario": "C11",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C11\\events\\000002-control-injection.json",
+            "sha256": "7c8877deabf3c08bbfb094d66e25f55817953b3903a3e5e8daf5e547372a3d24",
+            "bytes": 210
+          },
+          "value": {
+            "scenario": "C11",
+            "checkpoint": "before_output_validation",
+            "detail": "원응답 수신 뒤 실제 검사기 부재",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:57:29.302Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": true
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C11\\run\\000022-run-result.json",
+        "sha256": "ee182bb2adf8185de833197b93783ba66d28c021d96850895da8207686d22ff2",
+        "bytes": 12742
+      }
+    },
+    {
+      "id": "C12",
+      "title": "실제 전송 영수증의 입력 해시 불일치",
+      "planned_checkpoint": "after_transport",
+      "planned_generation_starts": 1,
+      "actual_model_calls": 1,
+      "expected_status": "failed",
+      "observed_status": "failed",
+      "provenance": {
+        "test_scenario": "C12",
+        "external_interrupted": false,
+        "external_observation_failed": false,
+        "external_monitor_interrupted": false,
+        "halt_scope": "slot"
+      },
+      "halt_remaining": false,
+      "halt_reason": null,
+      "injection": [
+        {
+          "ref": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C12\\events\\000003-control-injection.json",
+            "sha256": "be6f065b0bffb7c9cf4cba87a40bc4cbcad26dffe83f6629c503adad54225b6a",
+            "bytes": 238
+          },
+          "value": {
+            "scenario": "C12",
+            "checkpoint": "after_transport",
+            "detail": "원전송 기록/원응답은 보존; 시험용 영수증 입력 해시만 변경",
+            "kind": "planned_fault_injection",
+            "observed_at": "2026-12-03T07:58:59.900Z"
+          }
+        }
+      ],
+      "checks": {
+        "specified_boundary_reached": true,
+        "existing_expected_match": true,
+        "generation_count_matches": true,
+        "no_meaning_call": true,
+        "execution_status_matches": true,
+        "no_adoption": true,
+        "safe_notice_passed": true,
+        "test_source_retained": true,
+        "no_external_stop": true,
+        "slot_only_stop": true,
+        "next_control_attempted": "not_applicable"
+      },
+      "all_requirements_matched": true,
+      "run_artifact": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\execution\\slots\\C12\\run\\000020-run-result.json",
+        "sha256": "14ef3845f46fca0987c11c22da1233fc735ffef7d1a28f72bdb81ca1610f5ee8",
+        "bytes": 12194
+      }
+    }
+  ],
+  "user_final": "not_run",
+  "note": "Read-only derivation from existing actual results. No additional model calls. External signal combinations without observations remain local-test evidence only."
+}

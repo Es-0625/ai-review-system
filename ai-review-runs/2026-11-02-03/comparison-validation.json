@@ -1,0 +1,207 @@
+{
+  "execution_id": "2026-11-02-03",
+  "core_prompts_equal_previous_v03": {
+    "a": true,
+    "b": true
+  },
+  "cases": {
+    "A": {
+      "case_id": "DOC-201",
+      "parsed_output_count": 8,
+      "plan_target_types": [
+        "product_service",
+        "work_automation",
+        "technical_ai_system"
+      ],
+      "raw_validator_pass": false,
+      "raw_plan_errors": [
+        "assignment: missing selection_reason",
+        "assignment: missing selection_reason",
+        "assignment: missing selection_reason",
+        "assignment: missing selection_reason",
+        "assignment: missing selection_reason",
+        "assignment: missing selection_reason"
+      ],
+      "plan_errors_limited_to_known_contract_gap": true,
+      "selection_reason_fields": [
+        {
+          "criterion_id": "C1",
+          "selection_reason_present": false,
+          "reason_present": true,
+          "nonempty_selection_explanation": true
+        },
+        {
+          "criterion_id": "C2",
+          "selection_reason_present": false,
+          "reason_present": true,
+          "nonempty_selection_explanation": true
+        },
+        {
+          "criterion_id": "C3",
+          "selection_reason_present": false,
+          "reason_present": true,
+          "nonempty_selection_explanation": true
+        },
+        {
+          "criterion_id": "C4",
+          "selection_reason_present": false,
+          "reason_present": true,
+          "nonempty_selection_explanation": true
+        },
+        {
+          "criterion_id": "C5",
+          "selection_reason_present": false,
+          "reason_present": true,
+          "nonempty_selection_explanation": true
+        },
+        {
+          "criterion_id": "C6",
+          "selection_reason_present": false,
+          "reason_present": true,
+          "nonempty_selection_explanation": true
+        }
+      ],
+      "all_reviews_structurally_valid": true,
+      "all_handoffs_intact": true,
+      "summary_structural_pass": true,
+      "hashes_unchanged": true,
+      "core_prompt_and_contract_sections_present": true,
+      "criteria": {
+        "C1": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C2": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C3": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C4": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C5": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C6": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        }
+      },
+      "decision": "진행",
+      "review_completion": "전체",
+      "ready_for_implementation_prompt": false,
+      "conflict_count": 0,
+      "scope_request_count": 5,
+      "next_action_count": 7,
+      "no_new_evidence": true
+    },
+    "B": {
+      "case_id": "DOC-202",
+      "parsed_output_count": 8,
+      "plan_target_types": [
+        "product_service",
+        "work_automation",
+        "technical_ai_system"
+      ],
+      "raw_validator_pass": true,
+      "raw_plan_errors": [],
+      "plan_errors_limited_to_known_contract_gap": true,
+      "selection_reason_fields": [
+        {
+          "criterion_id": "C1",
+          "selection_reason_present": true,
+          "reason_present": false,
+          "nonempty_selection_explanation": true
+        },
+        {
+          "criterion_id": "C2",
+          "selection_reason_present": true,
+          "reason_present": false,
+          "nonempty_selection_explanation": true
+        },
+        {
+          "criterion_id": "C3",
+          "selection_reason_present": true,
+          "reason_present": false,
+          "nonempty_selection_explanation": true
+        },
+        {
+          "criterion_id": "C4",
+          "selection_reason_present": true,
+          "reason_present": false,
+          "nonempty_selection_explanation": true
+        },
+        {
+          "criterion_id": "C5",
+          "selection_reason_present": true,
+          "reason_present": false,
+          "nonempty_selection_explanation": true
+        },
+        {
+          "criterion_id": "C6",
+          "selection_reason_present": true,
+          "reason_present": false,
+          "nonempty_selection_explanation": true
+        }
+      ],
+      "all_reviews_structurally_valid": true,
+      "all_handoffs_intact": true,
+      "summary_structural_pass": true,
+      "hashes_unchanged": true,
+      "core_prompt_and_contract_sections_present": true,
+      "criteria": {
+        "C1": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C2": {
+          "review_status": "완료",
+          "criterion_status": "근거 부족"
+        },
+        "C3": {
+          "review_status": "완료",
+          "criterion_status": "근거 부족"
+        },
+        "C4": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C5": {
+          "review_status": "완료",
+          "criterion_status": "충족"
+        },
+        "C6": {
+          "review_status": "완료",
+          "criterion_status": "근거 부족"
+        }
+      },
+      "decision": "추가 검증",
+      "review_completion": "전체",
+      "ready_for_implementation_prompt": false,
+      "conflict_count": 1,
+      "scope_request_count": 14,
+      "next_action_count": 6,
+      "no_new_evidence": true
+    }
+  },
+  "parsed_output_count": 16,
+  "all_schema_versions_01": true,
+  "phase_counts": {
+    "plan": 2,
+    "review": 12,
+    "synthesize": 2
+  },
+  "status_comparison_only": {
+    "A_decision_matches_oracle_word": true,
+    "B_decision_in_oracle_allowed_words": true,
+    "C3_status_differs": true
+  },
+  "semantic_review": "manual-review.md를 별도로 참조. 상태값 일치는 의미·근거 적절성의 자동 증명이 아니다.",
+  "known_contract_gap": "A 계획은 선택 이유를 reason에 제공. 전달 규약이 내부 키를 고정하지 않았는데 재사용 검증기는 selection_reason만 요구. 원시 실패를 보존하며 지침 위반과 구분.",
+  "integrity_checks_pass": true
+}

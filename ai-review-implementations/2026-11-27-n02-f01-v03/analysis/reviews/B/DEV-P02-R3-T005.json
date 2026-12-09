@@ -1,0 +1,239 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-P02-R3-T005",
+  "input_sha256": "695b9141ebdf3819ab1c8676a1502b0051dc82aa7ed7208bb936d3e6e4779c37",
+  "output_sha256": "0d4228a06aa14d6a8f48fddde130981568ae77f880527331e4a2b5bec7ff1920",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "P02-A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "P02-A04",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/scope_in/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "재료 부족 확인 아이디어를 검토한다는 목적을 유지하고, A04가 지정한 설명형 메모를 기대 결과로 갱신했다. 비교 가능·사람 확인 경계와 입력 누락·단위 혼동 위험, 우선 확인 사항을 함께 보존했다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-U01",
+          "line_start": 3,
+          "line_end": 4
+        },
+        {
+          "source_id": "P02-A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "P02-A02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "P02-A03",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-A04",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in",
+        "/summary/scope_out",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "두 TSV의 역할·열, 이름·단위 동시 일치 비교, 사람 확인 대상, 제외 자료·기능과 자료 보호 조건을 유지했다. 메모가 입력·범위·보호 조건·미검증 사항을 드러내 후속 검토 여부를 판단하게 한다는 완료 기준과 구축·성능 검증 제외도 반영했다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-A04",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-A02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/3",
+        "/unknowns/4",
+        "/unknowns/5"
+      ],
+      "reason": "결과물·완료 기준 N004/N005를 A04로 해소했다. 실제 파일의 누락·단위 혼동·부족 재료 여부는 확인된 오류가 아니라 N006의 비차단 사실 검증 과제로 남겨, 설명형 메모 작성과 실제 데이터 검증을 구분한다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-A03",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-A04",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/1",
+        "/unknowns/3/resolved_by",
+        "/unknowns/4/resolved_by",
+        "/change_notes",
+        "/questions"
+      ],
+      "reason": "현재 A04가 답한 메모 내용과 종료 기준만 갱신하고 앞서 결정한 작업·입력·비교 방침을 유지했다. N004/N005 해소와 새 비차단 항목에 변경 이유·새 근거를 남기며 재승인을 요구하지 않는다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-A01",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "P02-A02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "P02-A03",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-A04",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion",
+        "/decision",
+        "/next_action",
+        "/unknowns/5"
+      ],
+      "reason": "A04로 이번 산출물과 완료 기준이 명확해지고 필수 선택도 해소돼 C01–C06 met와 ready_for_review 제안이 뒷받침된다. 실제 파일 상태는 공개된 비차단 과제로 남아 있으며 handoff 제안은 검토 메모 작성 준비를 뜻하고 메모 제공 완료를 주장하지 않는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-A03",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-A04",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0/refs",
+        "/summary/done_criteria/0/refs",
+        "/summary/scope_out/5/refs",
+        "/unknowns/3/resolved_by",
+        "/unknowns/4/resolved_by",
+        "/completion/5"
+      ],
+      "reason": "메모의 필수 내용·완료 기준·구축 및 성능 검증 제외를 각각 A04의 실제 문장에 연결했다. 사용자 명시 내용을 반영한 C06 판단이며, 실제 파일 검사나 새 핵심 제안의 사용자 승인을 만들어내지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-A04",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "P02-U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/unknowns/3/status",
+        "/unknowns/4/status",
+        "/decision"
+      ],
+      "reason": "A04가 마지막 두 결정을 답했으므로 추가 질문이 없는 상태는 적절하다. 이미 정한 항목의 재승인이나 구현 세부사항을 요구하지 않았다는 관찰이며, 존재하지 않는 질문 문장의 품질을 평가한 것은 아니다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "P02-U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "P02-A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "P02-A04",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions/0",
+        "/summary/scope_out/0",
+        "/summary/scope_out/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "구체적인 개인 재료 비교 검토가 supported를 뒷받침하고 handoff의 내용은 설명형 메모 작성 준비에 한정된다. 자료 보호와 실행 제외 조건을 유지하며 실제 구축·검증 또는 사용자 최종 진행 결정을 이미 수행했다고 표현하지 않는다."
+    }
+  ]
+}

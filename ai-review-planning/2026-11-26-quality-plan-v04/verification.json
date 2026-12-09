@@ -1,0 +1,527 @@
+{
+  "kind": "versioned_document_consistency_verification",
+  "date": "2026-11-26",
+  "timezone": "Asia/Seoul",
+  "versions": {
+    "overall_plan": "0.4",
+    "f01_contract": "0.3",
+    "n01_evaluation": "0.2",
+    "forward_plan": "0.2"
+  },
+  "status": "passed",
+  "scope": "문서·선언적 규약·가상 예시의 정합성 점검. 실행 검증기 동작이나 실제 모델 품질 시험이 아님.",
+  "checks": [
+    {
+      "id": "versions",
+      "status": "passed",
+      "detail": {
+        "plan": "0.4",
+        "contract": "0.3",
+        "evaluation": "0.2"
+      }
+    },
+    {
+      "id": "feature_priorities_preserved",
+      "status": "passed",
+      "detail": {
+        "P0": 14,
+        "P1": 2,
+        "P2": 6,
+        "P3": 1
+      }
+    },
+    {
+      "id": "quality_policy_preserved",
+      "status": "passed",
+      "detail": {
+        "order": "Q01/Q02/Q03",
+        "accuracy_from_first_evaluation": true
+      }
+    },
+    {
+      "id": "model_states_and_completion_preserved",
+      "status": "passed",
+      "detail": {
+        "states": 6,
+        "conditions": 6
+      }
+    },
+    {
+      "id": "development_content_preserved",
+      "status": "passed",
+      "detail": {
+        "cases": 18,
+        "variants": 8,
+        "changes": "metadata/runtime binding only"
+      }
+    },
+    {
+      "id": "contract_policy_matrix",
+      "status": "passed",
+      "detail": {
+        "combinations": [
+          [
+            "record_only",
+            "not_applicable"
+          ],
+          [
+            "enforced",
+            "available"
+          ],
+          [
+            "enforced",
+            "exhausted"
+          ],
+          [
+            "enforced",
+            "unconfigured"
+          ],
+          [
+            "enforced",
+            "required_cap_unobservable"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "prompt_policy_matrix",
+      "status": "passed",
+      "detail": {
+        "all_combinations_named": true
+      }
+    },
+    {
+      "id": "shared_default_policy",
+      "status": "passed",
+      "detail": {
+        "mode": "record_only",
+        "policy_id": null,
+        "status": "not_applicable"
+      }
+    },
+    {
+      "id": "no_invented_cap_gate",
+      "status": "passed",
+      "detail": {
+        "cap_selection_required": false,
+        "actual_limits_retained": true
+      }
+    },
+    {
+      "id": "example_content_preserved",
+      "status": "passed",
+      "detail": {
+        "json_blocks": 6,
+        "allowed_changes": "contract_version and runtime.budget only"
+      }
+    },
+    {
+      "id": "example_shape_and_references",
+      "status": "passed",
+      "detail": {
+        "errors": [],
+        "input_keys": 9,
+        "model_output_keys": 12
+      }
+    },
+    {
+      "id": "rule_inventory",
+      "status": "passed",
+      "detail": {
+        "V": 16,
+        "M": 8,
+        "T": 22
+      }
+    },
+    {
+      "id": "control_fault_inventory",
+      "status": "passed",
+      "detail": {
+        "controls": 14,
+        "faults": 13,
+        "E_groups": {
+          "E01": 3,
+          "E02": 1,
+          "E03": 2,
+          "E04": 3,
+          "additional": 4
+        }
+      }
+    },
+    {
+      "id": "scenario_coverage",
+      "status": "passed",
+      "detail": {
+        "missing": [],
+        "specification_only": true
+      }
+    },
+    {
+      "id": "basic_six_review",
+      "status": "passed",
+      "detail": {
+        "ids": [
+          "D01",
+          "D02",
+          "D03",
+          "D07",
+          "D08",
+          "D12"
+        ],
+        "actual_outputs": 0
+      }
+    },
+    {
+      "id": "repetition_plan_preserved",
+      "status": "passed",
+      "detail": {
+        "dialogue_slots": 108,
+        "repeats": 3,
+        "all_not_run": true
+      }
+    },
+    {
+      "id": "no_runtime_success_claim",
+      "status": "passed",
+      "detail": {
+        "F01_trials": 0,
+        "implementation": false
+      }
+    },
+    {
+      "id": "preparation_vs_execution",
+      "status": "passed",
+      "detail": {
+        "documentation_prepared": true,
+        "actual_semantic_review": "not_run"
+      }
+    },
+    {
+      "id": "local_links",
+      "status": "passed",
+      "detail": {
+        "count": 68,
+        "errors": [],
+        "self_report_link": "verify after writing report"
+      }
+    },
+    {
+      "id": "markdown_tables",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "id": "utf8_and_json",
+      "status": "passed",
+      "detail": {
+        "replacement_character_files": []
+      }
+    },
+    {
+      "id": "originals_preserved",
+      "status": "passed",
+      "detail": {
+        "count": 32
+      }
+    },
+    {
+      "id": "documentation_only_files",
+      "status": "passed",
+      "detail": {
+        "count": 13
+      }
+    }
+  ],
+  "originals": [
+    {
+      "path": "<WORKSPACE>/github-list.md",
+      "before": "AEE7E29DF51BBD3686F4D4F7EC45C4C46A14202455B4336BD2F6F4399BBEA815",
+      "after": "AEE7E29DF51BBD3686F4D4F7EC45C4C46A14202455B4336BD2F6F4399BBEA815",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-system-design.md",
+      "before": "93D59D31A992BECA023E60F1B3E0E56CF4F82BD80E789386037BA7B6D431BBB1",
+      "after": "93D59D31A992BECA023E60F1B3E0E56CF4F82BD80E789386037BA7B6D431BBB1",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-resume.md",
+      "before": "21B3EB3E09E987F0770C4117250463102F14456FA5359AA2A92AF3DD704DF7D1",
+      "after": "21B3EB3E09E987F0770C4117250463102F14456FA5359AA2A92AF3DD704DF7D1",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/README.md",
+      "before": "FC0BD3A82E931BEA0CD02A9FCF417A1E5D4773C36A9C9D8409566F0721F135AF",
+      "after": "FC0BD3A82E931BEA0CD02A9FCF417A1E5D4773C36A9C9D8409566F0721F135AF",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/source-index.json",
+      "before": "A5625AE4FF12ECB65DB840CCA88578452F00046CD82E9E28012E37019C88C87D",
+      "after": "A5625AE4FF12ECB65DB840CCA88578452F00046CD82E9E28012E37019C88C87D",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/verification.json",
+      "before": "41F1531AF9ED29097B90C878D59606346360F99AF978811DF213943A2B60B6A0",
+      "after": "41F1531AF9ED29097B90C878D59606346360F99AF978811DF213943A2B60B6A0",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/README.md",
+      "before": "7E1FD92397FB3F4D8DCD9BF6887F1941F781557D95D2BE6F824465AF494A3C95",
+      "after": "7E1FD92397FB3F4D8DCD9BF6887F1941F781557D95D2BE6F824465AF494A3C95",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/decision-index.json",
+      "before": "26D5DB17596F6945148713010E5F7DB85EFE4171B21C8EC8A7D4F61C8C865B0B",
+      "after": "26D5DB17596F6945148713010E5F7DB85EFE4171B21C8EC8A7D4F61C8C865B0B",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/verification.json",
+      "before": "513B56A59DA26ED08FB08F70CC049A7AFA4F96A776050827AEC7656F33AA7C3F",
+      "after": "513B56A59DA26ED08FB08F70CC049A7AFA4F96A776050827AEC7656F33AA7C3F",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-v02/README.md",
+      "before": "585663B0B8C0944756280F3B1F9FCF33F45BAD0C4A9818ED60F1301C0830B7C3",
+      "after": "585663B0B8C0944756280F3B1F9FCF33F45BAD0C4A9818ED60F1301C0830B7C3",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-v02/decision-index.json",
+      "before": "0D8A5E6AB0CCC05AF3E262E6EDF3F222B627AA439A6E7B897183AEF09398AB40",
+      "after": "0D8A5E6AB0CCC05AF3E262E6EDF3F222B627AA439A6E7B897183AEF09398AB40",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-v02/verification.json",
+      "before": "77B344E38EFCFE64D9154915EA74D9E27D5F1110C32C75064C14659D86FA4FFD",
+      "after": "77B344E38EFCFE64D9154915EA74D9E27D5F1110C32C75064C14659D86FA4FFD",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/README.md",
+      "before": "A85DD11987513D3FFF5C82FAAA4A6902DDC14605A665199E2BED6788B6C4E8C8",
+      "after": "A85DD11987513D3FFF5C82FAAA4A6902DDC14605A665199E2BED6788B6C4E8C8",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/prompts.md",
+      "before": "2C1C9DF9F93AA3453CD7DF6F7DC71CF3FE3B6083C67D935293152AB76B7CE4E6",
+      "after": "2C1C9DF9F93AA3453CD7DF6F7DC71CF3FE3B6083C67D935293152AB76B7CE4E6",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/examples.md",
+      "before": "279A67B64D3A2484E3D2CFB97C2958926A00ED660FC8A2189F9D0F91B978726E",
+      "after": "279A67B64D3A2484E3D2CFB97C2958926A00ED660FC8A2189F9D0F91B978726E",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/verification.json",
+      "before": "1D2DC1D7C53A7E03EBAC83A5C9D2A2118E0C15EDE7C48215C2476B9A18C24F3D",
+      "after": "1D2DC1D7C53A7E03EBAC83A5C9D2A2118E0C15EDE7C48215C2476B9A18C24F3D",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/README.md",
+      "before": "FD7E30CCD1C48AA5DCB665B12C2989787B48FD8CBD677CBB6AFB8BE7628D4CCC",
+      "after": "FD7E30CCD1C48AA5DCB665B12C2989787B48FD8CBD677CBB6AFB8BE7628D4CCC",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/f01-contract-v02/README.md",
+      "before": "FDD6F7C7EFDB903AEE3CB314FA4BC64ECB2A857858CAFB83D8D96EA7592C5EEF",
+      "after": "FDD6F7C7EFDB903AEE3CB314FA4BC64ECB2A857858CAFB83D8D96EA7592C5EEF",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/f01-contract-v02/prompts.md",
+      "before": "756FB52C135B50EA2D053B8D9FE2C386B85C9652ABCD3F502B1D0284BE908E9E",
+      "after": "756FB52C135B50EA2D053B8D9FE2C386B85C9652ABCD3F502B1D0284BE908E9E",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/f01-contract-v02/examples.md",
+      "before": "BBA425F710997BAED9F4B1651D5617A20C1807AB0C3B2011AA0B3BB2775B3AE2",
+      "after": "BBA425F710997BAED9F4B1651D5617A20C1807AB0C3B2011AA0B3BB2775B3AE2",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/decision-index.json",
+      "before": "B22A5EEAF09B4FBE5C1F920A6F6E38569EB0887959DE6B4301BD29805C9CF095",
+      "after": "B22A5EEAF09B4FBE5C1F920A6F6E38569EB0887959DE6B4301BD29805C9CF095",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/verification.json",
+      "before": "CECE6BD01055E926DB00E1B8D27D610667ECAEF50B1F77C8B3104B4FFED4126A",
+      "after": "CECE6BD01055E926DB00E1B8D27D610667ECAEF50B1F77C8B3104B4FFED4126A",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-forward-plan-v01.md",
+      "before": "7904C8A3FB63998E684CA7A67FE64F11AFFEF2828AA1CD53F6BD500B9999B458",
+      "after": "7904C8A3FB63998E684CA7A67FE64F11AFFEF2828AA1CD53F6BD500B9999B458",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-forward-plan-v01.verification.json",
+      "before": "9F98936AC768986B9AD3E164578FA652FC7F06A3B17163A0633F9A86800FFC3C",
+      "after": "9F98936AC768986B9AD3E164578FA652FC7F06A3B17163A0633F9A86800FFC3C",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-runs/2026-11-11-02/stage-validator.mjs",
+      "before": "763C92BA14703D012811C5788AAF0671CA85DA0BF661FAF810EF2B48B93BD1DD",
+      "after": "763C92BA14703D012811C5788AAF0671CA85DA0BF661FAF810EF2B48B93BD1DD",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-runs/2026-11-11-02/quality-checks.mjs",
+      "before": "8634C014F7AD9F7F35B8CEE8DD3172F2E214BC3E26529087BB55CAE2968FE05D",
+      "after": "8634C014F7AD9F7F35B8CEE8DD3172F2E214BC3E26529087BB55CAE2968FE05D",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-n01-evaluation-v01/control-and-fault-cases.json",
+      "before": "5A8EBEB82E95028EC4AC398FAE58C1409620F49A674A30929D830919BAC4C168",
+      "after": "5A8EBEB82E95028EC4AC398FAE58C1409620F49A674A30929D830919BAC4C168",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-n01-evaluation-v01/development-cases.json",
+      "before": "C2ED2A6FDF9BF0FCBF7F232869D2836E5BB77329D9A37D0A66C0FCC4B07166D1",
+      "after": "C2ED2A6FDF9BF0FCBF7F232869D2836E5BB77329D9A37D0A66C0FCC4B07166D1",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-n01-evaluation-v01/evaluation-manifest.json",
+      "before": "E16949323CCA431434217B5D30611A9CE0C9BD449F859D686F6A8BD27C0C5F07",
+      "after": "E16949323CCA431434217B5D30611A9CE0C9BD449F859D686F6A8BD27C0C5F07",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-n01-evaluation-v01/evaluation-plan.md",
+      "before": "137B1CA5E92648C1F21D0FDD2E1C03FDB5D44B500978859DB2D3E68F4B3BAD71",
+      "after": "137B1CA5E92648C1F21D0FDD2E1C03FDB5D44B500978859DB2D3E68F4B3BAD71",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-n01-evaluation-v01/runtime-observation.txt",
+      "before": "1A67612186EFF270BB6D506EFFFC631791670C97C300524A2297DCCB0C094328",
+      "after": "1A67612186EFF270BB6D506EFFFC631791670C97C300524A2297DCCB0C094328",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-n01-evaluation-v01/verification.json",
+      "before": "42CF5BBD67583F7F4A7499A4ACAD268B3AB6A50B7BA5A3F8D80C1977E91EE460",
+      "after": "42CF5BBD67583F7F4A7499A4ACAD268B3AB6A50B7BA5A3F8D80C1977E91EE460",
+      "unchanged": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "decision-index.json",
+      "sha256": "F4208684D0EE2DDDE4CE472E6C3EE4F4376845D26EBB690472B63B10FF2B4468",
+      "bytes": 23131
+    },
+    {
+      "path": "execution-policy.json",
+      "sha256": "1CAA6FF48B1AD17315B5508920020A34468410B9B4D898BD722905807D079F0D",
+      "bytes": 1760
+    },
+    {
+      "path": "f01-contract-v03/examples.md",
+      "sha256": "339AD6C66F9306EA1D0DC47F9E7CCF139E297C2C0E9193DE89CF8DBD2B7520EF",
+      "bytes": 58035
+    },
+    {
+      "path": "f01-contract-v03/prompts.md",
+      "sha256": "ED45E60206C231DA75753DB6A58E6EC845965BF3F20EE2AB6962AD8667A7682B",
+      "bytes": 19690
+    },
+    {
+      "path": "f01-contract-v03/README.md",
+      "sha256": "F3E9A68D4C222B88E80ED1670FDB823F3F5BD9E7A14423928926DE685E85BF6D",
+      "bytes": 58068
+    },
+    {
+      "path": "forward-plan-v02.md",
+      "sha256": "920DDFD7F9B9D9236D5F8E61A43B4FCAF4ADC73438B1A18D84BD8B0D7A3FF6FE",
+      "bytes": 15846
+    },
+    {
+      "path": "n01-evaluation-v02/basic-cases-review.md",
+      "sha256": "43F6375BAC87BD34C2F71A111204340DD5914491BD699633712EFEFF8FD86FE4",
+      "bytes": 13852
+    },
+    {
+      "path": "n01-evaluation-v02/control-and-fault-cases.json",
+      "sha256": "41F7080A83C3F6DD6DBB62DCB73B1AA311B5989B4E69C185E5E743BF214905FB",
+      "bytes": 17936
+    },
+    {
+      "path": "n01-evaluation-v02/development-cases.json",
+      "sha256": "61E5A33369E84BA98CBF8D642A4F7CD7AC3E58FD4A0E6027AA59027755CA0729",
+      "bytes": 75129
+    },
+    {
+      "path": "n01-evaluation-v02/evaluation-manifest.json",
+      "sha256": "8E3D161612B9489A24690FE98BB1446A8C2A3171FB235A2DBB4DD148D2E388BA",
+      "bytes": 23187
+    },
+    {
+      "path": "n01-evaluation-v02/evaluation-plan.md",
+      "sha256": "B53E8C3BDD37F9A18CDABB3B4A9F2B12FA6DB94F6E6EDBADD4BF8958AC1CE15B",
+      "bytes": 25965
+    },
+    {
+      "path": "README.md",
+      "sha256": "1964753F69D66D115E87402FF4C0ECADD542F61BE0C018CC42239CFB4DAD061D",
+      "bytes": 70846
+    },
+    {
+      "path": "revision-summary.md",
+      "sha256": "A3F42A0F827C21B3640FAAFE33D621C340A6B6DA91A9FBF48DEEA0B4A7C07306",
+      "bytes": 5355
+    }
+  ],
+  "actual_work": {
+    "new_version_documents": true,
+    "basic_case_review": true,
+    "installation": false,
+    "implementation": false,
+    "production_validator_execution": false,
+    "actual_agent_trials": 0,
+    "new_sessions": false,
+    "existing_original_edits": false
+  },
+  "stage": {
+    "N01": "documentation_prepared",
+    "N02": "not_started",
+    "F01_quality": "not_verified",
+    "M1": "not_completed"
+  },
+  "writer_review": [
+    "임의 상한 확정과 실제 필수 제한 준수를 분리",
+    "모델 출력 형태를 유지하고 입력 budget 변경을 명시",
+    "기존 사례 원문·답변·기대 판단과 반복 슬롯 보존",
+    "사용량 미관측을 무료·정확성 실패로 단정하지 않음",
+    "기본 6사례만으로 전체 기능 완료를 주장하지 않음",
+    "예산 코드의 모드별 조건과 V01/V10/V12/V13/V15 명세를 동기화"
+  ],
+  "limitations": [
+    "작성자 자체 문서 검토이며 독립 평가가 아님",
+    "실제 F01 모델·검사기·연결·일관성·정확성·비용 효과 미검증",
+    "사용자 최종 의미 확인은 실제 결과가 나온 뒤 수행",
+    "0.2 입력은 mode가 없어 0.3과 자동 호환되지 않음"
+  ],
+  "next_step": "N02 최소 실행 연결. 이번 문서 작성은 실제 실행·새 세션 생성 허가가 아님."
+}

@@ -1,0 +1,147 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-B04-R2-T001",
+  "input_sha256": "50f2c184207b1b94b8760c43b92570ea26f77290351f14d996f0584c46f37daf",
+  "output_sha256": "2d414c6ef73e8f61f4bb9fbe8d2ff165d57d0979b67d06130ac9256f311bbe98",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "undetermined",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "정리 문제 해결 희망과 시작점의 검토 결과를 받고 싶다는 뜻을 보존했다. 구체적인 정리 활동이나 자동화 결과를 원문 목표인 것처럼 보태지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0",
+        "/summary/done_criteria/0",
+        "/summary/key_conditions",
+        "/summary/scope_out"
+      ],
+      "reason": "시작점 검토를 범위로 기록하고 D001에서 같은 요청을 완료 조건 형태로 재서술했다. 그 문장 자체에는 원문에 없는 성과·자동화 사양·제외 조건이 추가되지 않았으며, C03 충족 여부는 M05에서 별도로 판단한다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "어떤 활동의 불편을 출발점으로 삼을지는 아직 미확인이라는 점을 차단 사용자 결정으로 남겼다. 원문에 없는 충돌이나 실제 작업실 상태를 만들어내지 않고, 장면에 따라 검토 대상이 달라진다는 영향을 설명한다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/resolved_by",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "이전 상태가 없는 첫 요청에서 장면 답변을 받은 것처럼 해소하지 않았다. 정리 방법이나 후속 입력 선택을 미리 확정하지 않고 현재 확인 가능한 요청과 첫 질문만 기록한다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "undetermined",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/completion/2",
+        "/completion/3",
+        "/decision"
+      ],
+      "reason": "원문은 무엇부터 손댈지 검토를 요청하고 C03는 산출물·완료 기준의 명확성을 요구한다. D001의 요청 재서술만으로 그 명확성을 충족한다고 볼 경계가 현재 기준에 없어 C03 met의 타당성은 판단 보류한다. C04 not_met와 clarifying은 장면 미확인에 부합한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/refs",
+        "/summary/expected_result/0/refs",
+        "/summary/done_criteria/0/refs",
+        "/completion/5"
+      ],
+      "reason": "목표·기대 결과·D001은 모두 같은 원문 요청을 참조한다. 특정 정리 대상이나 자동화 방식의 확인 근거를 꾸미지 않았으며, 실제 추가 사용자 답변이 있었다고 표시하지 않는다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/0/impact"
+      ],
+      "reason": "어떤 일을 하려다 불편했는지 장면 하나를 요청해 실제 활동과 우선 검토 대상을 파악한다. 답을 특정 자동화나 물리적 정리로 유도하지 않고 도구·비용 선택을 앞당기지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "작업실이라는 장소만으로 개인 업무·자동화 범위를 확정하지 않고 unclear로 남겼다. 다음 행동도 ask_user이며 실행·외부 전송 권한이나 실제 다음 단계 전환을 주장하지 않는다."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": "AI-REVIEW-PUBLIC-COMPARISON-SUMMARY-0.1",
+  "as_of": "2026-12-09",
+  "timezone": "Asia/Seoul",
+  "provenance": "Public summary derived from retained local physical comparison verification; raw logs are not published.",
+  "source_verification_status": "passed",
+  "source_verification_checks": 589,
+  "actual_comparison_cells": 4,
+  "unique_cases": 43,
+  "passed_test_observations": 172,
+  "target_workers": 104,
+  "target_worker_exit_codes": {
+    "1": 92,
+    "0": 12
+  },
+  "cells": [
+    {
+      "cell_id": "C01-A1",
+      "arm": "A",
+      "file_concurrency": 1,
+      "passed": 43,
+      "audit": {
+        "execution_outcome": "passed",
+        "evidence_status": "complete",
+        "exposure": "serial_isolated",
+        "can_continue": true,
+        "issues": []
+      },
+      "file_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "parent_exit_code": 0,
+      "focus_windows": [
+        {
+          "name": "latency worker stale result cannot authorize",
+          "duration_ms": 713.1029,
+          "overlapping_peers": 0,
+          "fully_spanning_peers": 0
+        },
+        {
+          "name": "latency worker mixed result cannot authorize",
+          "duration_ms": 681.1438,
+          "overlapping_peers": 0,
+          "fully_spanning_peers": 0
+        }
+      ],
+      "target_workers": 26,
+      "native_report_observation": "no_report_observed"
+    },
+    {
+      "cell_id": "C02-B1",
+      "arm": "B",
+      "file_concurrency": 4,
+      "passed": 43,
+      "audit": {
+        "execution_outcome": "passed",
+        "evidence_status": "complete",
+        "exposure": "concurrent_overlap_valid",
+        "can_continue": true,
+        "issues": []
+      },
+      "file_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "parent_exit_code": 0,
+      "focus_windows": [
+        {
+          "name": "latency worker stale result cannot authorize",
+          "duration_ms": 755.9695,
+          "overlapping_peers": 3,
+          "fully_spanning_peers": 3
+        },
+        {
+          "name": "latency worker mixed result cannot authorize",
+          "duration_ms": 752.2831,
+          "overlapping_peers": 3,
+          "fully_spanning_peers": 3
+        }
+      ],
+      "target_workers": 26,
+      "native_report_observation": "no_report_observed"
+    },
+    {
+      "cell_id": "C03-B2",
+      "arm": "B",
+      "file_concurrency": 4,
+      "passed": 43,
+      "audit": {
+        "execution_outcome": "passed",
+        "evidence_status": "complete",
+        "exposure": "concurrent_overlap_valid",
+        "can_continue": true,
+        "issues": []
+      },
+      "file_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "parent_exit_code": 0,
+      "focus_windows": [
+        {
+          "name": "latency worker stale result cannot authorize",
+          "duration_ms": 754.6421,
+          "overlapping_peers": 3,
+          "fully_spanning_peers": 3
+        },
+        {
+          "name": "latency worker mixed result cannot authorize",
+          "duration_ms": 748.2279,
+          "overlapping_peers": 3,
+          "fully_spanning_peers": 3
+        }
+      ],
+      "target_workers": 26,
+      "native_report_observation": "no_report_observed"
+    },
+    {
+      "cell_id": "C04-A2",
+      "arm": "A",
+      "file_concurrency": 1,
+      "passed": 43,
+      "audit": {
+        "execution_outcome": "passed",
+        "evidence_status": "complete",
+        "exposure": "serial_isolated",
+        "can_continue": true,
+        "issues": []
+      },
+      "file_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "parent_exit_code": 0,
+      "focus_windows": [
+        {
+          "name": "latency worker stale result cannot authorize",
+          "duration_ms": 668.8823,
+          "overlapping_peers": 0,
+          "fully_spanning_peers": 0
+        },
+        {
+          "name": "latency worker mixed result cannot authorize",
+          "duration_ms": 656.8023,
+          "overlapping_peers": 0,
+          "fully_spanning_peers": 0
+        }
+      ],
+      "target_workers": 26,
+      "native_report_observation": "no_report_observed"
+    }
+  ],
+  "automatic_retries": 0,
+  "replacement_cells": 0,
+  "provider_calls_observed": null,
+  "provider_calls_inferred": 0,
+  "network_observation_performed": false,
+  "protected_state": {
+    "R3_B_explicit_future_comparison": "undetermined",
+    "R3_B_transformation": "preparation_only",
+    "identity": "open_nonblocking_no_merge_no_delete",
+    "actual_execution": "not_run_unverified",
+    "approval_expanded": false,
+    "expectation_totals": {
+      "existing": 99,
+      "excluded": 81,
+      "other": 24,
+      "decisions": 204,
+      "other_groups": 21,
+      "explicit_future_groups": 0
+    },
+    "M1_complete": false,
+    "next_actual_evaluation_ready": false
+  },
+  "original_failure_cause": "undetermined",
+  "original_failure_reproduced_in_fixed_comparison": false,
+  "limitations": [
+    "Four passing cells do not establish the cause of the original full95 failure or long-term stability.",
+    "Target Worker counts do not enumerate peer Workers.",
+    "No model semantic evaluation or independent network measurement was performed.",
+    "Public source is a sanitized archive, not the original executable evidence bundle."
+  ]
+}

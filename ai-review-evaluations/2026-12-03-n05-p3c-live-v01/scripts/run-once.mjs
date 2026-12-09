@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync,openSync,writeSync,closeSync} from 'node:fs';
+import {spawn} from 'node:child_process';
+import {resolve,join} from 'node:path';
+const root=resolve(import.meta.dirname,'..'),ready=JSON.parse(readFileSync(join(root,'records/live-readiness.json')));
+if(ready.status!=='passed')throw new Error('Live readiness not passed');
+const args=[join(root,'candidate/scripts/evaluate.mjs'),'--run','--live','--directory',root,'--plan',join(root,'plan'),'--authorization',ready.authorization.record_ref,'--environment',ready.environment.record_ref,'--local-check',ready.local_check.record_ref,'--control',ready.control_file];
+const start={started_at:new Date().toISOString(),executable:process.execPath,args,cwd:root,automatic_retries:0};
+writeFileSync(join(root,'records/live-launch.json'),JSON.stringify(start,null,2)+'\n',{flag:'wx'});
+const out=openSync(join(root,'records/live-stdout.txt'),'wx'),err=openSync(join(root,'records/live-stderr.txt'),'wx');
+const child=spawn(process.execPath,args,{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});
+child.stdout.on('data',b=>{writeSync(out,b);process.stdout.write(b);});child.stderr.on('data',b=>{writeSync(err,b);process.stderr.write(b);});
+let launchError=null;child.on('error',e=>{launchError=e.message;});
+child.on('close',(code,signal)=>{closeSync(out);closeSync(err);const end={...start,ended_at:new Date().toISOString(),exit_code:code,signal,error:launchError};writeFileSync(join(root,'records/live-exit.json'),JSON.stringify(end,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({exit_code:code,signal,error:launchError}));process.exitCode=typeof code==='number'?code:1;});

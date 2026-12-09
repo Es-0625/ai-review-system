@@ -1,0 +1,54 @@
+{
+  "pass": true,
+  "development_only": true,
+  "checks": [
+    {
+      "label": "valid_full_handoff",
+      "expected": true,
+      "actual": true,
+      "errors": []
+    },
+    {
+      "label": "reject_string_conflict_check",
+      "expected": false,
+      "actual": false,
+      "errors": [
+        "synthesize.conflicts[0].next_check: expected object",
+        "synthesize.conflicts[0].next_check: expected object"
+      ]
+    },
+    {
+      "label": "reject_forged_implementation_ready",
+      "expected": false,
+      "actual": false,
+      "errors": [
+        "summary.readiness.implementation_prompt.ready: expected false",
+        "summary.ready_for_implementation_prompt: expected false"
+      ]
+    },
+    {
+      "label": "reject_readiness_reason_alias",
+      "expected": false,
+      "actual": false,
+      "errors": [
+        "synthesize.readiness.implementation_prompt.reason: required",
+        "synthesize.readiness.implementation_prompt.readiness_reason: additional property is not allowed; use declared extensions",
+        "summary.readiness.implementation_prompt.reason: required",
+        "summary.readiness.implementation_prompt.readiness_reason: additional property is not allowed; use declared extensions",
+        "synthesize.readiness.implementation_prompt.reason: required",
+        "synthesize.readiness.implementation_prompt.readiness_reason: additional property is not allowed; use declared extensions"
+      ]
+    },
+    {
+      "label": "reject_malformed_nested_value",
+      "expected": false,
+      "actual": false,
+      "errors": [
+        "synthesize.coverage: expected array",
+        "summary.coverage: expected array",
+        "summary.readiness.implementation_prompt.blocking_criteria: expected [\"C1\",\"C2\",\"C3\",\"C4\",\"C5\",\"C6\"]",
+        "synthesize.coverage: expected array"
+      ]
+    }
+  ]
+}

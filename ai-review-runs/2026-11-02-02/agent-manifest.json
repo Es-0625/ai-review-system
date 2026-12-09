@@ -1,0 +1,109 @@
+{
+  "session_id": "<SESSION_ID_REDACTED>",
+  "run_id": "2026-11-02-02",
+  "date": "2026-11-02",
+  "timezone": "Asia/Seoul",
+  "prompt_revision": "0.3",
+  "output_schema_version": "0.1",
+  "judgment_output_count": 8,
+  "distinct_agents": 8,
+  "record_only_followups": 1,
+  "entries": [
+    {
+      "agent": "/root/e2e_v03_plan",
+      "phase": "plan",
+      "prompt_revision": "0.3",
+      "input": "inputs/01-plan.md",
+      "payload": "payloads/01-plan.json",
+      "output": "outputs/01-plan.json",
+      "fresh_context": true,
+      "status": "completed",
+      "note": "Output directory was prepared after first storage error. Same initial judgment JSON saved in a record-only follow-up; no content repair."
+    },
+    {
+      "agent": "/root/e2e_v03_value",
+      "phase": "review",
+      "role_id": "value",
+      "criterion_id": "C1",
+      "prompt_revision": "0.3",
+      "input": "inputs/02-C1.md",
+      "payload": "payloads/02-C1.json",
+      "output": "outputs/02-C1.json",
+      "fresh_context": true,
+      "status": "completed"
+    },
+    {
+      "agent": "/root/e2e_v03_workflow",
+      "phase": "review",
+      "role_id": "workflow",
+      "criterion_id": "C2",
+      "prompt_revision": "0.3",
+      "input": "inputs/02-C2.md",
+      "payload": "payloads/02-C2.json",
+      "output": "outputs/02-C2.json",
+      "fresh_context": true,
+      "status": "completed"
+    },
+    {
+      "agent": "/root/e2e_v03_technology",
+      "phase": "review",
+      "role_id": "technology",
+      "criterion_id": "C3",
+      "prompt_revision": "0.3",
+      "input": "inputs/02-C3.md",
+      "payload": "payloads/02-C3.json",
+      "output": "outputs/02-C3.json",
+      "fresh_context": true,
+      "status": "completed"
+    },
+    {
+      "agent": "/root/e2e_v03_operations",
+      "phase": "review",
+      "role_id": "operations",
+      "criterion_id": "C4",
+      "prompt_revision": "0.3",
+      "input": "inputs/02-C4.md",
+      "payload": "payloads/02-C4.json",
+      "output": "outputs/02-C4.json",
+      "fresh_context": true,
+      "status": "completed"
+    },
+    {
+      "agent": "/root/e2e_v03_access",
+      "phase": "review",
+      "role_id": "access_recovery",
+      "criterion_id": "C5",
+      "prompt_revision": "0.3",
+      "input": "inputs/02-C5.md",
+      "payload": "payloads/02-C5.json",
+      "output": "outputs/02-C5.json",
+      "fresh_context": true,
+      "status": "completed"
+    },
+    {
+      "agent": "/root/e2e_v03_alternatives",
+      "phase": "review",
+      "role_id": "alternatives",
+      "criterion_id": "C6",
+      "prompt_revision": "0.3",
+      "input": "inputs/02-C6.md",
+      "payload": "payloads/02-C6.json",
+      "output": "outputs/02-C6.json",
+      "fresh_context": true,
+      "status": "completed"
+    },
+    {
+      "agent": "/root/e2e_v03_synthesize",
+      "phase": "synthesize",
+      "prompt_revision": "0.3",
+      "input": "inputs/03-synthesize.md",
+      "payload": "payloads/03-synthesize.json",
+      "output": "outputs/03-synthesize.json",
+      "fresh_context": true,
+      "status": "completed"
+    }
+  ],
+  "execution_notes": [
+    "최초 배정 판단 뒤 저장 시 outputs 폴더가 없어 기록이 실패했다. 실행 관리자가 폴더를 생성하고 같은 JSON을 저장하게 했다. 검토 내용의 재판단·형식 보완 재시도와 구분한다."
+  ]
+}

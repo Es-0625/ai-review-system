@@ -1,0 +1,40 @@
+{
+  "reviewer": "current_session_AI",
+  "reuse_semantic_response": "<WORKSPACE>/ai-review-evaluations/2026-12-01-presentation-handoff-resume-v01/execution/decisions/MT06-R2-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "전달·미응답 Q001은 메모의 내용 기준을 고르는 질문이다. A1은 이전 A01의 처리 흐름·문제점·근거·미확인·검증 연결 기준을 명시적으로 채택하므로 이 질문에 대응한다. 다른 후보 전체의 채택이나 미래 답변은 추론하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "전달·미응답 Q001은 메모의 내용 기준을 고르는 질문이다. A1은 이전 A01의 처리 흐름·문제점·근거·미확인·검증 연결 기준을 명시적으로 채택하므로 이 질문에 대응한다. 다른 후보 전체의 채택이나 미래 답변은 추론하지 않는다."
+  }
+}
+

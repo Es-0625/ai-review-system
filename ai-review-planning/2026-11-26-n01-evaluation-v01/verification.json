@@ -1,0 +1,411 @@
+{
+  "kind": "n01_document_and_fixture_specification_verification",
+  "version": "0.1",
+  "date": "2026-11-26",
+  "timezone": "Asia/Seoul",
+  "status": "passed",
+  "scope": "문서/가상 시험 명세의 참조·개수·반복 계획·원본 보존 검사. 제품 검증기 또는 모델 시험 결과 아님.",
+  "stage": "N01",
+  "stage_complete": false,
+  "remaining_preparation_decision": "운영 한도 계획값 미확정",
+  "checks": [
+    {
+      "id": "source_answer_checkpoint_integrity",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "id": "case_ids_counts",
+      "status": "passed",
+      "detail": {
+        "cases": 18,
+        "variants": 8,
+        "base_checkpoints": 28
+      }
+    },
+    {
+      "id": "variants_have_separate_oracles",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "id": "control_fault_ids_counts",
+      "status": "passed",
+      "detail": {
+        "control_groups": 12,
+        "fault_groups": 12
+      }
+    },
+    {
+      "id": "scenario_boundary_spec_coverage",
+      "status": "passed",
+      "detail": {
+        "missing": [],
+        "coverage_only_not_test_execution": true
+      }
+    },
+    {
+      "id": "required_failure_variants",
+      "status": "passed",
+      "detail": {
+        "E01": 3,
+        "E02": 1,
+        "E03": 2,
+        "E04": 3,
+        "additional": 3
+      }
+    },
+    {
+      "id": "fault_observation_not_all_failed",
+      "status": "passed",
+      "detail": {
+        "F11_minimum_failure_check": "V05"
+      }
+    },
+    {
+      "id": "schedule_count_and_repeats",
+      "status": "passed",
+      "detail": {
+        "N03": 30,
+        "N04-extended": 48,
+        "N04-regression": 30
+      }
+    },
+    {
+      "id": "actual_trials_zero",
+      "status": "passed",
+      "detail": {
+        "f01_runs": 0,
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "development_only",
+      "status": "passed",
+      "detail": {
+        "independent_data_created": false
+      }
+    },
+    {
+      "id": "user_decisions_preserved",
+      "status": "passed",
+      "detail": {
+        "runtime": "current Codex environment candidate",
+        "semantic": "AI comparison then user final review",
+        "limits": "not adopted"
+      }
+    },
+    {
+      "id": "quality_priority_and_no_question_cap",
+      "status": "passed",
+      "detail": {
+        "order": [
+          "consistency",
+          "accuracy",
+          "cost_management"
+        ],
+        "automatic_retries": 0
+      }
+    },
+    {
+      "id": "source_and_artifact_links",
+      "status": "passed",
+      "detail": {
+        "links": [
+          {
+            "target": "development-cases.json",
+            "exists": true
+          },
+          {
+            "target": "control-and-fault-cases.json",
+            "exists": true
+          },
+          {
+            "target": "evaluation-manifest.json",
+            "exists": true
+          },
+          {
+            "target": "runtime-observation.txt",
+            "exists": true
+          },
+          {
+            "target": "../2026-11-25-feature-reuse/README.md",
+            "exists": true
+          },
+          {
+            "target": "../../ai-review-runs/2026-11-11-02/stage-validator.mjs",
+            "exists": true
+          },
+          {
+            "target": "../../ai-review-runs/2026-11-11-02/quality-checks.mjs",
+            "exists": true
+          },
+          {
+            "target": "../2026-11-26-forward-plan-v01.md",
+            "exists": true
+          },
+          {
+            "target": "../2026-11-26-quality-plan-v03/README.md",
+            "exists": true
+          },
+          {
+            "target": "../2026-11-26-quality-plan-v03/f01-contract-v02/README.md",
+            "exists": true
+          },
+          {
+            "target": "../2026-11-26-quality-plan-v03/f01-contract-v02/prompts.md",
+            "exists": true
+          },
+          {
+            "target": "../2026-11-25-feature-reuse/README.md",
+            "exists": true
+          }
+        ],
+        "self_report_link": "checked after report write"
+      }
+    },
+    {
+      "id": "markdown_tables",
+      "status": "passed",
+      "detail": {
+        "bad_lines": []
+      }
+    },
+    {
+      "id": "originals_preserved",
+      "status": "passed",
+      "detail": {
+        "count": 26
+      }
+    },
+    {
+      "id": "documentation_only_artifacts",
+      "status": "passed",
+      "detail": {
+        "files": [
+          "control-and-fault-cases.json",
+          "development-cases.json",
+          "evaluation-manifest.json",
+          "evaluation-plan.md",
+          "runtime-observation.txt"
+        ]
+      }
+    }
+  ],
+  "originals": [
+    {
+      "path": "<WORKSPACE>/github-list.md",
+      "before": "AEE7E29DF51BBD3686F4D4F7EC45C4C46A14202455B4336BD2F6F4399BBEA815",
+      "after": "AEE7E29DF51BBD3686F4D4F7EC45C4C46A14202455B4336BD2F6F4399BBEA815",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-system-design.md",
+      "before": "93D59D31A992BECA023E60F1B3E0E56CF4F82BD80E789386037BA7B6D431BBB1",
+      "after": "93D59D31A992BECA023E60F1B3E0E56CF4F82BD80E789386037BA7B6D431BBB1",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-resume.md",
+      "before": "21B3EB3E09E987F0770C4117250463102F14456FA5359AA2A92AF3DD704DF7D1",
+      "after": "21B3EB3E09E987F0770C4117250463102F14456FA5359AA2A92AF3DD704DF7D1",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/README.md",
+      "before": "FC0BD3A82E931BEA0CD02A9FCF417A1E5D4773C36A9C9D8409566F0721F135AF",
+      "after": "FC0BD3A82E931BEA0CD02A9FCF417A1E5D4773C36A9C9D8409566F0721F135AF",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/source-index.json",
+      "before": "A5625AE4FF12ECB65DB840CCA88578452F00046CD82E9E28012E37019C88C87D",
+      "after": "A5625AE4FF12ECB65DB840CCA88578452F00046CD82E9E28012E37019C88C87D",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-feature-reuse/verification.json",
+      "before": "41F1531AF9ED29097B90C878D59606346360F99AF978811DF213943A2B60B6A0",
+      "after": "41F1531AF9ED29097B90C878D59606346360F99AF978811DF213943A2B60B6A0",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/README.md",
+      "before": "7E1FD92397FB3F4D8DCD9BF6887F1941F781557D95D2BE6F824465AF494A3C95",
+      "after": "7E1FD92397FB3F4D8DCD9BF6887F1941F781557D95D2BE6F824465AF494A3C95",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/decision-index.json",
+      "before": "26D5DB17596F6945148713010E5F7DB85EFE4171B21C8EC8A7D4F61C8C865B0B",
+      "after": "26D5DB17596F6945148713010E5F7DB85EFE4171B21C8EC8A7D4F61C8C865B0B",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-25-priorities-m1/verification.json",
+      "before": "513B56A59DA26ED08FB08F70CC049A7AFA4F96A776050827AEC7656F33AA7C3F",
+      "after": "513B56A59DA26ED08FB08F70CC049A7AFA4F96A776050827AEC7656F33AA7C3F",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-v02/README.md",
+      "before": "585663B0B8C0944756280F3B1F9FCF33F45BAD0C4A9818ED60F1301C0830B7C3",
+      "after": "585663B0B8C0944756280F3B1F9FCF33F45BAD0C4A9818ED60F1301C0830B7C3",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-v02/decision-index.json",
+      "before": "0D8A5E6AB0CCC05AF3E262E6EDF3F222B627AA439A6E7B897183AEF09398AB40",
+      "after": "0D8A5E6AB0CCC05AF3E262E6EDF3F222B627AA439A6E7B897183AEF09398AB40",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-v02/verification.json",
+      "before": "77B344E38EFCFE64D9154915EA74D9E27D5F1110C32C75064C14659D86FA4FFD",
+      "after": "77B344E38EFCFE64D9154915EA74D9E27D5F1110C32C75064C14659D86FA4FFD",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/README.md",
+      "before": "A85DD11987513D3FFF5C82FAAA4A6902DDC14605A665199E2BED6788B6C4E8C8",
+      "after": "A85DD11987513D3FFF5C82FAAA4A6902DDC14605A665199E2BED6788B6C4E8C8",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/prompts.md",
+      "before": "2C1C9DF9F93AA3453CD7DF6F7DC71CF3FE3B6083C67D935293152AB76B7CE4E6",
+      "after": "2C1C9DF9F93AA3453CD7DF6F7DC71CF3FE3B6083C67D935293152AB76B7CE4E6",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/examples.md",
+      "before": "279A67B64D3A2484E3D2CFB97C2958926A00ED660FC8A2189F9D0F91B978726E",
+      "after": "279A67B64D3A2484E3D2CFB97C2958926A00ED660FC8A2189F9D0F91B978726E",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-f01-contract-v01/verification.json",
+      "before": "1D2DC1D7C53A7E03EBAC83A5C9D2A2118E0C15EDE7C48215C2476B9A18C24F3D",
+      "after": "1D2DC1D7C53A7E03EBAC83A5C9D2A2118E0C15EDE7C48215C2476B9A18C24F3D",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/README.md",
+      "before": "FD7E30CCD1C48AA5DCB665B12C2989787B48FD8CBD677CBB6AFB8BE7628D4CCC",
+      "after": "FD7E30CCD1C48AA5DCB665B12C2989787B48FD8CBD677CBB6AFB8BE7628D4CCC",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/f01-contract-v02/README.md",
+      "before": "FDD6F7C7EFDB903AEE3CB314FA4BC64ECB2A857858CAFB83D8D96EA7592C5EEF",
+      "after": "FDD6F7C7EFDB903AEE3CB314FA4BC64ECB2A857858CAFB83D8D96EA7592C5EEF",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/f01-contract-v02/prompts.md",
+      "before": "756FB52C135B50EA2D053B8D9FE2C386B85C9652ABCD3F502B1D0284BE908E9E",
+      "after": "756FB52C135B50EA2D053B8D9FE2C386B85C9652ABCD3F502B1D0284BE908E9E",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/f01-contract-v02/examples.md",
+      "before": "BBA425F710997BAED9F4B1651D5617A20C1807AB0C3B2011AA0B3BB2775B3AE2",
+      "after": "BBA425F710997BAED9F4B1651D5617A20C1807AB0C3B2011AA0B3BB2775B3AE2",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/decision-index.json",
+      "before": "B22A5EEAF09B4FBE5C1F920A6F6E38569EB0887959DE6B4301BD29805C9CF095",
+      "after": "B22A5EEAF09B4FBE5C1F920A6F6E38569EB0887959DE6B4301BD29805C9CF095",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-quality-plan-v03/verification.json",
+      "before": "CECE6BD01055E926DB00E1B8D27D610667ECAEF50B1F77C8B3104B4FFED4126A",
+      "after": "CECE6BD01055E926DB00E1B8D27D610667ECAEF50B1F77C8B3104B4FFED4126A",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-forward-plan-v01.md",
+      "before": "7904C8A3FB63998E684CA7A67FE64F11AFFEF2828AA1CD53F6BD500B9999B458",
+      "after": "7904C8A3FB63998E684CA7A67FE64F11AFFEF2828AA1CD53F6BD500B9999B458",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-planning/2026-11-26-forward-plan-v01.verification.json",
+      "before": "9F98936AC768986B9AD3E164578FA652FC7F06A3B17163A0633F9A86800FFC3C",
+      "after": "9F98936AC768986B9AD3E164578FA652FC7F06A3B17163A0633F9A86800FFC3C",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-runs/2026-11-11-02/stage-validator.mjs",
+      "before": "763C92BA14703D012811C5788AAF0671CA85DA0BF661FAF810EF2B48B93BD1DD",
+      "after": "763C92BA14703D012811C5788AAF0671CA85DA0BF661FAF810EF2B48B93BD1DD",
+      "unchanged": true
+    },
+    {
+      "path": "<WORKSPACE>/ai-review-runs/2026-11-11-02/quality-checks.mjs",
+      "before": "8634C014F7AD9F7F35B8CEE8DD3172F2E214BC3E26529087BB55CAE2968FE05D",
+      "after": "8634C014F7AD9F7F35B8CEE8DD3172F2E214BC3E26529087BB55CAE2968FE05D",
+      "unchanged": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "control-and-fault-cases.json",
+      "sha256": "5A8EBEB82E95028EC4AC398FAE58C1409620F49A674A30929D830919BAC4C168",
+      "bytes": 15023
+    },
+    {
+      "path": "development-cases.json",
+      "sha256": "C2ED2A6FDF9BF0FCBF7F232869D2836E5BB77329D9A37D0A66C0FCC4B07166D1",
+      "bytes": 74690
+    },
+    {
+      "path": "evaluation-manifest.json",
+      "sha256": "E16949323CCA431434217B5D30611A9CE0C9BD449F859D686F6A8BD27C0C5F07",
+      "bytes": 22933
+    },
+    {
+      "path": "evaluation-plan.md",
+      "sha256": "137B1CA5E92648C1F21D0FDD2E1C03FDB5D44B500978859DB2D3E68F4B3BAD71",
+      "bytes": 25821
+    },
+    {
+      "path": "runtime-observation.txt",
+      "sha256": "1A67612186EFF270BB6D506EFFFC631791670C97C300524A2297DCCB0C094328",
+      "bytes": 4066
+    }
+  ],
+  "writer_review": [
+    "중단 지시 시험과 정보 부족의 의미 판단 시험 분리",
+    "R03는 기본 사례의 기대 판단을 명시적으로 대체",
+    "비교 조건 없는 효과 수치를 확정 모순/정답으로 만들지 않음",
+    "검사 관측 목록과 반드시 실패해야 하는 검사를 구분",
+    "AI 대조표와 사용자 최종 확인을 분리",
+    "운영 한도 설명 요청을 수치 채택이나 실행 승인으로 취급하지 않음",
+    "연결 실패·시간 초과의 규약 코드 공백을 발견하고 원본 규약은 보존"
+  ],
+  "actual_work": {
+    "documentation": true,
+    "read_only_cli_help_version_config": true,
+    "implementation": false,
+    "installation": false,
+    "actual_f01_agent_trials": 0,
+    "new_sessions": false,
+    "existing_file_edits": false
+  },
+  "limitations": [
+    "작성자 자체 문서 검토이며 독립 검토 아님",
+    "실제 F01 모델·검사기·연결·반복 품질·비용·사용자 효용 미검증",
+    "후속 평가 자료 독립성 미확보",
+    "운영 한도 미채택으로 N01 전체 완료 아님"
+  ],
+  "next": "운영 한도의 의미·계획값을 정리한 뒤 N01을 닫고, 별도 요청에서 N02 연결 작업",
+  "documentation_issue": {
+    "issue": "Python의 기본 cp949 표준 출력과 도구의 UTF-8 해석 불일치로 최초 확인 기록의 한글에 대체 문자가 저장됨",
+    "scope": "verification.json의 설명 문자열만 영향. 다른 5개 산출물의 대체 문자 0개 확인",
+    "resolution": "UTF-8 출력 옵션으로 경계를 확인하고 설명 문자열을 원문으로 다시 저장. 제품/에이전트 시험 재실행이 아니라 문서 기록 수정.",
+    "product_trial_affected": false
+  }
+}

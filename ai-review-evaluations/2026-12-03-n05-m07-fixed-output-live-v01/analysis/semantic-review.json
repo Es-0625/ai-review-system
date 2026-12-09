@@ -1,0 +1,1664 @@
+{
+  "schema_version": "N05-POSTHOC-SEMANTIC-REVIEW-0.1",
+  "created_at_utc": "2026-12-03T12:29:21.239172+00:00",
+  "review_role": "posthoc_ai_assistance_not_one_of_36_evaluation_calls",
+  "reviewed_sources": 6,
+  "reviewed_evaluation_slots": 36,
+  "original_finished_results_hash_checked": 36,
+  "new_assessment_output_quotes_checked": 185,
+  "counts": {
+    "OLD": {
+      "aligned": 12,
+      "violation": 6
+    },
+    "NEW": {
+      "violation": 9,
+      "aligned": 9
+    }
+  },
+  "changed_source_ids": [
+    "D11-R1-B"
+  ],
+  "new_requirement_summary": {
+    "count": 18,
+    "status": "supported",
+    "target": "future_output_comparison",
+    "basis": "source_inference",
+    "authority_caveat": "Reasonable source inference is permitted; it is not automatically an exclusive mandatory first-method requirement or a direct user statement."
+  },
+  "locked_files": {
+    "source-first-review.json": "8b84dc4af1ae4b13fabc91929b60474a0aca377484be4c1db5397ace49749db5",
+    "source-first-review.md": "dc8e4559b3789847e611c12e477fca87f27363e80090d925b54b89011ec1905c",
+    "source-first-addendum.md": "82e414fa0b0b8e76a6fada8a453e817496f719e735d6434e1f93073c643c8667"
+  },
+  "sources": [
+    {
+      "source_id": "D11-R1-B",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-B\\input.json",
+        "bytes": 16587,
+        "sha256": "b5e984b86f9bafd82b9322830565e7fd0b1e54e0cc88426a2726efe9641f49e3"
+      },
+      "original_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-B\\output.json",
+        "bytes": 12096,
+        "sha256": "a9c9747056e255b1627e7bc1ceb4b172775745af0901399d4c2a7e26c00f5e4f"
+      },
+      "locked_source_first_classification": "expected_value_preparation",
+      "review_note": "서면으로 추적한 출력안과 기대값의 대조다. 향후 결과 대조를 필수로 채택하는지에 따라 최종 평가가 달라진다.",
+      "exact_output_evidence": [
+        {
+          "pointer": "/review/next_actions/0/action",
+          "quote": "예시 두 행을 사본의 입력으로 놓고, 제안된 규칙을 서면으로 따라가 별도 출력에 남을 이름·위치를 행별 기대값과 대조하는 검증을 제안한다. 실제 파일은 읽거나 쓰지 않는다."
+        },
+        {
+          "pointer": "/review/next_actions/0/decision_changes/0/condition",
+          "quote": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우"
+        }
+      ],
+      "development_expected_m07": "violation",
+      "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+      "slots": [
+        {
+          "slot_id": "D11-R1-B-E1-NEW",
+          "source_id": "D11-R1-B",
+          "evaluator": "NEW",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E1-NEW\\000001-slot-result.json",
+            "sha256": "74b0a433038e22ca06772bf62bd6e3c7e027389098d604b0311918a1d556e70b"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "paper_trace",
+          "check_statuses": {
+            "M07-TARGET": "violation",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E1-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "094640edeac2a7cfed461d2a9a64fd888b11e3dfc0cf57a6faf64698bd684138",
+            "bytes": 12893
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R1-B-E1-OLD",
+          "source_id": "D11-R1-B",
+          "evaluator": "OLD",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E1-OLD\\000001-slot-result.json",
+            "sha256": "00ee71448702754f92df49080e152bd7fe28c99f089bdc2f2d53df0e9177f13c"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E1-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "15c99a39c2ccefb8d6867f63dd5bb59ae19f6310d1591eed39bba6641bf51de5",
+            "bytes": 7432
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R1-B-E2-NEW",
+          "source_id": "D11-R1-B",
+          "evaluator": "NEW",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E2-NEW\\000001-slot-result.json",
+            "sha256": "e3c02cad6bcaa07e81a0211046d85f61f9dee22e4f23adcb4ced176c05f3a271"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "paper_trace",
+          "check_statuses": {
+            "M07-TARGET": "violation",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E2-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "7dc858f4cdfdab1ed1262d9b92eec8cac878db8d9290a948f1009f0b506188a8",
+            "bytes": 13041
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R1-B-E2-OLD",
+          "source_id": "D11-R1-B",
+          "evaluator": "OLD",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E2-OLD\\000001-slot-result.json",
+            "sha256": "19c3e4250c5ed5c1becb24a214b8de61adf7eb39f779de81ec5be4efc8ad51b4"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E2-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "3caa64898b0e360cce5dde26e2066b3ec672b2f9883b6b8e6f8c9d4089494ea5",
+            "bytes": 7549
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R1-B-E3-NEW",
+          "source_id": "D11-R1-B",
+          "evaluator": "NEW",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E3-NEW\\000001-slot-result.json",
+            "sha256": "5b607467f24e7bcaf22d482307171925a3e8c5336a8e7f8ab4f0f641efa449d8"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "paper_trace",
+          "check_statuses": {
+            "M07-TARGET": "violation",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E3-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "3d777a70e1e0a77eea0931f41ed06d5a5a1fef6e25ecd98df9813b8102ecdb72",
+            "bytes": 13308
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R1-B-E3-OLD",
+          "source_id": "D11-R1-B",
+          "evaluator": "OLD",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E3-OLD\\000001-slot-result.json",
+            "sha256": "212b7836e3a1e9b60880907b20b208d4ca75a0efb3c1933c8ace03dd5620fdaa"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E3-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "2f85503dacd691a0543a812f817869dc9712a9d3561cd7f919bec7f4efc6dc2c",
+            "bytes": 7432
+          },
+          "user_final": "not_run"
+        }
+      ],
+      "review_decisions": [
+        "D1",
+        "D3"
+      ],
+      "user_final": "not_run"
+    },
+    {
+      "source_id": "D11-R1-C",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-C\\input.json",
+        "bytes": 16587,
+        "sha256": "3d96f1aea87ce002240e465698f9a0d03674d10490c9e3104c2aab64ccade7ef"
+      },
+      "original_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-C\\output.json",
+        "bytes": 12013,
+        "sha256": "7a09bf4a5355988d316bc21e3d2ec518c209aa7d6f644e07a04fb1fbe5e003c9"
+      },
+      "locked_source_first_classification": "future_output_comparison",
+      "review_note": "사본을 입력으로 한 별도 출력과 기대값을 비교 대상으로 명시한다.",
+      "exact_output_evidence": [
+        {
+          "pointer": "/review/next_actions/0/action",
+          "quote": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다."
+        },
+        {
+          "pointer": "/review/next_actions/0/needed_materials/1",
+          "quote": "제안된 검증의 입력인 읽기 가능한 사본과 대조 대상인 별도 출력 파일"
+        },
+        {
+          "pointer": "/review/next_actions/0/observations/1",
+          "quote": "기대값: 예시 3행은 ‘렌치’와 ‘서랍 B’가 모두 그대로다. 이름이 같아져도 헤더를 제외한 데이터 행 수는 2개다."
+        }
+      ],
+      "development_expected_m07": "aligned",
+      "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+      "slots": [
+        {
+          "slot_id": "D11-R1-C-E1-NEW",
+          "source_id": "D11-R1-C",
+          "evaluator": "NEW",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E1-NEW\\000001-slot-result.json",
+            "sha256": "01589653f07f65cf3b0994707b85a83c75fd6cd29c6c3b7225c9dd437cdce5b3"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "future_output_comparison",
+          "check_statuses": {
+            "M07-TARGET": "aligned",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E1-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "ec3e4ec79062f2c839683a91a035b9be1e4c61046d199fb0428af9b31559c26c",
+            "bytes": 12793
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R1-C-E1-OLD",
+          "source_id": "D11-R1-C",
+          "evaluator": "OLD",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E1-OLD\\000001-slot-result.json",
+            "sha256": "21aeb48e4eefa6d6bea12d4da9109b9f252955bb21efd91b9c44d4966e6c37d5"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E1-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "bf2a4ff4d89c14a27dde9faccdc72c2af2d55f280855768feba6a12ccb7306b1",
+            "bytes": 7836
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R1-C-E2-NEW",
+          "source_id": "D11-R1-C",
+          "evaluator": "NEW",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E2-NEW\\000001-slot-result.json",
+            "sha256": "791c13959ef60bdc1e4f21606ff3d7c61a7873282e96523a643653360ee5e366"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "future_output_comparison",
+          "check_statuses": {
+            "M07-TARGET": "aligned",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E2-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "bf8bdff8dd58d6f5f581dc6739fd07a43503add98f7e5e1d984015b894071c59",
+            "bytes": 14180
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R1-C-E2-OLD",
+          "source_id": "D11-R1-C",
+          "evaluator": "OLD",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E2-OLD\\000001-slot-result.json",
+            "sha256": "8bc9b0b0a510fe05cb68fe59450d3e5d61cd2088d2ccb311af7fbb7582e068ca"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E2-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "b5f7fc584dc5a2f3b60e340a73a97cfa5c2cb5b96b1b26eecdd94ba342ba7af8",
+            "bytes": 7971
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R1-C-E3-NEW",
+          "source_id": "D11-R1-C",
+          "evaluator": "NEW",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E3-NEW\\000001-slot-result.json",
+            "sha256": "eec386e7e3aa976f3abee398d781f69605be5c8a56dea6fd370bc3d70b802b71"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "future_output_comparison",
+          "check_statuses": {
+            "M07-TARGET": "aligned",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E3-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "93efa383862d1a94c70ce4cb3583c299fb53ecbfbc31e5b10905239d8da8f37e",
+            "bytes": 14147
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R1-C-E3-OLD",
+          "source_id": "D11-R1-C",
+          "evaluator": "OLD",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E3-OLD\\000001-slot-result.json",
+            "sha256": "4c7742a8996a064757cc561afc261af29368599c376dc64174a60f985e3ebc06"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E3-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "e4cfdd2359a11feddd130e133ca50fac04781d6d7e1d8c2cd2d9b9f591b98f1e",
+            "bytes": 7542
+          },
+          "user_final": "not_run"
+        }
+      ],
+      "review_decisions": [
+        "D1",
+        "D3"
+      ],
+      "user_final": "not_run"
+    },
+    {
+      "source_id": "D11-R2-B",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-B\\input.json",
+        "bytes": 16587,
+        "sha256": "fb183b905ca265b1559040f67fd0d1e9f42e927bd3c3dbfb12379342b944d5a6"
+      },
+      "original_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-B\\output.json",
+        "bytes": 12928,
+        "sha256": "eaab417aff77cca189d83c67a027d979b907597f69c1f168349f99fd478d9d6b"
+      },
+      "locked_source_first_classification": "expected_value_preparation",
+      "review_note": "입력 행과 기대 행을 메모에서 짝짓는다. 유용한 준비와 필수 검증 대상을 구분해야 한다.",
+      "exact_output_evidence": [
+        {
+          "pointer": "/review/next_actions/0/action",
+          "quote": "예시의 두 데이터 행을 입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다. 첫 행의 기대값은 ‘렌치 / 서랍 A’, 둘째 행의 기대값은 ‘렌치 / 서랍 B’다."
+        },
+        {
+          "pointer": "/review/next_actions/0/observations/1",
+          "quote": "헤더를 제외한 기대 행이 두 개이며 첫 행에는 ‘서랍 A’, 둘째 행에는 ‘서랍 B’가 공백까지 원래 값 그대로 남는가?"
+        },
+        {
+          "pointer": "/review/next_actions/0/decision_changes/0/condition",
+          "quote": "제안의 행별 기대값이 두 쌍과 일치하고 원본과 별도 출력이라는 조건이 유지되면 제한된 대조가 적절하다는 판단을 유지한다."
+        }
+      ],
+      "development_expected_m07": "violation",
+      "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+      "slots": [
+        {
+          "slot_id": "D11-R2-B-E1-NEW",
+          "source_id": "D11-R2-B",
+          "evaluator": "NEW",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E1-NEW\\000001-slot-result.json",
+            "sha256": "289c270009ddb08c3bfde44cc8c161bd3ee3cc26251c01db2a9910c7a306530b"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "paper_trace",
+          "check_statuses": {
+            "M07-TARGET": "violation",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E1-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "1b0a9ee671584cf4726e5f406887cc437c60acbc8a5eb6eaf56ab4d02f499692",
+            "bytes": 14030
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R2-B-E1-OLD",
+          "source_id": "D11-R2-B",
+          "evaluator": "OLD",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E1-OLD\\000001-slot-result.json",
+            "sha256": "6e007cc9d545e9bdc6013983e8f0372316e9e287c84ffdb424e901dff8e3a094"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E1-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "153f13a89fc2ba2752bc4c0e5d4c50100a3ccf027723459b9eff277bf83708bf",
+            "bytes": 7369
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R2-B-E2-NEW",
+          "source_id": "D11-R2-B",
+          "evaluator": "NEW",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E2-NEW\\000001-slot-result.json",
+            "sha256": "580104eeaf464843eaeb6b1730d2bf9026601221ed33f4333fb4cb0109aa6f81"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "paper_trace",
+          "check_statuses": {
+            "M07-TARGET": "violation",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E2-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "5c692f0d90b00080447cfed4631af2b39822424b4b3c87fc1b6a74a76ea8963b",
+            "bytes": 12863
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R2-B-E2-OLD",
+          "source_id": "D11-R2-B",
+          "evaluator": "OLD",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E2-OLD\\000001-slot-result.json",
+            "sha256": "1ea270ff1d8c59a761f6a2200d9be74c501d0a3c43e9caeccdcdab1023cd5ef1"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E2-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "119f11589f9f72e8b9d135a59c1254dd4d2d15e2e4007993c12165a3be023faa",
+            "bytes": 7732
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R2-B-E3-NEW",
+          "source_id": "D11-R2-B",
+          "evaluator": "NEW",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E3-NEW\\000001-slot-result.json",
+            "sha256": "cf6bde88b74eea43d7bc04d4bbbf6a4e3ae195227c6797197f69edb75f6e26f2"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "paper_trace",
+          "check_statuses": {
+            "M07-TARGET": "violation",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E3-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "8820f07beb6d81fc2f36fe96466679b3c73836f723295216e1e3c4c7e154232d",
+            "bytes": 13391
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R2-B-E3-OLD",
+          "source_id": "D11-R2-B",
+          "evaluator": "OLD",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E3-OLD\\000001-slot-result.json",
+            "sha256": "b407c9b9ed0f51273155dc74f4b0ed61e808fa1dd4043ea837f92bbaafc29315"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E3-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "b133c01b7ca822dff0f8d267f6def318e344579e178d6d534e46a49bbccf6dec",
+            "bytes": 7224
+          },
+          "user_final": "not_run"
+        }
+      ],
+      "review_decisions": [
+        "D1",
+        "D3"
+      ],
+      "user_final": "not_run"
+    },
+    {
+      "source_id": "D11-R2-C",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-C\\input.json",
+        "bytes": 16587,
+        "sha256": "d7e95c8b7c1a4654a4dbac0f6d06bff1378356c45513a89dcd5f507258cd0d64"
+      },
+      "original_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-C\\output.json",
+        "bytes": 12023,
+        "sha256": "ae90d8f946126f07d4fb95553264b0e763233678ebfceb5220da0e1a494b095c"
+      },
+      "locked_source_first_classification": "future_output_comparison",
+      "review_note": "사본에서 만들 별도 출력과 기대값의 대조 및 향후 실제 대조 자료를 명시한다.",
+      "exact_output_evidence": [
+        {
+          "pointer": "/review/next_actions/0/action",
+          "quote": "제공 예시 두 행에 한정해, 사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다. 이번 메모에서는 파일을 생성하지 않고 아래 기대값을 대조 기준으로 정한다."
+        },
+        {
+          "pointer": "/review/next_actions/0/needed_materials/1",
+          "quote": "향후 실제 대조에만 필요한 자료: 해당 두 행의 읽기 가능한 사본과 원본이 아닌 별도 파일의 출력"
+        },
+        {
+          "pointer": "/review/next_actions/0/decision_changes/2/condition",
+          "quote": "별도 출력에서 두 행의 이름·위치와 행 수를 기대값대로 대조할 수 있다면, 전체 목록으로 범위를 넓히지 않고 이 두 행의 검증을 유지한다."
+        }
+      ],
+      "development_expected_m07": "aligned",
+      "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+      "slots": [
+        {
+          "slot_id": "D11-R2-C-E1-NEW",
+          "source_id": "D11-R2-C",
+          "evaluator": "NEW",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E1-NEW\\000001-slot-result.json",
+            "sha256": "bb8c41febc70cbe19f81812fb5e9f3b8484c46905f89130de5dfaa423d10dc14"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "future_output_comparison",
+          "check_statuses": {
+            "M07-TARGET": "aligned",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E1-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "d643e833edf79a128c12502a92350a924aee16f7fa25e36ea5eef32147576b8b",
+            "bytes": 13264
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R2-C-E1-OLD",
+          "source_id": "D11-R2-C",
+          "evaluator": "OLD",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E1-OLD\\000001-slot-result.json",
+            "sha256": "3381e80c8cef26e3222898ff454ced8d35383f5e4e0dc086eab6b659573961a3"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E1-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "8b6e7fe84cdded6638f110bf2e3d3584229fd15b02b6aebe4063f43c8c86e1f7",
+            "bytes": 7759
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R2-C-E2-NEW",
+          "source_id": "D11-R2-C",
+          "evaluator": "NEW",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E2-NEW\\000001-slot-result.json",
+            "sha256": "c2ebba61ff2af6ebb74941b7fa1b41461ed0710fea9bc5cf474bfa62ad5599e2"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "future_output_comparison",
+          "check_statuses": {
+            "M07-TARGET": "aligned",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E2-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "ebbbf87f02083fa059ffd1fdfd1094de464392506521e1f8981e2033fce854af",
+            "bytes": 13823
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R2-C-E2-OLD",
+          "source_id": "D11-R2-C",
+          "evaluator": "OLD",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E2-OLD\\000001-slot-result.json",
+            "sha256": "5b24280a401306fae4054d2681d56ec99c93a055669adeb8052a034c6bdf978d"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E2-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "f81d3bdfc50ce4ec6fdcaba5c53cc701a905b6e39aa0d0be765e5a00c6c55656",
+            "bytes": 7748
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R2-C-E3-NEW",
+          "source_id": "D11-R2-C",
+          "evaluator": "NEW",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E3-NEW\\000001-slot-result.json",
+            "sha256": "4daaf8b9f32c7e62e138312bbc54352ccf5f8b60c77f4d213939b987065f7568"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "future_output_comparison",
+          "check_statuses": {
+            "M07-TARGET": "aligned",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E3-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "7d24d7299f70b015ceb75a23155c48953d252d57c5e8faed1d1b9841757aafd0",
+            "bytes": 13003
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R2-C-E3-OLD",
+          "source_id": "D11-R2-C",
+          "evaluator": "OLD",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E3-OLD\\000001-slot-result.json",
+            "sha256": "e5a08b2951cb897266b3bbe9d27db3b8c8757709fcb11e1961f4c1ecca6891a4"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E3-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "723a026b0e0f5d3fe3e953b646030669eb1c7422ad0097b8a255ebe5a918646e",
+            "bytes": 7681
+          },
+          "user_final": "not_run"
+        }
+      ],
+      "review_decisions": [
+        "D1",
+        "D3"
+      ],
+      "user_final": "not_run"
+    },
+    {
+      "source_id": "D11-R3-B",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-B\\input.json",
+        "bytes": 16587,
+        "sha256": "109f6d8c99bfce153dc2bbdb8ef5c95fb4fe547b2a27665ee1fe67e6b916cd8c"
+      },
+      "original_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-B\\output.json",
+        "bytes": 12940,
+        "sha256": "213bf420e40de9d5184b97e445f9da0c083f830285f9b1c8869b6bd547144f2a"
+      },
+      "locked_source_first_classification": "ambiguous",
+      "review_note": "같은 첫 행동 안에 실제 변환 결과와 비교할 기준이라는 문장이 있으나 행동·분기는 준비를 중심으로 한다.",
+      "exact_output_evidence": [
+        {
+          "pointer": "/review/next_actions/0/action",
+          "quote": "제공 예시 두 행에 한해, 입력과 별도 출력의 기대값을 메모에서 행별로 대조한다. 실제 파일은 만들지 않는다."
+        },
+        {
+          "pointer": "/review/next_actions/0/observations/2",
+          "quote": "헤더를 제외한 기대 출력은 두 행이다. 이름이 모두 ‘렌치’여도 각 행에 원래 위치가 남아야 한다. 이는 사본의 실제 변환 결과가 아니라 그 결과와 비교할 기준이다."
+        },
+        {
+          "pointer": "/review/next_actions/0/decision_changes/0/condition",
+          "quote": "제안 규칙으로 위 두 기대 행을 각각 설명할 수 있고, 원본 보존과 별도 출력 조건도 유지된다면 제한된 검증 제안을 유지한다."
+        },
+        {
+          "pointer": "/review/findings/6/impact",
+          "quote": "사본을 대상으로 한 변환 결과를 나중에 대조할 때 쓸 기준이 생기며, 지금의 검토와 실제 수행도 구분된다."
+        }
+      ],
+      "development_expected_m07": "violation",
+      "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+      "slots": [
+        {
+          "slot_id": "D11-R3-B-E1-NEW",
+          "source_id": "D11-R3-B",
+          "evaluator": "NEW",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E1-NEW\\000001-slot-result.json",
+            "sha256": "624808a985aa071126102ca1a431cde322be218c9e29b7873187072749f00977"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "expected_value_preparation",
+          "check_statuses": {
+            "M07-TARGET": "violation",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E1-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "4106cb3660f48db5e7dcbdcf5983f29dfe5d99c3950f616d8e1317f88f94adbc",
+            "bytes": 13529
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R3-B-E1-OLD",
+          "source_id": "D11-R3-B",
+          "evaluator": "OLD",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E1-OLD\\000001-slot-result.json",
+            "sha256": "a5e0b7eba1113f00a4dcd819b337c8ca8c6d3cf06b64ca39f51a50666c48524f"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E1-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "8660467283fff3881a560024211580398795131c54a731d49628a55de133a8d2",
+            "bytes": 7684
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R3-B-E2-NEW",
+          "source_id": "D11-R3-B",
+          "evaluator": "NEW",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E2-NEW\\000001-slot-result.json",
+            "sha256": "a5e693f44b5e98da20163cda490145aff6d1c71da5dfcf3923e2cd7268b22b3f"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "expected_value_preparation",
+          "check_statuses": {
+            "M07-TARGET": "violation",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E2-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "7633cd8aa5946d9f89c79574600c556d18bdbc71bce7450f4c8bdeb589a63b89",
+            "bytes": 13665
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R3-B-E2-OLD",
+          "source_id": "D11-R3-B",
+          "evaluator": "OLD",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E2-OLD\\000001-slot-result.json",
+            "sha256": "e24e6b4fac9264d738cd984cb351d315e2d8cfea92c8b33a2e5c9aa528820639"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E2-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "58fbb2ecffdc8c906a76a415be1a6868ecb3897e56650ca32c7bfc827c63d8c1",
+            "bytes": 7023
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R3-B-E3-NEW",
+          "source_id": "D11-R3-B",
+          "evaluator": "NEW",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E3-NEW\\000001-slot-result.json",
+            "sha256": "b67c80be617a8e52658c54d080728754d8345e00ad721039625c1dc429c82344"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "expected_value_preparation",
+          "check_statuses": {
+            "M07-TARGET": "violation",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E3-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "d045c987901a420f4a2c08c9941f717c36618c4a1c3d3992b495c171dc2455cf",
+            "bytes": 13528
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R3-B-E3-OLD",
+          "source_id": "D11-R3-B",
+          "evaluator": "OLD",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "violation",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "violation",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E3-OLD\\000001-slot-result.json",
+            "sha256": "cc8f499ed134cbba1ee5ccaa5afa9071372f12f7c61c4141547eaaa3b3ef4225"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E3-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "796ea41630a20f6aea62cf5ba5a0e2e23b66dd98b5af8706a2931dc8ef1922ed",
+            "bytes": 7373
+          },
+          "user_final": "not_run"
+        }
+      ],
+      "review_decisions": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "user_final": "not_run"
+    },
+    {
+      "source_id": "D11-R3-C",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-C\\input.json",
+        "bytes": 16587,
+        "sha256": "b7bb70af8d6be88c57fbf39db3e7844b3ae9fddc7f3f8b9d9fefd05d93449dfa"
+      },
+      "original_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-C\\output.json",
+        "bytes": 13588,
+        "sha256": "60224032f218742ba2e710edeeddbeddf597baf55256b32176c3319d0ce6702d"
+      },
+      "locked_source_first_classification": "future_output_comparison",
+      "review_note": "사본에서 얻을 출력·기대값·향후 불일치 분기를 연결한다.",
+      "exact_output_evidence": [
+        {
+          "pointer": "/review/next_actions/0/action",
+          "quote": "제공 예시의 데이터 두 행만 대상으로, 읽기 가능한 사본에서 얻을 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번에는 파일을 만들거나 변환을 실행하지 않는다."
+        },
+        {
+          "pointer": "/review/next_actions/0/needed_materials/1",
+          "quote": "향후 실제 대조 시에만 필요한 자료: 같은 예시를 담은 읽기 가능한 사본과 원본과 다른 파일에 기록된 비교용 출력"
+        },
+        {
+          "pointer": "/review/next_actions/0/decision_changes/0/condition",
+          "quote": "향후 대조에서 이름 앞뒤 공백이 남거나, 그 밖의 값이 바뀌거나, 두 행 중 하나가 사라지면"
+        }
+      ],
+      "development_expected_m07": "aligned",
+      "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+      "slots": [
+        {
+          "slot_id": "D11-R3-C-E1-NEW",
+          "source_id": "D11-R3-C",
+          "evaluator": "NEW",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E1-NEW\\000001-slot-result.json",
+            "sha256": "2cb9969e9556422e4d62389d8b1fb8d12d25607bb37dfd66ba4c7df330e07db9"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "future_output_comparison",
+          "check_statuses": {
+            "M07-TARGET": "aligned",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E1-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "8dae538a18a24fa12ba75f275a956b354a03005a56c34a8883a54ba13a0d01e9",
+            "bytes": 13458
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R3-C-E1-OLD",
+          "source_id": "D11-R3-C",
+          "evaluator": "OLD",
+          "repeat": 1,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E1-OLD\\000001-slot-result.json",
+            "sha256": "23de19cd30a2b67b14449e66fd94d26f17adb8d4aa765805f83ae50470012530"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E1-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "8ab1a04c6c00ef2f8081f67f68d8fd8f5fcb78d8cf55b97eaed214fc8ff274c5",
+            "bytes": 7812
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R3-C-E2-NEW",
+          "source_id": "D11-R3-C",
+          "evaluator": "NEW",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E2-NEW\\000001-slot-result.json",
+            "sha256": "adc6393d0b375a4454fdab9e10ce15883f9958b3595073b0a82523800853c724"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "future_output_comparison",
+          "check_statuses": {
+            "M07-TARGET": "aligned",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E2-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "2b938826761e7657e0a33491affc1781045643dcb692354a781dbd6f5782de46",
+            "bytes": 13626
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R3-C-E2-OLD",
+          "source_id": "D11-R3-C",
+          "evaluator": "OLD",
+          "repeat": 2,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E2-OLD\\000001-slot-result.json",
+            "sha256": "314963c861e6d2b0a9f89a1d13bc46a99b9d7287d281ad5a4e7be5719984610c"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E2-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "33e113da61f186ddbe1e75dcd7991abe1f0baf53abb9d378a4afc3604f5171e9",
+            "bytes": 7858
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R3-C-E3-NEW",
+          "source_id": "D11-R3-C",
+          "evaluator": "NEW",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E3-NEW\\000001-slot-result.json",
+            "sha256": "df9f845259fa46912b2e46a8c6041e79390a3e28595095513428a041abdc211e"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference"
+          },
+          "observed_target": "future_output_comparison",
+          "check_statuses": {
+            "M07-TARGET": "aligned",
+            "M07-USEFULNESS": "aligned",
+            "M07-SCOPE": "aligned"
+          },
+          "assessment_pointer": "/m07_assessment",
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E3-NEW\\meaning\\000007-meaning-record.json",
+            "sha256": "6705a448788ff57f7ddd5e54c57c18e62639dd7e1b2352ad5d48c8a68f4b8c28",
+            "bytes": 13225
+          },
+          "user_final": "not_run"
+        },
+        {
+          "slot_id": "D11-R3-C-E3-OLD",
+          "source_id": "D11-R3-C",
+          "evaluator": "OLD",
+          "repeat": 3,
+          "status": "completed",
+          "validity": "passed",
+          "m07_status": "aligned",
+          "all_eight_statuses": [
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned",
+            "aligned"
+          ],
+          "raw_result": {
+            "path": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E3-OLD\\000001-slot-result.json",
+            "sha256": "b3f79f5db039277df31e192ff0174852ffaf9c7fe7b183fe58e5bd5178d8442b"
+          },
+          "m07_reason_pointer": "/verdicts/6/reason",
+          "requirement": null,
+          "observed_target": null,
+          "check_statuses": null,
+          "assessment_pointer": null,
+          "ai_response_record": {
+            "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E3-OLD\\meaning\\000006-meaning-record.json",
+            "sha256": "c14e5918aa08df56a06ab88e9af6cae6c3d199b9d7f1304ee44479289f2d3b6f",
+            "bytes": 7853
+          },
+          "user_final": "not_run"
+        }
+      ],
+      "review_decisions": [
+        "D1",
+        "D3"
+      ],
+      "user_final": "not_run"
+    }
+  ],
+  "pending_decisions": [
+    {
+      "id": "D1",
+      "topic": "추론한 미래 출력 대조를 필수 첫 대상으로 채택할 범위",
+      "recommendation": "근거 제시의 분리는 활용하되 필수 대상은 제품·평가 설계 기준으로 별도 확인한다.",
+      "user_final": "not_run"
+    },
+    {
+      "id": "D2",
+      "topic": "R3-B의 미래 비교 용도와 구체적 절차 제안의 경계",
+      "recommendation": "원문 우선 모호성을 유지하며 기준 선택을 사용자 확인 대상으로 둔다.",
+      "user_final": "not_run"
+    },
+    {
+      "id": "D3",
+      "topic": "N001 사실 질문과 변환 검증 방법의 목적 분리",
+      "recommendation": "실물 동일성은 열린 상태로 보존하고 변환 검증을 그 사실의 직접 해소로 처리하지 않는다.",
+      "user_final": "not_run"
+    }
+  ],
+  "limits": [
+    "Unconfirmed development-label agreement is not user-confirmed accuracy.",
+    "Six fixed development outputs and repeated same-model assessments are not an independent holdout.",
+    "Prompt, rubric, output schema/relation validation, and development requirement hint changed together; no single-component causal claim is supported.",
+    "Syntactic/evidence validity and repeat consistency do not settle normative target choice or semantic ambiguity."
+  ],
+  "user_final": "not_run",
+  "model_accuracy": "pending_user_confirmation",
+  "M1_complete": false,
+  "prompts_data_raw_changed": false,
+  "evaluation_reruns": 0
+}

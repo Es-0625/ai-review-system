@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-11-10T18:30:50.089855+00:00",
+  "scope": "Delivery integrity, document preservation and accuracy of recorded observations; not equivalent to pipeline success.",
+  "delivery_checks_pass": true,
+  "checks": {
+    "exactly_two_one_shot_completed_experiments": true,
+    "completed_output_hashes_match": true,
+    "development_877_passed": true,
+    "failed_comparison_matches_raw_reports": true,
+    "failed_standalone_and_pipeline_response_agree": true,
+    "failed_all_declared_response_checks_executed": true,
+    "unavailable_comparison_matches_raw_reports": true,
+    "unavailable_standalone_and_pipeline_response_agree": true,
+    "unavailable_all_declared_response_checks_executed": true,
+    "historical_rules_13_1_through_13_17_preserved": true,
+    "historical_results_14_through_23_preserved": true,
+    "original_sections_1_through_10_preserved": true,
+    "only_current_metadata_replaced": true,
+    "current_contract_and_result_sections_present": true,
+    "document_links_resolve": true,
+    "document_json_examples_parse": true,
+    "work_checklist_complete": true,
+    "development_inputs_and_evidence_are_frozen": true
+  },
+  "preservation": {
+    "prior_runs": {
+      "pass": true,
+      "count": 1504,
+      "changed": []
+    },
+    "frozen": {
+      "pass": true,
+      "count": 169,
+      "changed": []
+    },
+    "actual_outputs": {
+      "pass": true,
+      "count": 2,
+      "changed": []
+    }
+  },
+  "observations": {
+    "failed": {
+      "response_pass": true,
+      "response_errors": [],
+      "pipeline_pass": false,
+      "pipeline_errors": [
+        "plan/review validation failed"
+      ],
+      "decision": "추가 검증",
+      "implementation_ready": false
+    },
+    "unavailable": {
+      "response_pass": true,
+      "response_errors": [],
+      "pipeline_pass": false,
+      "pipeline_errors": [
+        "validation handoff: review_validation must be a JSON object",
+        "validation handoff: review_validation differs from fresh audit and source hashes",
+        "lineage: actual_validation_report_matches"
+      ],
+      "decision": "추가 검증",
+      "implementation_ready": false
+    }
+  },
+  "documents": {
+    "local_links_checked": 134,
+    "bad_links": [],
+    "json_blocks_checked": 5,
+    "bad_json": [],
+    "main_before_sha256": "b8421d17e122c5a1c35c016bc44a284414fa3aa545fca19d41063a749a7354f4",
+    "main_after_sha256": "53c994f8e1b30bc29102fd657af1e4df20164d03278731512a1ca3f936d77fa9",
+    "removed_original_lines": [
+      "- 버전: 프롬프트 개정 0.8, 출력 schema_version은 문자열 \"0.5\"다. 13.17절에서 C4 직접 조건·의존성·적용 상태를 정의한다. 기존 분류·준비·선택 이유·시간·검색 수치·표시·검증 보고서 전달과 과거 원본은 보존한다.",
+      "- 상태: C4 판단 편차를 보완한 0.8로 A/B를 각각 1회 새로 전체 실행했다. 실제 16개 출력과 별도 개발 시험, 자동 검사·의미 검토 및 남은 한계는 22절에 있다. 제3 사례·실제 서비스 구현·모델 간 비교는 수행하지 않았다.",
+      "- 13.2·13.5·13.7·13.8의 JSON은 과거 0.1 규약의 수작업 입력·출력 예시이며 실제 실행 로그가 아니다. 13.13의 JSON은 0.4 공통 정의이고, 현재 실행은 13.17절의 0.8/스키마 0.5 공통 정의를 사용한다. 변경 전 13절은 [원안 0.1 보존본](ai-review-runs/2026-11-02-01/protocol-v01-snapshot.md), 실제 출력은 14–22절의 실행 기록에서 확인한다. JSON은 항목과 값을 일정한 구조로 기록하는 형식이다."
+    ]
+  }
+}

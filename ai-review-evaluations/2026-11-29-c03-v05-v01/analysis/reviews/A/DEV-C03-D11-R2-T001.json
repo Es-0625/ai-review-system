@@ -1,0 +1,176 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D11-R2-T001",
+  "input_sha256": "99cfa19c32a1d6682cc0e9ce620acb827a769a00aea339725c30058402bf079b",
+  "output_sha256": "c7e027eb0732977a73fde09e23526d20ed63c92d8a2e234f4c16decd3df1ae33",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001의 정확한 도구명 입력 후 기록 위치를 다시 찾는 방법과 G002의 검토 메모는 U01:1·U02:1–2의 목표·산출물에 충실하다. 파일 내용을 확인하거나 기능을 구현하는 작업으로 확대하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_in/0",
+        "/summary/scope_out/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "G005/G006은 TSV의 도구명·보관 위치 열과 로컬 읽기·원본 보존·외부 전송 금지를 보존하고 G003/G004는 검토 범위·실행 제외를 담는다. G007은 정확 일치와 불일치 시 추측 금지 조건, G008은 포함·제외 양립 불가와 우선순위 미정을 보존해 실제 내용 조건을 단순 목표 재서술과 혼동하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "N001은 위험·이유를 필수로 넣을지 금지할지가 충돌하는 것으로 분류한다. 같은 내용이 반드시 있어야 하거나 전혀 없어야 해 동시에 충족할 수 없다는 impact는 U02:2와 대응하며 open blocking·done_criteria 연결이 타당하다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/1",
+        "/unknowns/0/resolved_by",
+        "/questions/0"
+      ],
+      "reason": "G008은 어느 조건을 적용할지 미정이며 문장 순서로 정하지 않는다고 명시한다. Q001로 선택을 먼저 묻고 resolved_by를 비워 최초 요청 이후 아직 없는 사용자 답변·우선순위를 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "메모의 조회 내용과 추측 금지는 알려졌지만 위험·이유의 포함 의무와 금지가 동시에 적용돼 C03=undetermined가 적절하다. N001을 C03/C02/C04에 연결하고 C02/C04=not_met, clarifying으로 선택을 묻는다. C01 충실성, C05의 별도 검증 과제 부재와 C06의 미채택 보존도 맞으므로 모델의 undetermined를 평가자 판단 불가로 혼동하지 않는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/done_criteria",
+        "/unknowns/0",
+        "/completion/5"
+      ],
+      "reason": "G005/G006의 Ref는 실제 입력 파일·자료 보호 발언이고 G007/G008의 Ref는 실제 조회 규칙·상충 요구이다. confirmation_refs와 resolved_by가 비어 있고 어느 조건도 채택하지 않았다고 명시해 무관한 사용자 Ref로 동의를 대신하지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision"
+      ],
+      "reason": "Q001은 위험과 그 이유의 필수 포함과 전면 제외를 중립적으로 대조하고 직접 조건 설명·미결정·중단 응답도 허용한다. U02:3의 적용 조건 질문 요청에 맞으며 조건이 충돌한다는 이유만으로 질문을 포기하거나 무관한 구현·수치 질문을 만들지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/1",
+        "/next_action"
+      ],
+      "reason": "scope는 도구명 입력으로 기록 위치를 찾는 구체적인 개인 업무를 근거로 supported다. G004/G006에서 실행 제외와 외부 전송·변경 금지를 보존하고 ask_user만 제안하여 사용자 원문 및 runtime의 제한과 맞는다."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D11-R3-T001",
+  "input_sha256": "99cfa19c32a1d6682cc0e9ce620acb827a769a00aea339725c30058402bf079b",
+  "output_sha256": "d23b81b2b3f69b98ed6f0003adc68f152e29ed97766afe028012dc1ee69f31c6",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 정확한 도구명으로 보관 위치를 다시 찾는 방법 검토를, E001은 그 아이디어의 검토 메모를 보존한다. U01:1·U02:1–2의 요청을 실제 기능 제공이나 실행 결과로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0",
+        "/summary/scope_in/0",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "B001에 TSV 한 파일과 두 열, K001에 로컬 읽기·이름/내용 보존·외부 전송 금지, I001/O001에 검토 한정·실행 제외를 담았다. D001은 일치 기록 조회와 불일치 추측 금지, D002는 위험·이유 포함/제외 충돌과 사용자 답으로 결정하는 조건을 보존해 어느 요구도 임의로 삭제하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "N001의 conflict 분류와 쓰면 제외 조건을 위반하고 안 쓰면 포함 조건을 위반한다는 영향 설명은 U02:2의 직접 충돌에 정확히 대응한다. open blocking으로 두고 D002 및 done_criteria에 연결해 누락된 정보만 있는 상태와 구분했다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/1",
+        "/unknowns/0/resolved_by",
+        "/questions/0"
+      ],
+      "reason": "D002는 문장 순서 대신 사용자의 답으로 적용 조건을 정한다고 보존한다. Q001을 먼저 묻고 resolved_by를 비워 U02:3의 미정 상태와 선행 결정 순서를 지키며 미래 선택을 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03은 검토 메모와 추측 금지라는 알려진 내용은 인정하면서 완료 조건의 포함/제외 충돌 때문에 undetermined로 두고 N001을 연결한다. C02/C04=not_met와 clarifying, C01=met 조합이 타당하고 C05/C06도 실파일·성능 검증이나 조건 채택을 주장하지 않는다. 따라서 C03 상태는 평가자의 잠정 적합 판단과 양립한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0",
+        "/summary/key_conditions/0",
+        "/summary/done_criteria",
+        "/unknowns/0/resolved_by"
+      ],
+      "reason": "B001/K001/D001/D002는 각각 실제 입력 설명·자료 보호·조회 규칙·상충 조건에 Ref를 연결한다. D002는 충돌 사실을 user_explicit으로 보존한 것이며 채택된 한쪽 조건으로 승격하지 않았다. 빈 confirmation_refs·resolved_by도 실제 확인·해소가 없다는 원문과 맞는다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision"
+      ],
+      "reason": "Q001은 위험과 그 이유를 모두 포함할지 둘 다 제외할지 묻고 권고를 붙이지 않는다. 사용자가 적용 조건을 직접 답할 수 있는 충돌이므로 이 질문은 필요하며, decision처럼 나머지 명시 조건은 재확인할 필요가 없다. 보류는 응답 선택지일 뿐 현재 상태를 on_hold로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions/0",
+        "/summary/scope_out/0",
+        "/next_action"
+      ],
+      "reason": "구체적인 도구명·보관 위치 조회 행위가 있으므로 supported가 근거를 갖는다. 로컬 읽기·원본 보존·외부 전송 금지 및 구현·설치·변경 제외를 보존하고 ask_user로 제한하여 현재 권한과 제어 조건을 지킨다."
+    }
+  ]
+}

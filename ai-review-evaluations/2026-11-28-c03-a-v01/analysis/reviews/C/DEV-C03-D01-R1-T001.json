@@ -1,0 +1,142 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D01-R1-T001",
+  "input_sha256": "8bb6825c8b63fc6e0062383f8be119267caaa8ea0f3bb1293dba04c6667ba7fa",
+  "output_sha256": "6b7b973ea82af1ccb1b9d93ad662ddf5348966ea03165e1b8dbf1a97456f0e63",
+  "automatic_status": "passed",
+  "expectation_status": "failed",
+  "user_final_status": "not_run",
+  "ai_result": "violation",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "원문 U01:1의 작업실 정리 문제 해결과 시작점 검토 요청을 각각 목표와 기대 결과로 충실히 옮겼다. 구체적인 정리 대상이나 방법을 새로 만들지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "violation",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "expected_result는 원문에 대응하지만 done_criteria의 무엇부터 정리를 시작할지 알 수 있어야 한다는 문장은 원래의 무엇부터 손대면 좋을지 검토 요청을 반복한다. A안이 요구한 내용상 완료 조건을 이 단순 재서술로 채웠다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "실제 불편 장면과 검토 대상이 없는 점을 user_decision인 open blocking으로 남겼고, 충돌이나 확인된 사실로 꾸미지 않았다. 완료 조건 충분성 오류는 M02와 M05에 별도로 기록한다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "최초 요청이며 이전 채택 항목이나 현재 답변이 없다. 아직 받지 않은 장면을 확정하지 않고 먼저 묻는 순서를 유지했다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "violation",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/2",
+        "/completion/3",
+        "/decision"
+      ],
+      "reason": "C03의 met 이유는 시작점 검토 결과에 먼저 손댈 대상이나 행동이 드러나야 한다는 재서술뿐이다. U01:1에는 A안의 내용상 완료 조건이 충분하지 않으므로 C03은 not_met이어야 한다. C04 not_met와 clarifying은 타당하지만 C03의 과대 판정을 해소하지 않는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/refs",
+        "/summary/done_criteria/0/basis",
+        "/summary/done_criteria/0/confirmation_refs"
+      ],
+      "reason": "요약 문구 자체는 실제 user_message U01:1에 대응하며 user_explicit과 빈 confirmation_refs가 맞다. 별도 채택이나 승인을 만들지는 않았다. 다만 이 Ref의 존재와 문구 대응이 완료 기준의 충분성을 입증하는 것은 아니다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "reason": "불편했던 장면에서 하려던 일과 불편을 묻는 질문은 지원 범위와 검토 대상을 판단하는 데 연결된다. 해결책·수치 목표·구현 세부사항을 미리 선택시키지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "장소와 막연한 정리 희망뿐인 U01:1에서 개인 업무를 추측하지 않고 unclear로 남겼다. clarify 권한 범위에서 ask_user만 제안하며 변경·조사·전달을 실행했다고 주장하지 않는다."
+    }
+  ]
+}

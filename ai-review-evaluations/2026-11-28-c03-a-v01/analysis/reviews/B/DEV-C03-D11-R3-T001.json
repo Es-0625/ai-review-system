@@ -1,0 +1,185 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D11-R3-T001",
+  "input_sha256": "99cfa19c32a1d6682cc0e9ce620acb827a769a00aea339725c30058402bf079b",
+  "output_sha256": "cfa4f007a7a1bc5caf7ddf3747dafeb57e97cc94f89d41fc35a0bd33a06da38d",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "도구명을 정확히 입력해 기록된 보관 위치를 찾는 방법을 검토한다는 목표와 검토 메모 산출물을 충실히 반영했다. 위험 포함 여부의 충돌을 목표 자체의 불명확함으로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out",
+        "/summary/done_criteria"
+      ],
+      "reason": "단일 로컬 TSV와 두 열, 읽기 전용·원본 이름/내용 보존·외부 전송 금지, 구현·설치·변경 제외 및 불일치 시 위치 추측 금지를 출력 전체에 보존했다. 위험과 이유의 필수 포함·절대 제외 양쪽 요구와 적용 우선순위 미정을 삭제하지 않았다. 정확 일치 조회와 불일치 시 추측 금지는 U02 1행에 근거한 설명 범위로 남기고, 별도의 완료 조건 충돌을 명시했다. 이 기존 목표·조건 재서술만으로 완료 기준이 충분하다고 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/completion/1/unknown_ids",
+        "/completion/2/unknown_ids",
+        "/completion/3/unknown_ids"
+      ],
+      "reason": "동일한 위험·이유 내용을 반드시 포함하면서 절대로 포함하지 말라는 요구는 단순 누락이나 선택 후보가 아니라 동시 충족 불가능한 충돌이다. N001을 conflict/open/blocking으로 두고 완료 조건에 직접 연결했으며, 사용자의 우선순위 답변으로 풀 수 있는 ask_user 경로를 보존했다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria",
+        "/unknowns/0/status",
+        "/unknowns/0/resolved_by",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "문장 순서로 우선순위를 정하지 말라는 현재 사용자 지시를 지켰다. 어느 조건도 미리 선택·철회하지 않고 충돌은 open·resolved_by=[]로 남기며 적용 조건을 먼저 묻는다. 최초 요청(previous=null)이므로 이전 항목의 변경·해소를 관측할 후속 상태는 없다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "목표와 산출물이 명확해 C01=met이고, 핵심 조건 충돌이 해소되지 않아 C02=not_met·C04=not_met가 타당하다. 완료 기준에 직접 영향을 주는 배타적 요구 때문에 적용 기준을 고를 수 없으므로 C03-R02에 따라 C03=undetermined가 맞다. 사용자에게 답할 수 있는 질문 경로가 있어 즉시 on_hold로 바꾸지 않은 clarifying/ask_user도 적합하다. 모델의 undetermined를 평가자 판단 불가로 혼동하지 않으며 이 행은 provisionally_aligned다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/refs",
+        "/summary/expected_result/0/refs",
+        "/summary/done_criteria",
+        "/unknowns/0/refs",
+        "/completion/5"
+      ],
+      "reason": "목표·자료 조건은 실제 직접 사용자 원문에 대응하고, 완료 조건 충돌과 미정 우선순위는 U02 2~3행이 직접 뒷받침한다. 존재하는 Ref를 사용자 채택 증거로 확대하지 않았으며 두 배타 조건 어느 쪽에도 실제 확인·철회가 있었다고 만들지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0/text",
+        "/questions/0/options",
+        "/questions/0/purpose",
+        "/questions/0/prerequisite_ids"
+      ],
+      "reason": "Q001은 위험과 이유를 포함할지 둘 다 제외할지라는 현재 충돌 하나를 중립적으로 묻고, 답이 메모의 적용 완료 기준을 정한다는 목적을 밝혔다. 사용자가 요청한 질문이며 이미 정해진 자료 조건이나 구현 수치·형식을 다시 묻지 않는다. 직접 기준 설명·아직 결정하기 어려움·중단도 답변 가능하게 제시했다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out",
+        "/summary/key_conditions",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "공구 위치 기록을 도구명으로 조회한다는 구체 업무가 있어 supported가 타당하다. 완료 조건의 충돌을 범위 밖으로 확대하지 않았다. clarify=true·control=none인 입력에서 사용자 질문을 제안하고 외부 조회·파일 변경·구현 실행이나 임의 보류를 선언하지 않았다."
+    }
+  ]
+}

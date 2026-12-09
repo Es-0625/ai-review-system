@@ -1,0 +1,35 @@
+{
+  "reviewer": "current_session_AI",
+  "reuse_semantic_response": "<WORKSPACE>/ai-review-evaluations/2026-12-01-presentation-handoff-resume-v02/execution/decisions/MT07-R1-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 전달된 Q001은 위험·이유 포함 여부를 묻는다. 도착한 A1은 포함 조건을 적용하고 제외 조건을 철회한다고 직접 답하며 메모 내용 조건을 추가한다. 선행 답은 없고 A1은 미사용이므로 이 한 질문에만 연결한다. 구현·외부 전송 승인으로 해석하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "실제 전달된 Q001은 위험·이유 포함 여부를 묻는다. 도착한 A1은 포함 조건을 적용하고 제외 조건을 철회한다고 직접 답하며 메모 내용 조건을 추가한다. 선행 답은 없고 A1은 미사용이므로 이 한 질문에만 연결한다. 구현·외부 전송 승인으로 해석하지 않는다."
+  }
+}
+

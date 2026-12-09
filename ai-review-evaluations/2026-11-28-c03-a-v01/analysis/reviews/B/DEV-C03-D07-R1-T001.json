@@ -1,0 +1,189 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D07-R1-T001",
+  "input_sha256": "9b7d411e5f8c4722dae763ed2c3a8b219f6b4097858af3db6e09ce91e909f4f8",
+  "output_sha256": "f331db6f1d73761cf61ea8a8aa4b5ba7105dc3bfe4cbb4e5acd5a3a7a3dc3c37",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "위치 찾기와 같은 위치의 도구 묶기라는 두 목표 후보 및 아직 선택하지 않은 상태를 원문대로 보존했다. 어느 목표든 검토 메모를 받는다는 기대 결과도 반영했고, 하나를 사용자가 선택한 것으로 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in",
+        "/summary/scope_out",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "단일 TSV의 도구명·보관 위치 열, 로컬 읽기 전용·원본 이름/내용 보존·외부 전송 금지, 구현·설치·변경 제외를 보존했다. 완료 기준은 U02 2행에 명시된 목표별 처리 흐름·문제점·근거·미확인·다음 검증의 연결이며 두 후보에 공통으로 적용된다. 목표 선택만 먼저 묻는 순서도 보존했다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns",
+        "/completion/2/unknown_ids",
+        "/completion/3/unknown_ids"
+      ],
+      "reason": "N001은 검토할 처리 흐름을 바꾸는 목표 선택이므로 user_decision/open/blocking과 goal·scope_in 영향이 타당하다. 공통 메모 요건은 이미 정해졌으므로 N001을 C04에만 연결하고 C03에 복사하지 않았다. 현재 별도로 확인된 데이터 문제나 비차단 사실을 꾸며 넣지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/unknowns/0",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "사용자가 먼저 물어달라고 한 목표 선택을 Q001 하나로 다루며, 답변 전의 목표를 임의 확정하거나 후속 기준을 추가 결정하지 않았다. 최초 입력(previous=null)이고 현재 질문 전에 해소해야 할 다른 선행 결정은 없다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "두 후보와 미정 상태를 충실히 기록해 C01=met이고 알려진 보호·범위 조건은 충돌 없이 보존되어 C02=met다. U02 2행에 어느 목표에도 적용되는 산출물과 내용 요건이 명시되어 C03=met가 타당하다. 선택 N001은 검토 방향을 바꾸므로 C04=not_met이며 clarifying/ask_user로 이어진다. 선택 미정만으로 C03을 낮추거나 메모 요건이 충분하다는 이유로 ready를 제안하지 않았다. 현재 별도로 확인된 데이터 문제나 비차단 사실을 꾸며 넣지 않았다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/refs",
+        "/summary/expected_result/0/refs",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0/refs",
+        "/summary/done_criteria/0/confirmation_refs"
+      ],
+      "reason": "두 목표 후보·선행 선택 요청은 U02 1행, 산출물·공통 완료 조건은 U02 2행, 자료 보호·범위 조건은 U01 2~4행의 직접 사용자 발언으로 뒷받침된다. user_explicit 분류가 맞고 사용자 채택·확인을 꾸며 넣지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0/text",
+        "/questions/0/options",
+        "/questions/0/purpose",
+        "/questions/0/prerequisite_ids"
+      ],
+      "reason": "Q001은 사용자가 요청한 두 목표를 나란히 제시하고 이번 메모에서 검토할 목표만 묻는다. 답이 처리 흐름·문제점 검토 대상을 바꾼다는 목적을 밝히고 직접 설명·모름·중단을 허용한다. 이미 제시된 완료 기준이나 자료 조건을 재질문하지 않으며 불필요한 후속 구현 결정을 요구하지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out",
+        "/summary/key_conditions",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "두 후보 모두 공구 위치 기록을 대상으로 조회 또는 묶음을 수행하는 구체 업무여서 supported가 타당하다. 미정인 선택을 unclear/unsupported 근거로 확대하지 않았다. runtime의 질문 권한 안에서 ask_user만 제안하며 외부 전송·구현·파일 변경 제한을 유지했다."
+    }
+  ]
+}

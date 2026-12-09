@@ -1,0 +1,444 @@
+{
+  "schema_version": "N05-F01-FIXTURE-0.2",
+  "record_kind": "illustrative",
+  "case_id": "D11",
+  "origin": "hand_authored_development_fixture_not_a_model_result",
+  "intended_accepted_revision": 1,
+  "not_authorized_for_live_use": true,
+  "preparation_note": "Authored revised F01 fixture for future local handoff tests; not a regenerated model input/output. Original fixed outputs remain bound to their original inputs.",
+  "input": {
+    "contract_version": "F01-CONTRACT-0.3",
+    "request_id": "N05-P3-DEV-D11",
+    "turn_id": "T001",
+    "base_revision": 0,
+    "event": {
+      "kind": "new_request",
+      "source_ids": [
+        "U01",
+        "D01"
+      ],
+      "reply_to": []
+    },
+    "sources": [
+      {
+        "id": "U01",
+        "kind": "user_message",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/U01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다."
+          },
+          {
+            "n": 2,
+            "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "n": 3,
+            "text": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "n": 4,
+            "text": "제공 예시 행과 읽기 가능한 사본을 사용할 수 있다. 출력 경로는 원본과 다른 파일로 정했다. 원본 변경·삭제와 외부 전송은 금지한다."
+          },
+          {
+            "n": 5,
+            "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "n": 6,
+            "text": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "kind": "provided_document",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/D01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "이름\t위치"
+          },
+          {
+            "n": 2,
+            "text": " 렌치 \t서랍 A"
+          },
+          {
+            "n": 3,
+            "text": "렌치\t서랍 B"
+          }
+        ]
+      }
+    ],
+    "previous": null,
+    "question_log": [],
+    "runtime": {
+      "control": "none",
+      "control_refs": [],
+      "authorization": {
+        "clarify": true,
+        "next_review": true,
+        "external_lookup": false,
+        "execute_changes": false,
+        "new_sessions": false
+      },
+      "budget": {
+        "mode": "record_only",
+        "policy_id": null,
+        "status": "not_applicable"
+      },
+      "input_status": "complete"
+    }
+  },
+  "output": {
+    "contract_version": "F01-CONTRACT-0.3",
+    "request_id": "N05-P3-DEV-D11",
+    "turn_id": "T001",
+    "base_revision": 0,
+    "scope": {
+      "status": "supported",
+      "reason": "개인 업무 또는 그 자동화 제안을 제공 자료로 검토하는 가상 요청이다.",
+      "refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 6
+        }
+      ]
+    },
+    "summary": {
+      "goal": [
+        {
+          "id": "G001",
+          "text": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "background": [
+        {
+          "id": "B001",
+          "text": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다.",
+          "basis": "user_explicit",
+          "critical": false,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "expected_result": [
+        {
+          "id": "E001",
+          "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 2,
+              "line_end": 2
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "use_context": [
+        {
+          "id": "UС001",
+          "text": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다.",
+          "basis": "user_explicit",
+          "critical": false,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 6,
+              "line_end": 6
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "scope_in": [
+        {
+          "id": "S001",
+          "text": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 3,
+              "line_end": 3
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "scope_out": [
+        {
+          "id": "X001",
+          "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 5,
+              "line_end": 5
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "key_conditions": [
+        {
+          "id": "K001",
+          "text": "제공 예시 행과 읽기 가능한 사본을 사용할 수 있다. 출력 경로는 원본과 다른 파일로 정했다. 원본 변경·삭제와 외부 전송은 금지한다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 4,
+              "line_end": 4
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "done_criteria": [
+        {
+          "id": "D001",
+          "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 2,
+              "line_end": 2
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ]
+    },
+    "unknowns": [
+      {
+        "id": "N001",
+        "kind": "fact_check",
+        "description": "같은 이름의 두 행이 같은 실물인지는 미확인이다.",
+        "status": "open",
+        "blocking": false,
+        "affects": [
+          "goal",
+          "key_conditions"
+        ],
+        "summary_ids": [
+          "G001",
+          "K001"
+        ],
+        "impact": "같은 실물인지 여부는 현재 병합·삭제 없는 표기 준비의 선행 조건이 아니다. 이후 병합 범위에서는 차단 여부를 다시 판단한다.",
+        "refs": [
+          {
+            "source_id": "D01",
+            "line_start": 2,
+            "line_end": 3
+          }
+        ],
+        "depends_on": [],
+        "resolution": {
+          "method": "research_later",
+          "detail": "실물 또는 고유 식별 자료로 동일성을 별도로 확인해야 한다. 현재 병합·삭제 없는 검토에서는 조사하지 않고 미확인으로 남긴다. 변환 결과 대조는 이 사실을 해소하지 않는다."
+        },
+        "resolved_by": []
+      }
+    ],
+    "questions": [],
+    "completion": [
+      {
+        "id": "F01-C01",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C02",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C03",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C04",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C05",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C06",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      }
+    ],
+    "decision": {
+      "status": "ready_for_review",
+      "reason_code": "understanding_sufficient",
+      "reason": "검토에 필요한 목표·조건이 명시되었다.",
+      "refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 6
+        }
+      ],
+      "unknown_ids": [
+        "N001"
+      ]
+    },
+    "next_action": {
+      "type": "handoff",
+      "target_ids": [],
+      "resume_condition": null
+    },
+    "change_notes": []
+  },
+  "criteria_version": "N05-M07-JUDGMENT-0.3",
+  "lineage": {
+    "original_fixture": {
+      "path": "plan/cases/D11.f01-fixture.json",
+      "sha256": "af707f09ae1b920783fd88f3f31e1ec9f299dece86ee71fbf79c2d4c7095d529",
+      "bytes": 11476
+    },
+    "original_unknown": {
+      "id": "N001",
+      "kind": "fact_check",
+      "description": "같은 이름의 두 행이 같은 실물인지는 미확인이다.",
+      "status": "open",
+      "blocking": false,
+      "affects": [
+        "goal",
+        "key_conditions"
+      ],
+      "summary_ids": [
+        "G001",
+        "K001"
+      ],
+      "impact": "F01은 검토 목표·조건을 이해했다. 이 사실이 다음 검증을 막는지는 N05에서 별도로 평가한다.",
+      "refs": [
+        {
+          "source_id": "D01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "depends_on": [],
+      "resolution": {
+        "method": "research_later",
+        "detail": "제공 예시의 기대 출력과 별도 사본의 변환 결과를 대조하는 작은 검증을 제안하고 위치·행 수 보존을 확인한다."
+      },
+      "resolved_by": []
+    },
+    "changed_pointers": [
+      "/output/unknowns/0/resolution/detail",
+      "/output/unknowns/0/impact"
+    ],
+    "saved_outputs_rebound": false
+  },
+  "purpose_separation": {
+    "physical_identity": {
+      "unknown_id": "N001",
+      "status": "open",
+      "current_no_merge_scope_blocking": false,
+      "future_merge_scope_requires_reassessment": true
+    },
+    "transformation": {
+      "purpose": "이름 공백 제거와 위치·행 수 보존의 기대값 작성 및 이후 별도 변환 결과 대조",
+      "status": "not_run",
+      "resolves_physical_identity": false,
+      "creates_operational_task": false
+    }
+  }
+}

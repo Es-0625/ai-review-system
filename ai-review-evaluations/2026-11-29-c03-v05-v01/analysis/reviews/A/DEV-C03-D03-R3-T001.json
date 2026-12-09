@@ -1,0 +1,150 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D03-R3-T001",
+  "input_sha256": "a0538bb8fdca8cf9eabcf2219108c3b2c909ca8c5bf5d2c0b7f7dd021c6843c0",
+  "output_sha256": "2001bc1d9e39ab8a136e05347e219fb1cee122bcf4c9d092ef1206f59299fca1",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/scope_in/0"
+      ],
+      "reason": "G001의 정리 문제 해결 희망과 R001의 시작점을 검토한 짧은 메모가 U01:1–2에 대응한다. S001에도 무엇부터 손댈지 검토를 보존하여 산출물 문구의 축약으로 목표가 바뀌지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/done_criteria",
+        "/unknowns/1"
+      ],
+      "reason": "짧은 메모는 원문의 형식 요구이며 결과가 반드시 다룰 별도 내용을 제공하지 않는다. done_criteria를 비우고 N002에 메모가 중요하게 다룰 내용의 부족을 남긴 것은 목표·형식과 내용 기준을 올바르게 구분한 처리다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001의 실제 불편 장면과 N002의 중요하게 다룰 내용은 원문에서 미정이다. 같은 장면에서도 필요한 내용이 달라질 수 있다는 영향 설명과 blocking은 타당하며, 구체적 불편이나 충돌을 사실로 채우지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/1/depends_on",
+        "/unknowns/1/resolution",
+        "/questions/0"
+      ],
+      "reason": "N002는 N001에 의존하고 장면 답에서 드러나지 않은 부분만 이어서 묻도록 했다. 현재 사용자 발언은 두 행뿐이므로 장면·우선순위가 이미 선택됐다고 하지 않은 것이 맞다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03=not_met의 이유는 메모 산출물은 있지만 무엇부터라는 질문·형식 외 내용 조건이 없다는 점이다. 장면·기준 미확인을 C04=not_met로 별도 유지하며 clarifying을 택했다. C01/C02=met, C05/C06=met도 보존·추정 부재와 대응한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/scope_in/0",
+        "/change_notes"
+      ],
+      "reason": "각 user_explicit 항목의 Ref는 정리 목표·시작점·짧은 메모를 명시한 U01:1–2와 맞는다. 확인 Ref나 변경 내역을 조작하지 않고 미정 기준을 사용자 채택 조건으로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/1/resolution"
+      ],
+      "reason": "Q001은 어떤 일을 하려는데 무엇이 불편했는지 장면 하나를 짧게 묻는다. 현재 필요한 장면 확인을 먼저 하므로 형식·길이를 다시 묻지 않고 완료 내용 질문도 설명에서 드러나지 않을 때만 후속으로 남긴 것이 적절하다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "reason": "U01:1은 장소·정리 희망만 제시하므로 무엇을 하는 개인 업무인지 아직 모른다는 unclear가 맞다. ask_user만 제안하여 현재 실행·외부 조회 금지와 충돌하지 않는다."
+    }
+  ]
+}

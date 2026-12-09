@@ -1,0 +1,66 @@
+{
+  "schema_version": "N05-DEV-SOURCE-0.1",
+  "case_id": "D01",
+  "synthetic": true,
+  "independent_holdout": false,
+  "title": "동명 공구·비차단 실물 대응",
+  "relation": {
+    "group": "tools",
+    "type": "base",
+    "base_case": null
+  },
+  "sources": [
+    {
+      "id": "U01",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "synthetic:N05-P3-DEV/D01/U01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "개인 작업장에서 공구 이름으로 보관 위치를 찾을 때 같은 이름의 위치 기록이 달라 첫 확인 대상을 정하기 어렵다."
+        },
+        {
+          "n": 2,
+          "text": "첫 확인 행동 하나와 그 이유, 지킬 조건, 미확인 사항을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+        },
+        {
+          "n": 3,
+          "text": "첫 확인 범위와 방법을 검토해줘. 구체적인 정리 절차나 자동화 방법은 아직 정하지 않았다."
+        },
+        {
+          "n": 4,
+          "text": "TSV 원본과 실물을 지금 읽고 비교할 수 있다. 원본 파일 수정·삭제나 외부 전송 없이 확인해야 한다."
+        },
+        {
+          "n": 5,
+          "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+        },
+        {
+          "n": 6,
+          "text": "내 개인 공구 보관 위치를 찾는 업무다. 두 렌치 기록이 같은 실물인지는 아직 확인하지 않았다."
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "kind": "provided_document",
+      "synthetic": true,
+      "locator": "synthetic:N05-P3-DEV/D01/D01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "이름\t위치"
+        },
+        {
+          "n": 2,
+          "text": "렌치\t서랍 A"
+        },
+        {
+          "n": 3,
+          "text": "렌치\t서랍 B"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+"""Compare frozen development observations without another search or parser run."""
+from pathlib import Path
+from datetime import datetime, timezone
+import argparse
+import hashlib
+import json
+import re
+
+ROOT = Path(__file__).resolve().parent
+OLD = ROOT.parent / '2026-11-18-06'
+PAIRS = [('AV013', 'AU005', 'EZ007'), ('AV013', 'AU003', 'EZ004'),
+         ('AV049', 'AU032', 'EZ046'), ('AV049', 'AU032', 'EZ047')]
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf8'))
+
+
+def rows(path):
+    return {r['task_id']: r for r in map(json.loads, path.read_text(encoding='utf8').splitlines())}
+
+
+def overlap(left, right):
+    a, b = (re.sub(r'\s+', '', text).strip('.!?。') for text in (left, right))
+    return min(len(a), len(b)) >= 10 and (a in b or b in a)
+
+
+def extract(row, document, ref):
+    explanation = row['improved']['candidate_explanations'][document]
+    target = explanation['target_evidence']
+    matched = {field: [item for item in target[field] if overlap(item['clause'], ref['quote'])]
+               for field in ('observations', 'excluded_evidence')}
+    return {**matched, 'requirement_fit': explanation['requirement_fit'],
+            'state': explanation['state'], 'all_target_evidence': target,
+            'observed_states': [item.get('observed_state') for item in matched['observations']],
+            'rank': row['improved']['rank']}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--run', required=True)
+    parser.add_argument('--output', required=True)
+    args = parser.parse_args()
+    run, output = (ROOT / args.run).resolve(), (ROOT / args.output).resolve()
+    assert run.is_relative_to(ROOT / 'reports') and output.is_relative_to(ROOT / 'reports')
+    prior_path = OLD / 'reports/holdout-01/paired-results.jsonl'
+    current_path = run / 'paired-results.jsonl'
+    old_rows, new_rows = rows(prior_path), rows(current_path)
+    assert old_rows.keys() == new_rows.keys() and len(old_rows) == 72
+    catalog_path = ROOT / 'dev/annotations/evidence-catalog.json'
+    catalog = {r['evidence_id']: r for r in read(catalog_path)['entries']}
+    changed_constraints, changed_baselines = [], []
+    for task, old in old_rows.items():
+        before = {k: v['query_constraints'] for k, v in old['improved']['candidate_explanations'].items()}
+        after = {k: v['query_constraints'] for k, v in new_rows[task]['improved']['candidate_explanations'].items()}
+        if before != after:
+            changed_constraints.append(task)
+        for arm in ('body', 'metadata'):
+            if old[arm]['response'] != new_rows[task][arm]['response']:
+                changed_baselines.append({'task_id': task, 'arm': arm})
+    result_rows, counts = [], {}
+    for task, document, eid in PAIRS:
+        ref = catalog[eid]
+        assert ref['doc_id'] == document
+        after = extract(new_rows[task], document, ref)
+        result_rows.append({'task_id': task, 'doc_id': document, 'evidence_id': eid,
+                            'query': new_rows[task]['query'], 'reference': ref,
+                            'before': extract(old_rows[task], document, ref), 'after': after})
+        counts[f'{task}/{document}/{eid}'] = {
+            'used': len(after['observations']), 'excluded': len(after['excluded_evidence']),
+            'states': after['observed_states'], 'document_requirement_status': after['requirement_fit']['status']}
+    result = {'analyzed_at_utc': datetime.now(timezone.utc).isoformat(), 'run': args.run,
+              'scope': 'Signed whole installation, partial installation, actual handover approval and different-operation refusal. Source assertion, operation, scope and full query fit remain distinct.',
+              'search_calls': 0, 'service_calls': 0, 'query_constraints_checked': 72,
+              'changed_query_constraints': changed_constraints, 'changed_baseline_responses': changed_baselines,
+              'counts': counts, 'rows': result_rows,
+              'source_sha256': {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                                for p in (prior_path, current_path, catalog_path)}}
+    with output.open('x', encoding='utf8') as stream:
+        json.dump(result, stream, ensure_ascii=False, indent=2)
+    print(json.dumps({'counts': counts, 'changed_constraints': changed_constraints,
+                      'changed_baseline_responses': len(changed_baselines)}, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

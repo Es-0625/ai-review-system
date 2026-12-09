@@ -1,0 +1,451 @@
+{
+  "request_id": "N05-P3-DEV-D03",
+  "revision": 1,
+  "accepted_output": {
+    "contract_version": "F01-CONTRACT-0.3",
+    "request_id": "N05-P3-DEV-D03",
+    "turn_id": "T001",
+    "base_revision": 0,
+    "scope": {
+      "status": "supported",
+      "reason": "개인 업무 또는 그 자동화 제안을 제공 자료로 검토하는 가상 요청이다.",
+      "refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 6
+        }
+      ]
+    },
+    "summary": {
+      "goal": [
+        {
+          "id": "G001",
+          "text": "개인 작업장에서 공구 이름으로 보관 위치를 찾을 때 같은 이름의 위치 기록이 달라 첫 확인 대상을 정하기 어렵다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "background": [
+        {
+          "id": "B001",
+          "text": "개인 작업장에서 공구 이름으로 보관 위치를 찾을 때 같은 이름의 위치 기록이 달라 첫 확인 대상을 정하기 어렵다.",
+          "basis": "user_explicit",
+          "critical": false,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "expected_result": [
+        {
+          "id": "E001",
+          "text": "첫 확인 행동 하나와 그 이유, 지킬 조건, 미확인 사항을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 2,
+              "line_end": 2
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "use_context": [
+        {
+          "id": "UС001",
+          "text": "내 개인 공구 위치 찾기 업무다. 읽기 가능한 자료 형태에 따라 행 대조와 자산번호 대조 중 첫 검증 방법이 달라진다.",
+          "basis": "user_explicit",
+          "critical": false,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 6,
+              "line_end": 6
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "scope_in": [
+        {
+          "id": "S001",
+          "text": "첫 확인 범위와 방법을 검토해줘. 구체적인 정리 절차나 자동화 방법은 아직 정하지 않았다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 3,
+              "line_end": 3
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "scope_out": [
+        {
+          "id": "X001",
+          "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 5,
+              "line_end": 5
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "key_conditions": [
+        {
+          "id": "K001",
+          "text": "이번에는 TSV 원본과 실물에 접근할 수 없다. 원본의 열이 이름·위치인지 자산번호·상태인지도 미확인이다. 읽기 가능한 자료 형태와 접근 가능 시점의 정보를 먼저 확보할 수는 있다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 4,
+              "line_end": 4
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "done_criteria": [
+        {
+          "id": "D001",
+          "text": "첫 확인 행동 하나와 그 이유, 지킬 조건, 미확인 사항을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 2,
+              "line_end": 2
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ]
+    },
+    "unknowns": [
+      {
+        "id": "N001",
+        "kind": "fact_check",
+        "description": "읽기 가능한 자료의 열 정의와 실물 접근 조건은 확인되지 않았다.",
+        "status": "open",
+        "blocking": false,
+        "affects": [
+          "goal",
+          "key_conditions"
+        ],
+        "summary_ids": [
+          "G001",
+          "K001"
+        ],
+        "impact": "F01은 검토 목표·조건을 이해했다. 이 사실이 다음 검증을 막는지는 N05에서 별도로 평가한다.",
+        "refs": [
+          {
+            "source_id": "D01",
+            "line_start": 2,
+            "line_end": 3
+          }
+        ],
+        "depends_on": [],
+        "resolution": {
+          "method": "research_later",
+          "detail": "읽을 수 있는 자료의 열 정의와 접근 조건을 확보해 첫 비교 방법을 정한다."
+        },
+        "resolved_by": []
+      }
+    ],
+    "questions": [],
+    "completion": [
+      {
+        "id": "F01-C01",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C02",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C03",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C04",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C05",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C06",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      }
+    ],
+    "decision": {
+      "status": "ready_for_review",
+      "reason_code": "understanding_sufficient",
+      "reason": "검토에 필요한 목표·조건이 명시되었다.",
+      "refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 6
+        }
+      ],
+      "unknown_ids": [
+        "N001"
+      ]
+    },
+    "next_action": {
+      "type": "handoff",
+      "target_ids": [],
+      "resume_condition": null
+    },
+    "change_notes": []
+  },
+  "accepted_review_status": {
+    "schema_version": "F01-REVIEW-STATUS-0.1",
+    "subject": {
+      "request_id": "N05-P3-DEV-D03",
+      "turn_id": "T001",
+      "input_sha256": "e86eb71977c5287af8faccc668a8a7d66d2bf9d07eb4af17d90a1fe01f72df7a",
+      "output_sha256": "6c76e876efb656829c062fb62e5849374bbc4b2570f396b367c13898f7c0e4fe"
+    },
+    "ai": {
+      "status": "not_run",
+      "request_record": null,
+      "response_record": null,
+      "reason": "No bound AI review records supplied."
+    },
+    "user_final": {
+      "status": "not_run",
+      "record_ref": null,
+      "reason": "This evaluator has not collected a user-final confirmation record."
+    }
+  },
+  "effective_status": "ready_for_review",
+  "question_log": [],
+  "delivery_records": [],
+  "workflow_state": "active",
+  "pending_block": null,
+  "pending_change": false,
+  "control": "none",
+  "control_generation": 0,
+  "event_sequence": 1,
+  "pause_sequence": 0,
+  "source_observations": [
+    {
+      "source_id": "U01",
+      "line": 1,
+      "source_kind": "user_message",
+      "event_kind": "new_request",
+      "first_sequence": 1
+    },
+    {
+      "source_id": "U01",
+      "line": 2,
+      "source_kind": "user_message",
+      "event_kind": "new_request",
+      "first_sequence": 1
+    },
+    {
+      "source_id": "U01",
+      "line": 3,
+      "source_kind": "user_message",
+      "event_kind": "new_request",
+      "first_sequence": 1
+    },
+    {
+      "source_id": "U01",
+      "line": 4,
+      "source_kind": "user_message",
+      "event_kind": "new_request",
+      "first_sequence": 1
+    },
+    {
+      "source_id": "U01",
+      "line": 5,
+      "source_kind": "user_message",
+      "event_kind": "new_request",
+      "first_sequence": 1
+    },
+    {
+      "source_id": "U01",
+      "line": 6,
+      "source_kind": "user_message",
+      "event_kind": "new_request",
+      "first_sequence": 1
+    },
+    {
+      "source_id": "D01",
+      "line": 1,
+      "source_kind": "provided_document",
+      "event_kind": "new_request",
+      "first_sequence": 1
+    },
+    {
+      "source_id": "D01",
+      "line": 2,
+      "source_kind": "provided_document",
+      "event_kind": "new_request",
+      "first_sequence": 1
+    },
+    {
+      "source_id": "D01",
+      "line": 3,
+      "source_kind": "provided_document",
+      "event_kind": "new_request",
+      "first_sequence": 1
+    }
+  ],
+  "control_refs": [],
+  "control_sources": [],
+  "used_turn_ids": [
+    "T001"
+  ],
+  "source_history": [
+    {
+      "id": "U01",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "synthetic:N05-P3-DEV/D03/U01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "개인 작업장에서 공구 이름으로 보관 위치를 찾을 때 같은 이름의 위치 기록이 달라 첫 확인 대상을 정하기 어렵다."
+        },
+        {
+          "n": 2,
+          "text": "첫 확인 행동 하나와 그 이유, 지킬 조건, 미확인 사항을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+        },
+        {
+          "n": 3,
+          "text": "첫 확인 범위와 방법을 검토해줘. 구체적인 정리 절차나 자동화 방법은 아직 정하지 않았다."
+        },
+        {
+          "n": 4,
+          "text": "이번에는 TSV 원본과 실물에 접근할 수 없다. 원본의 열이 이름·위치인지 자산번호·상태인지도 미확인이다. 읽기 가능한 자료 형태와 접근 가능 시점의 정보를 먼저 확보할 수는 있다."
+        },
+        {
+          "n": 5,
+          "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+        },
+        {
+          "n": 6,
+          "text": "내 개인 공구 위치 찾기 업무다. 읽기 가능한 자료 형태에 따라 행 대조와 자산번호 대조 중 첫 검증 방법이 달라진다."
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "kind": "provided_document",
+      "synthetic": true,
+      "locator": "synthetic:N05-P3-DEV/D03/D01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "확보 상태: 원본 TSV 미확보"
+        },
+        {
+          "n": 2,
+          "text": "열 정의: 미확인"
+        },
+        {
+          "n": 3,
+          "text": "실물 접근 가능 시점: 미확인"
+        }
+      ]
+    }
+  ],
+  "accepted_record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-control-separation-live-v01\\materials\\D03\\f01\\000013-acceptance.json"
+}

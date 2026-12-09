@@ -1,0 +1,176 @@
+{
+  "captured_utc": "2026-11-22T06:04:28.499603+00:00",
+  "report_date": "2026-11-22",
+  "timezone": "Asia/Seoul",
+  "status": "paused_by_user",
+  "completed_workstreams": 0,
+  "workstreams": 4,
+  "authorization_scope": "Save and explain existing progress only; no implementation, tests, agents, or evaluation resumed.",
+  "current_run": "ai-review-runs/2026-11-19-03",
+  "last_closed_run": "ai-review-runs/2026-11-19-02",
+  "archive": {
+    "path": "current-run.zip",
+    "sha256": "4b57391797cd6752a7bd98bc422d0cff7680e9c6c2873616b8b8bc4a0d6c2124",
+    "bytes": 216239872,
+    "files": 3587,
+    "uncompressed_bytes": 269129988
+  },
+  "manifest_sha256": "e3035ec7219d9c7dfab7d884a622a199c02628f6fb300707b67c956a2985ee1e",
+  "source_map_checks": [
+    {
+      "path": "service\\doc_service\\work_mentions.py",
+      "sha256": "72d60a1337a35dfced56f359c3c1b06464ba543baaa430f0819c5fe9fcb606e6",
+      "equals_tested_snapshot": true,
+      "matches_current_file": true
+    },
+    {
+      "path": "service\\doc_service\\work_properties.py",
+      "sha256": "9f0518f773347ef1c7849980e645111da44775e516c58eec7f345ee4c4650d7c",
+      "equals_tested_snapshot": true,
+      "matches_current_file": true
+    },
+    {
+      "path": "service\\doc_service\\work_observations.py",
+      "sha256": "f7b448a6a536e2d1428b7ef751328c56719ad3f9867439f16c85d0425a134064",
+      "equals_tested_snapshot": true,
+      "matches_current_file": true
+    },
+    {
+      "path": "service\\doc_service\\local_work_search.py",
+      "sha256": "77d43b65156288bc36bf453afe2ca557a19c5d287d7fdee681625d3bfc9be21b",
+      "equals_tested_snapshot": true,
+      "matches_current_file": true
+    },
+    {
+      "path": "service\\doc_service\\verified_search.py",
+      "sha256": "126c84b60ed4c70359864240f49c9d305821b60787f77d20cf4d8a3d7c6c37f0",
+      "equals_tested_snapshot": true,
+      "matches_current_file": true
+    },
+    {
+      "path": "service\\doc_service\\search.py",
+      "sha256": "bc9d0571938681ed5dd3505f670a1b69a7afc814ef4e54e891406fd3287c677a",
+      "equals_tested_snapshot": true,
+      "matches_current_file": true
+    },
+    {
+      "path": "tests\\test_fifth_search.py",
+      "sha256": "07b59abdb81e2b29194187500a8866d87ddebd1c2d41212d3690a47f6c89df54",
+      "equals_tested_snapshot": true,
+      "matches_current_file": true
+    }
+  ],
+  "harness_source_changes": [],
+  "frozen_contract_changes": [],
+  "inherited_test_source_files": 63,
+  "inherited_test_source_changes": [],
+  "fresh_stage_markers_absent": {
+    "closure-code-seal.json": true,
+    "closure-holdout-first-open.json": true,
+    "closure-input-build.json": true,
+    "closure-input-seal.json": true,
+    "closure-holdout-attempt.json": true,
+    "closure-holdout-audit-attempt.json": true
+  },
+  "fresh_authoring_file_names_only": [
+    "author_source.py",
+    "documents-raw.json",
+    "evidence-catalog-raw.json",
+    "source-event-notes.json",
+    "source-structure-check.json"
+  ],
+  "fresh_semantic_contents_read": false,
+  "last_closed_acceptance": {
+    "passed": false,
+    "gates": 28,
+    "passed_gates": 17,
+    "public_improved": {
+      "hit1_correct": 15,
+      "hit3_correct": 15,
+      "hit1_rate": 0.25,
+      "hit3_rate": 0.25,
+      "mrr": 0.25,
+      "gold_retrieved": 15,
+      "correct_empty": 11,
+      "false_positive": 1,
+      "execution_failures": 0,
+      "top_tie_count": 0,
+      "gold_in_top_tie": 15,
+      "nonempty": 16,
+      "answerable_nonempty": 15,
+      "unanswerable_nonempty": 1
+    },
+    "unsupported_evidence": 6
+  },
+  "latest_development_summary": {
+    "focused": [
+      15,
+      0,
+      0
+    ],
+    "refinement-dev": {
+      "H1": 60,
+      "H3": 60,
+      "C1": 56,
+      "C3": 58,
+      "noans_empty": 12,
+      "miss": [],
+      "wrong": []
+    },
+    "current-dev": {
+      "H1": 59,
+      "H3": 59,
+      "C1": 60,
+      "C3": 60,
+      "noans_empty": 12,
+      "miss": [
+        "AX048"
+      ],
+      "wrong": []
+    },
+    "promoted-dev": {
+      "H1": 58,
+      "H3": 58,
+      "C1": 59,
+      "C3": 60,
+      "noans_empty": 12,
+      "miss": [
+        "AZ005",
+        "AZ058"
+      ],
+      "wrong": []
+    },
+    "expanded-dev": {
+      "H1": 60,
+      "H3": 60,
+      "C1": 53,
+      "C3": 60,
+      "noans_empty": 12,
+      "miss": [],
+      "wrong": []
+    },
+    "recovery-dev": {
+      "H1": 59,
+      "H3": 59,
+      "C1": 59,
+      "C3": 59,
+      "noans_empty": 12,
+      "miss": [
+        "BD021"
+      ],
+      "wrong": []
+    }
+  },
+  "historical_preservation": {
+    "prior_audit_files": 74442,
+    "closed_parent_inventory": 7528,
+    "combined_ledger_files": 81970,
+    "full_historical_rehash_today": false
+  },
+  "boundaries": [
+    "Archive includes every current-run file, including blind source bytes.",
+    "Historical runs remain in the existing workspace and are referenced, not duplicated in the archive.",
+    "Snapshot verification is storage verification, not product tests or acceptance.",
+    "No guarantee of real-user utility or production readiness."
+  ]
+}

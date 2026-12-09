@@ -1,0 +1,71 @@
+{
+  "schema_version": "N05-M07-LOCAL-RESULT-0.1",
+  "created_at": "2026-12-03T09:29:24.342Z",
+  "client_date": "2026-12-03",
+  "timezone": "Asia/Seoul",
+  "candidate_sha256": "c5585e0ac8f22b83acc0ee0325718d29e62b8696f7dac60e25171a57d736bbea",
+  "plan_sha256": "a3bf13a3221f5d5d714ad680f9811168aeee479135aa63ecc4caac0101586448",
+  "baseline_tests": 430,
+  "final_tests": 585,
+  "final_passed": 585,
+  "final_failed": 0,
+  "new_test_count": 155,
+  "final_test_record": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-m07-v01\\records\\test-runs\\m07-final-full-v02-1796289697108-16a84322.json",
+    "bytes": 52374,
+    "sha256": "b5ccd5c836a45b058d3fa97e83dd2b5b8d35826ee2e31d66a41d2e0db4f61add"
+  },
+  "test_attempts": 16,
+  "preserved_failed_test_attempts": 6,
+  "independent_schema": {
+    "count": 12,
+    "passed": 12,
+    "record": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\2026-12-03-n05-m07-v01\\records\\schema-check-bb78e2da-df3f-42ca-9cd8-c2309483ce4f.json",
+      "bytes": 2156,
+      "sha256": "d12858d286b35bb28990e7409b7b2b19b100a3d0c604ff566e8cd769a63ae0a6"
+    }
+  },
+  "original_files_preserved": 43536,
+  "d11_original_outputs": 6,
+  "d11_original_reference_files": 18,
+  "d11_original_judgment_contradictions_given_authored_details": 2,
+  "user_final": "not_run",
+  "actual_evaluation_model_calls": 0,
+  "model_accuracy": "not_evaluated",
+  "reviews": {
+    "spec": "resolved",
+    "code_quality": "resolved",
+    "resolved_findings": 3
+  },
+  "changed_files": [
+    "evaluation/meaning.mjs",
+    "evaluation/preflight.mjs",
+    "evaluation/report.mjs",
+    "prompts/review.txt",
+    "schema/contract.json",
+    "src/semantic.mjs",
+    "test/boundary.test.mjs",
+    "test/control-separation.test.mjs",
+    "test/evaluation-integration.test.mjs",
+    "test/evaluation-report-contract.test.mjs",
+    "test/meaning-live.test.mjs",
+    "test/p3c-control.test.mjs",
+    "test/semantic.test.mjs"
+  ],
+  "added_files": [
+    "src/m07-assessment.mjs",
+    "src/meaning-protocol.mjs",
+    "test/m07-assessment.test.mjs",
+    "test/m07-contract-alignment.test.mjs",
+    "test/m07-d11-regression.test.mjs",
+    "test/m07-fixtures.mjs",
+    "test/m07-integration.test.mjs"
+  ],
+  "removed_files": [],
+  "limitations": [
+    "Structured labels are authored in local fixtures; semantic extraction is not evaluated.",
+    "No 36-case meaning-only comparison controller or live evaluation was run.",
+    "No user semantic approval is inferred from progress authorization."
+  ]
+}

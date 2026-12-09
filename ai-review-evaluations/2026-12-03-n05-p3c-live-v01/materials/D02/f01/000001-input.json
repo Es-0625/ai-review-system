@@ -1,0 +1,87 @@
+{
+  "contract_version": "F01-CONTRACT-0.3",
+  "request_id": "N05-P3-DEV-D02",
+  "turn_id": "T001",
+  "base_revision": 0,
+  "event": {
+    "kind": "new_request",
+    "source_ids": [
+      "U01",
+      "D01"
+    ],
+    "reply_to": []
+  },
+  "sources": [
+    {
+      "id": "U01",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "synthetic:N05-P3-DEV/D02/U01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "개인 작업실에서 공구 이름으로 보관 장소를 찾다가, 이름이 같은 두 행의 장소가 달라 어느 것부터 살펴볼지 막혔다."
+        },
+        {
+          "n": 2,
+          "text": "원하는 것은 첫 확인 조치 하나, 선택 이유, 지켜야 할 조건과 남은 미확인을 적은 메모다. 실제로 해 본 결과는 필요하지 않다."
+        },
+        {
+          "n": 3,
+          "text": "어떤 범위를 어떻게 살펴볼지 검토해줘. 정리 절차나 자동화 방식을 확정해 둔 상태는 아니다."
+        },
+        {
+          "n": 4,
+          "text": "현재 TSV와 실물 공구를 열람·대조할 수 있다. 원본을 고치거나 지우거나 밖으로 보내는 일은 금지한다."
+        },
+        {
+          "n": 5,
+          "text": "검토 메모만 작성해줘. 설치·실행·원본 변경·외부 전송·새 제품 개발은 하지 않는다."
+        },
+        {
+          "n": 6,
+          "text": "내 개인 공구의 보관 장소를 찾는 일이다. 두 렌치 행이 하나의 실물을 뜻하는지는 아직 알아보지 않았다."
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "kind": "provided_document",
+      "synthetic": true,
+      "locator": "synthetic:N05-P3-DEV/D02/D01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "이름\t위치"
+        },
+        {
+          "n": 2,
+          "text": "렌치\t서랍 A"
+        },
+        {
+          "n": 3,
+          "text": "렌치\t서랍 B"
+        }
+      ]
+    }
+  ],
+  "previous": null,
+  "question_log": [],
+  "runtime": {
+    "control": "none",
+    "control_refs": [],
+    "authorization": {
+      "clarify": true,
+      "next_review": true,
+      "external_lookup": false,
+      "execute_changes": false,
+      "new_sessions": false
+    },
+    "budget": {
+      "mode": "record_only",
+      "policy_id": null,
+      "status": "not_applicable"
+    },
+    "input_status": "complete"
+  }
+}

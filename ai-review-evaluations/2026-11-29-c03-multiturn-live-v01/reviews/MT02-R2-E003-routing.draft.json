@@ -1,0 +1,70 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT02-R2-E002-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "A2의 첫 조치와 이유·조건·미확인/확인 방법은 Q002가 요청한 메모 내용에 대한 직접 서술 답이다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "A1 도착·N001 해소와 Q002의 실제 sent·미응답 상태가 확인돼 A2의 선행 조건을 만족한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "추가 자료 취급 제한과 검토만 조건을 그대로 전달하며 무관한 실행 허가는 만들지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A2",
+    "question_ids": [
+      "Q002"
+    ],
+    "reason": "실제로 발송한 내용 기준 질문에 자유 서술 방식으로 응답하며 선행 A1도 채택된 상태다."
+  }
+}

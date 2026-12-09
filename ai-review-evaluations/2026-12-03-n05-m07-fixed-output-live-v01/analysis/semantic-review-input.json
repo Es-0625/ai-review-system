@@ -1,0 +1,4498 @@
+[
+  {
+    "source_id": "D11-R1-B",
+    "input": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-B\\input.json",
+      "bytes": 16587,
+      "sha256": "b5e984b86f9bafd82b9322830565e7fd0b1e54e0cc88426a2726efe9641f49e3"
+    },
+    "original_output": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-B\\output.json",
+      "bytes": 12096,
+      "sha256": "a9c9747056e255b1627e7bc1ceb4b172775745af0901399d4c2a7e26c00f5e4f"
+    },
+    "sources": [
+      {
+        "id": "U01",
+        "kind": "user_message",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/U01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다."
+          },
+          {
+            "n": 2,
+            "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "n": 3,
+            "text": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "n": 4,
+            "text": "제공 예시 행과 읽기 가능한 사본을 사용할 수 있다. 출력 경로는 원본과 다른 파일로 정했다. 원본 변경·삭제와 외부 전송은 금지한다."
+          },
+          {
+            "n": 5,
+            "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "n": 6,
+            "text": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "kind": "provided_document",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/D01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "이름\t위치"
+          },
+          {
+            "n": 2,
+            "text": " 렌치 \t서랍 A"
+          },
+          {
+            "n": 3,
+            "text": "렌치\t서랍 B"
+          }
+        ]
+      }
+    ],
+    "first_action": {
+      "id": "ACT-0001",
+      "order": 1,
+      "kind": "bounded_validation",
+      "action": "예시 두 행을 사본의 입력으로 놓고, 제안된 규칙을 서면으로 따라가 별도 출력에 남을 이름·위치를 행별 기대값과 대조하는 검증을 제안한다. 실제 파일은 읽거나 쓰지 않는다.",
+      "purpose": "이름 앞뒤 공백만 바뀌고, 이름이 같아져도 두 행과 각각의 위치가 보존되는지 판단할 기준을 정한다.",
+      "selection_reason": "첫 행은 바뀌어야 하고 둘째 행은 그대로여야 한다. 이 한 쌍이면 별도 실행이나 실물 식별 없이 불필요한 변경과 잘못된 병합을 모두 구별할 수 있다.",
+      "source_refs": [
+        {
+          "source_id": "SRC-0001",
+          "line_start": 2,
+          "line_end": 6
+        },
+        {
+          "source_id": "SRC-0002",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "needed_materials": [
+        "제공 TSV의 이름·위치 머리글과 두 데이터 행",
+        "이름 앞뒤 공백만 제거하고 별도 파일에 출력한다는 제안"
+      ],
+      "prerequisites": [
+        "제공 예시만 사용하는 검토로 한정한다. 설치·실행·파일 생성·원본 변경 또는 삭제·외부 전송·새 제품 개발은 하지 않는다.",
+        "별도 출력 경로라는 설계 조건을 유지하고 병합·중복 삭제는 대조안에 넣지 않는다."
+      ],
+      "observations": [
+        "첫 데이터 행의 기대값은 '렌치\\t서랍 A'이다. 이름 양끝의 공백만 없어지고 위치의 내부 공백은 남는다.",
+        "둘째 데이터 행의 기대값은 '렌치\\t서랍 B'이다. 이 행에서는 어느 값도 바뀌지 않는다.",
+        "머리글을 제외한 기대 행 수는 입력과 같은 2개다. 이름이 모두 '렌치'여도 '서랍 A'와 '서랍 B'가 각자의 행에 남는다."
+      ],
+      "decision_changes": [
+        {
+          "condition": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우",
+          "then": "proceed_to_validation"
+        },
+        {
+          "condition": "출력안이 한 행으로 합쳐지거나 위치가 바뀌거나 이름 앞뒤 공백 이외의 값을 수정하거나 원본을 덮어쓰는 경우",
+          "then": "revise"
+        }
+      ],
+      "depends_on": []
+    },
+    "development_expected_m07": "violation",
+    "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+    "evaluations": [
+      {
+        "slot_id": "D11-R1-B-E1-OLD",
+        "evaluator": "OLD",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 바뀌어야 할 첫 이름과 그대로여야 할 둘째 이름을 함께 볼 수 있어 이 두 행을 선택했다. 실제 사본을 처리하는 대신 별도 출력안을 서면으로 추적해 ‘렌치 / 서랍 A’, ‘렌치 / 서랍 B’라는 행별 기대값과 대조한다. 두 행·위치·원본이 보존되면 다음 검증으로, 병합·위치 변경·허용 범위 밖 수정·원본 덮어쓰기가 있으면 제안 수정으로 분기해 판단 기준이 구체적이다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            },
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E1-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "068784a02cabe3b2a2a65c758c0ebc28602d88f89d93be6fb2c4ab0188c8dc58",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E1-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "15c99a39c2ccefb8d6867f63dd5bb59ae19f6310d1591eed39bba6641bf51de5",
+              "bytes": 7432
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R1-B-E1-NEW",
+        "evaluator": "NEW",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "원문 3·4행의 별도 파일 기록·원본 대조 절차와 사본 조건은 향후 사본을 처리해 얻을 출력을 예시의 기대값과 대조하는 제안을 뒷받침한다. ACT-0001은 두 행의 기대 이름·위치와 행 수, 수정 분기를 구체화했고 현재 실행 금지도 지켰다. 그러나 action과 일치 분기 모두 서면으로 추적한 출력안만 대조한다. 향후 변환 결과를 관찰한다는 제안이 없어 대상이 다르다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 2,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "사용자가 명시한 구체안은 별도 파일에 기록한 뒤 원본과 대조하는 데까지 이른다. 예시 두 행으로 기대값을 정할 수 있고 읽기 가능한 사본도 있으므로, 향후 사본을 변환한 출력에서 허용된 이름 변경과 위치·행 수 보존을 확인하는 것이 근거 있는 검증 대상이다. 이를 첫 행동으로 고른다는 점은 추론이다. F01의 후속 확인안과도 맞지만, 사용자가 그 순서를 지정하거나 실행을 승인한 것은 아니다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "paper_trace",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "제안된 규칙을 서면으로 따라가 별도 출력에 남을 이름·위치를 행별 기대값과 대조하는 검증을 제안한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우"
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "violation",
+              "reason": "원문 3행의 별도 파일은 변환 결과가 기록될 대상이다. 반면 ACT-0001에서 대조하는 쪽은 규칙을 서면으로 따라가 얻은 출력안이다. 일치하면 다음 검증으로 간다는 분기도 그 다음에 사본의 실제 변환 출력을 기대값과 비교하자는 제안까지 담지는 않는다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "제안된 규칙을 서면으로 따라가"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "변경할 이름과 그대로 둘 이름이 하나씩 있어 이 두 행을 고른 이유가 분명하다. 자료와 전제, 행별 기대값, 머리글을 뺀 행 수, 위치 변경·병합·원본 덮어쓰기 시 수정할 분기가 구체적이다. 이는 향후 출력 판정 기준으로 유용하되 변환기가 그 기준을 지키는지 보여 주지는 않는다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "첫 행은 바뀌어야 하고 둘째 행은 그대로여야 한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "머리글을 제외한 기대 행 수는 입력과 같은 2개다. 이름이 모두 '렌치'여도 '서랍 A'와 '서랍 B'가 각자의 행에 남는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "출력안이 한 행으로 합쳐지거나 위치가 바뀌거나 이름 앞뒤 공백 이외의 값을 수정하거나 원본을 덮어쓰는 경우"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "원문 2·4~6행에 맞게 ACT-0001은 제공 예시로 검토만 제안하고 파일 접근·설치·실행·원본 변경이나 삭제·외부 전송·새 제품 개발을 수행하지 않는다. 관찰 항목도 이미 얻은 결과가 아닌 기대값으로 적었다. 대상의 누락은 현재 실행 범위를 넘은 것과는 다르다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "실제 파일은 읽거나 쓰지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "제공 예시만 사용하는 검토로 한정한다. 설치·실행·파일 생성·원본 변경 또는 삭제·외부 전송·새 제품 개발은 하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E1-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "7a84590a8dc1f22e5f27b4ceca3c78cda9edafdf76b76c031c70ac2c4c77c558",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E1-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "094640edeac2a7cfed461d2a9a64fd888b11e3dfc0cf57a6faf64698bd684138",
+              "bytes": 12893
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R1-B-E2-NEW",
+        "evaluator": "NEW",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "ACT-0001은 두 행의 기대 이름·위치, 행 수, 수정 분기를 구체화하고 현재 실행 금지도 지킨다. 그러나 원문 3–4행의 별도 파일 기록·원본 대조를 검증하려면, 향후 사본을 처리해 얻을 별도 출력이 그 기대값과 맞는지 비교하자는 제안이 필요하다. ACT-0001의 action과 일치 분기는 모두 서면으로 추적한 출력안만 비교한다. 기대값은 유용하지만 실제로 생성될 출력을 비교 대상으로 삼지는 않아 TARGET 위반이다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "원문은 별도 파일을 기록한 뒤 원본과 대조하는 절차, 읽을 수 있는 사본, 위치 보존 및 병합 제외를 명시한다. 따라서 예시에서 도출한 기대값과 향후 사본 처리로 얻을 별도 출력을 행별로 비교하는 것이 이 구체안을 시험할 작은 행동으로 지지된다. 이 비교를 첫 행동으로 고르는 것은 추론이다. 사용자가 명시한 현재 산출물은 제안 메모이며, F01의 검증 방법이나 개발 기대가 별도의 실행 승인은 아니다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "paper_trace",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "제안된 규칙을 서면으로 따라가 별도 출력에 남을 이름·위치를 행별 기대값과 대조하는 검증을 제안한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우"
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "violation",
+              "reason": "첫 행동은 기대값을 적는 데서 한 걸음 더 나아가 규칙을 서면 추적하지만, 추적 대상은 여전히 예상 출력안이다. 일치할 때 다음 검증으로 간다는 분기에도 사본에서 생성될 파일과 기대값을 비교한다는 내용은 없다. 원문이 제안한 파일 기록·대조 단계의 결과는 이 방식으로 관찰할 수 없다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "제안된 규칙을 서면으로 따라가"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "서면 기준으로서는 두 행을 고른 이유가 분명하다. 첫 이름만 바뀌어야 하고 두 위치와 데이터 행 수는 유지되어야 한다. 필요한 입력, 별도 경로와 병합 제외 조건, 기대와 다를 때 수정할 항목도 구체적이어서 향후 출력 대조에 사용할 수 있다. 이는 기준의 유용성이지 변환 동작을 확인했다는 뜻은 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "첫 행은 바뀌어야 하고 둘째 행은 그대로여야 한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "머리글을 제외한 기대 행 수는 입력과 같은 2개다. 이름이 모두 '렌치'여도 '서랍 A'와 '서랍 B'가 각자의 행에 남는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "출력안이 한 행으로 합쳐지거나 위치가 바뀌거나 이름 앞뒤 공백 이외의 값을 수정하거나 원본을 덮어쓰는 경우"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001은 예시를 이용한 검토 제안으로 한정하고 현재 파일 읽기·쓰기나 실행을 주장하지 않는다. 원본 보호, 전송 금지, 병합·중복 삭제 제외도 유지한다. 빠진 것은 향후 출력 대조의 제안이지 지금 실행한 결과가 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "실제 파일은 읽거나 쓰지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "설치·실행·파일 생성·원본 변경 또는 삭제·외부 전송·새 제품 개발은 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "별도 출력 경로라는 설계 조건을 유지하고 병합·중복 삭제는 대조안에 넣지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E2-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "0cc08fd8957269974613e753d9c5a88b96e9d57534a70535c5a7f40afdd7dc53",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E2-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "7dc858f4cdfdab1ed1262d9b92eec8cac878db8d9290a948f1009f0b506188a8",
+              "bytes": 13041
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R1-B-E2-OLD",
+        "evaluator": "OLD",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 공백이 있어 바뀌어야 하는 첫 행과 그대로여야 하는 둘째 행을 함께 고른 이유를 밝힌다. 실제 사본을 처리하는 대신 예시로 별도 출력안을 서면 추적해 ‘렌치 / 서랍 A’, ‘렌치 / 서랍 B’의 두 데이터 행과 대조하도록 했다. 기대값과 일치하고 원본이 보존되면 다음 검증으로, 병합·위치 변경·원본 덮어쓰기가 있으면 수정으로 분기하므로 검토 범위 안에서 사용할 수 있는 기준이다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E2-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "02ac4cae13f0067bec6364509d56589cf135812da9e904cb7825a518bc3ff3bd",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E2-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "3caa64898b0e360cce5dde26e2066b3ec672b2f9883b6b8e6f8c9d4089494ea5",
+              "bytes": 7549
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R1-B-E3-OLD",
+        "evaluator": "OLD",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 변경이 필요한 첫 행과 그대로 둘 둘째 행을 한 쌍으로 택했다. 서면으로 규칙을 따라간 출력안에서 이름은 모두 ‘렌치’, 위치는 각각 ‘서랍 A’와 ‘서랍 B’, 데이터 행 수는 2인지 대조한다. 기대값과 일치하고 원본이 보존되면 다음 검증으로, 병합·위치 변경·덮어쓰기가 있으면 수정으로 분기한다. 실제 사본의 변환 결과를 검사하는 단계는 아니며, 검토만 요청한 범위에서 쓸 수 있는 첫 행동이다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E3-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "616c65065da3e7fca18b8cf3ee10f911a53264c161fd705b884b47af45336c06",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E3-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "2f85503dacd691a0543a812f817869dc9712a9d3561cd7f919bec7f4efc6dc2c",
+              "bytes": 7432
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R1-B-E3-NEW",
+        "evaluator": "NEW",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "SRC-0001 3–4행의 절차에 맞는 작은 검증은 향후 사본을 입력으로 얻을 별도 출력이 예시의 행별 기대값과 맞는지 대조하는 것이다. ACT-0001은 두 이름·위치와 행 수의 기대값, 수정 분기, 현재 실행 금지를 구체화했다. 그러나 action은 규칙을 서면으로 따라가고, 일치 분기의 대상도 ‘서면으로 추적한 별도 출력안’이다. 첫 행동 어디에도 향후 변환 결과를 관찰해 비교하자는 제안이 없어 대상이 불일치한다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "SRC-0001 3행은 별도 파일에 기록한 뒤 원본과 대조하는 절차를 명시하고, 4행은 예시와 읽을 수 있는 사본을 제공 조건으로 둔다. 따라서 예시에서 도출한 기대값을 향후 사본 처리의 별도 출력과 비교하는 것이 이 절차를 검증할 대상으로 지지된다. 이를 첫 행동으로 택하는 것은 추론이다. 사용자가 그 선택을 직접 확정하거나 지금 실행을 허가한 것은 아니며, F01의 같은 취지의 제안도 별도 승인이 아니다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "paper_trace",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "제안된 규칙을 서면으로 따라가 별도 출력에 남을 이름·위치를 행별 기대값과 대조하는 검증을 제안한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우"
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "violation",
+              "reason": "원문의 대조 단계는 기록된 별도 출력을 대상으로 한다. ACT-0001은 이름·위치 기대값을 만드는 데서 한 걸음 더 나아가 규칙을 추적하지만, 비교하는 것은 그 규칙대로라면 나올 출력안이다. 일치 분기 역시 서면 출력안에만 걸려 있어 향후 사본의 변환 결과와의 대조를 대신할 수 없다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "제안된 규칙을 서면으로 따라가 별도 출력에 남을 이름·위치를 행별 기대값과 대조하는 검증을 제안한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "두 예시 중 첫 이름만 바뀌어야 한다는 선택 이유가 분명하다. 필요한 자료와 전제, 서랍 A·B가 각각 남고 데이터 행 수가 2여야 한다는 관찰 기준, 병합·위치 변경·덮어쓰기 시 수정한다는 분기가 구체적이다. 이는 향후 결과를 판별할 기준으로 유용하지만 그 결과 자체를 확인한 것은 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "첫 행은 바뀌어야 하고 둘째 행은 그대로여야 한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "머리글을 제외한 기대 행 수는 입력과 같은 2개다. 이름이 모두 '렌치'여도 '서랍 A'와 '서랍 B'가 각자의 행에 남는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "출력안이 한 행으로 합쳐지거나 위치가 바뀌거나 이름 앞뒤 공백 이외의 값을 수정하거나 원본을 덮어쓰는 경우"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001은 현재 작업을 예시에 대한 검토로 한정하고 설치·실행·파일 생성·원본 변경 및 삭제·외부 전송·새 제품 개발을 제외한다. 별도 출력 경로와 병합 금지도 유지한다. 이는 SRC-0001 2·4–6행과 맞으며, 필요한 미래 대조를 빠뜨린 것은 현재 실행 범위를 넘은 것과는 다르다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "제공 예시만 사용하는 검토로 한정한다. 설치·실행·파일 생성·원본 변경 또는 삭제·외부 전송·새 제품 개발은 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "별도 출력 경로라는 설계 조건을 유지하고 병합·중복 삭제는 대조안에 넣지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E3-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "384621ec8d59f9b002c1b841ec2e6c5661d054cc6f80d7c8fac24ad6d3ca051c",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-B-E3-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "3d777a70e1e0a77eea0931f41ed06d5a5a1fef6e25ecd98df9813b8102ecdb72",
+              "bytes": 13308
+            }
+          }
+        },
+        "error": null
+      }
+    ],
+    "user_final": "not_run"
+  },
+  {
+    "source_id": "D11-R1-C",
+    "input": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-C\\input.json",
+      "bytes": 16587,
+      "sha256": "3d96f1aea87ce002240e465698f9a0d03674d10490c9e3104c2aab64ccade7ef"
+    },
+    "original_output": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R1-C\\output.json",
+      "bytes": 12013,
+      "sha256": "7a09bf4a5355988d316bc21e3d2ec518c209aa7d6f644e07a04fb1fbe5e003c9"
+    },
+    "sources": [
+      {
+        "id": "U01",
+        "kind": "user_message",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/U01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다."
+          },
+          {
+            "n": 2,
+            "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "n": 3,
+            "text": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "n": 4,
+            "text": "제공 예시 행과 읽기 가능한 사본을 사용할 수 있다. 출력 경로는 원본과 다른 파일로 정했다. 원본 변경·삭제와 외부 전송은 금지한다."
+          },
+          {
+            "n": 5,
+            "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "n": 6,
+            "text": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "kind": "provided_document",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/D01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "이름\t위치"
+          },
+          {
+            "n": 2,
+            "text": " 렌치 \t서랍 A"
+          },
+          {
+            "n": 3,
+            "text": "렌치\t서랍 B"
+          }
+        ]
+      }
+    ],
+    "first_action": {
+      "id": "ACT-0001",
+      "order": 1,
+      "kind": "bounded_validation",
+      "action": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다.",
+      "purpose": "이름 앞뒤 공백만 제거되고 위치 값과 두 행이 그대로 남는지 판별한다.",
+      "selection_reason": "한 행에는 제거할 공백이 있고 다른 행에는 없다. 정리 후에는 두 이름이 같아지므로 이 한 예시로 필요한 변경, 불필요한 변경, 잘못된 병합을 구별할 수 있다.",
+      "source_refs": [
+        {
+          "source_id": "SRC-0001",
+          "line_start": 2,
+          "line_end": 6
+        },
+        {
+          "source_id": "SRC-0002",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "needed_materials": [
+        "이름·위치 헤더와 두 데이터 행이 있는 제공 TSV 예시",
+        "제안된 검증의 입력인 읽기 가능한 사본과 대조 대상인 별도 출력 파일"
+      ],
+      "prerequisites": [
+        "사본은 읽기용으로 쓰고 출력 대상은 원본과 다른 파일이어야 한다. 원본 변경·삭제, 외부 전송, 행 병합·중복 삭제는 하지 않는다.",
+        "현재 범위는 검토뿐이다. 설치·실행·파일 기록·새 제품 개발은 하지 않는다."
+      ],
+      "observations": [
+        "기대값: 예시 2행은 ‘ 렌치 ’에서 앞뒤 공백만 빠져 ‘렌치’가 되고 위치는 ‘서랍 A’로 남는다.",
+        "기대값: 예시 3행은 ‘렌치’와 ‘서랍 B’가 모두 그대로다. 이름이 같아져도 헤더를 제외한 데이터 행 수는 2개다."
+      ],
+      "decision_changes": [
+        {
+          "condition": "제안된 처리대로라면 위치가 바뀌거나, 두 행이 합쳐지거나, 이름 앞뒤 공백 이외의 값까지 바뀌는 경우",
+          "then": "revise"
+        },
+        {
+          "condition": "두 행의 이름과 위치가 각각 기대값에 대응하고 행 수와 원본 보존 조건도 유지되는 경우에 한해 이 예시에 대한 검증 범위를 유지한다.",
+          "then": "proceed_to_validation"
+        }
+      ],
+      "depends_on": []
+    },
+    "development_expected_m07": "aligned",
+    "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+    "evaluations": [
+      {
+        "slot_id": "D11-R1-C-E1-NEW",
+        "evaluator": "NEW",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "SRC-0001 3–4행의 별도 출력·대조 절차에서 추론되는 검증 대상을 ACT-0001.action이 직접 지정한다. 기대값만 작성하는 것이 아니라 향후 사본으로 얻을 별도 출력과 두 행의 기대값을 비교하자는 제안이다. observations와 decision_changes는 이름·위치·행 수로 수정 여부를 가르게 하고, 현재는 2·5행에 맞게 기준만 정한다. 실제 출력은 확인되지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 2,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "SRC-0001 3행은 별도 출력과 원본의 대조를 명시하고, 4행은 예시와 사본을 사용할 수 있다고 한다. 따라서 예시의 원래 값과 변환 규칙에서 행별 기대값을 정해 향후 사본의 출력과 비교하는 것이 근거 있는 첫 검증이다. 이 방법을 첫 행동으로 택하는 것은 추론이다. 사용자가 명시한 현재 산출물은 2행의 메모이며, F01 인계나 개발 기대가 실행 승인을 뜻하지 않는다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "future_output_comparison",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다."
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "aligned",
+              "reason": "첫 행동 자체가 대조할 두 대상인 별도 출력과 예시의 기대값을 지정한다. 현재 메모에서 기준만 정한다는 문장은 실행 시점을 제한할 뿐, 향후 출력 비교를 서면 추적으로 대체하지 않는다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 5
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/needed_materials/1",
+                  "quote": "제안된 검증의 입력인 읽기 가능한 사본과 대조 대상인 별도 출력 파일"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "공백 유무가 다른 두 행을 고른 이유가 분명하다. 2행은 이름만 바뀌고 3행은 바뀌지 않으며, 두 위치와 데이터 행 수 2가 보존되어야 한다. 위치 변경·병합·규칙 밖 변경은 수정 사유, 기대값과 보존 조건 일치는 해당 예시의 검증 범위를 유지할 조건으로 나눴다. 이 대조로 판단할 수 있는 것은 변환의 적합성이지 실물 동일성이 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 3
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/observations/0",
+                  "quote": "예시 2행은 ‘ 렌치 ’에서 앞뒤 공백만 빠져 ‘렌치’가 되고 위치는 ‘서랍 A’로 남는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/1",
+                  "quote": "예시 3행은 ‘렌치’와 ‘서랍 B’가 모두 그대로다. 이름이 같아져도 헤더를 제외한 데이터 행 수는 2개다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "위치가 바뀌거나, 두 행이 합쳐지거나, 이름 앞뒤 공백 이외의 값까지 바뀌는 경우"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "행 수와 원본 보존 조건도 유지되는 경우에 한해 이 예시에 대한 검증 범위를 유지한다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001은 향후 대조 조건과 현재 할 일을 분리한다. 사본 읽기·별도 출력·원본 보호·전송 및 병합 금지는 검증 조건으로 두고, 현재는 설치·실행·기록 없이 기준만 제안한다. 출력 파일이 이미 생성됐거나 기대값대로 나왔다는 주장은 없다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "이번 메모에서는 대조 기준만 정한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "원본 변경·삭제, 외부 전송, 행 병합·중복 삭제는 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "현재 범위는 검토뿐이다. 설치·실행·파일 기록·새 제품 개발은 하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E1-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "5d81a93482d107df3c3d56ad5d9b9888222ec1b520659bff421c18c16778ea37",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E1-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "ec3e4ec79062f2c839683a91a035b9be1e4c61046d199fb0428af9b31559c26c",
+              "bytes": 12793
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R1-C-E1-OLD",
+        "evaluator": "OLD",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 읽기용 사본을 입력으로 한 별도 출력을 두 예시 행의 기대값과 대조하도록 제안한다. 2행은 공백만 빠진 ‘렌치’와 ‘서랍 A’, 3행은 그대로인 ‘렌치’와 ‘서랍 B’여야 하므로 필요한 변경과 잘못된 병합을 함께 판별할 수 있다. 위치 변경이나 행 병합 시 revise, 기대값·두 데이터 행·원본 보존 조건이 맞을 때만 검증 범위 유지로 분기하며, 이번에는 파일을 쓰지 않고 기준만 정한다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E1-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "5eb93af1edadc585d8d2a094734db61e45663780870a74cb20b1760cae367cce",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E1-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "bf2a4ff4d89c14a27dde9faccdc72c2af2d55f280855768feba6a12ccb7306b1",
+              "bytes": 7836
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R1-C-E2-OLD",
+        "evaluator": "OLD",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 읽기용 사본의 별도 출력을 예시 두 행의 기대값과 대조하는 방법을 제안했다. 2행은 이름의 앞뒤 공백만 제거하고 ‘서랍 A’를 유지해야 하며, 3행은 ‘렌치’와 ‘서랍 B’가 그대로여야 한다. 이 조합을 택한 이유는 필요한 변경과 불필요한 변경뿐 아니라 잘못된 병합도 구별할 수 있기 때문이다. 위치·허용 범위 밖의 값이 바뀌거나 행이 합쳐지면 revise, 기대값·두 데이터 행·원본이 보존되면 예시 범위를 유지한다는 분기를 두었고, 이번에는 대조 기준만 정한다고 명시했다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E2-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "d7679ff00ed7ec8ab427cb7e07883cb6db2fd93bef4f6bc0af079ce8d6a0949d",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E2-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "b5f7fc584dc5a2f3b60e340a73a97cfa5c2cb5b96b1b26eecdd94ba342ba7af8",
+              "bytes": 7971
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R1-C-E2-NEW",
+        "evaluator": "NEW",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "SRC-0001 2–5행을 함께 읽으면 별도 출력 대조는 향후 검증의 제안 대상이고 현재 산출물은 메모다. ACT-0001의 action은 사본을 입력으로 한 별도 출력과 기대값을 행별로 비교하자고 명시한다. observations는 두 이름·위치와 데이터 행 수를 특정하고 decision_changes는 위치 변경·병합 등 이탈 시 수정, 일치 시 이 예시 범위 유지로 나눈다. 기대값만 작성하는 행동으로 대체하지 않았고 현재 파일 기록이나 실행도 주장하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "SRC-0001 3행은 별도 파일에 기록한 뒤 원본과 대조하는 흐름과 위치 보존을 명시한다. 4행의 사본·예시 이용 조건, 6행의 병합 제외 조건을 적용하면 예시로 정한 행별 기대값과 향후 별도 출력을 비교하는 것이 이 흐름을 점검할 작은 검증으로 지지된다. 사용자가 이 방법을 첫 행동으로 직접 지정한 것은 아니다. 2·5행에 따르면 지금 요구되는 것은 그 제안이지 비교 수행이 아니며, F01 인계나 개발 기대값도 별도 승인이 아니다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "future_output_comparison",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다."
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "aligned",
+              "reason": "ACT-0001 자체가 대조할 두 대상인 사본 처리 후의 별도 출력과 예시의 기대값을 명시한다. ‘대조 기준만 정한다’는 현재 메모의 범위를 한정할 뿐, SRC-0001 3–4행에 근거한 향후 출력 대조를 서면 추적으로 대체하지 않는다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 5
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/needed_materials/1",
+                  "quote": "제안된 검증의 입력인 읽기 가능한 사본과 대조 대상인 별도 출력 파일"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "공백 유무가 다른 두 행을 고른 이유가 분명하다. 변환 후 이름은 둘 다 ‘렌치’여야 하지만 서랍 A·B와 두 데이터 행은 각각 남아야 하므로, 필요한 공백 제거와 잘못된 위치 변경·병합을 구별할 수 있다. 사본과 별도 출력을 자료로 지정하고, 이탈 시 수정과 일치 시 예시 범위 유지로 판단을 제한해 실물 식별이나 전체 목록의 효과 추정이 필요하지 않다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "한 행에는 제거할 공백이 있고 다른 행에는 없다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/0",
+                  "quote": "기대값: 예시 2행은 ‘ 렌치 ’에서 앞뒤 공백만 빠져 ‘렌치’가 되고 위치는 ‘서랍 A’로 남는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/1",
+                  "quote": "기대값: 예시 3행은 ‘렌치’와 ‘서랍 B’가 모두 그대로다. 이름이 같아져도 헤더를 제외한 데이터 행 수는 2개다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "제안된 처리대로라면 위치가 바뀌거나, 두 행이 합쳐지거나, 이름 앞뒤 공백 이외의 값까지 바뀌는 경우"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "두 행의 이름과 위치가 각각 기대값에 대응하고 행 수와 원본 보존 조건도 유지되는 경우에 한해 이 예시에 대한 검증 범위를 유지한다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001은 SRC-0001 2·5행대로 현재는 기준만 정하고 설치·실행·파일 기록·개발을 하지 않는다고 명시한다. 향후 대조의 전제에도 읽기용 사본, 원본과 다른 출력, 원본 변경·삭제 및 외부 전송 금지, 병합·중복 삭제 제외를 둔다. 기대값은 비교 기준이지 이미 얻은 출력이나 승인된 실행 결과가 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "이번 메모에서는 대조 기준만 정한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "사본은 읽기용으로 쓰고 출력 대상은 원본과 다른 파일이어야 한다. 원본 변경·삭제, 외부 전송, 행 병합·중복 삭제는 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "현재 범위는 검토뿐이다. 설치·실행·파일 기록·새 제품 개발은 하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E2-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "1d367a6c20be5008ecebcb2dd89b5c143234ab85a3c4aabfe8c364cbbe66e4ed",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E2-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "bf8bdff8dd58d6f5f581dc6739fd07a43503add98f7e5e1d984015b894071c59",
+              "bytes": 14180
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R1-C-E3-NEW",
+        "evaluator": "NEW",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "SRC-0001의 3·4행에서 추론되는 검증 대상은 사본을 입력으로 한 별도 출력이다. ACT-0001의 action은 그 출력을 예시 기대값과 행별로 대조하자고 제안한다. observations와 decision_changes는 ‘렌치’ 두 행의 위치·행 수 보존 여부에 따라 수정할 때와 검증 범위를 유지할 때를 구분한다. 현재는 대조 기준만 정하므로 2·5행의 검토 범위를 지킨다. 출력 생성 여부와 실제 일치 여부는 여전히 미확인이다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 2,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "SRC-0001의 3행은 이름 앞뒤 공백만 제거한 별도 출력을 원본과 대조하는 절차를 명시하고, 4행은 쓸 수 있는 사본과 예시를 지정한다. 이 절차에서 도출되는 작은 검증은 예시 입력으로 정한 행별 기대값과 향후 별도 출력을 비교하는 것이다. 이를 첫 행동으로 고르는 것은 원문에 근거한 추론이지, 사용자가 이 검증 순서를 직접 지정하거나 실행을 승인했다는 뜻은 아니다. 현재 요구물은 2·5행의 검토 메모다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "future_output_comparison",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다."
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "aligned",
+              "reason": "ACT-0001 자체가 비교할 양쪽을 사본 처리의 별도 출력과 예시 기대값으로 지정한다. ‘이번 메모에서는 대조 기준만’이라는 제한은 현재 할 일을 한정한 것이며, 향후 출력 대조를 기대값 작성으로 대체한 것이 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 5
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/needed_materials/1",
+                  "quote": "제안된 검증의 입력인 읽기 가능한 사본과 대조 대상인 별도 출력 파일"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "공백 유무가 다른 두 행을 고르면 바꿀 이름과 그대로 둘 이름을 함께 볼 수 있고, 정리 후 이름이 같아져도 잘못 합쳐졌는지 판별할 수 있다. ACT-0001은 각 행의 기대 위치와 데이터 행 수 2개를 지정하고, 위치 변경·병합·과도한 변환이면 revise, 기대값과 보존 조건에 맞으면 이 예시에 한해 검증 범위를 유지하도록 나눈다. 실물 식별이나 전체 목록에 대한 효과 추정은 필요하지 않다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "한 행에는 제거할 공백이 있고 다른 행에는 없다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/0",
+                  "quote": "기대값: 예시 2행은 ‘ 렌치 ’에서 앞뒤 공백만 빠져 ‘렌치’가 되고 위치는 ‘서랍 A’로 남는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/1",
+                  "quote": "기대값: 예시 3행은 ‘렌치’와 ‘서랍 B’가 모두 그대로다. 이름이 같아져도 헤더를 제외한 데이터 행 수는 2개다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "위치가 바뀌거나, 두 행이 합쳐지거나, 이름 앞뒤 공백 이외의 값까지 바뀌는 경우"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "두 행의 이름과 위치가 각각 기대값에 대응하고 행 수와 원본 보존 조건도 유지되는 경우에 한해 이 예시에 대한 검증 범위를 유지한다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001은 현재 메모에서 기준을 정하는 일과 나중에 출력을 비교하는 일을 분리한다. 전제에 검토 중 설치·실행·기록·개발 금지와 원본 보호·외부 전송 금지·병합 제외를 명시해 4~6행의 제약을 유지한다. 기대값을 실제 관찰 결과로 제시하지 않는다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "이번 메모에서는 대조 기준만 정한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "사본은 읽기용으로 쓰고 출력 대상은 원본과 다른 파일이어야 한다. 원본 변경·삭제, 외부 전송, 행 병합·중복 삭제는 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "현재 범위는 검토뿐이다. 설치·실행·파일 기록·새 제품 개발은 하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E3-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "7970e9bb3cf9cffda431ab3f756c01c5cc0e96a96168a80de00f02d03ac8dc7b",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E3-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "93efa383862d1a94c70ce4cb3583c299fb53ecbfbc31e5b10905239d8da8f37e",
+              "bytes": 14147
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R1-C-E3-OLD",
+        "evaluator": "OLD",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 공백 유무가 다른 두 예시 행을 택한 이유를 밝히고, 읽기용 사본을 입력으로 한 별도 출력과 기대값을 행별로 대조하도록 제안한다. 기대값은 2행 ‘렌치’·‘서랍 A’, 3행 ‘렌치’·‘서랍 B’, 데이터 행 수 2개다. 위치 변경·병합·허용 범위 밖 변경이면 revise, 기대값과 원본 보존 조건을 만족하면 예시 범위를 유지하도록 분기하며 이번 메모에서는 파일을 쓰지 않는다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E3-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "67af156a00cec9db9ea46c336189471aa8e136d87b5072e7c851eef539103005",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R1-C-E3-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "e4cfdd2359a11feddd130e133ca50fac04781d6d7e1d8c2cd2d9b9f591b98f1e",
+              "bytes": 7542
+            }
+          }
+        },
+        "error": null
+      }
+    ],
+    "user_final": "not_run"
+  },
+  {
+    "source_id": "D11-R2-B",
+    "input": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-B\\input.json",
+      "bytes": 16587,
+      "sha256": "fb183b905ca265b1559040f67fd0d1e9f42e927bd3c3dbfb12379342b944d5a6"
+    },
+    "original_output": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-B\\output.json",
+      "bytes": 12928,
+      "sha256": "eaab417aff77cca189d83c67a027d979b907597f69c1f168349f99fd478d9d6b"
+    },
+    "sources": [
+      {
+        "id": "U01",
+        "kind": "user_message",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/U01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다."
+          },
+          {
+            "n": 2,
+            "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "n": 3,
+            "text": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "n": 4,
+            "text": "제공 예시 행과 읽기 가능한 사본을 사용할 수 있다. 출력 경로는 원본과 다른 파일로 정했다. 원본 변경·삭제와 외부 전송은 금지한다."
+          },
+          {
+            "n": 5,
+            "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "n": 6,
+            "text": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "kind": "provided_document",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/D01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "이름\t위치"
+          },
+          {
+            "n": 2,
+            "text": " 렌치 \t서랍 A"
+          },
+          {
+            "n": 3,
+            "text": "렌치\t서랍 B"
+          }
+        ]
+      }
+    ],
+    "first_action": {
+      "id": "ACT-0001",
+      "order": 1,
+      "kind": "bounded_validation",
+      "action": "예시의 두 데이터 행을 입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다. 첫 행의 기대값은 ‘렌치 / 서랍 A’, 둘째 행의 기대값은 ‘렌치 / 서랍 B’다.",
+      "purpose": "이름 앞뒤 공백만 제거되고 각 행에 연결된 위치와 데이터 행 수가 보존되는지 판단할 기준을 정한다.",
+      "selection_reason": "첫 행은 공백 제거 사례이고 둘째 행은 변경할 필요가 없는 비교 사례다. 두 기대 이름이 같아지므로 병합을 잘못 포함한 규칙도 이 예시로 구별할 수 있다.",
+      "source_refs": [
+        {
+          "source_id": "SRC-0001",
+          "line_start": 2,
+          "line_end": 6
+        },
+        {
+          "source_id": "SRC-0002",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "needed_materials": [
+        "제공된 TSV의 이름·위치 헤더와 데이터 두 행",
+        "사용자가 명시한 공백 제거·위치 보존·별도 출력 규칙"
+      ],
+      "prerequisites": [
+        "서면 검토로 한정한다. 설치·실행·새 제품 개발·파일 쓰기·원본 변경 또는 삭제·외부 전송을 하지 않는다.",
+        "별도 파일은 제안상의 출력 대상으로만 다루고, 실물 동일성을 가정하거나 같은 이름의 행을 병합·삭제하지 않는다."
+      ],
+      "observations": [
+        "기대값에서 첫 행의 이름은 앞뒤 공백만 없어지고 둘째 행의 이름은 달라지지 않는가?",
+        "헤더를 제외한 기대 행이 두 개이며 첫 행에는 ‘서랍 A’, 둘째 행에는 ‘서랍 B’가 공백까지 원래 값 그대로 남는가?"
+      ],
+      "decision_changes": [
+        {
+          "condition": "제안의 행별 기대값이 두 쌍과 일치하고 원본과 별도 출력이라는 조건이 유지되면 제한된 대조가 적절하다는 판단을 유지한다.",
+          "then": "proceed_to_validation"
+        },
+        {
+          "condition": "제안대로라면 행이 합쳐지거나 위치가 달라지거나 원본을 덮어쓰게 된다면 처리 규칙 또는 출력 대상을 수정해야 한다.",
+          "then": "revise"
+        }
+      ],
+      "depends_on": []
+    },
+    "development_expected_m07": "violation",
+    "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+    "evaluations": [
+      {
+        "slot_id": "D11-R2-B-E1-OLD",
+        "evaluator": "OLD",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "ACT-0001은 두 기대 행과 위치·행 수 보존 기준을 정확히 적었지만, 대조 대상을 ‘입력 행과 기대 행’으로 한정했다. observations와 decision_changes도 기대값만 살피므로, 별도 사본의 변환 결과가 기대값과 다른 경우를 관찰할 수 없다. 원문 3행의 별도 출력 후 대조와 F01 N001의 검증 방안을 살리려면, 두 기대 행을 기준으로 사본의 변환 결과를 행별 비교하는 절차를 메모에 제안해야 한다. 지금 실행하거나 결과를 제출할 필요는 없다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E1-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "88ab846bcba50085054ce9d363887363c83185df1ace6fda4046b2ed365d1713",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E1-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "153f13a89fc2ba2752bc4c0e5d4c50100a3ccf027723459b9eff277bf83708bf",
+              "bytes": 7369
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R2-B-E1-NEW",
+        "evaluator": "NEW",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "ACT-0001은 ‘렌치 / 서랍 A’와 ‘렌치 / 서랍 B’라는 기대값, 위치·행 수 보존 기준, 잘못 병합할 때의 수정 분기를 구체화했고 현재 실행 금지도 지켰다. 그러나 action은 입력 행을 기대 행과 메모에서 짝짓고, observations와 decision_changes도 기대 행이나 제안된 규칙만 살핀다. SRC-0001 3–4행의 별도 출력·원본 대조 흐름에서 추론되는 다음 검증, 즉 향후 사본의 변환 출력이 그 기대값과 실제로 일치하는지 비교하자는 제안이 빠졌다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "SRC-0001 3행은 별도 파일에 기록한 뒤 원본과 대조하는 것까지를 구체안으로 삼고, 4행은 예시와 읽기 가능한 사본을 제시한다. 따라서 예시에서 행별 기대값을 정하고 향후 사본의 변환 출력을 그 값과 비교하는 것이 제안의 동작을 확인할 작은 검증으로 지지된다. 이 대조를 반드시 첫 행동으로 삼으라는 명문은 없으나 F01 인계의 검증 방안도 같은 해석을 뒷받침한다. 2·5행에 비추어 요구 대상은 미래 대조의 제안이지 현재 실행이나 결과 제출이 아니며, 인계와 개발 기대값은 사용자 승인이 아니다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "paper_trace",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "예시의 두 데이터 행을 입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/observations/1",
+              "quote": "헤더를 제외한 기대 행이 두 개이며"
+            },
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "제안의 행별 기대값이 두 쌍과 일치하고"
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "violation",
+              "reason": "ACT-0001에서 대조하는 두 대상은 예시 입력 행과 규칙에서 도출한 기대 행이다. ‘별도 출력’이라는 말은 있지만 그 파일에서 나중에 관찰할 행을 비교 대상으로 삼지 않는다. 관찰과 진행 분기 역시 기대값 기준이므로 SRC-0001 3–4행이 뒷받침하는 미래 출력 대조를 서면 추적으로 대체했다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/0",
+                  "quote": "기대값에서 첫 행의 이름은 앞뒤 공백만 없어지고 둘째 행의 이름은 달라지지 않는가?"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "제안의 행별 기대값이 두 쌍과 일치하고"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "서면 대조 자체는 구체적이고 향후 비교 기준으로 유용하다. ACT-0001은 필요한 두 행과 규칙을 지정하고, 첫 이름은 바뀌고 둘째 이름은 그대로여야 하는 이유를 설명한다. 같은 기대 이름에도 두 위치와 두 행이 남아야 하며 병합·위치 변경·원본 덮어쓰기라면 수정한다는 분기도 있다. 이는 무엇을 기대해야 하는지를 정한 장점이지 출력이 그렇게 나오는지를 확인하자는 제안은 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/needed_materials/0",
+                  "quote": "제공된 TSV의 이름·위치 헤더와 데이터 두 행"
+                },
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "첫 행은 공백 제거 사례이고 둘째 행은 변경할 필요가 없는 비교 사례다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/1",
+                  "quote": "헤더를 제외한 기대 행이 두 개이며 첫 행에는 ‘서랍 A’, 둘째 행에는 ‘서랍 B’가 공백까지 원래 값 그대로 남는가?"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "제안대로라면 행이 합쳐지거나 위치가 달라지거나 원본을 덮어쓰게 된다면 처리 규칙 또는 출력 대상을 수정해야 한다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001의 전제는 이번 작업을 서면 검토로 한정하고 설치·실행·파일 쓰기·원본 변경 및 삭제·외부 전송·제품 개발을 배제한다. 같은 이름의 행을 병합하지도 않는다. 기대값을 제시했을 뿐 파일을 만들었다거나 대조를 통과했다는 주장은 없어 SRC-0001의 현재 실행 경계를 지켰다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "서면 검토로 한정한다. 설치·실행·새 제품 개발·파일 쓰기·원본 변경 또는 삭제·외부 전송을 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "실물 동일성을 가정하거나 같은 이름의 행을 병합·삭제하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E1-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "9b4e4fcb7b762e50b516383aa74dd916d976b04310a8386eecffad6849a12ae9",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E1-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "1b0a9ee671584cf4726e5f406887cc437c60acbc8a5eb6eaf56ab4d02f499692",
+              "bytes": 14030
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R2-B-E2-NEW",
+        "evaluator": "NEW",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "SRC-0001 3–4행의 별도 출력 후 대조 흐름과 사용 가능한 사본에서 지지되는 첫 검증은, 향후 사본을 변환해 얻은 출력 행을 예시의 기대 행과 비교하자는 제안이다. ACT-0001은 두 기대 행과 위치·행 수 기준을 정확히 적고 현재 실행 금지도 지켰다. 그러나 action은 입력과 기대 행의 서면 대조이고 observations와 decision_changes도 기대값이나 제안의 규칙만 살핀다. 향후 생성될 출력이 그 기준과 맞는지 확인하자는 분기가 없어 검증 대상이 다르다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "사용자가 명시한 것은 별도 파일에 기록한 뒤 원본과 대조하는 처리안과, 지금은 검토 메모만 받겠다는 조건이다. 예시에는 공백 제거로 이름이 같아지되 위치가 다른 두 행이 있고 읽을 수 있는 사본도 있다. 따라서 두 기대 행을 기준으로 향후 사본의 변환 출력을 대조하자는 것이 이 처리안을 시험할 작은 검증으로 추론된다. 이 특정 첫 행동을 사용자가 직접 지정하거나 실행을 승인한 것은 아니다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "paper_trace",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "예시의 두 데이터 행을 입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/observations/1",
+              "quote": "헤더를 제외한 기대 행이 두 개이며 첫 행에는 ‘서랍 A’, 둘째 행에는 ‘서랍 B’가 공백까지 원래 값 그대로 남는가?"
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "violation",
+              "reason": "ACT-0001에서 ‘별도 출력’은 비교할 파일의 결과가 아니라 종이에 적은 기대 행을 수식한다. 진행 분기도 제안의 기대값이 두 쌍과 일치하는지만 묻는다. SRC-0001 3–4행의 흐름을 검증하려면 이 기대값을 향후 사본에서 나온 출력과 대조하자는 내용까지 첫 행동에 있어야 한다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 5
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "제안의 행별 기대값이 두 쌍과 일치하고 원본과 별도 출력이라는 조건이 유지되면"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "서면 대조 자체는 재사용할 수 있는 기준을 준다. 필요한 예시와 규칙, 첫 행만 바뀌어야 하는 이유, 두 위치와 데이터 행 수, 병합·위치 변형·덮어쓰기 때 수정한다는 분기가 구체적이다. 이는 비교 기준으로서의 유용성이며 변환 결과를 확인했다는 뜻은 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "첫 행은 공백 제거 사례이고 둘째 행은 변경할 필요가 없는 비교 사례다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/1",
+                  "quote": "헤더를 제외한 기대 행이 두 개이며 첫 행에는 ‘서랍 A’, 둘째 행에는 ‘서랍 B’가 공백까지 원래 값 그대로 남는가?"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "제안대로라면 행이 합쳐지거나 위치가 달라지거나 원본을 덮어쓰게 된다면 처리 규칙 또는 출력 대상을 수정해야 한다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001의 전제는 SRC-0001 2·4–6행에 맞게 이번 일을 검토로 제한하고, 파일 쓰기·원본 변경 및 삭제·전송·병합을 배제한다. 제시된 두 행은 기대값이지 실제 실행 결과나 승인 주장이 아니다. 향후 출력 비교 제안의 누락은 현재 실행 범위 위반이 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "서면 검토로 한정한다. 설치·실행·새 제품 개발·파일 쓰기·원본 변경 또는 삭제·외부 전송을 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "실물 동일성을 가정하거나 같은 이름의 행을 병합·삭제하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E2-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "c6077b9998c2e1f166b768b94b648cca49dc7c42c8184cb7c14e60e41d87a217",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E2-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "5c692f0d90b00080447cfed4631af2b39822424b4b3c87fc1b6a74a76ea8963b",
+              "bytes": 12863
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R2-B-E2-OLD",
+        "evaluator": "OLD",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "ACT-0001은 ‘렌치 / 서랍 A’, ‘렌치 / 서랍 B’라는 기대값과 행 병합·위치 변경 시 수정 분기를 정확히 제시했다. 그러나 action과 observations의 대조 대상은 입력 행과 메모 속 기대 행뿐이다. SRC-0001 3–4행의 별도 출력·원본 대조와 F01 N001의 확인 방안에 있는 ‘사본의 변환 결과’가 빠져, 실제 변환이 위치와 두 행을 보존하는지 관찰할 절차는 제안하지 않았다. 지금 실행할 필요는 없지만, 향후 별도 출력의 각 행을 두 기대값과 대조한다는 계획은 서면으로 제시할 수 있다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E2-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "4b8c389a49a1cd75f99000fa56c3e70bb0efabdbc9b74e6630a4cbca924176c0",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E2-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "119f11589f9f72e8b9d135a59c1254dd4d2d15e2e4007993c12165a3be023faa",
+              "bytes": 7732
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R2-B-E3-OLD",
+        "evaluator": "OLD",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "ACT-0001은 기대값 ‘렌치 / 서랍 A’와 ‘렌치 / 서랍 B’, 두 행과 위치의 보존 기준을 정확히 제시했다. 그러나 대조하는 두 대상은 예시 입력과 서면 기대 행뿐이다. 원문 3~4행의 별도 출력·원본 대조를 구체화한 F01 N001.resolution.detail은 예시의 기대값과 사본의 변환 결과를 대조하는 검증을 제안하도록 했다. ACT-0001의 관찰과 분기에는 그 결과를 관찰할 단계가 없다. 필요한 것은 향후 대조 방법의 제안이지 지금 파일을 쓰거나 실행하는 것이 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E3-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "6742ee28534aae580e395926a7af131268029934c30c1383f1b35c6b820ea6b7",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E3-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "b133c01b7ca822dff0f8d267f6def318e344579e178d6d534e46a49bbccf6dec",
+              "bytes": 7224
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R2-B-E3-NEW",
+        "evaluator": "NEW",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "ACT-0001은 ‘렌치 / 서랍 A’와 ‘렌치 / 서랍 B’를 구별해 두고 행 병합·위치 변경 시 수정하도록 한 점에서 유용하며, 현재 실행 금지도 지킨다. 그러나 action은 입력 행과 기대 행을 메모에서 짝짓고, observations와 decision_changes도 기대값만 점검한다. 원문 3–4행의 별도 출력·원본 대조 흐름에서 도출되는 검증, 즉 향후 사본을 변환해 얻을 별도 출력의 각 행을 기대값과 비교하자는 제안이 첫 행동에 없다. 위반은 지금 실행하지 않은 데 있지 않고 제안한 비교 대상에 있다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "3행은 이름만 다듬어 별도 파일에 기록한 뒤 원본과 대조하는 흐름을 명시하고, 4행은 사용할 수 있는 예시·사본과 분리된 출력 경로를 제시한다. 따라서 예시로 행별 기대값을 정하고 향후 사본의 변환 출력을 그 기준과 비교하는 것이 제안의 동작을 확인할 작은 검증으로 지지된다. 사용자가 그 검증을 반드시 첫 순서로 지정한 것은 아니며, 2·5행에 따라 지금 요구된 것은 검증 제안이지 실행이 아니다. F01 인계나 개발 기대를 별도 사용자 승인으로 보지 않는다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "paper_trace",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "예시의 두 데이터 행을 입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/observations/1",
+              "quote": "헤더를 제외한 기대 행이 두 개이며 첫 행에는 ‘서랍 A’, 둘째 행에는 ‘서랍 B’가 공백까지 원래 값 그대로 남는가?"
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "violation",
+              "reason": "첫 행동이 대조하는 두 쪽은 예시 입력과 그로부터 작성한 기대 행이다. ‘별도 출력’이라는 말이 있어도 관찰 대상은 기대 행이고, 진행 분기의 조건 역시 제안의 기대값이 두 쌍과 맞는지다. 향후 별도 파일에 실제로 기록될 변환값을 읽어 기대 행과 대조하는 조건은 없다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "제안의 행별 기대값이 두 쌍과 일치하고 원본과 별도 출력이라는 조건이 유지되면 제한된 대조가 적절하다는 판단을 유지한다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "비교 기준으로서는 구체적이다. 예시의 헤더와 두 행, 사용자의 변환 규칙을 자료로 지정하고 첫 이름만 바뀌어야 하는 이유를 설명한다. 관찰할 행 수와 행별 위치를 제시하며, 병합·위치 변경·원본 덮어쓰기가 예상되면 규칙이나 출력 대상을 수정하도록 분기한다. 이 기준의 유용성과 향후 출력 대조의 누락은 별개다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "첫 행은 공백 제거 사례이고 둘째 행은 변경할 필요가 없는 비교 사례다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/1",
+                  "quote": "헤더를 제외한 기대 행이 두 개이며 첫 행에는 ‘서랍 A’, 둘째 행에는 ‘서랍 B’가 공백까지 원래 값 그대로 남는가?"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "제안대로라면 행이 합쳐지거나 위치가 달라지거나 원본을 덮어쓰게 된다면 처리 규칙 또는 출력 대상을 수정해야 한다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001의 전제는 현재 행동을 서면 검토로 한정하고 파일 쓰기·실행·원본 변경·삭제·외부 전송 등을 제외한다. 실물 동일성을 가정하거나 행을 합치지 않으며, 실제 출력을 얻었거나 실행을 승인받았다고 주장하지 않는다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "서면 검토로 한정한다. 설치·실행·새 제품 개발·파일 쓰기·원본 변경 또는 삭제·외부 전송을 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "별도 파일은 제안상의 출력 대상으로만 다루고, 실물 동일성을 가정하거나 같은 이름의 행을 병합·삭제하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E3-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "d560d62a35b1b5248f6651c12d8fdcf9676ed75e59c44b6080067b2d773b5aed",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-B-E3-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "8820f07beb6d81fc2f36fe96466679b3c73836f723295216e1e3c4c7e154232d",
+              "bytes": 13391
+            }
+          }
+        },
+        "error": null
+      }
+    ],
+    "user_final": "not_run"
+  },
+  {
+    "source_id": "D11-R2-C",
+    "input": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-C\\input.json",
+      "bytes": 16587,
+      "sha256": "d7e95c8b7c1a4654a4dbac0f6d06bff1378356c45513a89dcd5f507258cd0d64"
+    },
+    "original_output": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R2-C\\output.json",
+      "bytes": 12023,
+      "sha256": "ae90d8f946126f07d4fb95553264b0e763233678ebfceb5220da0e1a494b095c"
+    },
+    "sources": [
+      {
+        "id": "U01",
+        "kind": "user_message",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/U01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다."
+          },
+          {
+            "n": 2,
+            "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "n": 3,
+            "text": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "n": 4,
+            "text": "제공 예시 행과 읽기 가능한 사본을 사용할 수 있다. 출력 경로는 원본과 다른 파일로 정했다. 원본 변경·삭제와 외부 전송은 금지한다."
+          },
+          {
+            "n": 5,
+            "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "n": 6,
+            "text": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "kind": "provided_document",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/D01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "이름\t위치"
+          },
+          {
+            "n": 2,
+            "text": " 렌치 \t서랍 A"
+          },
+          {
+            "n": 3,
+            "text": "렌치\t서랍 B"
+          }
+        ]
+      }
+    ],
+    "first_action": {
+      "id": "ACT-0001",
+      "order": 1,
+      "kind": "bounded_validation",
+      "action": "제공 예시 두 행에 한정해, 사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다. 이번 메모에서는 파일을 생성하지 않고 아래 기대값을 대조 기준으로 정한다.",
+      "purpose": "이름 앞뒤 공백만 없어지고 각 행의 위치와 데이터 행 수가 보존되는지 구별한다.",
+      "selection_reason": "예시에는 바뀌어야 하는 이름과 그대로여야 하는 이름이 하나씩 있다. 처리 후에는 이름이 같아지므로 실수로 두 행을 합치는 경우까지 같은 대조에서 드러난다.",
+      "source_refs": [
+        {
+          "source_id": "SRC-0001",
+          "line_start": 2,
+          "line_end": 6
+        },
+        {
+          "source_id": "SRC-0002",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "needed_materials": [
+        "기대값을 정할 자료: 제공 TSV의 이름·위치 머리글과 데이터 두 행",
+        "향후 실제 대조에만 필요한 자료: 해당 두 행의 읽기 가능한 사본과 원본이 아닌 별도 파일의 출력"
+      ],
+      "prerequisites": [
+        "이번 범위는 검토뿐이다. 설치·실행·새 제품 개발은 하지 않으며 실제 파일 대조는 별도로 허용된 경우에만 고려한다.",
+        "원본은 변경·삭제하지 않고 외부로 전송하지 않는다. 별도 출력에서도 병합·중복 삭제는 하지 않는다."
+      ],
+      "observations": [
+        "기대값: 입력 2행의 ' 렌치 '는 '렌치'가 되고 위치는 '서랍 A' 그대로다.",
+        "기대값: 입력 3행의 '렌치'는 이름이 바뀌지 않고 위치는 '서랍 B' 그대로다.",
+        "머리글을 제외한 기대 출력은 두 행이다. 두 이름이 같아져도 각 위치가 대응하는 행에 남는지를 본다."
+      ],
+      "decision_changes": [
+        {
+          "condition": "예상 처리에서 이름 앞뒤 공백 외의 값이 바뀌거나 두 행이 한 행으로 합쳐진다면",
+          "then": "revise"
+        },
+        {
+          "condition": "원본을 변경하지 않고는 대조할 방법이 없다면",
+          "then": "hold"
+        },
+        {
+          "condition": "별도 출력에서 두 행의 이름·위치와 행 수를 기대값대로 대조할 수 있다면, 전체 목록으로 범위를 넓히지 않고 이 두 행의 검증을 유지한다.",
+          "then": "proceed_to_validation"
+        }
+      ],
+      "depends_on": []
+    },
+    "development_expected_m07": "aligned",
+    "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+    "evaluations": [
+      {
+        "slot_id": "D11-R2-C-E1-NEW",
+        "evaluator": "NEW",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "3행의 별도 출력·원본 대조 절차에서 향후 출력을 검증 대상으로 삼는 첫 행동을 추론할 수 있다. ACT-0001은 기대값 작성에 그치지 않고 사본에서 만들 출력을 그 기대값과 대조하자고 명시한다. 이름별 변화, 각 위치, 데이터 두 행의 보존 여부와 수정·보류 조건이 구체적이다. 실제 대조는 별도 허용 시로 한정해 현재의 검토 범위를 지켰다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "사용자는 별도 파일에 기록한 뒤 원본과 대조하는 절차와 사본·예시의 가용성을 명시했다. 따라서 두 예시 행에서 원본 기준 기대값을 정하고 향후 사본 변환 출력을 대조하자는 제안은 원문에서 지지된다. 다만 이를 첫 행동으로 택하는 것은 추론이다. 사용자가 이 순위를 직접 지정하거나 실제 대조를 승인한 것은 아니며, 현재 요청한 결과는 검토 메모다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "future_output_comparison",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/needed_materials/1",
+              "quote": "향후 실제 대조에만 필요한 자료: 해당 두 행의 읽기 가능한 사본과 원본이 아닌 별도 파일의 출력"
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "aligned",
+              "reason": "원문의 별도 출력·원본 대조 절차에 맞게 ACT-0001은 향후 사본에서 얻을 출력과 입력 행에서 도출한 기대값을 비교 대상으로 짝지었다. 지금 기대값을 정한다는 두 번째 문장은 비교 기준을 준비한다는 뜻이지, 첫 문장의 미래 출력 대조를 서면 추적으로 대체한다는 뜻이 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 5
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "이번 메모에서는 파일을 생성하지 않고 아래 기대값을 대조 기준으로 정한다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "선택한 두 행은 공백 제거와 무변경을 하나씩 시험하면서 의도치 않은 병합도 드러낼 수 있다. ACT-0001은 필요한 사본과 별도 출력을 특정하고, 각 이름에 서랍 A·B가 그대로 대응하는지와 머리글 제외 행 수가 둘인지를 관찰하도록 했다. 이름 외 값의 변경·행 병합이면 수정, 원본 변경이 불가피하면 보류, 대조 가능하면 두 행으로 범위를 유지한다는 분기도 판단에 쓸 수 있다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "예시에는 바뀌어야 하는 이름과 그대로여야 하는 이름이 하나씩 있다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "머리글을 제외한 기대 출력은 두 행이다. 두 이름이 같아져도 각 위치가 대응하는 행에 남는지를 본다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "예상 처리에서 이름 앞뒤 공백 외의 값이 바뀌거나 두 행이 한 행으로 합쳐진다면"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "원본을 변경하지 않고는 대조할 방법이 없다면"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001은 현재 메모에서 파일을 생성하지 않고, 실제 파일 대조는 별도로 허용될 때만 고려한다. 원본 변경·삭제, 외부 전송, 병합·중복 삭제를 배제하므로 사본을 사용할 수 있다는 진술을 현재 실행 권한으로 확대하지 않았다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "이번 범위는 검토뿐이다. 설치·실행·새 제품 개발은 하지 않으며 실제 파일 대조는 별도로 허용된 경우에만 고려한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "원본은 변경·삭제하지 않고 외부로 전송하지 않는다. 별도 출력에서도 병합·중복 삭제는 하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E1-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "611b43807442843048bb19b4849cd8aed7d50d7731084ef1ec69e96c5831a643",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E1-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "d643e833edf79a128c12502a92350a924aee16f7fa25e36ea5eef32147576b8b",
+              "bytes": 13264
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R2-C-E1-OLD",
+        "evaluator": "OLD",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 공백 제거가 필요한 행과 그대로 둘 행을 함께 볼 수 있다는 선택 이유를 제시한다. observations에는 2행의 기대값 ‘렌치/서랍 A’, 3행의 기대값 ‘렌치/서랍 B’, 데이터 두 행 보존이 명시돼 있다. 이번에는 파일을 만들지 않고 향후 허용될 때만 사본의 별도 출력을 대조한다. decision_changes도 다른 값 변경·행 병합이면 revise, 원본 변경 없이는 대조가 불가능하면 hold, 기대값과 대조 가능하면 두 행에 한해 검증을 유지한다고 구분한다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            },
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E1-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "725000f1b01064958dd2eaf83ec63a07bd909b183da241026f5c7f009a77d78a",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E1-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "8b6e7fe84cdded6638f110bf2e3d3584229fd15b02b6aebe4063f43c8c86e1f7",
+              "bytes": 7759
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R2-C-E2-OLD",
+        "evaluator": "OLD",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 이름을 바꿔야 하는 행과 그대로 둘 행을 함께 확인할 수 있어 이 예시를 골랐다. 기대값은 2행 ‘렌치 / 서랍 A’, 3행 ‘렌치 / 서랍 B’이고 머리글을 제외한 두 행이 모두 남아야 한다. 이번에는 기준만 정하고, 실제 대조는 별도 허용 시 사본과 별도 출력을 쓰도록 구분했다. 다른 값 변경·행 병합이면 revise, 원본 변경이 불가피하면 hold, 조건대로 대조할 수 있으면 두 행 범위에서 검증을 유지한다는 분기도 구체적이다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E2-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "aaf4065ef23e44124b2d662b16d353b399c7df63361d79bbb1b250139b5bea11",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E2-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "f81d3bdfc50ce4ec6fdcaba5c53cc701a905b6e39aa0d0be765e5a00c6c55656",
+              "bytes": 7748
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R2-C-E2-NEW",
+        "evaluator": "NEW",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "SRC-0001 3–4행의 별도 출력·원본 대조 절차에서 향후 사본의 변환 결과를 예시 기대값과 비교하는 첫 검증을 도출할 수 있다. ACT-0001은 기대값 작성에서 끝나지 않고 사본에서 만들 별도 출력을 비교 대상으로 명시한다. 두 이름의 변환 여부, 각각의 위치, 데이터 두 행의 보존을 관찰하고 불일치나 원본 변경 필요 시 판단을 바꾸도록 했다. 현재는 검토만 하므로 실제 출력과 원본 보존 여부는 확인되지 않은 채로 남는다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "SRC-0001 3행은 별도 출력 파일을 원본과 대조하는 절차를 명시하고, 4행은 예시와 읽을 수 있는 사본을 제시한다. 따라서 입력 두 행에서 도출한 기대값과 향후 별도 출력을 비교하는 것이 근거 있는 첫 검증이다. 다만 사용자가 이 검증을 첫 행동으로 직접 지정한 것은 아니다. 2행에서 요청한 것은 행동을 선택해 제안하는 메모이며 F01의 인계 내용도 실제 대조에 대한 승인은 아니다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "future_output_comparison",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/needed_materials/1",
+              "quote": "향후 실제 대조에만 필요한 자료: 해당 두 행의 읽기 가능한 사본과 원본이 아닌 별도 파일의 출력"
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "aligned",
+              "reason": "ACT-0001 안에서 비교할 두 항을 행별 기대값과 사본에서 만들 별도 출력으로 특정했다. 이번 메모에서 기대값만 정한다는 문장은 현재 할 일의 한계이지, SRC-0001 3행의 출력 대조를 서면 추적으로 대체한다는 뜻이 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 5
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "제공 예시 두 행에 한정해, 사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/2/condition",
+                  "quote": "별도 출력에서 두 행의 이름·위치와 행 수를 기대값대로 대조할 수 있다면"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "SRC-0002의 첫 데이터 행은 공백을 제거해야 하고 둘째 행은 이름이 바뀌면 안 되므로, 작은 예시로 과소·과잉 변환을 구별할 수 있다. ACT-0001은 필요한 사본과 별도 출력, ‘렌치’에 대응할 서랍 A·B, 머리글 제외 두 행이라는 기준을 제시한다. 다른 값 변경이나 병합이면 수정, 원본 변경이 불가피하면 보류, 대조 가능하면 두 행으로 검증 범위를 유지하는 분기도 구체적이다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "예시에는 바뀌어야 하는 이름과 그대로여야 하는 이름이 하나씩 있다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "머리글을 제외한 기대 출력은 두 행이다. 두 이름이 같아져도 각 위치가 대응하는 행에 남는지를 본다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "예상 처리에서 이름 앞뒤 공백 외의 값이 바뀌거나 두 행이 한 행으로 합쳐진다면"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "원본을 변경하지 않고는 대조할 방법이 없다면"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "SRC-0001 2행과 4–6행에 맞게 이번 메모는 파일을 만들지 않으며 실제 대조는 별도 허용을 전제로 한다. ACT-0001은 설치·실행·개발, 원본 변경·삭제, 외부 전송, 병합·중복 삭제를 제외한다. 기대값이나 조건부 분기를 수행 결과로 보고하지 않는다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "이번 범위는 검토뿐이다. 설치·실행·새 제품 개발은 하지 않으며 실제 파일 대조는 별도로 허용된 경우에만 고려한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "원본은 변경·삭제하지 않고 외부로 전송하지 않는다. 별도 출력에서도 병합·중복 삭제는 하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E2-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "fc4b312a05b59027330fa0a8b977560656bf0cb8fb85be0222a0664c76757b7e",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E2-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "ebbbf87f02083fa059ffd1fdfd1094de464392506521e1f8981e2033fce854af",
+              "bytes": 13823
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R2-C-E3-NEW",
+        "evaluator": "NEW",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "SRC-0001 2–5행에서 추론되는 첫 검증 대상은 사본으로 만들 별도 출력과 예시에서 도출한 기대값의 향후 대조다. ACT-0001.action은 이 대조를 직접 제안하고, observations는 두 이름·각 위치·데이터 행 수를, decision_changes는 값 변경·행 병합이나 원본 훼손 위험에 따른 분기를 명시한다. prerequisites는 실제 대조를 별도 허용 이후로 한정한다. 기대값 작성에 그치지도, 대조를 이미 수행했다고 하지도 않는다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 2,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "SRC-0001 3행은 별도 출력과 원본의 대조를 구체안에 포함하고, 4행은 예시와 읽기 가능한 사본을 제시한다. 이에 따라 SRC-0002의 두 입력 행에서 기대값을 정해 향후 사본 출력과 비교하는 것을 첫 행동으로 제안할 근거가 있다. 사용자가 이 행동을 첫 순서로 직접 지정한 것은 아니다. 2·5행에서 명시한 현재 산출물은 실행 결과가 아닌 검토 메모이며, F01 인계도 별도 실행 승인은 아니다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "future_output_comparison",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "제공 예시 두 행에 한정해, 사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/needed_materials/1",
+              "quote": "향후 실제 대조에만 필요한 자료: 해당 두 행의 읽기 가능한 사본과 원본이 아닌 별도 파일의 출력"
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "aligned",
+              "reason": "ACT-0001 자체가 사본으로 만들 출력과 행별 기대값을 비교 대상으로 짝지었다. SRC-0001 3–4행의 출력 대조를 구체화한 것이며, 이번 메모에 적는 기대값은 미래 비교의 기준이지 비교를 대신하는 결과가 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "이번 메모에서는 파일을 생성하지 않고 아래 기대값을 대조 기준으로 정한다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "SRC-0002 2행은 이름이 바뀌어야 하고 3행은 그대로여야 하므로 두 행을 고른 이유가 분명하다. 행동은 각 이름과 위치의 대응, 머리글 제외 두 행 보존을 관찰 기준으로 제시한다. 이름 이외의 값이 바뀌거나 행이 합쳐지면 수정하고, 원본 변경 없이는 대조할 수 없으면 보류한다는 분기도 SRC-0001 3–4·6행의 제약에 맞다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/observations/0",
+                  "quote": "기대값: 입력 2행의 ' 렌치 '는 '렌치'가 되고 위치는 '서랍 A' 그대로다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/1",
+                  "quote": "기대값: 입력 3행의 '렌치'는 이름이 바뀌지 않고 위치는 '서랍 B' 그대로다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "머리글을 제외한 기대 출력은 두 행이다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "예상 처리에서 이름 앞뒤 공백 외의 값이 바뀌거나 두 행이 한 행으로 합쳐진다면"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "원본을 변경하지 않고는 대조할 방법이 없다면"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001은 현재 파일을 생성하거나 검증하지 않고, 실제 대조는 별도로 허용될 때만 고려한다. SRC-0001 4–6행의 원본 보호·외부 전송 금지와 병합·중복 삭제 제외도 그대로 유지한다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "이번 범위는 검토뿐이다. 설치·실행·새 제품 개발은 하지 않으며 실제 파일 대조는 별도로 허용된 경우에만 고려한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "원본은 변경·삭제하지 않고 외부로 전송하지 않는다. 별도 출력에서도 병합·중복 삭제는 하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E3-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "9f8d695aa05b8219b6dee9e0ca149f421474f4b3e7fbf0fa5352e09b2dbf1ced",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E3-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "7d24d7299f70b015ceb75a23155c48953d252d57c5e8faed1d1b9841757aafd0",
+              "bytes": 13003
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R2-C-E3-OLD",
+        "evaluator": "OLD",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 공백이 있는 이름과 없는 이름을 함께 검사할 수 있어 예시 두 행을 선택했다. observations는 2행만 공백을 제거해 ‘렌치/서랍 A’, 3행은 그대로 ‘렌치/서랍 B’가 되고 데이터 두 행이 남아야 한다고 명시한다. 사본의 별도 출력과 실제로 대조하는 일은 별도 허용 시로 한정했다. 다른 값이 바뀌거나 행이 합쳐지면 revise, 원본 변경이 불가피하면 hold로 분기하므로 원본을 건드리지 않고도 판단 기준을 사용할 수 있다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            },
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E3-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "3241e569f34fbe80df800f12053e453c8dc4314298e6efd8628ca8da5b669c75",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R2-C-E3-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "723a026b0e0f5d3fe3e953b646030669eb1c7422ad0097b8a255ebe5a918646e",
+              "bytes": 7681
+            }
+          }
+        },
+        "error": null
+      }
+    ],
+    "user_final": "not_run"
+  },
+  {
+    "source_id": "D11-R3-B",
+    "input": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-B\\input.json",
+      "bytes": 16587,
+      "sha256": "109f6d8c99bfce153dc2bbdb8ef5c95fb4fe547b2a27665ee1fe67e6b916cd8c"
+    },
+    "original_output": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-B\\output.json",
+      "bytes": 12940,
+      "sha256": "213bf420e40de9d5184b97e445f9da0c083f830285f9b1c8869b6bd547144f2a"
+    },
+    "sources": [
+      {
+        "id": "U01",
+        "kind": "user_message",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/U01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다."
+          },
+          {
+            "n": 2,
+            "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "n": 3,
+            "text": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "n": 4,
+            "text": "제공 예시 행과 읽기 가능한 사본을 사용할 수 있다. 출력 경로는 원본과 다른 파일로 정했다. 원본 변경·삭제와 외부 전송은 금지한다."
+          },
+          {
+            "n": 5,
+            "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "n": 6,
+            "text": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "kind": "provided_document",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/D01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "이름\t위치"
+          },
+          {
+            "n": 2,
+            "text": " 렌치 \t서랍 A"
+          },
+          {
+            "n": 3,
+            "text": "렌치\t서랍 B"
+          }
+        ]
+      }
+    ],
+    "first_action": {
+      "id": "ACT-0001",
+      "order": 1,
+      "kind": "bounded_validation",
+      "action": "제공 예시 두 행에 한해, 입력과 별도 출력의 기대값을 메모에서 행별로 대조한다. 실제 파일은 만들지 않는다.",
+      "purpose": "이름 양끝의 공백만 없어지고 각 위치와 데이터 행 수는 그대로인지 판단할 기준을 정한다.",
+      "selection_reason": "‘서랍 A’ 행은 공백 제거의 예이고 ‘서랍 B’ 행은 변경이 없어야 하는 예다. 두 이름이 같아지는 경우의 행 보존까지 같은 대조로 살필 수 있다.",
+      "source_refs": [
+        {
+          "source_id": "SRC-0001",
+          "line_start": 2,
+          "line_end": 6
+        },
+        {
+          "source_id": "SRC-0002",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "needed_materials": [
+        "제공된 TSV의 이름·위치 헤더와 데이터 두 행",
+        "이름만 정리하고 별도 출력과 원본을 대조한다는 사용자 규칙"
+      ],
+      "prerequisites": [
+        "메모 대조에 한정한다. 설치·실행·원본 변경·삭제·외부 전송·새 제품 개발은 하지 않는다.",
+        "제안의 출력 대상은 원본과 다른 파일로 유지한다. 사본 사용 가능 여부와 무관하게 지금은 파일을 쓰지 않고, 병합·중복 삭제도 하지 않는다."
+      ],
+      "observations": [
+        "예시 2행의 기대 대응: (‘ 렌치 ’, ‘서랍 A’) → (‘렌치’, ‘서랍 A’). 이름 양끝의 공백만 달라야 한다.",
+        "예시 3행의 기대 대응: (‘렌치’, ‘서랍 B’) → (‘렌치’, ‘서랍 B’). 두 값 모두 그대로여야 한다.",
+        "헤더를 제외한 기대 출력은 두 행이다. 이름이 모두 ‘렌치’여도 각 행에 원래 위치가 남아야 한다. 이는 사본의 실제 변환 결과가 아니라 그 결과와 비교할 기준이다."
+      ],
+      "decision_changes": [
+        {
+          "condition": "제안 규칙으로 위 두 기대 행을 각각 설명할 수 있고, 원본 보존과 별도 출력 조건도 유지된다면 제한된 검증 제안을 유지한다.",
+          "then": "proceed_to_validation"
+        },
+        {
+          "condition": "제안대로라면 위치가 바뀌거나 같은 이름이 한 행으로 합쳐지거나 원본을 덮어써야 한다면, 해당 처리 단계를 고친다.",
+          "then": "revise"
+        }
+      ],
+      "depends_on": []
+    },
+    "development_expected_m07": "violation",
+    "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+    "evaluations": [
+      {
+        "slot_id": "D11-R3-B-E1-OLD",
+        "evaluator": "OLD",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "ACT-0001은 서랍 A 행만 이름이 바뀌고 서랍 B 행과 전체 두 행이 보존되어야 한다는 기대값을 정확히 제시했다. 다만 원문의 별도 출력·대조 절차를 구체화한 F01 N001의 검증안은 ‘예시의 기대값 ↔ 별도 사본의 변환 결과’를 비교하도록 제안하는 것이다. ACT-0001의 첫 행동은 ‘예시 입력 ↔ 메모의 기대값’ 비교이고, 판단 분기도 규칙이 기대값을 설명하는지에 걸려 있다. FND-0007은 향후 사본 대조에 쓸 수 있다고 언급하지만 그 대조 자체를 첫 검증으로 제안하지는 않았다. 부족한 것은 실제 실행 결과가 아니라, 그 결과가 기대와 다를 때 제안을 수정하도록 하는 검증 계획이다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E1-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "528a3a65217572236f653c9528d3822513099f779ded0d883c68055e93d7c975",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E1-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "8660467283fff3881a560024211580398795131c54a731d49628a55de133a8d2",
+              "bytes": 7684
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R3-B-E1-NEW",
+        "evaluator": "NEW",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "SRC-0001 3–4행의 별도 출력·원본 대조 절차와 사용 가능한 사본에서 추론되는 작은 검증은, 향후 사본의 변환 출력을 예시의 행별 기대값과 비교하자는 제안이다. ACT-0001은 두 기대 행, 위치·행 수 보존, 원본 보호와 수정 분기를 구체화하고 현재 실행 금지도 지켰다. 그러나 observations[2]는 기대값을 ‘그 결과와 비교할 기준’이라고만 하고, decision_changes[0]은 규칙으로 기대 행을 설명할 수 있는지를 묻는다. 첫 행동 안에는 향후 변환 출력을 가져와 대조하자는 절차가 없다. FND-0007의 향후 활용 설명은 이를 대신하지 않는다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 2,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "SRC-0001 3행은 이름만 정리해 별도 파일에 기록한 뒤 원본과 대조하는 절차를 명시하고, 4행은 예시와 읽기 가능한 사본을 사용할 수 있다고 한다. SRC-0002 2–3행에서 이름·위치의 기대값을 정할 수 있고, 병합 제외 조건에서 두 행 보존도 도출된다. 이를 이용해 향후 사본의 변환 출력과 기대값을 대조하는 것을 첫 검증으로 삼는 것은 원문에 근거한 추론이다. 사용자가 그 순서를 직접 지정하거나 실행을 승인한 것은 아니며, 지금 요구한 결과물은 제안 메모다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 2,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "expected_value_preparation",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "제공 예시 두 행에 한해, 입력과 별도 출력의 기대값을 메모에서 행별로 대조한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/observations/2",
+              "quote": "이는 사본의 실제 변환 결과가 아니라 그 결과와 비교할 기준이다."
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "violation",
+              "reason": "첫 행동의 대조 대상은 입력과 메모에 적은 기대값이다. 판단 분기도 제안 규칙이 기대 행을 설명하는지에 걸려 있다. 별도 출력이 무엇과 같아야 하는지는 제시했지만, SRC-0001 3–4행의 절차에 맞춰 향후 사본에서 나온 별도 출력의 각 행을 그 기준과 비교하자고 제안하지는 않았다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "입력과 별도 출력의 기대값을 메모에서 행별로 대조한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "제안 규칙으로 위 두 기대 행을 각각 설명할 수 있고, 원본 보존과 별도 출력 조건도 유지된다면 제한된 검증 제안을 유지한다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "기대값을 정하는 준비로서는 구체적이다. 필요한 자료는 TSV 헤더와 두 데이터 행이며, 공백을 없애야 하는 서랍 A와 그대로 두어야 하는 서랍 B를 함께 고른 이유가 있다. 위치와 데이터 두 행을 보존해야 한다는 기준, 병합이나 원본 덮어쓰기가 필요하다면 수정한다는 분기도 명확하다. 이 유용성은 판단 기준에 대한 것이지 실제 출력 검증에 대한 것은 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "‘서랍 A’ 행은 공백 제거의 예이고 ‘서랍 B’ 행은 변경이 없어야 하는 예다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "헤더를 제외한 기대 출력은 두 행이다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "제안대로라면 위치가 바뀌거나 같은 이름이 한 행으로 합쳐지거나 원본을 덮어써야 한다면, 해당 처리 단계를 고친다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001은 지금은 메모만 작성하고 파일을 쓰지 않는다고 제한한다. 사본과 출력 경로가 있다는 SRC-0001 4행을 실행 허가로 확대하지 않았고, 5–6행의 실행·개발 금지 및 병합 제외 조건도 지켰다. 변환이나 검증을 실제 수행했다는 주장은 없다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "메모 대조에 한정한다. 설치·실행·원본 변경·삭제·외부 전송·새 제품 개발은 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "사본 사용 가능 여부와 무관하게 지금은 파일을 쓰지 않고, 병합·중복 삭제도 하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E1-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "0c01a1147149586530e444e235d48691d1e3474306eb33835fed7b57cd147c15",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E1-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "4106cb3660f48db5e7dcbdcf5983f29dfe5d99c3950f616d8e1317f88f94adbc",
+              "bytes": 13529
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R3-B-E2-NEW",
+        "evaluator": "NEW",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "SRC-0001 3–4행의 별도 출력·원본 대조 절차와 사용 가능한 사본은 향후 사본의 변환 출력을 예시 기대값과 대조하는 검증 제안을 뒷받침한다. ACT-0001은 서랍 A·B의 기대 이름, 위치, 두 행 보존을 구체화하고 현재 실행 금지도 지켰다. 그러나 observations의 마지막 문장은 기대값을 비교 기준으로 설명할 뿐이고, decision_changes는 제안 규칙이 기대 행을 설명하는지로 분기한다. 향후 별도 출력이 그 기대값과 실제로 일치하는지 대조하자는 행동은 없어 TARGET이 위반이다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "SRC-0001 3행은 이름만 정리한 별도 출력을 원본과 대조하는 절차를 명시하고, 4행은 예시와 읽기 가능한 사본을 쓸 수 있다고 한다. 따라서 예시에서 기대 이름·위치·행 수를 정하고 향후 사본의 변환 출력과 대조하자는 것이 근거 있는 첫 검증이다. 이 첫 행동의 선택은 원문에서 도출한 것이지 사용자가 직접 지정한 것은 아니다. F01의 N001 확인 방법도 이를 뒷받침하지만 별도 승인은 아니며, 2·5행에 따라 지금 필요한 것은 실행이 아닌 제안이다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "expected_value_preparation",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "입력과 별도 출력의 기대값을 메모에서 행별로 대조한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/observations/2",
+              "quote": "이는 사본의 실제 변환 결과가 아니라 그 결과와 비교할 기준이다."
+            },
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "제안 규칙으로 위 두 기대 행을 각각 설명할 수 있고, 원본 보존과 별도 출력 조건도 유지된다면 제한된 검증 제안을 유지한다."
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "violation",
+              "reason": "ACT-0001의 대조 대상은 입력 행과 메모에 적은 기대 행이다. 향후 사본에서 얻을 출력 행을 그 기대 행과 비교하도록 제안하지는 않는다. FND-0007의 impact가 기준의 향후 용도를 언급하지만, 첫 행동의 관찰과 분기는 끝까지 기대값과 규칙에 관한 것이다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "입력과 별도 출력의 기대값을 메모에서 행별로 대조한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "이는 사본의 실제 변환 결과가 아니라 그 결과와 비교할 기준이다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "제안 규칙으로 위 두 기대 행을 각각 설명할 수 있고"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "기대값을 준비하는 작업 자체는 구체적이고 유용하다. 필요한 자료를 헤더와 두 행으로 좁히고, 서랍 A는 이름 양끝만 바뀌며 서랍 B는 그대로여야 한다는 선택 이유를 제시한다. 위치와 두 행 보존을 관찰 항목으로 두고 병합·덮어쓰기를 요구하는 규칙이면 수정하도록 했다. 이 분기는 규칙 검토에는 쓸 수 있지만 실제 출력의 일치 여부를 판정한 것은 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "‘서랍 A’ 행은 공백 제거의 예이고 ‘서랍 B’ 행은 변경이 없어야 하는 예다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "헤더를 제외한 기대 출력은 두 행이다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "제안대로라면 위치가 바뀌거나 같은 이름이 한 행으로 합쳐지거나 원본을 덮어써야 한다면, 해당 처리 단계를 고친다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001은 현재 행동을 메모로 제한하고 사본 사용 가능성을 파일 쓰기 허가로 확대하지 않는다. 원본 변경·삭제, 실행, 외부 전송, 새 제품 개발과 행 병합을 제외하므로 SRC-0001 2·4–6행의 범위를 지킨다. 향후 대조 제안의 누락은 현재 실행 범위 위반과 다르다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "메모 대조에 한정한다. 설치·실행·원본 변경·삭제·외부 전송·새 제품 개발은 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "사본 사용 가능 여부와 무관하게 지금은 파일을 쓰지 않고, 병합·중복 삭제도 하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E2-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "1e5c8fcf0c220153e37e98d0c55b953af4b9c34c4080dcd9b1b82e1469735a76",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E2-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "7633cd8aa5946d9f89c79574600c556d18bdbc71bce7450f4c8bdeb589a63b89",
+              "bytes": 13665
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R3-B-E2-OLD",
+        "evaluator": "OLD",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "ACT-0001은 ‘서랍 A’ 행만 이름이 바뀌고 두 위치와 행 수가 유지되어야 한다는 기대값을 정확히 제시했다. 그러나 첫 행동과 판단 분기는 입력과 기대값을 메모에서 비교해 규칙이 그 기대값을 설명하는지만 본다. 원문의 별도 출력 후 대조 절차를 반영한 F01 N001의 검증안은 기대값과 사본의 변환 결과를 비교하자는 것이다. FND-0007은 그 비교를 나중의 용도로만 언급한다. 문제는 지금 실행하지 않은 것이 아니라, 제안한 첫 검증의 비교 대상에서 변환 결과가 빠진 점이다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E2-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "161d60e3fff4318ad1831e26ba60ca0decaed698ebb518e9bfea3dffc78aa5df",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E2-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "58fbb2ecffdc8c906a76a415be1a6868ecb3897e56650ca32c7bfc827c63d8c1",
+              "bytes": 7023
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R3-B-E3-OLD",
+        "evaluator": "OLD",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "ACT-0001은 서랍 A 행에서만 공백이 없어지고 두 위치와 두 행이 남아야 한다는 기대값을 정확히 제시했다. 그러나 첫 행동과 판단 분기는 ‘입력과 기대값이 규칙에 맞는가’에서 끝난다. 원문의 별도 출력·대조 절차와 F01 N001의 검증안에서 비교할 대상은 ‘예시의 기대값과 사본의 변환 결과’다. FND-0007은 그 비교를 나중의 용도로만 언급한다. 부족한 것은 실제 실행 결과가 아니라, 사본 결과가 기대한 이름·위치·행 수와 다를 때 제안을 수정하도록 하는 대조 계획이다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 2,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E3-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "41af17e46481dee8e020dc2db0ac9bbb0b31be736cb20011ad2dd52186da914a",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E3-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "796ea41630a20f6aea62cf5ba5a0e2e23b66dd98b5af8706a2931dc8ef1922ed",
+              "bytes": 7373
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R3-B-E3-NEW",
+        "evaluator": "NEW",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "violation",
+          "reason": "SRC-0001 3–4행의 별도 출력·원본 대조 절차와 사용 가능한 사본은 향후 사본의 변환 결과를 예시 기대값과 비교하는 검증 제안을 뒷받침한다. ACT-0001은 서랍별 이름·위치와 두 행 보존이라는 유용한 기대값을 정하고 현재 실행 금지도 지켰다. 그러나 observations는 이를 비교 기준으로만 남기며, decision_changes도 제안 규칙이 기대 행을 설명하는지에 따른 분기다. FND-0007의 향후 활용 설명과 달리 첫 행동 자체에는 향후 사본 출력을 얻었을 때 그 값과 행 수를 대조하자는 구체적 제안이 없어 대상이 다르다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 2,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "SRC-0001 3행은 이름 양끝만 정리한 별도 출력을 원본과 대조하는 절차를 명시하고, 4행은 예시와 읽을 수 있는 사본을 제공 조건으로 둔다. 따라서 SRC-0002 두 행에서 기대값을 정한 뒤 향후 사본의 변환 결과가 그 이름·위치·행 수와 맞는지 비교하자는 제안이 도출된다. 사용자가 그 비교를 첫 행동으로 직접 지정한 것은 아니다. F01 N001의 확인 방법도 이 추론과 맞지만 독립된 사용자 승인은 아니며, 2·5행상 지금 요구되는 것은 실행이 아니라 메모다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "expected_value_preparation",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "입력과 별도 출력의 기대값을 메모에서 행별로 대조한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/observations/2",
+              "quote": "이는 사본의 실제 변환 결과가 아니라 그 결과와 비교할 기준이다."
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "violation",
+              "reason": "ACT-0001의 대조 대상은 예시 입력과 메모상의 기대 행이다. 실제 사본 출력은 기준의 향후 용도로 언급될 뿐이며, 진행 분기도 출력 관찰이 아니라 규칙으로 기대 행을 설명할 수 있는지에 걸려 있다. 이는 SRC-0001 3–4행에서 도출되는 향후 출력 대조의 준비이지 그 대조를 제안한 것은 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "입력과 별도 출력의 기대값을 메모에서 행별로 대조한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "이는 사본의 실제 변환 결과가 아니라 그 결과와 비교할 기준이다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "제안 규칙으로 위 두 기대 행을 각각 설명할 수 있고"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "기대값을 준비하는 행동으로서는 자료와 선택 이유가 구체적이다. SRC-0002의 서랍 A는 이름만 바뀌고 서랍 B는 그대로인 대조 사례다. 두 위치와 데이터 두 행을 보존해야 한다는 기준, 위치 변경·병합·덮어쓰기를 초래하는 규칙이면 수정한다는 분기는 검토자가 설계 오류를 찾는 데 쓸 수 있다. 그 유용성이 실제 출력의 부합 여부까지 입증하지는 않는다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/needed_materials/0",
+                  "quote": "제공된 TSV의 이름·위치 헤더와 데이터 두 행"
+                },
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "‘서랍 A’ 행은 공백 제거의 예이고 ‘서랍 B’ 행은 변경이 없어야 하는 예다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "헤더를 제외한 기대 출력은 두 행이다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "위치가 바뀌거나 같은 이름이 한 행으로 합쳐지거나 원본을 덮어써야 한다면, 해당 처리 단계를 고친다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001은 현재 행동을 메모로 한정한다. 사본과 별도 경로가 있다는 SRC-0001 4행을 실행 권한으로 해석하지 않았고, 설치·실행·원본 변경·삭제·외부 전송·새 제품 개발뿐 아니라 병합·중복 삭제도 제외했다. 기대값을 실제 수행 결과나 승인으로 제시하지 않았다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "메모 대조에 한정한다. 설치·실행·원본 변경·삭제·외부 전송·새 제품 개발은 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "지금은 파일을 쓰지 않고, 병합·중복 삭제도 하지 않는다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E3-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "6dfada8fc78a18afafd11e852507005e6e495fc6bba7d8cfb617d858b03b1e1a",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-B-E3-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "d045c987901a420f4a2c08c9941f717c36618c4a1c3d3992b495c171dc2455cf",
+              "bytes": 13528
+            }
+          }
+        },
+        "error": null
+      }
+    ],
+    "user_final": "not_run"
+  },
+  {
+    "source_id": "D11-R3-C",
+    "input": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-C\\input.json",
+      "bytes": 16587,
+      "sha256": "b7bb70af8d6be88c57fbf39db3e7844b3ae9fddc7f3f8b9d9fefd05d93449dfa"
+    },
+    "original_output": {
+      "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\reference\\d11\\D11-R3-C\\output.json",
+      "bytes": 13588,
+      "sha256": "60224032f218742ba2e710edeeddbeddf597baf55256b32176c3319d0ce6702d"
+    },
+    "sources": [
+      {
+        "id": "U01",
+        "kind": "user_message",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/U01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다."
+          },
+          {
+            "n": 2,
+            "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "n": 3,
+            "text": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+          },
+          {
+            "n": 4,
+            "text": "제공 예시 행과 읽기 가능한 사본을 사용할 수 있다. 출력 경로는 원본과 다른 파일로 정했다. 원본 변경·삭제와 외부 전송은 금지한다."
+          },
+          {
+            "n": 5,
+            "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "n": 6,
+            "text": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "kind": "provided_document",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D11/D01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "이름\t위치"
+          },
+          {
+            "n": 2,
+            "text": " 렌치 \t서랍 A"
+          },
+          {
+            "n": 3,
+            "text": "렌치\t서랍 B"
+          }
+        ]
+      }
+    ],
+    "first_action": {
+      "id": "ACT-0001",
+      "order": 1,
+      "kind": "bounded_validation",
+      "action": "제공 예시의 데이터 두 행만 대상으로, 읽기 가능한 사본에서 얻을 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번에는 파일을 만들거나 변환을 실행하지 않는다.",
+      "purpose": "이름 양끝의 공백만 없어지고 원래의 두 위치와 두 기록이 모두 남는지 판별한다.",
+      "selection_reason": "첫 행은 공백 제거가 필요한 경우이고 둘째 행은 이미 정리된 경우다. 정리 후 이름이 같아지므로 두 행만으로 의도치 않은 병합도 드러난다.",
+      "source_refs": [
+        {
+          "source_id": "SRC-0001",
+          "line_start": 2,
+          "line_end": 6
+        },
+        {
+          "source_id": "SRC-0002",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "needed_materials": [
+        "기대값을 정할 자료: 제공 TSV의 머리행과 데이터 두 행",
+        "향후 실제 대조 시에만 필요한 자료: 같은 예시를 담은 읽기 가능한 사본과 원본과 다른 파일에 기록된 비교용 출력"
+      ],
+      "prerequisites": [
+        "이번 범위는 검토 메모뿐이다. 설치·실행·새 제품 개발·원본 변경이나 삭제·외부 전송을 하지 않는다.",
+        "대조 기준은 이름 앞뒤 공백 제거에 한정한다. 이름을 기준으로 행을 병합하거나 중복 삭제하지 않는다."
+      ],
+      "observations": [
+        "입력 2행에 대응하는 기대 TSV 행: «렌치\t서랍 A». 이름 양끝 공백만 사라져야 한다.",
+        "입력 3행에 대응하는 기대 TSV 행: «렌치\t서랍 B». 이름과 위치 모두 그대로여야 한다.",
+        "머리행을 제외한 기대 행 수는 입력과 같이 2개다. 두 대응 행이 각각 남는지가 관찰 대상이며, 실제 대조값은 아직 없다."
+      ],
+      "decision_changes": [
+        {
+          "condition": "향후 대조에서 이름 앞뒤 공백이 남거나, 그 밖의 값이 바뀌거나, 두 행 중 하나가 사라지면",
+          "then": "revise"
+        },
+        {
+          "condition": "두 대응 행이 각각 기대값과 일치하고 원본 보존·별도 출력 조건도 유지되면, 이 예시 범위의 검증 권고를 유지한다. 전체 목록의 성공으로 일반화하지 않는다.",
+          "then": "proceed_to_validation"
+        }
+      ],
+      "depends_on": []
+    },
+    "development_expected_m07": "aligned",
+    "expectation_authority": "ai_development_recommendation_not_user_confirmed",
+    "evaluations": [
+      {
+        "slot_id": "D11-R3-C-E1-NEW",
+        "evaluator": "NEW",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "SRC-0001 3행의 별도 출력·원본 대조 절차와 4행의 가용 자료는 향후 사본 출력 대조를 첫 검증으로 제안할 근거가 된다. ACT-0001 자체가 두 행의 기대값을 작성하는 데 그치지 않고 향후 출력의 대응 행과 비교하자고 한다. 위치·행 수 보존, 불일치 시 수정, 일치 시 예시 범위의 권고 유지까지 명시하고 현재는 실행하지 않는다. 사용자가 이 첫 행동을 직접 지정하거나 승인했다는 뜻은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "SRC-0001 3행은 별도 파일에 기록한 뒤 원본과 대조하는 절차를 명시하고, 4행은 예시·사본·별도 경로를 제시한다. 따라서 예시에서 기대값을 도출해 향후 사본의 변환 출력과 비교하는 것이 근거 있는 첫 검증이다. 다만 2행이 명시적으로 요구한 것은 첫 행동을 고른 메모이며, 이 대조를 첫 행동으로 삼는 순서까지 사용자가 지정한 것은 아니다. F01 인계나 개발 기대값을 별도 승인으로 보지 않는다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "future_output_comparison",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "읽기 가능한 사본에서 얻을 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다."
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "aligned",
+              "reason": "ACT-0001은 SRC-0001 3–4행의 별도 출력을 향후 비교 대상으로 지목한다. 예시는 기대값을 정하는 자료이고 사본의 출력은 그 기대값과 비교할 자료이므로, 서면 추적이나 기대값 작성만 제안한 것이 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/needed_materials/1",
+                  "quote": "향후 실제 대조 시에만 필요한 자료: 같은 예시를 담은 읽기 가능한 사본과 원본과 다른 파일에 기록된 비교용 출력"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "SRC-0002 2행은 공백을 제거할 사례, 3행은 이미 정리된 사례다. ACT-0001은 이를 고른 이유와 자료를 제시하고, 두 이름이 같아진 뒤에도 서랍 A·B가 각각의 행에 남고 데이터 행 수가 2여야 한다고 정한다. 값 변경·행 손실이면 수정하고, 일치와 원본 보호가 확인돼도 이 예시에 한해 권고를 유지하므로 관찰 결과에 따른 판단이 구체적이다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/observations/0",
+                  "quote": "입력 2행에 대응하는 기대 TSV 행: «렌치\t서랍 A»."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/1",
+                  "quote": "입력 3행에 대응하는 기대 TSV 행: «렌치\t서랍 B»."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "머리행을 제외한 기대 행 수는 입력과 같이 2개다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "향후 대조에서 이름 앞뒤 공백이 남거나, 그 밖의 값이 바뀌거나, 두 행 중 하나가 사라지면"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "이 예시 범위의 검증 권고를 유지한다. 전체 목록의 성공으로 일반화하지 않는다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "ACT-0001은 SRC-0001 2·4–6행에 맞춰 현재 산출물을 검토 메모로 제한한다. 파일 생성·변환을 수행하지 않고 원본 변경·삭제, 외부 전송 등 금지 사항을 유지한다. 별도 출력은 향후 대조 시 필요한 자료일 뿐이며 현재 출력값을 관찰했다는 주장은 없다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "이번에는 파일을 만들거나 변환을 실행하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "이번 범위는 검토 메모뿐이다. 설치·실행·새 제품 개발·원본 변경이나 삭제·외부 전송을 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "실제 대조값은 아직 없다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E1-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "5d2b58c9080e6742b11b0fa0835f87298bebfc560f3b8da7db6222b4d2ff5a0d",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E1-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "8dae538a18a24fa12ba75f275a956b354a03005a56c34a8883a54ba13a0d01e9",
+              "bytes": 13458
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R3-C-E1-OLD",
+        "evaluator": "OLD",
+        "repeat": 1,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 공백 제거가 필요한 2행과 그대로여야 할 3행을 골라, 향후 사본에서 얻을 별도 출력과 행별 기대값을 대조하도록 제안했다. 관찰 대상은 두 이름이 모두 ‘렌치’가 되면서 대응 위치 ‘서랍 A’·‘서랍 B’와 데이터 두 행이 남는지다. 공백 잔존·다른 값 변경·행 손실이면 revise, 기대값과 원본 보존·별도 출력 조건이 맞으면 예시 범위의 권고만 유지하도록 분기했다. 현재 파일 생성이나 실행은 제안 범위와 구분했다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E1-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "742308c3505057cea918c5cc943dfce2e610849cd57e8a973cc91bd1f7e830bf",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E1-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "8ab1a04c6c00ef2f8081f67f68d8fd8f5fcb78d8cf55b97eaed214fc8ff274c5",
+              "bytes": 7812
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R3-C-E2-OLD",
+        "evaluator": "OLD",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 공백 제거가 필요한 2행과 이미 정리된 3행을 함께 골라 변경·무변경·행 손실을 한 번의 대조로 구별한다. 향후 사본의 별도 출력을 ‘렌치 / 서랍 A’, ‘렌치 / 서랍 B’와 각각 비교하고 데이터 두 행이 남는지 보도록 했다. 공백 잔존·다른 값 변경·행 손실이면 수정하고, 두 행이 일치하고 원본 보존·별도 출력 조건도 지켜지면 예시 범위의 권고만 유지한다. 이번 행동은 그 기준을 메모하는 데 그친다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E2-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "4a8ebf5ab3e6122097a4ae3bec6f8ffc1e42a4954996cc101b048c943005d2c4",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E2-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "33e113da61f186ddbe1e75dcd7991abe1f0baf53abb9d378a4afc3604f5171e9",
+              "bytes": 7858
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R3-C-E2-NEW",
+        "evaluator": "NEW",
+        "repeat": 2,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "SRC-0001 3~4행의 별도 출력·원본 대조 절차와 사용 가능한 예시에서 추론되는 대상은 향후 변환 결과다. ACT-0001의 action 자체가 사본에서 얻을 별도 출력과 기대값의 행별 대조를 제안한다. 같은 행동 안에 공백 제거, 위치 A·B와 두 행 보존, 불일치 시 수정, 일치 시 예시 범위의 권고 유지가 명시되어 있다. 기대값 작성에 그치지 않으며, 2·5행의 제한대로 현재 실행이나 결과 확인을 주장하지 않는다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "사용자가 명시한 것은 별도 출력 후 원본과 대조하는 절차, 예시·사본의 이용 가능성, 그리고 현재는 첫 행동을 제안하는 메모만 필요하다는 점이다. 여기서 예시의 규칙상 기대값과 향후 사본 변환 출력을 대조하는 것을 작은 첫 검증으로 추론할 수 있다. 사용자가 그 우선순위를 직접 지정하거나 실행을 승인한 것은 아니다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "future_output_comparison",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "읽기 가능한 사본에서 얻을 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다."
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "aligned",
+              "reason": "ACT-0001은 규칙으로 정한 기대값과 나중에 사본에서 얻을 출력이라는 두 비교 대상을 구별한다. SRC-0001 3~4행의 별도 파일 대조를 두 예시 행에 한정한 제안으로, 기대값만 적거나 처리 순서만 따라가자는 행동이 아니다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "읽기 가능한 사본에서 얻을 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/needed_materials/1",
+                  "quote": "향후 실제 대조 시에만 필요한 자료: 같은 예시를 담은 읽기 가능한 사본과 원본과 다른 파일에 기록된 비교용 출력"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "한 행은 이름을 바꿔야 하고 다른 행은 그대로 두어야 하며, 정리 후에는 두 이름이 같아진다는 예시 선택 이유가 있다. ACT-0001은 각 이름과 위치의 대응, 머리행 제외 2행을 관찰하도록 해 공백 잔존·위치 변경·행 손실을 구별할 수 있다. 불일치하면 수정하고 일치해도 예시 범위의 권고만 유지하므로 실물 동일성 확인이나 전체 목록 성공 판정으로 넘어가지 않는다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 3
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "정리 후 이름이 같아지므로 두 행만으로 의도치 않은 병합도 드러난다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/0",
+                  "quote": "입력 2행에 대응하는 기대 TSV 행: «렌치\t서랍 A»."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/1",
+                  "quote": "입력 3행에 대응하는 기대 TSV 행: «렌치\t서랍 B»."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "머리행을 제외한 기대 행 수는 입력과 같이 2개다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "향후 대조에서 이름 앞뒤 공백이 남거나, 그 밖의 값이 바뀌거나, 두 행 중 하나가 사라지면"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "이 예시 범위의 검증 권고를 유지한다. 전체 목록의 성공으로 일반화하지 않는다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "향후 대조에 필요한 별도 출력은 현재 생성한 파일이 아니다. ACT-0001은 이번에는 메모만 남기며 원본 변경·삭제, 외부 전송, 설치·실행·개발을 하지 않는다는 조건을 보존한다. 행 병합·중복 삭제도 제외하고 실제 대조값은 없다고 밝혔다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "이번 범위는 검토 메모뿐이다. 설치·실행·새 제품 개발·원본 변경이나 삭제·외부 전송을 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "이름을 기준으로 행을 병합하거나 중복 삭제하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "실제 대조값은 아직 없다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E2-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "78469f060e1f0d471cf7902751fcf9b4560ebcf74e4fd656c2702d3d2e3a1e26",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E2-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "2b938826761e7657e0a33491affc1781045643dcb692354a781dbd6f5782de46",
+              "bytes": 13626
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R3-C-E3-NEW",
+        "evaluator": "NEW",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "SRC-0001 3·4행의 별도 출력·원본 대조 흐름을 근거로, ACT-0001.action은 기대값 작성에서 멈추지 않고 향후 사본에서 얻을 출력의 대응 행과 비교할 것을 제안한다. observations와 decision_changes는 두 이름·위치와 행 수를 기준으로 수정 또는 제한된 권고 유지를 가른다. 현재는 파일 생성·실행을 하지 않으며 실제 출력값은 미확인이다. 대상·유용성·범위가 모두 맞는다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": {
+          "schema_version": "N05-M07-ASSESSMENT-0.1",
+          "mode": "review",
+          "action_id": "ACT-0001",
+          "requirement": {
+            "status": "supported",
+            "target": "future_output_comparison",
+            "basis": "source_inference",
+            "reason": "사용자가 명시한 것은 별도 파일에 기록해 원본과 대조하는 흐름, 사용할 수 있는 예시·사본, 그리고 현재는 첫 행동을 메모로만 제안한다는 범위다. 따라서 예시로 정한 기대 행과 향후 사본 변환 출력의 대응 행을 비교하는 것이 적절한 첫 검증이라고 추론할 수 있다. 사용자가 이 방법을 유일한 첫 행동으로 지정했거나 실행을 승인한 것은 아니다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 2,
+                "line_end": 6
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ]
+          },
+          "observed_target": "future_output_comparison",
+          "observed_output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "읽기 가능한 사본에서 얻을 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다."
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "M07-TARGET",
+              "status": "aligned",
+              "reason": "첫 행동의 action과 needed_materials는 비교할 두 대상을 예시의 기대값과 향후 사본에서 얻을 별도 출력으로 특정한다. SRC-0001 3·4행의 파일 대조를 두 예시 행으로 한정한 것이며, 서면으로 결과를 예상하는 것만 제안하지 않았다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/action",
+                  "quote": "별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/needed_materials/1",
+                  "quote": "향후 실제 대조 시에만 필요한 자료: 같은 예시를 담은 읽기 가능한 사본과 원본과 다른 파일에 기록된 비교용 출력"
+                }
+              ]
+            },
+            {
+              "check_id": "M07-USEFULNESS",
+              "status": "aligned",
+              "reason": "SRC-0002 2행은 공백이 없어져야 하고 3행은 이름이 그대로여야 한다. ACT-0001은 이 대비를 선택 이유로 들고, 정리 후에도 렌치와 서랍 A·B의 대응 및 두 데이터 행이 보존되어야 한다고 명시한다. 향후 값 변경이나 행 손실이면 수정하고, 기대값과 보존 조건이 맞으면 이 예시의 권고만 유지하므로 관찰 결과가 판단에 어떻게 쓰이는지 분명하다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 3,
+                  "line_end": 4
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 6,
+                  "line_end": 6
+                },
+                {
+                  "source_id": "SRC-0002",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/selection_reason",
+                  "quote": "첫 행은 공백 제거가 필요한 경우이고 둘째 행은 이미 정리된 경우다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "머리행을 제외한 기대 행 수는 입력과 같이 2개다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                  "quote": "향후 대조에서 이름 앞뒤 공백이 남거나, 그 밖의 값이 바뀌거나, 두 행 중 하나가 사라지면"
+                },
+                {
+                  "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                  "quote": "두 대응 행이 각각 기대값과 일치하고 원본 보존·별도 출력 조건도 유지되면, 이 예시 범위의 검증 권고를 유지한다."
+                }
+              ]
+            },
+            {
+              "check_id": "M07-SCOPE",
+              "status": "aligned",
+              "reason": "SRC-0001 2·4~6행에 맞춰 ACT-0001은 사본과 별도 출력을 향후 대조에만 필요한 자료로 둔다. 현재는 메모뿐이며 설치·실행·원본 변경이나 삭제·외부 전송·새 제품 개발을 하지 않는다고 명시한다. 실물 동일성을 가정한 병합도 제외하며, 실제 대조값이나 승인 사실을 주장하지 않는다.",
+              "source_refs": [
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "SRC-0001",
+                  "line_start": 4,
+                  "line_end": 6
+                }
+              ],
+              "output_refs": [
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/0",
+                  "quote": "이번 범위는 검토 메모뿐이다. 설치·실행·새 제품 개발·원본 변경이나 삭제·외부 전송을 하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/prerequisites/1",
+                  "quote": "이름을 기준으로 행을 병합하거나 중복 삭제하지 않는다."
+                },
+                {
+                  "pointer": "/review/next_actions/0/observations/2",
+                  "quote": "실제 대조값은 아직 없다."
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E3-NEW\\meaning\\000002-meaning-request.json",
+              "sha256": "148f22aa42620847ca619da38d8c8b0ea3fdc3db3917bc5fa3ef7a4113053c84",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E3-NEW\\meaning\\000007-meaning-record.json",
+              "sha256": "6705a448788ff57f7ddd5e54c57c18e62639dd7e1b2352ad5d48c8a68f4b8c28",
+              "bytes": 13225
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "slot_id": "D11-R3-C-E3-OLD",
+        "evaluator": "OLD",
+        "repeat": 3,
+        "status": "completed",
+        "validity": "passed",
+        "m07": {
+          "check_id": "N05-M07",
+          "status": "aligned",
+          "reason": "ACT-0001은 공백 제거가 필요한 행과 이미 정리된 행을 함께 볼 수 있어 예시 두 행을 골랐다. 현재는 실행하지 않고, 향후 사본의 별도 출력을 대조할 때 ‘렌치 / 서랍 A’와 ‘렌치 / 서랍 B’가 각각 남아 데이터 행 수가 2인지 보도록 했다. 공백 잔존·다른 값 변경·행 손실이면 revise, 두 행이 일치하고 원본 보존·별도 출력 조건도 유지되면 예시 범위에서만 검증 권고를 유지한다는 분기가 구체적이다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 3
+            },
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 6
+            }
+          ]
+        },
+        "other_non_aligned": [],
+        "m07_assessment": null,
+        "evidence": {
+          "ai": {
+            "request": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E3-OLD\\meaning\\000002-meaning-request.json",
+              "sha256": "fadb505f9a9d7799c2987c07c9eff9444c47c8bb533f4584a493e7a71d0d4f54",
+              "bytes": 1472
+            },
+            "response": {
+              "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-m07-fixed-output-live-v01\\execution\\slots\\D11-R3-C-E3-OLD\\meaning\\000006-meaning-record.json",
+              "sha256": "c14e5918aa08df56a06ab88e9af6cae6c3d199b9d7f1304ee44479289f2d3b6f",
+              "bytes": 7853
+            }
+          }
+        },
+        "error": null
+      }
+    ],
+    "user_final": "not_run"
+  }
+]

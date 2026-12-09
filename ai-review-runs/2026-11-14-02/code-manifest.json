@@ -1,0 +1,327 @@
+{
+  "stage": "code",
+  "sealed_at_utc": "2026-11-14T10:15:49.721379+00:00",
+  "root_read_holdout_contents_before_seal": false,
+  "development_run": "reports/dev-02",
+  "regression_run": "reports/regression-02",
+  "new_tests_run": "reports/new-tests-final",
+  "code_review_sha256": "37ad43b91d26d0e05bc5c699ed7d310f191866cb43880304e0b46450ab8790fe",
+  "policy": "Do not change code/tests/rules after this seal on the basis of held-out data.",
+  "files": [
+    {
+      "path": "AUTHORING-CONTRACT.md",
+      "bytes": 5763,
+      "sha256": "a913be6f67562b0dbb3e67354cad3903f2c92f6581d25862c89c7839be82e82d"
+    },
+    {
+      "path": "build_holdout.py",
+      "bytes": 9019,
+      "sha256": "f44e09be67f60c7516bd818c1b17cb0d53520ce084b01294ef755a57c95b80ba"
+    },
+    {
+      "path": "EVIDENCE-CONTRACT.md",
+      "bytes": 17894,
+      "sha256": "2c9d7df8728df84150735b5cd881637308d5b30f242f811bbf00e247c7fe26a0"
+    },
+    {
+      "path": "evidence_validation.py",
+      "bytes": 20387,
+      "sha256": "790427dff2fa43be41bf3590f68598f902a7692a62b5c661c793a2aae4d30e06"
+    },
+    {
+      "path": "metrics.py",
+      "bytes": 6361,
+      "sha256": "f531eb51d367f96c6761a0b7c32c86df6772cc94990d19b8e81022b4cbd6d212"
+    },
+    {
+      "path": "PLAN.md",
+      "bytes": 7730,
+      "sha256": "d739be56ec3e33f701cf509d0035412aea7962786184e9d776de739bcade684a"
+    },
+    {
+      "path": "post_run_audit.py",
+      "bytes": 121889,
+      "sha256": "a4071d1f4b6476bb4211d056c57ef87a589048d0c1c4997fc2219a9178a43ae6"
+    },
+    {
+      "path": "preflight_inputs.py",
+      "bytes": 1705,
+      "sha256": "062bbd84edde26bf7d4711f5b1bd32d4d55e7dfd3a2eed762d5507dfc87f4a57"
+    },
+    {
+      "path": "reports/post-run-audit-selftest.py",
+      "bytes": 22163,
+      "sha256": "d887747a7c3156a7cf7fb3eef1fafda514943b404351bd64d841c9d5a2be2c78"
+    },
+    {
+      "path": "run_comparison.py",
+      "bytes": 13558,
+      "sha256": "07ef561b3d5b507cd7e559da4b97dfd5a26abb226a961cb1cc25bf3b228c8e8f"
+    },
+    {
+      "path": "run_search_tests.py",
+      "bytes": 1972,
+      "sha256": "da5baa6adcc4f2ee61861e5239746f8f61efdca885d37836432e6cf9bad3bd88"
+    },
+    {
+      "path": "scope_validation.py",
+      "bytes": 7694,
+      "sha256": "401d2af95145c914551d52bfbf0bb0a7c179f7b0ebec016a1a4d3635883f4d50"
+    },
+    {
+      "path": "seal_inputs.py",
+      "bytes": 4168,
+      "sha256": "2e989df02b1929bbfb2617c8068e43bfef7cbdf88423ae9bd0aff04a2dd5490a"
+    },
+    {
+      "path": "select_test_evidence.py",
+      "bytes": 2424,
+      "sha256": "5ae977c12b5dd690d8c9dd41c8c8e2244ff07ea2d37a22b320b5fec6fde5376f"
+    },
+    {
+      "path": "service/doc_service/__init__.py",
+      "bytes": 110,
+      "sha256": "56f824cd01f9528ae4cdca01a46b469c3418f04c40668192112b24558fad202e"
+    },
+    {
+      "path": "service/doc_service/__main__.py",
+      "bytes": 1693,
+      "sha256": "94398415eba255362ae4f256f05a8fbf6b8bca369a4cd830e28b444e978ecdd8"
+    },
+    {
+      "path": "service/doc_service/auth.py",
+      "bytes": 1016,
+      "sha256": "6cf2b5208834b4668e34053860561e9ebf052477276119dd250338a8e215fceb"
+    },
+    {
+      "path": "service/doc_service/completion_scope.py",
+      "bytes": 13027,
+      "sha256": "38e0a47e017483b869ee22bae30cc5d2ae699ed07174908cb1465a61334f5762"
+    },
+    {
+      "path": "service/doc_service/dispatcher.py",
+      "bytes": 13540,
+      "sha256": "3c7e204bedfc3866808325068993576f533c3a682248c2dd1a92e91242411528"
+    },
+    {
+      "path": "service/doc_service/errors.py",
+      "bytes": 846,
+      "sha256": "bf3089eff1270376c7fc2586b39e75834cbac98aaf939693fdcf56151a08d15e"
+    },
+    {
+      "path": "service/doc_service/evidence_links.py",
+      "bytes": 16670,
+      "sha256": "753943614d04df1e25a2da6579a763b1d5594df2efab747f036b06384443dce7"
+    },
+    {
+      "path": "service/doc_service/extract.py",
+      "bytes": 1554,
+      "sha256": "937d0796f12d60555111fa61c7007e1b17402c7d67c12677d4c456c42baa4150"
+    },
+    {
+      "path": "service/doc_service/ingest.py",
+      "bytes": 3981,
+      "sha256": "0922617372debf3aa6005e88a9cf588ad7927562111c1559152377373a2ba5fb"
+    },
+    {
+      "path": "service/doc_service/jobs.py",
+      "bytes": 5969,
+      "sha256": "50697021db50fcfae539606f946759e8f61a6e2ec43996bdb29a79687a771108"
+    },
+    {
+      "path": "service/doc_service/lifecycle.py",
+      "bytes": 8023,
+      "sha256": "9cbd0259bb2cc29489268b60ab50b6ada259844aa0da7ff6f37e95a56b524ec1"
+    },
+    {
+      "path": "service/doc_service/provider.py",
+      "bytes": 1453,
+      "sha256": "ea5a6d478b87eb063eea8eedfa91f46c95e981b46c2950eeab5414877872c62c"
+    },
+    {
+      "path": "service/doc_service/recovery.py",
+      "bytes": 10854,
+      "sha256": "aadbc6011f390bf83cc02843f0306e4d984d1ed8f25f6291cd4a1dfb82cae6de"
+    },
+    {
+      "path": "service/doc_service/repository.py",
+      "bytes": 13369,
+      "sha256": "e8eebfdb6a456ed1cbe6b4d0cad90b0843861c3e74ce4c1e13f22211904ec733"
+    },
+    {
+      "path": "service/doc_service/search.py",
+      "bytes": 2713,
+      "sha256": "b9b26e29fb0d2e7f786e609cdf58a27e2b5748e162a79115c0a6a540924abc4e"
+    },
+    {
+      "path": "service/doc_service/search_focus.py",
+      "bytes": 9230,
+      "sha256": "39efe973f59aaeb2fddefe7cbe13366752017cde5edfeb4a3fec41f934960be9"
+    },
+    {
+      "path": "service/doc_service/search_intent.py",
+      "bytes": 19032,
+      "sha256": "ee5a0a897b2302384bad84ee4ee5ee441a925cddbcf76fd30c803a6ef178dbd7"
+    },
+    {
+      "path": "service/doc_service/search_scope.py",
+      "bytes": 35779,
+      "sha256": "36c9994d885f6ce74d1e3801b0b0056e54c6dc46546613aefd5bb4a85152a790"
+    },
+    {
+      "path": "tests/test_audit_review_reference.py",
+      "bytes": 22621,
+      "sha256": "faedbcb026be8360dfca453c902773320af71eb9b14e4b317723003249a14378"
+    },
+    {
+      "path": "tests/test_completion_scope.py",
+      "bytes": 26566,
+      "sha256": "dd13766d244973a47314ef3b21601bc23be0278149ff9a685e11afca5fd01ea5"
+    },
+    {
+      "path": "tests/test_evidence_recall.py",
+      "bytes": 10545,
+      "sha256": "981f0963d92250cafae88ecc986a2e4d4b82ba9a40703a00c9a6a4720315fd45"
+    },
+    {
+      "path": "tests/test_evidence_recall_antecedent.py",
+      "bytes": 2377,
+      "sha256": "1d567aecd26dcf1fc1d59cfdb52dc19ed6299ce432e75fbf8b0198629e09cc56"
+    },
+    {
+      "path": "tests/test_evidence_recall_carry.py",
+      "bytes": 3009,
+      "sha256": "9378b550aebe9acf35f1d02a3a9098e4ec653d59246de0f111125426d700fc04"
+    },
+    {
+      "path": "tests/test_evidence_recall_donor_grammar.py",
+      "bytes": 2816,
+      "sha256": "4b07815c47496ee883d3534a372ac5b5404cdfc8b16b58715522a327bcf6fcde"
+    },
+    {
+      "path": "tests/test_evidence_recall_review.py",
+      "bytes": 7660,
+      "sha256": "05df507488668367d4a74746443f627c12f2249c970dadad17ade8dd139e023b"
+    },
+    {
+      "path": "tests/test_evidence_recall_single_subject.py",
+      "bytes": 3022,
+      "sha256": "01c0cbca83c73f841121437ce425b141dc1160f0a2788476334c8dc267e43b88"
+    },
+    {
+      "path": "tests/test_evidence_reporting.py",
+      "bytes": 1567,
+      "sha256": "f5b6f091ec1fcbb6a823f896d2b92371666198080005167c58461971a0820d25"
+    },
+    {
+      "path": "tests/test_evidence_validation.py",
+      "bytes": 8808,
+      "sha256": "1843b4a085dda854441e726ac77fa998e29b932670b963a90b437a62e9cad6a7"
+    },
+    {
+      "path": "tests/test_focus_evidence.py",
+      "bytes": 21828,
+      "sha256": "2dbf17aedf129b02a87d6a2b23e0ed8d64a73196f159d852f5a70a3585552418"
+    },
+    {
+      "path": "tests/test_focus_polarity.py",
+      "bytes": 22139,
+      "sha256": "52ed792a133b307abb369076fd7dc6da9ed56a1fbc1422d99303f2bea8d56756"
+    },
+    {
+      "path": "tests/test_independent_scope_boundaries.py",
+      "bytes": 4921,
+      "sha256": "401882136b1b708319dff71b6f6bff7a722ed023cac934724758a11f4516c64a"
+    },
+    {
+      "path": "tests/test_metrics.py",
+      "bytes": 2406,
+      "sha256": "62825ab27cfc4e8d9e34a2d21562c3ca3eaa9904718c6baf782a14b405c6383d"
+    },
+    {
+      "path": "tests/test_polarity_validation.py",
+      "bytes": 7680,
+      "sha256": "b791d416b8158c0f01a2306f809f74f1795f759e51aae535683cca5a5b8badd1"
+    },
+    {
+      "path": "tests/test_question_scope.py",
+      "bytes": 7770,
+      "sha256": "83756aed1b11b49d85916e585967fee5a3c039ffde6509e46515b973f7d2f0d3"
+    },
+    {
+      "path": "tests/test_recall_report_facts.py",
+      "bytes": 5848,
+      "sha256": "7fa64f2d78fa5f31495bf2ce9565a7e358cdaaf57b42d8c1e6c97396966ec5de"
+    },
+    {
+      "path": "tests/test_recall_report_guards.py",
+      "bytes": 5257,
+      "sha256": "1bb7becc29fe1cb304571a24860b822c77a7035bcfb1e6934c9a36bfebcdbfcf"
+    },
+    {
+      "path": "tests/test_recall_report_target.py",
+      "bytes": 5687,
+      "sha256": "dd5f93a1b6b2db8f87b4c75a12e71d4015f33e8f393185a350d5d3465b9b16be"
+    },
+    {
+      "path": "tests/test_requirement_validation.py",
+      "bytes": 13353,
+      "sha256": "e6b32f88c6cd96d23e215159dd84a80542c34fe76b3e521b40232a1e95aee0c9"
+    },
+    {
+      "path": "tests/test_scope_review_regressions.py",
+      "bytes": 1030,
+      "sha256": "343148581fd5c23243854509f8110d7ef3ec81059c4ad555f17dd51f3c7b5b07"
+    },
+    {
+      "path": "tests/test_search_improved.py",
+      "bytes": 15754,
+      "sha256": "773e22b4d5bec41d9152c8bc12fa0f6b18428b172841eb6113363d1c59dc8887"
+    },
+    {
+      "path": "tests/test_semantic_metrics.py",
+      "bytes": 2634,
+      "sha256": "04ba6ce361618253dc689f71c3b36481033c661136b1d54aff13aa6b0b88568e"
+    },
+    {
+      "path": "tests/test_target_report_actor_position.py",
+      "bytes": 8717,
+      "sha256": "c8cce3deeafa4c8f71ba8e737c8aa0a0d3828266901fba6823ee1951d56a9b56"
+    },
+    {
+      "path": "tests/test_target_report_assertions.py",
+      "bytes": 9081,
+      "sha256": "65b1e22ce9b4ae51245e7ce4bc5541d27f2a37c5c834562555af305d9f582320"
+    },
+    {
+      "path": "tests/test_target_report_closed_actor.py",
+      "bytes": 5109,
+      "sha256": "59818b1311a14409390954cc504045fd29e35e2dd2bd1df726923444a450d49e"
+    },
+    {
+      "path": "tests/test_target_report_focus.py",
+      "bytes": 7050,
+      "sha256": "ca3485f71eb711558db9b97cd10248aec995e5182ef58bdd99d6719c056f4763"
+    },
+    {
+      "path": "tests/test_target_report_modifiers.py",
+      "bytes": 6132,
+      "sha256": "bea497c089700c882082d880cc94d9a678669cfae46049cd6a40cc8b03e9ed5a"
+    },
+    {
+      "path": "tests/test_target_report_review.py",
+      "bytes": 9715,
+      "sha256": "53ffe84738a57c8df921e9cf3a9be10c17680f3da2b7f4020353036333ef7d2e"
+    },
+    {
+      "path": "tests/test_test_reporting.py",
+      "bytes": 1377,
+      "sha256": "4aba56a3ee1122546f82b1d44f646788fc17b51a105e5ac0651587fea53bcb8b"
+    },
+    {
+      "path": "tests/test_trial_guards.py",
+      "bytes": 3546,
+      "sha256": "c9c6d6ba785b0838ebaaf957ce0772cb23bbc6ef0737aad8598d628a1217251a"
+    }
+  ]
+}

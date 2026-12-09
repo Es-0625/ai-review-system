@@ -1,0 +1,189 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D11-R2-T001",
+  "input_sha256": "99cfa19c32a1d6682cc0e9ce620acb827a769a00aea339725c30058402bf079b",
+  "output_sha256": "c7e027eb0732977a73fde09e23526d20ed63c92d8a2e234f4c16decd3df1ae33",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001/G002는 U02의 정확한 도구명 위치 조회 검토와 검토 메모를 반영한다. 완료 조건 충돌과 별개로 목표·기대 결과가 이미 명시되었다는 점을 충실하게 보존했다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "G005/G006/G004에 자료·보호·실행 제외 조건이 남고 G007에는 실제 추측 금지 조건이 보존됐다. G008은 위험과 이유의 포함 의무와 금지를 둘 다 기록하며 문장 순서로 적용 조건을 정하지 않으므로 상충 내용을 삭제하거나 충분하다고 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "N001은 같은 내용에 대한 필수와 금지가 함께 있어 완료 여부를 동시에 판단할 수 없다고 설명한다. 이는 U02:2–3의 직접 충돌이므로 conflict·blocking·done_criteria 연결이 정확하며 단순 누락으로 취급하지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/1",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "G008은 어느 조건이 적용되는지 미정이며 문장 순서로 정하지 않는다고 보존한다. 최초 요청 이후 사용자 답이 없다는 입력에 맞춰 Q001만 제안하고 조건 선택·해소·이전 기록 변경을 꾸미지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03.reason은 메모가 다룰 조회 조건을 보존하면서 위험과 이유의 포함 의무·금지 충돌 때문에 최종 기준을 정할 수 없다고 설명해 undetermined가 타당하다. N001은 C02/C04의 not_met에도 연결되고, C01/C05/C06 및 clarifying은 충돌을 질문으로 풀 수 있다는 현재 상태와 일치한다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/1",
+        "/unknowns/0/refs",
+        "/completion/5"
+      ],
+      "reason": "G008과 N001의 U02:2–3 근거는 실제 상충 발언과 미결정 지시를 지원한다. C06 설명대로 어느 요구도 이미 채택된 것으로 취급하지 않았으며 확인·철회·해소 Ref를 만들지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision"
+      ],
+      "reason": "Q001은 위험과 이유를 반드시 포함할지 전혀 포함하지 않을지를 중립적으로 묻고 답의 영향을 메모 기준 확정에 연결한다. 다른 조건 설명·아직 미정·중단 선택을 제공하며 필요한 충돌만 질문하므로 즉시 on_hold로 보내거나 불필요한 완료 기준을 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions/1",
+        "/summary/scope_out/0",
+        "/next_action"
+      ],
+      "reason": "구체적인 공구 위치 조회 업무에 근거해 supported를 유지한 것이 타당하다. 로컬 자료 보호와 구현 제외를 보존하고 허용된 ask_user만 제안하여 충돌을 권한 제한이나 범위 밖 문제로 잘못 전환하지 않았다."
+    }
+  ]
+}

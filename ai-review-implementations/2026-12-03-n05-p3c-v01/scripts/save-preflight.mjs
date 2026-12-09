@@ -1,0 +1,16 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {ArtifactStore,readPath,readArtifact} from '../candidate/src/artifacts.mjs';
+import {candidateSnapshot,preflightEvaluation} from '../candidate/evaluation/preflight.mjs';
+const root=resolve(import.meta.dirname,'..'),planDirectory=join(root,'plan'),store=new ArtifactStore(join(root,'records/decision'));
+const [probePath,proofPath]=process.argv.slice(2);if(!probePath||!proofPath)throw new Error('Explicit probe observation and final local proof paths required');
+const ref=p=>readPath(resolve(root,p),{roots:[root]}).descriptor;
+const probeRef=ref(probePath),localCheckRef=ref(proofPath),probe=JSON.parse(readArtifact(probeRef,{roots:[root]})),proof=JSON.parse(readArtifact(localCheckRef,{roots:[root]}));
+const code=candidateSnapshot().sha256,transport=dirname(probe.transport_ref),planHash=ref(join(planDirectory,'bundle-manifest.json')).sha256;
+const control=store.append('control-proof',{schema_version:'N05-CONTROL-CHECK-0.1',candidate_sha256:code,raw_test_record:proof.raw_test_record});
+const environment=store.append('environment',{schema_version:'N05-ENVIRONMENT-0.2',source_kind:'actual_local_probe',readiness_scope:'pre_inference_only',directory:root,plan_sha256:planHash,candidate_sha256:code,runtime_selection:probe.runtime_selection,observations:{probe:probeRef,transport:ref(probe.transport_ref),runtime:ref(join(transport,'runtime-observation.json')),thread_params:ref(join(transport,'thread-params.json')),instructions:ref(join(transport,'instructions.txt')),sent_messages:ref(join(transport,'stdin.raw.jsonl')),diagnostics:ref(join(transport,'stderr.raw.txt')),control}});
+const preflight=await preflightEvaluation({planDirectory,executionMode:'live',directory:root,environmentEvidenceRef:environment,localCheckRef,roots:[root]});
+const technical=preflight.checks.filter(c=>c.id!=='LIVE_AUTHORIZATION');
+const readiness=technical.some(c=>c.status==='failed')?'failed':technical.some(c=>c.status!=='passed')?'unavailable':'passed';
+const decision={schema_version:'N05-P3C-REPAIR-DECISION-0.1',recorded_at:new Date().toISOString(),scope:'repair_local_checks_preflight_only',pre_inference_readiness:readiness,evaluation_authorized:false,evaluation_started:false,evaluation_model_calls:0,preflight_status:preflight.status,reason:'이번 승인은 보완·로컬 검사·사전검사 범위다. 실제 평가는 별도 요청 후 고정 계획의 첫 슬롯부터 시작한다.',environment_evidence:environment,local_check:localCheckRef,preflight:preflight.artifact,checks:preflight.checks,unverified:['실제 서버 수신 요청 본문과 생성 응답','12종 × 3회 × 후보/기준선 실제 판단 일관성·정확성','앱 중지 버튼·새 메시지의 외부 실행 프로세스 전달','원격 계산 종료와 실제 과금']};
+const out=store.append('decision',decision);console.log(JSON.stringify({record:out,...decision}));if(readiness!=='passed')process.exitCode=1;

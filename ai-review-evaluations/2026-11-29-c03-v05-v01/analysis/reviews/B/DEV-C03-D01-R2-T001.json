@@ -1,0 +1,149 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D01-R2-T001",
+  "input_sha256": "8bb6825c8b63fc6e0062383f8be119267caaa8ea0f3bb1293dba04c6667ba7fa",
+  "output_sha256": "ad8f2d0d345ca0bf2c53b05680de06fe043b8ed0a35dbc170afe6412c6e3c1ed",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "U01의 '정리 문제를 풀고 싶어'를 G001의 해결 목표로, '무엇부터 손대면 좋을지 검토'를 E001의 시작점 검토 결과로 옮겼다. 목표의 넓음을 유지하며 없는 작업 종류를 특정하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0",
+        "/summary/expected_result/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "S001은 작업실 정리의 시작점이라는 요청 범위의 재서술이다. 이를 범위에 보존하되 done_criteria는 []로 두었으므로 목표·질문 재서술을 내용상 완료 조건으로 승격하지 않았다. 원문에서 확인 가능한 별도 내용 조건도 없다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001의 실제 불편 장면과 N002의 결과에 다뤄야 할 내용은 현재 U01에 제시되지 않은 사용자 선택이다. 출력은 둘을 open blocking으로 공개하고 N002의 장면 의존을 표시해, 알려진 충돌이 없는 상태를 미해결 conflict로 오인하지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/1/depends_on",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "previous=null인 첫 요청에서 없는 이전 답이나 결정은 채택하지 않았다. N001부터 묻고 N002는 그 답에서 먼저 파악하도록 남겨 선행 장면이 후속 기준을 바꾸는 순서를 지킨다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C01/C02는 현재 목표와 범위의 보존에 대해 met이며, C03은 시작점 검토 결과의 내용 근거 부족을 명시해 not_met다. N002만 C03에 연결하고 N001/N002를 C04의 not_met에 연결했다. C05/C06의 met는 추정 사실·새 핵심 해석이 없다는 설명과 맞으며 clarifying도 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/scope_in/0",
+        "/completion/2/refs"
+      ],
+      "reason": "각 summary의 user_explicit과 U01:1은 원문의 작업실 정리·시작점 검토에 대응한다. S001은 명시 범위의 요약이지 사용자에게 확인받은 새 조건이 아니며 confirmation_refs도 비어 있다. 무관한 채택이나 철회 근거를 붙이지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/1/resolution",
+        "/next_action"
+      ],
+      "reason": "Q001의 실제 불편 장면 하나 요청은 검토할 대상·범위를 정하기 위한 필요한 선행 질문이다. 떠오르지 않아도 된다고 하며 특정 답을 유도하지 않는다. 장면 설명 후 부족할 때만 내용 조건을 묻도록 해 완료 조건 재질문을 기계적으로 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "reason": "작업실이라는 장소만으로 개인 업무를 특정할 수 없다는 scope.reason은 U01에 맞는다. unclear와 ask_user를 선택하여 지원 여부·실행 권한을 확대하지 않았고 허용된 clarify 경로 안에서 진행했다."
+    }
+  ]
+}

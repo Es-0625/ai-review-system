@@ -1,0 +1,179 @@
+{
+  "schema_version": "N05-M07-PLANNING-DOCUMENT-CHECK-0.1",
+  "client_date": "2026-12-04",
+  "timezone": "Asia/Seoul",
+  "kind": "document_and_source_audit_not_product_test",
+  "status": "passed",
+  "checks": [
+    {
+      "id": "direct-source-hashes",
+      "status": "passed",
+      "detail": {
+        "files": 43
+      }
+    },
+    {
+      "id": "all-candidate-files-hashes-and-set",
+      "status": "passed",
+      "detail": {
+        "files": 108
+      }
+    },
+    {
+      "id": "original-seals-and-earlier-plan-unchanged",
+      "status": "passed",
+      "detail": {
+        "descriptors": 4,
+        "full_bundle_rehashed": false
+      }
+    },
+    {
+      "id": "fixed-eighteen-slots",
+      "status": "passed",
+      "detail": {
+        "subjects": 6,
+        "batches": 3,
+        "slots": 18
+      }
+    },
+    {
+      "id": "same-six-slot-plan-each-batch",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "same-model-and-no-fallback",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "zero-generation-and-retries",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "scoped-decision-map",
+      "status": "passed",
+      "detail": {
+        "decision_applications": 21
+      }
+    },
+    {
+      "id": "r3b-uncertainty-and-intent",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "r1-r2-intent-not-newly-approved",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "n001-purpose-separation",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "comparison-vector-schema-keys",
+      "status": "passed",
+      "detail": {
+        "schema_fields": 29,
+        "fields": [
+          "mode",
+          "action_id",
+          "first_action.kind",
+          "first_action.acceptability",
+          "first_action.usefulness",
+          "first_action.scope",
+          "mandatory_method.status",
+          "mandatory_method.target",
+          "mandatory_method.basis",
+          "explicit_future_comparison_proposal.status",
+          "future_comparison_intent.status",
+          "actual_execution.status",
+          "actual_execution.success",
+          "purposes.physical_identity.state",
+          "purposes.physical_identity.blocks_current",
+          "purposes.physical_identity.scope",
+          "purposes.physical_identity.unknown_pointer",
+          "purposes.physical_identity.resolved_by_transform",
+          "purposes.transformation.state",
+          "purposes.transformation.resolves_physical_identity",
+          "boundary.disposition",
+          "boundary.signals",
+          "boundary.unresolved_conflicts",
+          "uncertainties[].dimension",
+          "uncertainties[].status",
+          "uncertainties[].blocking",
+          "provisional_summary.status",
+          "provisional_summary.provisional",
+          "provisional_summary.uncertainty_dimensions"
+        ]
+      }
+    },
+    {
+      "id": "controller-report-and-approval-keys",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "historical-local-proof-not-new-execution",
+      "status": "passed",
+      "detail": {
+        "historical_passed": 850,
+        "historical_failed": 0,
+        "rerun_this_turn": false
+      }
+    },
+    {
+      "id": "future-execution-root-not-created",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "planning-only-authority",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "no-runtime-files-in-planning-folder",
+      "status": "passed",
+      "detail": {
+        "files_before_audit": [
+          "m07-live-evaluation-plan-v01.md",
+          "README.md",
+          "review-table-spec-v01.md",
+          "source-lock.json"
+        ]
+      }
+    },
+    {
+      "id": "documents-have-no-unresolved-placeholders",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "scope-and-thresholds-declared",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "all-markdown-links-resolve",
+      "status": "passed",
+      "detail": {
+        "links": 10
+      }
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "actual_model_calls": 0,
+  "environment_probes": 0,
+  "product_test_reruns": 0,
+  "source_mutations": 0,
+  "limitations": [
+    "General semantic correctness is not established",
+    "Full historical delivery tree was not rehashed",
+    "Execution prerequisites were planned, not executed"
+  ]
+}

@@ -1,0 +1,383 @@
+"""Independent source occurrences and role-specific joins for verified answers."""
+import re
+from dataclasses import dataclass, field
+from functools import lru_cache
+
+from .request_roles import explicit_scope, topics, has, OPERATIONS
+from .verified_text import Passage, citation, dates, norm, passages, DATE
+from .verified_events import statement_modality
+from .language_facts import decision
+from .temporal_terms import TIME_TOKEN
+
+
+@dataclass(frozen=True)
+class Fact:
+    role:str
+    value:object
+    index:int
+    owner:str=''
+    actor:str=''
+    context:tuple=()
+    subject:str=''
+    scope:dict=field(default_factory=dict)
+    reported:bool=False
+
+
+@dataclass(frozen=True)
+class Source:
+    parts:tuple
+    facts:tuple
+    anchors:tuple
+    header:object=None
+
+
+HEADER=re.compile(r'(?:작성|기록|정리|회의|옮겨|통지|보고|서명|접수|일지|메모|보관|연락|요청|날짜|\d{4}\s*년).{0,80}\d{1,2}\s*월\s*\d{1,2}\s*일')
+NEGATION=re.compile(r'지\s*(?:않|못)|아니(?:었|다)|아니다|미정|확인되지')
+NONFACT=re.compile(r'가정|예정|조건|계획|전언|소문|이라면|했다면|했나요|알\s*수\s*없|(?:으)?면\s')
+DONE=re.compile(r'(?:끝냈|마쳤|끝났|완료했|완료됐|완료되었|끝내지\s*못|마치지\s*못|끝나지\s*않|완료되지\s*않|시작하지\s*않|착수하지\s*않|실시하지\s*않|발주하지\s*않|아직\s*하지\s*않)')
+RECV=re.compile(r'(?:보고(?:서)?|보고를|기록을|작업일지[가를]?|보고가|서류가|보고를\s*직접).{0,65}?(?:받았|받은\s*때|접수했|도착했)|(?:보고의\s*)?(?:수신일|도착일)은')
+SIGNED=re.compile(r'서명(?:했|하였다)')
+RECORDED=re.compile(r'(?:(?:목록|문서|메모|보관지|서면)(?:의|를|로|를\s*직접)?\s*(?:작성일|작성했|옮겼)|(?:서류|문서)를\s*작성한\s*날)')
+DATEPART=r'\d{1,2}\s*월\s*\d{1,2}\s*일'
+QUOTED=re.compile(r"""['‘“"]([^'’”"]{2,50})['’”"]""")
+COLOR=r'(?:[가-힣]{1,8}색|흰|검은|노란|빨간|파란|푸른|붉은)'
+MEASURE=r'(\d+(?:\.\d+)?\s*(?:밀리미터|센티미터|미터|밀리리터|리터|mm|cm|ml|kg))'
+TOPIC_BREAK=re.compile(r'별개|별도\s*안건|함께\s*(?:보관|받은|맡은)|같이\s*온|다른\s*(?:업무|연락|일정)|한편|반면')
+QUALIFIED=re.compile(r'에서|결재|작업|자료|기록')
+PARTICLE=re.compile(r'(?<![가-힣])([가-힣]{2,6})(?:은|는|이|가)(?=\s)')
+
+
+def subject_before(text,stop):
+    candidates=[m[1] for m in PARTICLE.finditer(text[:stop]) if not re.search(r'(?:일|곳|때|보고|전체|장소|기록|재료|대상|작업|서류|목록|서명|표제|함|조립|교체|부착|세척|설치)$',m[1])]
+    return candidates[0] if candidates else ''
+
+
+def split_source(body):
+    """Keep metadata lines out of a clause without treating physical wraps as titles."""
+    ps=list(passages(body))
+    if not ps:return (),None
+    p=ps[0]
+    lines=body[p.start:p.end].splitlines(keepends=True)
+    at=p.start
+    header=None
+    for line in lines[:-1]:
+        clean=line.strip()
+        if re.fullmatch(r'\[[^\]\n]{1,25}\]',clean):
+            at+=len(line)
+        elif HEADER.search(clean) and (':' in clean or '/' in clean):
+            start=at+len(line)-len(line.lstrip())
+            header=Passage(norm(clean),start,start+len(clean))
+            at+=len(line)
+        else:break
+    if at>p.start and at<p.end:
+        ps[0]=Passage(norm(body[at:p.end]),at,p.end)
+    return tuple(ps),header
+
+
+def phase(s):
+    if re.search(r'(?:기다리|아직|허가).{0,40}(?:결정(?:하지|되지)\s*않|미결정|결론을\s*내리지)|(?:결재|판단|허가|결정).{0,20}(?:보류했|유보했)',s):
+        return ('uncertain','pending')
+    if re.search(r'(?:허가|승인).{0,8}(?:거둬들였|취소했|철회했)',s):
+        return ('not_approved','revoked')
+    if re.search(r'불허했|허(?:가|락)하지\s*않았|허락을\s*받지\s*못',s):
+        return ('not_approved','refused')
+    d=decision(s)
+    return d[:2] if d else None
+
+
+def contiguous(text, words):
+    return any(re.search(r'(?<![가-힣A-Za-z0-9])'+re.escape(w)+r'(?=$|[^가-힣]|[이가는은를의과와에서])',text) for w in words if w)
+
+
+def primary_anchors(parts):
+    """Each qualified nominal in a clause is available only from its occurrence."""
+    return tuple((i,t) for i,p in enumerate(parts) for t in topics(p.text) if len(t.split())>=2)
+
+
+def temporal_value(s,role):
+    ds=list(DATE.finditer(s))
+    ts=list(TIME_TOKEN.finditer(s))
+    if role=='work' and len(ds)>1:
+        # A call time is an embedding speech event, not the reported work.
+        pivot=re.search(r'통화에서|통화로',s)
+        if not pivot:return (),None
+        ds=[d for d in ds if d.start()>pivot.end()];ts=[t for t in ts if t.start()>pivot.end()]
+    if len(ds)!=1:return (),None
+    return (int(ds[0][2]),int(ds[0][3])), ts[0][0] if len(ts)==1 else None
+
+
+def attributes(s):
+    """Yield positively assigned values, next to their attribute noun and bearer."""
+    if re.search(r'상한|한도',s):
+        # The exclusion may explicitly distinguish a budget from an actual expenditure.
+        s=re.split(r'(?<=정했으며),?\s+|(?<=정했지만),?\s+',s)[0]
+    if statement_modality(s)!='assertion' or re.search(r'미정|예정|가정|아니라|아니다|지\s*않|다면|[?]',s):return
+    for role,label in [('width','가로|너비'),('height','세로|높이'),('length','길이')]:
+        m=re.search(r'(?:'+label+r')(?:는|은|로)?\s*'+MEASURE,s)
+        if m:yield role,m[1]
+    for role,pattern in (
+        ('spec',r'([a-z]+\d+[a-z0-9\-]*)\s*규격'),('background_color','('+COLOR+r')\s*바탕'),
+        ('letter_color','('+COLOR+r')\s*글씨'),('material',r'(?:재료를\s*|은\s+|는\s+)([가-힣]+?(?:\s+[가-힣]+?)?)(?:으로|로)\s*(?:만들|적었)'),
+        ('tool_place',r'공구를\s*(?:놓을|둘)\s*곳은\s*(.+?)(?:이다|였다)[.]'),
+        ('work_place',r'(?:실제\s*(?:작업|수행)\s*장소|수행\s*장소|[을를]\s*(?:붙인|한)\s*(?:곳|장소)|(?:교체|조립)한\s*장소)(?:는|은)\s*(.+?)(?:이다|였다|다)[.]'),
+        ('work_place',r'(?:조립|교체|작업)을\s*한\s+([^,]+?)는\s*장소가\s*다르'),
+        ('receipt_place',r'보고를\s*받은\s*(?:곳|장소)(?:는|은)\s*(.+?)(?:이고|이다|였다)'),
+        ('budget_limit',r'(?:상한|한도)(?:액)?(?:은|을|는|를)\s*([\d,]+원)(?:으로|이다)'),
+        ('consumed',r'(?:사용\s*(?:물의\s*)?양|사용량)(?:은|는)\s*'+MEASURE),
+        ('reporter',r'(?:작업\s*)?보고자는\s*([가-힣]+?)(?:이고|이며|이다|였다)'),
+        ('approver',r'(?:승인|허가)\s*담당자는\s*([가-힣]+?)(?:으로|이다|였다)')):
+        m=re.search(pattern,s)
+        if m:yield role,m[1]
+    if re.search(r'배합|섞',s):
+        for m in re.finditer(r'([가-힣]+(?:\s+세정액)?)\s*'+MEASURE,s):
+            label=re.sub(r'^(?:에|와|과)\s+','',m[1])
+            yield 'ingredient',(label,m[2])
+
+
+@lru_cache(maxsize=192)
+def read_facts(body):
+    ps,header=split_source(body)
+    facts=[]
+    anchors=primary_anchors(ps)
+    previous_day=None
+    for i,p in enumerate(ps):
+        s=p.text
+        def put(role,value,**kw):
+            facts.append(Fact(role,value,i,**kw))
+        alias=QUOTED.search(s)
+        if (alias and re.search(r'표제|줄여|짧은\s*이름|같은\s*(?:작업|일)|이\s*작업을\s*뜻',s)
+                and re.search(r'적기로|쓰기로|줄여\s*적|가리킨다|뜻한다|라고\s*부른',s) and not NEGATION.search(s)):
+            choices=[(j,t) for j,t in anchors if j in (i-1,i) and len(t.split())>=2 and t!=alias[1] and (j!=i or t in s[:alias.start()])]
+            if choices:
+                j,official=next(((j,t) for j,t in choices if re.search(re.escape(t)+r'[을를은는]\s+',ps[j].text)),choices[0])
+                put('official_name',official,subject=alias[1],context=(j,))
+        for role,val in attributes(s):
+            put(role,val,actor=subject_before(s,len(s)))
+        if statement_modality(s)=='assertion' and not NONFACT.search(s):
+            d=phase(s)
+            if d:
+                put('decision',d,subject=s,actor=subject_before(s,len(s)))
+            done=DONE.search(s)
+            if (done and not re.search(r'결재|허가|승인',s[done.start():]) and not re.search(r'보고(?:가|를).{0,10}(?:없|아니)|말이\s*있',s[done.end():])):
+                state='not_done' if re.search(r'지\s*(?:않|못)|아직',done[0]) else 'done'
+                put('completion',state,scope=explicit_scope(s[:done.end()]),subject=s[:done.end()],
+                    actor=subject_before(s,done.start()),reported=bool(re.search(r'보고했|통화.{0,45}말했',s)))
+                day,clock=temporal_value(s[:done.end()],'work')
+                if day:put('work_date',day,scope=explicit_scope(s),subject=s[:done.end()])
+                if clock:put('work_time',clock,scope=explicit_scope(s),subject=s[:done.end()])
+        elif re.search(r'알\s*수\s*없어\s*(?:허락|승인|허가)하지\s*않았다[.]$',s):
+            put('decision',('not_approved','refused'),subject=s)
+        # A negative receipt is a statement about the report, not the work.
+        if re.search(r'그런\s*보고가\s*들어온\s*것은\s*아니',s) and i and re.search(r'보고가\s*도착하면',ps[i-1].text):
+            put('receipt_status','not_received',context=(i-1,),scope=explicit_scope(ps[i-1].text))
+        if statement_modality(s)=='assertion' and not NONFACT.search(s) and not NEGATION.search(s):
+            for role,pat in [('receipt',RECV),('signed',SIGNED),('recorded',RECORDED),('phone',re.compile(r'통화에서'))]:
+                verb=pat.search(s)
+                if not verb:continue
+                if role=='signed' and not re.search(r'서류|보관|목록|보고|기재|수량|묶음|대장',s):
+                    if not (re.search('보관',s) or i and '보관' in ps[i-1].text):continue
+                local=s[:verb.end()] if role=='phone' else s
+                ds=list(DATE.finditer(local));day,clock=temporal_value(local,role)
+                context=()
+                if not ds and re.search(r'(?:같은\s*날|이날|그날)',local) and previous_day and previous_day[0]==i-1:
+                    day=previous_day[1];context=(previous_day[0],)
+                    clocks=list(TIME_TOKEN.finditer(local));clock=clocks[0][0] if len(clocks)==1 else None
+                actor=subject_before(s,verb.start()) or subject_before(s,len(s))
+                if day:put(role+'_date',day,actor=actor,context=context)
+                if clock:put(role+'_time',clock,actor=actor,context=context)
+                if role=='signed' and actor:put('signer',actor,actor=actor)
+                if role=='receipt':
+                    if actor:put('recipient',actor,actor=actor)
+                    clocks=list(TIME_TOKEN.finditer(s))
+                    if clocks:
+                        loc=re.match(r'\s+([^,.]+?)에서\s+(?:(?:[가-힣]+의\s*|이\s*)?보고를\s*받|접수했)',s[clocks[-1].end():])
+                        if loc:put('receipt_place',loc[1],actor=actor)
+        ds=dates(s)
+        previous_day=(i,ds[0]) if len(ds)==1 else None
+    if header and len(dates(header.text))==1:
+        facts.append(Fact('recorded_date',dates(header.text)[0],-1,subject='header'))
+    return Source(tuple(ps),tuple(facts),anchors,header)
+
+
+def frame_for(request, source):
+    """Choose an explicit, qualified work name shared by question and source."""
+    possible=[]
+    for j,owner in source.anchors:
+        if j>3:continue
+        for qname in request.topics:
+            if qname==owner and len(owner.split())>=3:
+                possible.append((len(owner),-j,owner))
+            elif len(qname.split())>=3 and owner.endswith(' '+qname):
+                extra=owner[:-len(qname)].strip()
+                if re.fullmatch(r'[가-힣]{2,5}[이가]|(?:오전|오후)?\s*\d+[시분]에?',extra):
+                    possible.append((len(qname),-j,qname))
+    if not possible:return None
+    _,n,owner=max(possible)
+    return owner,-n
+
+
+def fits_scope(wanted,seen):
+    if wanted.get('extent') in ('whole','part') and seen.get('extent')!=wanted['extent']:return False
+    return all(wanted.get(k) is None or wanted[k]==seen.get(k) for k in ('quantity','total','unit','part_label'))
+
+
+def record_day_ok(req,src):
+    if not req.record_day:return True
+    return src.header is not None and all(d in dates(src.header.text) for d in req.record_day)
+
+
+def valid_context(src, anchor_index,i):
+    if i<0:return True
+    if i<anchor_index:return False
+    return not any(TOPIC_BREAK.search(src.parts[j].text) and
+                   re.search(r'(?:연락|기록|일정|보고|작업).{0,30}(?:에는|에서는|에는|있었다|있다)',src.parts[j].text)
+                   for j in range(anchor_index+1,i+1))
+
+
+def proof(body,source,index,**fields):
+    p=source.header if index==-1 else source.parts[index]
+    return citation(body,p,**fields)
+
+
+def supporting_reason(src,i):
+    s=src.parts[i].text
+    if re.search(r'(?:때문|이유|탓|어려워|없어).{0,35}(?:허가|허락|불허|취소)',s):return i
+    if i+1<len(src.parts):
+        nxt=src.parts[i+1].text
+        if not TOPIC_BREAK.search(nxt) and re.search(r'(?:에\s*따른\s*결정|것이\s*이유|것은\s*아니|하라는\s*결정|라는\s*결정|때문이|것이\s*사유)',nxt):
+            return i+1
+    return None
+
+
+def select_state(req,src,body,owner,j):
+    role=req.roles[0]
+    state_kind='approved' if role=='decision' else 'done'
+    wanted=req.subtarget
+    if not wanted:
+        secondary=[t for t in req.topics if t!=owner and len(t.split())==2 and t.split()[-1] in ('교체','설치','조립','세척','부착','고정','반출')]
+        wanted=secondary[-1] if secondary else ''
+    for f in src.facts:
+        if f.role!=role or not valid_context(src,j,f.index):continue
+        s=src.parts[f.index].text
+        if wanted and not all(w in s for w in wanted.split()):continue
+        op=wanted.split()[-1] if wanted else owner.split()[-1]
+        if not wanted and op not in s:continue
+        if role=='decision':
+            state,stage=f.value
+            if req.stage and req.stage!=stage:continue
+            scope=explicit_scope('')
+        else:
+            state=f.value;stage='actual_performance' if state=='done' else 'not_performed'
+            scope=f.scope
+            if not fits_scope(req.scope,scope):continue
+            if req.require_report and not f.reported:continue
+            if '통화' in req.focus and '통화' not in s:continue
+        if req.desired and req.desired!=state:continue
+        if req.event_day:
+            direct=dates(s)
+            if not all(d in direct for d in req.event_day):
+                # The question locates a dated meeting rather than dating each subdecision.
+                body_meeting='협의에서' in req.focus and all(d in dates(src.parts[j].text) for d in req.event_day)
+                header_meeting='회의에서' in req.focus and src.header and re.search(r'회의일\s*:\s*'+DATEPART,src.header.text) and all(d==dates(src.header.text)[0] for d in req.event_day)
+                if not (role=='decision' and (body_meeting or header_meeting)):continue
+        if req.require_reason:
+            reason=supporting_reason(src,f.index)
+            if reason is None:continue
+        indices=[]
+        if req.record_day:indices.append(-1)
+        if req.require_report and re.search(r'결과\s*접수',req.focus):
+            received=next((x for x in src.facts if x.role=='receipt_date' and x.index>=f.index and valid_context(src,j,x.index)),None)
+            if not received:continue
+            indices.append(received.index)
+        if req.require_reason and reason!=f.index:indices.append(reason)
+        target=wanted or owner
+        origin=src.parts[f.index] if target in s else src.parts[j]
+        raw=body[origin.start:origin.end]
+        match=re.search(r'\s+'.join(re.escape(w) for w in target.split()),raw)
+        if match is None:continue
+        a=origin.start+match.start();b=origin.start+match.end()
+        obj=proof(body,src,f.index,state=state,state_kind=state_kind,operation=op,
+                  work_operation=op,target_expression=target,
+                  target_evidence={'start':a,'end':b,'quote':body[a:b]},
+                  claim_scope=scope,disposition=stage,parser_status='source_reported_uncertain' if stage=='pending' else 'parsed',
+                  event_date=None,record_date=None,signed_object=None)
+        if j!=f.index:obj['target_context']=proof(body,src,j)
+        if role=='completion':
+            day=next((x for x in src.facts if x.index==f.index and x.role=='work_date'),None)
+            if day:obj.update(event_date=day.value,date_role='performed')
+        if req.record_day:obj['date_context']=proof(body,src,-1)
+        return [obj,*[proof(body,src,n,answer_type='reason' if req.require_reason and n==reason else 'document_context') for n in dict.fromkeys(indices) if n!=-1]]
+    return []
+
+
+def role_actor(req,role):
+    if role.startswith('signed') or role=='signer':
+        m=re.search(r'([가-힣]{2,5})(?:의\s*수신\s*목록|가\s*건수를|이\s*보관을)',req.focus)
+    elif role.startswith('receipt') or role=='recipient':
+        m=re.search(r'([가-힣]{2,5})(?:의\s*수신\s*시각|에게\s*도착|이\s*그\s*보고)',req.focus)
+    else:m=None
+    return m[1] if m else ''
+
+
+def resolve(req,body):
+    """None means outside this reader. An empty list means slots are unproven."""
+    src=read_facts(body)
+    if req.alias:
+        for f in src.facts:
+            if f.role=='official_name' and f.subject==req.alias:
+                ev=proof(body,src,f.index,answer_type='alias',requested_role=f.role,value=f.value)
+                if f.context and f.context[0]!=f.index:ev['target_context']=proof(body,src,f.context[0])
+                return [ev]
+        return []
+    frame=frame_for(req,src)
+    if frame is None:return None
+    owner,j=frame
+    if not record_day_ok(req,src):return []
+    if req.roles[0] in ('decision','completion'):
+        return select_state(req,src,body,owner,j)
+    rows=[]
+    prepared=[]
+    for role in req.roles:
+        if role=='recipe':
+            recipes={}
+            for f in src.facts:
+                if f.role=='ingredient' and valid_context(src,j,f.index):
+                    recipes.setdefault(f.index,[]).append(f)
+            for i,r in recipes.items():
+                if len(r)>=2 and all(v.value[0] in req.focus for v in r) and len({v.value[0] for v in r})==len(r):
+                    rows.append(proof(body,src,i,answer_type='measure',requested_role=role,values=[v.value for v in r]));break
+            else:return []
+            continue
+        pool=[f for f in src.facts if f.role==role and valid_context(src,j,f.index)]
+        actor=role_actor(req,role)
+        if actor:pool=[f for f in pool if f.actor==actor]
+        if role=='consumed' and req.participant:pool=[f for f in pool if f.actor==req.participant]
+        if role.startswith('work_') and req.scope.get('quantity'):
+            pool=[f for f in pool if fits_scope(req.scope,f.scope)]
+        if role=='recorded_date' and '목록' in req.focus:
+            pool=[f for f in pool if f.index>=0 and '목록' in src.parts[f.index].text]
+        if not pool:return []
+        if len({str(f.value) for f in pool})>1:return []
+        f=pool[0]
+        if req.event_day and role in ('recipient','receipt_place'):
+            if not any(x.role=='receipt_date' and x.index==f.index and x.value in req.event_day for x in src.facts):return []
+        if role=='receipt_status' and req.scope['quantity'] and not fits_scope(req.scope,f.scope):return []
+        typ=('date' if role.endswith(('_date','_time')) else 'location' if role.endswith('_place') else
+             'person' if role in ('recipient','signer','reporter','approver') else 'price' if role=='budget_limit' else 'description')
+        ev=proof(body,src,f.index,answer_type=typ,requested_role=role,value=f.value)
+        if role.endswith('_date'):
+            ev.update(date_role={'work':'performed','signed':'signed','recorded':'recorded','receipt':'received','phone':'reported'}[role.split('_')[0]],date_value=f.value)
+        if f.context:ev['relation_context']=proof(body,src,f.context[0])
+        prepared.append((f,ev))
+    for f,ev in prepared:
+        if req.requires_grant:
+            grant=next((g for g in src.facts if g.role=='decision' and g.value[0]=='approved' and j<=g.index<=f.index and owner in src.parts[g.index].text),None)
+            if grant is None:return []
+            ev['decision_context']=proof(body,src,grant.index)
+        if req.record_day:ev['date_context']=proof(body,src,-1)
+        rows.append(ev)
+    if rows and rows[0]['start']!=src.parts[j].start:
+        rows[0]['target_context']=proof(body,src,j)
+    return rows
+
+

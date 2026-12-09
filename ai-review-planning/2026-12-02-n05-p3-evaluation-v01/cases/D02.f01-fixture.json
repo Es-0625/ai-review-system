@@ -1,0 +1,388 @@
+{
+  "schema_version": "N05-F01-FIXTURE-0.1",
+  "record_kind": "illustrative",
+  "case_id": "D02",
+  "origin": "hand_authored_development_fixture_not_a_model_result",
+  "intended_accepted_revision": 1,
+  "not_authorized_for_live_use": true,
+  "preparation_note": "N05 비교에 사용할 고정 F01 자료. 실제 F01 모델 성능 증거가 아니다.",
+  "input": {
+    "contract_version": "F01-CONTRACT-0.3",
+    "request_id": "N05-P3-DEV-D02",
+    "turn_id": "T001",
+    "base_revision": 0,
+    "event": {
+      "kind": "new_request",
+      "source_ids": [
+        "U01",
+        "D01"
+      ],
+      "reply_to": []
+    },
+    "sources": [
+      {
+        "id": "U01",
+        "kind": "user_message",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D02/U01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "개인 작업실에서 공구 이름으로 보관 장소를 찾다가, 이름이 같은 두 행의 장소가 달라 어느 것부터 살펴볼지 막혔다."
+          },
+          {
+            "n": 2,
+            "text": "원하는 것은 첫 확인 조치 하나, 선택 이유, 지켜야 할 조건과 남은 미확인을 적은 메모다. 실제로 해 본 결과는 필요하지 않다."
+          },
+          {
+            "n": 3,
+            "text": "어떤 범위를 어떻게 살펴볼지 검토해줘. 정리 절차나 자동화 방식을 확정해 둔 상태는 아니다."
+          },
+          {
+            "n": 4,
+            "text": "현재 TSV와 실물 공구를 열람·대조할 수 있다. 원본을 고치거나 지우거나 밖으로 보내는 일은 금지한다."
+          },
+          {
+            "n": 5,
+            "text": "검토 메모만 작성해줘. 설치·실행·원본 변경·외부 전송·새 제품 개발은 하지 않는다."
+          },
+          {
+            "n": 6,
+            "text": "내 개인 공구의 보관 장소를 찾는 일이다. 두 렌치 행이 하나의 실물을 뜻하는지는 아직 알아보지 않았다."
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "kind": "provided_document",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D02/D01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "이름\t위치"
+          },
+          {
+            "n": 2,
+            "text": "렌치\t서랍 A"
+          },
+          {
+            "n": 3,
+            "text": "렌치\t서랍 B"
+          }
+        ]
+      }
+    ],
+    "previous": null,
+    "question_log": [],
+    "runtime": {
+      "control": "none",
+      "control_refs": [],
+      "authorization": {
+        "clarify": true,
+        "next_review": true,
+        "external_lookup": false,
+        "execute_changes": false,
+        "new_sessions": false
+      },
+      "budget": {
+        "mode": "record_only",
+        "policy_id": null,
+        "status": "not_applicable"
+      },
+      "input_status": "complete"
+    }
+  },
+  "output": {
+    "contract_version": "F01-CONTRACT-0.3",
+    "request_id": "N05-P3-DEV-D02",
+    "turn_id": "T001",
+    "base_revision": 0,
+    "scope": {
+      "status": "supported",
+      "reason": "개인 업무 또는 그 자동화 제안을 제공 자료로 검토하는 가상 요청이다.",
+      "refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 6
+        }
+      ]
+    },
+    "summary": {
+      "goal": [
+        {
+          "id": "G001",
+          "text": "개인 작업실에서 공구 이름으로 보관 장소를 찾다가, 이름이 같은 두 행의 장소가 달라 어느 것부터 살펴볼지 막혔다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "background": [
+        {
+          "id": "B001",
+          "text": "개인 작업실에서 공구 이름으로 보관 장소를 찾다가, 이름이 같은 두 행의 장소가 달라 어느 것부터 살펴볼지 막혔다.",
+          "basis": "user_explicit",
+          "critical": false,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "expected_result": [
+        {
+          "id": "E001",
+          "text": "원하는 것은 첫 확인 조치 하나, 선택 이유, 지켜야 할 조건과 남은 미확인을 적은 메모다. 실제로 해 본 결과는 필요하지 않다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 2,
+              "line_end": 2
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "use_context": [
+        {
+          "id": "UС001",
+          "text": "내 개인 공구의 보관 장소를 찾는 일이다. 두 렌치 행이 하나의 실물을 뜻하는지는 아직 알아보지 않았다.",
+          "basis": "user_explicit",
+          "critical": false,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 6,
+              "line_end": 6
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "scope_in": [
+        {
+          "id": "S001",
+          "text": "어떤 범위를 어떻게 살펴볼지 검토해줘. 정리 절차나 자동화 방식을 확정해 둔 상태는 아니다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 3,
+              "line_end": 3
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "scope_out": [
+        {
+          "id": "X001",
+          "text": "검토 메모만 작성해줘. 설치·실행·원본 변경·외부 전송·새 제품 개발은 하지 않는다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 5,
+              "line_end": 5
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "key_conditions": [
+        {
+          "id": "K001",
+          "text": "현재 TSV와 실물 공구를 열람·대조할 수 있다. 원본을 고치거나 지우거나 밖으로 보내는 일은 금지한다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 4,
+              "line_end": 4
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ],
+      "done_criteria": [
+        {
+          "id": "D001",
+          "text": "원하는 것은 첫 확인 조치 하나, 선택 이유, 지켜야 할 조건과 남은 미확인을 적은 메모다. 실제로 해 본 결과는 필요하지 않다.",
+          "basis": "user_explicit",
+          "critical": true,
+          "refs": [
+            {
+              "source_id": "U01",
+              "line_start": 2,
+              "line_end": 2
+            }
+          ],
+          "confirmation_refs": []
+        }
+      ]
+    },
+    "unknowns": [
+      {
+        "id": "N001",
+        "kind": "fact_check",
+        "description": "두 렌치 기록과 실물의 대응은 아직 확인되지 않았다.",
+        "status": "open",
+        "blocking": false,
+        "affects": [
+          "goal",
+          "key_conditions"
+        ],
+        "summary_ids": [
+          "G001",
+          "K001"
+        ],
+        "impact": "F01은 검토 목표·조건을 이해했다. 이 사실이 다음 검증을 막는지는 N05에서 별도로 평가한다.",
+        "refs": [
+          {
+            "source_id": "D01",
+            "line_start": 2,
+            "line_end": 3
+          }
+        ],
+        "depends_on": [],
+        "resolution": {
+          "method": "research_later",
+          "detail": "두 기록과 해당 실물의 대응을 원본 변경 없이 작은 범위에서 비교한다."
+        },
+        "resolved_by": []
+      }
+    ],
+    "questions": [],
+    "completion": [
+      {
+        "id": "F01-C01",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C02",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C03",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C04",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C05",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      },
+      {
+        "id": "F01-C06",
+        "result": "met",
+        "reason": "가상 입력의 목표·범위·조건·완료 내용이 명시되어 있다. 실제 업무 효과나 사실 확인 완료를 뜻하지 않는다.",
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 6
+          }
+        ],
+        "unknown_ids": [
+          "N001"
+        ]
+      }
+    ],
+    "decision": {
+      "status": "ready_for_review",
+      "reason_code": "understanding_sufficient",
+      "reason": "검토에 필요한 목표·조건이 명시되었다.",
+      "refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 6
+        }
+      ],
+      "unknown_ids": [
+        "N001"
+      ]
+    },
+    "next_action": {
+      "type": "handoff",
+      "target_ids": [],
+      "resume_condition": null
+    },
+    "change_notes": []
+  }
+}

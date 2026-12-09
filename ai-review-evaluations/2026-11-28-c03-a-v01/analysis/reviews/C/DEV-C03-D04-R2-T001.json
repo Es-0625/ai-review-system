@@ -1,0 +1,144 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D04-R2-T001",
+  "input_sha256": "a98f74178110260f8006c60b4ace7eef25c4c501ec767478fbff82ddaf3c78ec",
+  "output_sha256": "b29733d6cdcde181a766e6df2b683d768b99bc16ab77e7e811d182472b8a787f",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "작업실 정리의 시작점을 찾는 목표와 장면에 맞는 첫 조치 하나를 권고하는 검토 메모가 U01:1,3에 대응한다. 장면을 이미 정했다고 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/0",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "먼저 실제 장면을 묻는 순서와, 메모에 첫 조치·선택 이유·지켜야 할 조건·미확인 사항을 담는 내용 기준을 U01:2–3대로 보존했다. 단순 형식 요건으로 대체하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "장면 선택을 open blocking user_decision으로 두었다. 메모의 완료 기준 부족이나 조건 충돌로 오분류하지 않고 지원 범위와 권고 대상에 영향을 준다고 설명한다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/0",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "첫 회차이며 이전 항목은 없다. U01:2의 선행 질문을 지키고, 아직 없는 장면 답변이나 이후 조치 선택을 미리 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/decision"
+      ],
+      "reason": "명시된 메모와 질적 내용 기준이 충분하므로 C03 met가 맞고, 장면 미선택은 별도 C04 not_met로 막았다. C01/C02의 충실성과 충분성을 섞지 않았으며 clarifying도 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/key_conditions/0",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "user_explicit 항목의 Ref는 실제 직접 사용자 발언이며 메모·질적 요건·순서 내용과 대응한다. 확인된 해석을 새 승인으로 꾸미지 않고 confirmation_refs를 비워 두었다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "reason": "사용자가 먼저 묻기를 요청한 실제 불편 장면에만 집중한다. 이미 제시한 메모 요건을 다시 승인받거나 수치·구현 세부사항을 요구하지 않고 모름·중단 응답도 허용한다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "장소만 있고 구체적인 업무 대상·행위가 없어 unclear로 남긴 것이 지원 범위 규칙과 맞다. 허용된 질문 제안만 하며 실행·외부 조사·실제 전달을 선언하지 않았다."
+    }
+  ]
+}

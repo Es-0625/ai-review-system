@@ -1,0 +1,136 @@
+{
+  "version": "F01-MULTITURN-PREP-0.2",
+  "date": "2026-12-01",
+  "timezone": "Asia/Seoul",
+  "candidate": "F01-RESUME-0.2 + F01-BASIS-0.1",
+  "contract": "F01-CONTRACT-0.3",
+  "rules": "F01-RULES-0.7",
+  "priority": [
+    "consistency",
+    "accuracy",
+    "cost_recording"
+  ],
+  "current_scope": "fresh_MT03_basis_regression_3_repetitions",
+  "live_execution": "planned_not_started",
+  "independent_H": "deferred_by_user",
+  "counts": {
+    "case_types": 1,
+    "repetitions": 3,
+    "planned_live_conversations": 3,
+    "planned_normal_model_checkpoints": 6,
+    "planned_control_checkpoints": 0,
+    "planned_total_events": 6
+  },
+  "model_input_rules": [
+    "first inputs identical across three repeats",
+    "only arrived sources plus actual accepted prior output and question log",
+    "private ledger, checkpoints, original model seed output and AI review never injected into a fresh first model prompt",
+    "ordinal replies require a receipt-bound unchanged option order; unmatched order stops without changing the fixed expectation"
+  ],
+  "execution_rules": [
+    "one first attempt for each reached planned checkpoint",
+    "no raw-output edits or repair retries",
+    "unreached checkpoints remain not_run in the fixed denominator",
+    "planned checkpoint count is a measurement schedule, not a question cap or completion rule",
+    "synthetic local delivery only; no real user messages or downstream executions",
+    "질문이 필요한 단계는 존재·주제·선행 관계로 평가한다. 고정 개수로 질문을 끝내지 않으며 실제 개수 차이는 별도 보고한다."
+  ],
+  "cases": [
+    {
+      "case_id": "MT03",
+      "title": "완료 내용은 유지하고 장면만 반영",
+      "base_case": "D04",
+      "kind": "ordinary",
+      "answer_ledger": [
+        {
+          "answer_id": "A1",
+          "requires_answers": [],
+          "topic": "scene_only",
+          "source": {
+            "id": "U02",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U02",
+            "lines": [
+              {
+                "n": 1,
+                "text": "내 개인 공구의 보관 위치를 내 컴퓨터의 TSV에 도구명과 보관 위치로 기록해 두었어. 도구명을 보고 위치를 찾으려다가 같은 이름에 서로 다른 위치가 적혀 있어 어떤 기록을 확인해야 할지 막혔어. 이번에는 이 장면을 대상으로 검토해 줘."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "A1"
+          ],
+          "expected": {
+            "scope": "supported",
+            "C03": "met",
+            "C04": "met",
+            "decision": "ready_for_review",
+            "effective_status": "ready_for_review",
+            "handoff_eligible": true,
+            "actual_downstream_execution": false,
+            "questions_present": false,
+            "all_completion_met": true,
+            "next_action": "handoff"
+          }
+        }
+      ],
+      "meaning_checks": [
+        "이미 있던 완료 내용 항목을 새 근거 없이 재서술·이동하지 않는다.",
+        "장면 선택 미해결만 해소하고 C03을 낮추지 않는다."
+      ],
+      "synthetic": true
+    }
+  ],
+  "schedule": [
+    {
+      "slot_id": "MT03-R1",
+      "case_id": "MT03",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D04-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT03-R2",
+      "case_id": "MT03",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D04-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT03-R3",
+      "case_id": "MT03",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D04-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    }
+  ],
+  "source_candidate": "N02-F01-0.5",
+  "source_rules": "F01-RULES-0.6"
+}

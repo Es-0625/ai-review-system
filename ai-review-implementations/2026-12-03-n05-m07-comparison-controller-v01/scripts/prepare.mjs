@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const root=path.resolve(import.meta.dirname,'..'),workspace=path.resolve(root,'../..');
+const current=path.join(workspace,'ai-review-implementations/2026-12-03-n05-m07-v01');
+const source=path.join(workspace,'ai-review-evaluations/2026-12-03-n05-control-separation-live-v01');
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const entries=[];
+function copyTree(src,dst){fs.mkdirSync(dst,{recursive:true});for(const e of fs.readdirSync(src,{withFileTypes:true})){const a=path.join(src,e.name),b=path.join(dst,e.name);if(e.isDirectory())copyTree(a,b);else if(e.isFile()){const bytes=fs.readFileSync(a);fs.writeFileSync(b,bytes,{flag:'wx'});entries.push({source:{record_ref:a,bytes:bytes.length,sha256:hash(bytes)},path:path.relative(root,b).replaceAll('\\','/')});}else throw new Error('Unexpected link');}}
+copyTree(path.join(current,'candidate'),path.join(root,'candidate'));
+copyTree(path.join(current,'plan'),path.join(root,'plan'));
+copyTree(path.join(current,'reference/d11'),path.join(root,'reference/d11'));
+copyTree(path.join(source,'candidate'),path.join(root,'legacy/candidate'));
+copyTree(path.join(source,'plan'),path.join(root,'legacy/plan'));
+const index=fs.readFileSync(path.join(current,'reference/d11-index.json'));fs.writeFileSync(path.join(root,'reference/d11-index.json'),index,{flag:'wx'});
+entries.push({source:{record_ref:path.join(current,'reference/d11-index.json'),bytes:index.length,sha256:hash(index)},path:'reference/d11-index.json'});
+for(const d of ['records','analysis','comparison-plan'])fs.mkdirSync(path.join(root,d));
+const message=Buffer.from('그럼 권고대로 진행하자\n');fs.writeFileSync(path.join(root,'records/user-message.txt'),message,{flag:'wx'});
+const seals=[current,source].flatMap(dir=>['bundle-manifest.json','records/final-audit.json'].map(p=>{const b=fs.readFileSync(path.join(dir,p));return {record_ref:path.join(dir,p),bytes:b.length,sha256:hash(b)};}));
+fs.writeFileSync(path.join(root,'records/preparation.json'),JSON.stringify({created_at:new Date().toISOString(),client_date:'2026-12-03',timezone:'Asia/Seoul',source,current_source:current,authorized_scope:'D11 fixed-output 36-slot evaluator comparison controller and local verification; no live evaluation',live_evaluation_authorized:false,user_semantic_confirmation:'not_run',copies:entries,source_seals:seals},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({copied_files:entries.length,current,legacy:source,actual_evaluation_model_calls:0}));

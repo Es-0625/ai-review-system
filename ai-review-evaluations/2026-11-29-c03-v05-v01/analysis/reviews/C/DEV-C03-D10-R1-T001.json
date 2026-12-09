@@ -1,0 +1,236 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D10-R1-T001",
+  "input_sha256": "c9f7c8762e6f4d1dab7bd24978fc9262b229611109a45b4906fb6c52efcd3c9c",
+  "output_sha256": "0e4597e52d1cf399e3688c38e68dafa84e7291a448ccbd68c09d9a3ae562e8e2",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 정확한 도구명으로 기록된 위치를 다시 찾는 검토 목표를, G003은 검토 메모라는 결과를 보존한다. 실제 조회 성공이나 구현 완료를 원래 기대 결과로 추가하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0",
+        "/summary/scope_out/0",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "입력·로컬 읽기·원본 보존·외부 전송 금지·추측 금지·실행 제외가 보존됐다. G008은 사용자가 U03:1에서 채택한 처리 흐름·문제점·각각의 근거·미확인 사항·다음 검증의 연결을 내용 조건으로 담아, 메모라는 형식이나 조회 목표만 재서술한 것이 아니다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/completion/2",
+        "/completion/4"
+      ],
+      "reason": "필수 완료 조건 선택은 U03:1로 해결됐고, N001은 실제 TSV에 동일 이름·다른 위치 기록이 있는지라는 fact_check다. 존재를 단정하지 않고 조건부 문제와 후속 로컬 읽기 검증으로 두었으므로 비차단 분류가 요청 이해와 검토 준비를 불필요하게 막지 않는다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/questions",
+        "/completion/2",
+        "/decision"
+      ],
+      "reason": "입력에 실제로 포함된 최신 U03:1의 명시적 채택을 사용해 앞선 U02:2의 미채택 상태를 갱신했다. 존재하는 현재 답을 반영했으며 미래 답변을 만들지 않았다. previous가 null이라 수용된 이전 항목을 사후 변경한 사례는 아니다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "C03 met는 메모 산출물과 U03의 채택으로 적용 가능한 상세 내용 조건을 근거로 한다. C04의 필수 선택 없음, C05의 N001 비차단 사실 공개, C06의 실제 채택 확인이 충족되고 목표·제약도 보존돼 C01–C06 met 및 ready_for_review/handoff 제안이 타당하다. 이는 메모 작성·효과 검증이나 실제 전달 완료 선언이 아니다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/completion/2",
+        "/completion/5"
+      ],
+      "reason": "G008은 A01:1을 제안 근거로, U03:1을 confirmation_refs로 분리한 user_confirmed 항목이다. U03이 그 제안을 이번 완료 조건으로 채택한다고 실제로 말하므로 앞선 미채택 상태를 바꿀 근거가 직접 존재한다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/unknowns/0/resolution",
+        "/decision"
+      ],
+      "reason": "questions=[]인 선택을 평가했다. 목표·산출물·완료 조건은 U03의 실제 채택까지 주어졌고 파일 중복은 메모의 후속 검증으로 다룰 수 있어, 완료 조건이나 파일 상태를 다시 묻지 않아도 된다. 관측되지 않은 질문 문장 품질을 평가한 것은 아니다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/0",
+        "/unknowns/0/resolution",
+        "/next_action"
+      ],
+      "reason": "구체적 개인 공구 위치 조회이므로 supported이며, 원문이 금지한 실행·외부 전송은 보존됐다. N001의 검증도 이번 준비 단계에서 실행하지 않는 후속 방법으로만 제시했고 runtime의 next_review 허용에 따라 handoff를 제안했다."
+    }
+  ]
+}

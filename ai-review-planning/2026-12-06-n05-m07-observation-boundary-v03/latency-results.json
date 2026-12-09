@@ -1,0 +1,629 @@
+{
+  "schema_version": "M07-LOCAL-LATENCY-DIAGNOSTIC-0.1",
+  "model_calls": 0,
+  "runtime_spawns": 0,
+  "auth_reads": 0,
+  "production_changes": 0,
+  "candidate_sha256": "b3f86d726603a30c69f84448c588cea21906c3ae747027604c91b9cee9503f88",
+  "candidate_unchanged": true,
+  "fixture_sha256": "4656153f1921ea9f09001428d189084d3db94509dd71990a8a971cfa02998087",
+  "components": [
+    {
+      "component": "candidate_snapshot",
+      "elapsed_ms": 15.382900000000006,
+      "cpu_ms": 15,
+      "sync_read_calls": 212,
+      "sync_bytes": 1636085,
+      "sync_read_ms": 9.61900000000054,
+      "async_fs_requests": 0,
+      "max_fs_callback_gap_ms": 0,
+      "top_sync_reads": [
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\schema\\contract.json",
+          "calls": 1,
+          "bytes": 76624,
+          "ms": 0.06379999999995789
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\fixtures\\p1-examples.json",
+          "calls": 1,
+          "bytes": 60559,
+          "ms": 0.057799999999986085
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\vendor\\f01\\workflow.mjs",
+          "calls": 1,
+          "bytes": 40037,
+          "ms": 0.06040000000001555
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\vendor\\f01\\contract.mjs",
+          "calls": 1,
+          "bytes": 34135,
+          "ms": 0.05110000000001946
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\src\\workflow-core.mjs",
+          "calls": 1,
+          "bytes": 28307,
+          "ms": 0.047100000000000364
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\test\\m07-v03.test.mjs",
+          "calls": 1,
+          "bytes": 27445,
+          "ms": 0.05459999999999354
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\test\\m07-controller-v03.test.mjs",
+          "calls": 1,
+          "bytes": 25432,
+          "ms": 0.04390000000000782
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\test\\comparison-report.test.mjs",
+          "calls": 1,
+          "bytes": 25175,
+          "ms": 0.04810000000003356
+        }
+      ]
+    },
+    {
+      "component": "plan_bytes",
+      "elapsed_ms": 6.851799999999969,
+      "cpu_ms": 0,
+      "sync_read_calls": 37,
+      "sync_bytes": 380124,
+      "sync_read_ms": 1.7064999999999486,
+      "async_fs_requests": 0,
+      "max_fs_callback_gap_ms": 0,
+      "top_sync_reads": [
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\meaning-output.schema.json",
+          "calls": 1,
+          "bytes": 27535,
+          "ms": 0.052399999999977354
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\catalogs\\D11-R3-C.json",
+          "calls": 1,
+          "bytes": 17746,
+          "ms": 0.039600000000007185
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\reference\\d11\\D11-R1-B\\input.json",
+          "calls": 1,
+          "bytes": 16587,
+          "ms": 0.04279999999999973
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\reference\\d11\\D11-R1-C\\input.json",
+          "calls": 1,
+          "bytes": 16587,
+          "ms": 0.04410000000001446
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\reference\\d11\\D11-R2-B\\input.json",
+          "calls": 1,
+          "bytes": 16587,
+          "ms": 0.050399999999967804
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\reference\\d11\\D11-R2-C\\input.json",
+          "calls": 1,
+          "bytes": 16587,
+          "ms": 0.04510000000004766
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\reference\\d11\\D11-R3-B\\input.json",
+          "calls": 1,
+          "bytes": 16587,
+          "ms": 0.046699999999987085
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\reference\\d11\\D11-R3-C\\input.json",
+          "calls": 1,
+          "bytes": 16587,
+          "ms": 0.04699999999996862
+        }
+      ]
+    },
+    {
+      "component": "local_proof",
+      "elapsed_ms": 11.04480000000001,
+      "cpu_ms": 32,
+      "sync_read_calls": 6,
+      "sync_bytes": 145449,
+      "sync_read_ms": 0.5604999999999905,
+      "async_fs_requests": 0,
+      "max_fs_callback_gap_ms": 0,
+      "top_sync_reads": [
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\test-runs\\live18-full-final-02-1796536592734-5550a390.json",
+          "calls": 1,
+          "bytes": 121686,
+          "ms": 0.16709999999994807
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\routing-preflight-v01\\prepare-plan.mjs",
+          "calls": 1,
+          "bytes": 11408,
+          "ms": 0.07089999999999463
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\routing-preflight-v01\\setup-guide.md",
+          "calls": 1,
+          "bytes": 8267,
+          "ms": 0.06740000000002055
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\routing-preflight-v01\\guards.mjs",
+          "calls": 1,
+          "bytes": 2833,
+          "ms": 0.07310000000001082
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\controller-v05\\preparation-helper-pins.json",
+          "calls": 1,
+          "bytes": 709,
+          "ms": 0.10820000000001073
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\local-checks\\000005-local-check.json",
+          "calls": 1,
+          "bytes": 546,
+          "ms": 0.07380000000000564
+        }
+      ]
+    },
+    {
+      "component": "permission",
+      "elapsed_ms": 9.716999999999985,
+      "cpu_ms": 15,
+      "sync_read_calls": 18,
+      "sync_bytes": 153707,
+      "sync_read_ms": 1.1645999999998935,
+      "async_fs_requests": 0,
+      "max_fs_callback_gap_ms": 0,
+      "top_sync_reads": [
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\test-runs\\live18-full-final-02-1796536592734-5550a390.json",
+          "calls": 1,
+          "bytes": 121686,
+          "ms": 0.09890000000001464
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\batches\\EP01\\probe\\environment-records\\000004-controller-environment-result.json",
+          "calls": 1,
+          "bytes": 8448,
+          "ms": 0.06520000000000437
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\actual-evaluation-permission.json",
+          "calls": 2,
+          "bytes": 4352,
+          "ms": 0.14299999999997226
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\batches\\EP01\\probe\\environment-records\\000003-controller-environment.json",
+          "calls": 1,
+          "bytes": 4276,
+          "ms": 0.08830000000000382
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\batches\\EP01\\probe\\environment-transport\\transport.json",
+          "calls": 1,
+          "bytes": 3048,
+          "ms": 0.05899999999996908
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\batches\\EP01\\probe\\environment-records\\000002-environment-probe.json",
+          "calls": 1,
+          "bytes": 2758,
+          "ms": 0.06729999999998881
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\records\\000004-live18-environment.json",
+          "calls": 1,
+          "bytes": 2362,
+          "ms": 0.0766999999999598
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\routing-preflight-v01\\current-user-request.md",
+          "calls": 2,
+          "bytes": 1410,
+          "ms": 0.10210000000000719
+        }
+      ]
+    },
+    {
+      "component": "environment_full_false",
+      "elapsed_ms": 319.5273,
+      "cpu_ms": 390,
+      "sync_read_calls": 1030,
+      "sync_bytes": 13542207,
+      "sync_read_ms": 55.76710000000173,
+      "async_fs_requests": 0,
+      "max_fs_callback_gap_ms": 0,
+      "top_sync_reads": [
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\reference\\judgment-v03\\records\\d11-evidence-v02.json",
+          "calls": 48,
+          "bytes": 6995760,
+          "ms": 4.216199999999617
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\meaning-output.schema.json",
+          "calls": 51,
+          "bytes": 1404285,
+          "ms": 2.817700000000116
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\prompts\\other-policy.txt",
+          "calls": 75,
+          "bytes": 547575,
+          "ms": 3.722500000000707
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\v05\\audit-relocation.json",
+          "calls": 197,
+          "bytes": 498410,
+          "ms": 10.507099999999866
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\test-runs\\live18-full-final-02-1796536592734-5550a390.json",
+          "calls": 3,
+          "bytes": 365058,
+          "ms": 0.2577999999999179
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\other-derivation.schema.json",
+          "calls": 55,
+          "bytes": 335830,
+          "ms": 2.462999999999397
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\other-expected.schema.json",
+          "calls": 55,
+          "bytes": 296120,
+          "ms": 2.601100000000315
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\subjects-index.json",
+          "calls": 38,
+          "bytes": 236436,
+          "ms": 2.045700000000295
+        }
+      ]
+    },
+    {
+      "component": "current_control",
+      "elapsed_ms": 0.6509999999999536,
+      "cpu_ms": 0,
+      "sync_read_calls": 2,
+      "sync_bytes": 1183,
+      "sync_read_ms": 0.19420000000002346,
+      "async_fs_requests": 0,
+      "max_fs_callback_gap_ms": 0,
+      "top_sync_reads": [
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\current-control.json",
+          "calls": 1,
+          "bytes": 779,
+          "ms": 0.11459999999999582
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\current-user-request.txt",
+          "calls": 1,
+          "bytes": 404,
+          "ms": 0.07960000000002765
+        }
+      ]
+    },
+    {
+      "component": "whole_current_full_false",
+      "elapsed_ms": 358.07860000000005,
+      "cpu_ms": 360,
+      "sync_read_calls": 1305,
+      "sync_bytes": 15858755,
+      "sync_read_ms": 71.64470000000063,
+      "async_fs_requests": 0,
+      "max_fs_callback_gap_ms": 0,
+      "top_sync_reads": [
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\reference\\judgment-v03\\records\\d11-evidence-v02.json",
+          "calls": 48,
+          "bytes": 6995760,
+          "ms": 4.073899999999867
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\meaning-output.schema.json",
+          "calls": 52,
+          "bytes": 1431820,
+          "ms": 2.958799999999087
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\test-runs\\live18-full-final-02-1796536592734-5550a390.json",
+          "calls": 5,
+          "bytes": 608430,
+          "ms": 0.502399999999966
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\prompts\\other-policy.txt",
+          "calls": 76,
+          "bytes": 554876,
+          "ms": 3.850400000000832
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\v05\\audit-relocation.json",
+          "calls": 198,
+          "bytes": 500940,
+          "ms": 11.139899999998761
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\other-derivation.schema.json",
+          "calls": 56,
+          "bytes": 341936,
+          "ms": 2.48170000000016
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\other-expected.schema.json",
+          "calls": 56,
+          "bytes": 301504,
+          "ms": 2.5179000000007363
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\subjects-index.json",
+          "calls": 39,
+          "bytes": 242658,
+          "ms": 1.855600000000095
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "index": 1,
+      "arm": "no_monitor",
+      "status": "observed",
+      "error": null,
+      "timeout_fired": false,
+      "read_elapsed_ms": 2.7626999999999953,
+      "fixture_bytes": 4194304,
+      "fixture_sha256": "4656153f1921ea9f09001428d189084d3db94509dd71990a8a971cfa02998087",
+      "fixture_matches": true,
+      "elapsed_ms": 47.674600000000055,
+      "cpu_ms": 0,
+      "sync_read_calls": 0,
+      "sync_bytes": 0,
+      "sync_read_ms": 0,
+      "async_fs_requests": 10,
+      "max_fs_callback_gap_ms": 0.279700000000048,
+      "top_sync_reads": []
+    },
+    {
+      "index": 2,
+      "arm": "current_monitor",
+      "status": "observed",
+      "error": null,
+      "timeout_fired": false,
+      "read_elapsed_ms": 10812.4715,
+      "fixture_bytes": 4194304,
+      "fixture_sha256": "4656153f1921ea9f09001428d189084d3db94509dd71990a8a971cfa02998087",
+      "fixture_matches": true,
+      "elapsed_ms": 11860.2979,
+      "cpu_ms": 12109,
+      "sync_read_calls": 47124,
+      "sync_bytes": 571000356,
+      "sync_read_ms": 2168.613599999928,
+      "async_fs_requests": 10,
+      "max_fs_callback_gap_ms": 1008.6372000000001,
+      "top_sync_reads": [
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\reference\\judgment-v03\\records\\d11-evidence-v02.json",
+          "calls": 1728,
+          "bytes": 251847360,
+          "ms": 118.678600000002
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\meaning-output.schema.json",
+          "calls": 1872,
+          "bytes": 51545520,
+          "ms": 91.26290000001632
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\test-runs\\live18-full-final-02-1796536592734-5550a390.json",
+          "calls": 180,
+          "bytes": 21903480,
+          "ms": 14.15409999999224
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\prompts\\other-policy.txt",
+          "calls": 2736,
+          "bytes": 19975536,
+          "ms": 118.05099999998151
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\v05\\audit-relocation.json",
+          "calls": 7128,
+          "bytes": 18033840,
+          "ms": 345.59049999990793
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\other-derivation.schema.json",
+          "calls": 2016,
+          "bytes": 12309696,
+          "ms": 84.14620000000468
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\other-expected.schema.json",
+          "calls": 2016,
+          "bytes": 10854144,
+          "ms": 84.19440000000395
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\subjects-index.json",
+          "calls": 1404,
+          "bytes": 8735688,
+          "ms": 61.67140000002564
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "arm": "control_only_contrast",
+      "status": "observed",
+      "error": null,
+      "timeout_fired": false,
+      "read_elapsed_ms": 2.2229000000006636,
+      "fixture_bytes": 4194304,
+      "fixture_sha256": "4656153f1921ea9f09001428d189084d3db94509dd71990a8a971cfa02998087",
+      "fixture_matches": true,
+      "elapsed_ms": 55.9382999999998,
+      "cpu_ms": 0,
+      "sync_read_calls": 6,
+      "sync_bytes": 3549,
+      "sync_read_ms": 0.40199999999822467,
+      "async_fs_requests": 10,
+      "max_fs_callback_gap_ms": 0.5059999999994034,
+      "top_sync_reads": [
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\current-control.json",
+          "calls": 3,
+          "bytes": 2337,
+          "ms": 0.23439999999936845
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\current-user-request.txt",
+          "calls": 3,
+          "bytes": 1212,
+          "ms": 0.16759999999885622
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "arm": "control_only_contrast",
+      "status": "observed",
+      "error": null,
+      "timeout_fired": false,
+      "read_elapsed_ms": 1.7759000000005472,
+      "fixture_bytes": 4194304,
+      "fixture_sha256": "4656153f1921ea9f09001428d189084d3db94509dd71990a8a971cfa02998087",
+      "fixture_matches": true,
+      "elapsed_ms": 44.23750000000109,
+      "cpu_ms": 0,
+      "sync_read_calls": 6,
+      "sync_bytes": 3549,
+      "sync_read_ms": 0.45129999999880965,
+      "async_fs_requests": 10,
+      "max_fs_callback_gap_ms": 0.21489999999903375,
+      "top_sync_reads": [
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\current-control.json",
+          "calls": 3,
+          "bytes": 2337,
+          "ms": 0.2705999999998312
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\live-connection-v01\\run-20261206-01\\current-user-request.txt",
+          "calls": 3,
+          "bytes": 1212,
+          "ms": 0.18069999999897846
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "arm": "current_monitor",
+      "status": "observed",
+      "error": null,
+      "timeout_fired": false,
+      "read_elapsed_ms": 10581.825,
+      "fixture_bytes": 4194304,
+      "fixture_sha256": "4656153f1921ea9f09001428d189084d3db94509dd71990a8a971cfa02998087",
+      "fixture_matches": true,
+      "elapsed_ms": 11564.9097,
+      "cpu_ms": 11516,
+      "sync_read_calls": 47124,
+      "sync_bytes": 571000356,
+      "sync_read_ms": 2065.133799999885,
+      "async_fs_requests": 10,
+      "max_fs_callback_gap_ms": 975.2813999999998,
+      "top_sync_reads": [
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\reference\\judgment-v03\\records\\d11-evidence-v02.json",
+          "calls": 1728,
+          "bytes": 251847360,
+          "ms": 100.93359999993481
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\meaning-output.schema.json",
+          "calls": 1872,
+          "bytes": 51545520,
+          "ms": 84.6759000000493
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\records\\test-runs\\live18-full-final-02-1796536592734-5550a390.json",
+          "calls": 180,
+          "bytes": 21903480,
+          "ms": 12.206199999969613
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\prompts\\other-policy.txt",
+          "calls": 2736,
+          "bytes": 19975536,
+          "ms": 112.15690000003269
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\candidate\\v05\\audit-relocation.json",
+          "calls": 7128,
+          "bytes": 18033840,
+          "ms": 329.9881000000714
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\other-derivation.schema.json",
+          "calls": 2016,
+          "bytes": 12309696,
+          "ms": 80.1379999999117
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\schemas\\other-expected.schema.json",
+          "calls": 2016,
+          "bytes": 10854144,
+          "ms": 80.58699999997043
+        },
+        {
+          "file": "<WORKSPACE>\\ai-review-implementations\\2026-12-06-n05-m07-live-connection-v01\\plan-v05\\subjects-index.json",
+          "calls": 1404,
+          "bytes": 8735688,
+          "ms": 59.89189999990049
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "arm": "no_monitor",
+      "status": "observed",
+      "error": null,
+      "timeout_fired": false,
+      "read_elapsed_ms": 4.253099999998085,
+      "fixture_bytes": 4194304,
+      "fixture_sha256": "4656153f1921ea9f09001428d189084d3db94509dd71990a8a971cfa02998087",
+      "fixture_matches": true,
+      "elapsed_ms": 60.38890000000174,
+      "cpu_ms": 0,
+      "sync_read_calls": 0,
+      "sync_bytes": 0,
+      "sync_read_ms": 0,
+      "async_fs_requests": 10,
+      "max_fs_callback_gap_ms": 1.8765999999995984,
+      "top_sync_reads": []
+    }
+  ],
+  "limits": [
+    "Read-only synthetic 4 MiB subpath, not the complete 377861936-byte runtime preparation",
+    "Control-only arm is a contrast that omits integrity checks, not an acceptable replacement implementation",
+    "Diagnostic measures local mechanism; historical exact causal seconds remain uninstrumented"
+  ]
+}

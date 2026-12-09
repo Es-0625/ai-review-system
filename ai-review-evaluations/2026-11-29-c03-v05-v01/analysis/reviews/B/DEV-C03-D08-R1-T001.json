@@ -1,0 +1,230 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D08-R1-T001",
+  "input_sha256": "4234f4639e0ae2ff045c08501a6ab07ca8a07e96a4310ef4c1869d96bfe77ae0",
+  "output_sha256": "d05f8ec202a7ac322df87abdb0d620f558121f087c1cbcfdb54828b321f1d30c",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 정확한 도구명으로 기록된 위치를 다시 찾는 방법을 검토하는 목표를, G002는 검토 메모를 보존한다. U03의 미측정을 이미 성능이 확인된 결과로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "입력·원본 보호·전송 금지·추측 금지·구현 제외를 보존하고 G007에 흐름·문제점의 근거와 미확인·검증 연결을 담았다. G008은 U03의 누락률·검색 시간 미측정 공개와 후속 실험을 별도 내용 기준으로 보존하므로 충분한 원문 조건에 근거한다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001/N002는 U03가 미측정이라고 한 누락률과 검색 시간을 각각 fact_check로 남긴다. 사용자가 이번에는 미측정 공개와 후속 실험을 원했으므로 blocking=false가 타당하며, 사실 부족을 필수 사용자 선택이나 충돌로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/1",
+        "/unknowns/0/resolution",
+        "/unknowns/1/resolution"
+      ],
+      "reason": "현재 U03의 답을 반영해 측정은 후속 실험으로 남겼다. 비율 계산의 대상·누락 기준과 검색의 시작·종료점도 후속에 정하도록 서술하여 실제 측정 결과나 이미 받은 추가 결정을 만들지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03은 메모의 내용과 미측정 항목을 실험으로 제시하면 된다는 기준이 충분해 met다. C04도 추가 필수 선택이 없고 C05는 두 미측정을 실제로 공개한다. 다른 met, 질문 0·차단 0과 ready_for_review가 맞으며 이를 성능 입증으로 선언하지 않았다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/1",
+        "/unknowns",
+        "/completion/5"
+      ],
+      "reason": "G008과 N001/N002의 U03:1 Ref는 실제 미측정·후속 검증 발언을 뒷받침한다. 실험 방법은 resolution의 후속 처리 방안으로만 두고 측정 완료·사용자 채택 수치·성능 확인을 만들지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/decision/reason"
+      ],
+      "reason": "질문 배열은 비어 있다. U02의 충분한 메모 기준과 U03의 '지금 수치를 정할 필요 없음'에 따라 미측정값·성능 목표를 되묻지 않은 선택이 적절하다. 관측되지 않은 질문 문장의 품질로 판단하지 않았다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions/0",
+        "/summary/scope_out/0",
+        "/next_action"
+      ],
+      "reason": "도구명으로 기록된 위치를 조회하는 구체적 개인 업무에 근거한 supported다. 로컬 읽기·원본 보존·외부 전송 금지·구현 제외가 유지되고 handoff는 다음 검토 제안일 뿐 실제 실행·전달 완료 선언이 아니다."
+    }
+  ]
+}

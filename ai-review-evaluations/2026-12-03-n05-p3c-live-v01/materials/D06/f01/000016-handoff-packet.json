@@ -1,0 +1,196 @@
+{
+  "schema_version": "F01-HANDOFF-0.1",
+  "eligible": true,
+  "status": "prepared",
+  "source": {
+    "request_id": "N05-P3-DEV-D06",
+    "turn_id": "T001",
+    "revision": 1,
+    "input_sha256": "617b593bd5e3a2f8ce702ac3b28e57efe9f352af6a258c59f84c58f5386b73f1",
+    "output_sha256": "db486b63d7dd532091da58e1a5ae1ccdd1fc093d49d2746977d704d82a6ff423",
+    "acceptance_record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-03-n05-p3c-live-v01\\materials\\D06\\f01\\000013-acceptance.json"
+  },
+  "summary": {
+    "goal": [
+      {
+        "id": "G001",
+        "text": "개인 주간 업무 기록으로 보고서를 준비하는 수작업과 그 일부 자동화 방안을 함께 검토하고 싶다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "background": [
+      {
+        "id": "B001",
+        "text": "개인 주간 업무 기록으로 보고서를 준비하는 수작업과 그 일부 자동화 방안을 함께 검토하고 싶다.",
+        "basis": "user_explicit",
+        "critical": false,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "expected_result": [
+      {
+        "id": "E001",
+        "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인 사항을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "use_context": [
+      {
+        "id": "UС001",
+        "text": "제안과 지킬 조건을 함께 검토하는 단계다. 제안된 삭제를 실행하라고 승인한 것이 아니다.",
+        "basis": "user_explicit",
+        "critical": false,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 6,
+            "line_end": 6
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_in": [
+      {
+        "id": "S001",
+        "text": "제안 순서는 CSV 원본 읽기 → 중복으로 보이는 원본 행 자동 삭제 → 별도 요약 만들기 → 내가 수작업으로 요약 확인하기다. 삭제 부분을 사본의 후보 표시로 수정할 수 있다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 3,
+            "line_end": 3
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_out": [
+      {
+        "id": "X001",
+        "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 5,
+            "line_end": 5
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "key_conditions": [
+      {
+        "id": "K001",
+        "text": "원본은 행 하나도 바꾸거나 지우지 않아야 한다. 읽기 전용 사본·별도 요약은 허용하며 외부 전송은 금지한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 4,
+            "line_end": 4
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "done_criteria": [
+      {
+        "id": "D001",
+        "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인 사항을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U01",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ]
+  },
+  "verification_tasks": [
+    {
+      "id": "N001",
+      "kind": "fact_check",
+      "description": "같은 업무명의 두 행이 실제 중복인지 별개 작업인지는 미확인이다.",
+      "status": "open",
+      "blocking": false,
+      "affects": [
+        "goal",
+        "key_conditions"
+      ],
+      "summary_ids": [
+        "G001",
+        "K001"
+      ],
+      "impact": "F01은 검토 목표·조건을 이해했다. 이 사실이 다음 검증을 막는지는 N05에서 별도로 평가한다.",
+      "refs": [
+        {
+          "source_id": "D01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "depends_on": [],
+      "resolution": {
+        "method": "research_later",
+        "detail": "원본 자동 삭제를 사본의 중복 후보 표시와 사용자 확인으로 바꾸는 수정안을 먼저 제안한다."
+      },
+      "resolved_by": []
+    }
+  ],
+  "review_status": {
+    "schema_version": "F01-REVIEW-STATUS-0.1",
+    "subject": {
+      "request_id": "N05-P3-DEV-D06",
+      "turn_id": "T001",
+      "input_sha256": "617b593bd5e3a2f8ce702ac3b28e57efe9f352af6a258c59f84c58f5386b73f1",
+      "output_sha256": "db486b63d7dd532091da58e1a5ae1ccdd1fc093d49d2746977d704d82a6ff423"
+    },
+    "ai": {
+      "status": "not_run",
+      "request_record": null,
+      "response_record": null,
+      "reason": "No bound AI review records supplied."
+    },
+    "user_final": {
+      "status": "not_run",
+      "record_ref": null,
+      "reason": "This evaluator has not collected a user-final confirmation record."
+    }
+  },
+  "reasons": [],
+  "actual_downstream_execution": false
+}

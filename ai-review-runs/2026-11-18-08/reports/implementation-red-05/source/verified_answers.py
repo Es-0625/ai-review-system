@@ -1,0 +1,166 @@
+"""Typed extractive answers. Each requested value must occur in a matching passage."""
+import re
+from .verified_text import DATE, dates, words, hit, similarity, citation
+from .verified_events import mentions, identity, target_strength
+
+PRICE = re.compile(r'\d[\d,]*\s*원')
+TIME = re.compile(r'(?:(?:오전|오후|새벽|저녁)\s*)?\d{1,2}\s*시(?:\s*\d{1,2}\s*분)?')
+COLOR = re.compile(r'(?:[가-힣]{1,6}색|연보라|연노랑|연분홍|초록|보라|분홍|검정|파란|파랑|노란|노랑|붉은|빨간|하얀)')
+LOCATION = re.compile(r'위|아래|뒤|앞|안쪽|바깥|안에|바깥|옆|밑|사이|쪽|문으로|근처|좌측|우측|동편|서편|창고|창구|안내대|운영실|물품계|사무실|화분실|전시실|문[이라으]|[가-힣]+문(?:이|에|이라고)')
+REASON = re.compile(r'때문|이유|까닭|조건|도록\s*한\s*뒤|물품이라|탓|고장|수\s*없|전에는|않아|없어|떨어져|느슨|[가-힣]+라\s*(?:비용|빠|제외)')
+ROLES = {
+    'journal':(r'일지|일보|작업\s*일지',r'일지|일보'),
+    'confirm':(r'확인서|확인\s*서류',r'확인서|확인\s*원부|확인\s*원본'),
+    'decision':(r'결정\s*기록|결재지|의결록',r'결재|불허|승인|허가|반려|의결'),
+    'statement':(r'내역',r'내역'),
+    'meeting':(r'회의록',r'회의록|회의.{0,12}기록'),
+}
+
+def slot(q):
+    if re.search(r'전화번호|연락처',q):return 'phone'
+    if re.search(r'밀리미터|센티미터|몇\s*(?:cm|mm)|폭이\s*얼마',q):return 'measure'
+    if re.search(r'몇\s*번|번호가\s*(?:무엇|뭐)',q):return 'number'
+    if re.search(r'어느\s*(?:가게|상점|회사)|업체\s*(?:이름|명칭)|업체는\s*어디',q):return 'vendor'
+    if re.search(r'당번의\s*이름|(?:담당자|작업자|담당|반장)의?\s*(?:이름|성명)|누가|누구',q):return 'person'
+    if re.search(r'단가|낱개\s*가격|한\s*개.{0,12}(?:값|가격|얼마)',q):return 'unit_price'
+    if re.search(r'금액|가격|얼마|인쇄비|구매가|구입비|구매\s*비용',q):return 'price'
+    if re.search(r'몇\s*시|시각이\s*몇|시각은\s*언제',q):return 'clock'
+    if re.search(r'오전인가요|오전인지|오후인가요',q):return 'daytime'
+    if re.search(r'며칠|언제|날짜|당일.{0,12}다음\s*날|다음\s*날.{0,12}당일',q):return 'date'
+    if re.search(r'왜|이유|까닭',q):return 'reason'
+    if re.search(r'무슨\s*색|어떤\s*색|색깔',q):return 'color'
+    if re.search(r'어떤\s*모양|무슨\s*모양|무늬가',q):return 'shape'
+    if re.search(r'어느\s*(?:종이|서류|용지|양식)|무엇에\s*(?:찍|서명)',q):return 'signed_object'
+    if re.search(r'어디|어느\s*(?:쪽|곳|[가-힣]+실|[가-힣]+대)|어떤\s*문\s*이름|어느\s*문',q):return 'location'
+    if re.search(r'어떻게|무엇|뭔가|뭐였|무슨',q):return 'description'
+    if not re.search(r'[?？]|주세요|합니다|찾습니다|보여줘|알려줘|찾아줘|해줘',q):
+        return 'browse'
+    return 'unparsed'
+
+
+def value_patterns(kind):
+    return {'phone':r'(?<!\d)(?:0\d{1,2})[- )]+\d{3,4}-\d{4}(?!\d)',
+            'measure':r'\d+(?:\.\d+)?\s*(?:mm|cm|밀리미터|센티미터)',
+            'number':r'(?:번호[는가로를 ]*|제\s*)\d+\s*(?:번|[이였])|\d+\s*번(?:이|였|으로)',
+            'vendor':r'[가-힣a-z]{2,}(?:상회|상점|인쇄소|주식회사|상사|공업사|문구점)(?:에서|이|은|에)',
+            'person':r'(?:담당자?|당번|작업자|반장)\s+[가-힣]{2,6}(?:은|는|이|가)\s',
+            'price':PRICE.pattern,'unit_price':PRICE.pattern,'clock':TIME.pattern,
+            'daytime':r'오전|오후|새벽|저녁','date':DATE.pattern,'reason':REASON.pattern,
+            'color':COLOR.pattern,'shape':r'[가-힣]+\s*(?:모양|무늬|형태)',
+            'signed_object':r'(?:종이|서류|용지|양식|확인란|작업표|원부)[에의].{0,22}(?:찍|서명|날인)',
+            'location':LOCATION.pattern,'description':r'쓰|사용|다시|하도|하도록|정했다|했다|하기로'}.get(kind,r'(?!)')
+
+
+def best_answers(q, body, parts):
+    kind = slot(q)
+    if not parts:
+        return kind, [], 0.
+    qwords = words(q)
+    ops = mentions(q)
+    named = next(((op,identity(q,a)) for op,a,b in ops if identity(q,a)),None)
+    body_norm = ' '.join(p.text for p in parts)
+    if named and not any(target_strength(named[1],p.text)>0 for p in parts):
+        return kind, [],0.
+    required_clock=TIME.search(q)
+    if required_clock:
+        clock_passages=[p for p in parts if required_clock.group() in p.text]
+        if not clock_passages:
+            return kind,[],0.
+    # A compact query can also identify an alias recorded verbatim in the body.
+    if kind=='browse':
+        relevant = [p for p in parts if named and target_strength(named[1],p.text)==2 and named[0] in p.text
+                    and not re.search(r'다루지\s*않|별도.{0,8}참고',p.text)]
+        roles = [source for wanted,source in ROLES.values() if re.search(wanted,q)]
+        if roles and not all(re.search(pat,body_norm) for pat in roles):
+            return kind,[],0.
+        ds = dates(q)
+        relevant.sort(key=lambda p: (sum(bool(re.search(pat,p.text)) for pat in roles),similarity(qwords,p.text)),reverse=True)
+        for p in relevant:
+            if ds and not (all(d in dates(p.text) for d in ds) or (p==relevant[0] and all(d in dates(parts[0].text) for d in ds))):
+                continue
+            ev=[citation(body,p,answer_type='browse')]
+            for pat in roles:
+                if re.search(pat,p.text):
+                    continue
+                role_passage=next((x for x in parts if re.search(pat,x.text) and (
+                    not mentions(x.text) or named[0] in x.text or
+                    re.search(r'초안|원부|일지|일보',x.text))),None)
+                if not role_passage:
+                    ev=[];break
+                if role_passage!=p:
+                    ev.append(citation(body,role_passage,answer_type='document_role'))
+            if ev:
+                return kind,ev,similarity(qwords,p.text)
+        if not named and all(hit(w,body_norm) for w in qwords) and qwords:
+            p=max(parts,key=lambda a:similarity(qwords,a.text))
+            return kind,[citation(body,p,answer_type='browse')],similarity(qwords,p.text)
+        return kind,[],0.
+    if kind=='unparsed':
+        return kind,[],0.
+    pattern = re.compile(value_patterns(kind))
+    # Remove the business label from passage relevance, otherwise every page
+    # about one business would look like a response to every detail question.
+    specific = [w for w in qwords if not named or (w not in named[1] and w!=named[0])]
+    evidence=[]
+    for i,p in enumerate(parts):
+        m=pattern.search(p.text)
+        if not m:
+            continue
+        if kind=='unit_price' and not re.search(r'낱개|개당|한\s*개|단가|하나당',p.text):
+            continue
+        if kind in ('price','unit_price'):
+            # A money amount must describe the requested item. Match the
+            # nearest named nouns before the requested price/quantity.
+            commodity=re.split(r'단가|가격|금액|얼마|인쇄비|구매\s*비용|구입\s*비용',q)[0]
+            if named:
+                prior=next((b for op,a,b in ops if op==named[0]),0)
+                commodity=commodity[prior:]
+            nouns=[w for w in words(commodity) if len(w)>1 and not re.search(r'^구입|구매|용품|쓰는|드는|납품|금액|얼마|대여료|낱개|구매|용도|드는|쓴|전체|전량|하나|서른|전부|모두|한개|각각|있는|필요|하루|가격|어느|대상|시작',w)]
+            if nouns and not any(hit(w,p.text) for w in nouns[-4:]):
+                continue
+            if re.search(r'바퀴|부품|뚜껑|손잡이',commodity):
+                last=re.findall(r'바퀴|부품|뚜껑|손잡이',commodity)[-1]
+                if last not in p.text:
+                    continue
+        if kind=='person' and not re.search(r'당번|누가|담당|작업자|반장',p.text):
+            continue
+        if kind=='clock' and not re.search(r'끝|완료|마쳤|시각|서명',p.text):
+            continue
+        detail=similarity(specific,p.text)
+        exact=sum(hit(w,p.text) for w in set(specific) if len(w)>1)
+        if exact<1 or (detail<.12 and exact<2):
+            continue
+        evidence.append((detail+.03*min(5,exact), i))
+    if not evidence:
+        return kind,[],0.
+    evidence.sort(reverse=True)
+    best,i=evidence[0]
+    if kind=='date':
+        # A two-date question needs both contextualized dates, whether in
+        # one sentence or in a dated heading and a body statement.
+        pair=bool(re.search(r'각각|사이|며칠\s*(?:전|뒤)|날보다|비교해|언제\s*작성됐고|당일.{0,24}다음\s*날|날짜와',q))
+        selected=[i]
+        # When the request identifies a signed entry by clock time, the
+        # clock-bearing entry and the performed-work date are both necessary.
+        if required_clock and re.search(r'서명|날인',q):
+            signed=[j for j,p in enumerate(parts) if required_clock.group() in p.text and re.search(r'서명|날인',p.text)]
+            performed=[j for _,j in evidence if named and named[0] in parts[j].text and
+                       target_strength(named[1],parts[j].text)>0 and re.search(r'끝냈|마쳤|거뒀|완료',parts[j].text)]
+            if not signed or not performed:
+                return kind,[],best
+            selected=[signed[0],performed[0]]
+            if not dates(parts[signed[0]].text):
+                if not dates(parts[0].text) or not re.search(r'서명한\s*날.{0,28}(?:달라|다르)|그날|이날',body_norm):
+                    return kind,[],best
+                selected.append(0)
+            return kind,[citation(body,parts[j],answer_type=kind) for j in sorted(set(selected))],best
+        if pair and len(set(dates(parts[i].text)))<2:
+            alternatives=[j for weight,j in evidence[1:] if set(dates(parts[j].text))-set(dates(parts[i].text))]
+            if alternatives: selected.append(alternatives[0])
+            elif re.search(r'전날|다음\s*날|이튿날',body_norm):
+                selected.append(next(j for j,p in enumerate(parts) if re.search(r'전날|다음\s*날|이튿날',p.text)))
+            else:
+                return kind,[],best
+        return kind,[citation(body,parts[j],answer_type=kind) for j in sorted(set(selected))],best
+    return kind,[citation(body,parts[i],answer_type=kind)],best
+

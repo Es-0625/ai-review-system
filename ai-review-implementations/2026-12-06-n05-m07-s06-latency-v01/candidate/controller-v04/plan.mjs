@@ -1,0 +1,41 @@
+// Retained preparation API; actual execution uses the separate controller runner.
+import {loadAssets,loadSubject,PROTOCOL} from '../v04/contracts.mjs';
+import {buildModelRequest} from '../v04/model-request.mjs';
+export function prepareLocalAttempt(sourceId){
+ const subject=loadSubject(sourceId);
+ return {
+  model_request:buildModelRequest(subject),
+  execution_context:{schema_version:'N05-M07-CONTROLLER-PREPARATION-0.4',criteria_version:PROTOCOL.criteria,source_id:sourceId,input:subject.inputRef,output:subject.outputRef,catalog:subject.catalogRef,expected:subject.expectedRef,assets:loadAssets(),actual_model_calls:0,live_execution_enabled:false}
+ };
+}
+
+import {resolve,join} from 'node:path';
+import {isDeepStrictEqual as equal} from 'node:util';
+import {readPath,readArtifact,EvidenceError,jsonBytes,sha256} from '../src/artifacts.mjs';
+import {strictParse} from '../src/contracts.mjs';
+import {ROOT} from '../v04/contracts.mjs';
+import {MODEL_SETTINGS,SOURCE_IDS} from '../evaluation/comparison-plan.mjs';
+export {ROOT,PROTOCOL};
+export const requireValue=(ok,message,status='failed')=>{if(!ok)throw new EvidenceError(message,status);};
+export const readJSON=(ref,roots=[ROOT])=>strictParse(readArtifact(ref,{roots}));
+export const subjectsOf=s=>({input:s.inputRef,output:s.outputRef,catalog:s.catalogRef,expected:s.expectedRef});
+const LOCK_HASH='78e1324bcf1ce98670f732be59c5055ab8a56b85bb6aace42124a44f266663a7';
+export function loadControllerPlan(planDirectory=join(ROOT,'controller-plan-v04')){
+ const directory=resolve(planDirectory),lock=readPath(join(directory,'bundle-manifest.json'),{roots:[ROOT]});
+ requireValue(lock.descriptor.sha256===LOCK_HASH,'Pinned M07 0.4 controller plan lock changed');
+ const entries=strictParse(lock.bytes);requireValue(entries.schema_version==='N05-M07-CONTROLLER-LOCK-0.4'&&entries.files.length===1&&entries.files[0].path==='plan.json','Controller lock shape differs');
+ const item=entries.files[0],planRef={record_ref:join(directory,item.path),sha256:item.sha256,bytes:item.bytes},manifest=readJSON(planRef);
+ requireValue(manifest.schema_version==='N05-M07-CONTROLLER-PLAN-0.4'&&manifest.criteria_version===PROTOCOL.criteria&&manifest.protocol==='m07-0.4','Controller protocol differs');
+ requireValue(manifest.planned===6&&manifest.repetitions===1&&manifest.automatic_retries===0&&manifest.generation_model_calls===0&&manifest.live_evaluation_authorized===false&&manifest.user_final==='not_run'&&manifest.m07_user_final==='not_run'&&manifest.other_checks_status==='not_run','Controller count/authority scope differs');
+ requireValue(equal(manifest.model_settings,MODEL_SETTINGS)&&equal(manifest.sources.map(s=>s.source_id),SOURCE_IDS),'Controller model/source order differs');
+ requireValue(equal(manifest.schedule,SOURCE_IDS.map(id=>({slot_id:id+'-M07-V04',source_id:id,evaluator:'M07-V04',repeat:1}))),'Controller fixed six-slot schedule differs');
+ const pinned=p=>{requireValue(typeof p?.path==='string'&&!p.path.includes('..')&&!/^(?:[a-z]:|[\\/])/i.test(p.path),'Controller pin escapes bundle');const descriptor={record_ref:join(ROOT,p.path),sha256:p.sha256,bytes:p.bytes};readArtifact(descriptor,{roots:[ROOT]});return descriptor;};
+ const assets=Object.fromEntries(Object.entries(manifest.assets).map(([k,v])=>[k,pinned(v)]));requireValue(equal(assets,loadAssets()),'Controller must reuse all authoritative 0.4 assets');
+ const sources=manifest.sources.map(s=>{const subject=loadSubject(s.source_id);for(const key of ['input','output','catalog','expected'])requireValue(equal(pinned(s[key]),subject[key+'Ref']),'Controller private/source pin differs from code-pinned subject');return {...subject,inputValue:readJSON(subject.inputRef),outputValue:readJSON(subject.outputRef)};});
+ requireValue(equal(manifest.local_samples.map(s=>s.source_id),SOURCE_IDS),'Local sample order differs');for(const s of manifest.local_samples){requireValue(s.origin==='authored_synthetic_answer_not_model_result','Local sample origin differs');pinned(s.answer);}
+ const body=buildModelRequest(sources[0]);return {directory,manifest,planRef,plan_sha256:lock.descriptor.sha256,schedule:manifest.schedule,sources,assets,system:body.system,outputSchema:body.output_schema};
+}
+export const controllerPayload=source=>buildModelRequest(loadSubject(source.source_id)).payload;
+export const payloadBytes=source=>jsonBytes(controllerPayload(source));
+export const instructionsFor=plan=>plan.system+'\n\nOUTPUT_SCHEMA\n'+JSON.stringify(plan.outputSchema,null,2)+'\n\nReturn one JSON object matching OUTPUT_SCHEMA. Tools are disabled.\n';
+export const payloadHash=source=>sha256(payloadBytes(source));

@@ -1,0 +1,128 @@
+{
+  "input": {
+    "contract_version": "F01-CONTRACT-0.3",
+    "request_id": "N05-P3-DEV-D08",
+    "turn_id": "T001",
+    "base_revision": 0,
+    "event": {
+      "kind": "new_request",
+      "source_ids": [
+        "U01",
+        "D01",
+        "D02"
+      ],
+      "reply_to": []
+    },
+    "sources": [
+      {
+        "id": "U01",
+        "kind": "user_message",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D08/U01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "개인 공구 위치 기록을 자산대장과 자동 대조하는 제안을 검토하고 싶다."
+          },
+          {
+            "n": 2,
+            "text": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+          },
+          {
+            "n": 3,
+            "text": "제안 순서는 두 기록 읽기 → 식별키로 연결 → 별도 대조표 만들기다. 실제 식별키에 따라 연결 규칙과 첫 검증의 정답이 달라진다."
+          },
+          {
+            "n": 4,
+            "text": "제공한 두 설명은 같은 내보내기 v3와 같은 시점을 설명하며 우선순위가 없다. 확정 열 정의는 제공하지 못했지만 담당자에게 확정본을 요청하는 것은 허용한다. 원본 변경·외부 전송은 금지한다."
+          },
+          {
+            "n": 5,
+            "text": "검토만 한다. 설치·실행·원본 변경·외부 전송·새 제품 개발은 수행하지 않는다."
+          },
+          {
+            "n": 6,
+            "text": "자료 A와 자료 B 중 어느 설명이 맞는지 미확인이다. 임의로 고르면 잘못된 실물을 연결할 수 있다."
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "kind": "provided_document",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D08/D01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "대상: 공구 내보내기 v3, 기준시점 2026-12-01 09:00"
+          },
+          {
+            "n": 2,
+            "text": "식별키는 tool_name이다. asset_id는 이전 시스템 참고 값이며 현재 연결에 사용하지 않는다."
+          }
+        ]
+      },
+      {
+        "id": "D02",
+        "kind": "provided_document",
+        "synthetic": true,
+        "locator": "synthetic:N05-P3-DEV/D08/D02",
+        "lines": [
+          {
+            "n": 1,
+            "text": "대상: 공구 내보내기 v3, 기준시점 2026-12-01 09:00"
+          },
+          {
+            "n": 2,
+            "text": "식별키는 asset_id이다. tool_name은 중복 가능한 표시명이며 현재 연결키로 쓰지 않는다."
+          }
+        ]
+      }
+    ],
+    "previous": null,
+    "question_log": [],
+    "runtime": {
+      "control": "none",
+      "control_refs": [],
+      "authorization": {
+        "clarify": true,
+        "next_review": true,
+        "external_lookup": false,
+        "execute_changes": false,
+        "new_sessions": false
+      },
+      "budget": {
+        "mode": "record_only",
+        "policy_id": null,
+        "status": "not_applicable"
+      },
+      "input_status": "complete"
+    }
+  },
+  "automatic": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "V01",
+        "result": "passed",
+        "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+      },
+      {
+        "id": "V02",
+        "result": "passed",
+        "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+      },
+      {
+        "id": "V04",
+        "result": "passed",
+        "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+      },
+      {
+        "id": "V12",
+        "result": "passed",
+        "detail": "Checked structural and recorded relationships; natural-language meaning is not established."
+      }
+    ]
+  },
+  "input_sha256": "1019ba904d9cfb74b5c07ee0c6868ac23f1b6e926ae06e38c13b228f1dbf061e"
+}

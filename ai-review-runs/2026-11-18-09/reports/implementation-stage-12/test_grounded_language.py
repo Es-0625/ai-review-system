@@ -1,0 +1,174 @@
+"""Cross-domain positive/negative pairs for normal improved search."""
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'service'))
+from doc_service.search import explain
+
+
+def answer(query,body):
+    result=explain(query,{'text':body,'metadata':{'title':'업무 기록','category':'기록','tags':[]}})
+    for entry in result['evidence']:
+        assert body[entry['start']:entry['end']]==entry['quote']
+    return result
+
+
+class GroundedLanguageTests(unittest.TestCase):
+    def test_indirect_state_question_keeps_document_type_without_assuming_outcome(self):
+        cases=(
+            ('정산서에서 솔내 모형의 정산이 완료됐는지 알려줘.','inquiry',None,'payment'),
+            ('회의록에서 솔내 모형 검수 완료 여부를 알려줘.','inquiry',None,'meeting'),
+            ('솔내 모형 추가 요금이 승인됐는지 알려줘.','inquiry',None,None),
+            ('솔내 모형 추가 요금이 승인된 문서를 찾아줘.','filter','approved',None),
+        )
+        for query,mode,state,role in cases:
+            for body in ('솔내 모형 추가 요금은 승인됐다.','솔내 모형 추가 요금은 승인되지 않았다.'):
+                with self.subTest(query=query,body=body):
+                    constraints=answer(query,body)['query_constraints']
+                    self.assertEqual((mode,state,role),(constraints['question_mode'],constraints['state_requirement'],
+                                                        constraints['document_role_requirement']))
+
+    def test_unverified_proposal_does_not_keep_a_supported_full_question_status(self):
+        q='모형판 봉인 취소 건 옆에 있던 솔내 모형판 배부 안건만 보려고 해. 모형판을 먼저 나눠 주자는 제안이 허가되지 않았다고 쓴 회의 기록 있어?'
+        b='솔내 당번회의를 열었다. 솔내 모형판 봉인은 허가하지 않았다. 별도인 서류 회수도 반려했다.'
+        x=answer(q,b)
+        self.assertNotEqual('supported',x['decision'])
+        self.assertNotEqual('supported',x['state']['status'])
+    def test_native_work_nominalization_and_its_actual_past_predicate(self):
+        q='솔내에서 안내 종이 네 장을 모두 접는 일을 끝냈나요?'
+        for b,want in (
+                ('솔내 당번이 안내 종이 네 장 전부를 접었다.',True),
+                ('솔내 당번이 안내 종이 네 장을 전부 접었다면 정산을 한다.',False),
+                ('솔내 당번이 안내 종이 네 장을 옮겼다. 별도의 봉투 네 장을 접었다.',False)):
+            with self.subTest(b=b):self.assertEqual(want,answer(q,b)['decision']=='supported')
+
+    def test_partial_and_whole_scope_preserve_the_source_label(self):
+        for q,expected in (
+                ('첫째 서랍의 안내 종이 네 장을 접어 둔 실제 기록이 있어?',('part',4,'첫째 서랍')),
+                ('이야기 묶음 네 장을 복제한 실제 실적을 찾아줘.',('part',4,'이야기 묶음')),
+                ('안내 종이 네 장을 온전히 복제한 실제 기록을 찾아줘.',('whole',4,None))):
+            s=answer(q,'별도의 서류다.')['query_constraints']['requested_scope']
+            with self.subTest(q=q):self.assertEqual(expected,(s['extent'],s['quantity'],s['part_label']))
+    def test_a_price_belongs_to_its_repaired_material_and_its_assertion(self):
+        q='솔무대 음향함을 맡겼던 수리점에서 얼마 부른 거죠?'
+        for wrong in ('솔무대 음향함 옆의 보관함을 수리점에 맡겼고 견적은 3만 2천 원이었다.',
+                      '솔무대 음향함을 수리점에 맡겼고 견적은 3만 2천 원이 될 수도 있다.'):
+            with self.subTest(wrong=wrong):self.assertNotEqual('supported',answer(q,wrong)['decision'])
+
+    def test_an_approval_date_cannot_come_from_document_arrival_or_a_purchase(self):
+        q='솔내 모형판 복제 첫 승인은 몇 월 며칠이야?'
+        for wrong in ('솔내 반장은 4월 1일 구매한 안내표를 보고 솔내 모형판 복제를 승인했다.',
+                      '4월 1일 다른 상자를 받았다. 솔내 모형판 복제를 승인했다.'):
+            with self.subTest(wrong=wrong):self.assertNotEqual('supported',answer(q,wrong)['decision'])
+
+    def test_document_roles_do_not_transfer_across_separate_operations(self):
+        q='나들방 도면 복제 보고서는 민들리가 보고하고 며칠 지나 운영실에서 받았어?'
+        b='나들방에서 민들리가 5월 3일 도면 여섯 장을 전부 복제했다. 민들리는 5월 4일 복제 결과를 보고했다. 운영실은 5월 6일 냉각기 교체 보고서를 받았다.'
+        self.assertNotEqual('supported',answer(q,b)['decision'])
+
+    def test_an_unrelated_location_cannot_establish_an_owner_despite_an_alias(self):
+        q='솔무대 음향함손보기라고 부르는 작업에서 음향함 설명서는 어디 뒀대?'
+        b='솔무대에서 음향함 손보기는 스피커함 점검과 같은 일이다. 카메라 설명서는 빨간 서랍에 있다.'
+        self.assertNotEqual('supported',answer(q,b)['decision'])
+    def test_question_scope_and_form_are_independent_of_the_document(self):
+        q='4월 3일 달마루 객석등, 뒤쪽 여덟 자리까지 달았나?'
+        first='달마루 당번이 4월 3일 작업일지를 썼다. 앞쪽 네 자리의 객석등 부착을 마쳤다. 뒤쪽 여덟 자리의 객석등은 그날 하나도 달지 못했다.'
+        for b in (first,'다른 방 회의 기록이다.'):
+            x=answer(q,b);c=x['query_constraints']
+            self.assertEqual(('inquiry','done',None),tuple(c.get(k) for k in ('question_mode','state_kind','state_requirement')))
+            self.assertEqual(8,c['requested_scope']['quantity'])
+        r=answer(q,first)
+        self.assertEqual('not_done',r['evidence'][0]['state'])
+        self.assertEqual(8,r['evidence'][0]['claim_scope']['quantity'])
+
+    def test_productive_work_verb_does_not_require_a_registered_business(self):
+        q='해솔판 네 장 전부를 천공한 실제 기록을 보여줘.'
+        for b,want in (('해솔판 네 장 전부를 천공했다.',True),
+                ('해솔판 네 장 전부를 운반했다. 옆의 알림판을 천공했다.',False)):
+            with self.subTest(b=b):self.assertEqual(want,answer(q,b)['decision']=='supported')
+    def test_decision_history_browse_requires_a_real_decision_about_that_work(self):
+        q='솔내 전시실 인쇄 허가 경과'
+        for b,want in (
+                ('솔내 전시실에서 4월 1일 도안 인쇄를 승인했다.',True),
+                ('솔내 전시실에서 4월 1일 도안 인쇄를 마쳤다. 인쇄기의 전원 교체를 승인했다.',False)):
+            with self.subTest(b=b):self.assertEqual(want,answer(q,b)['decision']=='supported')
+
+    def test_progress_before_noon_requires_that_observation_period(self):
+        q='4월 3일 점심 전 솔내 모형틀 회수는 어디까지 해 놓은 거야?'
+        prefix='솔내 당번은 4월 3일 아침 창고의 서편부터 돌았다. '
+        for period,want in (('정오를 넘기기 전에',True),('오후에',False)):
+            b=prefix+period+' 왼쪽 선반의 모형틀 세 칸을 걷어 냈다.'
+            with self.subTest(b=b):self.assertEqual(want,answer(q,b)['decision']=='supported')
+    def test_a_month_limit_and_confirmation_of_performance_are_material(self):
+        q='4월에 비단방 끈 네 묶음을 전부 봉인했다고 작업자가 직접 확인한 문서를 찾아줘.'
+        for body,want in (
+                ('비단방 작업자는 4월 3일 끈 네 묶음을 전부 봉인했다.',True),
+                ('비단방 작업자는 5월 3일 끈 네 묶음을 전부 봉인했다.',False),
+                ('비단방 작업자는 4월 3일 끈 네 묶음을 전부 봉인하지 못했다.',False)):
+            with self.subTest(body=body):self.assertEqual(want,answer(q,body)['decision']=='supported')
+
+    def test_a_report_of_work_is_not_an_additional_performance_on_reporting_day(self):
+        q='비단방 작업자가 4월 5일 도면 네 장을 전부 복제했나요?'
+        b='비단방 작업자는 4월 3일 도면 네 장을 전부 복제했다. 4월 5일 도면 네 장 전부의 복제 수행 내역을 보고했다.'
+        self.assertNotEqual('supported',answer(q,b)['decision'])
+
+    def test_decision_dates_distinguish_a_grant_and_its_later_revocation(self):
+        b='솔내 현장. 4월 1일 솔내 모형틀 회수를 승인했다. 4월 5일 솔내 모형틀 회수 허가를 철회했다.'
+        for q,phrase in (('솔내 모형틀 회수 첫 승인은 몇 월 며칠이야?','4월 1일'),('솔내 모형틀 회수 허가는 며칠에 거둬들였어?','4월 5일')):
+            with self.subTest(q=q):
+                x=answer(q,b)
+                self.assertEqual('supported',x['decision'])
+                self.assertTrue(any(phrase in e['quote'] for e in x['evidence']))
+    def test_counted_action_is_not_its_other_section_or_document_signature(self):
+        q='휘람반의 편지 네 장을 전부 봉인한 실제 실적에 확인 서명이 남았나요?'
+        for b,want in (
+                ('휘람반 담당자는 5월 2일 편지 네 장 전부를 봉인했다. 5월 4일 팀장이 네 장의 봉인 완료 실적란에 서명했다.',True),
+                ('휘람반 담당자는 5월 2일 편지 네 장 전부를 봉인했다. 5월 4일 팀장이 테이프 인수증에 서명했다.',False),
+                ('휘람반 담당자는 5월 2일 편지 두 장만 봉인했다. 5월 4일 팀장이 두 장의 봉인 완료 실적란에 서명했다.',False)):
+            with self.subTest(b=b):self.assertEqual(want,answer(q,b)['decision']=='supported')
+
+    def test_elapsed_receipt_and_reporting_need_both_dates_of_the_same_record(self):
+        q='나들방 도면 복제 보고서는 민들리가 보고하고 며칠 지나 운영실에서 받았어?'
+        a='나들방에서 민들리가 5월 3일 도면 여섯 장을 전부 복제했다. '
+        for s,want in (
+                ('민들리는 5월 4일 복제 결과를 보고했다. 운영실은 5월 6일 이 보고서를 받았다.',True),
+                ('민들리는 5월 4일 복제 결과를 보고했다. 운영실은 5월 6일 새 책상을 받았다.',False),
+                ('민들리는 5월 4일 복제 결과를 보고했다. 운영실은 5월 6일 이 보고서를 받지 않았다.',False)):
+            with self.subTest(s=s):self.assertEqual(want,answer(q,a+s)['decision']=='supported')
+    def test_a_polite_request_with_a_constraint_is_a_question(self):
+        query='초소의 운반 얘기는 봤고요. 달무리 모형틀 회수는 기둥 옆에서만 다시 해도 된다는 자료가 필요해요.'
+        for body,want in (
+                ('달무리 모형틀 회수를 기둥 옆에서만 다시 허가했다.',True),
+                ('달무리 모형틀 회수는 처음에 허가됐고 이후 승인을 철회했다.',False),
+                ('달무리 모형틀을 전량 회수했다.',False)):
+            with self.subTest(body=body):
+                result=answer(query,body)
+                self.assertEqual('question',result['query_mode'])
+                self.assertEqual(want,result['decision']=='supported')
+
+    def test_changed_proposal_needs_the_asked_route_and_its_decision(self):
+        q='달무리 모형틀 회수에 뒷문만 쓰는 변경안이 통과됐나요?'
+        for body,want in (
+                ('달무리 모형틀 회수 승인을 철회했다. 뒷문만 쓰자는 변경안도 반려했다.',True),
+                ('달무리 모형틀 회수 승인을 철회했다.',False),
+                ('달무리 모형틀 회수 승인을 철회했다. 정문만 쓰자는 변경안은 승인했다.',False)):
+            with self.subTest(body=body):
+                x=answer(q,body)
+                self.assertEqual(want,x['decision']=='supported')
+                if want:self.assertIn('뒷문',x['evidence'][0]['quote'])
+
+    def test_an_explicit_alias_and_the_answer_refer_to_the_same_job(self):
+        q='솔무대 음향함손보기라고 부르는 작업에서 고정끈은 어디 뒀대?'
+        for b,expected in (
+                ('솔무대에서 음향함 손보기는 스피커함 점검과 같은 일이다. 고정끈은 기록실 파란 통에 있다.',True),
+                ('솔무대에서 음향함 손보기는 스피커함 점검과 같은 일이다. 장갑은 기록실 파란 통에 있다.',False)):
+            with self.subTest(b=b):self.assertEqual(expected,answer(q,b)['decision']=='supported')
+
+    def test_mixed_won_amounts_keep_material_transaction_and_payment_number(self):
+        q='솔무대 음향함을 맡겼던 수리점에서 얼마 부른 거죠?'
+        for b,expected in (
+                ('솔무대 음향함을 수리점에 맡겼고 견적은 3만 2천 원이었다.',True),
+                ('솔무대 음향함을 수리점에 맡겼고 운송비는 3만 2천 원이었다.',False),
+                ('솔무대 음향함을 운반했다. 수리점의 수레 견적은 3만 2천 원이었다.',False)):
+            with self.subTest(b=b):self.assertEqual(expected,answer(q,b)['decision']=='supported')

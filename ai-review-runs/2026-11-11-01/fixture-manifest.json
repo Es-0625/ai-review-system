@@ -1,0 +1,72 @@
+{
+  "prompt_revision": "0.8",
+  "output_schema_version": "0.5",
+  "new_model_calls": 2,
+  "reused_model_outputs_per_case": 7,
+  "source_run": "2026-11-10-02",
+  "source_case": "case-a",
+  "cases": {
+    "failed": {
+      "case_id": "DOC-201",
+      "context_version": 4,
+      "mutations": [
+        {
+          "path": "outputs/02-C4.json",
+          "operation": "remove",
+          "json_pointer": "/c4_assessment",
+          "original_value": {
+            "status_scope": "direct_conditions",
+            "direct_checks": [
+              {
+                "condition_id": "monthly_full_cost",
+                "status": "충족"
+              },
+              {
+                "condition_id": "initial_cost",
+                "status": "충족"
+              },
+              {
+                "condition_id": "support_time",
+                "status": "충족"
+              },
+              {
+                "condition_id": "paid_reservations",
+                "status": "충족"
+              }
+            ],
+            "direct_status": "충족",
+            "dependencies": [
+              {
+                "dependency_id": "C4-D1",
+                "criterion_id": "C3",
+                "aspect": "candidate_retrieval_quality",
+                "status": "충족",
+                "effect": "decision_only"
+              }
+            ],
+            "application_status": "supported"
+          },
+          "source_sha256": "33a4076cbadcd60177407982c810a68f4cbb94676a0d7bea670cf71b08c3a5e2",
+          "test_sha256": "4d95bd41846ddab9d5e4531f9233bea7f0e5d21e6b73a14ebe30ff06baac8d4b"
+        }
+      ],
+      "execution_record_reason_changed": true,
+      "manager_validation_status": "failed",
+      "delivered_validation": "failed",
+      "withheld_report": false,
+      "prompt_body_matches_frozen_v08_builder": true,
+      "all_seven_raw_source_objects_identical": false
+    },
+    "unavailable": {
+      "case_id": "DOC-201",
+      "context_version": 4,
+      "mutations": [],
+      "execution_record_reason_changed": true,
+      "manager_validation_status": "passed",
+      "delivered_validation": null,
+      "withheld_report": true,
+      "prompt_body_matches_frozen_v08_builder": true,
+      "all_seven_raw_source_objects_identical": true
+    }
+  }
+}

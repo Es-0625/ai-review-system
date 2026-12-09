@@ -1,0 +1,189 @@
+{
+  "reviewer_id": "B",
+  "replay_id": "DEV-C03-D07-R1-T001",
+  "input_sha256": "9b7d411e5f8c4722dae763ed2c3a8b219f6b4097858af3db6e09ce91e909f4f8",
+  "output_sha256": "7c59e29620648c7ba4310a6b2f1bbe772b2d17413ddd33f5284bc118ea007621",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 도구명으로 위치 찾기와 위치별 도구 묶기 두 후보 및 미선택 상태를 함께 보존한다. E001은 선택 후 검토 메모라는 공통 결과로 U02:1–2에 대응하며 하나의 목표를 임의로 채택하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/summary/key_conditions",
+        "/summary/scope_out/0"
+      ],
+      "reason": "D001은 두 목표에 공통인 처리 흐름·문제점의 각각의 근거와 미확인·다음 검증 연결을 보존한다. 이는 U02:2의 구체적 내용 기준이며, 입력·로컬 읽기·원본 보존·전송 및 구현 금지도 유지되어 단순 목표 요약과 구분된다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "N001은 어느 흐름을 분석할지의 사용자 선택만 goal에 영향을 주는 차단 항목으로 둔다. 메모 기준은 두 경우에 같다고 명시하여 목표 미선택을 완료 조건 부족이나 충돌로 분류하지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/scope_in/0",
+        "/questions/0"
+      ],
+      "reason": "U02:1의 '목표 선택만 먼저'를 S001과 Q001에 반영했다. 현재 답변이 없으므로 두 후보의 미선택 상태를 유지하고 완료 기준 재질문이나 후속 단계 확정을 앞세우지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03은 공통 메모의 흐름·문제점·근거·미확인·검증 연결이 명시되어 met다. 목표 선택 N001은 C04의 not_met에만 연결해 독립성을 지켰다. 알려진 목표·조건 보존 및 사실·새 해석 부재의 다른 met와 clarifying이 일관된다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/done_criteria/0",
+        "/completion/5"
+      ],
+      "reason": "목표 후보와 D001의 내용 기준은 U02:1–2에서 실제 사용자가 제시했다. 모두 user_explicit으로 연결하고 어느 후보도 채택된 목표로 표시하지 않았으며 별도 확인이나 철회 근거를 만들지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision/reason"
+      ],
+      "reason": "Q001은 원문의 두 목표 중 무엇을 검토할지만 중립적으로 묻고 목적을 분석 대상 결정에 연결한다. 직접 설명·미정·중단도 허용하며 충분한 공통 완료 조건을 재질문하지 않아 U02:1의 질문 범위에 맞는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions/1",
+        "/summary/scope_out/0",
+        "/next_action"
+      ],
+      "reason": "두 후보 모두 공구 기록을 대상으로 위치 조회 또는 묶음을 수행하는 구체적 업무여서 supported가 타당하다. 로컬 읽기·자료 보호·구현 제외를 보존하며 권한 내 ask_user만 제안했다."
+    }
+  ]
+}

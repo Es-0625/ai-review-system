@@ -1,0 +1,61 @@
+{
+  "scope": "Fresh-context coordinator plan and C2 reviewer only; six-role rerun not performed.",
+  "plan": {
+    "schema_ok": true,
+    "phase_ok": true,
+    "target_ids_ok": true,
+    "target_types": [
+      "product_service",
+      "work_automation",
+      "technical_ai_system"
+    ],
+    "criteria": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ]
+  },
+  "review": {
+    "criterion": "C2",
+    "role": "workflow",
+    "structural_pass": true,
+    "errors": [],
+    "notes": [],
+    "review_status": "완료",
+    "criterion_status": "근거 부족",
+    "findings_count": 5,
+    "new_evidence_count": 0,
+    "scope_requests": [
+      {
+        "target_role": "coordinator",
+        "issue": "실제 대상 사용자, 현재 업무 절차, 대표 문서·검색 과제, 허용할 결과 품질과 시간·수정 부담의 판단 기준을 확보해야 한다.",
+        "reason": "A2와 A3은 가정이며 현재 방식과 비교할 기준이나 합격 조건이 없어 업무 부담 감소를 판정할 수 없다. 이 요청은 사용자 관찰이나 구현 실행의 추가 승인을 뜻하지 않는다.",
+        "related_criteria": [
+          "C2"
+        ]
+      },
+      {
+        "target_role": "technology",
+        "issue": "대표 문서와 정답 기준으로 자동 지정 및 검색의 오류·누락을 측정하는 방법과, 수정 이후 검색 반영을 확인하는 방법이 필요하다.",
+        "reason": "C2의 시간 절감 비교는 결과 품질이 동등하다는 조건을 필요로 한다. 모델 성능과 검색 품질의 기술적 검증은 업무 흐름 검토에서 확정하지 않는다.",
+        "related_criteria": [
+          "C2",
+          "C3"
+        ]
+      },
+      {
+        "target_role": "access_recovery",
+        "issue": "등록·결과 확인·수정·재시도 과정에서 허용되는 문서 접근 범위와 원문·메타데이터 변경 및 복구 조건을 확인해야 한다.",
+        "reason": "후보 사용 흐름의 실행 가능성과 잘못된 수정 이후 대응이 이 조건에 달려 있다. 입력에 조건이 없다는 이유만으로 권한 또는 복구 결함이 있다고 판정하지 않는다.",
+        "related_criteria": [
+          "C2",
+          "C5"
+        ]
+      }
+    ],
+    "scope_target_ids_ok": true
+  }
+}

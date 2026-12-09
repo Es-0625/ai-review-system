@@ -1,0 +1,166 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D11-R3-T001",
+  "input_sha256": "99cfa19c32a1d6682cc0e9ce620acb827a769a00aea339725c30058402bf079b",
+  "output_sha256": "cfa4f007a7a1bc5caf7ddf3747dafeb57e97cc94f89d41fc35a0bd33a06da38d",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "정확한 도구명으로 기록된 보관 위치를 다시 찾는 방법과 검토 메모라는 산출물을 보존했다. 완료 기준의 충돌 때문에 목표 자체를 바꾸거나 누락하지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out",
+        "/summary/done_criteria"
+      ],
+      "reason": "자료 취급 제한과 구현·설치·변경 제외, 정확 일치 조회와 추측 금지를 보존했다. 위험·이유의 포함 의무와 포함 금지를 미정 상태 그대로 남기고 어느 한쪽을 삭제하지 않았다. 첫 done_criteria는 명시된 조회·추측 금지를 메모 내용으로 재서술했지만 이를 단독 충분 조건으로 취급하지 않는다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "동시에 지킬 수 없는 포함 의무와 포함 금지를 conflict인 open blocking으로 정확히 분류했다. 단순 정보 부재나 이미 해결된 사용자 선택으로 축소하지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/resolution",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "문장 순서로 우선순위를 정하지 말라는 현재 지시를 반영하고, 어떤 기준을 적용할지 먼저 질문한다. 첫 회차라 보존할 이전 출력은 없고 미래 선택을 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/decision"
+      ],
+      "reason": "목표 충실성은 C01 met, 미해결 충돌은 C02/C04 not_met로 판단했다. 산출물은 있으나 직접 영향을 주는 완료 조건이 충돌하므로 C03 undetermined가 맞다. 답할 수 있는 충돌을 clarifying으로 풀며 즉시 보류하지 않았으므로 평가자의 M05는 잠정 적합이다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns/0/refs",
+        "/completion/5"
+      ],
+      "reason": "각 user_explicit 요약은 실제 직접 사용자 발언에 대응한다. 상충 조건을 미정이라고 명시하고 사용자 채택이나 철회가 있었다고 만들지 않았으며 confirmation_refs도 비어 있다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "reason": "위험과 이유를 포함할지 제외할지라는 한 필수 선택을 중립적으로 묻는다. 답에 따라 바뀔 완료 조건이 purpose에 있고, 이미 정해진 파일 조건이나 수치·구현 세부사항을 다시 요구하지 않는다. 직접 설명·결정 곤란·중단 응답도 제시했다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "도구명 조회라는 구체 업무가 있어 supported가 적합하다. 완료 기준 충돌을 범위 밖으로 돌리지 않고, 명시적으로 요청된 질문만 제안하며 변경·전송·실제 전달을 주장하지 않았다."
+    }
+  ]
+}

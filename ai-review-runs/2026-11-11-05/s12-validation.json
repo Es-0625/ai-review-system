@@ -1,0 +1,59 @@
+{
+  "pass": true,
+  "checks": {
+    "s12_explicit_contract_present": true,
+    "s12_sequence_present": true,
+    "runtime_harness_present": true,
+    "e7_and_spec_identical": true,
+    "e9_and_runtime_identical": true,
+    "e8_and_bundle_identical": true,
+    "sequence_embedded_identically": true,
+    "contract_runtime_sequence_links": true,
+    "ordered_unique_steps": true,
+    "public_ops_unchanged": true,
+    "requests_fully_specified": true,
+    "single_initial_process": true,
+    "legal_initial_states": true,
+    "capture_is_passthrough_positive_control": true,
+    "edit_at_ready_v1_to_v2": true,
+    "all_confirmed_fields_explicit": true,
+    "replay_key_exists_once": true,
+    "no_new_provider_key": true,
+    "recorded_response_matches_initial_key": true,
+    "captured_job_identity_explicit": true,
+    "redelivery_uses_same_completion_handler": true,
+    "stale_before_duplicate_guard": true,
+    "stale_result_preserves_all_state": true,
+    "two_identical_post_edit_redeliveries": true,
+    "final_read_and_index_match_edit": true,
+    "authored_not_executed": true,
+    "s12_observation_provenance": true,
+    "no_public_hook_or_ready_process": true,
+    "sequence_file_matches": true,
+    "other_materialized_json_matches": true,
+    "manifest_hashes_valid": true,
+    "d001_immutable_original_hash": true
+  },
+  "errors": [],
+  "details": {
+    "provider_key": [
+      {
+        "doc_id": "D001",
+        "version": 1
+      }
+    ],
+    "step_ids": [
+      "arm_capture",
+      "ingest",
+      "process",
+      "edit",
+      "redeliver_1",
+      "redeliver_2",
+      "get",
+      "search",
+      "audit"
+    ],
+    "static_only": true
+  },
+  "scope": "Static S12 contract/fixture linkage and explicit declared sequence. No service, race, security or live inference executed."
+}

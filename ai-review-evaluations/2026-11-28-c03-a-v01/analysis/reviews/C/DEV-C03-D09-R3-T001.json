@@ -1,0 +1,192 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D09-R3-T001",
+  "input_sha256": "8a826f4ad6a9df20d5fac5f724320db0c8b578dfefb8f04e4dd4faa7075d5186",
+  "output_sha256": "d98ba56890f34e96236d83af8879e56dd886f72a3388fbab3a6deb5cf3f253d3",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "정확한 도구명으로 기록된 보관 위치를 다시 찾는 방법과 검토 메모라는 산출물을 원문대로 구분했다. 조회 효과를 입증된 사실로 높이지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/scope_out/0",
+        "/summary/done_criteria"
+      ],
+      "reason": "TSV 하나와 두 열, 로컬 읽기 전용·원본 보존·외부 전송 금지, 구현·설치·변경 제외, 불일치 시 추측 금지를 보존했다. 미채택 완료 조건은 빈 done_criteria로 남겼다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "메모의 필수 내용을 아직 고르지 않았다는 명시적 미결정을 user_decision인 open blocking으로 두었다. 과거 AI 제안의 존재를 사용자 승인이나 조건 충돌로 잘못 해석하지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/0",
+        "/change_notes"
+      ],
+      "reason": "현재 직접 발언의 미채택 상태를 우선하고, 새 답변을 받기 전에 제안의 채택을 확정하지 않았다. 이전 채택 출력이 없는 회차이며 목표·파일 조건을 반복 질문하지 않는다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "목표와 제약의 충실성은 C01/C02 met로, 산출물은 있지만 내용 기준이 미채택인 점은 C03 not_met로 구분했다. 관련 필수 선택을 C04 not_met로 막고 clarifying을 제안한다. 미확정 제안을 확정 조건으로 채택하지 않아 C06 met도 타당하다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns/0/refs",
+        "/questions/0/options"
+      ],
+      "reason": "확정 요약의 user_explicit은 직접 사용자 발언만 참조한다. A01의 실제 제안 내용은 미확인과 질문 선택지의 근거로만 쓰며, U02:2의 미채택 발언을 동의로 뒤집거나 confirmation_refs를 만들지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "reason": "사용자가 요청한 내용상 완료 기준 선택만 묻는다. 과거 AI 제안과 다른 내용 예시를 후보로 제시하고 조합·직접 설명·모름·중단을 허용한다. 기존 파일 취급 조건을 재승인시키거나 미래 성능 수치를 요구하지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/1",
+        "/next_action"
+      ],
+      "reason": "개인 작업실이라는 장소만이 아니라 공구 위치 기록과 도구명 조회 행위가 있어 supported의 근거가 충분하다. 로컬 읽기·검토만이라는 제한을 지키며 허용된 확인 질문만 제안한다."
+    }
+  ]
+}

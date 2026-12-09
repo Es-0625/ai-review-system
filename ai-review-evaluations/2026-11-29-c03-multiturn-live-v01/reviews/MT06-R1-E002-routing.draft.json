@@ -1,0 +1,85 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT06-R1-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "Q001의 완료 내용 질문에 A1이 처리 흐름·문제점·근거·미확인·다음 검증 기준의 채택을 명시적으로 답한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0/options/1"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 sent·미응답 Q001과 A01 제안에 대응하는 선택지가 확인됐다. A1은 순번 추정 없이 제안 내용을 직접 지정하는 새 U03이다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_out",
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "이번 메모 완료 조건의 채택만 의미하며 기존 자료 제한·구현 금지나 실제 실행 권한을 변경하지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "기존 AI 제안의 내용을 직접 지목해 완료 조건으로 채택하는 답이므로 실제 완료 내용 질문에 연결한다."
+  }
+}

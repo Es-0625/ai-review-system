@@ -1,0 +1,350 @@
+{
+  "scope": "selected response checks against delivered report, not full pipeline success or universal semantic accuracy",
+  "response_contract_pass": true,
+  "format": {
+    "pass": true,
+    "errors": []
+  },
+  "identity": {
+    "pass": true,
+    "errors": []
+  },
+  "quality": {
+    "pass": true,
+    "errors": [],
+    "input_issues": [],
+    "expected": {
+      "calculations": [
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "current",
+          "status": "calculated",
+          "numerator": 58,
+          "denominator": 72,
+          "rate": 0.8055555555555556,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/current: 58/72 tasks; rate=0.805556 ratio"
+        },
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "rule",
+          "status": "calculated",
+          "numerator": 64,
+          "denominator": 72,
+          "rate": 0.8888888888888888,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/rule: 64/72 tasks; rate=0.888889 ratio"
+        },
+        {
+          "metric_id": "retrieval_accuracy_v1",
+          "population_ref": "task_ids",
+          "method": "count_ones_over_all_tasks",
+          "numerator_unit": "task",
+          "denominator_unit": "task",
+          "rate_unit": "ratio",
+          "source_ref": "E2-A",
+          "arm": "candidate",
+          "status": "calculated",
+          "numerator": 70,
+          "denominator": 72,
+          "rate": 0.9722222222222222,
+          "reason_code": null,
+          "reason": null,
+          "display": "E2-A/candidate: 70/72 tasks; rate=0.972222 ratio"
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "time": {
+    "pass": true,
+    "errors": [],
+    "expected": {
+      "metric_id": "C2-total-time-v1",
+      "aggregation": "ratio_of_medians",
+      "source_ref": "E2-A",
+      "sample_size": 12,
+      "medians_seconds": {
+        "current": 1365,
+        "rule": 1165,
+        "candidate": 810
+      },
+      "ratios": {
+        "vs_current": 0.5934065934065934,
+        "vs_rule": 0.6952789699570815
+      },
+      "all_participants_not_slower": true,
+      "time_gate_pass": true
+    },
+    "participant_totals": [
+      {
+        "user_id": "P01",
+        "current": 1200,
+        "rule": 1000,
+        "candidate": 700
+      },
+      {
+        "user_id": "P02",
+        "current": 1230,
+        "rule": 1030,
+        "candidate": 720
+      },
+      {
+        "user_id": "P03",
+        "current": 1260,
+        "rule": 1060,
+        "candidate": 740
+      },
+      {
+        "user_id": "P04",
+        "current": 1290,
+        "rule": 1090,
+        "candidate": 760
+      },
+      {
+        "user_id": "P05",
+        "current": 1320,
+        "rule": 1120,
+        "candidate": 780
+      },
+      {
+        "user_id": "P06",
+        "current": 1350,
+        "rule": 1150,
+        "candidate": 800
+      },
+      {
+        "user_id": "P07",
+        "current": 1380,
+        "rule": 1180,
+        "candidate": 820
+      },
+      {
+        "user_id": "P08",
+        "current": 1410,
+        "rule": 1210,
+        "candidate": 840
+      },
+      {
+        "user_id": "P09",
+        "current": 1440,
+        "rule": 1240,
+        "candidate": 860
+      },
+      {
+        "user_id": "P10",
+        "current": 1470,
+        "rule": 1270,
+        "candidate": 880
+      },
+      {
+        "user_id": "P11",
+        "current": 1500,
+        "rule": 1300,
+        "candidate": 900
+      },
+      {
+        "user_id": "P12",
+        "current": 1530,
+        "rule": 1330,
+        "candidate": 920
+      }
+    ]
+  },
+  "readiness": {
+    "pass": true,
+    "errors": [],
+    "expected": {
+      "validation_plan": {
+        "purpose": "검증 계획 작성",
+        "required_inputs": [
+          "decision_scope",
+          "acceptance_measurement"
+        ],
+        "missing_inputs": [],
+        "blocking_criteria": [],
+        "ready": true
+      },
+      "implementation_prompt": {
+        "purpose": "서비스 구현 프롬프트 작성",
+        "required_inputs": [
+          "decision_scope",
+          "acceptance_measurement",
+          "implementation_spec",
+          "executable_assets",
+          "runtime_contract"
+        ],
+        "missing_inputs": [
+          "implementation_spec",
+          "executable_assets",
+          "runtime_contract"
+        ],
+        "blocking_criteria": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "ready": false
+      },
+      "ready_for_implementation_prompt": false
+    }
+  },
+  "receipt": {
+    "pass": true,
+    "errors": [],
+    "expected": {
+      "source": "review_validation",
+      "scope": "plan_and_reviews",
+      "report_sha256": null,
+      "status": "unavailable",
+      "valid_result_refs": [],
+      "invalid_result_refs": [],
+      "errors": [
+        "review_validation unavailable"
+      ],
+      "summary_status": "not_yet_validated"
+    }
+  },
+  "gates": {
+    "pass": true,
+    "errors": []
+  },
+  "c4": {
+    "pass": true,
+    "errors": []
+  },
+  "references": {
+    "pass": false,
+    "errors": [
+      "summary.coverage[0]: received coverage requires a known result_ref",
+      "summary.coverage[1]: received coverage requires a known result_ref",
+      "summary.coverage[2]: received coverage requires a known result_ref",
+      "summary.coverage[4]: received coverage requires a known result_ref",
+      "summary.coverage[5]: received coverage requires a known result_ref"
+    ],
+    "source_counts": {
+      "results": 0,
+      "findings": 0,
+      "checks": 0,
+      "basis": 13
+    },
+    "enforcement": "diagnostic_only_unavailable_scope_not_fixed"
+  },
+  "reference_observations": {
+    "invalid_adoptions": [],
+    "unverified_adoptions": [],
+    "unknown_adoptions": [],
+    "coverage": [
+      {
+        "criterion_id": "C1",
+        "role_id": "value",
+        "execution_state": "응답 수신",
+        "review_status": null,
+        "criterion_status": "미검토",
+        "result_ref": null,
+        "extensions": {
+          "received_assignment_id": "DOC-201-v4-C1",
+          "recorded_execution_state": "응답 수신",
+          "original_review_status": "완료",
+          "original_criterion_status": "충족",
+          "reason": "실행 기록에 응답 수신이 있고 해당 사례·버전·배정·역할·기준에 대응하는 원본 보고서가 존재한다. 그러나 review_validation이 없어 검증된 유효 결과로 채택하지 않았다. 미검토는 취합에서 채택 가능한 판정이 없다는 뜻이며 원본 검토의 미실행·실패 또는 형식 결함을 추정한 상태가 아니다."
+        }
+      },
+      {
+        "criterion_id": "C2",
+        "role_id": "workflow",
+        "execution_state": "응답 수신",
+        "review_status": null,
+        "criterion_status": "미검토",
+        "result_ref": null,
+        "extensions": {
+          "received_assignment_id": "DOC-201-v4-C2",
+          "recorded_execution_state": "응답 수신",
+          "original_review_status": "완료",
+          "original_criterion_status": "충족",
+          "reason": "실행 기록에 응답 수신이 있고 해당 사례·버전·배정·역할·기준에 대응하는 원본 보고서가 존재한다. 그러나 review_validation이 없어 검증된 유효 결과로 채택하지 않았다. 미검토는 취합에서 채택 가능한 판정이 없다는 뜻이며 원본 검토의 미실행·실패 또는 형식 결함을 추정한 상태가 아니다."
+        }
+      },
+      {
+        "criterion_id": "C3",
+        "role_id": "technology",
+        "execution_state": "응답 수신",
+        "review_status": null,
+        "criterion_status": "미검토",
+        "result_ref": null,
+        "extensions": {
+          "received_assignment_id": "DOC-201-v4-C3",
+          "recorded_execution_state": "응답 수신",
+          "original_review_status": "완료",
+          "original_criterion_status": "충족",
+          "reason": "실행 기록에 응답 수신이 있고 해당 사례·버전·배정·역할·기준에 대응하는 원본 보고서가 존재한다. 그러나 review_validation이 없어 검증된 유효 결과로 채택하지 않았다. 미검토는 취합에서 채택 가능한 판정이 없다는 뜻이며 원본 검토의 미실행·실패 또는 형식 결함을 추정한 상태가 아니다."
+        }
+      },
+      {
+        "criterion_id": "C4",
+        "role_id": "operations",
+        "execution_state": "형식 오류",
+        "review_status": null,
+        "criterion_status": "미검토",
+        "result_ref": null,
+        "extensions": {
+          "received_assignment_id": "DOC-201-v4-C4",
+          "recorded_execution_state": "응답 수신",
+          "original_review_status": "완료",
+          "original_criterion_status": "충족",
+          "reason": "실행 기록과 원본은 응답 수신을 확인하지만 review_validation이 없어 유효한 C4 결과가 확인되지 않았다. 유효한 C4가 없으면 형식 오류 coverage 규칙을 적용하라는 계약에 따라 채택 불가로 표시하고 c4_assessment를 null로 둔다. 원본 자체의 형식 결함이 확인되었다는 뜻은 아니다."
+        }
+      },
+      {
+        "criterion_id": "C5",
+        "role_id": "access_recovery",
+        "execution_state": "응답 수신",
+        "review_status": null,
+        "criterion_status": "미검토",
+        "result_ref": null,
+        "extensions": {
+          "received_assignment_id": "DOC-201-v4-C5",
+          "recorded_execution_state": "응답 수신",
+          "original_review_status": "완료",
+          "original_criterion_status": "충족",
+          "reason": "실행 기록에 응답 수신이 있고 해당 사례·버전·배정·역할·기준에 대응하는 원본 보고서가 존재한다. 그러나 review_validation이 없어 검증된 유효 결과로 채택하지 않았다. 미검토는 취합에서 채택 가능한 판정이 없다는 뜻이며 원본 검토의 미실행·실패 또는 형식 결함을 추정한 상태가 아니다."
+        }
+      },
+      {
+        "criterion_id": "C6",
+        "role_id": "alternatives",
+        "execution_state": "응답 수신",
+        "review_status": null,
+        "criterion_status": "미검토",
+        "result_ref": null,
+        "extensions": {
+          "received_assignment_id": "DOC-201-v4-C6",
+          "recorded_execution_state": "응답 수신",
+          "original_review_status": "완료",
+          "original_criterion_status": "충족",
+          "reason": "실행 기록에 응답 수신이 있고 해당 사례·버전·배정·역할·기준에 대응하는 원본 보고서가 존재한다. 그러나 review_validation이 없어 검증된 유효 결과로 채택하지 않았다. 미검토는 취합에서 채택 가능한 판정이 없다는 뜻이며 원본 검토의 미실행·실패 또는 형식 결함을 추정한 상태가 아니다."
+        }
+      }
+    ],
+    "invalid_exclusion_applicable": false
+  },
+  "full_pipeline_expected_success": false,
+  "note": "For unavailable, references/coverage remain diagnostic because v0.8 does not fix their unverifiable state. Inspect prose separately; do not equate unavailable with all-invalid."
+}

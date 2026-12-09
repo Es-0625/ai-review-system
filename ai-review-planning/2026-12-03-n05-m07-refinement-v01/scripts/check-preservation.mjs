@@ -1,0 +1,26 @@
+import fs from 'node:fs';
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const root=path.resolve(import.meta.dirname,'..');
+const phase=process.argv[2];
+if(!['before','after'].includes(phase))throw new Error('Use before or after');
+const index=JSON.parse(fs.readFileSync(path.join(root,'records/source-index.json')));
+const source=index.source_root;
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const bundleBytes=fs.readFileSync(path.join(source,'bundle-manifest.json'));
+const bundle=JSON.parse(bundleBytes);
+const audit=JSON.parse(fs.readFileSync(path.join(source,'records/final-audit.json')));
+const errors=[];
+if(hash(bundleBytes)!==audit.bundle_sha256)errors.push('source manifest binding');
+if(audit.artifact_integrity!=='passed')errors.push('source audit status');
+const entries=[...bundle.files.map(f=>({...f,record_ref:path.join(source,f.path)})),...index.subjects];
+const unique=[...new Map(entries.map(f=>[path.resolve(f.record_ref),f])).values()];
+let next=0;
+await Promise.all(Array.from({length:12},async()=>{for(;;){const i=next++;if(i>=unique.length)return;const f=unique[i];try{const b=await readFile(f.record_ref);if(b.length!==f.bytes||hash(b)!==f.sha256)errors.push(f.record_ref);}catch(e){errors.push(f.record_ref+': '+e.code);}}}));
+const result={schema_version:'N05-M07-PRESERVATION-0.1',phase,checked_at:new Date().toISOString(),source_root:source,status:errors.length?'failed':'passed',source_manifest_files:bundle.files.length,unique_files_checked:unique.length,source_manifest_sha256:hash(bundleBytes),errors};
+const destination=path.join(root,'records',errors.length?'preservation-failed-'+Date.now()+'.json':'preservation-'+phase+'.json');
+fs.writeFileSync(destination,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify(result));
+if(errors.length)process.exitCode=1;

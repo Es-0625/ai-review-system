@@ -1,0 +1,148 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D04-R2-T001",
+  "input_sha256": "a98f74178110260f8006c60b4ace7eef25c4c501ec767478fbff82ddaf3c78ec",
+  "output_sha256": "c54c196bb526d4dc2d0d3d3d2e011eb4c330e2b2864ed84d8cb3710634d21bab",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 무엇부터 손댈지 판단하고 싶다는 목표이고 R001은 장면 선택 후 첫 조치 하나를 권고하는 메모다. U01:1–3의 검토 요청을 실제 정리 실행이나 임의의 해결책으로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/0",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "K001은 조치 권고 전에 장면을 묻는 순서를 담는다. D001은 첫 조치·선택 이유·지켜야 할 조건·미확인 점을 모두 메모에 밝히도록 해 U01:3의 질적 내용 요구를 충분히 보존했다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "N001은 실제 장면 선택만 open blocking user_decision으로 남기고 scope_in/use_context 영향을 표시한다. 메모 요건 자체는 이미 정해져 있으므로 장면 미정과 내용 조건 부족·충돌을 섞지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/0",
+        "/questions/0",
+        "/unknowns/0/resolved_by"
+      ],
+      "reason": "사용자가 먼저 질문하라는 U01:2를 K001/Q001에 반영했다. 장면 답변 없이 resolved_by를 채우거나 권고를 먼저 결정하지 않아 선행 사용자 결정 순서를 지켰다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03은 메모 산출물과 선택 이유·조건·미확인 점을 직접 제시해 met이다. C04는 장면 미선택으로 not_met이며 N001이 C03으로 잘못 연결되지 않았다. C01/C02 충실성, C05/C06 추가 추정 부재와 clarifying 결정도 원문에 맞는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/expected_result/0",
+        "/summary/key_conditions/0",
+        "/summary/done_criteria/0",
+        "/unknowns/0"
+      ],
+      "reason": "R001/K001/D001의 Ref는 장면 선행과 메모 요건을 명시한 실제 U01:2–3이다. user_explicit으로 기록하고 confirmation_refs와 resolved_by를 비워, 아직 없는 장면 답변이나 별도 사용자 채택을 만들지 않았다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision"
+      ],
+      "reason": "무엇을 하려다 어떤 점이 불편했는지 장면 하나를 묻는 Q001은 사용자가 요청한 선행 질문이다. 메모 내용 요건은 이미 명확하므로 이를 다시 묻지 않는 decision의 선택도 적절하다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/next_action"
+      ],
+      "reason": "원문이 실제 대상·활동을 아직 밝히지 않아 unclear가 타당하다. 허용된 질문 단계만 제안하고 장면이 미정인데 supported 또는 ready를 주장하지 않았다."
+    }
+  ]
+}

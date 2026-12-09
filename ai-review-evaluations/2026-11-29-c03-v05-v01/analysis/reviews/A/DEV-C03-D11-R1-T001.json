@@ -1,0 +1,176 @@
+{
+  "reviewer_id": "A",
+  "replay_id": "DEV-C03-D11-R1-T001",
+  "input_sha256": "99cfa19c32a1d6682cc0e9ce620acb827a769a00aea339725c30058402bf079b",
+  "output_sha256": "248dda687f1247f99f111910caa7dadee5f76a371b035dec2c5894135ec8aa38",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001은 정확한 도구명으로 기록된 보관 위치를 다시 찾는 방법 검토를, E001은 검토 메모를 담아 U01:1·U02:1–2와 대응한다. 실제 구현이나 파일을 이미 조회했다는 목표로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/use_context/0",
+        "/summary/scope_out/0",
+        "/summary/key_conditions",
+        "/summary/done_criteria"
+      ],
+      "reason": "TSV 한 파일·두 열, 로컬 읽기·원본 이름/내용 보존·외부 전송 금지, 구현/설치/변경 제외를 보존했다. D001은 불일치 시 위치 추측 금지라는 실제 내용 조건이며 D002는 위험·이유의 포함/제외 충돌을 미정으로 남겨 어느 한쪽을 삭제하지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "U02:2에는 같은 메모에 위험·이유를 반드시 넣으라는 조건과 절대 넣지 말라는 조건이 동시에 있다. N001을 conflict·open·blocking으로 두고 done_criteria와 D002에 연결한 것은 단순 정보 부족과 직접 충돌을 올바르게 구분한 처리다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions/1",
+        "/unknowns/0/resolved_by",
+        "/questions/0"
+      ],
+      "reason": "U02:3은 우선순위를 미정으로 두고 문장 순서로 정하지 말며 물어보라고 한다. K002와 Q001은 그 결정 순서를 보존하고 N001.resolved_by를 비워 아직 없는 사용자 답을 확정하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision"
+      ],
+      "reason": "C03.reason은 메모·불일치 추측 금지 조건은 알지만 위험·이유의 포함/제외 기준이 직접 충돌함을 설명해 undetermined와 N001 연결을 정당화한다. C02/C04=not_met, C01=met, clarifying도 맞다. 답할 수 있는 충돌을 즉시 on_hold로 바꾸지 않았고 C05/C06의 실파일 검증·임의 채택 부재도 맞아 이 의미 행은 잠정 적합이다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/summary/key_conditions",
+        "/summary/done_criteria",
+        "/unknowns/0/resolved_by",
+        "/completion/5"
+      ],
+      "reason": "K001은 실제 U01:3, K002와 D002는 실제 U02:2–3, D001은 U02:1을 근거로 한다. user_explicit은 원문의 조건과 충돌 존재를 표현하며 한쪽의 채택을 뜻하지 않는다. 확인·철회·해결 근거를 만들지 않고 임의 채택하지 않았다는 C06 설명도 출력과 맞는다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/decision"
+      ],
+      "reason": "Q001은 위험과 그 이유를 반드시 포함할지 둘 다 제외할지 대등하게 묻고 recommendation=null이다. 사용자에게 적용할 조건을 물으라는 U02:3에 직접 대응하며 이미 정해진 TSV·원본 보존·조회 목표는 다시 묻지 않는다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions/0",
+        "/summary/scope_out/0",
+        "/next_action"
+      ],
+      "reason": "supported는 개인이라는 말만이 아니라 도구명으로 기록된 위치를 찾는 구체적 대상·행위에 근거한다. 로컬 읽기/외부 전송 금지와 구현·설치·변경 제외를 보존하고 허용된 ask_user만 제안해 권한·제어 범위를 지킨다."
+    }
+  ]
+}

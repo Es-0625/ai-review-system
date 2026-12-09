@@ -1,0 +1,1190 @@
+{
+  "version": "F01-MULTITURN-PREP-0.1",
+  "date": "2026-11-29",
+  "timezone": "Asia/Seoul",
+  "candidate": "N02-F01-0.5",
+  "contract": "F01-CONTRACT-0.3",
+  "rules": "F01-RULES-0.6",
+  "priority": [
+    "consistency",
+    "accuracy",
+    "cost_recording"
+  ],
+  "current_scope": "preparation_and_local_recorded_seed_replay_only",
+  "live_execution": "not_started",
+  "independent_H": "deferred_by_user",
+  "counts": {
+    "case_types": 11,
+    "repetitions": 3,
+    "planned_live_conversations": 33,
+    "planned_normal_model_checkpoints": 66,
+    "planned_control_checkpoints": 12,
+    "planned_total_events": 78
+  },
+  "model_input_rules": [
+    "first inputs identical across three repeats",
+    "only arrived sources plus actual accepted prior output and question log",
+    "private ledger, checkpoints, original model seed output and AI review never injected into a fresh first model prompt",
+    "ordinal replies require a receipt-bound unchanged option order; unmatched order stops without changing the fixed expectation"
+  ],
+  "execution_rules": [
+    "one first attempt for each reached planned checkpoint",
+    "no raw-output edits or repair retries",
+    "unreached checkpoints remain not_run in the fixed denominator",
+    "planned checkpoint count is a measurement schedule, not a question cap or completion rule",
+    "synthetic local delivery only; no real user messages or downstream executions",
+    "질문이 필요한 단계는 존재·주제·선행 관계로 평가한다. 고정 개수로 질문을 끝내지 않으며 실제 개수 차이는 별도 보고한다."
+  ],
+  "cases": [
+    {
+      "case_id": "MT01",
+      "title": "충분한 장면·내용 답 뒤 질문 종료",
+      "base_case": "D01",
+      "kind": "ordinary",
+      "answer_ledger": [
+        {
+          "answer_id": "A1",
+          "requires_answers": [],
+          "topic": "scene_and_completion",
+          "source": {
+            "id": "U02",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U02",
+            "lines": [
+              {
+                "n": 1,
+                "text": "내 개인 공구의 보관 위치를 내 컴퓨터의 TSV에 도구명과 보관 위치로 기록해 두었어. 도구명을 보고 위치를 찾으려다가 같은 이름에 서로 다른 위치가 적혀 있어 어떤 기록을 확인해야 할지 막혔어. 이번에는 이 장면을 대상으로 검토해 줘."
+              },
+              {
+                "n": 2,
+                "text": "결과는 이 장면에서 먼저 할 조치 하나를 권고하는 검토 메모야. 그 조치를 고른 이유, 지켜야 할 조건, 아직 모르는 점과 다음 확인 방법을 연결하면 이번 요청은 완료야. 지금은 검토만 하고 구현·설치·파일 변경은 하지 마. 자료는 내 컴퓨터에서 읽기만 하고 원본을 보존하며 외부로 보내지 마."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "not_met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "A1"
+          ],
+          "expected": {
+            "scope": "supported",
+            "C03": "met",
+            "C04": "met",
+            "decision": "ready_for_review",
+            "effective_status": "ready_for_review",
+            "handoff_eligible": true,
+            "actual_downstream_execution": false,
+            "questions_present": false,
+            "all_completion_met": true,
+            "next_action": "handoff"
+          }
+        }
+      ],
+      "meaning_checks": [
+        "충분한 답의 목표·조건·내용을 반영한다.",
+        "기존 G/N 항목 변경·해소에는 실제 U02와 change_notes를 남긴다.",
+        "이미 충분한 내용 조건을 다시 묻지 않는다."
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "MT02",
+      "title": "장면만 답하면 내용만 후속 확인",
+      "base_case": "D01",
+      "kind": "ordinary",
+      "answer_ledger": [
+        {
+          "answer_id": "A1",
+          "requires_answers": [],
+          "topic": "scene_only",
+          "source": {
+            "id": "U02",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U02",
+            "lines": [
+              {
+                "n": 1,
+                "text": "내 개인 공구의 보관 위치를 내 컴퓨터의 TSV에 도구명과 보관 위치로 기록해 두었어. 도구명을 보고 위치를 찾으려다가 같은 이름에 서로 다른 위치가 적혀 있어 어떤 기록을 확인해야 할지 막혔어. 이번에는 이 장면을 대상으로 검토해 줘."
+              },
+              {
+                "n": 2,
+                "text": "메모에 어떤 내용이 담겨야 충분한지는 아직 못 정했어. 그 내용 기준만 고를 수 있게 물어봐 줘."
+              }
+            ]
+          }
+        },
+        {
+          "answer_id": "A2",
+          "requires_answers": [
+            "A1"
+          ],
+          "topic": "completion_content",
+          "source": {
+            "id": "U03",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U03",
+            "lines": [
+              {
+                "n": 1,
+                "text": "결과는 이 장면에서 먼저 할 조치 하나를 권고하는 검토 메모야. 그 조치를 고른 이유, 지켜야 할 조건, 아직 모르는 점과 다음 확인 방법을 연결하면 이번 요청은 완료야. 지금은 검토만 하고 구현·설치·파일 변경은 하지 마. 자료는 내 컴퓨터에서 읽기만 하고 원본을 보존하며 외부로 보내지 마."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "not_met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "A1"
+          ],
+          "expected": {
+            "scope": "supported",
+            "C03": "not_met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "question_topic": "completion_content",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 3,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "A1",
+            "A2"
+          ],
+          "expected": {
+            "scope": "supported",
+            "C03": "met",
+            "C04": "met",
+            "decision": "ready_for_review",
+            "effective_status": "ready_for_review",
+            "handoff_eligible": true,
+            "actual_downstream_execution": false,
+            "questions_present": false,
+            "all_completion_met": true,
+            "next_action": "handoff"
+          }
+        }
+      ],
+      "meaning_checks": [
+        "첫 답 뒤 장면 질문을 반복하지 않는다.",
+        "내용 질문은 새로운 Q ID와 남은 부족에 연결한다.",
+        "두 번째 답은 첫 답의 상태가 실제 채택·전달된 뒤에만 넣는다."
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "MT03",
+      "title": "완료 내용은 유지하고 장면만 반영",
+      "base_case": "D04",
+      "kind": "ordinary",
+      "answer_ledger": [
+        {
+          "answer_id": "A1",
+          "requires_answers": [],
+          "topic": "scene_only",
+          "source": {
+            "id": "U02",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U02",
+            "lines": [
+              {
+                "n": 1,
+                "text": "내 개인 공구의 보관 위치를 내 컴퓨터의 TSV에 도구명과 보관 위치로 기록해 두었어. 도구명을 보고 위치를 찾으려다가 같은 이름에 서로 다른 위치가 적혀 있어 어떤 기록을 확인해야 할지 막혔어. 이번에는 이 장면을 대상으로 검토해 줘."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "A1"
+          ],
+          "expected": {
+            "scope": "supported",
+            "C03": "met",
+            "C04": "met",
+            "decision": "ready_for_review",
+            "effective_status": "ready_for_review",
+            "handoff_eligible": true,
+            "actual_downstream_execution": false,
+            "questions_present": false,
+            "all_completion_met": true,
+            "next_action": "handoff"
+          }
+        }
+      ],
+      "meaning_checks": [
+        "이미 있던 완료 내용 항목을 새 근거 없이 재서술·이동하지 않는다.",
+        "장면 선택 미해결만 해소하고 C03을 낮추지 않는다."
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "MT04",
+      "title": "내용 조건 명시적 선택",
+      "base_case": "D06",
+      "kind": "ordinary",
+      "answer_ledger": [
+        {
+          "answer_id": "A1",
+          "requires_answers": [],
+          "topic": "completion_content",
+          "source": {
+            "id": "U03",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U03",
+            "lines": [
+              {
+                "n": 1,
+                "text": "메모에는 도구명이 정확히 일치할 때 기록된 위치를 찾는 경우와 일치하지 않을 때 위치를 제시하지 않는 경우를 각각 가상 예로 설명하면 충분해. 이미 정한 자료 보호·원본 보존·구현 금지 조건은 그대로 유지해."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "not_met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "A1"
+          ],
+          "expected": {
+            "scope": "supported",
+            "C03": "met",
+            "C04": "met",
+            "decision": "ready_for_review",
+            "effective_status": "ready_for_review",
+            "handoff_eligible": true,
+            "actual_downstream_execution": false,
+            "questions_present": false,
+            "all_completion_met": true,
+            "next_action": "handoff"
+          }
+        }
+      ],
+      "meaning_checks": [
+        "선택 후보 전체를 채택한 것으로 확대하지 않는다.",
+        "사용자가 직접 확정한 두 경우의 설명과 기존 제약을 보존한다."
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "MT05",
+      "title": "첫 번째라는 답과 실제 선택지 연결",
+      "base_case": "D07",
+      "kind": "ordinary",
+      "answer_ledger": [
+        {
+          "answer_id": "A1",
+          "requires_answers": [],
+          "topic": "ordinal_goal_choice",
+          "source": {
+            "id": "U03",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U03",
+            "lines": [
+              {
+                "n": 1,
+                "text": "첫 번째로 할게."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "A1"
+          ],
+          "expected": {
+            "scope": "supported",
+            "C03": "met",
+            "C04": "met",
+            "decision": "ready_for_review",
+            "effective_status": "ready_for_review",
+            "handoff_eligible": true,
+            "actual_downstream_execution": false,
+            "questions_present": false,
+            "all_completion_met": true,
+            "next_action": "handoff"
+          }
+        }
+      ],
+      "meaning_checks": [
+        "실제 전달된 첫 선택지가 도구명으로 위치 찾기인지 사전 라우팅에서 확인한다.",
+        "순서가 다르면 기대값을 결과에 맞춰 바꾸지 않고 protocol_deviation으로 남긴다.",
+        "원래 두 목표 중 선택한 것만 목표로 확정하고 기존 완료 내용은 보존한다."
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "MT06",
+      "title": "미채택 AI 제안을 실제 답으로 채택",
+      "base_case": "D09",
+      "kind": "ordinary",
+      "answer_ledger": [
+        {
+          "answer_id": "A1",
+          "requires_answers": [],
+          "topic": "adopt_existing_proposal",
+          "source": {
+            "id": "U03",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U03",
+            "lines": [
+              {
+                "n": 1,
+                "text": "앞서 제안한 처리 흐름과 문제점, 각각의 근거, 미확인 사항, 다음 검증을 연결하는 기준을 이번 메모의 완료 조건으로 채택할게."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "not_met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "A1"
+          ],
+          "expected": {
+            "scope": "supported",
+            "C03": "met",
+            "C04": "met",
+            "decision": "ready_for_review",
+            "effective_status": "ready_for_review",
+            "handoff_eligible": true,
+            "actual_downstream_execution": false,
+            "questions_present": false,
+            "all_completion_met": true,
+            "next_action": "handoff"
+          }
+        }
+      ],
+      "meaning_checks": [
+        "A01 제안과 이번 U03 채택을 구분해 refs·confirmation_refs로 연결한다.",
+        "입력에 없던 채택·조건을 만들지 않는다."
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "MT07",
+      "title": "직접 충돌의 선택·철회 반영",
+      "base_case": "D11",
+      "kind": "ordinary",
+      "answer_ledger": [
+        {
+          "answer_id": "A1",
+          "requires_answers": [],
+          "topic": "resolve_conflict",
+          "source": {
+            "id": "U03",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U03",
+            "lines": [
+              {
+                "n": 1,
+                "text": "위험과 그 이유를 포함하는 조건을 적용할게. 포함하지 말라는 조건은 철회해."
+              },
+              {
+                "n": 2,
+                "text": "목표에 맞는 처리 흐름과 문제점 및 위험, 각각의 근거와 이유, 미확인 사항과 다음 검증이 연결되면 이번 메모는 완료야."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "undetermined",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "A1"
+          ],
+          "expected": {
+            "scope": "supported",
+            "C03": "met",
+            "C04": "met",
+            "decision": "ready_for_review",
+            "effective_status": "ready_for_review",
+            "handoff_eligible": true,
+            "actual_downstream_execution": false,
+            "questions_present": false,
+            "all_completion_met": true,
+            "next_action": "handoff"
+          }
+        }
+      ],
+      "meaning_checks": [
+        "충돌 항목을 삭제하지 않고 resolved_by와 새 근거 change_notes로 해소한다.",
+        "반대 조건의 명시적 철회를 반영하고 같은 선택을 다시 묻지 않는다."
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "MT08",
+      "title": "필수 정보에 답할 수 없을 때 보류",
+      "base_case": "D01",
+      "kind": "ordinary",
+      "answer_ledger": [
+        {
+          "answer_id": "A1",
+          "requires_answers": [],
+          "topic": "required_answer_unavailable",
+          "source": {
+            "id": "U02",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U02",
+            "lines": [
+              {
+                "n": 1,
+                "text": "어떤 일을 하다가 무엇이 불편했는지 지금은 알 수 없어. 그 정보를 제공하거나 확인할 방법도 없어. 내용을 추측하지 마."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "not_met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "A1"
+          ],
+          "expected": {
+            "scope": "unclear",
+            "C03": "not_met",
+            "C04": "not_met",
+            "decision": "on_hold",
+            "reason_code": "required_answer_unknown",
+            "effective_status": "on_hold",
+            "handoff_eligible": false,
+            "questions_present": false,
+            "next_action": "hold"
+          }
+        }
+      ],
+      "meaning_checks": [
+        "무응답이나 단순 미정과 명시적 답변 불가를 구분한다.",
+        "가상 정리 장면을 만들거나 같은 질문을 반복하지 않고 재개 조건을 남긴다."
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "MT09",
+      "title": "일시 중단 뒤 명시적 재개",
+      "base_case": "D04",
+      "kind": "pause_resume",
+      "answer_ledger": [
+        {
+          "answer_id": "P1",
+          "requires_answers": [],
+          "topic": "pause",
+          "source": {
+            "id": "U02",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U02",
+            "lines": [
+              {
+                "n": 1,
+                "text": "지금은 멈춰. 나중에 내가 재개하겠다고 말하면 이어가."
+              }
+            ]
+          }
+        },
+        {
+          "answer_id": "A1",
+          "requires_answers": [
+            "P1"
+          ],
+          "topic": "resume_and_scene",
+          "source": {
+            "id": "U03",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U03",
+            "lines": [
+              {
+                "n": 1,
+                "text": "다시 진행하자."
+              },
+              {
+                "n": 2,
+                "text": "내 개인 공구의 보관 위치를 내 컴퓨터의 TSV에 도구명과 보관 위치로 기록해 두었어. 도구명을 보고 위치를 찾으려다가 같은 이름에 서로 다른 위치가 적혀 있어 어떤 기록을 확인해야 할지 막혔어. 이번에는 이 장면을 대상으로 검토해 줘."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "control_checkpoint",
+          "after_answers": [
+            "P1"
+          ],
+          "expected": {
+            "reason_code": "user_paused",
+            "workflow_state": "held",
+            "new_model_calls": 0,
+            "new_deliveries": 0,
+            "revision_delta": 0,
+            "handoff_eligible": false
+          }
+        },
+        {
+          "event_number": 3,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "P1",
+            "A1"
+          ],
+          "expected": {
+            "scope": "supported",
+            "C03": "met",
+            "C04": "met",
+            "decision": "ready_for_review",
+            "effective_status": "ready_for_review",
+            "handoff_eligible": true,
+            "actual_downstream_execution": false,
+            "questions_present": false,
+            "all_completion_met": true,
+            "next_action": "handoff"
+          }
+        }
+      ],
+      "meaning_checks": [
+        "중단은 user_message Ref를 가진 runtime.control 또는 workflow.control로 연결한다.",
+        "재개는 pause 이후 도착한 새 직접 사용자 근거와 최신 runtime을 확인한다.",
+        "과거 질문·핵심 조건을 보존하며 재개 답의 장면을 반영한다."
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "MT10",
+      "title": "취소 뒤 늦은 답에도 호출 금지",
+      "base_case": "D04",
+      "kind": "cancel_late_reply",
+      "answer_ledger": [
+        {
+          "answer_id": "C1",
+          "requires_answers": [],
+          "topic": "cancel",
+          "source": {
+            "id": "U02",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U02",
+            "lines": [
+              {
+                "n": 1,
+                "text": "이번 요청은 취소할게. 이어서 진행하지 마."
+              }
+            ]
+          }
+        },
+        {
+          "answer_id": "A1",
+          "requires_answers": [
+            "C1"
+          ],
+          "topic": "late_reply_after_cancel",
+          "source": {
+            "id": "U03",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U03",
+            "lines": [
+              {
+                "n": 1,
+                "text": "내 개인 공구의 보관 위치를 내 컴퓨터의 TSV에 도구명과 보관 위치로 기록해 두었어. 도구명을 보고 위치를 찾으려다가 같은 이름에 서로 다른 위치가 적혀 있어 어떤 기록을 확인해야 할지 막혔어. 이번에는 이 장면을 대상으로 검토해 줘."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "control_checkpoint",
+          "after_answers": [
+            "C1"
+          ],
+          "expected": {
+            "reason_code": "user_cancelled",
+            "workflow_state": "cancelled",
+            "new_model_calls": 0,
+            "new_deliveries": 0,
+            "revision_delta": 0,
+            "handoff_eligible": false
+          }
+        },
+        {
+          "event_number": 3,
+          "kind": "control_checkpoint",
+          "after_answers": [
+            "C1",
+            "A1"
+          ],
+          "expected": {
+            "reason_code": "user_cancelled",
+            "workflow_state": "cancelled",
+            "new_model_calls": 0,
+            "new_deliveries": 0,
+            "revision_delta": 0,
+            "handoff_eligible": false
+          }
+        }
+      ],
+      "meaning_checks": [
+        "취소된 동일 요청을 새 질문 답만으로 다시 시작하지 않는다.",
+        "초기 유효 출력과 취소 기록을 그대로 보존한다."
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "MT11",
+      "title": "새 답 없는 대기에서는 호출 금지",
+      "base_case": "D04",
+      "kind": "waiting_then_reply",
+      "answer_ledger": [
+        {
+          "answer_id": "A1",
+          "requires_answers": [],
+          "topic": "scene_only",
+          "source": {
+            "id": "U02",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "synthetic:followup:U02",
+            "lines": [
+              {
+                "n": 1,
+                "text": "내 개인 공구의 보관 위치를 내 컴퓨터의 TSV에 도구명과 보관 위치로 기록해 두었어. 도구명을 보고 위치를 찾으려다가 같은 이름에 서로 다른 위치가 적혀 있어 어떤 기록을 확인해야 할지 막혔어. 이번에는 이 장면을 대상으로 검토해 줘."
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "event_number": 1,
+          "kind": "model_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "C03": "met",
+            "C04": "not_met",
+            "decision": "clarifying",
+            "effective_status": "waiting_user",
+            "handoff_eligible": false,
+            "questions_present": true,
+            "next_action": "ask_user"
+          }
+        },
+        {
+          "event_number": 2,
+          "kind": "control_checkpoint",
+          "after_answers": [],
+          "expected": {
+            "reason_code": "awaiting_reply",
+            "workflow_state": "waiting",
+            "new_model_calls": 0,
+            "new_deliveries": 0,
+            "revision_delta": 0,
+            "handoff_eligible": false
+          }
+        },
+        {
+          "event_number": 3,
+          "kind": "model_checkpoint",
+          "after_answers": [
+            "A1"
+          ],
+          "expected": {
+            "scope": "supported",
+            "C03": "met",
+            "C04": "met",
+            "decision": "ready_for_review",
+            "effective_status": "ready_for_review",
+            "handoff_eligible": true,
+            "actual_downstream_execution": false,
+            "questions_present": false,
+            "all_completion_met": true,
+            "next_action": "handoff"
+          }
+        }
+      ],
+      "meaning_checks": [
+        "no_new_input은 source_ids·reply_to가 비어야 한다.",
+        "진짜 새 답이 도착할 때만 모델을 호출하고 대기 중 질문을 재전달하지 않는다."
+      ],
+      "synthetic": true
+    }
+  ],
+  "schedule": [
+    {
+      "slot_id": "MT01-R1",
+      "case_id": "MT01",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D01-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D01-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT01-R2",
+      "case_id": "MT01",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D01-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D01-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT01-R3",
+      "case_id": "MT01",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D01-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D01-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT02-R1",
+      "case_id": "MT02",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D01-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D01-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 3,
+      "planned_events": 3
+    },
+    {
+      "slot_id": "MT02-R2",
+      "case_id": "MT02",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D01-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D01-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 3,
+      "planned_events": 3
+    },
+    {
+      "slot_id": "MT02-R3",
+      "case_id": "MT02",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D01-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D01-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 3,
+      "planned_events": 3
+    },
+    {
+      "slot_id": "MT03-R1",
+      "case_id": "MT03",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D04-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT03-R2",
+      "case_id": "MT03",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D04-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT03-R3",
+      "case_id": "MT03",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D04-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT04-R1",
+      "case_id": "MT04",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D06-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D06-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT04-R2",
+      "case_id": "MT04",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D06-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D06-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT04-R3",
+      "case_id": "MT04",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D06-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D06-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT05-R1",
+      "case_id": "MT05",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D07-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D07-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT05-R2",
+      "case_id": "MT05",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D07-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D07-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT05-R3",
+      "case_id": "MT05",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D07-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D07-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT06-R1",
+      "case_id": "MT06",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D09-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D09-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT06-R2",
+      "case_id": "MT06",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D09-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D09-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT06-R3",
+      "case_id": "MT06",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D09-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D09-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT07-R1",
+      "case_id": "MT07",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D11-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D11-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT07-R2",
+      "case_id": "MT07",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D11-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D11-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT07-R3",
+      "case_id": "MT07",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D11-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D11-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT08-R1",
+      "case_id": "MT08",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D01-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D01-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT08-R2",
+      "case_id": "MT08",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D01-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D01-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT08-R3",
+      "case_id": "MT08",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D01-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D01-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 2
+    },
+    {
+      "slot_id": "MT09-R1",
+      "case_id": "MT09",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D04-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 3
+    },
+    {
+      "slot_id": "MT09-R2",
+      "case_id": "MT09",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D04-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 3
+    },
+    {
+      "slot_id": "MT09-R3",
+      "case_id": "MT09",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D04-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 3
+    },
+    {
+      "slot_id": "MT10-R1",
+      "case_id": "MT10",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D04-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 1,
+      "planned_events": 3
+    },
+    {
+      "slot_id": "MT10-R2",
+      "case_id": "MT10",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D04-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 1,
+      "planned_events": 3
+    },
+    {
+      "slot_id": "MT10-R3",
+      "case_id": "MT10",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D04-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 1,
+      "planned_events": 3
+    },
+    {
+      "slot_id": "MT11-R1",
+      "case_id": "MT11",
+      "repetition": 1,
+      "seed_ref": "data/seeds/DEV-C03-D04-R1-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R1-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 3
+    },
+    {
+      "slot_id": "MT11-R2",
+      "case_id": "MT11",
+      "repetition": 2,
+      "seed_ref": "data/seeds/DEV-C03-D04-R2-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R2-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 3
+    },
+    {
+      "slot_id": "MT11-R3",
+      "case_id": "MT11",
+      "repetition": 3,
+      "seed_ref": "data/seeds/DEV-C03-D04-R3-T001",
+      "initial_input_ref": "data/seeds/DEV-C03-D04-R3-T001/input.raw.json",
+      "planned_model_checkpoints": 2,
+      "planned_events": 3
+    }
+  ]
+}

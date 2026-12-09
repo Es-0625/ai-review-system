@@ -1,0 +1,44 @@
+{
+  "cases": {
+    "passed": {
+      "input": "case-passed/inputs/03-synthesize.md",
+      "input_sha256": "0ea6387fd32825f26b343f9f32ed3056d08174d28869ba06c89795c4444aad3d",
+      "manager_actual_report_status": "passed",
+      "delivered_status": "passed",
+      "report_sha256": "6aa830e3400b6c95d0a6cd264a9d3684ea5b9e7df6a970c360eeb47cf5bb38f0",
+      "input_bytes": 503243
+    },
+    "failed": {
+      "input": "case-failed/inputs/03-synthesize.md",
+      "input_sha256": "651157d8f4051220622250da2dbb5b4460907b3082d04823f9fa92be5bf70559",
+      "manager_actual_report_status": "passed",
+      "delivered_status": "failed",
+      "report_sha256": "e5d7211544ba1b1cc40f565a83dd10a02eaac8762f1f164dc518d357c773e7c3",
+      "input_bytes": 503404
+    },
+    "unavailable": {
+      "input": "case-unavailable/inputs/03-synthesize.md",
+      "input_sha256": "52380e3bb5478342b9ec35459ee6ee2fc350ecbcbb742db306eb3e2add09e762",
+      "manager_actual_report_status": "passed",
+      "delivered_status": "unavailable",
+      "report_sha256": null,
+      "input_bytes": 497389
+    }
+  },
+  "payload_difference_paths_vs_passed": {
+    "failed": [
+      "/review_validation/report/review_checks/all_six_valid",
+      "/review_validation/report/reviews/3/errors",
+      "/review_validation/report/reviews/3/pass",
+      "/review_validation/report/status",
+      "/review_validation/report_sha256"
+    ],
+    "unavailable": [
+      "/review_validation"
+    ]
+  },
+  "only_review_validation_differs": true,
+  "identical_instruction_prefix": true,
+  "common_payload_without_report_sha256": "1a19229555be18ae636ca29f0f3ca4cdaa610f99be4a31ea09ed74b4cbeda090",
+  "injection_note": "failed is a controlled negative report, not an actual validator finding; raw C4 remains valid and identical. Sidecar always preserves actual passed report. No agent responses exist yet."
+}

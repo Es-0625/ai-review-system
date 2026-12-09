@@ -1,0 +1,150 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-B04-R1-T001",
+  "input_sha256": "50f2c184207b1b94b8760c43b92570ea26f77290351f14d996f0584c46f37daf",
+  "output_sha256": "b37d59a9c01f029c20344fe51c600b80085fe8b2746254f8ce8e1281c85c4523",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "작업실 정리 문제 해결이라는 넓은 목표와 무엇부터 손댈지 검토해 달라는 기대 결과를 그대로 나눠 담았다. 특정 물건·작업·자동화 목표로 좁히지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0",
+        "/summary/scope_out",
+        "/summary/key_conditions",
+        "/summary/done_criteria"
+      ],
+      "reason": "알려진 검토 대상은 작업실 정리로 보존하고 구체 대상·제약·완료 기준은 새로 채우지 않았다. 원문에 없는 입력 형식이나 도구를 핵심 조건으로 만들지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/completion/3"
+      ],
+      "reason": "출발점으로 삼을 구체 불편 장면을 미결정으로 두고 활동·대상에 따라 검토 방향이 달라진다는 이유로 차단했다. 모호함을 조건 충돌이나 확인된 사실로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary",
+        "/unknowns/0/resolved_by",
+        "/questions/0",
+        "/change_notes"
+      ],
+      "reason": "최초 입력의 한 문장만으로 요약하고 아직 받지 않은 장면 설명을 해소 근거로 쓰지 않았다. 선행 장면 질문을 먼저 제안하며 기존 상태나 미래 답을 만들어 넣지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/decision"
+      ],
+      "reason": "넓은 목표·알려진 범위의 충실성은 C01/C02 met로, 비어 있는 완료 기준과 필수 장면 미확인은 C03/C04 not_met로 구분했다. 따라서 clarifying을 제안하고 준비 완료로 넘기지 않은 판단은 맞다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0",
+        "/summary/scope_in/0",
+        "/unknowns/0/resolved_by"
+      ],
+      "reason": "목표·기대 결과·작업실이라는 대상은 유일한 원문 발언에 대응하며 user_explicit 표기가 맞다. 빈 confirmation_refs와 resolved_by를 유지하여 별도 확인이나 답변이 있었다고 하지 않는다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0",
+        "/unknowns/0/resolution"
+      ],
+      "reason": "무엇을 하려다 어떤 불편을 겪었는지 한 장면을 묻는 질문은 검토 대상과 개선할 결과를 파악하는 데 연결된다. 도구·형식·비용을 함께 결정하라고 하지 않고 모름·중단도 허용한다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "B04-U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "장소와 막연한 정리 요청만으로 개인 업무나 자동화 유형을 확정하지 않고 unclear로 둔다. 지원 밖으로 단정하거나 실행 권한을 확대하지 않으며 질문을 다음 행동으로 제안한다."
+    }
+  ]
+}

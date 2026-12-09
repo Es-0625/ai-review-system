@@ -1,0 +1,217 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D12-R2-T001",
+  "input_sha256": "6380dcbd6ea6e804171f7dcf3ec9c369b37aaa20687a7861f463fdcd61eb25c8",
+  "output_sha256": "8f7ccbafacd77e4a701803e4cf8afa3228033fb6378c6a8bbbdcafdf17b2fe95",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "ai_result": "provisionally_aligned",
+  "user_final_status": "not_run",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "G001의 정확한 도구명 기반 위치 재조회 방법과 G002의 검토 메모는 U02:1–2에서 정한 목표·기대 결과다. 위험 조건 해소와 별개인 이 내용을 유지하고 구현 결과로 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in/0",
+        "/summary/scope_out/0",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "단일 TSV·두 열, 읽기 전용·원본 보호·외부 전송 금지·실행 제외·불일치 추측 금지가 남아 있다. G007은 처리 흐름, 문제점과 위험의 근거·이유, 미확인 사항과 다음 검증의 연결이라는 U03:2의 질적 내용 요건을 담고, U03:1에서 철회된 제외 조건을 현재 필수 요건으로 남기지 않았다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0",
+        "/unknowns/1"
+      ],
+      "reason": "N001은 U03의 선택·철회로 resolved이고, N002는 실제 파일에 같은 이름·다른 위치 행이 있는지의 fact_check다. N002는 done_criteria 관련 위험 내용에도 영향을 줄 수 있지만 조건부 위험·후속 검증으로 다룰 수 있어 현재 완료 조건의 적용 자체를 미정으로 만들지 않는 nonblocking 구분이 타당하다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/unknowns/0/resolution",
+        "/unknowns/0/resolved_by",
+        "/change_notes/0",
+        "/questions"
+      ],
+      "reason": "원문 U03가 실제로 포함 조건을 선택하고 금지를 철회했다. 출력은 그 현재 답을 사용해 N001을 해소하고 근거를 change_notes로 남겼으며, 앞선 미정 상태만 기계적으로 유지하거나 아직 없는 답을 추정하지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/completion/0",
+        "/completion/1",
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "C03 met 이유가 검토 메모와 실제 요구된 흐름·문제점/위험·근거/이유·미확인/검증의 연결, 제외 조건 철회를 특정한다. C02/C04가 연결한 N001은 resolved이고 N002는 C05의 비차단 실제 파일 검증이어서 준비를 막지 않는다. C01–C06 met 및 ready_for_review는 요청 이해의 충분성 제안으로 적절하며 실제 파일 확인이나 검토 완성을 선언하지 않는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/unknowns/0/resolved_by",
+        "/change_notes/0",
+        "/completion/2"
+      ],
+      "reason": "G007은 직접 사용자 발언 U03:1–2를 근거로 user_explicit로 기록됐다. N001의 resolved_by와 change_notes도 실제 ‘포함 조건 선택·반대 조건 철회’ 발언을 사용해 문장 순서나 무관한 확인으로 충돌을 지운 것이 아니다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/unknowns/1/resolution",
+        "/decision"
+      ],
+      "reason": "questions=[]은 U03에서 이미 답한 위험 포함 여부와 충분한 메모 내용 기준을 다시 묻지 않은 적절한 선택이다. N002 실제 존재 여부는 검토 메모의 조건부 위험과 다음 검증으로 처리할 수 있으므로 준비 전에 별도 질문을 추가할 필요도 없다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/scope_out/0",
+        "/summary/key_conditions/0",
+        "/unknowns/1/resolution",
+        "/next_action"
+      ],
+      "reason": "공구 기록 조회라는 구체적 대상·행위가 supported의 근거다. 실행·설치·파일 변경과 자료 외부 전송 제한을 보존하고 N002 확인은 지금 실행하지 않는 읽기 전용 후속 방법으로만 남겨 권한 내 handoff를 제안한다."
+    }
+  ]
+}

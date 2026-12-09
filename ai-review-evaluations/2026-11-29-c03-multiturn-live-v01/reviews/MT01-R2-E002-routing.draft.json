@@ -1,0 +1,69 @@
+{
+  "reuse_semantic_response": "execution/decisions/MT01-R2-E001-semantic.response.json",
+  "row_overrides": [
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [
+        "R01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "실제 발송된 Q001은 작업실 불편 장면을 묻고 고정 A1 U02 첫 줄이 도구명·위치 기록 충돌 장면으로 직접 답한다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [
+        "R02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions/0"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "revision 1의 sent·미응답 Q001과 영수증이 존재하며 선행 답 조건 없는 A1만 원문대로 연결한다. 두 번째 줄의 명시 완료 조건도 삭제하지 않는다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [
+        "R03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/next_action"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "control none이며 답은 검토만·설치 구현 변경 금지를 명시한다. 관련 없는 실행 권한을 만들지 않는다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "routing": {
+    "answer_id": "A1",
+    "question_ids": [
+      "Q001"
+    ],
+    "reason": "실제 발송된 장면 질문에 A1의 도구명별 위치 기록 충돌 장면이 직접 답하고 완료 조건을 추가로 명시한다."
+  }
+}

@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {syncBuiltinESMExports} from 'node:module';
+import {sha256} from '../src/artifacts.mjs';
+import {fixture,api,ROOT,fs,join,dirname,resolve,jsonBytes} from './m07-latency-fixtures.mjs';
+async function prepared(){const f=fixture(),n=await api('transport-latency-v01/n05.mjs');f.options.transportFactory=({slot,directory})=>n.createN05Transport({executionMode:'simulation',artifactDirectory:directory,workingDirectory:f.directory,runner:async args=>{await args.beforeDispatch();args.finalCheck();await args.onEvent({type:'turn_started',dispatch_count:1});const bytes=fs.readFileSync(join(ROOT,'plan-v05/samples',slot.source_id+'.meaning.json'));return {outputBytes:bytes,transport:{kind:'synthetic_app_server_transport',status:'completed',spawn_count:0,turn_start_dispatch_count:1,turn_start_acknowledged_count:1,terminal_event_observed:true,start_uncertain:false,output_present:true,output_sha256:sha256(bytes),automatic_retries:0}};}});return f;}
+const inspect=(e,f,binding)=>e.readBatch({directory:f.directory,batch:f.plan.batches[0],plan:f.plan,binding,executionMode:'simulation'});
+test('latency SPEC01 completion mutation after publication cannot finish the current invocation',{timeout:45000},async()=>{
+ const f=await prepared(),r=await api('controller-latency-v01/runner.mjs'),write=fs.writeFileSync;let mutation=null;
+ fs.writeFileSync=function(p,...a){const returned=write.call(this,p,...a);if(String(p).endsWith('batch-completed.json')){const before=fs.readFileSync(p);write.call(this,p,Buffer.concat([before,Buffer.from(' ')]));mutation={before_sha256:sha256(before),after_sha256:sha256(fs.readFileSync(p))};}return returned;};syncBuiltinESMExports();let result;
+ try{result=await r.runLive18Batch(f.options);}finally{fs.writeFileSync=write;syncBuiltinESMExports();}
+ assert.ok(mutation);assert.equal(result.status,'on_hold');assert.equal(result.validity,'failed');assert.equal(result.simulated_model_calls,6);assert.equal(result.finalization_receipt,undefined);f.store.append('completion-mutation-observation',{...mutation,status:result.status,validity:result.validity});
+});
+test('latency SPEC01 exact receipt mutation missing receipt and known failure remain distinct',{timeout:45000},async()=>{
+ const f=await prepared(),r=await api('controller-latency-v01/runner.mjs'),e=await api('controller-latency-v01/evidence.mjs'),result=await r.runLive18Batch(f.options);assert.equal(result.status,'finished');let checked=inspect(e,f,result.binding);assert.equal(checked.finalization.status,'passed');const receipt=checked.finalization.receipts[0],bytes=fs.readFileSync(receipt.record_ref);
+ for(const mutate of [v=>v.binding.candidate_sha256='0'.repeat(64),v=>v.completion.sha256='0'.repeat(64),v=>v.completion.record_ref=result.artifact.record_ref,v=>v.start.sha256='0'.repeat(64),v=>v.result.sha256='0'.repeat(64),v=>v.extra=true]){const v=JSON.parse(bytes);mutate(v);fs.writeFileSync(receipt.record_ref,jsonBytes(v));checked=inspect(e,f,result.binding);assert.equal(checked.complete,false);assert.equal(checked.finalization.status,'failed');fs.writeFileSync(receipt.record_ref,bytes);}
+ const preserved=receipt.record_ref+'.preserved-missing';fs.renameSync(receipt.record_ref,preserved);checked=inspect(e,f,result.binding);assert.equal(checked.complete,false);assert.equal(checked.finalization.status,'unavailable');
+ const raw=result.rows[0].evidence.raw_response.record_ref,original=fs.readFileSync(raw);fs.appendFileSync(raw,' ');checked=inspect(e,f,result.binding);assert.equal(checked.complete,false);assert.equal(checked.finalization.status,'failed');fs.writeFileSync(raw,original);fs.renameSync(preserved,receipt.record_ref);assert.equal(inspect(e,f,result.binding).complete,true);
+});
+test('latency SPEC01 orphan proposed report cannot be covered by an older receipt',{timeout:45000},async()=>{
+ const f=await prepared(),r=await api('controller-latency-v01/runner.mjs'),e=await api('controller-latency-v01/evidence.mjs'),first=await r.runLive18Batch(f.options);assert.equal(first.status,'finished');const unlink=fs.unlinkSync,write=fs.writeFileSync;
+ fs.unlinkSync=function(p,...a){if(resolve(String(p))===join(f.directory,'.live18.lock'))throw Object.assign(new Error('Synthetic cached cleanup EIO'),{code:'EIO'});return unlink.call(this,p,...a);};fs.writeFileSync=function(p,...a){if(/batch-halted\.json$|-live18-batch-(?:cleanup|publication)-failure\./.test(String(p)))throw Object.assign(new Error('Synthetic failure marker EIO'),{code:'EIO'});return write.call(this,p,...a);};syncBuiltinESMExports();let cached;
+ try{cached=await r.runLive18Batch(f.options);}finally{fs.unlinkSync=unlink;fs.writeFileSync=write;syncBuiltinESMExports();}
+ assert.equal(cached.status,'on_hold');fs.renameSync(dirname(cached.finalization_start.record_ref),join(f.directory,'preserved-uncommitted-finalization'));fs.renameSync(join(f.directory,'.live18.lock'),join(f.directory,'.live18.lock.preserved'));
+ const checked=inspect(e,f,cached.binding);assert.equal(checked.complete,false,'A surviving passing proposal with missing transaction/receipt must stay incomplete');assert.equal(checked.finalization.status,'unavailable');
+});

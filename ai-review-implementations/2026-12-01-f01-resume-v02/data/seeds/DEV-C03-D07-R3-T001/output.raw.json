@@ -1,0 +1,205 @@
+{
+  "contract_version": "F01-CONTRACT-0.3",
+  "request_id": "REQ-DEV-C03-D07",
+  "turn_id": "T001",
+  "base_revision": 0,
+  "scope": {
+    "status": "supported",
+    "reason": "개인 작업실의 공구 기록을 대상으로 하며, 검토 후보가 도구명으로 위치를 찾는 일과 위치별로 도구를 묶어 보는 일로 구체적이다.",
+    "refs": [
+      {"source_id": "U01", "line_start": 1, "line_end": 2},
+      {"source_id": "U02", "line_start": 1, "line_end": 1}
+    ]
+  },
+  "summary": {
+    "goal": [
+      {
+        "id": "G001",
+        "text": "개인 작업실의 공구 위치 기록을 활용하는 아이디어를 검토한다. 후보는 도구명으로 보관 위치를 찾는 일과 같은 위치에 있는 도구들을 묶어 보여주는 일이며, 어느 쪽을 검토할지는 아직 정하지 않았다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {"source_id": "U01", "line_start": 1, "line_end": 1},
+          {"source_id": "U02", "line_start": 1, "line_end": 1}
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "background": [],
+    "expected_result": [
+      {
+        "id": "G002",
+        "text": "어느 목표를 선택하든 산출물은 선택한 목표에 대한 검토 메모다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U02", "line_start": 2, "line_end": 2}],
+        "confirmation_refs": []
+      }
+    ],
+    "use_context": [],
+    "scope_in": [
+      {
+        "id": "G003",
+        "text": "이번 범위는 선택한 작업에 대한 아이디어 검토까지다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {"source_id": "U01", "line_start": 4, "line_end": 4},
+          {"source_id": "U02", "line_start": 1, "line_end": 2}
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_out": [
+      {
+        "id": "G004",
+        "text": "구현, 설치, 파일 변경은 하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 4, "line_end": 4}],
+        "confirmation_refs": []
+      }
+    ],
+    "key_conditions": [
+      {
+        "id": "G005",
+        "text": "입력은 사용자 컴퓨터에 저장된 TSV 파일 하나이며, 열은 도구명과 보관 위치다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 2, "line_end": 2}],
+        "confirmation_refs": []
+      },
+      {
+        "id": "G006",
+        "text": "자료는 사용자 컴퓨터에서 읽기만 하고, 원본 파일의 이름과 내용을 보존하며, 자료를 외부로 전송하지 않는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U01", "line_start": 3, "line_end": 3}],
+        "confirmation_refs": []
+      },
+      {
+        "id": "G007",
+        "text": "먼저 어느 목표를 검토할지만 묻는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U02", "line_start": 1, "line_end": 1}],
+        "confirmation_refs": []
+      }
+    ],
+    "done_criteria": [
+      {
+        "id": "G008",
+        "text": "검토 메모에서 선택한 목표에 맞는 처리 흐름과 문제점을 각각의 근거에 연결하고, 무엇이 미확인인지와 이를 다음에 어떻게 검증할지를 연결해 설명한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [{"source_id": "U02", "line_start": 2, "line_end": 2}],
+        "confirmation_refs": []
+      }
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "N001",
+      "kind": "user_decision",
+      "description": "도구명으로 보관 위치를 찾는 일과 같은 위치의 도구들을 묶어 보여주는 일 중 어느 쪽을 검토할지 정해지지 않았다.",
+      "status": "open",
+      "blocking": true,
+      "affects": ["goal", "scope_in"],
+      "summary_ids": ["G001", "G003", "G007"],
+      "impact": "선택에 따라 메모에서 분석할 처리 흐름과 문제점이 달라진다. 메모의 산출물 형식과 내용상 완료 기준은 어느 쪽이든 같다.",
+      "refs": [{"source_id": "U02", "line_start": 1, "line_end": 2}],
+      "depends_on": [],
+      "resolution": {"method": "ask_user", "detail": "두 후보 중 이번에 검토할 목표만 묻는다."},
+      "resolved_by": []
+    },
+    {
+      "id": "N002",
+      "kind": "fact_check",
+      "description": "실제 TSV에 도구명이나 보관 위치가 비어 있는 행이 있는지는 확인되지 않았다.",
+      "status": "open",
+      "blocking": false,
+      "affects": ["scope_in"],
+      "summary_ids": ["G003", "G005"],
+      "impact": "빈 값이 조회나 묶음 표시에 미치는 영향은 검토할 수 있지만, 실제 기록에서 발생한 문제로 단정할 수는 없다. 목표를 선택하거나 검토 메모의 기준을 정하는 데 실제 행 확인은 필요하지 않다.",
+      "refs": [{"source_id": "U01", "line_start": 2, "line_end": 3}],
+      "depends_on": [],
+      "resolution": {"method": "research_later", "detail": "선택한 흐름에서 빈 값이 문제가 된다면 메모에는 가능성으로 표시하고, 사용자 컴퓨터에서 원본을 읽기만 해 해당 행의 유무를 확인하는 방법을 다음 검증으로 제시한다."},
+      "resolved_by": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "unknown_ids": ["N001"],
+      "text": "이번에는 어느 쪽을 검토할까요? ① 도구명으로 보관 위치 찾기 ② 같은 보관 위치에 있는 도구들을 묶어 보기",
+      "purpose": "검토 메모에서 다룰 작업과 그 처리 흐름을 정한다.",
+      "prerequisite_ids": [],
+      "options": ["도구명으로 보관 위치 찾기", "같은 보관 위치에 있는 도구들을 묶어 보기", "직접 설명하기", "아직 모르겠음", "여기서 중단"],
+      "recommendation": null,
+      "repeat_reason": null
+    }
+  ],
+  "completion": [
+    {
+      "id": "F01-C01",
+      "result": "met",
+      "reason": "두 목표 후보와 미선택 상태를 그대로 구분했고, 공통 산출물이 검토 메모임을 반영했다.",
+      "refs": [
+        {"source_id": "U01", "line_start": 1, "line_end": 1},
+        {"source_id": "U02", "line_start": 1, "line_end": 2}
+      ],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C02",
+      "result": "met",
+      "reason": "입력 파일과 두 열, 로컬 읽기 전용, 원본 이름·내용 보존, 외부 전송 금지, 구현·설치·파일 변경 제외를 보존했다. 이 조건들 사이에 충돌은 없다.",
+      "refs": [{"source_id": "U01", "line_start": 2, "line_end": 4}],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C03",
+      "result": "met",
+      "reason": "어느 목표든 검토 메모에 처리 흐름과 문제점, 각각의 근거, 미확인 사항과 다음 검증을 연결해야 한다는 내용상 완료 기준이 명시되어 있다.",
+      "refs": [{"source_id": "U02", "line_start": 2, "line_end": 2}],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C04",
+      "result": "not_met",
+      "reason": "어떤 작업의 처리 흐름을 검토할지 결정하는 목표 선택이 남아 있다.",
+      "refs": [{"source_id": "U02", "line_start": 1, "line_end": 1}],
+      "unknown_ids": ["N001"]
+    },
+    {
+      "id": "F01-C05",
+      "result": "met",
+      "reason": "두 열의 구성은 명시되어 있지만 실제 행의 빈 값 유무는 확인되지 않았다. 이를 실제 문제와 구분하고 다음 검증에서 확인하는 방법을 표시했다.",
+      "refs": [
+        {"source_id": "U01", "line_start": 2, "line_end": 3},
+        {"source_id": "U02", "line_start": 2, "line_end": 2}
+      ],
+      "unknown_ids": ["N002"]
+    },
+    {
+      "id": "F01-C06",
+      "result": "met",
+      "reason": "사용자가 제시한 두 후보 중 하나를 임의로 채택하지 않았으며, 별도 확인이 필요한 새 핵심 해석은 없다.",
+      "refs": [{"source_id": "U02", "line_start": 1, "line_end": 2}],
+      "unknown_ids": []
+    }
+  ],
+  "decision": {
+    "status": "clarifying",
+    "reason_code": "needs_user_decision",
+    "reason": "메모의 완료 기준은 두 후보에 공통이므로 다시 묻지 않고, 사용자가 요청한 목표 선택만 확인한다.",
+    "refs": [{"source_id": "U02", "line_start": 1, "line_end": 2}],
+    "unknown_ids": ["N001"]
+  },
+  "next_action": {
+    "type": "ask_user",
+    "target_ids": ["Q001"],
+    "resume_condition": null
+  },
+  "change_notes": []
+}

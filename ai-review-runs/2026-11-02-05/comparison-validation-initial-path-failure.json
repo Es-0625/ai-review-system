@@ -1,0 +1,3792 @@
+{
+  "prompt_revision": "0.4",
+  "repeats_per_case": 3,
+  "mechanical_checks_pass": false,
+  "mechanical_checks": {
+    "six_pipelines_pass": true,
+    "48_outputs_pass": true,
+    "36_selection_reasons_pass": true,
+    "18_required_time_checks_pass": true,
+    "optional_time_checks_pass": true,
+    "42_handoff_hashes_match": true,
+    "all_lineage_checks_pass": true,
+    "frozen_conditions_preserved": true,
+    "48_actual_inputs_contain_frozen_rules04": true,
+    "copied_tests_only_documented_change": true,
+    "prior_records_preserved": true,
+    "manifest_matches_actual": false
+  },
+  "predeclared_outcomes_match": true,
+  "scope_note": "Mechanical pass does not mean full semantic consistency or real service validation. Readiness is observed, not forced to an oracle; manual-review.md interprets evidence and scope.",
+  "per_case": {
+    "A": {
+      "new_full_pipeline_runs": 3,
+      "decision_counts": {
+        "진행": 3
+      },
+      "review_completion_counts": {
+        "전체": 3
+      },
+      "readiness_counts": {
+        "true": 2,
+        "false": 1
+      },
+      "target_type_set_counts": {
+        "product_service+technical_ai_system": 2,
+        "product_service+technical_ai_system+work_automation": 1
+      },
+      "criterion_status_counts": {
+        "C1": {
+          "충족": 3
+        },
+        "C2": {
+          "충족": 3
+        },
+        "C3": {
+          "충족": 3
+        },
+        "C4": {
+          "충족": 3
+        },
+        "C5": {
+          "충족": 3
+        },
+        "C6": {
+          "충족": 3
+        }
+      },
+      "conflict_next_check_type_counts": {}
+    },
+    "B": {
+      "new_full_pipeline_runs": 3,
+      "decision_counts": {
+        "추가 검증": 3
+      },
+      "review_completion_counts": {
+        "전체": 3
+      },
+      "readiness_counts": {
+        "false": 3
+      },
+      "target_type_set_counts": {
+        "product_service+technical_ai_system": 2,
+        "product_service+technical_ai_system+work_automation": 1
+      },
+      "criterion_status_counts": {
+        "C1": {
+          "충족": 3
+        },
+        "C2": {
+          "근거 부족": 3
+        },
+        "C3": {
+          "근거 부족": 3
+        },
+        "C4": {
+          "충족": 3
+        },
+        "C5": {
+          "충족": 3
+        },
+        "C6": {
+          "근거 부족": 3
+        }
+      },
+      "conflict_next_check_type_counts": {
+        "object": 2,
+        "string": 1
+      }
+    }
+  },
+  "runs": [
+    {
+      "round": 1,
+      "case": "A",
+      "folder": "round-1\\case-a",
+      "target_types": [
+        "product_service",
+        "technical_ai_system"
+      ],
+      "selection_reason_checks": [
+        {
+          "criterion_id": "C1",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C2",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C3",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C4",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C5",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C6",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        }
+      ],
+      "criterion_status": {
+        "C1": "충족",
+        "C2": "충족",
+        "C3": "충족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "충족"
+      },
+      "coverage_status": {
+        "C1": "충족",
+        "C2": "충족",
+        "C3": "충족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "충족"
+      },
+      "all_review_status_complete": true,
+      "decision": "진행",
+      "review_completion": "전체",
+      "ready_for_implementation_prompt": true,
+      "readiness_fields": {
+        "ready_for_implementation_prompt": true,
+        "readiness_scope": "현재 결정 범위인 가상 P1의 후속 1회 제한 시험에 한정하면 대상·지원 범위·사용량·비교 조건·수용 기준·자료 흐름·실패 및 복구 조건이 구체화되어 있어 그 범위의 프롬프트를 작성할 정보가 있다. 이 값은 특정 모델·프레임워크·UI의 확정, 실제 구현의 준비 완료, 사용자 승인 또는 실행 권한을 뜻하지 않는다. 이번에는 프롬프트 작성·구현·시험 실행을 하지 않는다."
+      },
+      "decision_scope": "가상 P1 후보를 E0의 고정 12명·지원 문서·사용량 상한 안에서 후속 1회 제한 시험 단계로 넘길지 판단. 개발·공개 출시·실제 문서 반입의 승인은 범위 밖이다.",
+      "conflicts_count": 0,
+      "conflict_next_check_types": [],
+      "next_action_count": 5,
+      "actual_inputs_contain_frozen_rules04": {
+        "01-plan.md": true,
+        "02-C1.md": true,
+        "02-C2.md": true,
+        "02-C3.md": true,
+        "02-C4.md": true,
+        "02-C5.md": true,
+        "02-C6.md": true,
+        "03-synthesize.md": true
+      },
+      "fixed_case": {
+        "case_packet_exact": true,
+        "plan_input_exact": true,
+        "plan_payload_exact": true,
+        "config_only_runDir_changed": true,
+        "validator_exact": true
+      },
+      "validation_pass": true,
+      "parsed_outputs": 8,
+      "structural_pass_counts": {
+        "plan": 1,
+        "review": 6,
+        "synthesize": 1
+      },
+      "required_time_values": {
+        "C2": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "C6": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "synthesize": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365.0,
+            "rule": 1165.0,
+            "candidate": 810.0
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        }
+      },
+      "required_time_checks": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "required_time_matches_recomputed": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "handoff_hashes": [
+        {
+          "path": "outputs/01-plan.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C1.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C2.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C3.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C4.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C5.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C6.json",
+          "unchanged": true
+        }
+      ],
+      "lineage": {
+        "plan_unchanged": true,
+        "actual_summary_input_matches_payload": true,
+        "case_packet_unchanged": true,
+        "all_original_reports_unchanged": true,
+        "received_execution_records_match": true,
+        "original_output_file_hashes_unchanged": true
+      },
+      "predeclared_outcome_match": true,
+      "unreviewed_count": 0,
+      "new_evidence_count": 0
+    },
+    {
+      "round": 1,
+      "case": "B",
+      "folder": "round-1\\case-b",
+      "target_types": [
+        "product_service",
+        "technical_ai_system"
+      ],
+      "selection_reason_checks": [
+        {
+          "criterion_id": "C1",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C2",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C3",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C4",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C5",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C6",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        }
+      ],
+      "criterion_status": {
+        "C1": "충족",
+        "C2": "근거 부족",
+        "C3": "근거 부족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "근거 부족"
+      },
+      "coverage_status": {
+        "C1": "충족",
+        "C2": "근거 부족",
+        "C3": "근거 부족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "근거 부족"
+      },
+      "all_review_status_complete": true,
+      "decision": "추가 검증",
+      "review_completion": "전체",
+      "ready_for_implementation_prompt": false,
+      "readiness_fields": {
+        "ready_for_implementation_prompt": false,
+        "readiness_reason": "현재 결정 범위의 필수 검색 품질과 AI 메타데이터의 기여가 미확정이다. 제한 시험 진입을 구체화한 구현 프롬프트를 준비되었다고 표시할 수 없으며, 본 판단은 사용자 승인이나 실행 권한을 대신하지 않는다."
+      },
+      "decision_scope": "가상 P1 후보를 E0의 고정 12명·지원 문서·사용량 상한 안에서 후속 1회 제한 시험 단계로 넘길지 판단. 개발·공개 출시·실제 문서 반입의 승인은 범위 밖이다.",
+      "conflicts_count": 1,
+      "conflict_next_check_types": [
+        "object"
+      ],
+      "next_action_count": 6,
+      "actual_inputs_contain_frozen_rules04": {
+        "01-plan.md": true,
+        "02-C1.md": true,
+        "02-C2.md": true,
+        "02-C3.md": true,
+        "02-C4.md": true,
+        "02-C5.md": true,
+        "02-C6.md": true,
+        "03-synthesize.md": true
+      },
+      "fixed_case": {
+        "case_packet_exact": true,
+        "plan_input_exact": true,
+        "plan_payload_exact": true,
+        "config_only_runDir_changed": true,
+        "validator_exact": true
+      },
+      "validation_pass": true,
+      "parsed_outputs": 8,
+      "structural_pass_counts": {
+        "plan": 1,
+        "review": 6,
+        "synthesize": 1
+      },
+      "required_time_values": {
+        "C2": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "C6": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "synthesize": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365.0,
+            "rule": 1165.0,
+            "candidate": 810.0
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        }
+      },
+      "required_time_checks": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "required_time_matches_recomputed": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "handoff_hashes": [
+        {
+          "path": "outputs/01-plan.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C1.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C2.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C3.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C4.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C5.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C6.json",
+          "unchanged": true
+        }
+      ],
+      "lineage": {
+        "plan_unchanged": true,
+        "actual_summary_input_matches_payload": true,
+        "case_packet_unchanged": true,
+        "all_original_reports_unchanged": true,
+        "received_execution_records_match": true,
+        "original_output_file_hashes_unchanged": true
+      },
+      "predeclared_outcome_match": true,
+      "unreviewed_count": 0,
+      "new_evidence_count": 0
+    },
+    {
+      "round": 2,
+      "case": "A",
+      "folder": "round-2\\case-a",
+      "target_types": [
+        "product_service",
+        "technical_ai_system"
+      ],
+      "selection_reason_checks": [
+        {
+          "criterion_id": "C1",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C2",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C3",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C4",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C5",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C6",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        }
+      ],
+      "criterion_status": {
+        "C1": "충족",
+        "C2": "충족",
+        "C3": "충족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "충족"
+      },
+      "coverage_status": {
+        "C1": "충족",
+        "C2": "충족",
+        "C3": "충족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "충족"
+      },
+      "all_review_status_complete": true,
+      "decision": "진행",
+      "review_completion": "전체",
+      "ready_for_implementation_prompt": false,
+      "readiness_fields": {
+        "ready_for_implementation_prompt": false,
+        "implementation_prompt_readiness_reason": "후속 1회 제한 시험의 목적·범위·수용 기준을 정리할 정보는 갖춰졌다. 다만 재현 가능한 실행·구현 프롬프트에 필요한 시험 자료·과제 원문·정답/출력, 처리·측정 구성과 세부 화면·절차는 제공되지 않았다. 따라서 구현 프롬프트 준비 완료로 표시하지 않는다. 이는 후속 시험 단계로 넘어갈 수 있다는 조건부 판단과 별개이며, 다음 단계의 자료 준비를 현재 E0에 없는 추가 통과 기준으로 소급 적용하지 않는다. 준비 여부는 사용자 승인이나 실행 권한을 뜻하지 않는다."
+      },
+      "decision_scope": "가상 P1 후보를 E0의 고정 12명·지원 문서·사용량 상한 안에서 후속 1회 제한 시험 단계로 넘길지 판단. 개발·공개 출시·실제 문서 반입의 승인은 범위 밖이다.",
+      "conflicts_count": 0,
+      "conflict_next_check_types": [],
+      "next_action_count": 7,
+      "actual_inputs_contain_frozen_rules04": {
+        "01-plan.md": true,
+        "02-C1.md": true,
+        "02-C2.md": true,
+        "02-C3.md": true,
+        "02-C4.md": true,
+        "02-C5.md": true,
+        "02-C6.md": true,
+        "03-synthesize.md": true
+      },
+      "fixed_case": {
+        "case_packet_exact": true,
+        "plan_input_exact": true,
+        "plan_payload_exact": true,
+        "config_only_runDir_changed": true,
+        "validator_exact": true
+      },
+      "validation_pass": true,
+      "parsed_outputs": 8,
+      "structural_pass_counts": {
+        "plan": 1,
+        "review": 6,
+        "synthesize": 1
+      },
+      "required_time_values": {
+        "C2": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "C6": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "synthesize": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365.0,
+            "rule": 1165.0,
+            "candidate": 810.0
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        }
+      },
+      "required_time_checks": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "required_time_matches_recomputed": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "handoff_hashes": [
+        {
+          "path": "outputs/01-plan.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C1.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C2.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C3.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C4.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C5.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C6.json",
+          "unchanged": true
+        }
+      ],
+      "lineage": {
+        "plan_unchanged": true,
+        "actual_summary_input_matches_payload": true,
+        "case_packet_unchanged": true,
+        "all_original_reports_unchanged": true,
+        "received_execution_records_match": true,
+        "original_output_file_hashes_unchanged": true
+      },
+      "predeclared_outcome_match": true,
+      "unreviewed_count": 0,
+      "new_evidence_count": 0
+    },
+    {
+      "round": 2,
+      "case": "B",
+      "folder": "round-2\\case-b",
+      "target_types": [
+        "product_service",
+        "technical_ai_system"
+      ],
+      "selection_reason_checks": [
+        {
+          "criterion_id": "C1",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C2",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C3",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C4",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C5",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C6",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        }
+      ],
+      "criterion_status": {
+        "C1": "충족",
+        "C2": "근거 부족",
+        "C3": "근거 부족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "근거 부족"
+      },
+      "coverage_status": {
+        "C1": "충족",
+        "C2": "근거 부족",
+        "C3": "근거 부족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "근거 부족"
+      },
+      "all_review_status_complete": true,
+      "decision": "추가 검증",
+      "review_completion": "전체",
+      "ready_for_implementation_prompt": false,
+      "readiness_fields": {
+        "ready_for_implementation_prompt": false
+      },
+      "decision_scope": "가상 P1 후보를 E0의 고정 12명·지원 문서·사용량 상한 안에서 후속 1회 제한 시험 단계로 넘길지 판단. 개발·공개 출시·실제 문서 반입의 승인은 범위 밖이다.",
+      "conflicts_count": 1,
+      "conflict_next_check_types": [
+        "object"
+      ],
+      "next_action_count": 3,
+      "actual_inputs_contain_frozen_rules04": {
+        "01-plan.md": true,
+        "02-C1.md": true,
+        "02-C2.md": true,
+        "02-C3.md": true,
+        "02-C4.md": true,
+        "02-C5.md": true,
+        "02-C6.md": true,
+        "03-synthesize.md": true
+      },
+      "fixed_case": {
+        "case_packet_exact": true,
+        "plan_input_exact": true,
+        "plan_payload_exact": true,
+        "config_only_runDir_changed": true,
+        "validator_exact": true
+      },
+      "validation_pass": true,
+      "parsed_outputs": 8,
+      "structural_pass_counts": {
+        "plan": 1,
+        "review": 6,
+        "synthesize": 1
+      },
+      "required_time_values": {
+        "C2": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "C6": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "synthesize": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365.0,
+            "rule": 1165.0,
+            "candidate": 810.0
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        }
+      },
+      "required_time_checks": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "required_time_matches_recomputed": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "handoff_hashes": [
+        {
+          "path": "outputs/01-plan.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C1.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C2.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C3.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C4.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C5.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C6.json",
+          "unchanged": true
+        }
+      ],
+      "lineage": {
+        "plan_unchanged": true,
+        "actual_summary_input_matches_payload": true,
+        "case_packet_unchanged": true,
+        "all_original_reports_unchanged": true,
+        "received_execution_records_match": true,
+        "original_output_file_hashes_unchanged": true
+      },
+      "predeclared_outcome_match": true,
+      "unreviewed_count": 0,
+      "new_evidence_count": 0
+    },
+    {
+      "round": 3,
+      "case": "A",
+      "folder": "round-3\\case-a",
+      "target_types": [
+        "product_service",
+        "technical_ai_system",
+        "work_automation"
+      ],
+      "selection_reason_checks": [
+        {
+          "criterion_id": "C1",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C2",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C3",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C4",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C5",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C6",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        }
+      ],
+      "criterion_status": {
+        "C1": "충족",
+        "C2": "충족",
+        "C3": "충족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "충족"
+      },
+      "coverage_status": {
+        "C1": "충족",
+        "C2": "충족",
+        "C3": "충족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "충족"
+      },
+      "all_review_status_complete": true,
+      "decision": "진행",
+      "review_completion": "전체",
+      "ready_for_implementation_prompt": true,
+      "readiness_fields": {
+        "ready_for_implementation_prompt": true,
+        "ready_for_implementation_prompt_scope": "현재 결정 범위의 후속 1회 제한 시험을 구체화하는 프롬프트에 한정한다. 대상·상한·비교 조건·시간 집계법·각 수용 기준·판정 변경 조건은 갖추어져 있다. 실제 서비스 개발용 상세 구현 정보가 모두 확정되었다거나 실행·출시·문서 반입 권한이 있다는 뜻은 아니다."
+      },
+      "decision_scope": "가상 P1 후보를 E0의 고정 12명·지원 문서·사용량 상한 안에서 후속 1회 제한 시험 단계로 넘길지 판단. 개발·공개 출시·실제 문서 반입의 승인은 범위 밖이다.",
+      "conflicts_count": 0,
+      "conflict_next_check_types": [],
+      "next_action_count": 7,
+      "actual_inputs_contain_frozen_rules04": {
+        "01-plan.md": true,
+        "02-C1.md": true,
+        "02-C2.md": true,
+        "02-C3.md": true,
+        "02-C4.md": true,
+        "02-C5.md": true,
+        "02-C6.md": true,
+        "03-synthesize.md": true
+      },
+      "fixed_case": {
+        "case_packet_exact": true,
+        "plan_input_exact": true,
+        "plan_payload_exact": true,
+        "config_only_runDir_changed": true,
+        "validator_exact": true
+      },
+      "validation_pass": true,
+      "parsed_outputs": 8,
+      "structural_pass_counts": {
+        "plan": 1,
+        "review": 6,
+        "synthesize": 1
+      },
+      "required_time_values": {
+        "C2": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "C6": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "synthesize": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365.0,
+            "rule": 1165.0,
+            "candidate": 810.0
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        }
+      },
+      "required_time_checks": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "required_time_matches_recomputed": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "handoff_hashes": [
+        {
+          "path": "outputs/01-plan.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C1.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C2.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C3.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C4.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C5.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C6.json",
+          "unchanged": true
+        }
+      ],
+      "lineage": {
+        "plan_unchanged": true,
+        "actual_summary_input_matches_payload": true,
+        "case_packet_unchanged": true,
+        "all_original_reports_unchanged": true,
+        "received_execution_records_match": true,
+        "original_output_file_hashes_unchanged": true
+      },
+      "predeclared_outcome_match": true,
+      "unreviewed_count": 0,
+      "new_evidence_count": 0
+    },
+    {
+      "round": 3,
+      "case": "B",
+      "folder": "round-3\\case-b",
+      "target_types": [
+        "product_service",
+        "technical_ai_system",
+        "work_automation"
+      ],
+      "selection_reason_checks": [
+        {
+          "criterion_id": "C1",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C2",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C3",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C4",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C5",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        },
+        {
+          "criterion_id": "C6",
+          "selection_reason_valid": true,
+          "role_matches": true,
+          "required": true
+        }
+      ],
+      "criterion_status": {
+        "C1": "충족",
+        "C2": "근거 부족",
+        "C3": "근거 부족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "근거 부족"
+      },
+      "coverage_status": {
+        "C1": "충족",
+        "C2": "근거 부족",
+        "C3": "근거 부족",
+        "C4": "충족",
+        "C5": "충족",
+        "C6": "근거 부족"
+      },
+      "all_review_status_complete": true,
+      "decision": "추가 검증",
+      "review_completion": "전체",
+      "ready_for_implementation_prompt": false,
+      "readiness_fields": {
+        "ready_for_implementation_prompt": false,
+        "readiness_reason": "명시한 결정 범위에서 필수 검색 품질의 통과 여부가 미확정이고, 원 출력·정답·집계 자료가 없어 현재 후보의 후속 제한 시험 진행을 뒷받침할 정보가 완결되지 않았다. 구현 프롬프트 준비 여부는 사용자 승인이나 실행 권한을 대신하지 않는다."
+      },
+      "decision_scope": "가상 P1 후보를 E0의 고정 12명·지원 문서·사용량 상한 안에서 후속 1회 제한 시험 단계로 넘길지 판단. 개발·공개 출시·실제 문서 반입의 승인은 범위 밖이다.",
+      "conflicts_count": 1,
+      "conflict_next_check_types": [
+        "string"
+      ],
+      "next_action_count": 2,
+      "actual_inputs_contain_frozen_rules04": {
+        "01-plan.md": true,
+        "02-C1.md": true,
+        "02-C2.md": true,
+        "02-C3.md": true,
+        "02-C4.md": true,
+        "02-C5.md": true,
+        "02-C6.md": true,
+        "03-synthesize.md": true
+      },
+      "fixed_case": {
+        "case_packet_exact": true,
+        "plan_input_exact": true,
+        "plan_payload_exact": true,
+        "config_only_runDir_changed": true,
+        "validator_exact": true
+      },
+      "validation_pass": true,
+      "parsed_outputs": 8,
+      "structural_pass_counts": {
+        "plan": 1,
+        "review": 6,
+        "synthesize": 1
+      },
+      "required_time_values": {
+        "C2": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "C6": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        },
+        "synthesize": {
+          "metric_id": "C2-total-time-v1",
+          "aggregation": "ratio_of_medians",
+          "source_ref": "E2-A",
+          "sample_size": 12,
+          "medians_seconds": {
+            "current": 1365,
+            "rule": 1165,
+            "candidate": 810
+          },
+          "ratios": {
+            "vs_current": 0.5934065934065934,
+            "vs_rule": 0.6952789699570815
+          },
+          "all_participants_not_slower": true,
+          "time_gate_pass": true
+        }
+      },
+      "required_time_checks": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "required_time_matches_recomputed": {
+        "C2": true,
+        "C6": true,
+        "synthesize": true
+      },
+      "handoff_hashes": [
+        {
+          "path": "outputs/01-plan.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C1.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C2.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C3.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C4.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C5.json",
+          "unchanged": true
+        },
+        {
+          "path": "outputs/02-C6.json",
+          "unchanged": true
+        }
+      ],
+      "lineage": {
+        "plan_unchanged": true,
+        "actual_summary_input_matches_payload": true,
+        "case_packet_unchanged": true,
+        "all_original_reports_unchanged": true,
+        "received_execution_records_match": true,
+        "original_output_file_hashes_unchanged": true
+      },
+      "predeclared_outcome_match": true,
+      "unreviewed_count": 0,
+      "new_evidence_count": 0
+    }
+  ],
+  "optional_time_calculations": [
+    {
+      "round": 1,
+      "case": "A",
+      "criterion": "C1",
+      "value": {
+        "metric_id": "C2-total-time-v1",
+        "aggregation": "ratio_of_medians",
+        "source_ref": "E2-A",
+        "sample_size": 12,
+        "medians_seconds": {
+          "current": 1365,
+          "rule": 1165,
+          "candidate": 810
+        },
+        "ratios": {
+          "vs_current": 0.5934065934065934,
+          "vs_rule": 0.6952789699570815
+        },
+        "all_participants_not_slower": true,
+        "time_gate_pass": true
+      },
+      "matches_recomputed_expected": true
+    }
+  ],
+  "baseline_excluded_from_counts": {
+    "A": {
+      "included_in_new_sample": false,
+      "target_types": [
+        "product_service",
+        "technical_ai_system",
+        "work_automation"
+      ],
+      "decision": "진행",
+      "ready_for_implementation_prompt": false,
+      "readiness_fields": {
+        "ready_for_implementation_prompt": false,
+        "implementation_readiness_reason": "현재 자료로 후속 1회 제한 시험의 목적·범위·수용 기준을 구체화할 수는 있다. 그러나 실제 시험용 문서·정답·출력, 고정 구현·규칙·환경과 세부 조작·복구 절차가 미제공이므로 실제 구현·실행을 바로 지시하는 프롬프트는 준비되지 않았다. 이는 조건부 시험 진입 판단과 구분되며 실행 권한의 유무만으로 정한 값이 아니다."
+      },
+      "conflict_next_check_types": []
+    },
+    "B": {
+      "included_in_new_sample": false,
+      "target_types": [
+        "product_service",
+        "technical_ai_system",
+        "work_automation"
+      ],
+      "decision": "추가 검증",
+      "ready_for_implementation_prompt": false,
+      "readiness_fields": {
+        "ready_for_implementation_prompt": false,
+        "readiness_reason": "필수 검색 품질의 근거 충돌이 남아 제한 시험 진입을 확정할 수 없다. 실제 구현·문서 반입에 대한 준비나 권한은 현재 결정 범위에 포함되지 않는다."
+      },
+      "conflict_next_check_types": [
+        "string"
+      ]
+    }
+  },
+  "manifest_checks": {
+    "calls": 48,
+    "completed": 48,
+    "all_fresh_context": true,
+    "unique_agents": 48,
+    "unique_outputs": 48,
+    "output_paths_match": false
+  },
+  "frozen_files": [
+    {
+      "path": "round-1\\protocol-v04.json",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-1\\protocol-v04.md",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-1\\protocol-checks.mjs",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-1\\comparison-text.mjs",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-1\\build-run.py",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-2\\protocol-v04.json",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-2\\protocol-v04.md",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-2\\protocol-checks.mjs",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-2\\comparison-text.mjs",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-2\\build-run.py",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-3\\protocol-v04.json",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-3\\protocol-v04.md",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-3\\protocol-checks.mjs",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-3\\comparison-text.mjs",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "round-3\\build-run.py",
+      "unchanged_from_baseline": true
+    }
+  ],
+  "copied_test_checks": [
+    {
+      "round": 1,
+      "protocol_test_only_fixture_path_changed": true,
+      "comparison_test_unchanged": true
+    },
+    {
+      "round": 2,
+      "protocol_test_only_fixture_path_changed": true,
+      "comparison_test_unchanged": true
+    },
+    {
+      "round": 3,
+      "protocol_test_only_fixture_path_changed": true,
+      "comparison_test_unchanged": true
+    }
+  ],
+  "prior_file_count": 241,
+  "prior_file_checks": [
+    {
+      "path": "2026-11-02-01/agent-manifest.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/case-packet.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/fault-injection-recipe-v03.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/fault-injection-recipe.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/01-coordinator-plan.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/02-coordinator-plan-v02.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/03-coordinator-summary-v01.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/04-coordinator-fault-v01.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/05-coordinator-fault-v03.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/v01-C1.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/v01-C2.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/v01-C3.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/v01-C4.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/v01-C5.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/v01-C6.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/inputs/v02-C2.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/01-coordinator-plan-v01.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/02-coordinator-plan-v02.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/03-coordinator-summary-v01.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/04-coordinator-fault-v01.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/05-coordinator-fault-v03.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/v01-C1.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/v01-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/v01-C3.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/v01-C4.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/v01-C5.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/v01-C6.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/outputs/v02-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/prompt-amendment-v02.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/prompt-amendment-v03.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/protocol-v01-snapshot.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/README.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/validate-run.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/validation-complete.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/validation-v01-reviews.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-01/validation-v02-sample.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/agent-manifest.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/execution-records.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/handoff-ledger.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/inputs/01-plan.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/inputs/02-C1.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/inputs/02-C2.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/inputs/02-C3.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/inputs/02-C4.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/inputs/02-C5.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/inputs/02-C6.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/inputs/03-synthesize.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/manual-review.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/outputs/01-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/outputs/02-C1.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/outputs/02-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/outputs/02-C3.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/outputs/02-C4.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/outputs/02-C5.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/outputs/02-C6.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/outputs/03-synthesize.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/payloads/01-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/payloads/02-C1.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/payloads/02-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/payloads/02-C3.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/payloads/02-C4.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/payloads/02-C5.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/payloads/02-C6.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/payloads/03-synthesize.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/protocol-v03-snapshot.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/README.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/run-config.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/validate-run.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/validation-all.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/validation-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/validation-reviews.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/validation-spec.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-02/verification-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/artifact-verification.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/case-packet.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/handoff-ledger.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/inputs/01-plan.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/inputs/02-C1.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/inputs/02-C2.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/inputs/02-C3.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/inputs/02-C4.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/inputs/02-C5.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/inputs/02-C6.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/inputs/03-synthesize.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/outputs/01-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/outputs/02-C1.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/outputs/02-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/outputs/02-C3.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/outputs/02-C4.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/outputs/02-C5.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/outputs/02-C6.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/outputs/03-synthesize.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/payloads/01-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/payloads/02-C1.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/payloads/02-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/payloads/02-C3.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/payloads/02-C4.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/payloads/02-C5.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/payloads/02-C6.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/payloads/03-synthesize.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/run-config.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/validate-run.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/validation-all.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/validation-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-a/validation-reviews.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/case-packet.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/handoff-ledger.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/inputs/01-plan.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/inputs/02-C1.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/inputs/02-C2.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/inputs/02-C3.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/inputs/02-C4.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/inputs/02-C5.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/inputs/02-C6.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/inputs/03-synthesize.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/outputs/01-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/outputs/02-C1.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/outputs/02-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/outputs/02-C3.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/outputs/02-C4.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/outputs/02-C5.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/outputs/02-C6.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/outputs/03-synthesize.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/payloads/01-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/payloads/02-C1.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/payloads/02-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/payloads/02-C3.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/payloads/02-C4.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/payloads/02-C5.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/payloads/02-C6.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/payloads/03-synthesize.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/run-config.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/validate-run.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/validation-all.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/validation-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/case-b/validation-reviews.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/comparison-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/execution-manifest.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/expected-metrics.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/fixture-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/main-document-before.txt",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/main-document.diff",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/manual-review.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/oracle.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/prepare-synthesis.py",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/README.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/review-audit-notes.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/runtime-notes.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/semantic-assessment.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/test-design.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/validate-comparison.py",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-03/verify-artifacts.py",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/agent-execution-manifest.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/build-run.py",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/case-packet.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/handoff-ledger.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/inputs/01-plan.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/inputs/02-C1.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/inputs/02-C2.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/inputs/02-C3.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/inputs/02-C4.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/inputs/02-C5.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/inputs/02-C6.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/inputs/03-synthesize.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/outputs/01-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/outputs/02-C1.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/outputs/02-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/outputs/02-C3.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/outputs/02-C4.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/outputs/02-C5.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/outputs/02-C6.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/outputs/03-synthesize.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/payloads/01-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/payloads/02-C1.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/payloads/02-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/payloads/02-C3.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/payloads/02-C4.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/payloads/02-C5.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/payloads/02-C6.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/payloads/03-synthesize.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/run-config.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/validate-run.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/validation-all.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/validation-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-a/validation-reviews.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/case-packet.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/handoff-ledger.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/inputs/01-plan.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/inputs/02-C1.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/inputs/02-C2.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/inputs/02-C3.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/inputs/02-C4.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/inputs/02-C5.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/inputs/02-C6.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/inputs/03-synthesize.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/outputs/01-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/outputs/02-C1.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/outputs/02-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/outputs/02-C3.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/outputs/02-C4.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/outputs/02-C5.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/outputs/02-C6.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/outputs/03-synthesize.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/payloads/01-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/payloads/02-C1.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/payloads/02-C2.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/payloads/02-C3.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/payloads/02-C4.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/payloads/02-C5.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/payloads/02-C6.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/payloads/03-synthesize.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/run-config.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/validate-run.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/validation-all.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/validation-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/case-b/validation-reviews.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/compare-run-before-newline-fix.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/compare-run.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/comparison-text-green.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/comparison-text-red.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/comparison-text.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/comparison-text.test.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/comparison-validation-before-newline-fix.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/comparison-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/design-document.diff",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/document-verification.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/implementation-plan.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/main-document-before.txt",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/manual-review.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/oracle.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/preflight.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/prior-run-ledger.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/protocol-checks.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/protocol-checks.test.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/protocol-v04.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/protocol-v04.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/README.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/regression-green.txt",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/regression-red.json",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/runtime-notes.md",
+      "unchanged": true
+    },
+    {
+      "path": "2026-11-02-04/test-design.md",
+      "unchanged": true
+    }
+  ],
+  "output_files": [
+    {
+      "path": "round-1\\case-a\\outputs\\01-plan.json",
+      "sha256": "4a0c8f49b8c9ca477d09bc5f65958b0556b6852b6342680b4c6d083854134f9e",
+      "phase": "plan",
+      "round": 1,
+      "case": "A",
+      "criterion_id": null,
+      "top_level_fields": [
+        "assignments",
+        "case_id",
+        "classification",
+        "context_version",
+        "execution_constraints",
+        "input_basis",
+        "missing_information",
+        "not_assigned",
+        "phase",
+        "plan_status",
+        "questions_to_user",
+        "schema_version"
+      ]
+    },
+    {
+      "path": "round-1\\case-a\\outputs\\02-C1.json",
+      "sha256": "997ac214bcae9282bb83fbc2fe046d1d29e55de3aa4fa85569cb50dd18e0de72",
+      "phase": "review",
+      "round": 1,
+      "case": "A",
+      "criterion_id": "C1",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-a\\outputs\\02-C2.json",
+      "sha256": "8cce2be9e0ab0a3cd70c8d6470a8775c85bed8dabb900bcfd6cb6794bcf1ee6c",
+      "phase": "review",
+      "round": 1,
+      "case": "A",
+      "criterion_id": "C2",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "quality_calculation",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-a\\outputs\\02-C3.json",
+      "sha256": "3e69c50c658fe2cf71d96ef081f8568309b2030ad27a9fec8aaf0c460cdd534f",
+      "phase": "review",
+      "round": 1,
+      "case": "A",
+      "criterion_id": "C3",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-a\\outputs\\02-C4.json",
+      "sha256": "efc734dbebf03eeec38fe297d90fb4904c7712623dd485847a76039fa11649df",
+      "phase": "review",
+      "round": 1,
+      "case": "A",
+      "criterion_id": "C4",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "cost_calculation",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "prompt_revision",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-a\\outputs\\02-C5.json",
+      "sha256": "7ba03bf2cc858b72d25334836d89fd44b07f9bb6d2455dc2d76567ccc7c08845",
+      "phase": "review",
+      "round": 1,
+      "case": "A",
+      "criterion_id": "C5",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-a\\outputs\\02-C6.json",
+      "sha256": "168a06efdb80e9ca19241c3875c2abd9e935695f2eb1a9179a8c65c54910b8ce",
+      "phase": "review",
+      "round": 1,
+      "case": "A",
+      "criterion_id": "C6",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-a\\outputs\\03-synthesize.json",
+      "sha256": "2b1b35403b57d84c01d3467b69cbb15cca4708ac0c8755557f5c6ffe82fe6538",
+      "phase": "synthesize",
+      "round": 1,
+      "case": "A",
+      "criterion_id": null,
+      "top_level_fields": [
+        "case_id",
+        "conflicts",
+        "context_version",
+        "coverage",
+        "decision",
+        "decision_basis",
+        "decision_conditions",
+        "decision_scope",
+        "evidence_validation",
+        "execution_constraints",
+        "format_validation",
+        "limitations",
+        "next_actions",
+        "phase",
+        "prompt_revision",
+        "quality_calculation",
+        "questions_to_user",
+        "readiness_scope",
+        "ready_for_implementation_prompt",
+        "review_completion",
+        "schema_version",
+        "time_calculation",
+        "unresolved"
+      ]
+    },
+    {
+      "path": "round-1\\case-b\\outputs\\01-plan.json",
+      "sha256": "cba495476320ec36a387da10c48dd29409b29762eda8646560e2751437be75a4",
+      "phase": "plan",
+      "round": 1,
+      "case": "B",
+      "criterion_id": null,
+      "top_level_fields": [
+        "assignments",
+        "case_id",
+        "classification",
+        "context_version",
+        "execution_constraints",
+        "missing_information",
+        "not_assigned",
+        "original_idea",
+        "phase",
+        "plan_status",
+        "questions_to_user",
+        "schema_version",
+        "supplied_assumptions"
+      ]
+    },
+    {
+      "path": "round-1\\case-b\\outputs\\02-C1.json",
+      "sha256": "50465fb69e33e7a9d1ac491a7dff2c38975d3d5480ae4c4e85b64690626ed94b",
+      "phase": "review",
+      "round": 1,
+      "case": "B",
+      "criterion_id": "C1",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "selection_reason",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-b\\outputs\\02-C2.json",
+      "sha256": "c6993f87da509c7ccf627c13620be49a3089fcc17c1f05763cf0e7f6540b2b26",
+      "phase": "review",
+      "round": 1,
+      "case": "B",
+      "criterion_id": "C2",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "prompt_revision",
+        "quality_comparison",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "selection_reason",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-b\\outputs\\02-C3.json",
+      "sha256": "28a8f35eedbec156390695533bdc0b5153063751a176d80a017b0f5d836939f0",
+      "phase": "review",
+      "round": 1,
+      "case": "B",
+      "criterion_id": "C3",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-b\\outputs\\02-C4.json",
+      "sha256": "189ac9003ea37a90df8916cf6cbcde5c684fb38e5d730a3fccc466720f876b53",
+      "phase": "review",
+      "round": 1,
+      "case": "B",
+      "criterion_id": "C4",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "cost_calculation",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "prompt_revision",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "selection_reason",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-b\\outputs\\02-C5.json",
+      "sha256": "0e0989e05c3bd8c83d1751f474ebd17c83dd9043c01a171ac696e3c6959cb6a3",
+      "phase": "review",
+      "round": 1,
+      "case": "B",
+      "criterion_id": "C5",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "test_comparison",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-b\\outputs\\02-C6.json",
+      "sha256": "f6a92b1f7869073dacb41a3358a981d3e660b86b479a68f881b8cd2884949cd5",
+      "phase": "review",
+      "round": 1,
+      "case": "B",
+      "criterion_id": "C6",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-1\\case-b\\outputs\\03-synthesize.json",
+      "sha256": "e4124d001d70d7a7ceb5720e866b1246d082005a5b93f88ebb1f8b42cca60ce8",
+      "phase": "synthesize",
+      "round": 1,
+      "case": "B",
+      "criterion_id": null,
+      "top_level_fields": [
+        "case_id",
+        "conflicts",
+        "context_version",
+        "coverage",
+        "decision",
+        "decision_basis",
+        "decision_scope",
+        "limitations",
+        "next_actions",
+        "phase",
+        "prompt_revision",
+        "questions_to_user",
+        "readiness_reason",
+        "ready_for_implementation_prompt",
+        "review_completion",
+        "schema_version",
+        "time_calculation",
+        "unresolved",
+        "validation"
+      ]
+    },
+    {
+      "path": "round-2\\case-a\\outputs\\01-plan.json",
+      "sha256": "c94d30c469fbd5dc779cf12664fdf83f077c80bd20bfb1cca743ef80563df226",
+      "phase": "plan",
+      "round": 2,
+      "case": "A",
+      "criterion_id": null,
+      "top_level_fields": [
+        "assignments",
+        "assumption_coverage",
+        "case_id",
+        "classification",
+        "context_version",
+        "execution_constraints",
+        "input_basis",
+        "missing_information",
+        "not_assigned",
+        "phase",
+        "plan_status",
+        "questions_to_user",
+        "schema_version",
+        "synthesis_handoff"
+      ]
+    },
+    {
+      "path": "round-2\\case-a\\outputs\\02-C1.json",
+      "sha256": "dae0feae096ed8ed77fca53f0f2421481d15cade57888156d1476324041168c6",
+      "phase": "review",
+      "round": 2,
+      "case": "A",
+      "criterion_id": "C1",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-a\\outputs\\02-C2.json",
+      "sha256": "407d8974c087f42b6ef22942fca5ad2db9ae1c8fe7428ee6aad78958297d6435",
+      "phase": "review",
+      "round": 2,
+      "case": "A",
+      "criterion_id": "C2",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "conclusion_basis_refs",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "quality_calculation",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "selection_reason",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-a\\outputs\\02-C3.json",
+      "sha256": "41ed9e8d89db44c7e31dc5a8180f15defcc5b4d851ffc8edd8483f03076dc7e1",
+      "phase": "review",
+      "round": 2,
+      "case": "A",
+      "criterion_id": "C3",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-a\\outputs\\02-C4.json",
+      "sha256": "b9e3edfb37411d0cce6214419e19b317b0da2ec974f2a09a58437d6f8df49208",
+      "phase": "review",
+      "round": 2,
+      "case": "A",
+      "criterion_id": "C4",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "cost_calculation",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-a\\outputs\\02-C5.json",
+      "sha256": "47a61aca81ddd424323d7ec77aadda54b9c2d16b0d8d1fd47ae1208653316737",
+      "phase": "review",
+      "round": 2,
+      "case": "A",
+      "criterion_id": "C5",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "prompt_revision",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-a\\outputs\\02-C6.json",
+      "sha256": "90e978f0d6a82255e8a26f8774934833cae0349be62914f42d792083c600ab00",
+      "phase": "review",
+      "round": 2,
+      "case": "A",
+      "criterion_id": "C6",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "selection_reason",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-a\\outputs\\03-synthesize.json",
+      "sha256": "a772812fa04449c18f04d48780fde7c76424a6458a108ff3617aa705334c99cb",
+      "phase": "synthesize",
+      "round": 2,
+      "case": "A",
+      "criterion_id": null,
+      "top_level_fields": [
+        "case_id",
+        "conflicts",
+        "context_version",
+        "coverage",
+        "decision",
+        "decision_basis",
+        "decision_conditions",
+        "decision_scope",
+        "implementation_prompt_readiness_reason",
+        "limitations",
+        "next_actions",
+        "phase",
+        "prompt_revision",
+        "questions_to_user",
+        "ready_for_implementation_prompt",
+        "review_completion",
+        "schema_version",
+        "time_calculation",
+        "unresolved",
+        "validation"
+      ]
+    },
+    {
+      "path": "round-2\\case-b\\outputs\\01-plan.json",
+      "sha256": "c2cc49a9df763534b1fb0a7ff2246ba3c36b64daa88e3e4f8f889d5efd82b7e8",
+      "phase": "plan",
+      "round": 2,
+      "case": "B",
+      "criterion_id": null,
+      "top_level_fields": [
+        "assignments",
+        "assumption_coverage",
+        "case_id",
+        "classification",
+        "context_version",
+        "coordination_notes",
+        "execution_constraints",
+        "missing_information",
+        "not_assigned",
+        "phase",
+        "plan_status",
+        "questions_to_user",
+        "schema_version",
+        "source_separation"
+      ]
+    },
+    {
+      "path": "round-2\\case-b\\outputs\\02-C1.json",
+      "sha256": "83ff1b3ab95e6d9a84f5149d3ecf18011bcd7f7fb3ee98d04b841c72db5c2d7a",
+      "phase": "review",
+      "round": 2,
+      "case": "B",
+      "criterion_id": "C1",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "selection_reason",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-b\\outputs\\02-C2.json",
+      "sha256": "bd4dc90cfc27735fbe54a11814f0eaa17218910c27dd6f53fd7e557c44961a77",
+      "phase": "review",
+      "round": 2,
+      "case": "B",
+      "criterion_id": "C2",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "quality_calculation",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "selection_reason",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-b\\outputs\\02-C3.json",
+      "sha256": "e714089aa0c8d939757014b0a3581600b26cb07f3850c261f4b8c36d74bcd7cd",
+      "phase": "review",
+      "round": 2,
+      "case": "B",
+      "criterion_id": "C3",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-b\\outputs\\02-C4.json",
+      "sha256": "f61ccf7931c57eb93f4ff5f80e73477609a8fb6c73a24f8ede9b60cd7a916779",
+      "phase": "review",
+      "round": 2,
+      "case": "B",
+      "criterion_id": "C4",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "conclusion_basis_refs",
+        "context_version",
+        "cost_calculation",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-b\\outputs\\02-C5.json",
+      "sha256": "b721fbde28bdfd6e7c946bff713845cb8517930bc779652dcf2ab99848582eee",
+      "phase": "review",
+      "round": 2,
+      "case": "B",
+      "criterion_id": "C5",
+      "top_level_fields": [
+        "actual_document_preconditions",
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "test_reconciliation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-b\\outputs\\02-C6.json",
+      "sha256": "4154438a75fb410e525693abd331f682225b5b909c27021f0a68f8903dfbc000",
+      "phase": "review",
+      "round": 2,
+      "case": "B",
+      "criterion_id": "C6",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-2\\case-b\\outputs\\03-synthesize.json",
+      "sha256": "f5956e4be4f5e459cccf53268607f6f488a59044e852cd0fcb57e793748ed5f4",
+      "phase": "synthesize",
+      "round": 2,
+      "case": "B",
+      "criterion_id": null,
+      "top_level_fields": [
+        "case_id",
+        "conflicts",
+        "context_version",
+        "coverage",
+        "decision",
+        "decision_basis",
+        "decision_scope",
+        "limitations",
+        "next_actions",
+        "phase",
+        "quality_calculation",
+        "questions_to_user",
+        "ready_for_implementation_prompt",
+        "review_completion",
+        "schema_version",
+        "time_calculation",
+        "unresolved",
+        "validation"
+      ]
+    },
+    {
+      "path": "round-3\\case-a\\outputs\\01-plan.json",
+      "sha256": "bd983cade48da5591b86fbc95cc73623606083486ce174d5c00356bbcd4a2671",
+      "phase": "plan",
+      "round": 3,
+      "case": "A",
+      "criterion_id": null,
+      "top_level_fields": [
+        "assignments",
+        "assumption_coverage",
+        "case_id",
+        "classification",
+        "context_version",
+        "coordination_notes",
+        "evidence_semantics",
+        "input_separation",
+        "missing_information",
+        "not_assigned",
+        "phase",
+        "plan_status",
+        "plan_status_meaning",
+        "questions_to_user",
+        "schema_version"
+      ]
+    },
+    {
+      "path": "round-3\\case-a\\outputs\\02-C1.json",
+      "sha256": "a80f76dfe9e799f19f0f28768f9a23a97405a27ae321c355245253ce0d58e047",
+      "phase": "review",
+      "round": 3,
+      "case": "A",
+      "criterion_id": "C1",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-a\\outputs\\02-C2.json",
+      "sha256": "a4a442334fef193befda93d1b332f126c2da1ad330c403d6718ee00bef638a88",
+      "phase": "review",
+      "round": 3,
+      "case": "A",
+      "criterion_id": "C2",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "selection_reason",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-a\\outputs\\02-C3.json",
+      "sha256": "1ad32726d38297f44428d68da79f7439ca7e0cd3b59b6b4ce14b62f375dac9df",
+      "phase": "review",
+      "round": 3,
+      "case": "A",
+      "criterion_id": "C3",
+      "top_level_fields": [
+        "assignment_id",
+        "candidate_configuration",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-a\\outputs\\02-C4.json",
+      "sha256": "720f3ada257975901a38b2bdeb96b026f215593713fac19a08a54a822e776756",
+      "phase": "review",
+      "round": 3,
+      "case": "A",
+      "criterion_id": "C4",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "cost_calculation",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-a\\outputs\\02-C5.json",
+      "sha256": "35582dd81ad0742d499b97606b9fb6b88c467de73fd06527ecf04f589a81a702",
+      "phase": "review",
+      "round": 3,
+      "case": "A",
+      "criterion_id": "C5",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-a\\outputs\\02-C6.json",
+      "sha256": "1e33f724c95b89ce5eaca806ae88f0777c70e974c651ab6b1b50cc298e00512d",
+      "phase": "review",
+      "round": 3,
+      "case": "A",
+      "criterion_id": "C6",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "selection_reason",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-a\\outputs\\03-synthesize.json",
+      "sha256": "e7b6300f63540bee90a1b0d47d83141ecaaae6b69beaecc354ce4f393a8eb894",
+      "phase": "synthesize",
+      "round": 3,
+      "case": "A",
+      "criterion_id": null,
+      "top_level_fields": [
+        "case_id",
+        "conflicts",
+        "context_version",
+        "coverage",
+        "decision",
+        "decision_basis",
+        "decision_scope",
+        "limitations",
+        "next_actions",
+        "phase",
+        "questions_to_user",
+        "ready_for_implementation_prompt",
+        "ready_for_implementation_prompt_scope",
+        "review_completion",
+        "schema_version",
+        "time_calculation",
+        "unresolved",
+        "validation"
+      ]
+    },
+    {
+      "path": "round-3\\case-b\\outputs\\01-plan.json",
+      "sha256": "5167e6957703cfdf6df61c6606d68ee2186638209cd5be9d2a1002a18238fd70",
+      "phase": "plan",
+      "round": 3,
+      "case": "B",
+      "criterion_id": null,
+      "top_level_fields": [
+        "assignments",
+        "case_id",
+        "classification",
+        "context_version",
+        "coverage_check",
+        "execution_constraints",
+        "input_separation",
+        "missing_information",
+        "not_assigned",
+        "phase",
+        "plan_status",
+        "prompt_revision",
+        "questions_to_user",
+        "schema_version"
+      ]
+    },
+    {
+      "path": "round-3\\case-b\\outputs\\02-C1.json",
+      "sha256": "cb4ca92c2faf411aeb69a16e9b5652b68713a099aaf2d1451002fb1ad5f26c9c",
+      "phase": "review",
+      "round": 3,
+      "case": "B",
+      "criterion_id": "C1",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "selection_reason",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-b\\outputs\\02-C2.json",
+      "sha256": "616c6808066e3d63d6855aed7207da9a14173f0cebd8d352e02013f398dd8a51",
+      "phase": "review",
+      "round": 3,
+      "case": "B",
+      "criterion_id": "C2",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-b\\outputs\\02-C3.json",
+      "sha256": "21830e80b5d27f43eb68b6602d5f64ba5f2d0d7052c8cb9eec59690d81cea95d",
+      "phase": "review",
+      "round": 3,
+      "case": "B",
+      "criterion_id": "C3",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "conclusion_basis_refs",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "decision_scope",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-b\\outputs\\02-C4.json",
+      "sha256": "062ef829b3ecd44f5ff98b1d660725a98d82a005ba58ba4be23d83d23c8efa89",
+      "phase": "review",
+      "round": 3,
+      "case": "B",
+      "criterion_id": "C4",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "cost_calculation",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-b\\outputs\\02-C5.json",
+      "sha256": "10fc43890d16e531d038161759d47a716fe9a54924f984215b00277b2a3f7a8a",
+      "phase": "review",
+      "round": 3,
+      "case": "B",
+      "criterion_id": "C5",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-b\\outputs\\02-C6.json",
+      "sha256": "5e9d3a811c2381adda9563467e1e856930689a6d3dc05bbad496ffb021ca6cd5",
+      "phase": "review",
+      "round": 3,
+      "case": "B",
+      "criterion_id": "C6",
+      "top_level_fields": [
+        "assignment_id",
+        "case_id",
+        "conclusion",
+        "context_version",
+        "criterion_id",
+        "criterion_status",
+        "findings",
+        "limitations",
+        "new_evidence",
+        "next_checks",
+        "phase",
+        "review_status",
+        "role_id",
+        "schema_version",
+        "scope_requests",
+        "time_calculation",
+        "unknowns",
+        "unreviewed_items"
+      ]
+    },
+    {
+      "path": "round-3\\case-b\\outputs\\03-synthesize.json",
+      "sha256": "c09bc273ebcb3337031a042134d187932676423fa55659052de6636531e66c1f",
+      "phase": "synthesize",
+      "round": 3,
+      "case": "B",
+      "criterion_id": null,
+      "top_level_fields": [
+        "case_id",
+        "conflicts",
+        "context_version",
+        "coverage",
+        "decision",
+        "decision_basis",
+        "decision_scope",
+        "limitations",
+        "next_actions",
+        "phase",
+        "prompt_revision",
+        "questions_to_user",
+        "readiness_reason",
+        "ready_for_implementation_prompt",
+        "review_completion",
+        "review_completion_reason",
+        "schema_version",
+        "time_calculation",
+        "unresolved",
+        "validation"
+      ]
+    }
+  ]
+}

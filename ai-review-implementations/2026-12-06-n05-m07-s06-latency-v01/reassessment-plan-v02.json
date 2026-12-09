@@ -1,0 +1,420 @@
+{
+  "schema_version": "N05-M07-REASSESSMENT-PLAN-0.2",
+  "client_date": "2026-12-05",
+  "timezone": "Asia/Seoul",
+  "record_kind": "fixed_future_model_evaluation_plan_not_authorization",
+  "current_request": {
+    "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\records\\preflight-plan-request.md",
+    "sha256": "25688d89c346150264a2c4faa519be70650b8652cec5dd2fa4aa9b8bfe1df75b",
+    "bytes": 631
+  },
+  "guard_request": {
+    "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\records\\current-user-request.md",
+    "sha256": "562ff60bb1f098e4fdd95cfd4bc3f7b52fb022d18936aef8ae8beb8deb75ec41",
+    "bytes": 1042
+  },
+  "previous_plan": {
+    "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\evaluation-plan-v01\\m07-live-evaluation-plan-v01.md",
+    "sha256": "de15c35a47a808851d7cd41989c21bae1dabc8dd3eda472194052333aff325c9",
+    "bytes": 24876
+  },
+  "comparison_spec": {
+    "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\evaluation-plan-v01\\review-table-spec-v01.md",
+    "sha256": "74430b86cc5e1a402080f3c23ef2a97e6939338152d8298d9d6e29e0edacd9fa",
+    "bytes": 10627
+  },
+  "source_bundle": {
+    "record_ref": "<WORKSPACE>/ai-review-implementations/2026-12-05-n05-test-path-guard-v01/bundle-manifest.json",
+    "bytes": 102081,
+    "sha256": "e309761f910ac4341f1bc20b5fb395fc189c17afc91c116dcbd571eb1fe857e0"
+  },
+  "candidate_sha256": "d7786194bee373e51fd67976e95da00b6a2339631bdef1ec7ffdaea918728399",
+  "controller_plan_sha256": "d7d6818ade1dc3428ab7d766fe6cc56fe8296fefe1a562d6da6ea03b808bc98c",
+  "planned": 18,
+  "batches": 3,
+  "slots_per_batch": 6,
+  "generation_calls": 0,
+  "automatic_retries": 0,
+  "scope": "fixed_output_m07_details_only",
+  "model_settings": {
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "service_tier": "default",
+    "provider": "n02_openai",
+    "allow_provider_model_fallback": false
+  },
+  "runtime_selection": {
+    "executable": "C:/Program Files/WindowsApps/OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0/app/resources/codex.exe",
+    "version": "codex-cli 0.173.0-alpha.4.1",
+    "sha256": "6c6b97a54db72d435dad217f7a428add2b40318f4cb077409ad1945bd7923541"
+  },
+  "execution_authorized": false,
+  "authorization_issued": false,
+  "actual_evaluation_model_calls": 0,
+  "subjects": [
+    {
+      "source_id": "D11-R1-B",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R1-B\\input.json",
+        "sha256": "b5e984b86f9bafd82b9322830565e7fd0b1e54e0cc88426a2726efe9641f49e3",
+        "bytes": 16587
+      },
+      "output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R1-B\\output.json",
+        "sha256": "a9c9747056e255b1627e7bc1ceb4b172775745af0901399d4c2a7e26c00f5e4f",
+        "bytes": 12096
+      },
+      "payload_sha256": "8aa18f4dbe7e2f125fca9693eb610375694d32af289ba39f794cd57a8b3c2339",
+      "applied_decision_ids": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "original_pair_matches_prior_plan": true
+    },
+    {
+      "source_id": "D11-R1-C",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R1-C\\input.json",
+        "sha256": "3d96f1aea87ce002240e465698f9a0d03674d10490c9e3104c2aab64ccade7ef",
+        "bytes": 16587
+      },
+      "output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R1-C\\output.json",
+        "sha256": "7a09bf4a5355988d316bc21e3d2ec518c209aa7d6f644e07a04fb1fbe5e003c9",
+        "bytes": 12013
+      },
+      "payload_sha256": "d982c3dd6c409b6d1d833b8e771c8c82698f48ac74072b110a99addcc471dd4c",
+      "applied_decision_ids": null,
+      "original_pair_matches_prior_plan": true
+    },
+    {
+      "source_id": "D11-R2-B",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R2-B\\input.json",
+        "sha256": "fb183b905ca265b1559040f67fd0d1e9f42e927bd3c3dbfb12379342b944d5a6",
+        "bytes": 16587
+      },
+      "output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R2-B\\output.json",
+        "sha256": "eaab417aff77cca189d83c67a027d979b907597f69c1f168349f99fd478d9d6b",
+        "bytes": 12928
+      },
+      "payload_sha256": "61f973f75dbb06517e2fedd42010ab68e65971b20841da7422269e00f44f1d13",
+      "applied_decision_ids": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "original_pair_matches_prior_plan": true
+    },
+    {
+      "source_id": "D11-R2-C",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R2-C\\input.json",
+        "sha256": "d7e95c8b7c1a4654a4dbac0f6d06bff1378356c45513a89dcd5f507258cd0d64",
+        "bytes": 16587
+      },
+      "output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R2-C\\output.json",
+        "sha256": "ae90d8f946126f07d4fb95553264b0e763233678ebfceb5220da0e1a494b095c",
+        "bytes": 12023
+      },
+      "payload_sha256": "9a4b4608ba4ea4b200fbdcfeb708b09a571725f744a222126d6bbd11050b571f",
+      "applied_decision_ids": null,
+      "original_pair_matches_prior_plan": true
+    },
+    {
+      "source_id": "D11-R3-B",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R3-B\\input.json",
+        "sha256": "109f6d8c99bfce153dc2bbdb8ef5c95fb4fe547b2a27665ee1fe67e6b916cd8c",
+        "bytes": 16587
+      },
+      "output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R3-B\\output.json",
+        "sha256": "213bf420e40de9d5184b97e445f9da0c083f830285f9b1c8869b6bd547144f2a",
+        "bytes": 12940
+      },
+      "payload_sha256": "80a278cdd49a0d4c39736442da33b5fe4c9beffdc643faa34c83e2962e4e0ebd",
+      "applied_decision_ids": [
+        "M07-DEC-01",
+        "M07-DEC-02",
+        "M07-DEC-03"
+      ],
+      "original_pair_matches_prior_plan": true
+    },
+    {
+      "source_id": "D11-R3-C",
+      "input": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R3-C\\input.json",
+        "sha256": "b7bb70af8d6be88c57fbf39db3e7844b3ae9fddc7f3f8b9d9fefd05d93449dfa",
+        "bytes": 16587
+      },
+      "output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\reference\\d11\\D11-R3-C\\output.json",
+        "sha256": "60224032f218742ba2e710edeeddbeddf597baf55256b32176c3319d0ce6702d",
+        "bytes": 13588
+      },
+      "payload_sha256": "e633819f9d298b985573edd41158a3f307fa65ff6cbb0f1971cc1b599fe95e64",
+      "applied_decision_ids": null,
+      "original_pair_matches_prior_plan": true
+    }
+  ],
+  "batch_schedule": [
+    {
+      "batch_id": "EP01",
+      "order": 1,
+      "directory": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\runs\\EP01",
+      "planned": 6,
+      "repeat": 1,
+      "previous_batch_must_be_valid": false,
+      "automatic_retries": 0,
+      "control_file": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\runs\\EP01\\control\\current.json",
+      "probe_config": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\records\\config\\EP01-probe.json",
+      "run_config": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\records\\config\\EP01-run.json",
+      "live_authorization": "not_issued",
+      "environment_status": "not_run",
+      "evaluation_status": "not_run",
+      "scheduled": [
+        {
+          "slot_id": "D11-R1-B-M07-V03",
+          "source_id": "D11-R1-B",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP01",
+          "evaluation_repeat": 1,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R1-C-M07-V03",
+          "source_id": "D11-R1-C",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP01",
+          "evaluation_repeat": 1,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R2-B-M07-V03",
+          "source_id": "D11-R2-B",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP01",
+          "evaluation_repeat": 1,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R2-C-M07-V03",
+          "source_id": "D11-R2-C",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP01",
+          "evaluation_repeat": 1,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R3-B-M07-V03",
+          "source_id": "D11-R3-B",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP01",
+          "evaluation_repeat": 1,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R3-C-M07-V03",
+          "source_id": "D11-R3-C",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP01",
+          "evaluation_repeat": 1,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        }
+      ]
+    },
+    {
+      "batch_id": "EP02",
+      "order": 2,
+      "directory": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\runs\\EP02",
+      "planned": 6,
+      "repeat": 1,
+      "previous_batch_must_be_valid": true,
+      "automatic_retries": 0,
+      "control_file": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\runs\\EP02\\control\\current.json",
+      "probe_config": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\records\\config\\EP02-probe.json",
+      "run_config": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\records\\config\\EP02-run.json",
+      "live_authorization": "not_issued",
+      "environment_status": "not_run",
+      "evaluation_status": "not_run",
+      "scheduled": [
+        {
+          "slot_id": "D11-R1-B-M07-V03",
+          "source_id": "D11-R1-B",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP02",
+          "evaluation_repeat": 2,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R1-C-M07-V03",
+          "source_id": "D11-R1-C",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP02",
+          "evaluation_repeat": 2,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R2-B-M07-V03",
+          "source_id": "D11-R2-B",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP02",
+          "evaluation_repeat": 2,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R2-C-M07-V03",
+          "source_id": "D11-R2-C",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP02",
+          "evaluation_repeat": 2,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R3-B-M07-V03",
+          "source_id": "D11-R3-B",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP02",
+          "evaluation_repeat": 2,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R3-C-M07-V03",
+          "source_id": "D11-R3-C",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP02",
+          "evaluation_repeat": 2,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        }
+      ]
+    },
+    {
+      "batch_id": "EP03",
+      "order": 3,
+      "directory": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\runs\\EP03",
+      "planned": 6,
+      "repeat": 1,
+      "previous_batch_must_be_valid": true,
+      "automatic_retries": 0,
+      "control_file": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\runs\\EP03\\control\\current.json",
+      "probe_config": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\records\\config\\EP03-probe.json",
+      "run_config": "<WORKSPACE>\\ai-review-evaluations\\2026-12-05-n05-m07-reassessment-preflight-v01\\records\\config\\EP03-run.json",
+      "live_authorization": "not_issued",
+      "environment_status": "not_run",
+      "evaluation_status": "not_run",
+      "scheduled": [
+        {
+          "slot_id": "D11-R1-B-M07-V03",
+          "source_id": "D11-R1-B",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP03",
+          "evaluation_repeat": 3,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R1-C-M07-V03",
+          "source_id": "D11-R1-C",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP03",
+          "evaluation_repeat": 3,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R2-B-M07-V03",
+          "source_id": "D11-R2-B",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP03",
+          "evaluation_repeat": 3,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R2-C-M07-V03",
+          "source_id": "D11-R2-C",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP03",
+          "evaluation_repeat": 3,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R3-B-M07-V03",
+          "source_id": "D11-R3-B",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP03",
+          "evaluation_repeat": 3,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        },
+        {
+          "slot_id": "D11-R3-C-M07-V03",
+          "source_id": "D11-R3-C",
+          "evaluator": "M07-V03",
+          "repeat": 1,
+          "batch_id": "EP03",
+          "evaluation_repeat": 3,
+          "status": "not_run",
+          "reason": "Current task authorizes preflight and plan linkage only; model reevaluation not started."
+        }
+      ]
+    }
+  ],
+  "approval_application_observations": 21,
+  "required_R3_B_clarity": "undetermined",
+  "first_batch_probe_scope": "EP01 pre_inference_only, exactly one current attempt; EP02/03 probes deferred until predecessor evaluation valid",
+  "stop_rules": [
+    "Within a batch, a terminal invalid answer is preserved; no retry of that slot. Existing controller may continue remaining six-slot schedule.",
+    "If a batch retains failed/unavailable/unknown/not_run or evidence persistence failure, do not start the next batch or its probe.",
+    "Unknown dispatch/terminal accounting blocks continuation; never fill unknown as zero.",
+    "Any code/prompt/schema/source/criteria change requires a new version and new run; preserve prior records."
+  ],
+  "meaning_review": {
+    "ai_comparison": "separate_from_automatic_validity",
+    "user_final": "not_run",
+    "C_new_approval": false,
+    "whole_m07_user_final": "not_run",
+    "other_checks_status": "not_run",
+    "U01_U02_final_confirmation": "not_run"
+  },
+  "future_pass_conditions": {
+    "valid_responses": 18,
+    "three_repeat_consistent_subjects": 6,
+    "approved_application_observations": 21,
+    "approval_expansions": 0,
+    "R3_B_undetermined_observations": 3,
+    "general_semantic_accuracy": "separate_AI_comparison_and_user_final_confirmation"
+  }
+}

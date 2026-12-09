@@ -1,0 +1,11 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+const root=import.meta.dirname,phase=process.argv[2];if(!['before','after'].includes(phase))throw new Error('Explicit before/after phase required');
+const hash=b=>createHash('sha256').update(b).digest('hex'),prep=JSON.parse(await readFile(join(root,'records/preparation.json'))),source=prep.source_directory;
+const manifestBytes=await readFile(prep.source_manifest.record_ref);if(hash(manifestBytes)!==prep.source_manifest.sha256)throw new Error('Source manifest changed');
+const files=JSON.parse(manifestBytes).files,errors=[];let next=0,checked=0;
+await Promise.all(Array.from({length:16},async()=>{for(;;){const at=next++;if(at>=files.length)return;const f=files[at],path=resolve(source,f.path);if(!path.startsWith(resolve(source)+'/')&&!path.startsWith(resolve(source)+'\\'))throw new Error('Manifest outside source');try{const b=await readFile(path);if(b.length!==f.bytes||hash(b)!==f.sha256)errors.push(f.path);}catch(e){errors.push(f.path+': '+e.code);}checked++;if(checked%25000===0)console.log(JSON.stringify({phase,checked,total:files.length}));}}));
+const finalBytes=await readFile(prep.source_final.record_ref);if(hash(finalBytes)!==prep.source_final.sha256)errors.push('records/final-check.json changed');
+const result={phase,checked_at:new Date().toISOString(),status:errors.length?'failed':'passed',source_directory:source,manifest_sha256:prep.source_manifest.sha256,files_checked:checked,source_final_unchanged:hash(finalBytes)===prep.source_final.sha256,errors};
+await writeFile(join(root,'records/preservation-'+phase+'.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(result));if(errors.length)process.exitCode=1;

@@ -1,0 +1,32 @@
+import {spawnSync} from 'node:child_process';
+import {mkdirSync,readdirSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {join,resolve} from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {candidateSnapshot} from '../evaluation/preflight.mjs';
+import {ArtifactStore,readPath} from '../src/artifacts.mjs';
+import {inspectPreparation} from '../preparation/readiness.mjs';
+const root=fileURLToPath(new URL('../../',import.meta.url));
+const tag=(process.argv[2]??'suite').replace(/[^a-z0-9-]/gi,'-');
+const preparation=inspectPreparation(root);
+const preparationDir=join(root,'records/preparation-checks');mkdirSync(preparationDir,{recursive:true});
+const preparationPath=join(preparationDir,tag+'-'+Date.now()+'-'+randomUUID().slice(0,8)+'.json');
+writeFileSync(preparationPath,JSON.stringify({...preparation,checked_at:new Date().toISOString(),tests_started:preparation.status==='passed'?null:0},null,2)+'\n',{flag:'wx'});
+if(preparation.status!=='passed'){
+ console.error('COPY_PREPARATION_BLOCKED '+preparationPath);console.error(preparation.errors.join('\n'));
+ process.exit(1);
+}
+const requested=process.argv.slice(3);
+const paths=requested.length?requested.map(p=>resolve(root,p)):readdirSync(join(root,'candidate/test')).filter(p=>p.endsWith('.test.mjs')).map(p=>join(root,'candidate/test',p));
+const before=candidateSnapshot().sha256;
+const started=new Date().toISOString(),result=spawnSync(process.execPath,['--test','--test-reporter=spec',...paths],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});
+const id=tag+'-'+Date.now()+'-'+randomUUID().slice(0,8);const dir=join(root,'records/test-runs');mkdirSync(dir,{recursive:true});
+const record={id,started_at:started,preparation_check:preparationPath,command:[process.execPath,'--test',...paths],exit_code:result.status,signal:result.signal,error:result.error?.message??null,stdout:result.stdout??'',stderr:result.stderr??'',actual_model_calls:0};
+const stat=key=>{const m=record.stdout.match(new RegExp('^(?:ℹ\\s*)?'+key+'\\s+(\\d+)','m'));return m?Number(m[1]):null;};
+Object.assign(record,{candidate_sha256:before,candidate_sha256_after:candidateSnapshot().sha256,full_suite:requested.length===0,test_count:stat('tests'),failed:stat('fail'),passed:stat('pass')});
+writeFileSync(join(dir,id+'.json'),JSON.stringify(record,null,2)+'\n',{flag:'wx'});
+writeFileSync(join(dir,id+'.txt'),record.stdout+record.stderr,{flag:'wx'});
+process.stdout.write(record.stdout+record.stderr);console.log('PRESERVED_TEST_RECORD '+join(dir,id+'.json'));
+if(record.full_suite&&record.exit_code===0&&record.failed===0&&record.candidate_sha256===record.candidate_sha256_after){const store=new ArtifactStore(join(root,'records/local-checks'));const proof=store.append('local-check',{schema_version:'N05-LOCAL-CHECK-0.1',exit_code:0,actual_model_calls:0,candidate_sha256:before,test_count:record.test_count,failed:0,raw_test_record:readPath(join(dir,id+'.json'),{roots:[root]}).descriptor});console.log('LOCAL_CHECK_PROOF '+proof.record_ref);}
+process.exitCode=typeof result.status==='number'?result.status:1;
+

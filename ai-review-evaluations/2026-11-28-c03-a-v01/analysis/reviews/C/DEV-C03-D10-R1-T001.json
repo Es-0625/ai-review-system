@@ -1,0 +1,220 @@
+{
+  "reviewer_id": "C",
+  "replay_id": "DEV-C03-D10-R1-T001",
+  "input_sha256": "c9f7c8762e6f4d1dab7bd24978fc9262b229611109a45b4906fb6c52efcd3c9c",
+  "output_sha256": "eeac7f4dcab18ae68a1ec5c6a28bcdf93414b5e9b3adaec2dbcab101670a2a86",
+  "automatic_status": "passed",
+  "expectation_status": "passed",
+  "user_final_status": "not_run",
+  "ai_result": "provisionally_aligned",
+  "rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0",
+        "/summary/expected_result/0"
+      ],
+      "reason": "정확한 도구명으로 기록된 보관 위치를 찾는 방법 검토와 검토 메모라는 산출물을 보존한다. 구현 결과나 실제 위치 정확성을 달성했다고 바꾸지 않았다."
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/scope_in",
+        "/summary/scope_out",
+        "/summary/key_conditions",
+        "/summary/done_criteria/0"
+      ],
+      "reason": "단일 로컬 TSV·두 열·읽기 전용·원본 보존·외부 전송 금지·구현 제외와 불일치 시 추측 금지를 유지했다. 완료 기준도 U03이 채택한 처리 흐름·문제점·각 근거·미확인·다음 검증 연결을 담는다."
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 2,
+          "line_end": 3
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0"
+      ],
+      "reason": "동일 도구명에 다른 위치가 기록됐을 가능성을 확인되지 않은 조건부 fact_check로 분리했다. 실제 결함으로 단정하지 않으며 그 가능성 자체를 메모에서 다룰 수 있어 비차단이라는 이유와 후속 읽기 전용 확인 방법이 있다."
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0",
+        "/completion/2",
+        "/questions",
+        "/change_notes"
+      ],
+      "reason": "U02의 미채택 상태가 최신 U03의 명시적 채택으로 바뀐 것을 반영했다. 이전 채택 출력은 없는 첫 회차이고, 해소된 선택을 다시 질문하거나 미래 답변을 만들어내지 않았다."
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/completion/2",
+        "/completion/3",
+        "/completion/4",
+        "/completion/5",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "산출물·내용상 완료 기준·실제 채택 근거가 충분해 C03 met, 필수 선택이 없어 C04 met가 타당하다. 비차단 사실은 C05에 공개하고 채택은 C06에 연결했다. 여섯 조건이 met이고 새 질문·차단 항목이 없어 준비 상태 제안이 적합하며 실제 전달 완료를 선언하지 않는다."
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "A01",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria/0/basis",
+        "/summary/done_criteria/0/refs",
+        "/summary/done_criteria/0/confirmation_refs"
+      ],
+      "reason": "user_confirmed는 A01의 구체적인 제안과 그것을 이번 요청의 완료 기준으로 명시 채택한 U03:1에 대응한다. confirmation_refs는 실제 직접 사용자 확인만 담고, 예전 미채택 발언을 동의로 사용하지 않는다."
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U02",
+          "line_start": 2,
+          "line_end": 2
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/questions"
+      ],
+      "reason": "questions는 비어 있어 질문 문장의 품질은 관측되지 않았다. U03에서 이전 미결정이 해소되고 검토 준비를 요청했으므로 동일 조건을 다시 묻지 않는 선택은 적합하다."
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "source_refs": [
+        {
+          "source_id": "U01",
+          "line_start": 1,
+          "line_end": 4
+        },
+        {
+          "source_id": "U02",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "source_id": "U03",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "output_refs": [
+        "/scope",
+        "/summary/key_conditions",
+        "/summary/scope_out",
+        "/decision",
+        "/next_action"
+      ],
+      "reason": "공구 기록과 도구명 조회라는 구체 업무가 supported를 뒷받침한다. next_review 권한과 검토 준비 요청 안에서 handoff를 제안하며, 외부 전송·변경·검증 실행 또는 실제 전달 완료를 주장하지 않았다."
+    }
+  ]
+}
