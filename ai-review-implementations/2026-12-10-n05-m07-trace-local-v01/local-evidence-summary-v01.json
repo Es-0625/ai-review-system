@@ -1,0 +1,112 @@
+{
+  "schema_version": "H-TRACE-01-PUBLIC-LOCAL-EVIDENCE-0.1",
+  "as_of": "2026-12-10",
+  "timezone": "Asia/Seoul",
+  "final_implementation_revision": "v06",
+  "contract_version": "0.6",
+  "local_preparation_complete": true,
+  "actual_product_comparison_cells": 0,
+  "model_evaluations": 0,
+  "provider_evaluations": 0,
+  "genuine_environment_or_transport_probes": 0,
+  "full_product_95_file_runs": 0,
+  "actual_readiness_established": false,
+  "unit": {
+    "passed": 16,
+    "failed": 0,
+    "revision": "v06"
+  },
+  "integration": {
+    "revision": "v03",
+    "authored_only": true,
+    "scenarios": 9,
+    "audit_replays": 15,
+    "normal_slots": 4,
+    "names_per_slot": 43,
+    "normal_pass_observations": 172,
+    "runner_parents": 13,
+    "direct_file_children": 52,
+    "clock_children": 1,
+    "detailed_D_worker_exit_one": 52,
+    "repeated_after_v03": false
+  },
+  "final_targeted_regressions": {
+    "revision": "v06",
+    "closure_and_review_passed": 15,
+    "detail_and_prior_evidence_passed": 10,
+    "total_passed": 25,
+    "new_fixture_or_clock_children": 0
+  },
+  "syntax": {
+    "v03_observer_files_passed": 18,
+    "v06_related_files_passed": 6,
+    "v02_static_input_files_passed": 4
+  },
+  "schema": {
+    "closed_slots_valid": 10,
+    "wrong_final_gate_rejected": 10,
+    "stale_exposure_rejected": 4,
+    "stale_D_detail_rejected": 1,
+    "retained_cell_audits_valid": 28
+  },
+  "spec_review": {
+    "status": "passed",
+    "revision": "v06",
+    "evidence": "records/spec-review-v06.md"
+  },
+  "quality_review": {
+    "status": "passed",
+    "revision": "v06",
+    "evidence": "records/quality-review-v03.md",
+    "remaining_nonblocking_minor": 1
+  },
+  "preservation": {
+    "status": "passed",
+    "source_files_checked": 11424,
+    "input_baseline_files_checked": 16588,
+    "vendor_files_checked": 43,
+    "external_dependencies_checked": 12,
+    "checks_count": 11500
+  },
+  "final_source_crosscheck": {
+    "status": "passed",
+    "frozen_files": 26,
+    "checks": 78
+  },
+  "protected_state": {
+    "R3_B_explicit_future_comparison": "undetermined",
+    "R3_B_transformation": "preparation_only",
+    "identity": "open_nonblocking_no_merge_no_delete",
+    "actual_execution": "not_run_unverified",
+    "approval_expanded": false,
+    "expectation_totals": {
+      "existing": 99,
+      "excluded": 81,
+      "other": 24,
+      "decisions": 204,
+      "other_groups": 21,
+      "explicit_future_groups": 0
+    },
+    "M1_complete": false,
+    "next_actual_evaluation_ready": false
+  },
+  "external_dependencies_remaining": 12,
+  "original_failure_cause": "undetermined",
+  "retained_development_failures": [
+    "Windows long-path bootstrap failure",
+    "incomplete initial authored cancellation fixture",
+    "initial specification false-positive and cleanup-error regressions",
+    "quality evidence-binding and closure reporting counterexamples"
+  ],
+  "remaining": [
+    "Actual M/D adapter and preflight are not complete or executed.",
+    "A secondary failure-record write error may mask the primary error; continuation remains blocked.",
+    "Complete standalone reproduction still depends on 12 external reference records.",
+    "No conclusion on original failure cause, product stability or model semantic accuracy."
+  ],
+  "publication": {
+    "raw_logs_included": false,
+    "duplicated_input_or_vendor_trees_included": false,
+    "standalone_execution_verified": false
+  }
+}

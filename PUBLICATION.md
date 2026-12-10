@@ -40,3 +40,9 @@
 [실행 조건 비교와 다음 가설](ai-review-planning/2026-12-10-n05-m07-execution-conditions-v01/execution-conditions-and-next-hypothesis-v01.md), [근거 요약](ai-review-planning/2026-12-10-n05-m07-execution-conditions-v01/evidence-summary-v01.json)을 추가하고 README·현재 상태·문서 색인·이 공개 정책을 갱신했습니다. 원시 로그·중간 분석 기록은 공개하지 않았으며, 기존 실행·실패 보고서와 초기 공개 스냅샷은 보존했습니다.
 
 변경 경로·이전/현재 해시·검사 범위는 [갱신 명세](reports/publication-update-2026-12-10.json)에 있습니다. 이 문서 갱신은 추가 제품 검사·모델 평가나 최초 오류 해결을 뜻하지 않습니다.
+
+## 2026-12-10 M/D 로컬 관측 준비 갱신
+
+[새 적용본의 소스·규약·계획과 결과](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/START-HERE-trace-local-v01.md)를 추가하고 README·현재 상태·색인을 갱신했습니다. 재사용 vendor 43개는 기존 공개 경로를 안내하고 중복 복제하지 않았습니다. M/D 입력 사본, 원시 실행·검토 로그, 대형 원본 지문은 로컬에 보존합니다. [소스 안내](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/PUBLIC-SOURCE-NOTES.md)를 함께 읽으세요.
+
+변경 경로와 지문은 [이번 갱신 명세](reports/publication-update-2026-12-10-trace-local.json)에 있습니다. 초기 스냅샷과 앞선 갱신 명세는 변경하지 않았습니다. 이번 검증은 로컬 가상 자료에 대한 것이며 실제 M/D 제품 비교나 최초 오류 해결을 뜻하지 않습니다.

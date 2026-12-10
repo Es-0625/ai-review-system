@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:local:h-trace-01:output:0.6",
+  "title": "H-TRACE-01 closed local cell audit",
+  "type": "object",
+  "required": [
+    "schema_version", "cell_id", "mode", "execution_outcome", "common_evidence_status",
+    "detail_trace_status", "exposure", "can_continue", "actual_execution", "tap", "lifecycle",
+    "common", "detail", "clock", "exposure_audit", "preservation", "native_reports", "capture"
+  ],
+  "properties": {
+    "schema_version": {"const": "H-TRACE-01-MD-CELL-AUDIT-0.3"},
+    "cell_id": {"enum": ["H01-M1", "H02-D1", "H03-D2", "H04-M2"]},
+    "mode": {"enum": ["M", "D"]},
+    "execution_outcome": {"enum": ["passed", "failed", "aborted", "unknown"]},
+    "common_evidence_status": {"enum": ["complete", "partial", "unavailable"]},
+    "detail_trace_status": {"enum": ["complete", "partial", "unavailable", "contaminated", "not_collected_by_design"]},
+    "exposure": {"enum": ["concurrent_overlap_valid", "insufficient", "unavailable"]},
+    "can_continue": {"type": "boolean"},
+    "actual_execution": {"const": "not_run_unverified"},
+    "tap": {"type": "object"},
+    "lifecycle": {"type": "object"},
+    "common": {"type": "object"},
+    "detail": {"type": "object"},
+    "clock": {
+      "type": "object",
+      "required": ["complete", "issues"],
+      "properties": {
+        "complete": {"type": "boolean"},
+        "issues": {"type": "array"},
+        "raw_event_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "exposure_audit": {"type": "object"},
+    "preservation": {"type": "object"},
+    "native_reports": {"type": "object"},
+    "capture": {
+      "type": "object",
+      "required": ["complete", "issues"],
+      "properties": {
+        "complete": {"type": "boolean"},
+        "issues": {"type": "array"},
+        "binding": {
+          "type": "object",
+          "required": ["cell_id", "directory", "nonce", "suite", "run_directory", "expected_protection_paths"]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sequenceEvidence": {
+      "type": "object",
+      "required": ["common_evidence_status", "detail_trace_status", "exposure"],
+      "properties": {
+        "common_evidence_status": {"enum": ["complete", "partial", "unavailable"]},
+        "detail_trace_status": {
+          "enum": ["complete", "partial", "unavailable", "contaminated", "not_collected_by_design"],
+          "description": "A complete D detail audit requires its currently bound direct target-file lifetime."
+        },
+        "exposure": {
+          "enum": ["concurrent_overlap_valid", "insufficient", "unavailable"],
+          "description": "The closed-slot value uses bound current timing sources. Changed timing files make it unavailable."
+        }
+      }
+    },
+    "closedSlot": {
+      "allOf": [
+        {"$ref": "#/$defs/sequenceEvidence"},
+        {
+          "if": {
+            "required": ["closure_capture_issues"],
+            "properties": {
+              "closure_capture_issues": {
+                "contains": {"required": ["code"], "properties": {"code": {"const": "CAPTURE_EXPOSURE_SOURCES_CHANGED"}}}
+              }
+            }
+          },
+          "then": {"properties": {"exposure": {"const": "unavailable"}}}
+        },
+        {
+          "if": {
+            "required": ["mode", "closure_capture_issues"],
+            "properties": {
+              "mode": {"const": "D"},
+              "closure_capture_issues": {
+                "contains": {
+                  "required": ["code", "files"],
+                  "properties": {
+                    "code": {"enum": ["CAPTURE_EXPOSURE_SOURCES_CHANGED", "CAPTURE_INNER_LOG_MISMATCH"]},
+                    "files": {"contains": {"const": "file-events.jsonl"}}
+                  }
+                }
+              }
+            }
+          },
+          "then": {"properties": {"detail_trace_status": {"enum": ["partial", "unavailable"]}}}
+        },
+        {
+          "type": "object",
+          "required": [
+            "cell_id", "mode", "file_concurrency", "status", "execution_outcome", "initial_assessment",
+            "closure_capture_issues", "closure_can_continue", "can_continue"
+          ],
+          "properties": {
+            "cell_id": {"enum": ["H01-M1", "H02-D1", "H03-D2", "H04-M2"]},
+            "mode": {"enum": ["M", "D"]},
+            "file_concurrency": {"const": 4},
+            "status": {"const": "closed"},
+            "execution_outcome": {"enum": ["passed", "failed", "aborted", "unknown"]},
+            "initial_assessment": {
+              "allOf": [
+                {"$ref": "#/$defs/sequenceEvidence"},
+                {
+                  "required": ["capture_issues", "can_continue"],
+                  "properties": {"capture_issues": {"type": "array"}, "can_continue": {"type": "boolean"}}
+                }
+              ]
+            },
+            "closure_capture_issues": {"type": "array"},
+            "closure_can_continue": {"type": "boolean"},
+            "can_continue": {"type": "boolean"}
+          },
+          "if": {
+            "properties": {
+              "initial_assessment": {"properties": {"can_continue": {"const": true}}},
+              "closure_can_continue": {"const": true}
+            }
+          },
+          "then": {"properties": {"can_continue": {"const": true}}},
+          "else": {"properties": {"can_continue": {"const": false}}}
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"mode": {"const": "M"}}},
+      "then": {
+        "properties": {
+          "cell_id": {"enum": ["H01-M1", "H04-M2"]},
+          "detail_trace_status": {"enum": ["unavailable", "contaminated", "not_collected_by_design"]}
+        }
+      },
+      "else": {
+        "properties": {
+          "cell_id": {"enum": ["H02-D1", "H03-D2"]},
+          "detail_trace_status": {"enum": ["complete", "partial", "unavailable"]}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"can_continue": {"const": true}}},
+      "then": {
+        "properties": {
+          "execution_outcome": {"const": "passed"},
+          "common_evidence_status": {"const": "complete"},
+          "exposure": {"const": "concurrent_overlap_valid"},
+          "clock": {"required": ["raw_event_count"], "properties": {"complete": {"const": true}, "raw_event_count": {"const": 7}}},
+          "capture": {"required": ["binding"], "properties": {"complete": {"const": true}, "issues": {"maxItems": 0}}}
+        },
+        "if": {"properties": {"mode": {"const": "M"}}},
+        "then": {"properties": {"detail_trace_status": {"const": "not_collected_by_design"}}},
+        "else": {"properties": {"detail_trace_status": {"const": "complete"}}}
+      }
+    }
+  ]
+}

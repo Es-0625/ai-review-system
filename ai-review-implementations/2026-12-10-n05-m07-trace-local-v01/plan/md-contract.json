@@ -1,0 +1,162 @@
+{
+  "schema_version": "H-TRACE-01-MD-CONTRACT-0.6",
+  "schedule": [
+    {
+      "file_concurrency": 4,
+      "mode": "M",
+      "cell_id": "H01-M1"
+    },
+    {
+      "file_concurrency": 4,
+      "mode": "D",
+      "cell_id": "H02-D1"
+    },
+    {
+      "file_concurrency": 4,
+      "mode": "D",
+      "cell_id": "H03-D2"
+    },
+    {
+      "file_concurrency": 4,
+      "mode": "M",
+      "cell_id": "H04-M2"
+    }
+  ],
+  "files": [
+    {
+      "id": "monitor",
+      "role": "target",
+      "expected_names": [
+        "latency real worker checks current complete code and plan at every fresh gate",
+        "latency pause stays responsive and latched during slow worker",
+        "latency pause stays responsive and latched during stuck worker",
+        "latency cancel stays responsive and latched during slow worker",
+        "latency cancel stays responsive and latched during stuck worker",
+        "latency change stays responsive and latched during slow worker",
+        "latency change stays responsive and latched during stuck worker",
+        "latency revoked stays responsive and latched during slow worker",
+        "latency revoked stays responsive and latched during stuck worker",
+        "latency missing stays responsive and latched during slow worker",
+        "latency missing stays responsive and latched during stuck worker",
+        "latency malformed stays responsive and latched during slow worker",
+        "latency malformed stays responsive and latched during stuck worker",
+        "latency permission stays responsive and latched during slow worker",
+        "latency permission stays responsive and latched during stuck worker",
+        "latency worker stale result cannot authorize",
+        "latency worker mixed result cannot authorize",
+        "latency worker malformed result cannot authorize",
+        "latency worker infinite_timing result cannot authorize",
+        "latency worker throw result cannot authorize",
+        "latency worker exit result cannot authorize",
+        "latency worker messageerror result cannot authorize",
+        "latency required gates have bounded pending work and dispose detaches stuck verification",
+        "latency direct request mutation is refused before heavy result adoption",
+        "latency known failed outranks later unavailable cleanup and cancellation",
+        "latency late actual worker success is recorded rejected after halt"
+      ]
+    },
+    {
+      "id": "integration",
+      "role": "peer",
+      "expected_names": [
+        "latency integrated pipeline runs explicit three batches of six and rechecks every predecessor",
+        "latency integrated invalid first slot stops remaining and forbids replay",
+        "latency integrated unknown first slot stops remaining and forbids replay",
+        "latency integrated preparation change prevents dispatch and late raw change blocks adoption",
+        "latency exported runner refuses local request as live authority before runtime"
+      ]
+    },
+    {
+      "id": "integrity",
+      "role": "peer",
+      "expected_names": [
+        "latency real worker retains code guard over isolated bytes during active transport",
+        "latency real worker retains plan guard over isolated bytes during active transport",
+        "latency real worker retains request guard over isolated bytes during active transport",
+        "latency real worker retains permission guard over isolated bytes during active transport",
+        "latency real worker retains local_proof guard over isolated bytes during active transport",
+        "latency real worker retains environment guard over isolated bytes during active transport",
+        "latency real worker retains environment_missing guard over isolated bytes during active transport"
+      ]
+    },
+    {
+      "id": "storage",
+      "role": "peer",
+      "expected_names": [
+        "latency lock failure disposes created real worker and preserves zero new calls",
+        "latency preflight_storage failure disposes created real worker and preserves zero new calls",
+        "latency publication and fallback EIO cannot return an earlier passing artifact",
+        "latency known failed slot remains failed when lock cleanup is unavailable",
+        "latency successful batch followed by lock cleanup failure withdraws passing artifact"
+      ]
+    }
+  ],
+  "file_selection": "explicit four files in sorted entry order, target first",
+  "unique_cases_per_slot": 43,
+  "maximum_slots": 4,
+  "maximum_case_observations": 172,
+  "common_markers": [
+    "body.start",
+    "after-hook.end"
+  ],
+  "focus_names": [
+    "latency worker stale result cannot authorize",
+    "latency worker mixed result cannot authorize"
+  ],
+  "required_peer_full_spans": 2,
+  "peer_process_overlap_is_resource_contention_proof": false,
+  "fixed_runner_options": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4"
+  ],
+  "preserved_prior_detail_source_differences": [
+    "candidate/controller-latency-v01/monitor.mjs",
+    "candidate/test/m07-latency-fixtures.mjs",
+    "candidate/test/m07-latency-monitor.test.mjs",
+    "candidate/test/m07-latency-test-lifecycle.mjs",
+    "candidate/test/support/latency-worker.mjs"
+  ],
+  "required_gates": [
+    "43 unique passing cases",
+    "normal direct files and runner close",
+    "complete and identity-bound common records",
+    "strict detail evidence for D or verified absence for M",
+    "same-host clock brackets derived from strict raw event JSONL and matching its summary",
+    "two fully spanning peers per focus window",
+    "complete independently issued inventory matching the stored pre-spawn snapshot and embedded before/after snapshots",
+    "matching issued run, scenario, slot, nonce and ordered entries",
+    "exact full authored runner argv, bound raw stdout/stderr and sealed capture",
+    "revalidate the active slot's captured evidence immediately before publishing the closing state"
+  ],
+  "slot_binding": "issued before spawn, sealed after capture, revalidated before sequence close",
+  "sequence_close": {
+    "execution_outcome": "original observed execution outcome",
+    "initial_assessment": "first audit's common/detail evidence, exposure, capture issues and continuation gate",
+    "latest_assessment": "top-level common/detail evidence, exposure, closure_capture_issues and closure_can_continue from the fresh audit",
+    "can_continue": "both initial_assessment.can_continue and closure_can_continue must be true"
+  },
+  "current_exposure_evidence": "common boundary, file lifetimes, their bound runner/slot records and clock source must match the current preserved capture. A mismatch makes latest exposure unavailable. A stdout/stderr-only mismatch blocks continuation without invalidating independent overlap evidence.",
+  "current_detailed_evidence": "D strict detail still requires the current bound target-file lifetime. Lost lifecycle evidence makes preserved detailed records partial; a stdout/stderr-only mismatch leaves independent detailed records eligible.",
+  "common_write_failure": "record a structured stderr diagnostic and block common evidence without replacing body or cleanup errors",
+  "automatic_retries": 0,
+  "actual_execution_allowed": false,
+  "external_dependency_count": 12,
+  "protected_state": {
+    "R3_B_explicit_future_comparison": "undetermined",
+    "R3_B_transformation": "preparation_only",
+    "identity": "open_nonblocking_no_merge_no_delete",
+    "actual_execution": "not_run_unverified",
+    "approval_expanded": false,
+    "expectation_totals": {
+      "existing": 99,
+      "excluded": 81,
+      "other": 24,
+      "decisions": 204,
+      "other_groups": 21,
+      "explicit_future_groups": 0
+    },
+    "M1_complete": false,
+    "next_actual_evaluation_ready": false
+  }
+}
