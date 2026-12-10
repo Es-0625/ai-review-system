@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-10: 1차 목표 M1 진행 중. 실제 M/D 실행 연결 준비·로컬 검사·현재 환경 사전검사를 완료했습니다. 실행 권한은 false, 실제 M/D 비교는 0/4이며 최초 중간 종료 원인은 미확정입니다.**
+**현재 상태 — 2026-12-10: 1차 목표 M1 진행 중. 실제 M/D 고정 비교 4/4 유효 완료, 172/172 통과. 최초 중간 종료는 이번 조건에서 미재현이며 원인은 미확정입니다. 일회 예약은 소모됐고 모델 평가는 이번에 수행하지 않았습니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,7 +28,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
-| 최신 실제 M/D 연결 준비와 사전검사 | [시작 안내](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/START-HERE-trace-connection-v01.md) · [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/results-and-remaining-trace-connection-v01.md) |
+| 최신 실제 M/D 비교 4/4와 한계 | [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/results-and-remaining-trace-run-v01.md) · [재개 안내](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/START-HERE-trace-run-v01.md) · [수치 요약](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/actual-run-evidence-summary-v01.json) |
+| 앞선 실제 M/D 연결 준비와 사전검사 | [시작 안내](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/START-HERE-trace-connection-v01.md) · [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/results-and-remaining-trace-connection-v01.md) |
 | 앞선 M/D 관측 적용·로컬 검사와 남은 작업 | [시작 안내](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/START-HERE-trace-local-v01.md) · [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/results-and-remaining-trace-local-v01.md) |
 | 최초 실패·후속 성공의 조건과 다음 가설 | [조건 비교·H-TRACE-01 설계](ai-review-planning/2026-12-10-n05-m07-execution-conditions-v01/execution-conditions-and-next-hypothesis-v01.md) |
 | 전체 개발 기록 찾기 | [문서 색인](PROJECT-INDEX.md) |
@@ -36,7 +37,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | M1 범위와 품질 우선순위 | [전체 계획 0.4](ai-review-planning/2026-11-26-quality-plan-v04/README.md) |
 | F01의 질문·종료·보류 계약 | [F01 규약](ai-review-planning/2026-11-26-quality-plan-v04/f01-contract-v03/README.md), [프롬프트](ai-review-planning/2026-11-26-quality-plan-v04/f01-contract-v03/prompts.md) |
 | F01에서 검토 보고서까지의 연결 | [N05 최소 검토 흐름](ai-review-planning/2026-12-01-n05-minimal-review-v01/n05-minimal-review-plan-v01.md) |
-| 최신 실제 진단 비교 | [4회 비교 결과와 한계](ai-review-implementations/2026-12-09-n05-m07-concurrency-run-v01/results-and-remaining-concurrency-run-v01.md), [공개용 수치 요약](reports/latest-comparison.json) |
+| 앞선 순차·동시 진단 비교 | [4회 비교 결과와 한계](ai-review-implementations/2026-12-09-n05-m07-concurrency-run-v01/results-and-remaining-concurrency-run-v01.md), [공개용 수치 요약](reports/latest-comparison.json) |
 | 초기 다중 관점 검토와 문서 정리 시제품의 이력 | [초기 설계·실험 기록](ai-review-system-design.md) |
 
 ## 소스 구성
@@ -58,12 +59,12 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 과거 일회 실행용 스크립트와 당시 승인 기록은 새 실행 권한이 아닙니다. 고정 비교를 다시 호출하거나 모든 검사 파일을 한꺼번에 자동 탐색해 실행하지 마세요. 공개를 위한 정리에서 로컬 실험 원본을 변경하지 않았고, 실제 제품 검사·모델 평가·GitHub Actions 자동 실행을 추가하지 않았습니다.
 
-로컬 검사 통과, 실제 검사 파일 실행, 모델 의미 정확성, 사용자 최종 의미 승인은 서로 구분합니다. 최신 172/172는 **고유 검사 43개를 4회 실행한 관측 수**이며, 172개 독립 사례나 모델 평가 결과가 아닙니다.
+로컬 검사 통과, 실제 검사 파일 실행, 모델 의미 정확성, 사용자 최종 의미 승인은 서로 구분합니다. 각 172/172 보고는 **고유 검사 43개를 4회 실행한 관측 수**이며, 172개 독립 사례나 모델 평가 결과가 아닙니다.
 
 ## 다음 작업
 
-실패 기록 저장 오류가 최초 오류를 가리는 문제를 보완하고, 실제 실행 연결과 준비·승인·예약의 분리를 검사했습니다. 로컬 검사 및 현재 환경 사전검사와 실제 실행 여부는 [새 결과](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/results-and-remaining-trace-connection-v01.md)와 [근거 요약](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/connection-evidence-summary-v01.json)에서 구분합니다.
+[이번 실제 비교](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/results-and-remaining-trace-run-v01.md)는 M→D→D→M 네 회차 모두 유효했으며 추가 상세 기록 유무에 따른 종료 결과 차이는 관측하지 못했습니다. 최초 원인 미확정과 M1 미완료를 유지합니다.
 
-다음 권고는 별도 승인 범위에서 당시 사전검사를 다시 확인하고, 새 일회 실행 이름공간으로 M1→D1→D2→M2의 고정 비교를 수행하는 것입니다. 앞 회차의 실행·관측·보존 조건이 모두 유효할 때만 다음 회차로 넘어갑니다. 과거 C01–C04 재호출과 전체 95파일·모델 재평가는 이 권고에 포함하지 않습니다. R3-B 미확정과 기존의 제한된 의미 승인 범위를 유지합니다.
+다음 권고는 최신 N05 실제 모델 평가의 남은 의미·일관성 항목, 사용자 확인 범위, 재개 조건을 M1 AC01–AC08에 연결하는 것입니다. R3-B 미확정과 기존의 제한된 의미 승인을 유지합니다. 이번 진단 성공만으로 모델 평가 준비를 true로 바꾸거나 전체 재평가를 시작하지 않습니다. 실제 예약은 소모됐으며 같은 비교를 재호출하지 않습니다.
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.

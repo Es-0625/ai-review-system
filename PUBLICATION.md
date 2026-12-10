@@ -33,7 +33,7 @@
 
 공개 전에 알려진 인증키 형식, 개인 경로·연락처, 파일 종류, 문서 연결, 원본 변경 여부와 Git에 포함되는 목록을 점검합니다. 정적 패턴 검사는 모든 민감 정보를 식별한다는 보장은 하지 않습니다. 검사 범위와 결과는 [게시 검사 요약](reports/publication-check.json)에 기록합니다.
 
-실제 모델·제품 검사를 다시 실행하지 않았습니다. 자동 실행 워크플로와 새 라이선스는 추가하지 않았습니다.
+최초 공개 정리 단계에서는 실제 모델·제품 검사를 다시 실행하지 않았습니다. 자동 실행 워크플로와 새 라이선스는 추가하지 않았습니다.
 
 ## 2026-12-10 문서 갱신
 
@@ -52,3 +52,11 @@
 [연결 준비·로컬 검사·사전검사 결과](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/START-HERE-trace-connection-v01.md)와 새로 작성하거나 수정한 코드·계획·규약을 추가했습니다. 변경하지 않은 관측 코드, vendor, 입력 사본은 중복 추가하지 않습니다. 원시 로그·오류 재현·전체 원본 지문은 로컬에 보존합니다. [공개 소스 안내](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/PUBLIC-SOURCE-NOTES.md)를 함께 읽으세요.
 
 경로와 공개 바이트 지문은 [이번 갱신 명세](reports/publication-update-2026-12-10-trace-connection.json)에 있습니다. 초기 스냅샷과 이전 갱신 명세는 보존했습니다. 이번 준비 완료는 실제 제품 M/D 수행 성공·모델 정확성·M1 완료를 뜻하지 않습니다.
+
+## 2026-12-10 실제 M/D 비교 결과 갱신
+
+[실제 고정 비교 4/4 결과](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/results-and-remaining-trace-run-v01.md), [재개 안내](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/START-HERE-trace-run-v01.md), [수치 요약](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/actual-run-evidence-summary-v01.json), 이번 계획과 승인 연결 변경 코드·검사를 추가했습니다. 최소/상세 기록 네 회차 172/172 통과와 최초 원인 미확정·M1 미완료를 함께 표시합니다. 실제 모델 평가는 이번에 수행하지 않았습니다.
+
+실행 사본·vendor·원시 로그·원본 해시 재고·검토 원문은 중복 공개하지 않았습니다. `records/` 아래 새로 선별한 `.py` 파일은 복사·고정·승인·요약 작업의 소스 코드이며 원시 실행 기록이 아닙니다. 변경하지 않은 코드 출처와 독립 재현 한계는 [공개 소스 안내](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/PUBLIC-SOURCE-NOTES.md)를 따릅니다.
+
+새 경로·이전/현재 공개 지문은 [이번 갱신 명세](reports/publication-update-2026-12-10-trace-run.json)에 있습니다. 초기 공개 스냅샷·원본 대응 목록·이전 갱신 명세·실패 기록의 과거 판정은 보존합니다. 공개된 승인 문서와 선택자는 이미 소모된 일회 실행의 기록이며 새 실행 권한이 아닙니다.

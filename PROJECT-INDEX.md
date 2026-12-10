@@ -2,7 +2,11 @@
 
 기준일: 2026-12-10. 최신 상태는 [STATUS.md](STATUS.md)를 읽습니다. 날짜별 문서는 당시의 판단이며, 동일한 코드 사본의 대응은 [원본 대응 목록](source-map.json)에 남겼습니다.
 
-## 최신 실제 M/D 연결 준비
+## 최신 실제 M/D 비교 결과
+
+[결과와 남은 작업](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/results-and-remaining-trace-run-v01.md) · [재개 안내](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/START-HERE-trace-run-v01.md) · [수치 요약](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/actual-run-evidence-summary-v01.json) · [공개 소스 안내](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/PUBLIC-SOURCE-NOTES.md). 실제 비교 4/4 유효, 172/172 통과, 일회 예약 소모. 최초 원인 미확정·M1 미완료를 유지합니다. 아래 이전 준비 문서의 0/4 표시는 당시 기록입니다.
+
+## 앞선 실제 M/D 연결 준비
 
 [시작 안내](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/START-HERE-trace-connection-v01.md) · [결과와 남은 작업](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/results-and-remaining-trace-connection-v01.md) · [근거 요약](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/connection-evidence-summary-v01.json) · [공개 소스 안내](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/PUBLIC-SOURCE-NOTES.md). 사전검사와 실제 권한을 분리하며 실제 M/D는 0/4입니다.
 
