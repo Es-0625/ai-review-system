@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-10: 1차 목표 M1 진행 중. H-TRACE-01의 최소 관측 M·상세 추적 D 연결과 로컬 가상 검사를 완료했습니다. 실제 M/D 비교는 0/4이며 최초 중간 종료 원인은 미확정입니다.**
+**현재 상태 — 2026-12-10: 1차 목표 M1 진행 중. 실제 M/D 실행 연결 준비·로컬 검사·현재 환경 사전검사를 완료했습니다. 실행 권한은 false, 실제 M/D 비교는 0/4이며 최초 중간 종료 원인은 미확정입니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,7 +28,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
-| 최신 M/D 관측 적용·로컬 검사와 남은 작업 | [시작 안내](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/START-HERE-trace-local-v01.md) · [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/results-and-remaining-trace-local-v01.md) |
+| 최신 실제 M/D 연결 준비와 사전검사 | [시작 안내](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/START-HERE-trace-connection-v01.md) · [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/results-and-remaining-trace-connection-v01.md) |
+| 앞선 M/D 관측 적용·로컬 검사와 남은 작업 | [시작 안내](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/START-HERE-trace-local-v01.md) · [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/results-and-remaining-trace-local-v01.md) |
 | 최초 실패·후속 성공의 조건과 다음 가설 | [조건 비교·H-TRACE-01 설계](ai-review-planning/2026-12-10-n05-m07-execution-conditions-v01/execution-conditions-and-next-hypothesis-v01.md) |
 | 전체 개발 기록 찾기 | [문서 색인](PROJECT-INDEX.md) |
 | 기능별 필요성과 재사용 후보 | [필요 기능–재사용 후보 대응표](ai-review-planning/2026-11-25-feature-reuse/README.md) |
@@ -61,8 +62,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-공통 최소 관측과 조건별 상세 감사를 별도 사본에 연결했습니다. 로컬 가상 검사와 독립 검토에서 발견한 기록 재사용·변조 승인 및 관측 오류 처리 문제를 보완했습니다. 근거는 [이번 결과](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/results-and-remaining-trace-local-v01.md)와 [공개용 요약](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/local-evidence-summary-v01.json)에 있습니다.
+실패 기록 저장 오류가 최초 오류를 가리는 문제를 보완하고, 실제 실행 연결과 준비·승인·예약의 분리를 검사했습니다. 로컬 검사 및 현재 환경 사전검사와 실제 실행 여부는 [새 결과](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/results-and-remaining-trace-connection-v01.md)와 [근거 요약](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/connection-evidence-summary-v01.json)에서 구분합니다.
 
-다음 권고는 실패 기록의 보조 쓰기 오류 처리를 보완하고, 실제 M/D 실행 전용 연결과 새 일회 기록·중단·보존 조건을 별도 단계에서 준비하는 것입니다. 실제 4회 비교, 전체 95파일 실행, 모델 재평가를 이번 로컬 준비 결과로 대신하지 않습니다. R3-B 미확정과 기존의 제한된 승인 범위를 유지합니다.
+다음 권고는 별도 승인 범위에서 당시 사전검사를 다시 확인하고, 새 일회 실행 이름공간으로 M1→D1→D2→M2의 고정 비교를 수행하는 것입니다. 앞 회차의 실행·관측·보존 조건이 모두 유효할 때만 다음 회차로 넘어갑니다. 과거 C01–C04 재호출과 전체 95파일·모델 재평가는 이 권고에 포함하지 않습니다. R3-B 미확정과 기존의 제한된 의미 승인 범위를 유지합니다.
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.

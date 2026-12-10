@@ -46,3 +46,9 @@
 [새 적용본의 소스·규약·계획과 결과](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/START-HERE-trace-local-v01.md)를 추가하고 README·현재 상태·색인을 갱신했습니다. 재사용 vendor 43개는 기존 공개 경로를 안내하고 중복 복제하지 않았습니다. M/D 입력 사본, 원시 실행·검토 로그, 대형 원본 지문은 로컬에 보존합니다. [소스 안내](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/PUBLIC-SOURCE-NOTES.md)를 함께 읽으세요.
 
 변경 경로와 지문은 [이번 갱신 명세](reports/publication-update-2026-12-10-trace-local.json)에 있습니다. 초기 스냅샷과 앞선 갱신 명세는 변경하지 않았습니다. 이번 검증은 로컬 가상 자료에 대한 것이며 실제 M/D 제품 비교나 최초 오류 해결을 뜻하지 않습니다.
+
+## 2026-12-10 실제 M/D 연결 준비 갱신
+
+[연결 준비·로컬 검사·사전검사 결과](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/START-HERE-trace-connection-v01.md)와 새로 작성하거나 수정한 코드·계획·규약을 추가했습니다. 변경하지 않은 관측 코드, vendor, 입력 사본은 중복 추가하지 않습니다. 원시 로그·오류 재현·전체 원본 지문은 로컬에 보존합니다. [공개 소스 안내](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/PUBLIC-SOURCE-NOTES.md)를 함께 읽으세요.
+
+경로와 공개 바이트 지문은 [이번 갱신 명세](reports/publication-update-2026-12-10-trace-connection.json)에 있습니다. 초기 스냅샷과 이전 갱신 명세는 보존했습니다. 이번 준비 완료는 실제 제품 M/D 수행 성공·모델 정확성·M1 완료를 뜻하지 않습니다.

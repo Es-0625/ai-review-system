@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M07 M/D connection outputs",
+  "oneOf": [
+    {"$ref": "#/$defs/preflight"},
+    {"$ref": "#/$defs/cellAudit"},
+    {"$ref": "#/$defs/actualResult"}
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "nonnegative": {"type": "integer", "minimum": 0},
+    "protectedState": {
+      "type": "object",
+      "required": ["R3_B_explicit_future_comparison", "R3_B_transformation", "identity", "actual_execution", "approval_expanded", "expectation_totals", "M1_complete", "next_actual_evaluation_ready"],
+      "properties": {
+        "R3_B_explicit_future_comparison": {"const": "undetermined"},
+        "R3_B_transformation": {"const": "preparation_only"},
+        "identity": {"const": "open_nonblocking_no_merge_no_delete"},
+        "actual_execution": {"const": "not_run_unverified"},
+        "approval_expanded": {"const": false},
+        "expectation_totals": {"const": {"existing": 99, "excluded": 81, "other": 24, "decisions": 204, "other_groups": 21, "explicit_future_groups": 0}},
+        "M1_complete": {"const": false},
+        "next_actual_evaluation_ready": {"const": false}
+      }
+    },
+    "check": {"type": "object", "required": ["complete"], "properties": {"complete": {"type": "boolean"}}},
+    "preflight": {
+      "type": "object",
+      "required": ["schema_version", "status", "complete", "evidence_origin", "execution_authorized", "directory", "session", "reservation_consumed_by_this_preflight", "actual_comparison_cells", "actual_product_tests", "selected_product_files_started", "model_calls", "provider_calls", "external_transport_calls", "plan_sha256", "source_pins_sha256", "next_actual_evaluation_ready", "actual_execution", "gates", "clock_files", "issues"],
+      "properties": {
+        "schema_version": {"const": "M07-MD-ACTUAL-PREFLIGHT-0.1"},
+        "status": {"enum": ["passed", "blocked"]},
+        "complete": {"type": "boolean"},
+        "evidence_origin": {"const": "local_preflight_only"},
+        "execution_authorized": {"type": "boolean"},
+        "directory": {"type": "string", "minLength": 1},
+        "session": {"type": ["object", "null"]},
+        "reservation_consumed_by_this_preflight": {"const": false},
+        "actual_comparison_cells": {"const": 0},
+        "actual_product_tests": {"const": 0},
+        "selected_product_files_started": {"const": 0},
+        "model_calls": {"const": 0},
+        "provider_calls": {"const": 0},
+        "external_transport_calls": {"const": 0},
+        "plan_sha256": {"$ref": "#/$defs/sha256"},
+        "source_pins_sha256": {"$ref": "#/$defs/sha256"},
+        "next_actual_evaluation_ready": {"const": false},
+        "actual_execution": {"const": "not_run_unverified"},
+        "protected_state": {"$ref": "#/$defs/protectedState"},
+        "gates": {
+          "type": "object",
+          "required": ["authority", "environment", "runtime", "locations", "inputs", "before", "provider", "clock", "after"],
+          "properties": {
+            "authority": {"$ref": "#/$defs/check"}, "environment": {"$ref": "#/$defs/check"},
+            "runtime": {"$ref": "#/$defs/check"}, "locations": {"$ref": "#/$defs/check"},
+            "inputs": {"$ref": "#/$defs/check"}, "before": {"$ref": "#/$defs/check"},
+            "provider": {"$ref": "#/$defs/check"}, "clock": {"$ref": "#/$defs/check"}, "after": {"$ref": "#/$defs/check"}
+          }
+        },
+        "clock_files": {"type": "array"},
+        "issues": {"type": "array"}
+      }
+    },
+    "cellAudit": {
+      "type": "object",
+      "required": ["schema_version", "evidence_origin", "cell_id", "mode", "execution_outcome", "common_evidence_status", "detail_trace_status", "exposure", "can_continue", "actual_execution", "capture", "clock", "native_reports", "preservation"],
+      "properties": {
+        "schema_version": {"const": "M07-MD-CONNECTION-CELL-AUDIT-0.1"},
+        "evidence_origin": {"enum": ["authored_capture_replay", "physical_product_execution"]},
+        "cell_id": {"enum": ["H01-M1", "H02-D1", "H03-D2", "H04-M2"]},
+        "mode": {"enum": ["M", "D"]},
+        "execution_outcome": {"enum": ["passed", "failed", "aborted", "unknown"]},
+        "common_evidence_status": {"enum": ["complete", "partial", "unavailable"]},
+        "detail_trace_status": {"enum": ["complete", "partial", "unavailable", "not_collected_by_design", "contaminated"]},
+        "exposure": {"enum": ["concurrent_overlap_valid", "insufficient", "unavailable"]},
+        "can_continue": {"type": "boolean"},
+        "actual_execution": {"enum": ["not_run_unverified", "physically_observed"]},
+        "capture": {"$ref": "#/$defs/check"}, "clock": {"$ref": "#/$defs/check"},
+        "native_reports": {"$ref": "#/$defs/check"}, "preservation": {"$ref": "#/$defs/check"}
+      }
+    },
+    "actualResult": {
+      "type": "object",
+      "required": ["schema_version", "status", "session", "evidence_origin", "execution_authorized", "state", "captures", "actual_comparison_cells", "actual_execution", "protected_state", "provider_static_evidence", "final_protection_complete", "next_actual_evaluation_ready"],
+      "properties": {
+        "schema_version": {"const": "M07-MD-ACTUAL-RESULT-0.1"},
+        "status": {"enum": ["completed", "blocked"]},
+        "session": {"type": "object"},
+        "evidence_origin": {"const": "physical_product_execution"},
+        "execution_authorized": {"const": true},
+        "state": {"type": "object"},
+        "captures": {"type": "array", "maxItems": 4},
+        "actual_comparison_cells": {"$ref": "#/$defs/nonnegative"},
+        "actual_execution": {"enum": ["not_run_unverified", "physically_observed"]},
+        "protected_state": {"$ref": "#/$defs/protectedState"},
+        "provider_static_evidence": {"$ref": "#/$defs/check"},
+        "final_protection_complete": {"type": "boolean"},
+        "next_actual_evaluation_ready": {"const": false}
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": "M07-MD-ACTUAL-PLAN-0.1",
+  "root": "<WORKSPACE>\\ai-review-implementations\\2026-12-10-n05-m07-trace-connection-v01",
+  "purpose": "fixed one-shot observation of common M/D target boundaries; D additionally uses strict detailed trace",
+  "scope": "preparation_only",
+  "evidence_origin": "physical_product_execution",
+  "protected_state": {
+    "R3_B_explicit_future_comparison": "undetermined",
+    "R3_B_transformation": "preparation_only",
+    "identity": "open_nonblocking_no_merge_no_delete",
+    "actual_execution": "not_run_unverified",
+    "approval_expanded": false,
+    "expectation_totals": {
+      "existing": 99,
+      "excluded": 81,
+      "other": 24,
+      "decisions": 204,
+      "other_groups": 21,
+      "explicit_future_groups": 0
+    },
+    "M1_complete": false,
+    "next_actual_evaluation_ready": false
+  },
+  "schedule": [
+    {
+      "file_concurrency": 4,
+      "mode": "M",
+      "cell_id": "H01-M1"
+    },
+    {
+      "file_concurrency": 4,
+      "mode": "D",
+      "cell_id": "H02-D1"
+    },
+    {
+      "file_concurrency": 4,
+      "mode": "D",
+      "cell_id": "H03-D2"
+    },
+    {
+      "file_concurrency": 4,
+      "mode": "M",
+      "cell_id": "H04-M2"
+    }
+  ],
+  "files": [
+    {
+      "id": "monitor",
+      "role": "target",
+      "relative_path": "inputs/00-{mode}/candidate/test/m07-latency-monitor.test.mjs",
+      "source_path": "trace/candidate/test/m07-latency-monitor.test.mjs",
+      "original_argv_index_1based": 34,
+      "expected_individual_count": 26,
+      "expected_names": [
+        "latency real worker checks current complete code and plan at every fresh gate",
+        "latency pause stays responsive and latched during slow worker",
+        "latency pause stays responsive and latched during stuck worker",
+        "latency cancel stays responsive and latched during slow worker",
+        "latency cancel stays responsive and latched during stuck worker",
+        "latency change stays responsive and latched during slow worker",
+        "latency change stays responsive and latched during stuck worker",
+        "latency revoked stays responsive and latched during slow worker",
+        "latency revoked stays responsive and latched during stuck worker",
+        "latency missing stays responsive and latched during slow worker",
+        "latency missing stays responsive and latched during stuck worker",
+        "latency malformed stays responsive and latched during slow worker",
+        "latency malformed stays responsive and latched during stuck worker",
+        "latency permission stays responsive and latched during slow worker",
+        "latency permission stays responsive and latched during stuck worker",
+        "latency worker stale result cannot authorize",
+        "latency worker mixed result cannot authorize",
+        "latency worker malformed result cannot authorize",
+        "latency worker infinite_timing result cannot authorize",
+        "latency worker throw result cannot authorize",
+        "latency worker exit result cannot authorize",
+        "latency worker messageerror result cannot authorize",
+        "latency required gates have bounded pending work and dispose detaches stuck verification",
+        "latency direct request mutation is refused before heavy result adoption",
+        "latency known failed outranks later unavailable cleanup and cancellation",
+        "latency late actual worker success is recorded rejected after halt"
+      ]
+    },
+    {
+      "id": "integration",
+      "role": "peer",
+      "relative_path": "inputs/10-peers/candidate/test/m07-latency-integration.test.mjs",
+      "source_path": "candidate/test/m07-latency-integration.test.mjs",
+      "original_argv_index_1based": 31,
+      "expected_individual_count": 5,
+      "expected_names": [
+        "latency integrated pipeline runs explicit three batches of six and rechecks every predecessor",
+        "latency integrated invalid first slot stops remaining and forbids replay",
+        "latency integrated unknown first slot stops remaining and forbids replay",
+        "latency integrated preparation change prevents dispatch and late raw change blocks adoption",
+        "latency exported runner refuses local request as live authority before runtime"
+      ]
+    },
+    {
+      "id": "integrity",
+      "role": "peer",
+      "relative_path": "inputs/10-peers/candidate/test/m07-latency-integrity.test.mjs",
+      "source_path": "candidate/test/m07-latency-integrity.test.mjs",
+      "original_argv_index_1based": 32,
+      "expected_individual_count": 7,
+      "expected_names": [
+        "latency real worker retains code guard over isolated bytes during active transport",
+        "latency real worker retains plan guard over isolated bytes during active transport",
+        "latency real worker retains request guard over isolated bytes during active transport",
+        "latency real worker retains permission guard over isolated bytes during active transport",
+        "latency real worker retains local_proof guard over isolated bytes during active transport",
+        "latency real worker retains environment guard over isolated bytes during active transport",
+        "latency real worker retains environment_missing guard over isolated bytes during active transport"
+      ]
+    },
+    {
+      "id": "storage",
+      "role": "peer",
+      "relative_path": "inputs/10-peers/candidate/test/m07-latency-storage.test.mjs",
+      "source_path": "candidate/test/m07-latency-storage.test.mjs",
+      "original_argv_index_1based": 37,
+      "expected_individual_count": 5,
+      "expected_names": [
+        "latency lock failure disposes created real worker and preserves zero new calls",
+        "latency preflight_storage failure disposes created real worker and preserves zero new calls",
+        "latency publication and fallback EIO cannot return an earlier passing artifact",
+        "latency known failed slot remains failed when lock cleanup is unavailable",
+        "latency successful batch followed by lock cleanup failure withdraws passing artifact"
+      ]
+    }
+  ],
+  "focus_names": [
+    "latency worker stale result cannot authorize",
+    "latency worker mixed result cannot authorize"
+  ],
+  "required_peer_full_spans": 2,
+  "native_node_direct_child_flags": [
+    "--use-largepages=off",
+    "--trace-event-file-pattern=node_trace.${rotation}.log",
+    "--v8-pool-size=4",
+    "--report-dir=@REPORT_DIR@",
+    "--node-snapshot",
+    "--cpu-prof-interval=1000",
+    "--report-on-fatalerror",
+    "--report-signal=SIGUSR2",
+    "--tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA",
+    "--secure-heap=0",
+    "--secure-heap-min=2",
+    "--require=@PRELOAD@",
+    "--stack-trace-limit=10",
+    "--test-isolation=process",
+    "--network-family-autoselection-attempt-timeout=250",
+    "--heapsnapshot-near-heap-limit=0",
+    "--heap-prof-interval=524288",
+    "--max-http-header-size=16384",
+    "--test-concurrency=4",
+    "--test-timeout=0",
+    "--test-coverage-branches=0",
+    "--test-coverage-functions=0",
+    "--test-coverage-lines=0",
+    "--watch-kill-signal=SIGTERM",
+    "--report-exclude-env",
+    "--inspect-port=127.0.0.1:9229",
+    "--inspect-publish-uid=stderr,http",
+    "--report-directory=@REPORT_DIR@",
+    "--require",
+    "@PRELOAD@"
+  ],
+  "source_protection": "plan/connection-source-pins.json",
+  "reference_count": 12,
+  "automatic_retries": 0,
+  "replacement_cells": 0
+}

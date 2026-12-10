@@ -1,0 +1,108 @@
+{
+  "schema_version": "M07-MD-CONNECTION-PUBLIC-SUMMARY-0.1",
+  "as_of": "2026-12-10",
+  "timezone": "Asia/Seoul",
+  "frozen_revision": "v04",
+  "connection_preparation_complete": true,
+  "execution_authorized": false,
+  "actual_product_comparison_cells": 0,
+  "full_product_suite_runs": 0,
+  "model_evaluations": 0,
+  "external_transport_probes": 0,
+  "actual_product_behavior_verified": false,
+  "actual_overlap_verified": false,
+  "network_observation_performed": false,
+  "tests": [
+    {
+      "name": "기존 단위·근거 재생·관측 규약",
+      "tests": 47,
+      "passed": 47,
+      "log": "records/connection-final-tests-v04.log"
+    },
+    {
+      "name": "명세 보완 회귀",
+      "tests": 20,
+      "passed": 20,
+      "log": "records/spec-regression-v04.log"
+    },
+    {
+      "name": "실패 보고 품질 회귀",
+      "tests": 14,
+      "passed": 14,
+      "log": "records/quality-regression-v04.log"
+    },
+    {
+      "name": "실제 로컬 파일 게시 경계",
+      "tests": 10,
+      "passed": 10,
+      "log": "records/sequence-persistence-final-v04.log"
+    }
+  ],
+  "total_local_tests_in_final_revision": 91,
+  "latest_changed_javascript_syntax_files": 4,
+  "source_pins_sha256": "31cf32231cc114ba9000f84fb78e8fe7e462a2a69b94f47d7ad0b7aeda972ab1",
+  "preflight": {
+    "status": "passed",
+    "gates": 9,
+    "path": "records/actual-md-preflight-a7d2a15a-323a-494f-b558-29d56bbe0a7f/result.json",
+    "fixed_protection_files": 16720,
+    "inputs": 16590,
+    "source_manifest_files": 115,
+    "separate_anchors": 3,
+    "external_references": 12,
+    "clock_raw_files": 4,
+    "actual_reservation_consumed": false,
+    "execution_authorized": false,
+    "schema_documents_checked": 1,
+    "physical_cell_documents_checked": 0
+  },
+  "spec_review": {
+    "status": "passed",
+    "path": "records/spec-review-v04.md",
+    "structured_path": "records/spec-review-v04.json",
+    "independent_final_boundary_cases": 7
+  },
+  "quality_review": {
+    "status": "passed",
+    "path": "records/quality-review-v02.md",
+    "structured_path": "records/quality-review-v02.json",
+    "independent_final_cases": 13
+  },
+  "preservation": {
+    "status": "passed",
+    "previous_original_files": 18461,
+    "curated_input_files": 16590,
+    "reused_vendor_files": 43,
+    "relocated_metadata_files": 6,
+    "revision_archives_checked": [
+      1089,
+      112,
+      160,
+      155
+    ],
+    "prior_failures_retained": true
+  },
+  "protected_state": {
+    "R3_B_explicit_future_comparison": "undetermined",
+    "R3_B_transformation": "preparation_only",
+    "identity": "open_nonblocking_no_merge_no_delete",
+    "actual_execution": "not_run_unverified",
+    "approval_expanded": false,
+    "expectation_totals": {
+      "existing": 99,
+      "excluded": 81,
+      "other": 24,
+      "decisions": 204,
+      "other_groups": 21,
+      "explicit_future_groups": 0
+    },
+    "M1_complete": false,
+    "next_actual_evaluation_ready": false
+  },
+  "limits": [
+    "Local tests and preflight do not establish actual M/D behavior or model accuracy.",
+    "Provider-path findings are static inference; global network observation was not performed.",
+    "The public archive omits raw evidence, duplicate inputs, and local binding data.",
+    "Actual storage-device faults and OS crash recovery were not exercised by the local fixtures."
+  ]
+}
