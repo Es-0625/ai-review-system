@@ -1,0 +1,345 @@
+{
+  "schema_version": "M07-EXECUTION-CONDITIONS-COMPARISON-0.1",
+  "as_of": "2026-12-10",
+  "timezone": "Asia/Seoul",
+  "scope": "read_existing_records_and_plan_next_hypothesis",
+  "new_product_runs": 0,
+  "new_model_evaluations": 0,
+  "original_failure": {
+    "source": "E01",
+    "started_at_kst": "2026-12-06T23:05:32.145000+09:00",
+    "selected_files": 95,
+    "monitor_command_position_1based": 34,
+    "concurrency": 4,
+    "reporters": [
+      "spec"
+    ],
+    "total_reported_results": 1495,
+    "passed": 1494,
+    "file_wrapper_failures": 1,
+    "target_named_passes": 16,
+    "target_missing_results": [
+      "latency worker mixed result cannot authorize",
+      "latency worker malformed result cannot authorize",
+      "latency worker infinite_timing result cannot authorize",
+      "latency worker throw result cannot authorize",
+      "latency worker exit result cannot authorize",
+      "latency worker messageerror result cannot authorize",
+      "latency required gates have bounded pending work and dispose detaches stuck verification",
+      "latency direct request mutation is refused before heavy result adoption",
+      "latency known failed outranks later unavailable cleanup and cancellation",
+      "latency late actual worker success is recorded rejected after halt"
+    ],
+    "parent_exit_code": 1,
+    "parent_signal": null,
+    "file_child_exit_code": null,
+    "file_child_signal": null,
+    "file_child_exit_evidence": "not_recorded",
+    "actual_overlap_peers": null,
+    "runtime_binary_hash_at_original_failure": null,
+    "runtime_binary_hash_evidence": "not_recorded_in_original_run_record",
+    "spec_duration_ms": 631042.6425,
+    "stale_reporter_duration_ms": 708.0774
+  },
+  "archived_full_success": {
+    "source": "E02",
+    "started_at_kst": "2026-12-06T23:28:41.752000+09:00",
+    "selected_files": 95,
+    "concurrency": 4,
+    "same_order_as_failure": true,
+    "same_candidate_hash_before_after": "1200741cf7ab8c0b42a8a3e039d84c51ce3feca795d8b561f9cc144787dfb5b5",
+    "reporters": [
+      "spec",
+      "tap"
+    ],
+    "total": 1504,
+    "passed": 1504,
+    "target_named_passes": 26,
+    "parent_exit_code": 0,
+    "parent_signal": null,
+    "spec_duration_ms": 648953.1326,
+    "interpretation": "Existing archive, not a new execution; differs in reporter configuration and time, so not a controlled proof of a cause."
+  },
+  "latest_fixed_comparison": {
+    "sources": [
+      "E07",
+      "E08",
+      "E09"
+    ],
+    "selected_files": 4,
+    "unique_cases": 43,
+    "total_observations": 172,
+    "runtime": {
+      "version": "v24.18.0",
+      "sha256": "9a4eb5f1c29c6a2e93852ead46b999e284a6a5ca8bab4d4e241d587d025a52de"
+    },
+    "cells": [
+      {
+        "id": "C01-A1",
+        "concurrency": 1,
+        "passed": 43,
+        "file_order": [
+          "m07-latency-monitor.test.mjs",
+          "m07-latency-integration.test.mjs",
+          "m07-latency-integrity.test.mjs",
+          "m07-latency-storage.test.mjs"
+        ],
+        "parent_exit_code": 0,
+        "parent_signal": null,
+        "file_exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tap_duration_ms": 161801.8637,
+        "focus_spanning_peer_counts": [
+          0,
+          0
+        ],
+        "focus_window_duration_ms": [
+          713.1029,
+          681.1438
+        ],
+        "native_report_status": "no_report_observed",
+        "evidence_status": "complete"
+      },
+      {
+        "id": "C02-B1",
+        "concurrency": 4,
+        "passed": 43,
+        "file_order": [
+          "m07-latency-monitor.test.mjs",
+          "m07-latency-integration.test.mjs",
+          "m07-latency-integrity.test.mjs",
+          "m07-latency-storage.test.mjs"
+        ],
+        "parent_exit_code": 0,
+        "parent_signal": null,
+        "file_exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tap_duration_ms": 66307.9582,
+        "focus_spanning_peer_counts": [
+          3,
+          3
+        ],
+        "focus_window_duration_ms": [
+          755.9695,
+          752.2831
+        ],
+        "native_report_status": "no_report_observed",
+        "evidence_status": "complete"
+      },
+      {
+        "id": "C03-B2",
+        "concurrency": 4,
+        "passed": 43,
+        "file_order": [
+          "m07-latency-monitor.test.mjs",
+          "m07-latency-integration.test.mjs",
+          "m07-latency-integrity.test.mjs",
+          "m07-latency-storage.test.mjs"
+        ],
+        "parent_exit_code": 0,
+        "parent_signal": null,
+        "file_exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tap_duration_ms": 66868.3458,
+        "focus_spanning_peer_counts": [
+          3,
+          3
+        ],
+        "focus_window_duration_ms": [
+          754.6421,
+          748.2279
+        ],
+        "native_report_status": "no_report_observed",
+        "evidence_status": "complete"
+      },
+      {
+        "id": "C04-A2",
+        "concurrency": 1,
+        "passed": 43,
+        "file_order": [
+          "m07-latency-monitor.test.mjs",
+          "m07-latency-integration.test.mjs",
+          "m07-latency-integrity.test.mjs",
+          "m07-latency-storage.test.mjs"
+        ],
+        "parent_exit_code": 0,
+        "parent_signal": null,
+        "file_exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tap_duration_ms": 155263.0204,
+        "focus_spanning_peer_counts": [
+          0,
+          0
+        ],
+        "focus_window_duration_ms": [
+          668.8823,
+          656.8023
+        ],
+        "native_report_status": "no_report_observed",
+        "evidence_status": "complete"
+      }
+    ],
+    "resource_saturation_observed": false,
+    "target_worker_count": 104,
+    "target_worker_exit_codes": {
+      "1": 92,
+      "0": 12
+    },
+    "provider_calls_observed": null,
+    "provider_calls_inferred": 0,
+    "network_observation_performed": false
+  },
+  "code_comparison": {
+    "files_per_candidate": 302,
+    "peer_candidate_identical_to_original": true,
+    "target_changed_paths": [
+      "controller-latency-v01/monitor.mjs",
+      "test/m07-latency-fixtures.mjs",
+      "test/m07-latency-monitor.test.mjs",
+      "test/m07-latency-test-lifecycle.mjs",
+      "test/support/latency-worker.mjs"
+    ],
+    "target_added_root_module": "diagnostic-trace.mjs",
+    "trace_perturbations": [
+      "Synchronous JSONL writes and getActiveResourcesInfo on each marker add I/O and timing overhead.",
+      "One added Worker online listener; existing error/messageerror/exit handlers contain markers, with no extra error listener.",
+      "Terminate returns original Promise; added fulfillment/rejection observers add microtasks on already awaited or owned cleanup calls.",
+      "Separate AsyncLocalStorage context wraps the existing body scheduling call.",
+      "Trace markers, nested synchronous try/finally and gate catch/rethrow add stack frames.",
+      "Synthetic workerData contains diagnostic context only; pure performJob and original protocol mutations are unchanged.",
+      "Real worker preload context is linked by PID/thread ID from parent worker.created, not inferred from test order."
+    ]
+  },
+  "hypothesis": {
+    "id": "H-TRACE-01",
+    "status": "untested_under_matched_concurrent_conditions",
+    "priority_is_testability_not_probability": true,
+    "claim": "Additional detailed tracing may affect scheduling and observed termination under a fixed four-file concurrent workload.",
+    "not_claimed": "Detailed tracing caused or concealed the original failure.",
+    "proposed_arms": [
+      "M_common_minimal_boundaries",
+      "D_common_minimal_boundaries_plus_detailed_trace"
+    ],
+    "proposed_schedule": [
+      "M1",
+      "D1",
+      "D2",
+      "M2"
+    ],
+    "max_cells": 4,
+    "concurrency_each": 4,
+    "execution_authorized_by_this_document": false
+  },
+  "protected_state": {
+    "R3_B_explicit_future_comparison": "undetermined",
+    "R3_B_transformation": "preparation_only",
+    "identity": "open_nonblocking_no_merge_no_delete",
+    "actual_execution": "not_run_unverified",
+    "approval_expanded": false,
+    "expectation_totals": {
+      "existing": 99,
+      "excluded": 81,
+      "other": 24,
+      "decisions": 204,
+      "other_groups": 21,
+      "explicit_future_groups": 0
+    },
+    "M1_complete": false,
+    "next_actual_evaluation_ready": false
+  },
+  "sources": [
+    {
+      "id": "E01",
+      "local_path": "ai-review-implementations/2026-12-06-n05-m07-s06-latency-v01/records/test-runs/s06-full-v01-1796566563231-8654d86f.json",
+      "sha256": "650459324b68ebf84d152d0934947d951cd5d3184ea0e5e420f4a43a79f3715b",
+      "bytes": 143991,
+      "raw_publication": false
+    },
+    {
+      "id": "E02",
+      "local_path": "ai-review-implementations/2026-12-06-n05-m07-s06-latency-v01/records/s06-latency-v01/s06-full-diagnostic-v01-1796567320763-fcd1cb26/result.json",
+      "sha256": "bf9531e6b5ffca7a34001f5832f7d8fbf3953fbd901c2b256a3669ece82dc428",
+      "bytes": 262262,
+      "raw_publication": false
+    },
+    {
+      "id": "E03",
+      "local_path": "ai-review-implementations/2026-12-06-n05-m07-monitor-exit-v01/records/monitor-exit-v01/historical-evidence-audit-v01.json",
+      "sha256": "47ce4fc7df381a3e87ac7ea284b96bbb9e3cd818e0fabce74134217d6478b333",
+      "bytes": 16253,
+      "raw_publication": false
+    },
+    {
+      "id": "E04",
+      "local_path": "ai-review-implementations/2026-12-06-n05-m07-monitor-exit-v01/records/monitor-exit-v01/installed-node-evidence-v01.json",
+      "sha256": "ab76596d52967fd7596862dad523880d5064c5141891bb07dee20b16f0bead7a",
+      "bytes": 4490,
+      "raw_publication": false
+    },
+    {
+      "id": "E05",
+      "local_path": "ai-review-implementations/2026-12-06-n05-m07-monitor-exit-v01/records/monitor-exit-v01/tools/trace-build/provenance.json",
+      "sha256": "c1373e925714f0c03c6da98357a91f3500bdc9feeb1bc5605ea4bd3d14ecadf1",
+      "bytes": 5408,
+      "raw_publication": false
+    },
+    {
+      "id": "E06",
+      "local_path": "ai-review-planning/2026-12-06-n05-m07-concurrency-plan-v01/comparison-plan-v01.json",
+      "sha256": "61e07e2b697753bfb627e6c8eeabc4d61fb3538605c9c8a7c0dc052ecd4d4ae7",
+      "bytes": 9329,
+      "raw_publication": false
+    },
+    {
+      "id": "E07",
+      "local_path": "ai-review-implementations/2026-12-09-n05-m07-concurrency-run-v01/records/actual-comparison-session-v01/result.json",
+      "sha256": "500b9b2c4eaf88ad3b85464b62a64d39e2014b41f0cb66205047836a989bf8e3",
+      "bytes": 78431540,
+      "raw_publication": false
+    },
+    {
+      "id": "E08",
+      "local_path": "ai-review-implementations/2026-12-09-n05-m07-concurrency-run-v01/records/root-result-verification-v01.json",
+      "sha256": "a91cd773d80fdf441d55c29c3fd445c19c2cecc9dca99ec05fdcd7bb2ef12555",
+      "bytes": 83207,
+      "raw_publication": false
+    },
+    {
+      "id": "E09",
+      "local_path": "ai-review-implementations/2026-12-09-n05-m07-concurrency-run-v01/input-manifest.json",
+      "sha256": "9181f322ad3cb77f594c651a104d804d8ae93125f4d11c05188cdef32644b4ca",
+      "bytes": 2510800,
+      "raw_publication": false
+    },
+    {
+      "id": "E10",
+      "local_path": "ai-review-implementations/2026-12-06-n05-m07-s06-latency-v01/results-and-remaining-s06-latency-v01.md",
+      "sha256": "70bcd61e3fa9b3067d0819b3ef92bb056f9a9743b2ead0059b953096d7001bbd",
+      "bytes": 13281,
+      "raw_publication": false
+    }
+  ],
+  "limitations": [
+    "Historical child exit and concurrent peers remain unknown.",
+    "Missing ten results are not ten observed assertion failures.",
+    "Timing metrics from reporters and body-through-after-hook trace windows are distinct.",
+    "No source-level timing comparison proves a cause without a new controlled observation.",
+    "Original records remain authoritative; this file contains selected derived facts only."
+  ]
+}

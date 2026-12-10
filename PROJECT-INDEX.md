@@ -1,6 +1,10 @@
 # 문서 색인
 
-기준일: 2026-12-09. 최신 상태는 [STATUS.md](STATUS.md)를 읽습니다. 날짜별 문서는 당시의 판단이며, 동일한 코드 사본의 대응은 [원본 대응 목록](source-map.json)에 남겼습니다.
+기준일: 2026-12-10. 최신 상태는 [STATUS.md](STATUS.md)를 읽습니다. 날짜별 문서는 당시의 판단이며, 동일한 코드 사본의 대응은 [원본 대응 목록](source-map.json)에 남겼습니다.
+
+## 최신 조건 비교
+
+[최초 중간 종료 실패·후속 성공의 조건과 다음 가설](ai-review-planning/2026-12-10-n05-m07-execution-conditions-v01/execution-conditions-and-next-hypothesis-v01.md) · [근거 요약](ai-review-planning/2026-12-10-n05-m07-execution-conditions-v01/evidence-summary-v01.json). 기존 원본 보존, 이번 추가 실행 0회.
 
 ## 기획·규약·프롬프트
 
