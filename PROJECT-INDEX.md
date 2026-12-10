@@ -1,8 +1,12 @@
 # 문서 색인
 
-기준일: 2026-12-10. 최신 상태는 [STATUS.md](STATUS.md)를 읽습니다. 날짜별 문서는 당시의 판단이며, 동일한 코드 사본의 대응은 [원본 대응 목록](source-map.json)에 남겼습니다.
+기준일: 2026-12-11. 최신 상태는 [STATUS.md](STATUS.md)를 읽습니다. 날짜별 문서는 당시의 판단이며, 동일한 코드 사본의 대응은 [원본 대응 목록](source-map.json)에 남겼습니다.
 
-## 최신 실제 M/D 비교 결과
+## N05 잔여 검증과 M1 재개 지도 — 2026-12-11
+
+[AC01–AC08 연결표·재개 조건](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/n05-m1-remaining-and-resume-v01.md) · [관측 수치·출처 요약](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/evidence-summary-v01.json) · [문서·보존 점검](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/document-check.md). 이번에는 문서만 정리했으며 현재 의미 0.6 실제 평가는 0회입니다. R3-B 미확정과 승인 범위를 유지합니다.
+
+## 2026-12-10 실제 M/D 비교 결과
 
 [결과와 남은 작업](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/results-and-remaining-trace-run-v01.md) · [재개 안내](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/START-HERE-trace-run-v01.md) · [수치 요약](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/actual-run-evidence-summary-v01.json) · [공개 소스 안내](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/PUBLIC-SOURCE-NOTES.md). 실제 비교 4/4 유효, 172/172 통과, 일회 예약 소모. 최초 원인 미확정·M1 미완료를 유지합니다. 아래 이전 준비 문서의 0/4 표시는 당시 기록입니다.
 

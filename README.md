@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-10: 1차 목표 M1 진행 중. 실제 M/D 고정 비교 4/4 유효 완료, 172/172 통과. 최초 중간 종료는 이번 조건에서 미재현이며 원인은 미확정입니다. 일회 예약은 소모됐고 모델 평가는 이번에 수행하지 않았습니다.**
+**현재 상태 — 2026-12-11: 1차 목표 M1 미완료, N05-P3 평가 보완 중. 남은 의미·일관성 검증과 재개 조건을 M1 AC01–AC08에 연결했습니다. 최신 실제 의미 0.5는 18건 중 실행 2·유효 1·실패 1·미실행 16이며, 현재 의미 0.6·other 정책 0.3의 실제 모델 평가는 0회입니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| M1 완료 기준에 연결한 남은 검증·재개 조건 | [AC01–AC08 연결표](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/n05-m1-remaining-and-resume-v01.md) · [문서·보존 점검](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/document-check.md) |
 | 최신 실제 M/D 비교 4/4와 한계 | [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/results-and-remaining-trace-run-v01.md) · [재개 안내](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/START-HERE-trace-run-v01.md) · [수치 요약](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/actual-run-evidence-summary-v01.json) |
 | 앞선 실제 M/D 연결 준비와 사전검사 | [시작 안내](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/START-HERE-trace-connection-v01.md) · [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/results-and-remaining-trace-connection-v01.md) |
 | 앞선 M/D 관측 적용·로컬 검사와 남은 작업 | [시작 안내](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/START-HERE-trace-local-v01.md) · [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-local-v01/results-and-remaining-trace-local-v01.md) |
