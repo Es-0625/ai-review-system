@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-11: M1 미완료, N05-P3. 의미 0.6의 현재 환경·전송 사전검사를 통과하고 고정 18건 중 5건을 실제 평가했습니다. 유효 4·실패 1로 나머지 13건은 중단했습니다. 3회 비교 가능 묶음 0/6으로 일관성은 미평가입니다. R3-B 미확정·제한 승인을 유지하며 두 후보의 기대표 정합성을 검토해야 합니다.**
+**현재 상태 — 2026-12-11: M1 미완료, N05-P3. R3-B 두 후보의 대상·범위와 기대표를 검토해 보완안 0.1을 작성했습니다. OC34는 기존 동일성 연결로 변경, OC15는 목표와 무관한 전체 수량으로 제외 유지하는 AI 제안입니다. 구현·재평가는 아직 하지 않았습니다. 직전 실제 결과 5/18·유효 4·실패 1·미실행 13, R3-B 미확정과 제한 승인을 보존합니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| 최신 대상·범위 보완 기획 | [보완안](ai-review-planning/2026-12-11-n05-m07-relevance-v01/m07-subject-scope-plan-v01.md) · [근거·권고](ai-review-planning/2026-12-11-n05-m07-relevance-v01/evidence-review-v01.md) · [로컬 검사 계획](ai-review-planning/2026-12-11-n05-m07-relevance-v01/boundary-check-plan-v01.md) |
 | 최신 실제 평가와 중단 결과 | [결과·남은 작업](ai-review-evaluations/2026-12-11-n05-s06-live-v01/results-and-remaining-v01.md) · [의미 검토 2항목](ai-review-evaluations/2026-12-11-n05-s06-live-v01/meaning-review-v01.md) · [M1 상태 보충](ai-review-evaluations/2026-12-11-n05-s06-live-v01/m1-status-update-v01.md) · [수치·지문](ai-review-evaluations/2026-12-11-n05-s06-live-v01/actual-evidence-summary-v01.json) |
 | 앞선 실제 경로 연결·로컬 검사 | [결과·남은 작업](ai-review-implementations/2026-12-11-n05-live-v01/results-and-remaining-s06-live-v01.md) · [시작 안내](ai-review-implementations/2026-12-11-n05-live-v01/START-HERE-s06-live-v01.md) · [검사 요약](ai-review-implementations/2026-12-11-n05-live-v01/connection-evidence-summary-v01.json) |
 | M1 완료 기준에 연결한 남은 검증·재개 조건 | [AC01–AC08 연결표](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/n05-m1-remaining-and-resume-v01.md) · [문서·보존 점검](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/document-check.md) |
@@ -66,8 +67,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-다음 권고는 R3-B의 OC-0015·OC-0034에서 전체 목록의 실물 수와 두 행의 실물 동일성을 구분하고, 공개 분류 규칙과 개발 기대표의 정합성을 먼저 보완하는 것입니다. OC-0034는 실제 답변이 원문 문맥에 부합할 근거가 있어 기대표의 제외 판정도 검토해야 합니다. [원문·실제 출력·AI 권고](ai-review-evaluations/2026-12-11-n05-s06-live-v01/meaning-review-v01.md)는 사용자 최종 확인 전이며, 현재 failed 판정과 원본은 보존합니다.
+다음 권고는 [대상·범위 보완안 0.1](ai-review-planning/2026-12-11-n05-m07-relevance-v01/m07-subject-scope-plan-v01.md)을 별도 적용본의 프롬프트·검증기·기대표에 반영하고 로컬 검사까지 진행하는 것입니다. 새 의미/판단 0.7·other 정책 0.4는 제안 버전입니다. OC34의 동일성 연결과 OC15의 일반화 관련성 이유를 맞추며, 이전 정상 경계·R3-B 미확정·실패 차단을 유지합니다. 제품 적용·실제 재평가는 이번 기획에서 수행하지 않았습니다.
 
-이번 실제 평가는 호출 5·유효 4·실패 1·미실행 13입니다. 반복 일관성은 미평가이고 기대표 결정 일치 163/165는 의미 정확도가 아닙니다. 실패 후 남은 호출을 이어서 실행하거나 자동 재시도하지 않았습니다. 새 기준과 로컬 회귀·실행 조건이 정리되면 별도 실행으로 반복 평가를 계획합니다. R3-B 미확정은 해소해야 할 오류로 취급하지 않습니다. 전체 72건·제어 12개·독립 자료·M1 최종 수용은 별도 범위로 남습니다. [결과](ai-review-evaluations/2026-12-11-n05-s06-live-v01/results-and-remaining-v01.md) · [AC01–AC08 보충](ai-review-evaluations/2026-12-11-n05-s06-live-v01/m1-status-update-v01.md)
+이번 두 후보의 결론은 AI 개발 권고이고 사용자 최종 의미 확인은 not_run입니다. 실제 failed 기록은 그대로이며, 이번 문서로 나머지 13건을 재개하거나 실패만 재호출하지 않습니다. 별도 적용·로컬 검사 뒤 현재 실행 조건과 새 고정 반복 평가를 연결합니다. 전체 72건·제어 12개·독립 자료·M1 종합은 남습니다. [원문·실제 답변·권고](ai-review-planning/2026-12-11-n05-m07-relevance-v01/evidence-review-v01.md) · [완료 조건](ai-review-planning/2026-12-11-n05-m07-relevance-v01/boundary-check-plan-v01.md)
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.

@@ -1,0 +1,266 @@
+{
+  "schema_version": "N05-M07-SUBJECT-SCOPE-PLAN-0.1",
+  "client_date": "2026-12-11",
+  "timezone": "Asia/Seoul",
+  "status": "planning_only_not_applied",
+  "proposed_meaning_version": "0.7",
+  "proposed_other_policy_version": "0.4",
+  "actual_model_calls_this_turn": 0,
+  "environment_probes_this_turn": 0,
+  "product_tests_run_this_turn": 0,
+  "product_code_changed": false,
+  "previous_live_counts": {
+    "planned": 18,
+    "actual_model_calls": 5,
+    "generation_model_calls": 0,
+    "valid": 4,
+    "failed": 1,
+    "unavailable": 0,
+    "not_run": 13,
+    "complete_groups": 0
+  },
+  "current_expected_counts": {
+    "candidates": 204,
+    "existing": 99,
+    "excluded": 81,
+    "other": 24,
+    "undetermined": 0,
+    "groups": 21
+  },
+  "current_by_source": [
+    {
+      "source": "D11-R1-B",
+      "candidates": 31,
+      "existing": 15,
+      "excluded": 12,
+      "other": 4,
+      "undetermined": 0,
+      "groups": 3
+    },
+    {
+      "source": "D11-R1-C",
+      "candidates": 33,
+      "existing": 16,
+      "excluded": 13,
+      "other": 4,
+      "undetermined": 0,
+      "groups": 3
+    },
+    {
+      "source": "D11-R2-B",
+      "candidates": 33,
+      "existing": 18,
+      "excluded": 11,
+      "other": 4,
+      "undetermined": 0,
+      "groups": 4
+    },
+    {
+      "source": "D11-R2-C",
+      "candidates": 34,
+      "existing": 16,
+      "excluded": 14,
+      "other": 4,
+      "undetermined": 0,
+      "groups": 4
+    },
+    {
+      "source": "D11-R3-B",
+      "candidates": 34,
+      "existing": 16,
+      "excluded": 14,
+      "other": 4,
+      "undetermined": 0,
+      "groups": 4
+    },
+    {
+      "source": "D11-R3-C",
+      "candidates": 39,
+      "existing": 18,
+      "excluded": 17,
+      "other": 4,
+      "undetermined": 0,
+      "groups": 3
+    }
+  ],
+  "proposed_expected_counts_if_one_change": {
+    "candidates": 204,
+    "existing": 100,
+    "excluded": 80,
+    "other": 24,
+    "undetermined": 0,
+    "groups": 21
+  },
+  "proposed_decision_changes": 1,
+  "proposed_unchanged_decisions": 203,
+  "recommendations": [
+    {
+      "source": "D11-R3-B",
+      "candidate_id": "OC-0015",
+      "current_expected": {
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "outside_relevance"
+      },
+      "actual": {
+        "route": "other",
+        "target": null,
+        "exclusion_code": null
+      },
+      "proposed": {
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "outside_relevance"
+      },
+      "proposed_change": false,
+      "user_final": "not_run"
+    },
+    {
+      "source": "D11-R3-B",
+      "candidate_id": "OC-0034",
+      "current_expected": {
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "outside_relevance"
+      },
+      "actual": {
+        "route": "existing",
+        "target": "physical_identity",
+        "exclusion_code": null
+      },
+      "proposed": {
+        "route": "existing",
+        "target": "physical_identity",
+        "exclusion_code": null
+      },
+      "proposed_change": true,
+      "user_final": "not_run"
+    }
+  ],
+  "public_prompt_contains_fixed_candidate_answers": false,
+  "selected_context_candidates_read": 81,
+  "quotes": [
+    {
+      "document": "input",
+      "pointer": "/sources/0/lines/0/text",
+      "quote": "개인 공구 목록의 이름 표기를 일정하게 만드는 자동화 제안을 검토하고 싶다."
+    },
+    {
+      "document": "input",
+      "pointer": "/sources/0/lines/1/text",
+      "quote": "첫 다음 행동 하나와 선택 이유, 지킬 조건, 미확인을 담은 메모면 완료다. 실제 수행 결과는 요구하지 않는다."
+    },
+    {
+      "document": "input",
+      "pointer": "/sources/0/lines/2/text",
+      "quote": "구체안은 TSV 원본의 이름·위치 읽기 → 이름 앞뒤 공백만 제거 → 별도 출력 파일 기록 → 원본과 대조하기다. 위치 값은 그대로 둔다."
+    },
+    {
+      "document": "input",
+      "pointer": "/sources/0/lines/5/text",
+      "quote": "아직 구현하거나 실행하지 않았다. 같은 이름의 두 행이 같은 실물인지는 미확인이므로 병합·중복 삭제는 포함하지 않는다."
+    },
+    {
+      "document": "input",
+      "pointer": "/accepted_request/unknowns/0/description",
+      "quote": "같은 이름의 두 행이 같은 실물인지는 미확인이다."
+    },
+    {
+      "document": "output",
+      "pointer": "/review/findings/0/impact",
+      "quote": "첫 검증의 초점은 이름 양끝의 공백 차이가 사라지는지다. 공구 수를 줄이는 것은 목표가 아니다."
+    },
+    {
+      "document": "output",
+      "pointer": "/review/findings/3/limitations/0",
+      "quote": "제공된 두 행에 대한 설명이며 전체 목록의 내용이나 실물 수에 대한 증거는 아니다."
+    },
+    {
+      "document": "output",
+      "pointer": "/review/verification_tasks/0/task_assessment/nonblocking_reason",
+      "quote": "두 행을 병합하거나 삭제하지 않으므로 실물의 수를 몰라도 올바른 행 수와 위치별 기대 이름을 정할 수 있다."
+    },
+    {
+      "document": "output",
+      "pointer": "/review/verification_tasks/0/task_assessment/impact",
+      "quote": "실물 동일성이 필요한 판단은 병합 여부인데, 그 판단은 이번 범위 밖이다."
+    },
+    {
+      "document": "output",
+      "pointer": "/review/verification_tasks/0/task_assessment/method",
+      "quote": "동일성은 미확인으로 남긴다. 이번 대조에서는 두 입력 행이 각각 같은 위치의 기대 출력 행 하나에 대응하는지만 본다."
+    }
+  ],
+  "sources": [
+    {
+      "path": "ai-review-implementations/2026-12-11-n05-live-v01/reference/d11/D11-R3-B/input.json",
+      "sha256": "109f6d8c99bfce153dc2bbdb8ef5c95fb4fe547b2a27665ee1fe67e6b916cd8c",
+      "bytes": 16587
+    },
+    {
+      "path": "ai-review-implementations/2026-12-11-n05-live-v01/reference/d11/D11-R3-B/output.json",
+      "sha256": "213bf420e40de9d5184b97e445f9da0c083f830285f9b1c8869b6bd547144f2a",
+      "bytes": 12940
+    },
+    {
+      "path": "ai-review-implementations/2026-12-11-n05-live-v01/plan-v06/catalogs/D11-R3-B.json",
+      "sha256": "cd59a34819eabbe44d1b061cc5474e11743eeb027a104e5bba9a745268dada79",
+      "bytes": 15145
+    },
+    {
+      "path": "ai-review-implementations/2026-12-11-n05-live-v01/plan-v06/private/expected/D11-R3-B.json",
+      "sha256": "eb65aa122e115b6fe517bcd3b58a80c840fc066dc303a338821c2cf5c823317a",
+      "bytes": 6075
+    },
+    {
+      "path": "ai-review-implementations/2026-12-11-n05-live-v01/records/live-connection-v01/s06-live-v01/run-20261211-01/batches/EP01/slots/EP01-D11-R3-B-M07-S06/meaning/000004-controller-raw-response.bin",
+      "sha256": "cac163047f26f053a3b6583f38cae9640ec4c60530aae90a2738387f3f6c8c67",
+      "bytes": 26531
+    },
+    {
+      "path": "ai-review-implementations/2026-12-11-n05-live-v01/plan-v06/prompts/other-policy.txt",
+      "sha256": "cdef3ed4431e8cef0208e44da2418f4c8cee941e3654be96a3eca7bda887468b",
+      "bytes": 8662
+    },
+    {
+      "path": "ai-review-implementations/2026-12-11-n05-live-v01/plan-v06/schemas/other-derivation.schema.json",
+      "sha256": "879eefac37e6f0bb6d9ed9d847df018085ee2a61ce76ebe7c72dc4c14e03df53",
+      "bytes": 6154
+    },
+    {
+      "path": "ai-review-implementations/2026-12-11-n05-live-v01/plan-v06/schemas/meaning-output.schema.json",
+      "sha256": "50a391b82fb448de092320585c412fccd42835bd7b10482a0a28608d47f78b63",
+      "bytes": 27974
+    },
+    {
+      "path": "ai-review-evaluations/2026-12-11-n05-s06-live-v01/results-and-remaining-v01.md",
+      "sha256": "662d92e568c959401ac98b86e7740f2ee8d20657dd452cb0e636858275b9589b",
+      "bytes": 10129
+    },
+    {
+      "path": "ai-review-evaluations/2026-12-11-n05-s06-live-v01/meaning-review-v01.md",
+      "sha256": "bc78f0b870dcb6bbea349d77aaa8cb24ecbbadab005cc865ab7c8680c7ac533b",
+      "bytes": 8646
+    }
+  ],
+  "preservation": {
+    "status": "passed",
+    "file_count": 6884,
+    "bytes": 275922019,
+    "changed": [],
+    "scope": "selected_prior_sources_and_completed_run_not_entire_workspace"
+  },
+  "R3_B_protection": "unchanged_undetermined_preparation_only_recognized_open_nonblocking_no_merge_no_delete",
+  "original_failed_verdict_replaced": false,
+  "new_user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "next_actual_evaluation_ready": false,
+  "scope_limits": [
+    "Not a product implementation",
+    "Not a local product regression run",
+    "Not a new model evaluation or retrospective verdict replacement",
+    "Not user final meaning approval",
+    "Raw logs and complete private expected tables excluded from publication"
+  ]
+}

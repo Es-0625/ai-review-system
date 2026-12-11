@@ -2,6 +2,10 @@
 
 기준일: 2026-12-11. 최신 상태는 [STATUS.md](STATUS.md)를 읽습니다. 날짜별 문서는 당시의 판단이며, 동일한 코드 사본의 대응은 [원본 대응 목록](source-map.json)에 남겼습니다.
 
+## 대상·범위·일반화 관련성 보완 기획 — 2026-12-11
+
+[보완안 0.1](ai-review-planning/2026-12-11-n05-m07-relevance-v01/m07-subject-scope-plan-v01.md) · [두 후보·인접 사례 근거표](ai-review-planning/2026-12-11-n05-m07-relevance-v01/evidence-review-v01.md) · [경계·로컬 검사 계획](ai-review-planning/2026-12-11-n05-m07-relevance-v01/boundary-check-plan-v01.md) · [문서·원본 점검](ai-review-planning/2026-12-11-n05-m07-relevance-v01/document-check.md). OC34 기대 변경·OC15 제외 유지의 AI 제안. 구현·제품 회귀·모델 재평가 0, 기존 실제 실패·R3-B 미확정·제한 승인 보존.
+
 ## 의미 0.6 실제 평가와 조건부 중단 — 2026-12-11
 
 [결과·남은 작업](ai-review-evaluations/2026-12-11-n05-s06-live-v01/results-and-remaining-v01.md) · [의미 검토 2항목](ai-review-evaluations/2026-12-11-n05-s06-live-v01/meaning-review-v01.md) · [AC01–AC08 보충](ai-review-evaluations/2026-12-11-n05-s06-live-v01/m1-status-update-v01.md) · [수치·지문](ai-review-evaluations/2026-12-11-n05-s06-live-v01/actual-evidence-summary-v01.json) · [재개 안내](ai-review-evaluations/2026-12-11-n05-s06-live-v01/README.md). 환경·전송 통과 후 실제 5/18, 유효 4·실패 1·미실행 13. 반복 일관성 미평가, R3-B 미확정·M1 미완료 유지. 아래 연결 준비 문서의 0회는 당시 기록입니다.
