@@ -2,6 +2,10 @@
 
 기준일: 2026-12-11. 최신 상태는 [STATUS.md](STATUS.md)를 읽습니다. 날짜별 문서는 당시의 판단이며, 동일한 코드 사본의 대응은 [원본 대응 목록](source-map.json)에 남겼습니다.
 
+## 의미 0.6 실제 평가와 조건부 중단 — 2026-12-11
+
+[결과·남은 작업](ai-review-evaluations/2026-12-11-n05-s06-live-v01/results-and-remaining-v01.md) · [의미 검토 2항목](ai-review-evaluations/2026-12-11-n05-s06-live-v01/meaning-review-v01.md) · [AC01–AC08 보충](ai-review-evaluations/2026-12-11-n05-s06-live-v01/m1-status-update-v01.md) · [수치·지문](ai-review-evaluations/2026-12-11-n05-s06-live-v01/actual-evidence-summary-v01.json) · [재개 안내](ai-review-evaluations/2026-12-11-n05-s06-live-v01/README.md). 환경·전송 통과 후 실제 5/18, 유효 4·실패 1·미실행 13. 반복 일관성 미평가, R3-B 미확정·M1 미완료 유지. 아래 연결 준비 문서의 0회는 당시 기록입니다.
+
 ## 의미 0.6 실제 평가 경로 연결 — 2026-12-11
 
 [결과·남은 작업](ai-review-implementations/2026-12-11-n05-live-v01/results-and-remaining-s06-live-v01.md) · [시작 안내](ai-review-implementations/2026-12-11-n05-live-v01/START-HERE-s06-live-v01.md) · [검사 요약](ai-review-implementations/2026-12-11-n05-live-v01/connection-evidence-summary-v01.json) · [공개 소스 범위](ai-review-implementations/2026-12-11-n05-live-v01/PUBLIC-SOURCE-NOTES.md). 최종 전체 로컬 1519/1519, 실제 모델/프로브 0회. 다음은 현재 환경·전송 사전검사이며 R3-B 미확정·M1 미완료를 유지합니다.

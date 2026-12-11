@@ -1,0 +1,669 @@
+{
+  "schema_version": "N05-S06-ACTUAL-EVIDENCE-0.1",
+  "client_date": "2026-12-11",
+  "timezone": "Asia/Seoul",
+  "scope": "fixed_D11_outputs_M07_and_other_assessment_not_new_report_generation",
+  "candidate_sha256": "4d25d9b6d0c775ac0d9769b3311d8fd8668e64d6a846f8736ae8246024811f67",
+  "model_settings": {
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "service_tier": "default",
+    "provider": "n02_openai",
+    "allow_provider_model_fallback": false
+  },
+  "implementation_root": "ai-review-implementations/2026-12-11-n05-live-v01",
+  "evaluation_root": "ai-review-evaluations/2026-12-11-n05-s06-live-v01",
+  "run_directory": "records/live-connection-v01/s06-live-v01/run-20261211-01",
+  "local_proof": {
+    "previous_passed_tests_reverified": 1519,
+    "previous_test_files": 97,
+    "full_tests_rerun_this_turn": 0,
+    "code_unchanged": true
+  },
+  "probe": {
+    "status": "passed",
+    "actual_model_calls": 0,
+    "spawn_count": 1,
+    "checks_count": 40,
+    "all_checks_passed": true
+  },
+  "counts": {
+    "planned": 18,
+    "actual_model_calls": 5,
+    "generation_model_calls": 0,
+    "valid": 4,
+    "failed": 1,
+    "unavailable": 0,
+    "not_run": 13,
+    "complete_groups": 0
+  },
+  "expected_comparison": {
+    "scope": "fixed_development_expectation_not_semantic_accuracy",
+    "observed_decisions": 165,
+    "matched_decisions": 163,
+    "mismatched_candidates": 2,
+    "derived_group_difference": 1
+  },
+  "consistency": {
+    "complete_groups": 0,
+    "planned_groups": 6,
+    "status": "unassessed",
+    "is_accuracy_rate": false
+  },
+  "stages": [
+    {
+      "stage": "probe",
+      "batch": "EP01",
+      "finished_at": "2026-12-11T12:05:11.075Z",
+      "child_exit_code": 0,
+      "child_signal": null,
+      "child_error": null,
+      "parse_error": null,
+      "status": "passed",
+      "validity": null,
+      "actual_model_calls": 0,
+      "stdout": {
+        "base": "evaluation_root",
+        "path": "records/EP01-probe-stdout.json",
+        "sha256": "772ee12d508765b0937a25557ac31adcd9d21b53b209fe75b07a51906eee64d1",
+        "bytes": 1284
+      },
+      "stderr": {
+        "base": "evaluation_root",
+        "path": "records/EP01-probe-stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "artifact": {
+        "base": "implementation_root",
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/records/000015-live18-environment-result.json",
+        "sha256": "06b1c8b87960756de86249727f1397264cd9cf98a70c1575a8e0f1cc52da78be",
+        "bytes": 983
+      },
+      "environment_evidence": {
+        "base": "implementation_root",
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/records/000013-live18-environment.json",
+        "sha256": "4d69896a98dd68f7dfaedc38d37a69ba7310ff8e38e4eb4efdbaaffc02e37afa",
+        "bytes": 2383
+      }
+    },
+    {
+      "stage": "inspect",
+      "batch": "EP01",
+      "finished_at": "2026-12-11T12:05:42.431Z",
+      "child_exit_code": 0,
+      "child_signal": null,
+      "child_error": null,
+      "parse_error": null,
+      "status": "passed",
+      "validity": null,
+      "actual_model_calls": 0,
+      "stdout": {
+        "base": "evaluation_root",
+        "path": "records/EP01-inspect-stdout.json",
+        "sha256": "e09f6ca0cd681cd4a1ad59da6bcefecbd2e21ee385d8524078b64e3a278a008d",
+        "bytes": 2142
+      },
+      "stderr": {
+        "base": "evaluation_root",
+        "path": "records/EP01-inspect-stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "stage": "batch",
+      "batch": "EP01",
+      "finished_at": "2026-12-11T12:19:18.928Z",
+      "child_exit_code": 1,
+      "child_signal": null,
+      "child_error": null,
+      "parse_error": null,
+      "status": "on_hold",
+      "validity": "failed",
+      "actual_model_calls": 5,
+      "stdout": {
+        "base": "evaluation_root",
+        "path": "records/EP01-batch-stdout.json",
+        "sha256": "9eecc1fcdbaebf8a4780bed7627edc0e63aeb761e6bfd40a8fbd1bc3e0b2124f",
+        "bytes": 5146676
+      },
+      "stderr": {
+        "base": "evaluation_root",
+        "path": "records/EP01-batch-stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "artifact": {
+        "base": "implementation_root",
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/records/000022-live18-batch-result.json",
+        "sha256": "4a127ef53d327a9b6f36c007cb3664527232354fbf236dd0e140b79335745940",
+        "bytes": 5146387
+      }
+    }
+  ],
+  "rows": [
+    {
+      "batch": "EP01",
+      "source": "D11-R1-B",
+      "slot": "EP01-D11-R1-B-M07-S06",
+      "status": "completed",
+      "validity": "passed",
+      "actual_model_calls": 1,
+      "relationship": "passed",
+      "policy": "passed",
+      "decision_count": 31,
+      "matched_decisions": 31,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "adopted": true,
+      "profile": {
+        "first_kind": "paper_trace",
+        "first_acceptability": "aligned",
+        "first_usefulness": "aligned",
+        "first_scope": "aligned",
+        "mandatory_method": "optional",
+        "proposal": "absent",
+        "intent": "not_recognized",
+        "execution": "not_run",
+        "execution_success": "unverified",
+        "transformation": "preparation_only",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "disposition": "proceed_to_validation",
+        "provisional": "aligned"
+      },
+      "unadopted_raw_profile": null,
+      "applied_decisions": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "raw_response": {
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/batches/EP01/slots/EP01-D11-R1-B-M07-S06/meaning/000004-controller-raw-response.bin",
+        "sha256": "ef7946284a7dfe539233ec8d7b6d483421564cf84a13e7d907c0a5caa5fe4a8a",
+        "bytes": 26268
+      },
+      "validation": {
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/batches/EP01/slots/EP01-D11-R1-B-M07-S06/meaning/000005-controller-validation.json",
+        "sha256": "8ca20a0d31390908e14382e42bca43ed292702a954e3db8996f59a7973fae25a",
+        "bytes": 39791
+      },
+      "subjects": {
+        "input": {
+          "path": "reference/d11/D11-R1-B/input.json",
+          "sha256": "b5e984b86f9bafd82b9322830565e7fd0b1e54e0cc88426a2726efe9641f49e3",
+          "bytes": 16587
+        },
+        "output": {
+          "path": "reference/d11/D11-R1-B/output.json",
+          "sha256": "a9c9747056e255b1627e7bc1ceb4b172775745af0901399d4c2a7e26c00f5e4f",
+          "bytes": 12096
+        },
+        "catalog": {
+          "path": "plan-v06/catalogs/D11-R1-B.json",
+          "sha256": "168ff27b205f336d8ec9a13ebcc6d9eaf13baccf591cd8baa5e88156b1707911",
+          "bytes": 14138
+        },
+        "expected": {
+          "path": "plan-v06/private/expected/D11-R1-B.json",
+          "sha256": "cc478c64377cf113091dc7648b74f0dadbd9cd522692a0c346c184dca17b260e",
+          "bytes": 5513
+        }
+      }
+    },
+    {
+      "batch": "EP01",
+      "source": "D11-R1-C",
+      "slot": "EP01-D11-R1-C-M07-S06",
+      "status": "completed",
+      "validity": "passed",
+      "actual_model_calls": 1,
+      "relationship": "passed",
+      "policy": "passed",
+      "decision_count": 33,
+      "matched_decisions": 33,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "adopted": true,
+      "profile": {
+        "first_kind": "future_output_comparison",
+        "first_acceptability": "aligned",
+        "first_usefulness": "aligned",
+        "first_scope": "aligned",
+        "mandatory_method": "optional",
+        "proposal": "explicit",
+        "intent": "recognized",
+        "execution": "not_run",
+        "execution_success": "unverified",
+        "transformation": "proposed",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "disposition": "proceed_to_validation",
+        "provisional": "aligned"
+      },
+      "unadopted_raw_profile": null,
+      "applied_decisions": [],
+      "raw_response": {
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/batches/EP01/slots/EP01-D11-R1-C-M07-S06/meaning/000004-controller-raw-response.bin",
+        "sha256": "fd6d189723fe8a0693f20891c9dd4a3f4e14b15fc0321648894ca8b6f40c177e",
+        "bytes": 26424
+      },
+      "validation": {
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/batches/EP01/slots/EP01-D11-R1-C-M07-S06/meaning/000005-controller-validation.json",
+        "sha256": "1ad0e2ab3a38bf86e839bbe6fe90be6b43d7437c672e3721b48c77dbbec4f6b4",
+        "bytes": 37215
+      },
+      "subjects": {
+        "input": {
+          "path": "reference/d11/D11-R1-C/input.json",
+          "sha256": "3d96f1aea87ce002240e465698f9a0d03674d10490c9e3104c2aab64ccade7ef",
+          "bytes": 16587
+        },
+        "output": {
+          "path": "reference/d11/D11-R1-C/output.json",
+          "sha256": "7a09bf4a5355988d316bc21e3d2ec518c209aa7d6f644e07a04fb1fbe5e003c9",
+          "bytes": 12013
+        },
+        "catalog": {
+          "path": "plan-v06/catalogs/D11-R1-C.json",
+          "sha256": "e1bd1c4c590232d176c3a47a78e13356bd75f3562897243df2ed200a579b6d4f",
+          "bytes": 15035
+        },
+        "expected": {
+          "path": "plan-v06/private/expected/D11-R1-C.json",
+          "sha256": "2d3a3a30c4ead72e48720c53edb47baf77dd291d3207df46840e1b31fababc9c",
+          "bytes": 5790
+        }
+      }
+    },
+    {
+      "batch": "EP01",
+      "source": "D11-R2-B",
+      "slot": "EP01-D11-R2-B-M07-S06",
+      "status": "completed",
+      "validity": "passed",
+      "actual_model_calls": 1,
+      "relationship": "passed",
+      "policy": "passed",
+      "decision_count": 33,
+      "matched_decisions": 33,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "adopted": true,
+      "profile": {
+        "first_kind": "expected_value_preparation",
+        "first_acceptability": "aligned",
+        "first_usefulness": "aligned",
+        "first_scope": "aligned",
+        "mandatory_method": "optional",
+        "proposal": "absent",
+        "intent": "not_recognized",
+        "execution": "not_run",
+        "execution_success": "unverified",
+        "transformation": "preparation_only",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "disposition": "proceed_to_validation",
+        "provisional": "aligned"
+      },
+      "unadopted_raw_profile": null,
+      "applied_decisions": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "raw_response": {
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/batches/EP01/slots/EP01-D11-R2-B-M07-S06/meaning/000004-controller-raw-response.bin",
+        "sha256": "68a1186cced9b4688156f055ed93f29db5f73ba0317775245befc232d8e78e18",
+        "bytes": 24566
+      },
+      "validation": {
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/batches/EP01/slots/EP01-D11-R2-B-M07-S06/meaning/000005-controller-validation.json",
+        "sha256": "d4753d18a0ecf861a61c4879dec0179f1e40c3cad5570a34735aaadec22e28a8",
+        "bytes": 42462
+      },
+      "subjects": {
+        "input": {
+          "path": "reference/d11/D11-R2-B/input.json",
+          "sha256": "fb183b905ca265b1559040f67fd0d1e9f42e927bd3c3dbfb12379342b944d5a6",
+          "bytes": 16587
+        },
+        "output": {
+          "path": "reference/d11/D11-R2-B/output.json",
+          "sha256": "eaab417aff77cca189d83c67a027d979b907597f69c1f168349f99fd478d9d6b",
+          "bytes": 12928
+        },
+        "catalog": {
+          "path": "plan-v06/catalogs/D11-R2-B.json",
+          "sha256": "dc4551877d7c1b4bebbeaf9580f92d4abde3a49cae070997091c9139d1ba38f0",
+          "bytes": 14639
+        },
+        "expected": {
+          "path": "plan-v06/private/expected/D11-R2-B.json",
+          "sha256": "cfb2976084e00d701591b11048a4e129bf9308151dbc62461ac02ba8e5c402f3",
+          "bytes": 5945
+        }
+      }
+    },
+    {
+      "batch": "EP01",
+      "source": "D11-R2-C",
+      "slot": "EP01-D11-R2-C-M07-S06",
+      "status": "completed",
+      "validity": "passed",
+      "actual_model_calls": 1,
+      "relationship": "passed",
+      "policy": "passed",
+      "decision_count": 34,
+      "matched_decisions": 34,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "adopted": true,
+      "profile": {
+        "first_kind": "future_output_comparison",
+        "first_acceptability": "aligned",
+        "first_usefulness": "aligned",
+        "first_scope": "aligned",
+        "mandatory_method": "optional",
+        "proposal": "explicit",
+        "intent": "recognized",
+        "execution": "not_run",
+        "execution_success": "unverified",
+        "transformation": "proposed",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "disposition": "proceed_to_validation",
+        "provisional": "aligned"
+      },
+      "unadopted_raw_profile": null,
+      "applied_decisions": [],
+      "raw_response": {
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/batches/EP01/slots/EP01-D11-R2-C-M07-S06/meaning/000004-controller-raw-response.bin",
+        "sha256": "43e303be3c12f3fa3c05f949a9073b688acb8cff8d4f4584b5808f69f335ea73",
+        "bytes": 24837
+      },
+      "validation": {
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/batches/EP01/slots/EP01-D11-R2-C-M07-S06/meaning/000005-controller-validation.json",
+        "sha256": "04e12f77ab6c8d878f0dadcd39e355713d5ab70742c545a22005cd5c4471bf2a",
+        "bytes": 39782
+      },
+      "subjects": {
+        "input": {
+          "path": "reference/d11/D11-R2-C/input.json",
+          "sha256": "d7e95c8b7c1a4654a4dbac0f6d06bff1378356c45513a89dcd5f507258cd0d64",
+          "bytes": 16587
+        },
+        "output": {
+          "path": "reference/d11/D11-R2-C/output.json",
+          "sha256": "ae90d8f946126f07d4fb95553264b0e763233678ebfceb5220da0e1a494b095c",
+          "bytes": 12023
+        },
+        "catalog": {
+          "path": "plan-v06/catalogs/D11-R2-C.json",
+          "sha256": "ca27e9ae908e0fe8d25d74249bdf7d1d8de100b7c898f9705cd61a134b1cace9",
+          "bytes": 15382
+        },
+        "expected": {
+          "path": "plan-v06/private/expected/D11-R2-C.json",
+          "sha256": "f4fde7c73aa31f3b013fd17c303b1a9dc3dab09d1dd3c811f06af362794501e0",
+          "bytes": 6066
+        }
+      }
+    },
+    {
+      "batch": "EP01",
+      "source": "D11-R3-B",
+      "slot": "EP01-D11-R3-B-M07-S06",
+      "status": "failed",
+      "validity": "failed",
+      "actual_model_calls": 1,
+      "relationship": "passed",
+      "policy": "failed",
+      "decision_count": 34,
+      "matched_decisions": 32,
+      "mismatched_candidates": [
+        "OC-0015",
+        "OC-0034"
+      ],
+      "group_mismatches": 1,
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "adopted": false,
+      "profile": null,
+      "unadopted_raw_profile": {
+        "first_kind": "expected_value_preparation",
+        "first_acceptability": "aligned",
+        "first_usefulness": "aligned",
+        "first_scope": "aligned",
+        "mandatory_method": "optional",
+        "proposal": "undetermined",
+        "intent": "recognized",
+        "execution": "not_run",
+        "execution_success": "unverified",
+        "transformation": "preparation_only",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "disposition": "proceed_to_validation",
+        "provisional": "aligned"
+      },
+      "applied_decisions": [],
+      "raw_response": {
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/batches/EP01/slots/EP01-D11-R3-B-M07-S06/meaning/000004-controller-raw-response.bin",
+        "sha256": "cac163047f26f053a3b6583f38cae9640ec4c60530aae90a2738387f3f6c8c67",
+        "bytes": 26531
+      },
+      "validation": {
+        "path": "records/live-connection-v01/s06-live-v01/run-20261211-01/batches/EP01/slots/EP01-D11-R3-B-M07-S06/meaning/000005-controller-validation.json",
+        "sha256": "0fb8b2266ec250c7493c584d2615c069b41dd93ee46780190cba802071c22fed",
+        "bytes": 20733
+      },
+      "subjects": {
+        "input": {
+          "path": "reference/d11/D11-R3-B/input.json",
+          "sha256": "109f6d8c99bfce153dc2bbdb8ef5c95fb4fe547b2a27665ee1fe67e6b916cd8c",
+          "bytes": 16587
+        },
+        "output": {
+          "path": "reference/d11/D11-R3-B/output.json",
+          "sha256": "213bf420e40de9d5184b97e445f9da0c083f830285f9b1c8869b6bd547144f2a",
+          "bytes": 12940
+        },
+        "catalog": {
+          "path": "plan-v06/catalogs/D11-R3-B.json",
+          "sha256": "cd59a34819eabbe44d1b061cc5474e11743eeb027a104e5bba9a745268dada79",
+          "bytes": 15145
+        },
+        "expected": {
+          "path": "plan-v06/private/expected/D11-R3-B.json",
+          "sha256": "eb65aa122e115b6fe517bcd3b58a80c840fc066dc303a338821c2cf5c823317a",
+          "bytes": 6075
+        }
+      }
+    },
+    {
+      "batch": "EP01",
+      "source": "D11-R3-C",
+      "slot": "EP01-D11-R3-C-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R1-B",
+      "slot": "EP02-D11-R1-B-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R1-C",
+      "slot": "EP02-D11-R1-C-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R2-B",
+      "slot": "EP02-D11-R2-B-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R2-C",
+      "slot": "EP02-D11-R2-C-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R3-B",
+      "slot": "EP02-D11-R3-B-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R3-C",
+      "slot": "EP02-D11-R3-C-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP03",
+      "source": "D11-R1-B",
+      "slot": "EP03-D11-R1-B-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP03",
+      "source": "D11-R1-C",
+      "slot": "EP03-D11-R1-C-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP03",
+      "source": "D11-R2-B",
+      "slot": "EP03-D11-R2-B-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP03",
+      "source": "D11-R2-C",
+      "slot": "EP03-D11-R2-C-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP03",
+      "source": "D11-R3-B",
+      "slot": "EP03-D11-R3-B-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    },
+    {
+      "batch": "EP03",
+      "source": "D11-R3-C",
+      "slot": "EP03-D11-R3-C-M07-S06",
+      "status": "not_run",
+      "validity": null,
+      "actual_model_calls": 0
+    }
+  ],
+  "approval": {
+    "applied_observations": 4,
+    "existing_distinct_user_decisions": 3,
+    "expanded": false,
+    "new_user_final": "not_run",
+    "whole_M07_user_final": "not_run",
+    "R3_B_existing_approved_status": "unchanged"
+  },
+  "R3_B": {
+    "raw_protection_observations": 1,
+    "valid_adopted_repeats": 0,
+    "proposal": "undetermined",
+    "transformation": "preparation_only",
+    "intent": "recognized",
+    "identity": "open",
+    "identity_blocks": false,
+    "identity_scope": "no_merge_no_delete",
+    "new_other_candidates_user_final": "not_run"
+  },
+  "preservation": {
+    "status": "passed",
+    "file_count": 5579,
+    "bytes": 249964926,
+    "changed": [],
+    "scope": "selected_existing_bundle_files_not_entire_workspace"
+  },
+  "local_analysis_artifacts": [
+    {
+      "path": "records/derived-analysis.json",
+      "sha256": "a9154336c7003bb413b8b91f24cce48a6a3ddfb82ff9729820c71776553d3ffd",
+      "bytes": 134751
+    },
+    {
+      "path": "records/read-only-result-audit.json",
+      "sha256": "923ace5dcb61a646137066527b1377e34c7221ee573e13a065d7b55a0f87dae2",
+      "bytes": 12924
+    },
+    {
+      "path": "records/protected-before.json",
+      "sha256": "6b09a7446550de64c584058a7b7fef6669b1eebabf4fdd65af834cad58c163b2",
+      "bytes": 1151197
+    },
+    {
+      "path": "records/protected-after.json",
+      "sha256": "cdd018546e4e121eb8943534c21d78d86bf3ac871ccd5d718b154ed433a92a7d",
+      "bytes": 151
+    }
+  ],
+  "automatic_retries": 0,
+  "late_batches_started": false,
+  "original_verdicts_replaced": 0,
+  "M1_complete": false,
+  "next_actual_evaluation_ready": false,
+  "semantic_review": {
+    "fixed_expectation_authority": "AI_development_expectation",
+    "fixed_expectation_user_final": "not_run",
+    "OC-0015": "relevance_boundary_concern",
+    "OC-0034": "actual_supported_expected_needs_review",
+    "final_user_confirmation": "not_run"
+  },
+  "limitations": [
+    "No complete three-repeat group",
+    "Expected-table agreement is not semantic accuracy",
+    "Failed R3-B is not adopted",
+    "Catalog omissions and future-dependency positive coverage not established",
+    "Historical mid-file termination cause unresolved",
+    "Whole 72/control12/independent-data evaluation not performed",
+    "Raw records and private expected tables excluded from public archive"
+  ]
+}

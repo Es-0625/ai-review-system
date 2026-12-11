@@ -1,0 +1,7 @@
+import fs from 'node:fs';
+import {resolve,join} from 'node:path';
+const HERE=resolve(import.meta.dirname,'..'),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const {directory}=read(join(HERE,'records/run-binding.json'));
+const receipt=read(join(directory,'batches/EP01/slots/EP01-D11-R3-B-M07-S06/finished.json')),row=read(receipt.result.record_ref),raw=read(row.evidence.raw_response.record_ref),catalog=read(row.subjects.catalog.record_ref),expected=read(row.subjects.expected.record_ref),source=read(row.subjects.output.record_ref),input=read(row.subjects.input.record_ref);
+const pick=values=>Array.isArray(values)?values.filter(x=>['OC-0015','OC-0034'].includes(x.candidate_id??x.id)):values;
+console.log(JSON.stringify({source_id:'D11-R3-B',relationship:row.relationship_validation,policy:row.policy_coverage,diagnostics:row.diagnostics,catalog_keys:Object.keys(catalog),expected_keys:Object.keys(expected),candidates:pick(catalog.candidates),expected_decisions:pick(expected.decisions??expected.candidates??expected.expected_decisions),actual_decisions:pick(raw.other_review.decisions),actual_other_groups:raw.uncertainties.find(x=>x.dimension==='other')?.items,expected_groups:expected.groups??expected.expected_groups,source_findings:source.review.findings.map(x=>({claim:x.claim,reasoning:x.reasoning,impact:x.impact,limitations:x.limitations})),source_tasks:source.review.verification_tasks,input_unknowns:input.accepted_request?.unknowns,input_sources:input.sources?.map(x=>({id:x.source_id,lines:x.lines}))}));

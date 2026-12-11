@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-11: M1 미완료, N05-P3. 의미 0.6·other 정책 0.3의 실제 평가 경로 연결과 로컬 검사 1519/1519(97개 파일)를 완료했습니다. 실제 모델·환경/전송 프로브는 0회이며 실제 평가 준비는 false입니다. R3-B 미확정·제한 승인을 유지합니다.**
+**현재 상태 — 2026-12-11: M1 미완료, N05-P3. 의미 0.6의 현재 환경·전송 사전검사를 통과하고 고정 18건 중 5건을 실제 평가했습니다. 유효 4·실패 1로 나머지 13건은 중단했습니다. 3회 비교 가능 묶음 0/6으로 일관성은 미평가입니다. R3-B 미확정·제한 승인을 유지하며 두 후보의 기대표 정합성을 검토해야 합니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,7 +28,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
-| 최신 실제 경로 연결·로컬 검사 | [결과·남은 작업](ai-review-implementations/2026-12-11-n05-live-v01/results-and-remaining-s06-live-v01.md) · [시작 안내](ai-review-implementations/2026-12-11-n05-live-v01/START-HERE-s06-live-v01.md) · [검사 요약](ai-review-implementations/2026-12-11-n05-live-v01/connection-evidence-summary-v01.json) |
+| 최신 실제 평가와 중단 결과 | [결과·남은 작업](ai-review-evaluations/2026-12-11-n05-s06-live-v01/results-and-remaining-v01.md) · [의미 검토 2항목](ai-review-evaluations/2026-12-11-n05-s06-live-v01/meaning-review-v01.md) · [M1 상태 보충](ai-review-evaluations/2026-12-11-n05-s06-live-v01/m1-status-update-v01.md) · [수치·지문](ai-review-evaluations/2026-12-11-n05-s06-live-v01/actual-evidence-summary-v01.json) |
+| 앞선 실제 경로 연결·로컬 검사 | [결과·남은 작업](ai-review-implementations/2026-12-11-n05-live-v01/results-and-remaining-s06-live-v01.md) · [시작 안내](ai-review-implementations/2026-12-11-n05-live-v01/START-HERE-s06-live-v01.md) · [검사 요약](ai-review-implementations/2026-12-11-n05-live-v01/connection-evidence-summary-v01.json) |
 | M1 완료 기준에 연결한 남은 검증·재개 조건 | [AC01–AC08 연결표](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/n05-m1-remaining-and-resume-v01.md) · [문서·보존 점검](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/document-check.md) |
 | 최신 실제 M/D 비교 4/4와 한계 | [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/results-and-remaining-trace-run-v01.md) · [재개 안내](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/START-HERE-trace-run-v01.md) · [수치 요약](ai-review-implementations/2026-12-10-n05-m07-trace-run-v01/actual-run-evidence-summary-v01.json) |
 | 앞선 실제 M/D 연결 준비와 사전검사 | [시작 안내](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/START-HERE-trace-connection-v01.md) · [결과 보고서](ai-review-implementations/2026-12-10-n05-m07-trace-connection-v01/results-and-remaining-trace-connection-v01.md) |
@@ -65,8 +66,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-다음 권고는 새 실행 폴더에서 현재 환경·전송을 사전검사하고, 통과하면 고정 18건을 배치별로 평가하는 일입니다. 이 조건부 범위를 포괄하는 다음 지시가 필요합니다. 현행 규약에는 프로브 전용 권한 모드가 없으므로 사전검사만 지시받으면 모델 평가 허용으로 확대하지 않습니다. [새 연결의 결과와 한계](ai-review-implementations/2026-12-11-n05-live-v01/results-and-remaining-s06-live-v01.md) 및 [AC01–AC08 재개 지도](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/n05-m1-remaining-and-resume-v01.md)를 따릅니다.
+다음 권고는 R3-B의 OC-0015·OC-0034에서 전체 목록의 실물 수와 두 행의 실물 동일성을 구분하고, 공개 분류 규칙과 개발 기대표의 정합성을 먼저 보완하는 것입니다. OC-0034는 실제 답변이 원문 문맥에 부합할 근거가 있어 기대표의 제외 판정도 검토해야 합니다. [원문·실제 출력·AI 권고](ai-review-evaluations/2026-12-11-n05-s06-live-v01/meaning-review-v01.md)는 사용자 최종 확인 전이며, 현재 failed 판정과 원본은 보존합니다.
 
-이번 합성 18슬롯 통과를 실제 모델 판단의 일관성·정확성으로 합산하지 않습니다. 최신 실제 의미 0.5의 실행 2·유효 1·실패 1·미실행 16을 보존하고 현재 의미 0.6 실제 평가는 0회입니다. 최초 중간 종료 원인 미확정, 외부 정답표 의존, 사용자 의미 확인·연기한 독립 자료·M1 종합은 남습니다. 실제 평가를 자동 시작하지 않습니다.
+이번 실제 평가는 호출 5·유효 4·실패 1·미실행 13입니다. 반복 일관성은 미평가이고 기대표 결정 일치 163/165는 의미 정확도가 아닙니다. 실패 후 남은 호출을 이어서 실행하거나 자동 재시도하지 않았습니다. 새 기준과 로컬 회귀·실행 조건이 정리되면 별도 실행으로 반복 평가를 계획합니다. R3-B 미확정은 해소해야 할 오류로 취급하지 않습니다. 전체 72건·제어 12개·독립 자료·M1 최종 수용은 별도 범위로 남습니다. [결과](ai-review-evaluations/2026-12-11-n05-s06-live-v01/results-and-remaining-v01.md) · [AC01–AC08 보충](ai-review-evaluations/2026-12-11-n05-s06-live-v01/m1-status-update-v01.md)
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.
