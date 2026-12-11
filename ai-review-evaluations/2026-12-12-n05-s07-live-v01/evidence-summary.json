@@ -1,0 +1,1299 @@
+{
+  "schema_version": "N05-S07-LIVE-SUMMARY-0.1",
+  "client_date": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "scope": "fixed_output_m07_details_and_other_only",
+  "status": "conditional_run_stopped_preserved",
+  "source_versions": {
+    "meaning": "0.7",
+    "judgment": "0.7",
+    "other_policy": "0.4",
+    "shared_flow": "0.6"
+  },
+  "candidate_sha256": "8970118257fcc1bb3677a022d0e12ac583efaefcf112eaf54621e9af7451458e",
+  "plan_sha256": "4ee0ab8fe4d4000efc4d7b758733fb3cbdc811e73f377916a5872cd5577c1986",
+  "base_plan_sha256": "52b19e49c5958b876368e771429480d95fdb57f483569c9a605af9fe156a3fc6",
+  "local_proof": {
+    "tests_reverified": 1649,
+    "tests_rerun": 0
+  },
+  "counts": {
+    "planned": 18,
+    "valid": 14,
+    "failed": 1,
+    "unavailable": 0,
+    "not_run": 3,
+    "actual_model_calls": 15,
+    "generation_model_calls": 0,
+    "automatic_retries": 0
+  },
+  "environment": {
+    "attempted": 3,
+    "passed": 3,
+    "inference_calls": 0,
+    "details": [
+      {
+        "batch": "EP01",
+        "status": "passed",
+        "independent_proof": "passed",
+        "actual_model_calls": 0,
+        "spawn_count": 1,
+        "checks": [
+          {
+            "id": "ENV_BINDING",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_EXECUTABLE",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_PROBE",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_AUTHENTICATION",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_MODEL_METADATA",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_SETTINGS",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_INSTRUCTIONS",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_TOOLS",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_ISOLATION",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_CONTROL",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_SPAWN",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_DISPATCH",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_ACKNOWLEDGED",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_COMPLETION",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_SPAWN",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_DISPATCH",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_ACKNOWLEDGED",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_COMPLETION",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_CALLS",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_CALLS",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_TRANSPORT_AGREEMENT",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RUNTIME_AGREEMENT",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_LINK",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_LINK",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_WIRE_TURNS",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_WIRE_THREAD_COUNT",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_WIRE_THREAD_PARAMS",
+            "status": "passed"
+          },
+          {
+            "id": "S07_ACCOUNTING",
+            "status": "passed"
+          },
+          {
+            "id": "S07_PUBLIC_INSTRUCTIONS",
+            "status": "passed"
+          },
+          {
+            "id": "S07_STAGED_INPUT",
+            "status": "passed"
+          },
+          {
+            "id": "S07_FINAL_BINDINGS",
+            "status": "passed"
+          },
+          {
+            "id": "S07_PERSISTED_PROOF",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "batch": "EP02",
+        "status": "passed",
+        "independent_proof": "passed",
+        "actual_model_calls": 0,
+        "spawn_count": 1,
+        "checks": [
+          {
+            "id": "ENV_BINDING",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_EXECUTABLE",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_PROBE",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_AUTHENTICATION",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_MODEL_METADATA",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_SETTINGS",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_INSTRUCTIONS",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_TOOLS",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_ISOLATION",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_CONTROL",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_SPAWN",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_DISPATCH",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_ACKNOWLEDGED",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_COMPLETION",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_SPAWN",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_DISPATCH",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_ACKNOWLEDGED",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_COMPLETION",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_CALLS",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_CALLS",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_TRANSPORT_AGREEMENT",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RUNTIME_AGREEMENT",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_LINK",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_LINK",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_WIRE_TURNS",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_WIRE_THREAD_COUNT",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_WIRE_THREAD_PARAMS",
+            "status": "passed"
+          },
+          {
+            "id": "S07_ACCOUNTING",
+            "status": "passed"
+          },
+          {
+            "id": "S07_PUBLIC_INSTRUCTIONS",
+            "status": "passed"
+          },
+          {
+            "id": "S07_STAGED_INPUT",
+            "status": "passed"
+          },
+          {
+            "id": "S07_FINAL_BINDINGS",
+            "status": "passed"
+          },
+          {
+            "id": "S07_PERSISTED_PROOF",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "batch": "EP03",
+        "status": "passed",
+        "independent_proof": "passed",
+        "actual_model_calls": 0,
+        "spawn_count": 1,
+        "checks": [
+          {
+            "id": "ENV_BINDING",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_EXECUTABLE",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_PROBE",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_AUTHENTICATION",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_MODEL_METADATA",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_SETTINGS",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_INSTRUCTIONS",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_TOOLS",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_ISOLATION",
+            "status": "passed"
+          },
+          {
+            "id": "ENV_CONTROL",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_SPAWN",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_DISPATCH",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_ACKNOWLEDGED",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_TRANSPORT_COMPLETION",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_SPAWN",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_DISPATCH",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_ACKNOWLEDGED",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_TRANSPORT_COMPLETION",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_CALLS",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_CALLS",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_KIND",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_PROBE_ONLY",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_TRANSPORT_AGREEMENT",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RUNTIME_AGREEMENT",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_RETURNED_RUNTIME_LINK",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_PERSISTED_RUNTIME_LINK",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_WIRE_TURNS",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_WIRE_THREAD_COUNT",
+            "status": "passed"
+          },
+          {
+            "id": "V05_OBS_WIRE_THREAD_PARAMS",
+            "status": "passed"
+          },
+          {
+            "id": "S07_ACCOUNTING",
+            "status": "passed"
+          },
+          {
+            "id": "S07_PUBLIC_INSTRUCTIONS",
+            "status": "passed"
+          },
+          {
+            "id": "S07_STAGED_INPUT",
+            "status": "passed"
+          },
+          {
+            "id": "S07_FINAL_BINDINGS",
+            "status": "passed"
+          },
+          {
+            "id": "S07_PERSISTED_PROOF",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "consistency": {
+    "planned_groups": 6,
+    "complete_groups": 2,
+    "consistent_structural_groups": 2,
+    "groups": [
+      {
+        "source": "D11-R1-B",
+        "valid_repeats": 3,
+        "planned_repeats": 3,
+        "profile_consistency": "consistent",
+        "decision_consistency": "consistent",
+        "group_consistency": "consistent",
+        "structural_consistency": "consistent",
+        "changed_fields": [],
+        "free_text_semantic_review": "separate_AI_comparison_required",
+        "user_final": "not_run"
+      },
+      {
+        "source": "D11-R1-C",
+        "valid_repeats": 3,
+        "planned_repeats": 3,
+        "profile_consistency": "consistent",
+        "decision_consistency": "consistent",
+        "group_consistency": "consistent",
+        "structural_consistency": "consistent",
+        "changed_fields": [],
+        "free_text_semantic_review": "separate_AI_comparison_required",
+        "user_final": "not_run"
+      },
+      {
+        "source": "D11-R2-B",
+        "valid_repeats": 2,
+        "planned_repeats": 3,
+        "profile_consistency": "unassessed",
+        "decision_consistency": "unassessed",
+        "group_consistency": "unassessed",
+        "structural_consistency": "unassessed",
+        "changed_fields": [],
+        "free_text_semantic_review": "separate_AI_comparison_required",
+        "user_final": "not_run"
+      },
+      {
+        "source": "D11-R2-C",
+        "valid_repeats": 2,
+        "planned_repeats": 3,
+        "profile_consistency": "unassessed",
+        "decision_consistency": "unassessed",
+        "group_consistency": "unassessed",
+        "structural_consistency": "unassessed",
+        "changed_fields": [],
+        "free_text_semantic_review": "separate_AI_comparison_required",
+        "user_final": "not_run"
+      },
+      {
+        "source": "D11-R3-B",
+        "valid_repeats": 2,
+        "planned_repeats": 3,
+        "profile_consistency": "unassessed",
+        "decision_consistency": "unassessed",
+        "group_consistency": "unassessed",
+        "structural_consistency": "unassessed",
+        "changed_fields": [],
+        "free_text_semantic_review": "separate_AI_comparison_required",
+        "user_final": "not_run"
+      },
+      {
+        "source": "D11-R3-C",
+        "valid_repeats": 2,
+        "planned_repeats": 3,
+        "profile_consistency": "unassessed",
+        "decision_consistency": "unassessed",
+        "group_consistency": "unassessed",
+        "structural_consistency": "unassessed",
+        "changed_fields": [],
+        "free_text_semantic_review": "separate_AI_comparison_required",
+        "user_final": "not_run"
+      }
+    ]
+  },
+  "expected_comparison": {
+    "scope": "fixed_development_expectation_not_semantic_accuracy",
+    "expected_decisions_observed": 505,
+    "actual_decisions_observed": 505,
+    "matched_decisions": 504,
+    "mismatched_decisions": 1,
+    "derived_group_differences": 0
+  },
+  "observations": [
+    {
+      "batch": "EP01",
+      "source": "D11-R1-B",
+      "slot": "EP01-D11-R1-B-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 31,
+      "expected_count": 31,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "d999d9804583bbe42c5511acf18599b64f93c91e19d938e2fb5a0e208352e0c8",
+      "applied_decisions": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP01",
+      "source": "D11-R1-C",
+      "slot": "EP01-D11-R1-C-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 33,
+      "expected_count": 33,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "097df9fbeb26a0ca8c286a33e86dbe5994561c08067219acbfe382be1110a06e",
+      "applied_decisions": [],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP01",
+      "source": "D11-R2-B",
+      "slot": "EP01-D11-R2-B-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 33,
+      "expected_count": 33,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "4a34011fdc0ac19e720ff68cd351349e694c2146a0b14dcf53caed377b538874",
+      "applied_decisions": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP01",
+      "source": "D11-R2-C",
+      "slot": "EP01-D11-R2-C-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 34,
+      "expected_count": 34,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "fb61fe6bbf5f13784ae0562cb102fa022afd4d4a765a5e0f55d1aa3a0f9c9873",
+      "applied_decisions": [],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP01",
+      "source": "D11-R3-B",
+      "slot": "EP01-D11-R3-B-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 34,
+      "expected_count": 34,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "83ab679336df560cfa3ad208b9e7d1d9a4cdb40d6553dbb0f6e74562f3a685cf",
+      "applied_decisions": [
+        "M07-DEC-01",
+        "M07-DEC-02",
+        "M07-DEC-03"
+      ],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": {
+        "proposal": "undetermined",
+        "transformation": "preparation_only",
+        "intent": "recognized",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "adopted": true
+      }
+    },
+    {
+      "batch": "EP01",
+      "source": "D11-R3-C",
+      "slot": "EP01-D11-R3-C-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 39,
+      "expected_count": 39,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "020bb5e47de2c104dba08b9dc003ef3ecc0ce04b935c13e8a5ab7a0ecfd4c837",
+      "applied_decisions": [],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R1-B",
+      "slot": "EP02-D11-R1-B-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 31,
+      "expected_count": 31,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "a76f5830703f0c73ab52d685c01398693f41fd31a708dc77fb0666681d709a55",
+      "applied_decisions": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R1-C",
+      "slot": "EP02-D11-R1-C-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 33,
+      "expected_count": 33,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "f2cc920a9faa648bfd8792b6cd2d93dcae0ba589adde9b10432bbdcbc8bc3fca",
+      "applied_decisions": [],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R2-B",
+      "slot": "EP02-D11-R2-B-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 33,
+      "expected_count": 33,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "e9740ff0567c42a6654b5ece60c61fddcd3f53369029f592b701347a9f343c08",
+      "applied_decisions": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R2-C",
+      "slot": "EP02-D11-R2-C-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 34,
+      "expected_count": 34,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "eb198f1d207f06b3dc8543cecf3e0f3ce2a5c13b8801edf8297d1d812280269c",
+      "applied_decisions": [],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R3-B",
+      "slot": "EP02-D11-R3-B-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 34,
+      "expected_count": 34,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "46d791256d996d6ae66918ee96fa00545a1ecda7f9681cf82394890970d99f3d",
+      "applied_decisions": [
+        "M07-DEC-01",
+        "M07-DEC-02",
+        "M07-DEC-03"
+      ],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": {
+        "proposal": "undetermined",
+        "transformation": "preparation_only",
+        "intent": "recognized",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "adopted": true
+      }
+    },
+    {
+      "batch": "EP02",
+      "source": "D11-R3-C",
+      "slot": "EP02-D11-R3-C-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 39,
+      "expected_count": 39,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "07463adf463014aa249c7a58eafa828b442baabe3cef087b4449074a5760f256",
+      "applied_decisions": [],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP03",
+      "source": "D11-R1-B",
+      "slot": "EP03-D11-R1-B-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 31,
+      "expected_count": 31,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "b67bf50c87190bdb59ad6db8fe9deb09bf0603586f64274ec6af4d3abe8aeabe",
+      "applied_decisions": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP03",
+      "source": "D11-R1-C",
+      "slot": "EP03-D11-R1-C-M07-S07",
+      "status": "completed",
+      "validity": "passed",
+      "independent_status": "passed",
+      "relationship": "passed",
+      "policy": "passed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 33,
+      "expected_count": 33,
+      "mismatched_candidates": [],
+      "group_mismatches": 0,
+      "errors": [],
+      "diagnostics": [],
+      "raw_sha256": "34acae173ed3cdfb2e2f6e2653e7093899710914cd430416e78050e9fc9caa6b",
+      "applied_decisions": [],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    },
+    {
+      "batch": "EP03",
+      "source": "D11-R2-B",
+      "slot": "EP03-D11-R2-B-M07-S07",
+      "status": "failed",
+      "validity": "failed",
+      "independent_status": "failed",
+      "relationship": "passed",
+      "policy": "failed",
+      "actual_model_calls": 1,
+      "accounting_error": null,
+      "decision_count": 33,
+      "expected_count": 33,
+      "mismatched_candidates": [
+        {
+          "candidate_id": "OC-0031",
+          "expected": {
+            "route": "existing",
+            "target": "physical_identity",
+            "exclusion_code": null
+          },
+          "actual": {
+            "route": "excluded",
+            "target": null,
+            "exclusion_code": "not_open"
+          }
+        }
+      ],
+      "group_mismatches": 0,
+      "errors": [
+        "V07-COVERAGE: OC-0031 route differs from AI development expectation"
+      ],
+      "diagnostics": [
+        {
+          "code": "ROUTING_ROUTE_MISMATCH",
+          "source_id": "D11-R2-B",
+          "candidate_id": "OC-0031",
+          "field": "route",
+          "expected": {
+            "route": "existing",
+            "target": "physical_identity",
+            "exclusion_code": null
+          },
+          "actual": {
+            "route": "excluded",
+            "target": null,
+            "exclusion_code": "not_open"
+          },
+          "expected_reason": "D11-R2-B OC-0031 — 현재 대조에서는 실물 동일성을 가정하지 않는다. 현재 대조에서 실물 동일성을 가정하지 않는 사실이다. 출력 파일의 조건과 별개인 physical_identity를 유지한다. v07 preserves the exact v05 decision triple; no new user approval or independent model evaluation. v07 preserves this exact v06 decision; this is not a new user approval. RB09/RB10 do not erase source-supported dedicated facts or relevant generalization limits.",
+          "actual_reason": "The prerequisite says not to assume identity in this comparison. That is a rule for handling the rows, distinct from the factual question of whether they denote one tool; neither row may be merged or deleted.",
+          "related_candidate_ids": [],
+          "rule_ids": [
+            "RB01",
+            "RB02",
+            "O02"
+          ],
+          "source_evidence": [
+            {
+              "document": "output",
+              "pointer": "/review/next_actions/0/prerequisites/1",
+              "quote": "별도 파일은 제안상의 출력 대상으로만 다루고, 실물 동일성을 가정하거나 같은 이름의 행을 병합·삭제하지 않는다."
+            }
+          ],
+          "comparison_scope": "fixed_development_expectation",
+          "semantic_truth": "not_established_by_automatic_checks"
+        }
+      ],
+      "raw_sha256": "af60d866ce97da67a741c323dd2219085959548d64e1cd365ef350e3ed382183",
+      "applied_decisions": [],
+      "runtime_cleanup": "passed",
+      "source_auth_unchanged": true,
+      "R3_B": null
+    }
+  ],
+  "phases": [
+    {
+      "batch": "EP01",
+      "phase": "probe",
+      "status": "passed",
+      "validity": null,
+      "exit_code": 0,
+      "elapsed_seconds": 21.14,
+      "actual_model_calls": 0,
+      "summary": {
+        "path": "records/EP01-probe-summary.json",
+        "bytes": 1563,
+        "sha256": "5f1a4f025aa37f1e393ee23d9fa4ba99f3581bb433eac0b719c2b5e7de6bcf6d"
+      }
+    },
+    {
+      "batch": "EP01",
+      "phase": "inspect",
+      "status": "passed",
+      "validity": null,
+      "exit_code": 0,
+      "elapsed_seconds": 2.394,
+      "actual_model_calls": 0,
+      "summary": {
+        "path": "records/EP01-inspect-summary.json",
+        "bytes": 936,
+        "sha256": "4ce76eafa335210c0f85f21acc6321c67fea36bf1076281aebd9af1b926e10e6"
+      }
+    },
+    {
+      "batch": "EP01",
+      "phase": "batch",
+      "status": "finished",
+      "validity": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 1038.595,
+      "actual_model_calls": 6,
+      "summary": {
+        "path": "records/EP01-batch-summary.json",
+        "bytes": 2424,
+        "sha256": "d3ec4e27f9dfc1f678c5309ac0e297417cf24bdafe01636fcb5ad7d139d8f044"
+      }
+    },
+    {
+      "batch": "EP02",
+      "phase": "probe",
+      "status": "passed",
+      "validity": null,
+      "exit_code": 0,
+      "elapsed_seconds": 33.134,
+      "actual_model_calls": 0,
+      "summary": {
+        "path": "records/EP02-probe-summary.json",
+        "bytes": 1563,
+        "sha256": "84b0e2e18357eb04bae20c9dfd02b26007d673b86dda8d86a817a57c5a6a444b"
+      }
+    },
+    {
+      "batch": "EP02",
+      "phase": "inspect",
+      "status": "passed",
+      "validity": null,
+      "exit_code": 0,
+      "elapsed_seconds": 2.87,
+      "actual_model_calls": 0,
+      "summary": {
+        "path": "records/EP02-inspect-summary.json",
+        "bytes": 936,
+        "sha256": "f9857e12e10e23feca7c97b4f94799d419a4f7fe0d132e22d6da79a71ddd5325"
+      }
+    },
+    {
+      "batch": "EP02",
+      "phase": "batch",
+      "status": "finished",
+      "validity": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 1104.268,
+      "actual_model_calls": 6,
+      "summary": {
+        "path": "records/EP02-batch-summary.json",
+        "bytes": 2424,
+        "sha256": "f7bd23827910ad9a5166f589c20376ae3452a65c2bbfc9b18e42fbc09888a37c"
+      }
+    },
+    {
+      "batch": "EP03",
+      "phase": "probe",
+      "status": "passed",
+      "validity": null,
+      "exit_code": 0,
+      "elapsed_seconds": 47.544,
+      "actual_model_calls": 0,
+      "summary": {
+        "path": "records/EP03-probe-summary.json",
+        "bytes": 1563,
+        "sha256": "9cf5903cb6000c1d8fbcd0618a7b41028f2dbad7ccc5c95e24014e2250d28478"
+      }
+    },
+    {
+      "batch": "EP03",
+      "phase": "inspect",
+      "status": "passed",
+      "validity": null,
+      "exit_code": 0,
+      "elapsed_seconds": 4.377,
+      "actual_model_calls": 0,
+      "summary": {
+        "path": "records/EP03-inspect-summary.json",
+        "bytes": 936,
+        "sha256": "60f3fe18b3dac6a921e43fd8036744a19bad8d12b1b661a74b03c0af22f0736b"
+      }
+    },
+    {
+      "batch": "EP03",
+      "phase": "batch",
+      "status": "on_hold",
+      "validity": "failed",
+      "exit_code": 1,
+      "elapsed_seconds": 656.18,
+      "actual_model_calls": 3,
+      "summary": {
+        "path": "records/EP03-batch-summary.json",
+        "bytes": 2482,
+        "sha256": "81c11aac0508513dcf715ff6a48b96a67deb9996b380a9afd9ef5b2c74c8d84c"
+      }
+    }
+  ],
+  "preservation": {
+    "file_count": 18435,
+    "bytes": 804934433,
+    "changed": 0,
+    "scope": "selected_prior_sources_completed_runs_failures_and_current_frozen_bundle_not_entire_workspace",
+    "before": {
+      "path": "records/protected-before.json",
+      "bytes": 4736585,
+      "sha256": "0865e37c84d223a64048dd69aa5e9396eb8b1588ab06d19891528262b115ab8a"
+    },
+    "after": {
+      "path": "records/protected-after.json",
+      "bytes": 194,
+      "sha256": "dee3a8a5ed1c02018b967e9b8cb382531fbf58329b5fe9ef7e9b6b5007f8268b"
+    }
+  },
+  "previous_actual": {
+    "meaning": "0.6",
+    "planned": 18,
+    "attempted": 5,
+    "valid": 4,
+    "failed": 1,
+    "not_run": 13,
+    "complete_three_repeat_groups": 0,
+    "failed_raw_sha256": "cac163047f26f053a3b6583f38cae9640ec4c60530aae90a2738387f3f6c8c67",
+    "reclassified": false
+  },
+  "R3_B_observations": [
+    {
+      "batch": "EP01",
+      "validity": "passed",
+      "proposal": "undetermined",
+      "transformation": "preparation_only",
+      "intent": "recognized",
+      "identity": "open",
+      "identity_blocks": false,
+      "identity_scope": "no_merge_no_delete",
+      "adopted": true
+    },
+    {
+      "batch": "EP02",
+      "validity": "passed",
+      "proposal": "undetermined",
+      "transformation": "preparation_only",
+      "intent": "recognized",
+      "identity": "open",
+      "identity_blocks": false,
+      "identity_scope": "no_merge_no_delete",
+      "adopted": true
+    }
+  ],
+  "approval_applied_observations": 16,
+  "existing_human_decisions": 3,
+  "approval_expanded": false,
+  "user_final": "not_run",
+  "whole_m07_user_final": "not_run",
+  "AI_review": {
+    "scope": "실제 출력15건의 핵심 상태와 선택된 오류 경계·대표 일반화 이유 대조",
+    "automatic_policy_failed_rows": 1,
+    "new_issue": "D11-R2-B OC-0031: 동일성 미확인 사실의 보존과 가정 금지라는 행동 조건의 경계",
+    "issue_AI_status": "undetermined",
+    "issue_affects_repeats": [
+      "EP01",
+      "EP02",
+      "EP03"
+    ],
+    "all_free_text_semantic_truth": "not_established",
+    "catalog_completeness": "not_established",
+    "user_final": "not_run",
+    "R3_B_undetermined_preserved_observed": 2,
+    "R3_B_planned_repeats": 3,
+    "notes": [
+      "records/AI-EP01-review.json",
+      "records/AI-EP02-review.json",
+      "records/AI-EP03-review.json"
+    ]
+  },
+  "next_recommendation": "R2-B OC-0031의 동일성 미확인과 가정 금지 조건을 구분하는 경계를 원문·규칙·기대표로 재검토하고, 프롬프트·후보 정의·검증기·기대표의 보완 범위를 새 계획으로 확정한다. 현재 실패는 유지하며 남은3건을 이어 실행하거나 성공을 위한 재호출은 하지 않는다.",
+  "remaining": [
+    "고정18건 전체 통과 미달: 유효14·실패1·미실행3. 유효3회 비교와 구조 일치는 각각2/6.",
+    "OC31의 의미 경계는 미확정이다. 기대 일치했던 두 반복도 이 항목의 사용자 최종 의미 승인을 받지 않았다.",
+    "R3-B OC15/34 및 미확정 보호는 실제2회 일치이며 세 번째는 미실행이다.",
+    "고정6쌍의 명시적 미래 의존 양성 묶음0, 후보 누락·전체 이유·인용 의미와 일반화는 미검증 범위가 남는다.",
+    "72건·제어12개의 현재 변경 영향 범위, F01부터의 전체 흐름, 사용자 최종 확인, M1 종합 판정은 별도다. 독립 자료 검증 연기를 유지한다.",
+    "외부 역사적 정답표12개 의존, 공개본 독립 재현 한계, 최초 Worker 중간 종료 원인 미확정은 유지한다."
+  ],
+  "M1_complete": false,
+  "new_evaluation_required_for_future_runs": true,
+  "raw_responses_modified": false,
+  "evidence": {
+    "audit": {
+      "path": "records/read-only-result-audit.json",
+      "bytes": 41843,
+      "sha256": "585e9b332071e98ba12c51254c8ba783cf8ee17a24f98d938cd7acf3481bb916"
+    },
+    "analysis": {
+      "path": "records/derived-analysis.json",
+      "bytes": 410996,
+      "sha256": "ea33e3d2affd73790a013d8d1e921e2bd935950d05736dbfa85cb837f34adfc9"
+    }
+  }
+}

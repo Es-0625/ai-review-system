@@ -1,0 +1,37 @@
+import fs from 'node:fs';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const HERE=resolve(import.meta.dirname,'..'),WORKSPACE=resolve(HERE,'../..');
+const ROOT=join(WORKSPACE,'ai-review-implementations/2026-12-12-n05-s07-v01');
+const moduleAt=rel=>import(pathToFileURL(join(ROOT,'candidate',rel)));
+const {candidateSnapshot}=await moduleAt('evaluation/preflight.mjs');
+const {ArtifactStore,readPath,jsonBytes}=await moduleAt('src/artifacts.mjs');
+const {loadLive18Plan,runDirectory}=await moduleAt('controller-s07-live-v01/plan.mjs');
+const {inspectLive18LocalProof}=await moduleAt('controller-s07-live-v01/local-proof.mjs');
+const {inspectPermission,currentBindings}=await moduleAt('controller-s07-live-v01/guards.mjs');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const previous=read(join(ROOT,'connection-s07-evidence-summary-v01.json')),snapshot=candidateSnapshot(),proof=previous.full_local_suite;
+if(snapshot.sha256!==proof.candidate_sha256||proof.status!=='passed')throw new Error('Current code differs from verified local candidate');
+const localCheckRef=readPath(join(ROOT,proof.local_check.path),{roots:[ROOT]}).descriptor;
+if(localCheckRef.sha256!==proof.local_check.sha256)throw new Error('Published local proof reference changed');
+const local=inspectLive18LocalProof(localCheckRef,snapshot.sha256),plan=loadLive18Plan();
+if(local.raw.test_count!==1649||local.raw.failed!==0)throw new Error('Expected final full local proof unavailable');
+if(plan.manifest.meaning_version!=='N05-M07-MEANING-0.7'||plan.manifest.other_policy_version!=='N05-M07-OTHER-POLICY-0.4')throw new Error('Current meaning or policy differs');
+const directory=runDirectory(join(ROOT,'records/live-connection-v01/s07-live-v01/run-20261212-01'));
+if(fs.existsSync(directory))throw new Error('Fresh execution directory already exists; no reuse');
+fs.mkdirSync(directory,{recursive:true});fs.mkdirSync(join(HERE,'records'),{recursive:true});
+const store=new ArtifactStore(join(directory,'authority'));
+const message=`2026-12-12 Asia/Seoul\n\n직전 권고(assistant): 다음 권고는 현재 환경·전송 사전검사 → 통과 시 고정 18건 실제 평가입니다.\n\n현재 사용자 지시(원문): 권고대로 진행\n\n현재 지시의 적용 범위: 위 조건부 실행. 의미0.7·other 정책0.4, 기존 고정6쌍×3회, EP01/02/03 각6슬롯. 사전검사와 앞선 모든 결과가 유효할 때만 다음 단계 진행. 기존 원본·실패·R3-B 미확정·제한 승인 유지, 자동 재시도·기준 완화·원응답 사후 수정 없음. 전체 의미 승인·별도72건/제어12개/독립 자료 검증으로 확대하지 않음.\n`;
+const requestRef=store.writeBytes('current-user-request',message,'md'),controlFile=join(directory,'control.json');
+fs.writeFileSync(controlFile,jsonBytes({schema_version:'N05-M07-LIVE18-CONTROL-0.6',action:'none',authorized:true,revision:1,plan_sha256:plan.plan_sha256,candidate_sha256:snapshot.sha256,directory,request:requestRef}),{flag:'wx'});
+const authorizationRef=store.append('current-permission',{schema_version:'N05-M07-LIVE18-PERMISSION-0.6',source_kind:'explicit_user_message',user_message:requestRef,authorization_quote:'권고대로 진행',live_evaluation:true,environment_probe:true,planned:18,generation_calls:0,batch_ids:['EP01','EP02','EP03'],automatic_next_batch:false,automatic_retries:0,scope:plan.manifest.scope,plan_sha256:plan.plan_sha256,base_plan_sha256:plan.base.plan_sha256,candidate_sha256:snapshot.sha256,directory,control:readPath(controlFile,{roots:[ROOT]}).descriptor,local_check:localCheckRef});
+const options={executionMode:'live',directory,batchId:'EP01',requestRef,controlFile,authorizationRef,localCheckRef};
+inspectPermission({...options,plan,codeHash:snapshot.sha256});
+const binding=currentBindings(options,plan,snapshot.sha256);
+fs.writeFileSync(join(HERE,'records/run-binding.json'),jsonBytes({ROOT,directory,options,binding,meaning_version:plan.manifest.meaning_version,other_policy_version:plan.manifest.other_policy_version,model_settings:plan.manifest.model_settings,planned:18,local_tests:local.raw.test_count,local_tests_rerun:0,code_snapshot:snapshot,actual_model_calls:0}),{flag:'wx'});
+fs.writeFileSync(join(directory,'run-plan.json'),jsonBytes({scope:plan.manifest.scope,plan_sha256:plan.plan_sha256,base_plan_sha256:plan.base.plan_sha256,batches:plan.batches,model_settings:plan.manifest.model_settings,automatic_retries:0,automatic_next_batch:false,requestRef,authorizationRef,localCheckRef}),{flag:'wx'});
+for(const id of ['EP01','EP02','EP03']){
+ const {executionMode,...config}=options;config.batchId=id;
+ fs.writeFileSync(join(directory,id+'-probe-config.json'),jsonBytes(config),{flag:'wx'});
+}
+console.log(JSON.stringify({status:'prepared',candidate_sha256:snapshot.sha256,local_tests:local.raw.test_count,local_tests_rerun:0,code_files:snapshot.files.length,plan_sha256:plan.plan_sha256,directory,planned:18,actual_model_calls:0}));

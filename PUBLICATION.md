@@ -106,3 +106,9 @@
 [연결·로컬 검사 결과](ai-review-implementations/2026-12-12-n05-s07-v01/results-and-remaining-s07-live-v01.md)와 새 제어·전송 코드/계획/테스트 및 선별 수치 **45개 파일**을 추가했습니다. 원시 로그·중첩 실행 사본·비공개 기대/도출 전문·인증 자료는 제외합니다. [재사용 의존성과 공개 한계](ai-review-implementations/2026-12-12-n05-s07-v01/PUBLIC-SOURCE-NOTES-s07-v01.md)
 
 최종 로컬1649/1649는 작성 전송과 제어 흐름의 검사입니다. 실제 모델 성능·현재 환경 통과·독립 재현·사용자 전체 의미 승인·M1 완료를 뜻하지 않습니다. 초기 실패와 중단 기록은 로컬에 보존하고 공개 보고서에 구분했습니다. 새 모델/프로브0회, 이전 실제실패·R3-B 미확정·제한 승인 유지입니다. [이번 공개 변경 명세](reports/publication-update-2026-12-12-m07-s07-live-local.json)
+
+## 2026-12-12 의미0.7 실제 평가 결과 공개
+
+[결과](ai-review-evaluations/2026-12-12-n05-s07-live-v01/results-and-remaining.md)·AI 의미 대조·재개 조건·선별 요약·실행 보조 도구 15개를 추가했습니다. 실제 호출15회·유효14·실패1·미확인0·미실행3, 3회 비교 가능2/6. 원시 로그·원응답 전문·비공개 기대/도출 전문·인증 자료·중복 사본은 제외하고 로컬에 보존합니다.
+
+자동 검사와 고정 기대 일치는 일반 의미 정확성·전체 사용자 승인·M1 완료를 뜻하지 않습니다. [공개 범위](ai-review-evaluations/2026-12-12-n05-s07-live-v01/PUBLIC-SOURCE-NOTES.md) · [변경 명세](reports/publication-update-2026-12-12-m07-s07-actual.json)

@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 의미0.7 실제 조건부 평가 — 2026-12-12
+
+[결과](ai-review-evaluations/2026-12-12-n05-s07-live-v01/results-and-remaining.md) · [의미 대조](ai-review-evaluations/2026-12-12-n05-s07-live-v01/meaning-review.md) · [M1·재개 조건](ai-review-evaluations/2026-12-12-n05-s07-live-v01/m1-status-and-resume.md) · [공개 범위](ai-review-evaluations/2026-12-12-n05-s07-live-v01/PUBLIC-SOURCE-NOTES.md). 실제 호출15회·유효14·실패1·미확인0·미실행3, 3회 비교 가능2/6. 원본·실패·R3-B 미확정·제한 승인 보존.
+
 ## 의미0.7 실제 제어기 연결·로컬 검사 — 2026-12-12
 
 [결과](ai-review-implementations/2026-12-12-n05-s07-v01/results-and-remaining-s07-live-v01.md) · [검사 매핑](ai-review-implementations/2026-12-12-n05-s07-v01/local-check-matrix-s07-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-s07-v01/START-HERE-s07-live-v01.md) · [공개 소스 범위](ai-review-implementations/2026-12-12-n05-s07-v01/PUBLIC-SOURCE-NOTES-s07-v01.md). 최종 로컬1649/1649, 실제 모델/프로브0회. 현재 환경·실제 의미 검증은 미확인, 원본·실패·R3-B 미확정·제한 승인 보존.
