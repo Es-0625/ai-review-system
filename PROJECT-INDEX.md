@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 의미0.7 실제 제어기 연결·로컬 검사 — 2026-12-12
+
+[결과](ai-review-implementations/2026-12-12-n05-s07-v01/results-and-remaining-s07-live-v01.md) · [검사 매핑](ai-review-implementations/2026-12-12-n05-s07-v01/local-check-matrix-s07-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-s07-v01/START-HERE-s07-live-v01.md) · [공개 소스 범위](ai-review-implementations/2026-12-12-n05-s07-v01/PUBLIC-SOURCE-NOTES-s07-v01.md). 최종 로컬1649/1649, 실제 모델/프로브0회. 현재 환경·실제 의미 검증은 미확인, 원본·실패·R3-B 미확정·제한 승인 보존.
+
 기준일: 2026-12-11. 최신 상태는 [STATUS.md](STATUS.md)를 읽습니다. 날짜별 문서는 당시의 판단이며, 동일한 코드 사본의 대응은 [원본 대응 목록](source-map.json)에 남겼습니다.
 
 ## 대상·범위 보완 적용·로컬 검사 — 2026-12-11
@@ -176,4 +180,3 @@
 | 버전 | 문서 |
 |---|---|
 | 2026-11-22-paused | [README.md](ai-review-checkpoints/2026-11-22-paused/README.md) · [RESUME.md](ai-review-checkpoints/2026-11-22-paused/RESUME.md) |
-

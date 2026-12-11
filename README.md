@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-11: M1 미완료, N05-P3. 의미 0.7·other 정책 0.4를 별도 적용하고 전체 로컬 1629/1629(106파일)을 통과했습니다. OC34 기대 변경 1개·203개 유지, OC15 제외 근거 보강. 실제 모델 평가·환경/전송 프로브 0회이며 이전 실제 5/18·유효4·실패1·미실행13, R3-B 미확정과 제한 승인을 보존합니다.**
+**현재 상태 — 2026-12-12: M1 미완료, N05-P3. 의미0.7·other0.4를 실제 평가 제어기에 연결하고 전체 로컬 1649/1649(109파일)을 통과했습니다. 새 실제 모델 평가·환경/전송 프로브0회, 현재 환경 미확인입니다. 이전 실제5/18·유효4·실패1·미실행13, R3-B 미확정과 제한 승인을 보존합니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| 최신0.7 제어기 연결·로컬 검사 | [결과](ai-review-implementations/2026-12-12-n05-s07-v01/results-and-remaining-s07-live-v01.md) · [검사 매핑](ai-review-implementations/2026-12-12-n05-s07-v01/local-check-matrix-s07-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-s07-v01/START-HERE-s07-live-v01.md) |
 | 최신 대상·범위 보완 적용·로컬 검사 | [결과](ai-review-implementations/2026-12-11-n05-rel-v01/results-and-remaining-relevance-v01.md) · [검사 매핑](ai-review-implementations/2026-12-11-n05-rel-v01/local-check-matrix-v01.md) · [재개 안내](ai-review-implementations/2026-12-11-n05-rel-v01/START-HERE-relevance-v01.md) |
 | 최신 대상·범위 보완 기획 | [보완안](ai-review-planning/2026-12-11-n05-m07-relevance-v01/m07-subject-scope-plan-v01.md) · [근거·권고](ai-review-planning/2026-12-11-n05-m07-relevance-v01/evidence-review-v01.md) · [로컬 검사 계획](ai-review-planning/2026-12-11-n05-m07-relevance-v01/boundary-check-plan-v01.md) |
 | 최신 실제 평가와 중단 결과 | [결과·남은 작업](ai-review-evaluations/2026-12-11-n05-s06-live-v01/results-and-remaining-v01.md) · [의미 검토 2항목](ai-review-evaluations/2026-12-11-n05-s06-live-v01/meaning-review-v01.md) · [M1 상태 보충](ai-review-evaluations/2026-12-11-n05-s06-live-v01/m1-status-update-v01.md) · [수치·지문](ai-review-evaluations/2026-12-11-n05-s06-live-v01/actual-evidence-summary-v01.json) |
@@ -56,7 +57,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | `ai-review-checkpoints/` | 2026-11-22 중지 시점의 인계 문서. 현재 전체 상태는 `STATUS.md` 기준 |
 | `reports/` | 원시 로그에서 필요한 사실만 옮긴 공개용 요약 |
 
-현재 새 연결 코드는 [의미 0.6 실제 경로 적용본](ai-review-implementations/2026-12-11-n05-live-v01/candidate)이며, 재사용 의존성과 공개에서 제외한 부분은 [소스 안내](ai-review-implementations/2026-12-11-n05-live-v01/PUBLIC-SOURCE-NOTES.md)에 있습니다. 상위 제어 코드의 출처는 [S06 지연 제어 적용본](ai-review-implementations/2026-12-06-n05-m07-s06-latency-v01/candidate)과 [고정 비교 관측기](ai-review-implementations/2026-12-09-n05-m07-concurrency-run-v01/observer)입니다. 각 버전은 당시 규약·보고서와 함께 읽습니다.
+현재 새 연결은 [의미0.7 실제 경로 적용본](ai-review-implementations/2026-12-12-n05-s07-v01/candidate/controller-s07-live-v01)이며 [공개 범위·재사용 의존성](ai-review-implementations/2026-12-12-n05-s07-v01/PUBLIC-SOURCE-NOTES-s07-v01.md)을 함께 읽습니다. 이전 연결 코드는 [의미 0.6 실제 경로 적용본](ai-review-implementations/2026-12-11-n05-live-v01/candidate)이며, 재사용 의존성과 공개에서 제외한 부분은 [소스 안내](ai-review-implementations/2026-12-11-n05-live-v01/PUBLIC-SOURCE-NOTES.md)에 있습니다. 상위 제어 코드의 출처는 [S06 지연 제어 적용본](ai-review-implementations/2026-12-06-n05-m07-s06-latency-v01/candidate)과 [고정 비교 관측기](ai-review-implementations/2026-12-09-n05-m07-concurrency-run-v01/observer)입니다. 각 버전은 당시 규약·보고서와 함께 읽습니다.
 
 ## 실행과 증거의 범위
 
@@ -70,8 +71,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-다음 권고는 의미 0.7·other 정책 0.4를 새 별도 폴더의 실제 평가 제어기에 연결하고 로컬 검사하는 것입니다. 현재 새 경로는 작성 응답 전용입니다. 이후 현재 환경·전송 사전검사와 고정6쌍×3회 조건을 갖춘 새 평가를 연결합니다. 이전 실패 실행의13건에 새 버전을 이어 붙이지 않습니다. [결과·남은 작업](ai-review-implementations/2026-12-11-n05-rel-v01/results-and-remaining-relevance-v01.md)
+새 실행 폴더에서 현재 환경·전송을 사전검사하고, 통과하면 고정6쌍×3회 실제 평가를 EP01→EP02→EP03 순서로 진행하는 것이 다음 권고입니다. 앞 배치6건이 모두 유효하고 보존·승인 조건을 통과해야 다음 배치로 갑니다. 현재 요청·권한·제어·로컬 증명을 새로 묶으며 이전 실패의13건에 새 버전을 이어 붙이지 않습니다. [조건·결과](ai-review-implementations/2026-12-12-n05-s07-v01/results-and-remaining-s07-live-v01.md)
 
-로컬 통과는 모델의 의미 정확성·반복 일관성·사용자 최종 확인·M1 완료가 아닙니다. 원본·실패·R3-B 미확정·승인 범위를 유지합니다. 72건·제어12개 영향 범위, 연기한 독립 자료, F01부터의 전체 흐름·M1 종합은 남습니다. 공개 사본은 [선별 코드·문서 묶음](ai-review-implementations/2026-12-11-n05-rel-v01/PUBLIC-SOURCE-NOTES-relevance-v01.md)으로 독립 실행 패키지가 아닙니다.
+연결 로컬 검사는 완료됐지만 현재 환경·실제 모델 판단·반복 일관성은 미확인입니다. 최초 집중 검사18/20·검사 참조 오류2개와 잘못 시작돼 중단한 전체 시도1회는 보존했고 수정 후 전체 회귀를 통과했습니다. R3-B 미확정·기존 승인 범위·과거 실제 실패를 유지합니다. 72건/제어12개 영향 범위, 연기한 독립 자료·사용자 최종 의미 확인·F01부터의 전체 흐름과 M1 종합은 남습니다. [선별 소스 안내](ai-review-implementations/2026-12-12-n05-s07-v01/PUBLIC-SOURCE-NOTES-s07-v01.md)
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.
