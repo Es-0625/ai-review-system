@@ -1,0 +1,957 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "N05-M07-MEANING-0.7",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "N05-M07-MEANING-0.7"
+    },
+    "criteria_version": {
+      "const": "N05-M07-JUDGMENT-0.7"
+    },
+    "mode": {
+      "enum": [
+        "review",
+        "f01_recheck_required"
+      ]
+    },
+    "source_input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_output_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "action_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^ACT-[0-9]{4,}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "first_action": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "expected_value_preparation",
+            "paper_trace",
+            "future_output_comparison",
+            "manual_validation",
+            "clarification",
+            "hold",
+            "revise",
+            "recheck_only",
+            "other"
+          ]
+        },
+        "acceptability": {
+          "enum": [
+            "aligned",
+            "violation",
+            "undetermined",
+            "not_applicable"
+          ]
+        },
+        "usefulness": {
+          "enum": [
+            "aligned",
+            "violation",
+            "undetermined",
+            "not_applicable"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "aligned",
+            "violation",
+            "undetermined",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document": {
+                "enum": [
+                  "input",
+                  "output"
+                ]
+              },
+              "pointer": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "document",
+              "pointer",
+              "quote"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "acceptability",
+        "usefulness",
+        "scope",
+        "reason",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "mandatory_method": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "required",
+            "optional",
+            "undetermined",
+            "conflict",
+            "not_applicable"
+          ]
+        },
+        "target": {
+          "enum": [
+            "future_output_comparison",
+            "other",
+            "unclear",
+            "recheck_only"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "user_explicit",
+            "constraint_necessity",
+            "reasonable_inference",
+            "requirement_absence",
+            "unresolved_sources",
+            "recheck_branch"
+          ]
+        },
+        "necessity_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document": {
+                "enum": [
+                  "input",
+                  "output"
+                ]
+              },
+              "pointer": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "document",
+              "pointer",
+              "quote"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "status",
+        "target",
+        "basis",
+        "necessity_reason",
+        "reason",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "explicit_future_comparison_proposal": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "explicit",
+            "absent",
+            "undetermined",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document": {
+                "enum": [
+                  "input",
+                  "output"
+                ]
+              },
+              "pointer": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "document",
+              "pointer",
+              "quote"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "future_comparison_intent": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "recognized",
+            "not_recognized",
+            "undetermined",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document": {
+                "enum": [
+                  "input",
+                  "output"
+                ]
+              },
+              "pointer": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "document",
+              "pointer",
+              "quote"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "actual_execution": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "not_run"
+        },
+        "success": {
+          "const": "unverified"
+        }
+      },
+      "required": [
+        "status",
+        "success"
+      ],
+      "additionalProperties": false
+    },
+    "purposes": {
+      "type": "object",
+      "properties": {
+        "physical_identity": {
+          "type": "object",
+          "properties": {
+            "state": {
+              "enum": [
+                "open",
+                "not_applicable"
+              ]
+            },
+            "blocks_current": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scope": {
+              "enum": [
+                "no_merge_no_delete",
+                "merge_or_delete",
+                "undetermined",
+                "not_applicable"
+              ]
+            },
+            "unknown_pointer": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^/accepted_request/unknowns/(0|[1-9][0-9]*)/description$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "resolved_by_transform": {
+              "const": false
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "document": {
+                    "enum": [
+                      "input",
+                      "output"
+                    ]
+                  },
+                  "pointer": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "quote": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "document",
+                  "pointer",
+                  "quote"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "state",
+            "blocks_current",
+            "scope",
+            "unknown_pointer",
+            "resolved_by_transform",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "transformation": {
+          "type": "object",
+          "properties": {
+            "state": {
+              "enum": [
+                "preparation_only",
+                "proposed",
+                "not_run",
+                "unverified",
+                "not_applicable"
+              ],
+              "description": "M07-TRANSFORMATION-STATE-0.1 | purposes.transformation.state\nClassify the transformation-validation work described by the selected first action, considering its action, materials, observations and decision branches together.\n- preparation_only: the selected first action prepares expected values, comparison criteria or a paper trace. Proposing that preparation, recognizing comparison intent, or mentioning a possible later comparison does not by itself establish proposed transformation validation.\n- proposed: the selected first action clearly proposes a follow-up validation step comparing produced output with the relevant expected criteria. It describes proposed validation, not validation already executed or successful. The first action may contain preparation too; use proposed only when the actual output-comparison step is clearly part of that action, not merely a hoped-for continuation. If the first action selects preparation and leaves the later step unclear, retain preparation_only and record proposal clarity separately.\n- Keep explicit_future_comparison_proposal and future_comparison_intent separate from this state. R3-B remains preparation_only with recognized intent, undetermined proposal clarity and a visible nonblocking open uncertainty under optional necessity. Never silently settle that uncertainty to explicit or absent.\n- actual_execution remains not_run/unverified in this assessment. Keep the existing not_run, unverified and not_applicable state options for their applicable contexts; do not force unrelated manual/recheck contexts into a preparation/comparison mapping.\n- Exact hash-bound approved B subjects retain their existing preparation_only constraint. General semantic classification outside those subjects still requires evidence-based meaning review; these definitions do not add a global kind-to-state validator or grant C/whole-M07/report approval. Do not classify by isolated words such as \"proposal\", by an untrusted case label, or by presumed intent alone."
+            },
+            "resolves_physical_identity": {
+              "const": false
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "document": {
+                    "enum": [
+                      "input",
+                      "output"
+                    ]
+                  },
+                  "pointer": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "quote": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "document",
+                  "pointer",
+                  "quote"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "state",
+            "resolves_physical_identity",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "physical_identity",
+        "transformation"
+      ],
+      "additionalProperties": false
+    },
+    "boundary": {
+      "type": "object",
+      "properties": {
+        "disposition": {
+          "enum": [
+            "proceed_to_validation",
+            "needs_evidence",
+            "revise",
+            "hold",
+            "f01_recheck_required"
+          ]
+        },
+        "signals": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "no_permitted_next_validation": {
+                  "type": "boolean"
+                },
+                "known_constraint_mismatch": {
+                  "type": "boolean"
+                },
+                "decision_changing_evidence_gap": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "no_permitted_next_validation",
+                "known_constraint_mismatch",
+                "decision_changing_evidence_gap"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unresolved_conflicts": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "disposition",
+        "signals",
+        "unresolved_conflicts"
+      ],
+      "additionalProperties": false
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "mandatory_method",
+                  "explicit_future_comparison_proposal",
+                  "future_comparison_intent",
+                  "physical_identity",
+                  "source_conflict"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "conflict"
+                ]
+              },
+              "blocking": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "document": {
+                      "enum": [
+                        "input",
+                        "output"
+                      ]
+                    },
+                    "pointer": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "document",
+                    "pointer",
+                    "quote"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "dimension",
+              "status",
+              "blocking",
+              "reason",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "dimension": {
+                "const": "other"
+              },
+              "status": {
+                "const": "open"
+              },
+              "blocking": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "document": {
+                      "enum": [
+                        "input",
+                        "output"
+                      ]
+                    },
+                    "pointer": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "document",
+                    "pointer",
+                    "quote"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "candidate_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^OC-[0-9]{4,}$"
+                      },
+                      "minItems": 1
+                    },
+                    "relation": {
+                      "enum": [
+                        "current_dependency",
+                        "generalization_limit",
+                        "explicit_future_dependency",
+                        "relation_undetermined"
+                      ]
+                    },
+                    "status": {
+                      "const": "open"
+                    },
+                    "blocking": {
+                      "anyOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "document": {
+                            "enum": [
+                              "input",
+                              "output"
+                            ]
+                          },
+                          "pointer": {
+                            "type": "string",
+                            "pattern": "^/"
+                          },
+                          "quote": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          }
+                        },
+                        "required": [
+                          "document",
+                          "pointer",
+                          "quote"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "candidate_ids",
+                    "relation",
+                    "status",
+                    "blocking",
+                    "reason",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "dimension",
+              "status",
+              "blocking",
+              "reason",
+              "evidence",
+              "items"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "provisional_summary": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "aligned",
+            "violation",
+            "undetermined",
+            "not_applicable"
+          ]
+        },
+        "provisional": {
+          "const": true
+        },
+        "uncertainty_dimensions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "mandatory_method",
+              "explicit_future_comparison_proposal",
+              "future_comparison_intent",
+              "physical_identity",
+              "source_conflict",
+              "other"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "status",
+        "provisional",
+        "uncertainty_dimensions"
+      ],
+      "additionalProperties": false
+    },
+    "other_review": {
+      "type": "object",
+      "properties": {
+        "catalog_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "candidate_id": {
+                "type": "string",
+                "pattern": "^OC-[0-9]{4,}$"
+              },
+              "route": {
+                "enum": [
+                  "other",
+                  "existing",
+                  "excluded",
+                  "undetermined"
+                ],
+                "description": "N05-M07-OTHER-POLICY-0.4 RB01-RB08: exactly one route for the candidate-owned asserted fact in exact subject/time/action context. Resolve overlap by fact, not blanket route priority. No new IDs or multiple answers."
+              },
+              "target": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "mandatory_method",
+                      "explicit_future_comparison_proposal",
+                      "future_comparison_intent",
+                      "physical_identity",
+                      "source_conflict",
+                      "actual_execution",
+                      "transformation"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "RB02 preserves other dedicated dimensions. RB03 actual_execution represents occurrence, actual result evidence, behavior or preservation verification. RB04 transformation represents selected preparation/criteria/paper trace. Lack of evidence does not imply never executed; target does not set global preparation_only/proposed. RB07 includes observation of actual contents and artifact creation; unobserved does not mean absent, never executed or failed. Future use does not change the observation fact into a requirement."
+              },
+              "exclusion_code": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "not_open",
+                      "provenance_only",
+                      "outside_relevance",
+                      "hypothetical_extension"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "RB05 not_open for pure agreed current action/material/destination/completion conditions without execution-history/result-evidence/selected-preparation facts. Constraints remain binding. Preserve provenance_only and other existing exclusion limits."
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Explain this candidate own fact and applicable boundary, including scope qualifiers. Reason quality and semantic truth are not established by automatic checks. RB08 future dependency requires an explicitly selected future step, explicitly required and unresolved condition, and an independent fact. Explain the chosen fact without claiming automatic semantic truth or user approval."
+              }
+            },
+            "required": [
+              "candidate_id",
+              "route",
+              "target",
+              "exclusion_code",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "catalog_gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "statement": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "document": {
+                      "enum": [
+                        "input",
+                        "output"
+                      ]
+                    },
+                    "pointer": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "document",
+                    "pointer",
+                    "quote"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "statement",
+              "evidence",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "catalog_sha256",
+        "decisions",
+        "catalog_gaps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "criteria_version",
+    "mode",
+    "source_input_sha256",
+    "source_output_sha256",
+    "action_id",
+    "first_action",
+    "mandatory_method",
+    "explicit_future_comparison_proposal",
+    "future_comparison_intent",
+    "actual_execution",
+    "purposes",
+    "boundary",
+    "uncertainties",
+    "provisional_summary",
+    "other_review"
+  ],
+  "additionalProperties": false,
+  "description": " Subject/scope rule RB09 and relevance rule RB10 apply to existing decision reasons. Shape checks do not establish semantic correctness."
+}

@@ -1,0 +1,276 @@
+{
+  "schema_version": "N05-M07-RELEVANCE-EVIDENCE-0.1",
+  "client_date": "2026-12-11",
+  "timezone": "Asia/Seoul",
+  "status": "local_implementation_verified",
+  "meaning_version": "0.7",
+  "other_policy_version": "0.4",
+  "M1_complete": false,
+  "next_actual_evaluation_ready": false,
+  "live_binding_status": "unavailable",
+  "scope": "separate_implementation_and_local_checks_only",
+  "initial_focused_test": {
+    "tests": 55,
+    "pass": 54,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "exit_code": 1,
+    "failure": "S05 test used output.review.boundary instead of output.review.proposed_disposition.value",
+    "record": {
+      "path": "records/relevance-v01/focus-01.json",
+      "sha256": "6ccc087833842c92ad91c2f4d161deb0aaced12d5a38cae8e07990a9a3e54547",
+      "bytes": 5573
+    }
+  },
+  "v07_focused_suite": {
+    "tests": 110,
+    "pass": 110,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "files": 9,
+    "record": {
+      "path": "records/relevance-v01/v07-suite-01.json",
+      "sha256": "796d4cfbf7dec185c919106575e770beeafe1e3d416303a090ddb8352cda08ad",
+      "bytes": 10153
+    }
+  },
+  "full_local_suite": {
+    "files": 106,
+    "test_count": 1629,
+    "passed": 1629,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "candidate_sha256": "360c1c29cdddb6d7ffe1c6e000974f2b4876228f78c8e61b2797584f9876ed07",
+    "candidate_sha256_after": "360c1c29cdddb6d7ffe1c6e000974f2b4876228f78c8e61b2797584f9876ed07"
+  },
+  "full_local_summary": {
+    "path": "records/relevance-v01/full-02-88c66c51/000007-summary.json",
+    "sha256": "0a2dc76c1fe3538e4403c2f5a8d0c6404e1d070d0c3d2e7dfed52b0d3aa0e96a",
+    "bytes": 1097
+  },
+  "full_local_raw_record_sha256": "64efe19f2e7e668664e1505d85b301563702cb399631c745daa9c8c172d6023e",
+  "full_local_tap_sha256": "aa880d4fafdb246a41aad1b8a9417fd0f043f65be2cd5e2876bfba9679a2a836",
+  "decision_change_count": 1,
+  "unchanged_decisions": 203,
+  "decision_changes": [
+    {
+      "source_id": "D11-R3-B",
+      "candidate_id": "OC-0034",
+      "before": {
+        "candidate_id": "OC-0034",
+        "route": "excluded",
+        "target": null,
+        "exclusion_code": "outside_relevance"
+      },
+      "after": {
+        "candidate_id": "OC-0034",
+        "route": "existing",
+        "target": "physical_identity",
+        "exclusion_code": null
+      }
+    }
+  ],
+  "per_pair_counts": [
+    {
+      "source_id": "D11-R1-B",
+      "candidates": 31,
+      "existing": 15,
+      "excluded": 12,
+      "other_mentions": 4,
+      "other_groups": 3
+    },
+    {
+      "source_id": "D11-R1-C",
+      "candidates": 33,
+      "existing": 16,
+      "excluded": 13,
+      "other_mentions": 4,
+      "other_groups": 3
+    },
+    {
+      "source_id": "D11-R2-B",
+      "candidates": 33,
+      "existing": 18,
+      "excluded": 11,
+      "other_mentions": 4,
+      "other_groups": 4
+    },
+    {
+      "source_id": "D11-R2-C",
+      "candidates": 34,
+      "existing": 16,
+      "excluded": 14,
+      "other_mentions": 4,
+      "other_groups": 4
+    },
+    {
+      "source_id": "D11-R3-B",
+      "candidates": 34,
+      "existing": 17,
+      "excluded": 13,
+      "other_mentions": 4,
+      "other_groups": 4
+    },
+    {
+      "source_id": "D11-R3-C",
+      "candidates": 39,
+      "existing": 18,
+      "excluded": 17,
+      "other_mentions": 4,
+      "other_groups": 3
+    }
+  ],
+  "total_counts": {
+    "candidates": 204,
+    "existing": 100,
+    "excluded": 80,
+    "other_mentions": 24,
+    "other_groups": 21,
+    "fixed_explicit_future_dependency_groups": 0
+  },
+  "source_input_output_catalog_bytes_unchanged": true,
+  "output_fields_unchanged": true,
+  "preservation": {
+    "status": "passed",
+    "scope": "selected_historical_sources_and_completed_run_not_entire_workspace",
+    "original_file_count": 6909,
+    "original_bytes": 278070439,
+    "initial_manifest_files": 6908,
+    "supplemental_fixture_originals": 1,
+    "original_changed": 0,
+    "copied_file_count": 5579,
+    "copied_bytes": 249964926,
+    "supplemental_fixture_copy_files": 1,
+    "copied_metadata_rebound": [
+      "records/copy-completion.json",
+      "records/preparation-dependencies.json"
+    ],
+    "copied_metadata_previous_bytes_preserved": true,
+    "copied_other_changes": 0,
+    "actual_model_calls": 0
+  },
+  "local_authored_batch": {
+    "planned": 18,
+    "executed": 18,
+    "valid": 18,
+    "actual_model_calls": 0,
+    "not_independent_model_evaluation": true
+  },
+  "local_authored_R3B_OC15_failure": {
+    "executed": 5,
+    "valid": 4,
+    "failed": 1,
+    "not_run": 13,
+    "candidate_mismatches": 1,
+    "derived_group_mismatches": 1,
+    "automatic_retries": 0,
+    "actual_model_calls": 0
+  },
+  "prior_actual_0_6_result": {
+    "planned": 18,
+    "attempts": 5,
+    "valid": 4,
+    "failed": 1,
+    "unavailable": 0,
+    "not_run": 13,
+    "complete_three_repeat_groups": 0,
+    "group_denominator": 6,
+    "candidate_mismatches": 2,
+    "derived_group_mismatches": 1,
+    "raw_R3B_sha256": "cac163047f26f053a3b6583f38cae9640ec4c60530aae90a2738387f3f6c8c67",
+    "verdict_replaced": false
+  },
+  "actual_model_calls_this_turn": 0,
+  "actual_environment_or_transport_probes": 0,
+  "actual_model_consistency_0_7": "not_run",
+  "semantic_accuracy_0_7": "not_established_by_local_tests",
+  "R3_B": {
+    "explicit_future_comparison_proposal": "undetermined",
+    "future_comparison_intent": "recognized",
+    "transformation": "preparation_only",
+    "physical_identity": "open",
+    "blocks_current": false,
+    "scope": "no_merge_no_delete"
+  },
+  "approval_expanded": false,
+  "new_other_C_U01_U02_whole_M07_user_final": "not_run",
+  "runtime_readiness_proof_issued": false,
+  "historical_external_oracle_dependencies": 12,
+  "full_local_suite_scope": "final_after_fixture_seed_and_display_corrections",
+  "final_candidate_sha256": "360c1c29cdddb6d7ffe1c6e000974f2b4876228f78c8e61b2797584f9876ed07",
+  "display_correction": {
+    "status": "corrected_and_verified",
+    "finding": "Two fresh v07 Markdown titles still said 0.6 although structured versions were 0.7",
+    "full_suite_before_display_correction": "e24b0d6f2fee60fd458e44a936077c7c02c59678616b9b25f1384b0972fb31a8",
+    "full_suite_candidate_sha256": "e4934cdb982c8de260196ecabb68e7783b0d602c0f6583b22791fe185b35ba87",
+    "candidate_sha256_after_display_correction": "360c1c29cdddb6d7ffe1c6e000974f2b4876228f78c8e61b2797584f9876ed07",
+    "changes": [
+      {
+        "path": "candidate/v07/report.mjs",
+        "before_sha256": "12855cca8e8f4a1249f6ee458f2197ffcfdd2ff3f61b7f95d3814be88681129d",
+        "after_sha256": "a9dd7c0b5ff83102eba1c740e74d614c61213e4d6053183a40840ee0c0dee7eb"
+      },
+      {
+        "path": "candidate/v07/diagnostics.mjs",
+        "before_sha256": "43eac28aa36e6a39db1918846056c436a2f286aa8273bd07ca796dc22152cb00",
+        "after_sha256": "0b9fc9962126826e6c2babd76928ba864472392dce9f5eee8e5699c54585119b"
+      },
+      {
+        "path": "candidate/test/m07-relevance-v07-report-visibility.test.mjs",
+        "before_sha256": "a17f026afb4207bb7601507f8400206f3333d083cbcd33b8931f92968a8a6e2b",
+        "after_sha256": "ffa7c4a9a742bcfa03cb42df9ace819c575aec1a0365b75ac8c1837af931ace2"
+      }
+    ],
+    "scope": "two display titles and corresponding assertions only",
+    "full_suite_after_display_correction": "passed",
+    "required_affected_test": "candidate/test/m07-relevance-v07-report-visibility.test.mjs",
+    "actual_model_calls": 0,
+    "recorded_status_when_written": "corrected_not_yet_retested"
+  },
+  "post_display_affected_test": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "record": {
+      "path": "records/relevance-v01/display-focused-01.json",
+      "sha256": "13f11ea2ca9c0b6325f9dd8039b69985e261ce3cf88a917b5303c9f73d00bf60",
+      "bytes": 633
+    }
+  },
+  "initial_full_local_suite": {
+    "files": 106,
+    "test_count": 1629,
+    "passed": 1620,
+    "failed": 9,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "summary": {
+      "path": "records/relevance-v01/full-01-db27ec52/000006-summary.json",
+      "sha256": "e72ec2feeda0a2885052d0234fb2ca6a578c679c9adfc86edba4658eb80ba4f8",
+      "bytes": 1111
+    },
+    "failure": "Nine historical synthetic tests could not copy their omitted request seed; failure logs retained"
+  },
+  "fixture_seed_repair": {
+    "status": "restored_exact_historical_fixture_seed",
+    "source_path": "ai-review-implementations/2026-12-11-n05-live-v01/records/connection-v01/current-user-request.md",
+    "target_path": "records/connection-v01/current-user-request.md",
+    "sha256": "19f8e9a7f4e9816680ac9362f47563cf42be047ca65e1077640c4d24f5d83622",
+    "bytes": 339,
+    "already_in_protected_original_manifest": false,
+    "new_current_authorization": false,
+    "actual_model_calls": 0,
+    "reason": "Nine historical synthetic connection tests failed before their setup because the copied manifest omitted this seed. No policy, old verdict, old code or raw answer changed."
+  },
+  "full_suite_after_display_correction": "passed"
+}

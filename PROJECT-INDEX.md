@@ -2,6 +2,10 @@
 
 기준일: 2026-12-11. 최신 상태는 [STATUS.md](STATUS.md)를 읽습니다. 날짜별 문서는 당시의 판단이며, 동일한 코드 사본의 대응은 [원본 대응 목록](source-map.json)에 남겼습니다.
 
+## 대상·범위 보완 적용·로컬 검사 — 2026-12-11
+
+[결과](ai-review-implementations/2026-12-11-n05-rel-v01/results-and-remaining-relevance-v01.md) · [검사 매핑](ai-review-implementations/2026-12-11-n05-rel-v01/local-check-matrix-v01.md) · [선별 코드 범위](ai-review-implementations/2026-12-11-n05-rel-v01/PUBLIC-SOURCE-NOTES-relevance-v01.md) · [재개 안내](ai-review-implementations/2026-12-11-n05-rel-v01/START-HERE-relevance-v01.md). 의미0.7·other0.4, 고정 결정1개 변경·203개 유지, 전체 로컬1629/1629 통과. 실제 모델/프로브0·R3-B 미확정·기존 실패와 승인 범위 보존.
+
 ## 대상·범위·일반화 관련성 보완 기획 — 2026-12-11
 
 [보완안 0.1](ai-review-planning/2026-12-11-n05-m07-relevance-v01/m07-subject-scope-plan-v01.md) · [두 후보·인접 사례 근거표](ai-review-planning/2026-12-11-n05-m07-relevance-v01/evidence-review-v01.md) · [경계·로컬 검사 계획](ai-review-planning/2026-12-11-n05-m07-relevance-v01/boundary-check-plan-v01.md) · [문서·원본 점검](ai-review-planning/2026-12-11-n05-m07-relevance-v01/document-check.md). OC34 기대 변경·OC15 제외 유지의 AI 제안. 구현·제품 회귀·모델 재평가 0, 기존 실제 실패·R3-B 미확정·제한 승인 보존.

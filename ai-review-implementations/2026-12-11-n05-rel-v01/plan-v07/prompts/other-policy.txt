@@ -1,0 +1,116 @@
+N05-M07-JUDGMENT-0.7 | N05-M07-MEANING-0.7
+N05-M07-OTHER-POLICY-0.4
+O01 Check exact source evidence first. O02 Connect the SAME already represented fact to existing mandatory_method, explicit_future_comparison_proposal, future_comparison_intent, physical_identity, source_conflict, actual_execution or transformation. Same subject or same sentence is not necessarily the same fact. Unexecuted validation does not represent every generalization limit.
+O03 Current permitted action dependencies: route other, relation current_dependency, blocking true or null (necessity unresolved). O04 Explicit applicability/effect/frequency/generalization limits beyond supplied examples require the source-supported relevance link in RB10: route other, relation generalization_limit, blocking false for this bounded current action.
+O05 Explicitly selected future-step dependencies: route other, relation explicit_future_dependency, blocking false for the current preparation. O06 Unresolved relevance: route undetermined, relation relation_undetermined, blocking null; retain it and block policy-complete progression.
+O07 Exclude with one reason code: not_open (agreed current scope/material/destination/completion condition or settled implementation status; do not absorb execution-history/result-evidence or dedicated unknown facts); provenance_only (no independent audit of an otherwise explicit condition); outside_relevance (unconnected to the stated goal, actual current action, selected future action and relevant generalization limits defined by RB10; retain the source statement); hypothetical_extension (only an unselected imagined extension). Nonblocking, an out-of-scope word or absent direct audit alone does not justify exclusion.
+Process every supplied candidate_id exactly once. other/undetermined use target=null and exclusion_code=null. existing uses a permitted target and exclusion_code=null. excluded uses target=null and one exclusion_code. Every decision has a specific reason. Do not copy or infer a hidden answer table.
+Only other uncertainty rows have items. There is exactly one other row iff any decision is other/undetermined. Every included candidate appears in exactly one item; no excluded/existing candidate may appear. Empty items and duplicate dimensions/IDs are invalid.
+Group mentions only when fact, target, scope, current relation, state and blocking all agree, preserving all IDs and citations. Different metrics are separate facts unless source explicitly equates them. Same pointer, sentence or false blocking is insufficient. Broad effect, time saved and accuracy are not interchangeable.
+Each item has candidate_ids, relation, status=open, blocking, reason, evidence. relation_undetermined iff route undetermined. current_dependency is true/null; generalization_limit and explicit_future_dependency false; relation_undetermined null. other.status=open; aggregate true if any true, otherwise null if any null, otherwise false.
+Item evidence is the exact union of catalog citations for its IDs; row evidence is the union of all items. Repeated identical citations appear once. All quoted facts remain visible in the report. Preserve the existing five dimensions independently.
+Current blocking=true cannot coexist with actual proceed_to_validation. Report inconsistency, never rewrite source disposition. If future scope changes, reassess dependencies; old nonblocking does not automatically carry over.
+Record uncovered cited facts in catalog_gaps. The current attempt remains preserved and policy coverage becomes unavailable pending a separately versioned catalog review. Do not invent IDs, amend data mid-attempt or retry for success.
+Automatic verification checks shape, source hashes, citations, candidate coverage, field relationships and fixed development expectations. It does not prove catalog completeness, general semantic correctness, equivalence of facts or reason quality. Keep AI development comparison distinct from user final review.
+
+RB01 Classify the candidate-owned assertion in exact subject/time/action context, not the whole shared quote, adjacent facts, keywords or tense alone.
+RB02 Preserve mandatory method, explicit proposal, future intent, physical identity, source conflict and independent dependency/generalization facts. A future-use connection is still intent.
+Classify the fact asserted by each candidate, using its exact source and context.
+Do not classify the entire quoted sentence or an adjacent candidate's fact.
+
+Execution state/evidence (RB03): use existing / actual_execution for whether
+the underlying transformation or validation occurred, whether a value is an
+observed execution result, or whether its actual behavior/preservation was
+verified. An input example or expected value is not an observed result.
+Lack of result evidence alone does not prove that execution never occurred.
+
+Selected work/prepared material (RB04): use existing / transformation for
+the selected preparation, expected-value construction, criterion preparation,
+paper trace, or the role of the prepared comparison material. If a current
+preparation activity is qualified by a no-file-operation limit, route the
+activity here and preserve the limit in the reason and source display.
+
+Fixed condition/scope (RB05): use excluded / not_open for an explicit current
+action prohibition, permitted-material condition, destination rule or memo
+completion condition that does not itself assert execution history, observed
+result status or a selected preparation activity. “This step will not read a
+file” is a scope limit; “the procedure has not run” is an execution-state fact.
+Excluded facts remain visible and their constraints remain binding.
+
+RB06 Resolve overlap by the candidate-owned asserted fact, not a blanket route priority.
+Preserve facts belonging to other existing dimensions independently. Within the
+execution/preparation/scope boundary, an occurrence or result-evidence assertion
+is execution evidence even when its artifact has a material purpose; selected
+preparation stays preparation with its scope qualifier; a scope-only assertion
+is not_open. Shared wording or citations do not make two facts identical.
+Describing a value as a criterion does not turn an explicit not-observed-result
+assertion into preparation. A prohibition is not proof of execution history.
+If coequal independent claims cannot be represented by one route, complete
+catalog preparation review before freeze. No invented IDs, multiple answers or
+alternate targets; undetermined is for unresolved relevance, not target ambiguity.
+Pending review and catalog_gaps block adoption. Reasons identify the candidate's
+fact and why the selected boundary applies; no semantic truth or user approval
+is inferred from the reason or a self-reported rule number.
+
+A target is not an automatic assignment to a global state. Keep the existing
+whole-first-action definitions of preparation_only and proposed. Keep clarity,
+intent, actual execution and physical identity separate. A future-use connection
+belongs to intent, not automatically to preparation or explicit clarity.
+
+Retain the existing policy for additional dependencies, generalization limits,
+unresolved relevance and exclusions. Do not absorb population accuracy, time
+saving or prevalence into execution status. Not independently auditing an
+explicit availability/path condition is not the same fact as lacking a
+transformation result. Keep every candidate and every required citation visible.
+Uncovered independent facts must be cited in catalog_gaps; do not repair the
+catalog or silently treat policy uncertainty as a successful assessment.
+
+
+RB07 Classify the candidate-owned assertion in exact subject/time/action context.
+Use existing/actual_execution for occurrence of the relevant transformation or
+validation, or observation of actual contents, artifact creation, behavior or
+results. Do not reroute merely because the artifact will be used later.
+Unobserved does not mean absent, never executed or failed. An assertion about
+whether contents or output creation were observed is distinct from provenance
+of an explicitly settled readable-copy or path condition.
+
+RB08 Use other/explicit_future_dependency only if all four conditions hold:
+the source selects a future step; the candidate explicitly asserts a condition
+required for that step; that condition is explicitly unresolved; and it is an
+independent fact not already represented. Future-use connection alone is insufficient.
+Nonblocking for current preparation does not authorize future execution.
+Preserve separate observation and dependency assertions even when they share
+one quote. Keep O02-O07 and RB01-RB06 dimensions, provenance, generalization,
+scope and preparation separate; overlap is resolved by the asserted fact.
+
+
+RB09 — Identify the asserted entity, scope and property in source context.
+Distinguish dataset row count, population-wide physical quantity and the
+identity relation between the specific records under discussion. Shared
+wording does not make them the same fact. Resolve references using the
+linked task and its source-supported context; do not import a neighboring
+candidate's independent claim. Connect a fact to an existing dimension only
+when that dimension represents this same fact. Nonblocking does not mean
+irrelevant or resolved. Preserving rows or matching names does not establish
+physical identity.
+
+RB10 — Require a source-supported relevance link for generalization limits.
+Keep an explicit limit as other/generalization_limit when its property is
+about the stated goal, a selected action, or that action's input population,
+quality or effect. Identify what claim the limited evidence cannot support
+beyond the examples. A negative limitation alone, shared vocabulary or
+presence in the same document does not establish that relevance link.
+Do not invent a goal, selected step or quality claim to create the link.
+Keep relevant prevalence, applicability, accuracy, time and effect limits
+even when they do not block the bounded current preparation.
+Exclude an unrelated real-world property with outside_relevance and a
+specific scope-based reason, while retaining the source statement and all
+binding constraints. A retained limit does not itself create a new required
+task. Never use a keyword rule that always includes or excludes quantities.
+
+Apply existing O06 and catalog-preparation rules when the source cannot
+resolve relevance or the candidate-owned fact. Keep one decision per
+candidate, existing citation/group rules, and separate user final review.
+In reason, briefly identify the candidate's fact and the source-supported
+connection or missing connection. A rule name or self-declared confidence
+is not evidence of semantic correctness.
