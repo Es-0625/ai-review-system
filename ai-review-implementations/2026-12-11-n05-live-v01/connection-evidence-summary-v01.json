@@ -1,0 +1,226 @@
+{
+  "schema_version": "N05-S06-LIVE-LOCAL-SUMMARY-0.1",
+  "client_date": "2026-12-11",
+  "timezone": "Asia/Seoul",
+  "scope": "semantic0.6-other0.3-operational-path-connection-and-local-checks-only",
+  "M1_complete": false,
+  "N05_stage": "P3",
+  "connection_implemented": true,
+  "local_checks_passed": true,
+  "next_actual_evaluation_ready": false,
+  "meaning_version": "N05-M07-MEANING-0.6",
+  "other_policy_version": "N05-M07-OTHER-POLICY-0.3",
+  "candidate_sha256": "4d25d9b6d0c775ac0d9769b3311d8fd8668e64d6a846f8736ae8246024811f67",
+  "full_suite": {
+    "status": "passed",
+    "files": 97,
+    "test_count": 1519,
+    "passed": 1519,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "current_connection_tests_passed": 15,
+  "full_suite_summary": {
+    "path": "records/connection-v01/full-v01-e79ce6bd/000006-summary.json",
+    "sha256": "598271a4badd1651dad81e9c2809936c6695136dafd13c42b262c33f113b3226",
+    "bytes": 1193
+  },
+  "full_suite_raw": {
+    "path": "records/connection-v01/full-v01-e79ce6bd/000004-full-test-result.json",
+    "sha256": "8f8d37fecf49006e4079e6c80e5abc66a608d50a7aa0cc979577e498a1d680f6",
+    "bytes": 144903
+  },
+  "full_suite_tap": {
+    "path": "records/connection-v01/full-v01-e79ce6bd/raw.tap",
+    "sha256": "ba9371d8b75dcc612df201403b4ccbf9da7f02145247757762e72f05b78e9427",
+    "bytes": 313090
+  },
+  "local_check_proof": {
+    "path": "records/connection-v01/local-checks/000001-local-check.json",
+    "sha256": "22c181b17a45437f342664ddf5e05a8d005591de92308509fd35497e20149d2b",
+    "bytes": 535
+  },
+  "actual_model_calls": 0,
+  "actual_environment_or_transport_probes": 0,
+  "actual_authentication_checks": 0,
+  "actual_semantic_accuracy": "not_evaluated",
+  "user_final": "not_run",
+  "synthetic_only": {
+    "normal_slots_passed": 18,
+    "explicit_batches_passed": 3,
+    "synthetic_probe_passed": 3,
+    "R3_B_undetermined_preserved": 3,
+    "scoped_approval_application_observations": 21,
+    "distinct_user_decisions": 3,
+    "approval_expanded": false,
+    "bad_candidate_dispatches_before_stop": 2,
+    "remaining_slots_not_run_in_failed_batch": 4,
+    "pause_cancel_change_revoked_cases_passed": 4,
+    "unknown_dispatch_count": null,
+    "external_model_calls": 0,
+    "operational_readiness_evidence": false,
+    "test_substitutions": [
+      "provenance",
+      "appserver",
+      "runtime-operations"
+    ]
+  },
+  "fixed_expected_decisions": {
+    "total": 204,
+    "existing": 99,
+    "excluded": 81,
+    "other_mentions": 24,
+    "other_groups": 21,
+    "explicit_future_dependency_positive_groups": 0,
+    "changed": false
+  },
+  "R3_B": {
+    "explicit_future_comparison_proposal": "undetermined",
+    "transformation": "preparation_only",
+    "future_comparison_intent": "recognized",
+    "physical_identity": "open",
+    "blocks_current": false,
+    "no_merge_no_delete": true
+  },
+  "preservation": {
+    "selected_original_files": 5534,
+    "selected_original_bytes": 249256734,
+    "selected_original_differences": 0,
+    "inherited_copy_metadata_changes": 2,
+    "source_only_files_not_freshly_hashed": 25335,
+    "new_source_files": 34,
+    "entire_workspace_verified": false,
+    "record": {
+      "path": "records/connection-v01/preservation-and-source-diff-v02.json",
+      "sha256": "743bf41b48db0742a5a9a10171f6370046eb3318ba705f602fdbd2d89bf949d6",
+      "bytes": 15678
+    }
+  },
+  "attempts": [
+    {
+      "id": "red-contract",
+      "scope": "unimplemented_red",
+      "exit_code": 1,
+      "counts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "record": {
+        "path": "records/connection-v01/red-contract.json",
+        "sha256": "00fbc3ce78c469009acf6b04ebcbfa7abbc93d78763b2344ca0d1069e891b31e",
+        "bytes": 6435
+      }
+    },
+    {
+      "id": "contract-v01",
+      "scope": "output_storage_boundary_failure",
+      "exit_code": 1,
+      "counts": {
+        "tests": 4,
+        "pass": 3,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "record": {
+        "path": "records/connection-v01/contract-v01.json",
+        "sha256": "ce7a47944089f9261d83f33654ea3e8616be92cc7594a1efa913f44c390edb1b",
+        "bytes": 2270
+      }
+    },
+    {
+      "id": "contract-v02",
+      "scope": "initial_four_contracts",
+      "exit_code": 0,
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "record": {
+        "path": "records/connection-v01/contract-v02.json",
+        "sha256": "bf9322ac74e9c9e672ffecbf59c7621dc32a896d5dfd49527d67b7d8100ed037",
+        "bytes": 786
+      }
+    },
+    {
+      "id": "integration-v01",
+      "scope": "batch_assertion_failure",
+      "exit_code": 1,
+      "counts": {
+        "tests": 13,
+        "pass": 12,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "record": {
+        "path": "records/connection-v01/integration-v01.json",
+        "sha256": "56eca0354996486fb55705405014841d9c6f9afe96033ea5bcba4e9d006c7762",
+        "bytes": 2563
+      }
+    },
+    {
+      "id": "integration-v02",
+      "scope": "before_capability_fourteen",
+      "exit_code": 0,
+      "counts": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "record": {
+        "path": "records/connection-v01/integration-v02.json",
+        "sha256": "0b98587f04d0b17479e6c699211e0ff17668da1ba5cfa73247ebcddd607f4304",
+        "bytes": 1759
+      }
+    },
+    {
+      "id": "capability-focus-v01",
+      "scope": "current_focused_two",
+      "exit_code": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "record": {
+        "path": "records/connection-v01/capability-focus-v01.json",
+        "sha256": "ae3d47a582300dbdede5add44bfaad4f7a663409161967b574b249dc5af83be0",
+        "bytes": 727
+      }
+    }
+  ],
+  "permission_contract": {
+    "environment_probe_and_fixed18_authority_required_together": true,
+    "probe_only_authority_mode_implemented": false,
+    "current_request_authorizes_real_execution": false
+  },
+  "remaining": [
+    "current_environment_and_transport_preflight",
+    "current_execution_scope_and_source_bindings",
+    "actual_fixed18_semantics_and_consistency",
+    "probe_only_authority_mode_not_implemented",
+    "future_dependency_positive_and_catalog_semantic_limits",
+    "original_monitor_failure_cause_unresolved",
+    "external_oracle12_dependency",
+    "M1_AC01_AC08_impact_and_user_semantic_review"
+  ]
+}

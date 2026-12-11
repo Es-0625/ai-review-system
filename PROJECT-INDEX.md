@@ -2,6 +2,10 @@
 
 기준일: 2026-12-11. 최신 상태는 [STATUS.md](STATUS.md)를 읽습니다. 날짜별 문서는 당시의 판단이며, 동일한 코드 사본의 대응은 [원본 대응 목록](source-map.json)에 남겼습니다.
 
+## 의미 0.6 실제 평가 경로 연결 — 2026-12-11
+
+[결과·남은 작업](ai-review-implementations/2026-12-11-n05-live-v01/results-and-remaining-s06-live-v01.md) · [시작 안내](ai-review-implementations/2026-12-11-n05-live-v01/START-HERE-s06-live-v01.md) · [검사 요약](ai-review-implementations/2026-12-11-n05-live-v01/connection-evidence-summary-v01.json) · [공개 소스 범위](ai-review-implementations/2026-12-11-n05-live-v01/PUBLIC-SOURCE-NOTES.md). 최종 전체 로컬 1519/1519, 실제 모델/프로브 0회. 다음은 현재 환경·전송 사전검사이며 R3-B 미확정·M1 미완료를 유지합니다.
+
 ## N05 잔여 검증과 M1 재개 지도 — 2026-12-11
 
 [AC01–AC08 연결표·재개 조건](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/n05-m1-remaining-and-resume-v01.md) · [관측 수치·출처 요약](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/evidence-summary-v01.json) · [문서·보존 점검](ai-review-planning/2026-12-11-n05-m1-resume-map-v01/document-check.md). 이번에는 문서만 정리했으며 현재 의미 0.6 실제 평가는 0회입니다. R3-B 미확정과 승인 범위를 유지합니다.
