@@ -1,0 +1,183 @@
+{
+  "schema_version": "N05-COLLECTOR-LOCAL-RESULT-0.1",
+  "stage": "N05-P3",
+  "M1_complete": false,
+  "candidate_sha256": "32fb8ad67b7e4baf74678d03d8c14117e27e484248969c4a33c1a99e4db21219",
+  "final_connection": {
+    "status": "passed",
+    "counts": {
+      "test_count": 29,
+      "passed": 29,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "errors": [],
+    "candidate_sha256": "32fb8ad67b7e4baf74678d03d8c14117e27e484248969c4a33c1a99e4db21219",
+    "candidate_sha256_after": "32fb8ad67b7e4baf74678d03d8c14117e27e484248969c4a33c1a99e4db21219",
+    "job_active_processes": 0,
+    "job_total_processes": 40,
+    "owned_tree_observation_complete": true,
+    "delegated_local_controls": 7,
+    "full_proof_issued": false,
+    "actual_model_calls": 0,
+    "actual_environment_or_transport_probes": 0,
+    "fixed_ten_run": false,
+    "full_suite_run": false,
+    "automatic_retry": false
+  },
+  "final_observed_regression": {
+    "status": "passed",
+    "counts": {
+      "test_count": 56,
+      "passed": 56,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "errors": [],
+    "candidate_sha256": "32fb8ad67b7e4baf74678d03d8c14117e27e484248969c4a33c1a99e4db21219",
+    "candidate_sha256_after": "32fb8ad67b7e4baf74678d03d8c14117e27e484248969c4a33c1a99e4db21219",
+    "job_active_processes": 0,
+    "job_total_processes": 25,
+    "owned_tree_observation_complete": true,
+    "actual_model_calls": 0,
+    "actual_environment_or_transport_probes": 0,
+    "full_proof_issued": false,
+    "fixed_ten_run": false,
+    "full_suite_run": false
+  },
+  "final_distinct_local_checks": 85,
+  "final_failed": 0,
+  "final_cancelled": 0,
+  "final_skipped": 0,
+  "final_todo": 0,
+  "kernel_process_observation": {
+    "connection_processes": 40,
+    "regression_processes": 25,
+    "both_active_zero": true,
+    "regression_worker_create_exit_pairs": 17,
+    "regression_auxiliary_control_records": 4,
+    "kernel_confirmed_auxiliary_exits_without_js_exit": 4
+  },
+  "original_preservation": {
+    "status": "passed",
+    "scope": "selected originals failures and source; not entire workspace",
+    "selected_original_files": 35591,
+    "selected_original_bytes": 1625677269,
+    "changes": [],
+    "whole_workspace_audit": false
+  },
+  "application_audit": {
+    "status": "passed",
+    "candidate_sha256": "32fb8ad67b7e4baf74678d03d8c14117e27e484248969c4a33c1a99e4db21219",
+    "copied_baseline_files": 5897,
+    "allowed_changed_files": 5,
+    "added_candidate_files": 9,
+    "existing_product_files_unchanged": 275,
+    "policy_files_unchanged": 50,
+    "required_full_files": 126,
+    "original_T01_jobs_and_assertions_retained": true,
+    "location_rebinding_only": true,
+    "R3_B_undetermined_preserved": true,
+    "approval_expanded": false
+  },
+  "candidate_changes": {
+    "changed_existing": [
+      {
+        "path": "candidate/acceptance-v01/dependency-pins.json",
+        "before_sha256": "a0c86953c5a5407a21ee88f513d49160e0cb778f4800559f9531ae0f9189fae0",
+        "after_sha256": "88c4fc98dc951d15b8c4778b8ff98286b9d7b1efe15d4e8fe4b958ef16094cc0"
+      },
+      {
+        "path": "candidate/acceptance-v01/supervisor.mjs",
+        "before_sha256": "b6b77594e7056bf3c42a49f269f8a7821379267540d831fef07449c1f895b4d1",
+        "after_sha256": "9a7e914ee28810241cf1ae74fcbc631bb902914768d938427c31bd5ebbc45de5"
+      },
+      {
+        "path": "candidate/test/m07-latency-check-kinds.test.mjs",
+        "before_sha256": "8769cc74cebeb87bbf8689d938d3cc199aff4fa862e3c7f21693a316bf44b796",
+        "after_sha256": "c8abb25dbd391d95d7351358c092c4c88944a61cfb259d88d225bba073a872b9"
+      }
+    ],
+    "added": [
+      "candidate/acceptance-v02/cli.mjs",
+      "candidate/acceptance-v02/collect.mjs",
+      "candidate/acceptance-v02/job-guard.py",
+      "candidate/acceptance-v02/observe.mjs",
+      "candidate/acceptance-v02/owned-run.mjs",
+      "candidate/acceptance-v02/pipeline.mjs",
+      "candidate/acceptance-v02/reporter.mjs",
+      "candidate/acceptance-v02/stage-records.mjs",
+      "candidate/test/collector-boundaries-v01.test.mjs"
+    ],
+    "existing_product_files_unchanged": 275,
+    "policy_v08_and_plan_files_unchanged": 50,
+    "location_metadata_changes": 2
+  },
+  "frozen_plan": {
+    "current": "frozen-plan-v02",
+    "status": "passed",
+    "previous_stale_plan_status": "failed",
+    "previous_stale_errors": [
+      "candidate changed",
+      "test inventory changed"
+    ],
+    "required_files": 126,
+    "fixed_cases": 10,
+    "executed": false
+  },
+  "failures_preserved": [
+    {
+      "record": "job-api-smoke-01",
+      "status": "failed",
+      "reason": "Node exit preceded console auxiliary cleanup; immediate descendant intervention was too early"
+    },
+    {
+      "record": "collector-smoke-01",
+      "status": "failed",
+      "reason": "Windows custom reporter required a file URL; native root exited7"
+    },
+    {
+      "record": "collector-smoke-02/collected-after-path-fix.json",
+      "status": "failed_collection",
+      "reason": "Array.map path callback defect then internal root/declaration-location distinction; raw outputs preserved"
+    },
+    {
+      "record": "connection-run-01",
+      "status": "failed",
+      "passed": 24,
+      "failed": 1,
+      "reason": "authored orphan fixture did not retain its descendant; added startup handshake and detached hidden child"
+    },
+    {
+      "record": "observed-regression-01",
+      "native_passed": 56,
+      "collector_status": "unavailable",
+      "reason": "four intentionally terminated auxiliary process contexts lacked JavaScript exit notifications"
+    }
+  ],
+  "earlier_passing_trials_preserved": [
+    "connection-run-02:25/25",
+    "connection-run-03:26/26",
+    "connection-run-04:27/27",
+    "regression-run-01:56/56",
+    "regression-run-02:56/56"
+  ],
+  "actual_model_calls": 0,
+  "actual_environment_or_transport_probes": 0,
+  "fixed_ten_run": false,
+  "full_suite_run": false,
+  "full_proof_issued": false,
+  "live_08_ready": false,
+  "R3_B": "undetermined",
+  "approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "user_final_semantic_review": "not_run"
+}

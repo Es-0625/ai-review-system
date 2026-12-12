@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 고정·전체 실행기 연결0.1
+
+[결과](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-collector-v01.md) · [구현](ai-review-implementations/2026-12-12-n05-collector-v01/implementation-collector-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-collector-v01/collector-evidence-summary-v01.json) · [재개](ai-review-implementations/2026-12-12-n05-collector-v01/START-HERE-collector-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-collector-v01/PUBLIC-SOURCE-NOTES-collector-v01.md). 새 연결29·기존 관찰 경로 회귀56 통과. Windows 소유 Job·파일별 사례·T01·Worker 대조 연결, 원본35,591개와 실패 보존. 고정10개/전체126파일과 실제 의미0.8 평가는 미실행입니다.
+
 ## T01 단계·준비·수용 조건 적용 — 2026-12-12
 
 [결과](ai-review-implementations/2026-12-12-n05-t01-v01/results-and-remaining-t01-v01.md) · [구현](ai-review-implementations/2026-12-12-n05-t01-v01/implementation-t01-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-t01-v01/t01-evidence-summary-v01.json) · [재개](ai-review-implementations/2026-12-12-n05-t01-v01/START-HERE-t01-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-t01-v01/PUBLIC-SOURCE-NOTES-t01-v01.md). 새 경계41·기존 회귀15 통과. 원본29,637개·최초 차단·중간 실패 보존. 전체 필수 목록125파일로 확장, 실제 고정/전체 검증과 의미0.8 평가는 미실행입니다.

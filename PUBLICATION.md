@@ -170,3 +170,10 @@
 [결과](ai-review-implementations/2026-12-12-n05-t01-v01/results-and-remaining-t01-v01.md), 시험 수정·검사 기반 코드와 선별 집계 신규22개를 공개했습니다. 최초 준비 차단·중간1실패·최종56개 로컬 통과를 구분했습니다. 고정10개/전체125파일 실행·의미 정확성·실제 모델 평가·M1 완료로 확대하지 않습니다.
 
 원시 로그·전체 개인 경로·중복 사본·비공개 기대표·준비 원시 자료는 로컬에 남깁니다. 공개본은 독립 재현 묶음이 아닙니다. [의존성과 한계](ai-review-implementations/2026-12-12-n05-t01-v01/PUBLIC-SOURCE-NOTES-t01-v01.md) · [공개 갱신 명세](reports/publication-update-2026-12-12-t01-v01.json)
+
+
+## 고정·전체 실행기 연결0.1 공개
+
+[결과](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-collector-v01.md), 코드·검사·선별 집계 신규26개를 공개했습니다. 최종85개 로컬 통과와 초기 실패·중간 수집unavailable·작성 입력을 구분합니다. 실제 고정10개/전체126파일·전체 증명·모델 평가·의미 승인·M1 완료로 확대하지 않습니다.
+
+원시 spec/TAP/JSONL·전체 개인 경로·비공개 기대표·준비 자료·중복 사본은 로컬에 보존합니다. 공개본은 독립 재현 묶음이 아닙니다. [의존성과 한계](ai-review-implementations/2026-12-12-n05-collector-v01/PUBLIC-SOURCE-NOTES-collector-v01.md) · [공개 갱신 명세](reports/publication-update-2026-12-12-collector-v01.json)

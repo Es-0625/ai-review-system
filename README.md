@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-12: M1 미완료, N05-P3. T01 단계 제어·추가 준비 자료·수용 검사를 별도 적용본에 구현해 로컬56/56을 통과했습니다. 최초 준비 차단·중간1실패와 원본29,637개를 보존했습니다. 고정10개/전체125파일 실행기 연결·전체 검증·실제 의미0.8 평가는 남으며 R3-B 미확정·제한 승인 유지, 실제 모델/프로브0회입니다.**
+**현재 상태 — 실행기 연결0.1: M1 미완료, N05-P3. 고정·전체 실행기에 원시 결과·파일별 사례·T01·Worker·소유 Job 종료 검사를 연결해 새 경로에서85/85를 통과했습니다. 원본35,591개와 실패를 보존했습니다. 고정10개/전체126파일 실행과 실제 의미0.8 평가는 남으며 R3-B 미확정·제한 승인 유지, 실제 모델/프로브0회입니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| 고정·전체 실행기와 소유 프로세스 관찰 | [결과](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-collector-v01.md) · [구현](ai-review-implementations/2026-12-12-n05-collector-v01/implementation-collector-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-collector-v01/START-HERE-collector-v01.md) |
 | T01 단계·준비·수용 조건 적용 | [결과](ai-review-implementations/2026-12-12-n05-t01-v01/results-and-remaining-t01-v01.md) · [구현 범위](ai-review-implementations/2026-12-12-n05-t01-v01/implementation-t01-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-t01-v01/START-HERE-t01-v01.md) |
 | T01 시간 기준·전체 검사 수용 계획 | [계획](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/t01-and-full-acceptance-plan-v01.md) · [실행·검사 계약](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/execution-and-local-checks-v01.md) · [재개 안내](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/START-HERE.md) |
 | 취소 시험 대기 순서·정리 보완 | [결과](ai-review-implementations/2026-12-12-n05-track-v01/results-and-remaining-track-v01.md) · [다음 조건](ai-review-implementations/2026-12-12-n05-track-v01/next-scope-track-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-track-v01/START-HERE-track-v01.md) |
@@ -80,8 +81,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-고정10개·전체125파일 실행기의 수집·결속·정리 관찰을 연결합니다. 현재 로컬56/56은 경계/회귀 검사이며 전체 통과 증명이 아닙니다. 특히 실제 사례별 파일 대응과 전체 소유 프로세스 트리 관찰이 필요합니다. [다음 순서·재개 조건](ai-review-implementations/2026-12-12-n05-t01-v01/START-HERE-t01-v01.md)
+새 실행 폴더에서 사전검사 후 고정10개를1회 실행하고, 모두 유효하고 정리가 확인되면 같은 후보로 전체126파일을1회 실행합니다. 현재 고정 계획v02는 재검사를 통과했으며 아직 사용하지 않았습니다. 실패·미확인·잔류는 차단하고 자동 재시도나 프로필 변경을 하지 않습니다. [재개 절차](ai-review-implementations/2026-12-12-n05-collector-v01/START-HERE-collector-v01.md)
 
-연결을 로컬 검증한 뒤 고정10개를 실행하고, 모두 유효하고 정리가 확인된 동일 후보에서 전체125파일을1회 실행하는 순서입니다. 실제 전체 사례 수는 실행에서 확정합니다. 실제 의미0.8의 환경/전송 재확인·18건, 비교72건/제어12개 영향 범위, 독립 자료·사용자 최종 의미 확인·M1 종합도 남습니다. [결과와 한계](ai-review-implementations/2026-12-12-n05-t01-v01/results-and-remaining-t01-v01.md)
+이번85개 로컬 통과는 전체 수용 증명이 아닙니다. 전체 사례 수·T01 실제 단계 시간·126파일 전체 수집 호환성은 실행에서 확인합니다. 이후 실제 의미0.8의 환경/전송·새18건, 비교72건/제어12개 영향 범위, 독립 자료·사용자 최종 의미 확인·M1 종합이 남습니다. [결과와 한계](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-collector-v01.md)
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.

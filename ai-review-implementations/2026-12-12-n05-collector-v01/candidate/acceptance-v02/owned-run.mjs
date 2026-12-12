@@ -1,0 +1,30 @@
+import fs from 'node:fs';import {join,resolve,relative,isAbsolute} from 'node:path';import {spawn} from 'node:child_process';import {createHash,randomUUID} from 'node:crypto';import {pathToFileURL} from 'node:url';
+export const hash=value=>createHash('sha256').update(value).digest('hex');
+export const put=(file,value)=>fs.writeFileSync(file,JSON.stringify(value,null,2)+'\n',{flag:'wx'});
+const ROOT=resolve(import.meta.dirname,'../..');
+export async function ownedRun({root=ROOT,directory,files,bindings,shardId=randomUUID(),concurrency=1,pattern=null,localContainmentMs=null,cleanupGraceMs=5000,exitGraceMs=10000,t01ContainmentMs=70000,argsOverride=null,controllerPid=process.pid,signal}){
+ const dir=resolve(directory),rel=relative(join(root,'records'),dir);if(!rel||rel.startsWith('..')||isAbsolute(rel))throw new Error('Owned run folder required');fs.mkdirSync(dir);fs.mkdirSync(join(dir,'stages'));
+ if(signal?.aborted){put(join(dir,'not-started.json'),{status:'not_run',reason:'cancel_before_spawn'});return {status:'not_run',tests_started:0};}
+ const base=import.meta.dirname,bindingsSha=hash(JSON.stringify(bindings));
+ if(controllerPid!==process.pid&&(!argsOverride||localContainmentMs===null))throw new Error('Controller substitution is only an authored local boundary fixture');
+ let delegation=null;
+ if(process.env.N05_COLLECT_DIR){
+  const outer=resolve(process.env.N05_COLLECT_DIR),r=relative(join(root,'records'),outer);if(!r||r.startsWith('..')||isAbsolute(r))throw new Error('Invalid enclosing observation scope');
+  delegation={outer,id:randomUUID()};put(join(outer,'delegation-'+delegation.id+'-intent.json'),{parent_run_id:process.env.N05_ACCEPTANCE_RUN_ID,parent_shard_id:process.env.N05_COLLECT_SHARD_ID,owner_pid:process.pid,directory:dir,run_id:bindings.run_id,shard_id:shardId,scope_kind:'owned_local_test_control'});
+ }
+ const args=argsOverride??['--test','--test-concurrency='+concurrency,...(pattern?['--test-name-pattern='+pattern]:[]),'--test-reporter=spec','--test-reporter-destination=stdout','--test-reporter=tap','--test-reporter-destination='+join(dir,'raw.tap'),'--test-reporter='+pathToFileURL(join(base,'reporter.mjs')).href,'--test-reporter-destination='+join(dir,'native-events.jsonl'),...files];
+ const cfg={directory:dir,cwd:root,executable:process.execPath,args,run_id:bindings.run_id,shard_id:shardId,controller_pid:controllerPid,local_containment_ms:localContainmentMs,cleanup_grace_ms:cleanupGraceMs,exit_grace_ms:exitGraceMs,t01_containment_ms:t01ContainmentMs,
+  env_remove:['NODE_TEST_CONTEXT',...Object.keys(process.env).filter(k=>k.startsWith('N05_PHASE_')||k.startsWith('N05_DETAIL_')||k.startsWith('N05_COLLECT_')||k.startsWith('N05_ACCEPTANCE_'))],
+  env_overrides:{NODE_OPTIONS:'--import='+pathToFileURL(join(base,'observe.mjs')).href,N05_COLLECT_ROOT:root,N05_COLLECT_DIR:dir,N05_COLLECT_SHARD_ID:shardId,N05_COLLECT_BINDINGS_SHA:bindingsSha,N05_ACCEPTANCE_RUN_ID:bindings.run_id,N05_ACCEPTANCE_BINDINGS:JSON.stringify(bindings),N05_ACCEPTANCE_RECORD_DIR:join(dir,'stages'),N05_COLLECT_T01_NAME:'latency real worker preserves periodic full false and fresh required full true'}};
+ put(join(dir,'job-config.json'),cfg);put(join(dir,'input.json'),{schema_version:'N05-OWNED-SHARD-0.1',root,files,bindings,bindings_sha256:bindingsSha,shard_id:shardId,concurrency,pattern,local_containment_ms:localContainmentMs,args_override:!!argsOverride,actual_model_calls:0});
+ const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.NODE_OPTIONS;
+ const child=spawn('python',[join(base,'job-guard.py'),join(dir,'job-config.json')],{cwd:root,env,windowsHide:true,stdio:['ignore','pipe','pipe']});
+ let out='',err='',spawnError=null;child.stdout.on('data',b=>out+=b);child.stderr.on('data',b=>err+=b);child.on('error',e=>spawnError=e.message);
+ const abort=()=>{try{fs.writeFileSync(join(dir,'cancel.request'),'user cancellation\n',{flag:'wx'});}catch(e){if(e.code!=='EEXIST')throw e;}};signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
+ const exit=await new Promise(r=>child.once('close',(code,signal)=>r({code,signal})));signal?.removeEventListener('abort',abort);
+ fs.writeFileSync(join(dir,'helper.stdout.txt'),out,{flag:'wx'});fs.writeFileSync(join(dir,'helper.stderr.txt'),err,{flag:'wx'});
+ put(join(dir,'helper-exit.json'),{pid:child.pid,parent_pid:process.pid,...exit,spawn_error:spawnError});
+ let job;try{job=JSON.parse(fs.readFileSync(join(dir,'job-summary.json'),'utf8'));}catch(e){return {status:'unavailable',tests_started:child.pid?1:0,reason:'missing job summary',helper_exit:exit};}
+ if(delegation)put(join(delegation.outer,'delegation-'+delegation.id+'-result.json'),{directory:dir,job_summary_sha256:hash(fs.readFileSync(join(dir,'job-summary.json'))),root_pid:job.root_pid,helper_pid:child.pid,helper_exit:exit,quiescent:job.quiescent,scope_kind:'owned_local_test_control'});
+ return {status:job.status,tests_started:1,job,directory:dir,helper_exit:exit};
+}
