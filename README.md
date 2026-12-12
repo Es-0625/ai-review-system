@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-12: M1 미완료, N05-P3. 고정10개를1회 계측해 통과3·시간 초과 취소7을 보존했습니다. 준비·반복 동기 근거 재검사 비용과 취소 후 Worker 생성1건을 관찰했습니다. 생성21개 종료는 모두 확인했지만 이전 전체 회귀 미통과와 중간 종료 원인 미확정은 남습니다. 실제 모델·환경/전송0회, 의미0.8·other0.5·R3-B 미확정·제한 승인 유지.**
+**현재 상태 — 2026-12-12: M1 미완료, N05-P3. 이미 취소된 호출의 Worker 생성 차단을 보완해 관련 로컬49/49를 통과했습니다. 별도 T02 내부 계측1회는 시간 초과 취소로 유지하며 반복 근거 재검사7회42.310초를 관찰했습니다. 전체 회귀·실제 의미0.8 연결은 남고 모델/프로브0회, R3-B 미확정·제한 승인 유지.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| 최신 취소 처리 보완·T02 내부 계측 | [결과](ai-review-implementations/2026-12-12-n05-cancel-v01/results-and-remaining-cancel-v01.md) · [다음 후보](ai-review-implementations/2026-12-12-n05-cancel-v01/next-scope-cancel-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-cancel-v01/START-HERE-cancel-v01.md) |
 | 최신 준비·검사·Worker 계측 | [결과](ai-review-implementations/2026-12-12-n05-phase-v01/results-and-remaining-phase-v01.md) · [다음 범위](ai-review-implementations/2026-12-12-n05-phase-v01/next-scope-and-resume-phase-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-phase-v01/START-HERE-phase-v01.md) |
 | 최신 동일성 경계 적용·검사 | [결과](ai-review-implementations/2026-12-12-n05-id-v01/results-and-remaining-identity-v08.md) · [과거 응답 대조](ai-review-implementations/2026-12-12-n05-id-v01/historical-compatibility-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-id-v01/START-HERE-identity-v08.md) |
 | 최신 동일성·행동 조건 경계 기획 | [보완안](ai-review-planning/2026-12-12-n05-identity-boundary-v01/identity-boundary-plan-v01.md) · [근거·대비 사례](ai-review-planning/2026-12-12-n05-identity-boundary-v01/boundary-evidence-and-cases.md) · [문서 점검](ai-review-planning/2026-12-12-n05-identity-boundary-v01/document-check.md) |
@@ -75,8 +76,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-이미 취소된 호출의 Worker 생성 차단을 별도 적용본에서 보완하고, 대표 T02 근거 재검사의 하위 비용을 확인합니다. T01은 준비·본 검사 기한 범위를 명세한 뒤 보완합니다. 관련 검사와 전체119파일 수용을 통과한 다음 의미0.8·other0.5의 실제 제어기·저장·완료 재검사 연결로 돌아갑니다. [다음 최소 범위·재개 조건](ai-review-implementations/2026-12-12-n05-phase-v01/next-scope-and-resume-phase-v01.md)
+한 번의 독립 근거 검사 안에서 검증된 불변 계획·기준 자료를 공유하는 내부 컨텍스트를 다음 변경 후보로 정했습니다. 자료 변경·삭제·바이트 불일치, 검사 간/도중 변화와 취소·실패 우선순위를 유지하는 경계를 먼저 고정합니다. 아직 최적화를 구현하거나 시간 초과를 해결하지 않았습니다. [다음 범위·수용 조건](ai-review-implementations/2026-12-12-n05-cancel-v01/next-scope-cancel-v01.md)
 
-이번 계측3통과·7취소는 제품 미통과입니다. 관찰 도구17/17, 문법17/17, 집계157/157은 의미 정확성·사용자 최종 승인·M1 완료를 뜻하지 않습니다. 직전 전체1790/1800·취소10과 실제0.7의15호출·14유효·1실패·3미실행,3회 비교 가능2/6을 보존합니다. 전체72건/제어12개 영향 범위, 독립 자료, F01부터의 전체 흐름·M1 종합과 외부 정답표12개 의존은 남습니다. [결과와 한계](ai-review-implementations/2026-12-12-n05-phase-v01/results-and-remaining-phase-v01.md)
+이번 제품49/49와 진단 T02 시간 초과는 서로 다른 코드 지문에 해당합니다. 전체119개 필수 검사와 새 추가 검사를 포함한 수용, T01 준비/본 검사 기한, 실제 의미0.8 연결·현재 환경/전송·새18건 평가가 남습니다. 원시 실패, 실제0.7의15호출·14유효·1실패·3미실행 및 반복 비교2/6을 보존합니다. 비교72건/제어12개 영향 범위, 독립 자료, 사용자 최종 의미 확인·M1 종합도 남습니다. [결과와 한계](ai-review-implementations/2026-12-12-n05-cancel-v01/results-and-remaining-cancel-v01.md)
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.

@@ -1,0 +1,295 @@
+{
+  "schema_version": "N05-CANCEL-DETAIL-EVIDENCE-0.1",
+  "date": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "M1_complete": false,
+  "stage": "N05-P3",
+  "semantic_policy": "0.8",
+  "other_policy": "0.5",
+  "product_change": "already_aborted_signal_blocks_worker_creation_in_preflight_and_monitor_entry",
+  "product_candidate_sha256": "7fa9935915bbc60852497ef2222b461bc77d4ea6258794619a1141845c91f1fe",
+  "diagnostic_candidate_sha256": "883a1f33879f3aed83da07892342bf61d68f2752db4376e95734355e5a4a97e2",
+  "product_local_checks": {
+    "focused": 47,
+    "storage": 2,
+    "total": 49,
+    "failed": 0,
+    "cancelled": 0,
+    "new_boundary_tests": 9,
+    "same_product_code_both_groups": true,
+    "full_suite": false
+  },
+  "diagnostic_observer_checks": {
+    "passed": 11,
+    "total": 11
+  },
+  "diagnostic_syntax_checks": {
+    "passed": 12,
+    "total": 12
+  },
+  "analysis_checks": {
+    "passed": 41,
+    "total": 41
+  },
+  "t02": {
+    "executions": 1,
+    "passed": 0,
+    "failed": 0,
+    "cancelled": 1,
+    "timeout_ms": 45000,
+    "root_reads": 7,
+    "root_seconds": 42.309572200000005,
+    "outer_phase_read_seconds": 42.312314699999995,
+    "stages": [
+      {
+        "stage": "artifact.path_check",
+        "calls": 53867,
+        "threw": 0,
+        "inclusive_ms": 17826.55179999888,
+        "exclusive_ms": 17826.55179999888,
+        "max_ms": 3.489799999995739
+      },
+      {
+        "stage": "json.strict_parse",
+        "calls": 28405,
+        "threw": 0,
+        "inclusive_ms": 12088.711199999754,
+        "exclusive_ms": 12088.711199999754,
+        "max_ms": 14.696499999998196
+      },
+      {
+        "stage": "artifact.read_bytes",
+        "calls": 53867,
+        "threw": 0,
+        "inclusive_ms": 8655.221099999966,
+        "exclusive_ms": 8655.221099999966,
+        "max_ms": 4.2255999999979394
+      },
+      {
+        "stage": "artifact.sha256",
+        "calls": 98750,
+        "threw": 0,
+        "inclusive_ms": 1559.9225000000442,
+        "exclusive_ms": 1559.9225000000442,
+        "max_ms": 2.1416000000026543
+      },
+      {
+        "stage": "assets.load",
+        "calls": 1296,
+        "threw": 0,
+        "inclusive_ms": 28885.585100000175,
+        "exclusive_ms": 628.7870000007788,
+        "max_ms": 64.61290000000008
+      },
+      {
+        "stage": "schema.shape",
+        "calls": 2574,
+        "threw": 0,
+        "inclusive_ms": 487.1127999999808,
+        "exclusive_ms": 487.1127999999808,
+        "max_ms": 2.2656999999962864
+      },
+      {
+        "stage": "artifact.read_path",
+        "calls": 53867,
+        "threw": 0,
+        "inclusive_ms": 27750.51370000026,
+        "exclusive_ms": 205.7088000013173,
+        "max_ms": 4.5371999999988475
+      },
+      {
+        "stage": "plan.controller_load",
+        "calls": 36,
+        "threw": 0,
+        "inclusive_ms": 23215.362500000032,
+        "exclusive_ms": 170.99010000003182,
+        "max_ms": 836.3670000000056
+      },
+      {
+        "stage": "assessment.relationships",
+        "calls": 72,
+        "threw": 0,
+        "inclusive_ms": 6019.707999999973,
+        "exclusive_ms": 169.08029999978316,
+        "max_ms": 104.96579999999813
+      },
+      {
+        "stage": "artifact.read",
+        "calls": 41751,
+        "threw": 0,
+        "inclusive_ms": 22006.270499999162,
+        "exclusive_ms": 146.01669999947626,
+        "max_ms": 4.555899999999383
+      },
+      {
+        "stage": "source.catalog",
+        "calls": 504,
+        "threw": 0,
+        "inclusive_ms": 14796.730000000072,
+        "exclusive_ms": 134.89020000014716,
+        "max_ms": 75.4797000000035
+      },
+      {
+        "stage": "source.request",
+        "calls": 36,
+        "threw": 0,
+        "inclusive_ms": 31231.374700000015,
+        "exclusive_ms": 86.64839999968535,
+        "max_ms": 1086.6435000000056
+      },
+      {
+        "stage": "policy.coverage",
+        "calls": 36,
+        "threw": 0,
+        "inclusive_ms": 6342.797400000014,
+        "exclusive_ms": 36.032200000077864,
+        "max_ms": 199.16700000000128
+      },
+      {
+        "stage": "batch.legacy",
+        "calls": 7,
+        "threw": 0,
+        "inclusive_ms": 42273.48750000001,
+        "exclusive_ms": 29.49930000002246,
+        "max_ms": 7215.137600000002
+      },
+      {
+        "stage": "subject.load",
+        "calls": 324,
+        "threw": 0,
+        "inclusive_ms": 8396.193600000053,
+        "exclusive_ms": 23.066700000079436,
+        "max_ms": 33.830000000001746
+      },
+      {
+        "stage": "finalization.inspect",
+        "calls": 5,
+        "threw": 5,
+        "inclusive_ms": 34.16099999999278,
+        "exclusive_ms": 20.30159999999887,
+        "max_ms": 7.691599999998289
+      },
+      {
+        "stage": "wire.validate",
+        "calls": 36,
+        "threw": 0,
+        "inclusive_ms": 275.11529999999766,
+        "exclusive_ms": 19.609699999928125,
+        "max_ms": 9.980300000002899
+      },
+      {
+        "stage": "assessment.evaluate",
+        "calls": 36,
+        "threw": 0,
+        "inclusive_ms": 10339.653900000005,
+        "exclusive_ms": 10.637400000043272,
+        "max_ms": 322.3643000000011
+      },
+      {
+        "stage": "slot.evidence",
+        "calls": 36,
+        "threw": 0,
+        "inclusive_ms": 41925.56190000001,
+        "exclusive_ms": 5.937599999942904,
+        "max_ms": 1367.5915000000023
+      },
+      {
+        "stage": "wire.accounting",
+        "calls": 36,
+        "threw": 0,
+        "inclusive_ms": 61.778200000011566,
+        "exclusive_ms": 2.9231000000618224,
+        "max_ms": 3.075799999998708
+      }
+    ],
+    "cancellation": {
+      "signal_after_enter_ms": 63005.113099999995,
+      "nominal_lag_ms": 18005.113099999995,
+      "abort_to_cleanup_end_ms": 22.598600000004808,
+      "workers_created": 2,
+      "worker_exits_observed": 2,
+      "workers_created_after_signal": 0,
+      "workers_without_internal_trace": 1
+    },
+    "automatic_retry": false,
+    "input_assertions_and_timeout_unchanged": true,
+    "legacy_path_version": "controller-v05/meaning0.5_shared_mechanics_not_live_meaning0.8"
+  },
+  "preservation": {
+    "status": "passed",
+    "scope": "selected_prior_source_and_failures_plus_phase_run_not_entire_workspace",
+    "selected_original_files": 11733,
+    "selected_original_bytes": 531945174,
+    "original_changes": [],
+    "copied_baseline_files": 5844,
+    "copy_changed_paths": [
+      "candidate/controller-latency-v01/conditions.mjs",
+      "candidate/controller-latency-v01/evidence.mjs",
+      "candidate/controller-latency-v01/finalization.mjs",
+      "candidate/controller-latency-v01/monitor.mjs",
+      "candidate/controller-v05/evidence.mjs",
+      "candidate/controller-v05/plan.mjs",
+      "candidate/controller-v06/evidence.mjs",
+      "candidate/src/artifacts.mjs",
+      "candidate/src/contracts.mjs",
+      "candidate/v05/catalog.mjs",
+      "candidate/v05/contracts.mjs",
+      "candidate/v05/coverage.mjs",
+      "candidate/v05/validator.mjs",
+      "records/copy-completion.json",
+      "records/preparation-dependencies.json"
+    ],
+    "product_changed_files": 2,
+    "diagnostic_changed_files": 11,
+    "location_metadata_changes": 2,
+    "unexpected_copy_changes": [],
+    "backup_mismatches": [],
+    "policy_v08_and_plan_files_unchanged": 50,
+    "whole_workspace_audit": false
+  },
+  "actual_model_calls": 0,
+  "actual_environment_or_transport_probes": 0,
+  "full_suite_rerun": false,
+  "new_full_proof": null,
+  "protection": {
+    "R3_B_future_proposal": "undetermined",
+    "R3_B_future_intent": "recognized",
+    "R3_B_transformation": "preparation_only",
+    "physical_identity": "open",
+    "blocks_current": false,
+    "scope": "no_merge_no_delete",
+    "approval_ids_only": [
+      "DEC01",
+      "DEC02",
+      "DEC03"
+    ],
+    "approval_expanded": false,
+    "user_final_semantic_review": "not_run"
+  },
+  "next_actual_evaluation_ready": false,
+  "prior_phase_result": {
+    "passed": 3,
+    "cancelled": 7,
+    "post_abort_worker_creation": 1,
+    "unchanged": true
+  },
+  "prior_full_suite": {
+    "files": 119,
+    "passed": 1790,
+    "failed": 0,
+    "cancelled": 10,
+    "status": "not_passed",
+    "unchanged": true
+  },
+  "next_change_candidate": "one_independent_read_scoped_verified_immutable_plan_context_no_cross_run_cache",
+  "next_change_implemented": false,
+  "limits": [
+    "Inclusive timings nest; exclusive removes observed synchronous child durations only, not all overhead.",
+    "These are elapsed wall times, not CPU or physical disk I/O time. Path checks include unseparated realpath/stat and runtime overhead.",
+    "Only completed synchronous readBatch calls are aggregated. Each retains fresh original checks; no cache or count reduction is implemented.",
+    "Only functions using shared artifacts helpers are counted as path/read/hash; direct filesystem use elsewhere remains in its parent.",
+    "One instrumented T02 run cannot estimate a performance improvement or recurrence rate.",
+    "Timer delivery can lag a nominal deadline while synchronous code runs; already-aborted admission differs from an overdue undelivered timer.",
+    "The selected legacy controller-v05/meaning0.5 path tests shared controller mechanics; it is not an actual meaning0.8 evaluation."
+  ]
+}

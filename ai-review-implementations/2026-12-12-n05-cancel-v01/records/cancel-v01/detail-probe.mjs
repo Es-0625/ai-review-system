@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {detailRoot,detailSync,detailState} from './detail-observer-source.mjs';
+const error=new Error('Synthetic sentinel');let calls=0;
+const value=detailRoot('unit.root',()=>detailSync('parent',()=>{detailSync('child',()=>{calls++;return 3;});return 7;}));
+assert.equal(value,7);assert.equal(calls,1);
+assert.throws(()=>detailRoot('unit.error',()=>detailSync('thrower',()=>{throw error;})),e=>e===error);
+assert.equal(detailState().active,false);
+assert.equal(detailRoot('unit.after',()=>detailSync('child',()=>19)),19);
+assert.equal(detailRoot('unit.nested',()=>detailRoot('unit.inner',()=>detailSync('child',()=>23))),23);
+console.log(JSON.stringify({status:'passed_probe_values_and_exception_identity',calls,state:detailState()}));

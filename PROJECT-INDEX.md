@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 취소 전 생성 차단·T02 내부 계측 — 2026-12-12
+
+[결과](ai-review-implementations/2026-12-12-n05-cancel-v01/results-and-remaining-cancel-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-cancel-v01/cancel-evidence-summary-v01.json) · [다음 후보](ai-review-implementations/2026-12-12-n05-cancel-v01/next-scope-cancel-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-cancel-v01/START-HERE-cancel-v01.md) · [공개 소스 범위](ai-review-implementations/2026-12-12-n05-cancel-v01/PUBLIC-SOURCE-NOTES-cancel-v01.md). 제품 관련49/49 통과, 별도 T02 원검사1회 시간 초과. 근거 읽기7회42.310초, 제품/진단 지문 구분. 원본11733개·실패·R3-B 미확정·제한 승인 보존, 실제 모델/프로브0회.
+
 ## 준비·검사·Worker 계측 — 2026-12-12
 
 [결과](ai-review-implementations/2026-12-12-n05-phase-v01/results-and-remaining-phase-v01.md) · [단계 대조](ai-review-implementations/2026-12-12-n05-phase-v01/records/phase-v01/phase-comparison.md) · [다음 범위](ai-review-implementations/2026-12-12-n05-phase-v01/next-scope-and-resume-phase-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-phase-v01/START-HERE-phase-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-phase-v01/PUBLIC-SOURCE-NOTES-phase-v01.md). 고정10개1회·통과3·취소7, Worker21개 종료 관찰, 취소 후 생성1개. 관찰17/17·집계157/157은 제품 통과와 구분. 선택 원본5844개·기존 실패·R3-B 미확정·제한 승인 보존, 실제 모델/프로브0회.
