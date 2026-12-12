@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-12: M1 미완료, N05-P3. 시험용 응답 보류 순서와 시간 초과 자원 정리를 보완해 관련 로컬77/77을 통과했습니다. 제품 코드는 유지했습니다. 전체123파일·실제 의미0.8 평가는 남으며, 원본·실패·R3-B 미확정·제한 승인 유지, 실제 모델/프로브0회입니다.**
+**현재 상태 — 2026-12-12: M1 미완료, N05-P3. T01 준비·검증·정리 시간 기준과 고정10개·전체123파일의 수용 명세를 작성했습니다. 문서 점검24/24이며 구현·검사 재실행은 아직 하지 않았습니다. 직전 관련77/77 통과·실패 기록·R3-B 미확정·제한 승인 유지, 실제 모델/프로브0회입니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| T01 시간 기준·전체 검사 수용 계획 | [계획](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/t01-and-full-acceptance-plan-v01.md) · [실행·검사 계약](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/execution-and-local-checks-v01.md) · [재개 안내](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/START-HERE.md) |
 | 취소 시험 대기 순서·정리 보완 | [결과](ai-review-implementations/2026-12-12-n05-track-v01/results-and-remaining-track-v01.md) · [다음 조건](ai-review-implementations/2026-12-12-n05-track-v01/next-scope-track-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-track-v01/START-HERE-track-v01.md) |
 | 독립 검사 내 자료 공유·T02 결과·취소 실패 | [결과](ai-review-implementations/2026-12-12-n05-scope-v01/results-and-remaining-scope-v01.md) · [다음 작업](ai-review-implementations/2026-12-12-n05-scope-v01/next-scope-scope-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-scope-v01/START-HERE-scope-v01.md) |
 | 최신 취소 처리 보완·T02 내부 계측 | [결과](ai-review-implementations/2026-12-12-n05-cancel-v01/results-and-remaining-cancel-v01.md) · [다음 후보](ai-review-implementations/2026-12-12-n05-cancel-v01/next-scope-cancel-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-cancel-v01/START-HERE-cancel-v01.md) |
@@ -78,8 +79,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-T01의 준비·본문·정리 구간과 기한 적용 범위를 명세하고 고정10개 및 현재 필수123파일의 전체 수용 조건을 확정합니다. 준비 실패와 누락 자료는 차단으로 남기고 제한 시간만 늘려 통과시키지 않습니다. [다음 권고·재개 조건](ai-review-implementations/2026-12-12-n05-track-v01/next-scope-track-v01.md)
+별도 적용본에서 T01 단계 경계, 추가 자료 준비 검사, 결과 집계·정리 감시를 구현하고 로컬 경계 검사를 진행합니다. 준비30초·검증20초·정리5초와 전체60초·외부70초는 최초 시험값이며 아직 실행 검증하지 않았습니다. 제품 사용량·비용 제한은 아닙니다. [계획](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/t01-and-full-acceptance-plan-v01.md) · [검사 설계](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/execution-and-local-checks-v01.md)
 
-이번77개 관련 검사는 통과했지만 전체 검사는 미실행입니다. 전체 수용 뒤 실제 의미0.8 연결·환경/전송·새18건 평가로 돌아갑니다. 비교72건/제어12개 영향 범위, 독립 자료·사용자 최종 의미 확인·M1 종합도 남습니다. 과거 실제0.7의15호출·14유효·1실패·3미실행·반복 비교2/6과 기존 실패를 보존합니다. [결과와 한계](ai-review-implementations/2026-12-12-n05-track-v01/results-and-remaining-track-v01.md)
+적용본의 로컬 검사를 통과한 뒤 최종 코드·자료·목록을 다시 고정하고 고정10개(파일 동시1), 전체 필수 목록(현재123파일, 동시4)을 순서대로 실행합니다. 원래119개·이전122개를 포함하며 추가 파일은 실행 전에 선언합니다. 전체 수용 이후 실제 의미0.8 연결·환경/전송·새18건, 비교72건/제어12개 영향 범위, 독립 자료·사용자 최종 의미 확인·M1 종합이 남습니다.
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.

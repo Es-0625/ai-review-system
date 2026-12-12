@@ -1,5 +1,9 @@
 # 문서 색인
 
+## T01 시간 기준·전체 수용 명세 — 2026-12-12
+
+[주 계획](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/t01-and-full-acceptance-plan-v01.md) · [실행·검사 계약](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/execution-and-local-checks-v01.md) · [고정10개](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/fixed-ten-selection-v01.json) · [현재123파일](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/required-test-files-v01.json) · [문서 점검](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/document-check-v01.md). 문서24/24·선택 원본5363개 변경0. 적용·제품 검사·실제 평가 전이며 직전77/77과 실패/미확정을 그대로 보존합니다.
+
 ## 취소 시험 대기 순서·시간 초과 정리 — 2026-12-12
 
 [결과](ai-review-implementations/2026-12-12-n05-track-v01/results-and-remaining-track-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-track-v01/track-evidence-summary-v01.json) · [다음 조건](ai-review-implementations/2026-12-12-n05-track-v01/next-scope-track-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-track-v01/START-HERE-track-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-track-v01/PUBLIC-SOURCE-NOTES-track-v01.md). 두 버전의 제어 순서 진단과 시험 도구 보완 뒤 관련77/77 통과. 제품275파일 유지, 최초 준비 실패·과거 실패·원본23593개 보존. 전체123파일·의미0.8 평가는 미실행입니다.

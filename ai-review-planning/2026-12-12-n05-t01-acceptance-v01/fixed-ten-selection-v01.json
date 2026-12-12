@@ -1,0 +1,164 @@
+{
+  "schema_version": "N05-T01-ACCEPTANCE-SELECTION-0.1",
+  "status": "planned_not_executed",
+  "baseline_candidate_sha256": "ce23e632c66923e96b932f7dcb30530d85ee3c640ab4e6a65ba8b5ec25b7508c",
+  "future_candidate_sha256": null,
+  "cases": [
+    {
+      "case_id": "T01",
+      "name": "latency real worker preserves periodic full false and fresh required full true",
+      "file": "candidate/test/m07-latency-check-kinds.test.mjs",
+      "historical_original_source_sha256": "6557c6494fbf3c59e09037fcb32229587ee6749f7bcab83d08e8a4a2da72b845",
+      "baseline_file_sha256": "0a5b7d3a06b7bc1118e91a026745d703d834dd0312f6698fd181c7afc6e8d7e4",
+      "planned_native_timeout_ms": 60000,
+      "planned_stage_limits_ms": {
+        "preparation": 30000,
+        "verification": 20000,
+        "cleanup": 5000
+      },
+      "historical_timeout_ms": 20000,
+      "historical_outcomes": {
+        "full": "cancelled_timeout",
+        "serial": "cancelled_timeout"
+      }
+    },
+    {
+      "case_id": "T02",
+      "name": "latency SPEC02 syntactically valid receipt byte mismatch cannot authorize a later independent read",
+      "file": "candidate/test/m07-latency-failure-priority.test.mjs",
+      "historical_original_source_sha256": "62af545ec99dec543d9d8490eb6e30fcaead0af108698b1f419639f6eb26c21b",
+      "baseline_file_sha256": "62af545ec99dec543d9d8490eb6e30fcaead0af108698b1f419639f6eb26c21b",
+      "planned_native_timeout_ms": 45000,
+      "planned_stage_limits_ms": null,
+      "historical_timeout_ms": 45000,
+      "historical_outcomes": {
+        "full": "cancelled_timeout",
+        "serial": "cancelled_timeout"
+      }
+    },
+    {
+      "case_id": "T03",
+      "name": "latency SPEC02 exact receipt after EIO confirms once with diagnostic storage available",
+      "file": "candidate/test/m07-latency-finalization-write.test.mjs",
+      "historical_original_source_sha256": "9f84342868c9f68fcde75c0c01a01cade2ca6da1f996513be7819b2e2f9cc7e5",
+      "baseline_file_sha256": "9f84342868c9f68fcde75c0c01a01cade2ca6da1f996513be7819b2e2f9cc7e5",
+      "planned_native_timeout_ms": 60000,
+      "planned_stage_limits_ms": null,
+      "historical_timeout_ms": 60000,
+      "historical_outcomes": {
+        "full": "cancelled_timeout",
+        "serial": "cancelled_timeout"
+      }
+    },
+    {
+      "case_id": "T04",
+      "name": "latency SPEC02 exact receipt after EIO confirms once with diagnostic storage unavailable",
+      "file": "candidate/test/m07-latency-finalization-write.test.mjs",
+      "historical_original_source_sha256": "9f84342868c9f68fcde75c0c01a01cade2ca6da1f996513be7819b2e2f9cc7e5",
+      "baseline_file_sha256": "9f84342868c9f68fcde75c0c01a01cade2ca6da1f996513be7819b2e2f9cc7e5",
+      "planned_native_timeout_ms": 60000,
+      "planned_stage_limits_ms": null,
+      "historical_timeout_ms": 60000,
+      "historical_outcomes": {
+        "full": "cancelled_timeout",
+        "serial": "cancelled_timeout"
+      }
+    },
+    {
+      "case_id": "T05",
+      "name": "latency SPEC03 known receipt failure stays failed for cached and predecessor gates even with storage errors",
+      "file": "candidate/test/m07-latency-finalization-write.test.mjs",
+      "historical_original_source_sha256": "9f84342868c9f68fcde75c0c01a01cade2ca6da1f996513be7819b2e2f9cc7e5",
+      "baseline_file_sha256": "9f84342868c9f68fcde75c0c01a01cade2ca6da1f996513be7819b2e2f9cc7e5",
+      "planned_native_timeout_ms": 45000,
+      "planned_stage_limits_ms": null,
+      "historical_timeout_ms": 45000,
+      "historical_outcomes": {
+        "full": "cancelled_timeout",
+        "serial": "cancelled_timeout"
+      }
+    },
+    {
+      "case_id": "T06",
+      "name": "latency SPEC01 final receipt failure cannot adopt earlier completion or report",
+      "file": "candidate/test/m07-latency-finalization.test.mjs",
+      "historical_original_source_sha256": "9f8fe363f2dabb352227fc6893202677325bb690e3e38a8b2f3bb903810bc993",
+      "baseline_file_sha256": "9f8fe363f2dabb352227fc6893202677325bb690e3e38a8b2f3bb903810bc993",
+      "planned_native_timeout_ms": 45000,
+      "planned_stage_limits_ms": null,
+      "historical_timeout_ms": 45000,
+      "historical_outcomes": {
+        "full": "cancelled_timeout",
+        "serial": "passed"
+      }
+    },
+    {
+      "case_id": "T07",
+      "name": "latency SPEC01 older successful receipt cannot cover failed cached finalization",
+      "file": "candidate/test/m07-latency-finalization.test.mjs",
+      "historical_original_source_sha256": "9f8fe363f2dabb352227fc6893202677325bb690e3e38a8b2f3bb903810bc993",
+      "baseline_file_sha256": "9f8fe363f2dabb352227fc6893202677325bb690e3e38a8b2f3bb903810bc993",
+      "planned_native_timeout_ms": 45000,
+      "planned_stage_limits_ms": null,
+      "historical_timeout_ms": 45000,
+      "historical_outcomes": {
+        "full": "cancelled_timeout",
+        "serial": "cancelled_timeout"
+      }
+    },
+    {
+      "case_id": "T08",
+      "name": "latency SPEC01 unlock before receipt is incomplete and exact finalized receipts allow normal recheck",
+      "file": "candidate/test/m07-latency-finalization.test.mjs",
+      "historical_original_source_sha256": "9f8fe363f2dabb352227fc6893202677325bb690e3e38a8b2f3bb903810bc993",
+      "baseline_file_sha256": "9f8fe363f2dabb352227fc6893202677325bb690e3e38a8b2f3bb903810bc993",
+      "planned_native_timeout_ms": 45000,
+      "planned_stage_limits_ms": null,
+      "historical_timeout_ms": 45000,
+      "historical_outcomes": {
+        "full": "cancelled_timeout",
+        "serial": "cancelled_timeout"
+      }
+    },
+    {
+      "case_id": "T09",
+      "name": "latency QUALITY01 real provider and N05 retain raw usage and accounting for known_zero_then_cancel",
+      "file": "candidate/test/m07-latency-track.test.mjs",
+      "historical_original_source_sha256": "8058a984fe250181fa49340db9ad5e8e050fe458f9f920aece02702bc26b3f7c",
+      "baseline_file_sha256": "817db68f501d06751211ffb2a0a8cd5905e1ba6f3d4ba3f186e4b8e7c17b8dae",
+      "planned_native_timeout_ms": 20000,
+      "planned_stage_limits_ms": null,
+      "historical_timeout_ms": 20000,
+      "historical_outcomes": {
+        "full": "cancelled_timeout",
+        "serial": "passed"
+      }
+    },
+    {
+      "case_id": "T10",
+      "name": "latency QUALITY01 real provider and N05 retain raw usage and accounting for unknown_count_then_cancel",
+      "file": "candidate/test/m07-latency-track.test.mjs",
+      "historical_original_source_sha256": "8058a984fe250181fa49340db9ad5e8e050fe458f9f920aece02702bc26b3f7c",
+      "baseline_file_sha256": "817db68f501d06751211ffb2a0a8cd5905e1ba6f3d4ba3f186e4b8e7c17b8dae",
+      "planned_native_timeout_ms": 20000,
+      "planned_stage_limits_ms": null,
+      "historical_timeout_ms": 20000,
+      "historical_outcomes": {
+        "full": "cancelled_timeout",
+        "serial": "passed"
+      }
+    }
+  ],
+  "files": [
+    "candidate/test/m07-latency-check-kinds.test.mjs",
+    "candidate/test/m07-latency-failure-priority.test.mjs",
+    "candidate/test/m07-latency-finalization-write.test.mjs",
+    "candidate/test/m07-latency-finalization.test.mjs",
+    "candidate/test/m07-latency-track.test.mjs"
+  ],
+  "file_concurrency": 1,
+  "expected_case_count": 10,
+  "automatic_retry": false,
+  "full_suite": false,
+  "actual_model_calls": 0
+}
