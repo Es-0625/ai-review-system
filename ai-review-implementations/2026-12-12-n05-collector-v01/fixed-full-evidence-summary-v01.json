@@ -1,0 +1,388 @@
+{
+  "schema_version": "N05-FIXED-FULL-RESULT-0.1",
+  "M1_complete": false,
+  "stage": "N05-P3",
+  "status": "failed",
+  "candidate_sha256": "32fb8ad67b7e4baf74678d03d8c14117e27e484248969c4a33c1a99e4db21219",
+  "run_id": "a6e9ce8f-ddb6-4d5f-9b36-0fd5b9055f64",
+  "fixed_invocations": 1,
+  "fixed_native_counts": {
+    "test_count": 10,
+    "passed": 8,
+    "failed": 0,
+    "cancelled": 2,
+    "skipped": 0,
+    "todo": 0
+  },
+  "fixed_acceptance_passed": 8,
+  "fixed_acceptance_failed": 2,
+  "fixed_unavailable": 0,
+  "fixed_not_run": 0,
+  "cases": [
+    {
+      "id": "T01",
+      "name": "latency real worker preserves periodic full false and fresh required full true",
+      "source_file": "candidate/test/m07-latency-check-kinds.test.mjs",
+      "acceptance_status": "passed",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 19719.1092,
+      "error": null,
+      "quiescent": true,
+      "job_process_observations": 3,
+      "worker_create_exit_pairs": 1,
+      "native_timeout_ms": 60000,
+      "collector_error_codes": [],
+      "collected_sha256": "d6dac81946d1fcb79b7293ee6a23681525e31b0c624bdcc6808730955ef5d2ce"
+    },
+    {
+      "id": "T02",
+      "name": "latency SPEC02 syntactically valid receipt byte mismatch cannot authorize a later independent read",
+      "source_file": "candidate/test/m07-latency-failure-priority.test.mjs",
+      "acceptance_status": "passed",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 37753.0492,
+      "error": null,
+      "quiescent": true,
+      "job_process_observations": 3,
+      "worker_create_exit_pairs": 2,
+      "native_timeout_ms": 45000,
+      "collector_error_codes": [],
+      "collected_sha256": "f11592156024acc5c086d18e1370a2d985ddb232f103fb1bde6f73266a0b48d3"
+    },
+    {
+      "id": "T03",
+      "name": "latency SPEC02 exact receipt after EIO confirms once with diagnostic storage available",
+      "source_file": "candidate/test/m07-latency-finalization-write.test.mjs",
+      "acceptance_status": "failed",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 0,
+        "failed": 0,
+        "cancelled": 1,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 62006.4312,
+      "error": {
+        "name": "Error",
+        "message": "test timed out after 60000ms",
+        "code": "ERR_TEST_FAILURE",
+        "failureType": "testTimeoutFailure",
+        "cause": "test timed out after 60000ms"
+      },
+      "quiescent": true,
+      "job_process_observations": 3,
+      "worker_create_exit_pairs": 3,
+      "native_timeout_ms": 60000,
+      "collector_error_codes": [
+        "PROCESS_FAILURE",
+        "KNOWN_NATIVE_FAILURE",
+        "NATIVE_TOTALS",
+        "CASE_FILE_FAILURE"
+      ],
+      "collected_sha256": "5d7d5ddde2870d1bd5d0a6dbf8b3b023280a88cd661bbd18918f414ca9348415"
+    },
+    {
+      "id": "T04",
+      "name": "latency SPEC02 exact receipt after EIO confirms once with diagnostic storage unavailable",
+      "source_file": "candidate/test/m07-latency-finalization-write.test.mjs",
+      "acceptance_status": "failed",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 0,
+        "failed": 0,
+        "cancelled": 1,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 60208.6947,
+      "error": {
+        "name": "Error",
+        "message": "test timed out after 60000ms",
+        "code": "ERR_TEST_FAILURE",
+        "failureType": "testTimeoutFailure",
+        "cause": "test timed out after 60000ms"
+      },
+      "quiescent": true,
+      "job_process_observations": 3,
+      "worker_create_exit_pairs": 3,
+      "native_timeout_ms": 60000,
+      "collector_error_codes": [
+        "PROCESS_FAILURE",
+        "KNOWN_NATIVE_FAILURE",
+        "NATIVE_TOTALS",
+        "CASE_FILE_FAILURE"
+      ],
+      "collected_sha256": "d3fee92ce20c33e8df8eeb5f8fc9ebdbbd6ca4a794a6b396e6fb44b3c3538eb2"
+    },
+    {
+      "id": "T05",
+      "name": "latency SPEC03 known receipt failure stays failed for cached and predecessor gates even with storage errors",
+      "source_file": "candidate/test/m07-latency-finalization-write.test.mjs",
+      "acceptance_status": "passed",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 28788.9372,
+      "error": null,
+      "quiescent": true,
+      "job_process_observations": 3,
+      "worker_create_exit_pairs": 3,
+      "native_timeout_ms": 45000,
+      "collector_error_codes": [],
+      "collected_sha256": "934099e916250c44bf85a3c8d4e333bb739a5d7868a523b4bfc0a028416af176"
+    },
+    {
+      "id": "T06",
+      "name": "latency SPEC01 final receipt failure cannot adopt earlier completion or report",
+      "source_file": "candidate/test/m07-latency-finalization.test.mjs",
+      "acceptance_status": "passed",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 23292.9529,
+      "error": null,
+      "quiescent": true,
+      "job_process_observations": 3,
+      "worker_create_exit_pairs": 2,
+      "native_timeout_ms": 45000,
+      "collector_error_codes": [],
+      "collected_sha256": "e0b3b2335ac0bd428c2ed803671147b05836a0a8bb7fff32a6f7241796af1455"
+    },
+    {
+      "id": "T07",
+      "name": "latency SPEC01 older successful receipt cannot cover failed cached finalization",
+      "source_file": "candidate/test/m07-latency-finalization.test.mjs",
+      "acceptance_status": "passed",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 25864.9028,
+      "error": null,
+      "quiescent": true,
+      "job_process_observations": 3,
+      "worker_create_exit_pairs": 3,
+      "native_timeout_ms": 45000,
+      "collector_error_codes": [],
+      "collected_sha256": "b7d55fc0c3859ac30c6df6fe2e2ade967cb25d2114d29939435118b63db1a7b8"
+    },
+    {
+      "id": "T08",
+      "name": "latency SPEC01 unlock before receipt is incomplete and exact finalized receipts allow normal recheck",
+      "source_file": "candidate/test/m07-latency-finalization.test.mjs",
+      "acceptance_status": "passed",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 29920.1161,
+      "error": null,
+      "quiescent": true,
+      "job_process_observations": 3,
+      "worker_create_exit_pairs": 2,
+      "native_timeout_ms": 45000,
+      "collector_error_codes": [],
+      "collected_sha256": "d4a274d058359dd5953685a046bdb216e9acf6ee986141d50d5b7a1a3c8a49f9"
+    },
+    {
+      "id": "T09",
+      "name": "latency QUALITY01 real provider and N05 retain raw usage and accounting for known_zero_then_cancel",
+      "source_file": "candidate/test/m07-latency-track.test.mjs",
+      "acceptance_status": "passed",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 1464.5817,
+      "error": null,
+      "quiescent": true,
+      "job_process_observations": 3,
+      "worker_create_exit_pairs": 1,
+      "native_timeout_ms": 20000,
+      "collector_error_codes": [],
+      "collected_sha256": "c1ba832752d926bd394c7703e43211bd8d25653a84661a4cad881fac684f49c3"
+    },
+    {
+      "id": "T10",
+      "name": "latency QUALITY01 real provider and N05 retain raw usage and accounting for unknown_count_then_cancel",
+      "source_file": "candidate/test/m07-latency-track.test.mjs",
+      "acceptance_status": "passed",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 1514.2469,
+      "error": null,
+      "quiescent": true,
+      "job_process_observations": 3,
+      "worker_create_exit_pairs": 1,
+      "native_timeout_ms": 20000,
+      "collector_error_codes": [],
+      "collected_sha256": "db63887a6236b1fb6df2baacd24f60526adcbb3e37de1e4f237011ae915169a9"
+    }
+  ],
+  "job_process_observations": 30,
+  "worker_create_exit_pairs": 21,
+  "all_owned_resources_quiescent": true,
+  "external_job_interventions": 0,
+  "T01": {
+    "phases": {
+      "preparation": {
+        "status": "passed",
+        "start_ms": 63.4337,
+        "end_ms": 15634.9578,
+        "elapsed_ms": 15571.5241,
+        "limit_ms": 30000,
+        "failure_detected_ms": null,
+        "cancellation_sent_ms": null,
+        "errors": []
+      },
+      "verification": {
+        "status": "passed",
+        "start_ms": 15635.9994,
+        "end_ms": 19766.0911,
+        "elapsed_ms": 4130.091700000001,
+        "limit_ms": 20000,
+        "failure_detected_ms": null,
+        "cancellation_sent_ms": null,
+        "errors": []
+      },
+      "cleanup": {
+        "status": "passed",
+        "start_ms": 19768.3457,
+        "end_ms": 19774.8329,
+        "elapsed_ms": 6.487199999999575,
+        "limit_ms": 5000,
+        "failure_detected_ms": null,
+        "cancellation_sent_ms": null,
+        "errors": []
+      }
+    },
+    "verification_observed": {
+      "worker_jobs": 4,
+      "behavior_assertions": 6
+    }
+  },
+  "required_full_files": 126,
+  "full_starts": 0,
+  "full_status": "not_run_blocked_by_fixed",
+  "full_proof_issued": false,
+  "preflight_status": "passed",
+  "post_fixed_binding_status": "passed",
+  "candidate_or_test_limits_changed": false,
+  "automatic_retry": false,
+  "automatic_profile_change": false,
+  "original_preservation": {
+    "before": {
+      "status": "passed",
+      "method": "Windows extended paths; before combines unchanged ordinary-path matches with all 68 extended-path matches; after reads every listed file with extended paths",
+      "scope": "Existing selected originals and sealed collector records only; additions allowed; not a whole-workspace audit",
+      "groups": [
+        {
+          "name": "prior_selected_originals",
+          "files": 35591,
+          "bytes": 1625677269,
+          "changes": [],
+          "manifest_sha256": "57366816f44d66b8b8c3bb6aaf553d43d953cdc771ca6dcf76be164ab132ebf1"
+        },
+        {
+          "name": "prior_collector_records",
+          "files": 1968,
+          "bytes": 36756934,
+          "changes": [],
+          "manifest_sha256": "4f69fe17d767a6a942a30938307dd99dd4c7500444499d04ff1e2ebd244d36e8"
+        }
+      ],
+      "source_sha256": {
+        "preservation-before.json": "6ac5752286d329d66fe4a7a80403914be14870097f0e41b7a47a1b06f3c5987f",
+        "extended-path-diagnostic.json": "08a71858dcf323accd1d1fbdae0b3e02c73c873a4af92915640341196b0b3b87"
+      },
+      "initial_ordinary_path_failure_preserved": true,
+      "actual_model_calls": 0,
+      "approval_expanded": false,
+      "R3_B": "undetermined"
+    },
+    "after": {
+      "status": "passed",
+      "method": "Windows extended paths; before combines unchanged ordinary-path matches with all 68 extended-path matches; after reads every listed file with extended paths",
+      "scope": "Existing selected originals and sealed collector records only; additions allowed; not a whole-workspace audit",
+      "groups": [
+        {
+          "name": "prior_selected_originals",
+          "files": 35591,
+          "bytes": 1625677269,
+          "changes": [],
+          "manifest_sha256": "57366816f44d66b8b8c3bb6aaf553d43d953cdc771ca6dcf76be164ab132ebf1"
+        },
+        {
+          "name": "prior_collector_records",
+          "files": 1968,
+          "bytes": 36756934,
+          "changes": [],
+          "manifest_sha256": "4f69fe17d767a6a942a30938307dd99dd4c7500444499d04ff1e2ebd244d36e8"
+        }
+      ],
+      "source_sha256": {},
+      "initial_ordinary_path_failure_preserved": true,
+      "actual_model_calls": 0,
+      "approval_expanded": false,
+      "R3_B": "undetermined"
+    }
+  },
+  "actual_model_calls": 0,
+  "actual_environment_or_transport_probes": 0,
+  "live_08_ready": false,
+  "R3_B": "undetermined",
+  "approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "user_final_semantic_review": "not_run",
+  "semantic_accuracy_newly_evaluated": false,
+  "repeat_consistency_newly_evaluated": false,
+  "initial_preservation_checker_failure_preserved": true,
+  "meaning_of_local_result": "Local acceptance and teardown observations only; not model semantic accuracy or repeated-run consistency"
+}

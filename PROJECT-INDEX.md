@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 고정10개 실제 로컬 실행0.1
+
+[결과](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-fixed-full-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-collector-v01/fixed-full-evidence-summary-v01.json) · [재개](ai-review-implementations/2026-12-12-n05-collector-v01/START-HERE-fixed-full-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-collector-v01/PUBLIC-SOURCE-NOTES-fixed-full-v01.md). 고정10개 각1회에서8통과·T03/T04 시간 초과2건, 모든 자원 종료 확인, 전체126파일 차단. 원본·실패·R3-B 미확정·제한 승인 유지. 실제 모델 평가0회입니다.
+
 ## 고정·전체 실행기 연결0.1
 
 [결과](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-collector-v01.md) · [구현](ai-review-implementations/2026-12-12-n05-collector-v01/implementation-collector-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-collector-v01/collector-evidence-summary-v01.json) · [재개](ai-review-implementations/2026-12-12-n05-collector-v01/START-HERE-collector-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-collector-v01/PUBLIC-SOURCE-NOTES-collector-v01.md). 새 연결29·기존 관찰 경로 회귀56 통과. Windows 소유 Job·파일별 사례·T01·Worker 대조 연결, 원본35,591개와 실패 보존. 고정10개/전체126파일과 실제 의미0.8 평가는 미실행입니다.

@@ -177,3 +177,10 @@
 [결과](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-collector-v01.md), 코드·검사·선별 집계 신규26개를 공개했습니다. 최종85개 로컬 통과와 초기 실패·중간 수집unavailable·작성 입력을 구분합니다. 실제 고정10개/전체126파일·전체 증명·모델 평가·의미 승인·M1 완료로 확대하지 않습니다.
 
 원시 spec/TAP/JSONL·전체 개인 경로·비공개 기대표·준비 자료·중복 사본은 로컬에 보존합니다. 공개본은 독립 재현 묶음이 아닙니다. [의존성과 한계](ai-review-implementations/2026-12-12-n05-collector-v01/PUBLIC-SOURCE-NOTES-collector-v01.md) · [공개 갱신 명세](reports/publication-update-2026-12-12-collector-v01.json)
+
+
+## 고정10개 실행0.1 공개
+
+[결과](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-fixed-full-v01.md)·[집계](ai-review-implementations/2026-12-12-n05-collector-v01/fixed-full-evidence-summary-v01.json)·[재개 안내](ai-review-implementations/2026-12-12-n05-collector-v01/START-HERE-fixed-full-v01.md)와 선별 검사 결과 등 신규5개 파일을 공개했습니다. 기존 코드와 이전 결과는 변경하지 않았습니다. 고정8통과/2시간 초과, 전체 시작0, 보존 검사와 기록 대조 결과를 구분합니다.
+
+원시 출력·전체 개인 경로·비공개 기대표·중복 사본은 로컬에 보존합니다. 공개본은 독립 재현 묶음이 아니며 실제 모델 정확성·반복 일관성·사용자 의미 승인·M1 완료를 뜻하지 않습니다. [공개 범위](ai-review-implementations/2026-12-12-n05-collector-v01/PUBLIC-SOURCE-NOTES-fixed-full-v01.md) · [갱신 명세](reports/publication-update-2026-12-12-fixed-full-v01.json)
