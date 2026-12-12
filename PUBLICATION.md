@@ -142,3 +142,10 @@
 [취소 보완 결과](ai-review-implementations/2026-12-12-n05-cancel-v01/results-and-remaining-cancel-v01.md), 작성 검사, 관찰 코드·분석기·설계·선별 집계 신규37개 파일을 추가했습니다. 제품 검사49/49와 추가 계측 뒤 T02 시간 초과의 코드 지문은 서로 다릅니다. 전체 회귀·의미 정확성·실제 평가·M1 수용 증명으로 확대하지 않습니다.
 
 원시 출력·TAP/JSONL·중첩 사본·원본 전체 백업·비공개 기대표·인증·개인 경로는 로컬에 보존합니다. 선택 원본11733개 변경0과 과거 실패를 유지했습니다. 이 공개 폴더는 독립 재현 묶음이나 새 실제 실행 권한이 아닙니다. [소스 의존성과 한계](ai-review-implementations/2026-12-12-n05-cancel-v01/PUBLIC-SOURCE-NOTES-cancel-v01.md) · [이번 공개 갱신 명세](reports/publication-update-2026-12-12-cancel-detail-v01.json)
+
+
+## 2026-12-12 독립 근거 검사 자료 공유 공개
+
+[결과](ai-review-implementations/2026-12-12-n05-scope-v01/results-and-remaining-scope-v01.md), 새 공유 구현·연결 코드·검사·선별 실행 도구와 수치 신규32개 파일을 추가했습니다. 원래 T02 1회 통과를 기록하되 취소 묶음의 시간 초과·프로세스 미종료·최종 집계 없음과 최초 기록명 실패를 분리해 보존했습니다. 전체 수용·의미 정확성·실제 모델 평가·M1 완료로 확대하지 않습니다.
+
+원시 출력·TAP/JSONL·중첩 사본·전체 백업/보존 목록·비공개 기대표·인증·개인 경로는 로컬에 남깁니다. 공개본은 독립 재현 묶음이나 실행 권한이 아닙니다. [의존성과 한계](ai-review-implementations/2026-12-12-n05-scope-v01/PUBLIC-SOURCE-NOTES-scope-v01.md) · [공개 갱신 명세](reports/publication-update-2026-12-12-scope-v01.json)

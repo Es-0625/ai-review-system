@@ -1,0 +1,398 @@
+{
+  "schema_version": "N05-FIXED-READ-SCOPE-EVIDENCE-0.1",
+  "date": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "stage": "N05-P3",
+  "M1_complete": false,
+  "candidate_sha256": "4d209d2813bebbd2b5a07e84b2c8ce2a6f2c10a90be9015daf85996c479aae9d",
+  "restored_product_sha256": "7fa9935915bbc60852497ef2222b461bc77d4ea6258794619a1141845c91f1fe",
+  "product_change": "private validated fixed values scoped to one independent read with uncached final revalidation",
+  "local_results": {
+    "new_unit": {
+      "status": "passed_local_group",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "test_count": 11,
+      "passed": 11,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "tap_counts": {
+        "test_count": 11,
+        "passed": 11,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "count_match": true,
+      "expected_count": 11,
+      "candidate_sha256": "4d209d2813bebbd2b5a07e84b2c8ce2a6f2c10a90be9015daf85996c479aae9d",
+      "candidate_sha256_after": "4d209d2813bebbd2b5a07e84b2c8ce2a6f2c10a90be9015daf85996c479aae9d",
+      "full_suite": false,
+      "new_full_proof": null,
+      "actual_model_calls": 0,
+      "actual_environment_or_transport_probes": 0,
+      "automatic_retry": false
+    },
+    "new_integration": {
+      "status": "passed_local_group",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "test_count": 14,
+      "passed": 14,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "tap_counts": {
+        "test_count": 14,
+        "passed": 14,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "count_match": true,
+      "expected_count": 14,
+      "candidate_sha256": "4d209d2813bebbd2b5a07e84b2c8ce2a6f2c10a90be9015daf85996c479aae9d",
+      "candidate_sha256_after": "4d209d2813bebbd2b5a07e84b2c8ce2a6f2c10a90be9015daf85996c479aae9d",
+      "full_suite": false,
+      "new_full_proof": null,
+      "actual_model_calls": 0,
+      "actual_environment_or_transport_probes": 0,
+      "automatic_retry": false
+    },
+    "existing_storage": {
+      "status": "passed_local_group",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "test_count": 2,
+      "passed": 2,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "tap_counts": {
+        "test_count": 2,
+        "passed": 2,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "count_match": true,
+      "expected_count": 2,
+      "candidate_sha256": "4d209d2813bebbd2b5a07e84b2c8ce2a6f2c10a90be9015daf85996c479aae9d",
+      "candidate_sha256_after": "4d209d2813bebbd2b5a07e84b2c8ce2a6f2c10a90be9015daf85996c479aae9d",
+      "full_suite": false,
+      "new_full_proof": null,
+      "actual_model_calls": 0,
+      "actual_environment_or_transport_probes": 0,
+      "automatic_retry": false
+    },
+    "existing_cancel": {
+      "status": "incomplete_group_with_observed_timeout",
+      "expected_cases": 47,
+      "observed_subtest_results": 47,
+      "observed_ok_lines": 46,
+      "observed_not_ok_lines": 1,
+      "official_final_counts": null,
+      "TAP_footer_present": false,
+      "test_timeout_ms": 20000,
+      "failed_cases": [
+        {
+          "number": 45,
+          "name": "latency QUALITY01 real provider and N05 retain raw usage and accounting for known_transport_failure_then_cancel"
+        }
+      ],
+      "process_did_not_exit": true,
+      "owned_test_child_tree_stopped": true,
+      "normal_worker_cleanup_not_proven": true,
+      "retry_count": 0,
+      "diagnostic_phases_recorded": false,
+      "last_persisted_checkpoint": "before_dispatch",
+      "failure_fixture": "records/live-connection-v01/latency-tests/case-5fqFhp",
+      "hypothesis": "Periodic reply may be held before a required dispatch/event gate; the gate waits for a reply whose release is scheduled only after transport settlement. Event order is unobserved, so causality is not established.",
+      "test_cleanup_gap_observed_in_source": "heldMonitor uses direct Worker/monitor; native test signal is not bound to its separate AbortController; finally may be unreachable on a pending body.",
+      "shared_scope_active_on_this_path": "No readBatch entry in this provider path before the recorded checkpoint. A timing influence from source changes is not excluded."
+    },
+    "official_completed_non_T02_groups_passed": 27,
+    "all_planned_local_groups_passed": false
+  },
+  "initial_label_failure": {
+    "status": "preserved_local_test_failure",
+    "product_code_changed": false,
+    "failed_run": "integration-run-01",
+    "passed": 13,
+    "failed": 1,
+    "cause": "authored record label missing_after_failed contains disallowed underscores; assertions preceded record append",
+    "before_test_sha256": "b3abb720e39738a7e3b7368493fb8b50b44b53de011c4988db22a4adaefaa914",
+    "raw_tap_sha256": "61e0cd211fde5b129109a8dd2dba10f4b53d3a6de7b127aa3aa1146afbc072ac"
+  },
+  "runner_plan_alignment": {
+    "status": "corrected_before_first_t02_dispatch",
+    "frozen_plan": "implementation-plan-scope-v01.md",
+    "requirement": "Run original T02 once regardless of earlier local pass/fail; do not grant adoption.",
+    "mismatch": "Initial runner incorrectly required every earlier group to pass. It temporarily blocked the planned diagnostic.",
+    "correction": "Require recorded local outcomes on the current code and preserved original T02 hash; preserve failed outcome in prior-local-outcomes.json.",
+    "before_runner_sha256": "b4fbecec9d72a321b2d24bc0583fff31a9fc81bded6e3a7c8e32aacdb254b8b4",
+    "after_runner_sha256": "6e26593319d244c3f0c00a0518dab477fd4371390aeed4c70fb8f72e30c621b8",
+    "product_code_changed": false,
+    "test_or_timeout_changed": false,
+    "T02_executions": 1,
+    "failed_local_gate_for_adoption_maintained": true
+  },
+  "t02": {
+    "schema_version": "N05-SCOPE-T02-ANALYSIS-0.1",
+    "test_status": "passed_local_group",
+    "passed": 1,
+    "failed": 0,
+    "cancelled": 0,
+    "test_duration_ms": 35996.5688,
+    "configured_timeout_ms": 45000,
+    "independent_read_count": 8,
+    "independent_read_total_ms": 14836.644700000003,
+    "reads": [
+      {
+        "read_number": 1,
+        "duration_ms": 1.560699999999997,
+        "status": "returned"
+      },
+      {
+        "read_number": 2,
+        "duration_ms": 2035.8943,
+        "status": "returned"
+      },
+      {
+        "read_number": 3,
+        "duration_ms": 2145.291400000002,
+        "status": "returned"
+      },
+      {
+        "read_number": 4,
+        "duration_ms": 2090.1924,
+        "status": "returned"
+      },
+      {
+        "read_number": 5,
+        "duration_ms": 2080.913199999999,
+        "status": "returned"
+      },
+      {
+        "read_number": 6,
+        "duration_ms": 2315.271700000001,
+        "status": "returned"
+      },
+      {
+        "read_number": 7,
+        "duration_ms": 2101.1857999999993,
+        "status": "returned"
+      },
+      {
+        "read_number": 8,
+        "duration_ms": 2066.3352000000014,
+        "status": "returned"
+      }
+    ],
+    "scope_count": 8,
+    "scope_summaries": [
+      {
+        "scope": 1,
+        "hits": 0,
+        "entries": 0,
+        "status": "passed"
+      },
+      {
+        "scope": 2,
+        "hits": 115,
+        "entries": 8,
+        "status": "passed"
+      },
+      {
+        "scope": 3,
+        "hits": 115,
+        "entries": 8,
+        "status": "passed"
+      },
+      {
+        "scope": 4,
+        "hits": 115,
+        "entries": 8,
+        "status": "passed"
+      },
+      {
+        "scope": 5,
+        "hits": 115,
+        "entries": 8,
+        "status": "passed"
+      },
+      {
+        "scope": 6,
+        "hits": 115,
+        "entries": 8,
+        "status": "passed"
+      },
+      {
+        "scope": 7,
+        "hits": 115,
+        "entries": 8,
+        "status": "passed"
+      },
+      {
+        "scope": 8,
+        "hits": 115,
+        "entries": 8,
+        "status": "passed"
+      }
+    ],
+    "cache_hits": 805,
+    "entries_revalidated": 56,
+    "workers_created": 2,
+    "worker_exits_observed": 2,
+    "worker_internal_streams": 2,
+    "trace_streams": [
+      {
+        "file": "trace-32848-0.jsonl",
+        "record_integrity": "passed",
+        "coverage": "complete",
+        "open_spans": 0
+      },
+      {
+        "file": "trace-32848-1.jsonl",
+        "record_integrity": "passed",
+        "coverage": "partial",
+        "open_spans": 0
+      },
+      {
+        "file": "trace-32848-2.jsonl",
+        "record_integrity": "passed",
+        "coverage": "partial",
+        "open_spans": 0
+      }
+    ],
+    "candidate_sha256": "4d209d2813bebbd2b5a07e84b2c8ce2a6f2c10a90be9015daf85996c479aae9d",
+    "candidate_sha256_after": "4d209d2813bebbd2b5a07e84b2c8ce2a6f2c10a90be9015daf85996c479aae9d",
+    "actual_model_calls": 0,
+    "actual_environment_or_transport_probes": 0,
+    "automatic_retry": false,
+    "original_t02_sha256": "62af545ec99dec543d9d8490eb6e30fcaead0af108698b1f419639f6eb26c21b",
+    "old_t02": {
+      "passed": 0,
+      "cancelled": 1,
+      "observed_reads": 7,
+      "observed_read_ms": 42309.5722,
+      "scope": "prior instrumented run; different code and execution time"
+    },
+    "limits": [
+      "One execution of the unchanged T02 case; not a repeated benchmark.",
+      "Eight reads are possible because the original final successor/predecessor check can be reached after earlier checks finish. The previous seven were observed before timeout.",
+      "Root timing includes mandatory uncached end revalidation; cache hit totals refer only to three fixed loader types, not raw output or wire reads.",
+      "Trace coverage can be partial in terminated Worker streams; parent exit observations are separate.",
+      "This is the legacy shared controller-v05 test path, not an actual meaning0.8 model evaluation."
+    ],
+    "checks": [
+      {
+        "name": "TAP_count",
+        "passed": true
+      },
+      {
+        "name": "code_unchanged",
+        "passed": true
+      },
+      {
+        "name": "duration_finite",
+        "passed": true
+      },
+      {
+        "name": "scope_read_count",
+        "passed": true
+      },
+      {
+        "name": "worker_exits",
+        "passed": true
+      },
+      {
+        "name": "scope_status",
+        "passed": true
+      },
+      {
+        "name": "root_outcome",
+        "passed": true
+      }
+    ]
+  },
+  "preservation": {
+    "status": "passed",
+    "scope": "selected_sources_prior_failures_and_cancel_run_not_entire_workspace",
+    "selected_original_files": 17634,
+    "selected_original_bytes": 798029307,
+    "original_changes": [],
+    "copied_baseline_files": 5854,
+    "copy_changed_paths": [
+      "candidate/controller-latency-v01/evidence.mjs",
+      "candidate/controller-v05/plan.mjs",
+      "candidate/controller-v06/evidence.mjs",
+      "candidate/v05/contracts.mjs",
+      "records/copy-completion.json",
+      "records/preparation-dependencies.json"
+    ],
+    "product_changed_files": 4,
+    "location_metadata_changes": 2,
+    "unexpected_copy_changes": [],
+    "backup_mismatches": [],
+    "policy_v08_and_plan_files_unchanged": 50,
+    "whole_workspace_audit": false
+  },
+  "current_required_full_suite_files": 122,
+  "prior_required_full_suite_files": 119,
+  "current_full_suite_run": false,
+  "new_full_proof": null,
+  "actual_model_calls": 0,
+  "actual_environment_or_transport_probes": 0,
+  "live_meaning_08_connected": false,
+  "next_actual_evaluation_ready": false,
+  "protection": {
+    "R3_B_future_proposal": "undetermined",
+    "R3_B_future_intent": "recognized",
+    "R3_B_transformation": "preparation_only",
+    "physical_identity": "open",
+    "blocks_current": false,
+    "scope": "no_merge_no_delete",
+    "approval_ids_only": [
+      "DEC01",
+      "DEC02",
+      "DEC03"
+    ],
+    "approval_expanded": false,
+    "user_final_semantic_review": "not_run"
+  },
+  "historical_full_suite": {
+    "files": 119,
+    "tests": 1800,
+    "passed": 1790,
+    "failed": 0,
+    "cancelled": 10,
+    "unchanged": true
+  },
+  "historical_actual_07": {
+    "calls": 15,
+    "valid": 14,
+    "failed": 1,
+    "not_run": 3,
+    "repeat_groups_complete": 2,
+    "repeat_groups_total": 6,
+    "unchanged": true
+  },
+  "next_recommendation": "Diagnose required-gate versus held-periodic-reply ordering and timeout-owned cleanup in the single failed cancellation test before full acceptance.",
+  "limits": [
+    "No cross-read/global cache or user-supplied success authority.",
+    "ABA writes and writes after end validation are not prevented by filesystem locking.",
+    "T02 is one legacy shared-controller observation, not repeated speed or meaning-accuracy evidence.",
+    "Current cancel group has no final TAP footer; observed subtest lines are not official aggregate counts."
+  ]
+}

@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 독립 검사 내 공유·T02 통과·취소 실패 — 2026-12-12
+
+[결과](ai-review-implementations/2026-12-12-n05-scope-v01/results-and-remaining-scope-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-scope-v01/scope-evidence-summary-v01.json) · [다음 조건](ai-review-implementations/2026-12-12-n05-scope-v01/next-scope-scope-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-scope-v01/START-HERE-scope-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-scope-v01/PUBLIC-SOURCE-NOTES-scope-v01.md). 새25/25·저장2/2·T02 1회 통과와 별개로 취소 묶음은 최종 집계 없이 미종료입니다. 기존 원본17634개·실패·R3-B 미확정·제한 승인 보존, 실제 모델/프로브0회.
+
 ## 취소 전 생성 차단·T02 내부 계측 — 2026-12-12
 
 [결과](ai-review-implementations/2026-12-12-n05-cancel-v01/results-and-remaining-cancel-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-cancel-v01/cancel-evidence-summary-v01.json) · [다음 후보](ai-review-implementations/2026-12-12-n05-cancel-v01/next-scope-cancel-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-cancel-v01/START-HERE-cancel-v01.md) · [공개 소스 범위](ai-review-implementations/2026-12-12-n05-cancel-v01/PUBLIC-SOURCE-NOTES-cancel-v01.md). 제품 관련49/49 통과, 별도 T02 원검사1회 시간 초과. 근거 읽기7회42.310초, 제품/진단 지문 구분. 원본11733개·실패·R3-B 미확정·제한 승인 보존, 실제 모델/프로브0회.

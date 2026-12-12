@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-12: M1 미완료, N05-P3. 이미 취소된 호출의 Worker 생성 차단을 보완해 관련 로컬49/49를 통과했습니다. 별도 T02 내부 계측1회는 시간 초과 취소로 유지하며 반복 근거 재검사7회42.310초를 관찰했습니다. 전체 회귀·실제 의미0.8 연결은 남고 모델/프로브0회, R3-B 미확정·제한 승인 유지.**
+**현재 상태 — 2026-12-12: M1 미완료, N05-P3. 독립 근거 검사 안의 계획·기준 공유를 구현했고 새 검사25/25·저장2/2·T02 1회가 통과했습니다. 별도 취소 회귀는 하위46ok·시간 초과1건 뒤 미종료여서 전체 수용을 차단합니다. 원본·실패·R3-B 미확정·제한 승인 유지, 실제 모델/프로브0회.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| 독립 검사 내 자료 공유·T02 결과·취소 실패 | [결과](ai-review-implementations/2026-12-12-n05-scope-v01/results-and-remaining-scope-v01.md) · [다음 작업](ai-review-implementations/2026-12-12-n05-scope-v01/next-scope-scope-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-scope-v01/START-HERE-scope-v01.md) |
 | 최신 취소 처리 보완·T02 내부 계측 | [결과](ai-review-implementations/2026-12-12-n05-cancel-v01/results-and-remaining-cancel-v01.md) · [다음 후보](ai-review-implementations/2026-12-12-n05-cancel-v01/next-scope-cancel-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-cancel-v01/START-HERE-cancel-v01.md) |
 | 최신 준비·검사·Worker 계측 | [결과](ai-review-implementations/2026-12-12-n05-phase-v01/results-and-remaining-phase-v01.md) · [다음 범위](ai-review-implementations/2026-12-12-n05-phase-v01/next-scope-and-resume-phase-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-phase-v01/START-HERE-phase-v01.md) |
 | 최신 동일성 경계 적용·검사 | [결과](ai-review-implementations/2026-12-12-n05-id-v01/results-and-remaining-identity-v08.md) · [과거 응답 대조](ai-review-implementations/2026-12-12-n05-id-v01/historical-compatibility-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-id-v01/START-HERE-identity-v08.md) |
@@ -76,8 +77,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-한 번의 독립 근거 검사 안에서 검증된 불변 계획·기준 자료를 공유하는 내부 컨텍스트를 다음 변경 후보로 정했습니다. 자료 변경·삭제·바이트 불일치, 검사 간/도중 변화와 취소·실패 우선순위를 유지하는 경계를 먼저 고정합니다. 아직 최적화를 구현하거나 시간 초과를 해결하지 않았습니다. [다음 범위·수용 조건](ai-review-implementations/2026-12-12-n05-cancel-v01/next-scope-cancel-v01.md)
+취소 회귀 known_transport_failure_then_cancel의 주기 응답 보류와 필수 검사 대기 순서, 시간 초과 뒤 Worker 정리를 별도 사본에서 좁혀 확인합니다. 이번 T02는 원래45초 제한에서35.997초에 통과했지만 다른 묶음의 실패를 대체하지 않습니다. [다음 범위·재개 조건](ai-review-implementations/2026-12-12-n05-scope-v01/next-scope-scope-v01.md)
 
-이번 제품49/49와 진단 T02 시간 초과는 서로 다른 코드 지문에 해당합니다. 전체119개 필수 검사와 새 추가 검사를 포함한 수용, T01 준비/본 검사 기한, 실제 의미0.8 연결·현재 환경/전송·새18건 평가가 남습니다. 원시 실패, 실제0.7의15호출·14유효·1실패·3미실행 및 반복 비교2/6을 보존합니다. 비교72건/제어12개 영향 범위, 독립 자료, 사용자 최종 의미 확인·M1 종합도 남습니다. [결과와 한계](ai-review-implementations/2026-12-12-n05-cancel-v01/results-and-remaining-cancel-v01.md)
+현재 전체 수용 대상은 기존 필수119파일을 모두 포함한122파일이며 이번에는 미실행입니다. 취소 실패 해소, T01 기한 명세·고정10개·현재 전체 수용 뒤 실제 의미0.8 연결·환경/전송·새18건 평가로 돌아갑니다. 비교72건/제어12개 영향 범위, 독립 자료, 사용자 최종 의미 확인·M1 종합도 남습니다. 원시 실패와 실제0.7의15호출·14유효·1실패·3미실행·반복 비교2/6을 보존합니다. [결과와 한계](ai-review-implementations/2026-12-12-n05-scope-v01/results-and-remaining-scope-v01.md)
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.

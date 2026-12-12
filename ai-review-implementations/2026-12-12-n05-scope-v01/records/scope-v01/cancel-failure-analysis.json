@@ -1,0 +1,26 @@
+{
+  "status": "incomplete_group_with_observed_timeout",
+  "expected_cases": 47,
+  "observed_subtest_results": 47,
+  "observed_ok_lines": 46,
+  "observed_not_ok_lines": 1,
+  "official_final_counts": null,
+  "TAP_footer_present": false,
+  "test_timeout_ms": 20000,
+  "failed_cases": [
+    {
+      "number": 45,
+      "name": "latency QUALITY01 real provider and N05 retain raw usage and accounting for known_transport_failure_then_cancel"
+    }
+  ],
+  "process_did_not_exit": true,
+  "owned_test_child_tree_stopped": true,
+  "normal_worker_cleanup_not_proven": true,
+  "retry_count": 0,
+  "diagnostic_phases_recorded": false,
+  "last_persisted_checkpoint": "before_dispatch",
+  "failure_fixture": "records/live-connection-v01/latency-tests/case-5fqFhp",
+  "hypothesis": "Periodic reply may be held before a required dispatch/event gate; the gate waits for a reply whose release is scheduled only after transport settlement. Event order is unobserved, so causality is not established.",
+  "test_cleanup_gap_observed_in_source": "heldMonitor uses direct Worker/monitor; native test signal is not bound to its separate AbortController; finally may be unreachable on a pending body.",
+  "shared_scope_active_on_this_path": "No readBatch entry in this provider path before the recorded checkpoint. A timing influence from source changes is not excluded."
+}

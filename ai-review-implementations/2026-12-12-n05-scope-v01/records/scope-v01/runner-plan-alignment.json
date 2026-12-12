@@ -1,0 +1,13 @@
+{
+  "status": "corrected_before_first_t02_dispatch",
+  "frozen_plan": "implementation-plan-scope-v01.md",
+  "requirement": "Run original T02 once regardless of earlier local pass/fail; do not grant adoption.",
+  "mismatch": "Initial runner incorrectly required every earlier group to pass. It temporarily blocked the planned diagnostic.",
+  "correction": "Require recorded local outcomes on the current code and preserved original T02 hash; preserve failed outcome in prior-local-outcomes.json.",
+  "before_runner_sha256": "b4fbecec9d72a321b2d24bc0583fff31a9fc81bded6e3a7c8e32aacdb254b8b4",
+  "after_runner_sha256": "6e26593319d244c3f0c00a0518dab477fd4371390aeed4c70fb8f72e30c621b8",
+  "product_code_changed": false,
+  "test_or_timeout_changed": false,
+  "T02_executions": 1,
+  "failed_local_gate_for_adoption_maintained": true
+}
