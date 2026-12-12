@@ -1,0 +1,23 @@
+{
+  "schema_version": "N05-EXECUTION-POLICY-0.3",
+  "performance_requirement": null,
+  "diagnostic": {
+    "purpose": "bounded_observation_only",
+    "native_case_ms": 180000,
+    "outer_single_case_ms": 195000,
+    "normal_duration_calibrated": false,
+    "formal_reuse_allowed": false
+  },
+  "formal_guard": {
+    "status": "pending",
+    "purpose": "contain_incomplete_test_execution",
+    "applies_to": ["T03", "T04"],
+    "unit": "ms",
+    "native_case_limit": null,
+    "basis_ref": null,
+    "reason": "A diagnostic observation is not a declared formal containment policy."
+  },
+  "full_job_wall_limit_ms": null,
+  "automatic_retry": false,
+  "automatic_policy_change": false
+}

@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 공통 수용 보고서·재개 조건0.3
+
+[규약](ai-review-implementations/n05-acceptance-v03/common-acceptance-protocol-v03.md) · [결과](ai-review-implementations/n05-acceptance-v03/results-and-remaining-acceptance-v03.md) · [집계](ai-review-implementations/n05-acceptance-v03/acceptance-evidence-summary-v03.json) · [재개](ai-review-implementations/n05-acceptance-v03/START-HERE-acceptance-v03.md) · [공개 범위](ai-review-implementations/n05-acceptance-v03/PUBLIC-SOURCE-NOTES-acceptance-v03.md). 로컬82/82와 실제 기본 진입점의 시작 전 차단 확인. 정식 중단 정책pending, 고정/전체 시작0, R3-B 미확정과 제한 승인 유지입니다.
+
 ## 기능·처리시간·중단 판정 분리0.1
 
 [규약](ai-review-implementations/2026-12-12-n05-time-v01/time-decision-protocol-v01.md) · [결과](ai-review-implementations/2026-12-12-n05-time-v01/results-and-remaining-time-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-time-v01/time-evidence-summary-v01.json) · [재개](ai-review-implementations/2026-12-12-n05-time-v01/START-HERE-time-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-time-v01/PUBLIC-SOURCE-NOTES-time-v01.md). 로컬54개 통과, 임시 상한 진단T03/T04 각1회 기능 완료. 성능 요구 없음·미평가,180초 정상 상한 미확정, 전체127파일·반복 일관성·실제 모델 평가 미완료입니다.

@@ -1,0 +1,156 @@
+{
+  "schema_version": "N05-ACCEPTANCE-INTEGRATION-SUMMARY-0.3",
+  "M1_complete": false,
+  "stage": "N05-P3",
+  "candidate_sha256": "bf3614577cd789810b00dd69d4bcb66edd12778e1bad71de3570749568648843",
+  "local_checks": {
+    "test_count": 82,
+    "passed": 82,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "per_file_checks": [
+    {
+      "file": "collector-boundaries-v01.test.mjs",
+      "counts": {
+        "test_count": 29,
+        "passed": 29,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "file": "common-acceptance-v03.test.mjs",
+      "counts": {
+        "test_count": 28,
+        "passed": 28,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "file": "time-separation-v01.test.mjs",
+      "counts": {
+        "test_count": 25,
+        "passed": 25,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "new_checks": 28,
+  "prior_checks": 54,
+  "common_functional": {
+    "status": "passed"
+  },
+  "common_performance": {
+    "status": "not_assessed",
+    "requirement": null
+  },
+  "common_safety": {
+    "status": "settled",
+    "quiescent": true,
+    "interventions": []
+  },
+  "common_record_integrity": "passed",
+  "local_run_repetitions": 1,
+  "local_owned_process_observations": 57,
+  "local_observed_worker_pairs": 0,
+  "resume_boundary": {
+    "status": "passed",
+    "meaning": "Actual default pipeline blocked before owned test dispatch; not a formal acceptance run",
+    "preparation_status": "passed",
+    "resume_status": "unavailable",
+    "blocking_reasons": [
+      "FORMAL_GUARD_NOT_DECLARED"
+    ],
+    "frozen_required_files": 128,
+    "candidate_sha256": "bf3614577cd789810b00dd69d4bcb66edd12778e1bad71de3570749568648843",
+    "execution_policy_sha256": "de49d440108fc050fa301cab7dbe3ec27ac4d6abd14a477f0d2475f64ec5ed2c",
+    "fixed_starts": 0,
+    "full_starts": 0,
+    "execution_claim_created": false,
+    "full_proof_issued": false,
+    "actual_model_calls": 0,
+    "R3_B": "undetermined",
+    "approval_expanded": false,
+    "user_final_semantic_review": "not_run"
+  },
+  "application_audit": {
+    "status": "passed",
+    "source_candidate_sha256": "2d1c15f73910d9afa087e5cacf8f46fac3335ca90ee2e82ec5cf4cf64a93b4a1",
+    "candidate_sha256": "bf3614577cd789810b00dd69d4bcb66edd12778e1bad71de3570749568648843",
+    "changed_existing": [
+      "candidate/acceptance-v01/dependency-pins.json",
+      "candidate/acceptance-v02/cli.mjs",
+      "candidate/acceptance-v02/owned-run.mjs",
+      "candidate/acceptance-v02/pipeline.mjs",
+      "candidate/test/m07-latency-finalization-write.test.mjs",
+      "records/copy-completion.json",
+      "records/preparation-dependencies.json"
+    ],
+    "new_candidate_files": [
+      "candidate/acceptance-v03/execution-policy.json",
+      "candidate/acceptance-v03/policy.mjs",
+      "candidate/acceptance-v03/report.mjs",
+      "candidate/test/common-acceptance-v03.test.mjs"
+    ],
+    "unchanged_candidate_files": 452,
+    "policy_files_unchanged": 50,
+    "original_assertions_unchanged": 63,
+    "source_worker_and_evidence_code_unchanged": true,
+    "location_only_rebindings": 2,
+    "required_full_files": 128,
+    "previous_required_files_retained": 127,
+    "local_checks": 82,
+    "new_common_checks": 28,
+    "prior_regression_checks": 54,
+    "formal_resume_status": "unavailable",
+    "formal_fixed_starts": 0,
+    "formal_full_starts": 0,
+    "actual_model_calls": 0,
+    "R3_B": "undetermined",
+    "approval_expanded": false
+  },
+  "original_preservation": {
+    "status": "passed",
+    "scope": "Selected historical originals plus source candidate/data and sealed collector/fixed-run records; not all workspace",
+    "files": 50727,
+    "bytes": 2227783675,
+    "changes": [],
+    "actual_model_calls": 0
+  },
+  "general_full_report_integration_completed": true,
+  "formal_policy_status": "pending",
+  "formal_native_limit_ms": null,
+  "diagnostic_native_limit_ms": 180000,
+  "diagnostic_outer_single_case_limit_ms": 195000,
+  "normal_duration_calibrated": false,
+  "performance_requirement": null,
+  "required_full_files": 128,
+  "formal_fixed_starts": 0,
+  "formal_full_starts": 0,
+  "diagnostic_cases_executed_this_turn": 0,
+  "full_proof_issued": false,
+  "actual_model_calls": 0,
+  "actual_environment_or_transport_probes": 0,
+  "local_runtime_fingerprint_read": true,
+  "repeat_consistency_verified": false,
+  "actual_model_semantic_accuracy_verified": false,
+  "R3_B": "undetermined",
+  "approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "user_final_semantic_review": "not_run"
+}

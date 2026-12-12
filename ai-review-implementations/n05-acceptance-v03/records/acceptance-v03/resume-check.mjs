@@ -1,0 +1,10 @@
+import fs from 'node:fs';import {join,resolve} from 'node:path';import assert from 'node:assert/strict';
+import {freezePlan,inspectFrozen,executePlan} from '../../candidate/acceptance-v02/pipeline.mjs';
+import {put} from '../../candidate/acceptance-v02/owned-run.mjs';
+const ROOT=resolve(import.meta.dirname,'../..'),directory=join(import.meta.dirname,'frozen-resume-01'),output=join(import.meta.dirname,'blocked-resume-01');
+const frozen=freezePlan({root:ROOT,directory}),check=inspectFrozen(frozen);
+put(join(import.meta.dirname,'resume-inspection-01.json'),check);
+assert.equal(check.status,'unavailable');assert.deepEqual(check.errors,[]);assert.deepEqual(check.missing,['FORMAL_GUARD_NOT_DECLARED']);
+const result=await executePlan({directory,output});assert.equal(result.status,'unavailable');assert.equal(result.fixed_starts,0);assert.equal(result.full_starts,0);assert.equal(result.full_proof_issued,false);assert.equal(fs.existsSync(join(directory,'execution-claim.json')),false);assert.equal(frozen.plan.files.length,128);
+const report={status:'passed',meaning:'Actual default pipeline blocked before owned test dispatch; not a formal acceptance run',preparation_status:'passed',resume_status:check.status,blocking_reasons:check.missing,frozen_required_files:frozen.plan.files.length,candidate_sha256:frozen.bindings.candidate_sha256,execution_policy_sha256:frozen.bindings.execution_policy_sha256,fixed_starts:0,full_starts:0,execution_claim_created:false,full_proof_issued:false,actual_model_calls:0,R3_B:'undetermined',approval_expanded:false,user_final_semantic_review:'not_run'};
+put(join(import.meta.dirname,'resume-check-result.json'),report);console.log(JSON.stringify(report));
