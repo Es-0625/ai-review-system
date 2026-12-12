@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 동일성·행동 조건 경계 보완 기획 — 2026-12-12
+
+[보완안](ai-review-planning/2026-12-12-n05-identity-boundary-v01/identity-boundary-plan-v01.md) · [근거·대비 사례](ai-review-planning/2026-12-12-n05-identity-boundary-v01/boundary-evidence-and-cases.md) · [문서 점검](ai-review-planning/2026-12-12-n05-identity-boundary-v01/document-check.md). 4개 기대 변경·200개 유지 제안, 현재 제품 미적용·제품 검사/모델 호출0. 원본178개·실패·R3-B 미확정·제한 승인 보존. 문서 정합성18개 통과는 제품 또는 의미 정확성 시험과 구분합니다.
+
 ## 의미0.7 실제 조건부 평가 — 2026-12-12
 
 [결과](ai-review-evaluations/2026-12-12-n05-s07-live-v01/results-and-remaining.md) · [의미 대조](ai-review-evaluations/2026-12-12-n05-s07-live-v01/meaning-review.md) · [M1·재개 조건](ai-review-evaluations/2026-12-12-n05-s07-live-v01/m1-status-and-resume.md) · [공개 범위](ai-review-evaluations/2026-12-12-n05-s07-live-v01/PUBLIC-SOURCE-NOTES.md). 실제 호출15회·유효14·실패1·미확인0·미실행3, 3회 비교 가능2/6. 원본·실패·R3-B 미확정·제한 승인 보존.

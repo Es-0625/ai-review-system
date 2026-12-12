@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-12: M1 미완료, N05-P3. 의미0.7·other0.4의 현재 환경 사전검사와 고정18건 조건부 평가를 기록했습니다. 실제 호출15회·유효14·실패1·미확인0·미실행3, 3회 비교 가능2/6. R3-B 미확정·기존 승인 범위·과거 실패를 보존합니다.**
+**현재 상태 — 2026-12-12: M1 미완료, N05-P3. 동일성 미확인과 행동 조건의 경계 보완 기획을 작성했습니다. 204개 중4개 기대 변경·200개 유지 제안이며 제품에는 미적용입니다. 직전 실제15호출·유효14·실패1·미실행3과 R3-B 미확정·기존 승인 범위를 보존합니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| 최신 동일성·행동 조건 경계 기획 | [보완안](ai-review-planning/2026-12-12-n05-identity-boundary-v01/identity-boundary-plan-v01.md) · [근거·대비 사례](ai-review-planning/2026-12-12-n05-identity-boundary-v01/boundary-evidence-and-cases.md) · [문서 점검](ai-review-planning/2026-12-12-n05-identity-boundary-v01/document-check.md) |
 | 최신0.7 실제 평가 | [실제 결과](ai-review-evaluations/2026-12-12-n05-s07-live-v01/results-and-remaining.md) · [의미 대조](ai-review-evaluations/2026-12-12-n05-s07-live-v01/meaning-review.md) · [M1·재개 조건](ai-review-evaluations/2026-12-12-n05-s07-live-v01/m1-status-and-resume.md) |
 | 최신0.7 제어기 연결·로컬 검사 | [결과](ai-review-implementations/2026-12-12-n05-s07-v01/results-and-remaining-s07-live-v01.md) · [검사 매핑](ai-review-implementations/2026-12-12-n05-s07-v01/local-check-matrix-s07-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-s07-v01/START-HERE-s07-live-v01.md) |
 | 최신 대상·범위 보완 적용·로컬 검사 | [결과](ai-review-implementations/2026-12-11-n05-rel-v01/results-and-remaining-relevance-v01.md) · [검사 매핑](ai-review-implementations/2026-12-11-n05-rel-v01/local-check-matrix-v01.md) · [재개 안내](ai-review-implementations/2026-12-11-n05-rel-v01/START-HERE-relevance-v01.md) |
@@ -72,8 +73,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-R2-B OC-0031의 동일성 미확인과 가정 금지 조건을 구분하는 경계를 원문·규칙·기대표로 재검토하고, 프롬프트·후보 정의·검증기·기대표의 보완 범위를 새 계획으로 확정한다. 현재 실패는 유지하며 남은3건을 이어 실행하거나 성공을 위한 재호출은 하지 않는다. [결과와 재개 조건](ai-review-evaluations/2026-12-12-n05-s07-live-v01/m1-status-and-resume.md)
+동일성 경계 보완안을 별도 적용본의 프롬프트·검증기·기대표에 반영하고 로컬 검사까지 진행하는 것을 권고합니다. 직접 상태·증거의 한계는 existing/physical_identity, 현재 행동의 가정·판정·사용 규칙은 excluded/not_open으로 구분하며 원래 조건의 구속력과 열린 동일성 과제를 보존합니다. [보완 계획과 완료 조건](ai-review-planning/2026-12-12-n05-identity-boundary-v01/identity-boundary-plan-v01.md)
 
-실제 호출15회·유효14·실패1·미확인0·미실행3, 3회 비교 가능2/6입니다. 자동 검사와 고정 개발 기대의 일치는 일반 의미 정확성이나 사용자 최종 승인을 뜻하지 않습니다. 원시 실패·미실행 이유를 보존하고 성공할 때까지 재호출하지 않았습니다. 전체72건/제어12개·독립 자료·F01부터의 전체 흐름과 M1 종합은 별도 남습니다. [공개 범위](ai-review-evaluations/2026-12-12-n05-s07-live-v01/PUBLIC-SOURCE-NOTES.md)
+이번 단계는 기획입니다. 제품 수정·제품 검사·실제 모델·환경/전송 프로브0회, 문서 정합성18개 점검과 선택 원본178개 보존 확인을 기록했습니다. 직전15호출·유효14·실패1·미실행3, 유효3회 비교2/6은 그대로이며 새 의미 정답 승인이나 M1 완료를 뜻하지 않습니다. 실제 제어 연결·새18건 평가, 전체72건/제어12개·독립 자료·F01부터의 전체 흐름은 별도 남습니다.
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.
