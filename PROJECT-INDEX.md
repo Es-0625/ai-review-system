@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 정식 정책·고정/전체 실행0.1
+
+[계획](ai-review-implementations/n05-formal-v01/formal-policy-and-run-plan-v01.md) · [결과](ai-review-implementations/n05-formal-v01/results-and-remaining-formal-v01.md) · [집계](ai-review-implementations/n05-formal-v01/formal-evidence-summary-v01.json) · [재개](ai-review-implementations/n05-formal-v01/START-HERE-formal-v01.md) · [공개 범위](ai-review-implementations/n05-formal-v01/PUBLIC-SOURCE-NOTES-formal-v01.md). 로컬84/84, 고정10/10 유효, 전체 시작1·전체 로컬 증명0. 고정 통과 후 전체128파일을 한 번 실행했으나 전체 수용은 failed이며 증명을 발급하지 않았습니다. R3-B 미확정과 제한 승인 유지입니다.
+
 ## 공통 수용 보고서·재개 조건0.3
 
 [규약](ai-review-implementations/n05-acceptance-v03/common-acceptance-protocol-v03.md) · [결과](ai-review-implementations/n05-acceptance-v03/results-and-remaining-acceptance-v03.md) · [집계](ai-review-implementations/n05-acceptance-v03/acceptance-evidence-summary-v03.json) · [재개](ai-review-implementations/n05-acceptance-v03/START-HERE-acceptance-v03.md) · [공개 범위](ai-review-implementations/n05-acceptance-v03/PUBLIC-SOURCE-NOTES-acceptance-v03.md). 로컬82/82와 실제 기본 진입점의 시작 전 차단 확인. 정식 중단 정책pending, 고정/전체 시작0, R3-B 미확정과 제한 승인 유지입니다.

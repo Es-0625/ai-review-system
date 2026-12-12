@@ -1,0 +1,136 @@
+{
+  "status": "read_only_classification_completed",
+  "not_a_rerun": true,
+  "native_counts": {
+    "test_count": 1962,
+    "passed": 1919,
+    "failed": 40,
+    "cancelled": 3,
+    "skipped": 0,
+    "todo": 0
+  },
+  "required_files": 128,
+  "reported_files": 128,
+  "native_success_files": 120,
+  "native_unsuccessful_files": [
+    {
+      "file": "comparison-plan.test.mjs",
+      "counts": {
+        "test_count": 14,
+        "passed": 11,
+        "failed": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "file": "comparison-review-boundaries.test.mjs",
+      "counts": {
+        "test_count": 9,
+        "passed": 0,
+        "failed": 9,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "counts": {
+        "test_count": 15,
+        "passed": 4,
+        "failed": 11,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "file": "m07-latency-failure-priority.test.mjs",
+      "counts": {
+        "test_count": 2,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 1,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "file": "m07-latency-finalization-boundaries.test.mjs",
+      "counts": {
+        "test_count": 3,
+        "passed": 2,
+        "failed": 0,
+        "cancelled": 1,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "file": "m07-latency-runtime.test.mjs",
+      "counts": {
+        "test_count": 6,
+        "passed": 5,
+        "failed": 0,
+        "cancelled": 1,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "file": "m07-latency-test-lifecycle.test.mjs",
+      "counts": {
+        "test_count": 4,
+        "passed": 3,
+        "failed": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "counts": {
+        "test_count": 16,
+        "passed": 0,
+        "failed": 16,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "nonpassing_cases": {
+    "historical_comparison_package_or_follow_on_assertion": 23,
+    "native_timeout": 3,
+    "lifecycle_child_spawn_timeout_assertion": 1,
+    "selection_fixture_missing_observer_module": 16
+  },
+  "selection_errors_all_name_missing_phase_observer": true,
+  "selection_fixture_observation": "Fixture copies candidate excluding candidate/test, while evaluation/preflight.mjs imports test/support/phase-observer.mjs. Selection logic is not reached in these sixteen cases.",
+  "comparison_observation": "One preflight.mjs pin differs in the current and preceding candidate; package loading fails before comparison. Follow-on assertions share this setup path; not forty-three independent product defects.",
+  "collector_error_counts": {
+    "PROCESS_FAILURE": 1,
+    "KNOWN_NATIVE_FAILURE": 1,
+    "NATIVE_TOTALS": 1,
+    "CASE_FILE_FAILURE": 8,
+    "HOST_EXIT_OR_OBSERVER_MISSING": 4,
+    "NODE_DESCENDANT_CONTEXT_MISSING": 46
+  },
+  "record_integrity": "unavailable",
+  "functional": "unverified",
+  "performance": "not_assessed",
+  "safety": "settled",
+  "owned_processes": 393,
+  "active_processes": 0,
+  "external_interventions": 0,
+  "evidence_gaps_are_separate_from_native_failure_counts": true,
+  "all_root_causes_proven": false,
+  "timeout_cause_under_concurrency_proven": false,
+  "inputs_modified": false,
+  "actual_model_calls": 0,
+  "R3_B": "undetermined",
+  "approval_expanded": false
+}

@@ -1,0 +1,45 @@
+{
+  "policy_status": "declared",
+  "native_case_limit_ms": 180000,
+  "basis": {
+    "schema_version": "N05-FORMAL-GUARD-BASIS-0.1",
+    "kind": "provisional_formal_containment_declaration",
+    "applies_to": [
+      "T03",
+      "T04"
+    ],
+    "unit": "ms",
+    "native_case_limit": 180000,
+    "basis_source": {
+      "workspace_relative_path": "ai-review-implementations/2026-12-12-n05-time-v01/time-evidence-summary-v01.json",
+      "sha256": "7562c41d6ed3f2b70a410e24f2204c66a5d8a9a895e759ba9c96d0d1a545cea4"
+    },
+    "prior_diagnostic_observations": [
+      {
+        "case_id": "T03",
+        "duration_ms": 129511.363,
+        "functional": "passed",
+        "native_collected_sha256": "fe5571fe0b63c047c0860df5fe722ecaa8d362a52fb70dcae55ce0e2ecb75fad"
+      },
+      {
+        "case_id": "T04",
+        "duration_ms": 92551.2035,
+        "functional": "passed",
+        "native_collected_sha256": "9abac8fa1f1084646b97210029e7c8afc51d349e98fa90b366ec34b20a89d3de"
+      }
+    ],
+    "maximum_observed_ms": 129511.363,
+    "headroom_ms": 50488.637,
+    "selection_reason": "Retain the previous bounded observation value to allow a fresh formal run without claiming a calibrated normal duration. Do not infer repeated or concurrent performance from two serial observations.",
+    "normal_duration_calibrated": false,
+    "performance_requirement": null,
+    "cost_budget": null,
+    "full_job_wall_limit_ms": null,
+    "external_diagnostic_195000_ms_applied_to_formal_job": false,
+    "on_expiration": "preserve native timeout and functional not_completed; block full proof; no automatic retry or limit increase",
+    "approval_expanded": false,
+    "R3_B": "undetermined"
+  },
+  "actual_model_calls": 0,
+  "formal_starts": 0
+}
