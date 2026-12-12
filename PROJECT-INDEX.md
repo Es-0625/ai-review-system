@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 동일성 경계 적용·로컬 검사 — 2026-12-12
+
+[결과](ai-review-implementations/2026-12-12-n05-id-v01/results-and-remaining-identity-v08.md) · [과거 응답 대조](ai-review-implementations/2026-12-12-n05-id-v01/historical-compatibility-v01.md) · [검사 매핑](ai-review-implementations/2026-12-12-n05-id-v01/local-check-matrix-identity-v08.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-id-v01/START-HERE-identity-v08.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-id-v01/PUBLIC-SOURCE-NOTES-identity-v08.md). 의미0.8·other0.5, 기대4개 변경·200개 유지, 집중151/151 통과, 전체1790/1800·실패0·취소10로 미통과. 실제 모델/프로브0·기존 실패·R3-B 미확정·제한 승인 보존.
+
 ## 동일성·행동 조건 경계 보완 기획 — 2026-12-12
 
 [보완안](ai-review-planning/2026-12-12-n05-identity-boundary-v01/identity-boundary-plan-v01.md) · [근거·대비 사례](ai-review-planning/2026-12-12-n05-identity-boundary-v01/boundary-evidence-and-cases.md) · [문서 점검](ai-review-planning/2026-12-12-n05-identity-boundary-v01/document-check.md). 4개 기대 변경·200개 유지 제안, 현재 제품 미적용·제품 검사/모델 호출0. 원본178개·실패·R3-B 미확정·제한 승인 보존. 문서 정합성18개 통과는 제품 또는 의미 정확성 시험과 구분합니다.

@@ -1,0 +1,246 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "N05-M07-OTHER-DERIVATION-0.5",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "N05-M07-OTHER-DERIVATION-0.5"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority": {
+      "const": "AI_development_expectation"
+    },
+    "user_final": {
+      "const": "not_run"
+    },
+    "source_input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_output_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "catalog_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "policy_version": {
+      "const": "N05-M07-OTHER-POLICY-0.5"
+    },
+    "policy_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "pattern": "^OC-[0-9]{4,}$"
+          },
+          "source_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "document": {
+                  "enum": [
+                    "input",
+                    "output"
+                  ]
+                },
+                "pointer": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "document",
+                "pointer",
+                "quote"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "before": {
+            "type": "object",
+            "properties": {
+              "route": {
+                "enum": [
+                  "other",
+                  "existing",
+                  "excluded",
+                  "undetermined"
+                ]
+              },
+              "target": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "mandatory_method",
+                      "explicit_future_comparison_proposal",
+                      "future_comparison_intent",
+                      "physical_identity",
+                      "source_conflict",
+                      "actual_execution",
+                      "transformation"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "exclusion_code": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "not_open",
+                      "provenance_only",
+                      "outside_relevance",
+                      "hypothetical_extension"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "route",
+              "target",
+              "exclusion_code"
+            ],
+            "additionalProperties": false
+          },
+          "after": {
+            "type": "object",
+            "properties": {
+              "route": {
+                "enum": [
+                  "other",
+                  "existing",
+                  "excluded",
+                  "undetermined"
+                ]
+              },
+              "target": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "mandatory_method",
+                      "explicit_future_comparison_proposal",
+                      "future_comparison_intent",
+                      "physical_identity",
+                      "source_conflict",
+                      "actual_execution",
+                      "transformation"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "exclusion_code": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "not_open",
+                      "provenance_only",
+                      "outside_relevance",
+                      "hypothetical_extension"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "route",
+              "target",
+              "exclusion_code"
+            ],
+            "additionalProperties": false
+          },
+          "rule_ids": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "RB01",
+                "RB02",
+                "RB03",
+                "RB04",
+                "RB05",
+                "RB06",
+                "RB07",
+                "RB08",
+                "O01",
+                "O02",
+                "O03",
+                "O04",
+                "O05",
+                "O06",
+                "O07",
+                "RB09",
+                "RB10",
+                "RB11"
+              ]
+            },
+            "minItems": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "ai_review_status": {
+            "enum": [
+              "reviewed",
+              "pending"
+            ]
+          }
+        },
+        "required": [
+          "candidate_id",
+          "source_evidence",
+          "before",
+          "after",
+          "rule_ids",
+          "reason",
+          "ai_review_status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "source_id",
+    "authority",
+    "user_final",
+    "source_input_sha256",
+    "source_output_sha256",
+    "catalog_sha256",
+    "policy_version",
+    "policy_sha256",
+    "decisions"
+  ],
+  "additionalProperties": false
+}

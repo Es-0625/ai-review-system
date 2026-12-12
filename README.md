@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 2026-12-12: M1 미완료, N05-P3. 동일성 미확인과 행동 조건의 경계 보완 기획을 작성했습니다. 204개 중4개 기대 변경·200개 유지 제안이며 제품에는 미적용입니다. 직전 실제15호출·유효14·실패1·미실행3과 R3-B 미확정·기존 승인 범위를 보존합니다.**
+**현재 상태 — 2026-12-12: M1 미완료, N05-P3. 동일성 상태·행동 조건을 구분하는 의미0.8·other0.5를 별도 적용하고 집중151/151은 통과했지만 전체 로컬119파일은 통과1790/1800·실패0·취소10로 미통과입니다. 기대4개 변경·200개 유지, 실제 모델/환경·전송 프로브0회. 과거 실패·R3-B 미확정·제한 승인은 보존합니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| 최신 동일성 경계 적용·검사 | [결과](ai-review-implementations/2026-12-12-n05-id-v01/results-and-remaining-identity-v08.md) · [과거 응답 대조](ai-review-implementations/2026-12-12-n05-id-v01/historical-compatibility-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-id-v01/START-HERE-identity-v08.md) |
 | 최신 동일성·행동 조건 경계 기획 | [보완안](ai-review-planning/2026-12-12-n05-identity-boundary-v01/identity-boundary-plan-v01.md) · [근거·대비 사례](ai-review-planning/2026-12-12-n05-identity-boundary-v01/boundary-evidence-and-cases.md) · [문서 점검](ai-review-planning/2026-12-12-n05-identity-boundary-v01/document-check.md) |
 | 최신0.7 실제 평가 | [실제 결과](ai-review-evaluations/2026-12-12-n05-s07-live-v01/results-and-remaining.md) · [의미 대조](ai-review-evaluations/2026-12-12-n05-s07-live-v01/meaning-review.md) · [M1·재개 조건](ai-review-evaluations/2026-12-12-n05-s07-live-v01/m1-status-and-resume.md) |
 | 최신0.7 제어기 연결·로컬 검사 | [결과](ai-review-implementations/2026-12-12-n05-s07-v01/results-and-remaining-s07-live-v01.md) · [검사 매핑](ai-review-implementations/2026-12-12-n05-s07-v01/local-check-matrix-s07-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-s07-v01/START-HERE-s07-live-v01.md) |
@@ -73,8 +74,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-동일성 경계 보완안을 별도 적용본의 프롬프트·검증기·기대표에 반영하고 로컬 검사까지 진행하는 것을 권고합니다. 직접 상태·증거의 한계는 existing/physical_identity, 현재 행동의 가정·판정·사용 규칙은 excluded/not_open으로 구분하며 원래 조건의 구속력과 열린 동일성 과제를 보존합니다. [보완 계획과 완료 조건](ai-review-planning/2026-12-12-n05-identity-boundary-v01/identity-boundary-plan-v01.md)
+전체 회귀의 시간 초과와 취소 후 Worker 정리를 별도 폴더에서 좁혀 보완하는 것을 권고합니다. 필수119파일 통과를 확보한 뒤 의미0.8·other0.5의 실제 평가 제어기·저장·완료 재검사 연결로 진행합니다. 현재 새 버전은 작성 응답을 처리하는 로컬 경로입니다. 이후 현재 실행 조건·환경/전송을 확인해 새 고정18건 모델 평가를 준비합니다. [결과와 남은 작업](ai-review-implementations/2026-12-12-n05-id-v01/results-and-remaining-identity-v08.md)
 
-이번 단계는 기획입니다. 제품 수정·제품 검사·실제 모델·환경/전송 프로브0회, 문서 정합성18개 점검과 선택 원본178개 보존 확인을 기록했습니다. 직전15호출·유효14·실패1·미실행3, 유효3회 비교2/6은 그대로이며 새 의미 정답 승인이나 M1 완료를 뜻하지 않습니다. 실제 제어 연결·새18건 평가, 전체72건/제어12개·독립 자료·F01부터의 전체 흐름은 별도 남습니다.
+전체 회귀는 미통과이며 실패 항목 직렬 진단3/10로 대체하지 않습니다. 집중151/151과 작성 정상18슬롯은 실제 모델의 의미 정확성·반복 일관성·사용자 최종 승인·M1 완료를 뜻하지 않습니다. 과거 실제15호출·유효14·실패1·미실행3·유효3회 비교2/6과 모든 이전 실패를 보존합니다. 과거 원응답15개는 새 버전으로 채택하지 않았으며 분류만 대조하면7개 응답에서9개 결정 차이가 남습니다. 전체72건/제어12개·독립 자료·F01부터의 전체 흐름·외부 정답표12개 의존은 남습니다. [공개 범위](ai-review-implementations/2026-12-12-n05-id-v01/PUBLIC-SOURCE-NOTES-identity-v08.md)
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.
