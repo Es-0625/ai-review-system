@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 준비·검사·Worker 계측 — 2026-12-12
+
+[결과](ai-review-implementations/2026-12-12-n05-phase-v01/results-and-remaining-phase-v01.md) · [단계 대조](ai-review-implementations/2026-12-12-n05-phase-v01/records/phase-v01/phase-comparison.md) · [다음 범위](ai-review-implementations/2026-12-12-n05-phase-v01/next-scope-and-resume-phase-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-phase-v01/START-HERE-phase-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-phase-v01/PUBLIC-SOURCE-NOTES-phase-v01.md). 고정10개1회·통과3·취소7, Worker21개 종료 관찰, 취소 후 생성1개. 관찰17/17·집계157/157은 제품 통과와 구분. 선택 원본5844개·기존 실패·R3-B 미확정·제한 승인 보존, 실제 모델/프로브0회.
+
 ## 동일성 경계 적용·로컬 검사 — 2026-12-12
 
 [결과](ai-review-implementations/2026-12-12-n05-id-v01/results-and-remaining-identity-v08.md) · [과거 응답 대조](ai-review-implementations/2026-12-12-n05-id-v01/historical-compatibility-v01.md) · [검사 매핑](ai-review-implementations/2026-12-12-n05-id-v01/local-check-matrix-identity-v08.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-id-v01/START-HERE-identity-v08.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-id-v01/PUBLIC-SOURCE-NOTES-identity-v08.md). 의미0.8·other0.5, 기대4개 변경·200개 유지, 집중151/151 통과, 전체1790/1800·실패0·취소10로 미통과. 실제 모델/프로브0·기존 실패·R3-B 미확정·제한 승인 보존.

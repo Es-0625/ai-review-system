@@ -1,0 +1,59 @@
+{
+  "schema_version": "N05-CANCEL-OBSERVATION-0.1",
+  "observations": [
+    {
+      "case_id": "T01",
+      "trace": "trace-33728-0.jsonl",
+      "abort_after_enter_ms": 20013.426799999997,
+      "workers_created_after_abort": []
+    },
+    {
+      "case_id": "T02",
+      "trace": "trace-34576-0.jsonl",
+      "abort_after_enter_ms": 63514.1942,
+      "workers_created_after_abort": []
+    },
+    {
+      "case_id": "T03",
+      "trace": "trace-37800-0.jsonl",
+      "abort_after_enter_ms": 60010.9058,
+      "workers_created_after_abort": []
+    },
+    {
+      "case_id": "T04",
+      "trace": "trace-37800-0.jsonl",
+      "abort_after_enter_ms": 60780.567299999995,
+      "workers_created_after_abort": []
+    },
+    {
+      "case_id": "T05",
+      "trace": "trace-37800-0.jsonl",
+      "abort_after_enter_ms": 46396.1985,
+      "workers_created_after_abort": [
+        {
+          "worker_thread_id": 9,
+          "created_after_abort_ms": 157.01970000000438,
+          "exit_after_creation_ms": 8.762199999997392,
+          "exit_observed": true,
+          "internal_trace_present": false
+        }
+      ]
+    },
+    {
+      "case_id": "T07",
+      "trace": "trace-45600-0.jsonl",
+      "abort_after_enter_ms": 48166.4319,
+      "workers_created_after_abort": []
+    },
+    {
+      "case_id": "T08",
+      "trace": "trace-45600-0.jsonl",
+      "abort_after_enter_ms": 51630.21459999999,
+      "workers_created_after_abort": []
+    }
+  ],
+  "after_abort_workers": 1,
+  "actual_model_calls": 0,
+  "causal_claim": "The parent observed worker creation after test.signal_abort; internal Worker execution is unavailable when no stream exists. This does not establish model dispatch or a leak.",
+  "product_change": false
+}
