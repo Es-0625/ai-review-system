@@ -1,5 +1,9 @@
 # 문서 색인
 
+## T01 단계·준비·수용 조건 적용 — 2026-12-12
+
+[결과](ai-review-implementations/2026-12-12-n05-t01-v01/results-and-remaining-t01-v01.md) · [구현](ai-review-implementations/2026-12-12-n05-t01-v01/implementation-t01-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-t01-v01/t01-evidence-summary-v01.json) · [재개](ai-review-implementations/2026-12-12-n05-t01-v01/START-HERE-t01-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-t01-v01/PUBLIC-SOURCE-NOTES-t01-v01.md). 새 경계41·기존 회귀15 통과. 원본29,637개·최초 차단·중간 실패 보존. 전체 필수 목록125파일로 확장, 실제 고정/전체 검증과 의미0.8 평가는 미실행입니다.
+
 ## T01 시간 기준·전체 수용 명세 — 2026-12-12
 
 [주 계획](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/t01-and-full-acceptance-plan-v01.md) · [실행·검사 계약](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/execution-and-local-checks-v01.md) · [고정10개](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/fixed-ten-selection-v01.json) · [현재123파일](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/required-test-files-v01.json) · [문서 점검](ai-review-planning/2026-12-12-n05-t01-acceptance-v01/document-check-v01.md). 문서24/24·선택 원본5363개 변경0. 적용·제품 검사·실제 평가 전이며 직전77/77과 실패/미확정을 그대로 보존합니다.

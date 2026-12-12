@@ -1,0 +1,256 @@
+{
+  "schema_version": "N05-T01-LOCAL-RESULT-0.1",
+  "date": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "stage": "N05-P3",
+  "M1_complete": false,
+  "candidate_sha256": "39ef7fa24a56b381eb875b3c465508022a01b50b5eb6051c7d7c996aa735b6e2",
+  "local_groups": {
+    "boundaries": {
+      "status": "passed",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "guard": false,
+      "test_count": 41,
+      "passed": 41,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "tap_counts": {
+        "test_count": 41,
+        "passed": 41,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "count_match": true,
+      "candidate_sha256": "39ef7fa24a56b381eb875b3c465508022a01b50b5eb6051c7d7c996aa735b6e2",
+      "candidate_sha256_after": "39ef7fa24a56b381eb875b3c465508022a01b50b5eb6051c7d7c996aa735b6e2",
+      "actual_model_calls": 0,
+      "actual_environment_or_transport_probes": 0,
+      "full_proof_issued": false,
+      "fixed_ten": false,
+      "full_suite": false,
+      "automatic_retry": false
+    },
+    "regression": {
+      "status": "passed",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "guard": false,
+      "test_count": 15,
+      "passed": 15,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "tap_counts": {
+        "test_count": 15,
+        "passed": 15,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "count_match": true,
+      "candidate_sha256": "39ef7fa24a56b381eb875b3c465508022a01b50b5eb6051c7d7c996aa735b6e2",
+      "candidate_sha256_after": "39ef7fa24a56b381eb875b3c465508022a01b50b5eb6051c7d7c996aa735b6e2",
+      "actual_model_calls": 0,
+      "actual_environment_or_transport_probes": 0,
+      "full_proof_issued": false,
+      "fixed_ten": false,
+      "full_suite": false,
+      "automatic_retry": false
+    }
+  },
+  "local_passed": 56,
+  "local_failed": 0,
+  "boundaries": {
+    "L01": [
+      "L01 production budgets remain 30/20/5/60/70 seconds",
+      "L01 normal phases share native owner and wait for real Worker exit"
+    ],
+    "L02": [
+      "L02 preparation missing prevents verification",
+      "L02 preparation error prevents verification",
+      "L02 preparation deadline waits for late body and prevents next dispatch"
+    ],
+    "L03": [
+      "L03 verification timeout rejects late success and retains observed elapsed"
+    ],
+    "L04": [
+      "L04 blocked event loop late return fails preparation",
+      "L04 blocked event loop late return fails verification"
+    ],
+    "L05": [
+      "L05 cancellation during preparation quiesces owned Worker",
+      "L05 cancellation during verification quiesces owned Worker"
+    ],
+    "L06": [
+      "L06 known body failure wins over unavailable cleanup and poisons admission",
+      "L06 late cleanup completion over its limit cannot pass"
+    ],
+    "L07": [
+      "L07 external owned containment native-timeout",
+      "L07 external owned containment sync-stall"
+    ],
+    "L08": [
+      "L08/L12 acceptance rejects spec-only",
+      "L08/L12 acceptance rejects count mismatch",
+      "L08/L12 acceptance rejects missing file",
+      "L08/L12 acceptance rejects duplicate file",
+      "L08/L12 acceptance rejects changed code",
+      "L08/L12 acceptance rejects missing file accounting",
+      "L08/L12 acceptance rejects different run",
+      "L08/L12 acceptance rejects duplicate phase boundary",
+      "L08/L12 acceptance rejects missing PID",
+      "L08/L12 acceptance rejects claimed cleanup without tree observation",
+      "L08/L12 acceptance rejects missing Worker exit",
+      "L08/L12 acceptance rejects known failure with missing TAP",
+      "L08 cleanup without required Worker observations blocks acceptance",
+      "L08 record write failure cannot issue a passing stage record"
+    ],
+    "L09": [
+      "L09 full 4723 authored seed set and normal Windows long path pass; one missing blocks",
+      "L09 missing inventory or manifest is unavailable before spawn",
+      "L09 production pre-spawn wrapper refuses an incomplete copy"
+    ],
+    "L10": [
+      "L10 modified inventory fails exact-byte readiness",
+      "L10 modified manifest fails exact-byte readiness",
+      "L10 modified seed fails exact-byte readiness",
+      "L10 path escape is rejected even in an authored matching inventory",
+      "L10 changed non-location metadata cannot be legitimized by a new hash",
+      "L10 wrong-root metadata and forged rebinding flag fail"
+    ],
+    "L11": [
+      "L11 exactly two location changes preserve original and current byte bindings"
+    ],
+    "L12": [
+      "L08/L12 acceptance rejects spec-only",
+      "L08/L12 acceptance rejects count mismatch",
+      "L08/L12 acceptance rejects missing file",
+      "L08/L12 acceptance rejects duplicate file",
+      "L08/L12 acceptance rejects changed code",
+      "L08/L12 acceptance rejects missing file accounting",
+      "L08/L12 acceptance rejects different run",
+      "L08/L12 acceptance rejects duplicate phase boundary",
+      "L08/L12 acceptance rejects missing PID",
+      "L08/L12 acceptance rejects claimed cleanup without tree observation",
+      "L08/L12 acceptance rejects missing Worker exit",
+      "L08/L12 acceptance rejects known failure with missing TAP"
+    ],
+    "L13": [
+      "L13 fixed ten failed starts no full suite and never retries",
+      "L13 fixed ten unquiesced starts no full suite and never retries"
+    ],
+    "L14": [
+      "L14 authored complete evidence exercises acceptance but issues no real proof"
+    ]
+  },
+  "preparation": {
+    "existing_status": "passed",
+    "additional_status": "passed",
+    "verified_seeds": 4723,
+    "exact_unchanged_seeds": 4721,
+    "allowed_rebindings": 2
+  },
+  "preservation": {
+    "status": "passed",
+    "selected_original_files": 29637,
+    "selected_original_bytes": 1346199467,
+    "original_changes": [],
+    "copied_baseline_files": 5877,
+    "changed_paths": [
+      {
+        "path": "candidate/test/m07-latency-check-kinds.test.mjs",
+        "before_sha256": "0a5b7d3a06b7bc1118e91a026745d703d834dd0312f6698fd181c7afc6e8d7e4",
+        "after_sha256": "8769cc74cebeb87bbf8689d938d3cc199aff4fa862e3c7f21693a316bf44b796"
+      },
+      {
+        "path": "candidate/test/m07-latency-test-lifecycle.mjs",
+        "before_sha256": "d7c035aefb558edb4c3d8c87836703a33c4850694bae9fd4bd84d232cc3de447",
+        "after_sha256": "0f4c52969099418aa1e6e86e6a645b7a5784d614f901e102c4fe262025f48b0c"
+      },
+      {
+        "path": "records/copy-completion.json",
+        "before_sha256": "ff5dec7f54d985559fc6385ce8dacd31046457a306272bce684e7bbe3a04f805",
+        "after_sha256": "4e1de603eb42bfa464f4bcc62fa78a32d6c8057594cfd7a21d0917303a69a1d3"
+      },
+      {
+        "path": "records/preparation-dependencies.json",
+        "before_sha256": "2d6c49a9e030a8251756c06fe9d5d54d137e780973c17c821ce743cd19cf9784",
+        "after_sha256": "cb2b24d66b82d93dd93aae8e3b82b94bde016cf047503856171e0241c5503881"
+      }
+    ],
+    "unexpected_changes": [],
+    "existing_non_test_candidate_files_unchanged": 275,
+    "policy_v08_and_plan_files_unchanged": 50,
+    "required_full_test_files": 125,
+    "whole_workspace_audit": false
+  },
+  "candidate_changes": {
+    "changed_existing": [
+      {
+        "path": "candidate/test/m07-latency-check-kinds.test.mjs",
+        "before_sha256": "0a5b7d3a06b7bc1118e91a026745d703d834dd0312f6698fd181c7afc6e8d7e4",
+        "after_sha256": "8769cc74cebeb87bbf8689d938d3cc199aff4fa862e3c7f21693a316bf44b796"
+      },
+      {
+        "path": "candidate/test/m07-latency-test-lifecycle.mjs",
+        "before_sha256": "d7c035aefb558edb4c3d8c87836703a33c4850694bae9fd4bd84d232cc3de447",
+        "after_sha256": "0f4c52969099418aa1e6e86e6a645b7a5784d614f901e102c4fe262025f48b0c"
+      }
+    ],
+    "added": [
+      "candidate/acceptance-v01/aggregate.mjs",
+      "candidate/acceptance-v01/dependency-pins.json",
+      "candidate/acceptance-v01/readiness.mjs",
+      "candidate/acceptance-v01/stages.mjs",
+      "candidate/acceptance-v01/supervisor.mjs",
+      "candidate/test/support/t01-owned-child-v01.mjs",
+      "candidate/test/t01-acceptance-boundaries-v01.test.mjs",
+      "candidate/test/t01-stage-boundaries-v01.test.mjs"
+    ],
+    "old_non_test_candidate_files_unchanged": 275
+  },
+  "required_full_files": 125,
+  "fixed_ten_run": false,
+  "full_suite_run": false,
+  "full_proof_issued": false,
+  "actual_model_calls": 0,
+  "actual_environment_or_transport_probes": 0,
+  "live_08_ready": false,
+  "R3_B": "undetermined",
+  "approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "user_final_semantic_review": "not_run",
+  "failures_preserved": [
+    {
+      "run": "boundaries-run-01",
+      "status": "pre_spawn_blocked",
+      "tests_started": 0,
+      "cause": "Windows non-native realpath on extended path returned EISDIR"
+    },
+    {
+      "run": "boundaries-run-02",
+      "passed": 40,
+      "failed": 1,
+      "cause": "child inherited NODE_TEST_CONTEXT and assertion incorrectly expected a final summary from an intentionally non-exiting process"
+    }
+  ],
+  "remaining": [
+    "fixed/full execution collector connection and complete owned-process-tree evidence",
+    "fixed ten and full125 execution on final bound candidate",
+    "actual meaning0.8 reconnection/environment/transport and18cases",
+    "comparison72/control12 impact scope, independent data, user final semantic review, M1 acceptance"
+  ]
+}

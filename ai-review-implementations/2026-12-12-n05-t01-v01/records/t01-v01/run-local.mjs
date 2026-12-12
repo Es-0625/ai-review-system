@@ -1,0 +1,21 @@
+import fs from 'node:fs';import {join,resolve} from 'node:path';import {spawn} from 'node:child_process';
+import {candidateSnapshot} from '../../candidate/evaluation/preflight.mjs';
+import {inspectAcceptancePreparation} from '../../candidate/acceptance-v01/readiness.mjs';
+import {countsOf} from '../../candidate/scripts/test-run-profile-latency-v01.mjs';
+const HERE=import.meta.dirname,ROOT=resolve(HERE,'../..'),group=process.argv[2],version=process.argv[3]??'01';
+const groups={boundaries:['t01-stage-boundaries-v01.test.mjs','t01-acceptance-boundaries-v01.test.mjs'],regression:['m07-latency-test-lifecycle.test.mjs','m07-latency-track.test.mjs','track-order-v01.test.mjs']};
+if(!groups[group]||!/^\d{2}$/.test(version))throw new Error('Unknown group/version');
+const dir=join(HERE,group+'-run-'+version);fs.mkdirSync(dir);const put=(n,v)=>fs.writeFileSync(join(dir,n),JSON.stringify(v,null,2)+'\n',{flag:'wx'});
+const before=candidateSnapshot();put('candidate-before.json',before);const prep=inspectAcceptancePreparation(ROOT);put('preparation.json',prep);
+if(prep.status!=='passed'){put('summary.json',{status:prep.status,tests_started:0,actual_model_calls:0});throw new Error('Preparation failed before test child spawn');}
+const env={...process.env};for(const k of Object.keys(env))if(k.startsWith('N05_PHASE_')||k.startsWith('N05_DETAIL_')||k.startsWith('N05_ACCEPTANCE_'))delete env[k];
+const args=['--test','--test-concurrency=1','--test-reporter=spec','--test-reporter-destination=stdout','--test-reporter=tap','--test-reporter-destination='+join(dir,'raw.tap'),...groups[group].map(n=>join(ROOT,'candidate/test',n))];
+put('start.json',{group,files:groups[group],file_concurrency:1,candidate_sha256:before.sha256,actual_model_calls:0,actual_environment_or_transport_probes:0,fixed_ten:false,full_suite:false,automatic_retry:false});
+const out=fs.openSync(join(dir,'raw.spec.txt'),'wx'),err=fs.openSync(join(dir,'raw.stderr.txt'),'wx');let stdout='',error=null,guard=false;const c=spawn(process.execPath,args,{cwd:ROOT,env,stdio:['ignore','pipe','pipe'],windowsHide:true});
+put('process-start.json',{pid:c.pid,parent_pid:process.pid});console.log(JSON.stringify({group,status:'running',pid:c.pid,candidate:before.sha256}));
+c.stdout.on('data',b=>{stdout+=b;fs.writeSync(out,b);});c.stderr.on('data',b=>fs.writeSync(err,b));c.on('error',e=>error=e.message);
+const timer=setTimeout(()=>{guard=true;spawn('taskkill',['/PID',String(c.pid),'/T','/F'],{windowsHide:true,stdio:'ignore'});},240000);
+const ended=await new Promise(r=>c.on('close',(exit_code,signal)=>r({exit_code,signal})));clearTimeout(timer);fs.closeSync(out);fs.closeSync(err);
+const counts=countsOf(stdout),tap=fs.readFileSync(join(dir,'raw.tap'),'utf8'),tapCounts=countsOf(tap.replace(/^# /gm,'')),after=candidateSnapshot(),same=Object.keys(counts).every(k=>counts[k]===tapCounts[k]);
+const passed=ended.exit_code===0&&!guard&&!error&&counts.test_count>0&&counts.passed===counts.test_count&&['failed','cancelled','skipped','todo'].every(k=>counts[k]===0)&&same&&before.sha256===after.sha256;
+const result={status:passed?'passed':'failed',...ended,error,guard,...counts,tap_counts:tapCounts,count_match:same,candidate_sha256:before.sha256,candidate_sha256_after:after.sha256,actual_model_calls:0,actual_environment_or_transport_probes:0,full_proof_issued:false,fixed_ten:false,full_suite:false,automatic_retry:false};put('summary.json',result);console.log(JSON.stringify(result));process.exitCode=passed?0:1;
