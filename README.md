@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 고정 실행0.1: M1 미완료, N05-P3. 사전검사 후 고정10개를 각1회 실행해8개 통과·T03/T04 시간 초과2건을 기록했습니다. 소유 자원 종료는 모두 확인됐고, 전체126파일은 조건에 따라 차단됐습니다. 기존 원본·실패·R3-B 미확정·제한 승인 유지, 실제 모델/프로브0회입니다.**
+**현재 상태 — 시간 판정 분리0.1: M1 미완료, N05-P3. 기능 검증·처리시간 요구·소유 자원 종료를 나눴습니다. 로컬54/54 통과, 임시 진단 상한에서 T03/T04 각1회 기능 검증 완료(129.511초/92.551초), 성능 요구 없음·미평가입니다.180초는 검증된 정상 상한이 아니며 전체 수용·반복 일관성·실제 모델 평가는 남습니다. 원본·실패·R3-B 미확정·제한 승인 유지입니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| 기능·처리시간·중단 판정 분리 | [규약](ai-review-implementations/2026-12-12-n05-time-v01/time-decision-protocol-v01.md) · [결과](ai-review-implementations/2026-12-12-n05-time-v01/results-and-remaining-time-v01.md) · [재개](ai-review-implementations/2026-12-12-n05-time-v01/START-HERE-time-v01.md) |
 | 고정10개 실행·전체 차단 | [결과](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-fixed-full-v01.md) · [집계](ai-review-implementations/2026-12-12-n05-collector-v01/fixed-full-evidence-summary-v01.json) · [재개 안내](ai-review-implementations/2026-12-12-n05-collector-v01/START-HERE-fixed-full-v01.md) |
 | 고정·전체 실행기와 소유 프로세스 관찰 | [결과](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-collector-v01.md) · [구현](ai-review-implementations/2026-12-12-n05-collector-v01/implementation-collector-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-collector-v01/START-HERE-collector-v01.md) |
 | T01 단계·준비·수용 조건 적용 | [결과](ai-review-implementations/2026-12-12-n05-t01-v01/results-and-remaining-t01-v01.md) · [구현 범위](ai-review-implementations/2026-12-12-n05-t01-v01/implementation-t01-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-t01-v01/START-HERE-t01-v01.md) |
@@ -82,8 +83,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-별도 적용본에서 T03·T04의 준비·첫 배치·독립 확인·캐시 재검사·다음 배치·정리 구간에 시간과 대기 사유 기록을 추가해 지연 위치를 좁힙니다. 원래 검증 조건·Worker 경로·60초 제한을 우선 유지합니다. 이번 고정 계획v02는 사용됐으며 재사용하지 않습니다. [재개 절차](ai-review-implementations/2026-12-12-n05-collector-v01/START-HERE-fixed-full-v01.md)
+기능·성능·종료 판정을 공통 수용 보고서에 연결하고, 진단용 상한과 정식 재개 조건의 적용 범위를 명시한 뒤 로컬 검사로 확인합니다. 이번180초/외부195초는 한 번의 진단을 위한 임시 가정이며 정상 시간이나 사용자 비용 한도가 아닙니다. [규약](ai-review-implementations/2026-12-12-n05-time-v01/time-decision-protocol-v01.md)
 
-보완 후 새 계획·새 실행 폴더에서 고정10개가 모두 통과하고 종료가 확인돼야 같은 후보의 전체126파일을1회 실행할 수 있습니다. 현재 전체 통과 증명은 없고 실제 의미0.8 평가·사용자 최종 의미 확인·M1 종합은 남습니다. [결과와 한계](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-fixed-full-v01.md)
+그 뒤 새 계획·새 폴더에서 고정10개가 모두 유효하고 종료가 확인될 때만 전체127파일을 진행합니다. 기존126개를 모두 유지하고 새 시간 검사1파일을 추가했습니다. 이번 두 진단으로 전체 증명·반복 일관성·실제 모델 의미 정확성·M1 완료를 승인하지 않습니다. [재개 안내](ai-review-implementations/2026-12-12-n05-time-v01/START-HERE-time-v01.md)
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.

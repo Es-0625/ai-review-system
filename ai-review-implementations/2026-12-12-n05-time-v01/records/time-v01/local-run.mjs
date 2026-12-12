@@ -1,0 +1,12 @@
+import fs from 'node:fs';import {join,resolve} from 'node:path';import {randomUUID} from 'node:crypto';
+import {candidateSnapshot} from '../../candidate/evaluation/preflight.mjs';
+import {ownedRun,hash,put} from '../../candidate/acceptance-v02/owned-run.mjs';
+import {collectShard} from '../../candidate/acceptance-v02/collect.mjs';
+const ROOT=resolve(import.meta.dirname,'../..'),name=process.argv[2];if(!/^local-run-\d{2}$/.test(name??''))throw new Error('New explicit local run label required');
+const dir=join(import.meta.dirname,name),files=['candidate/test/time-separation-v01.test.mjs','candidate/test/collector-boundaries-v01.test.mjs'].map(p=>join(ROOT,p));
+const before=candidateSnapshot(join(ROOT,'candidate')),bindings={run_id:randomUUID(),candidate_sha256:before.sha256,plan_sha256:hash(fs.readFileSync(join(ROOT,'measurement-plan-time-v01.json')))};
+await ownedRun({root:ROOT,directory:dir,files,bindings,shardId:'local-checks',concurrency:1});
+const report=collectShard(dir,{expectedBindings:bindings,expectedFiles:files,expectedConcurrency:1});put(join(dir,'collected.json'),report);
+const after=candidateSnapshot(join(ROOT,'candidate'));
+const result={status:report.status==='passed'&&before.sha256===after.sha256?'passed':report.status==='passed'?'failed':report.status,candidate_sha256:before.sha256,candidate_sha256_after:after.sha256,counts:report.counts,errors:report.errors,quiescent:report.job?.quiescent,job_process_observations:report.job?.total_processes,worker_pairs:report.workers?.length,actual_model_calls:0,full_suite:false,full_proof_issued:false};
+put(join(dir,'summary.json'),result);console.log(JSON.stringify(result));process.exitCode=result.status==='passed'?0:1;

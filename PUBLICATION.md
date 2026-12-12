@@ -184,3 +184,10 @@
 [결과](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-fixed-full-v01.md)·[집계](ai-review-implementations/2026-12-12-n05-collector-v01/fixed-full-evidence-summary-v01.json)·[재개 안내](ai-review-implementations/2026-12-12-n05-collector-v01/START-HERE-fixed-full-v01.md)와 선별 검사 결과 등 신규5개 파일을 공개했습니다. 기존 코드와 이전 결과는 변경하지 않았습니다. 고정8통과/2시간 초과, 전체 시작0, 보존 검사와 기록 대조 결과를 구분합니다.
 
 원시 출력·전체 개인 경로·비공개 기대표·중복 사본은 로컬에 보존합니다. 공개본은 독립 재현 묶음이 아니며 실제 모델 정확성·반복 일관성·사용자 의미 승인·M1 완료를 뜻하지 않습니다. [공개 범위](ai-review-implementations/2026-12-12-n05-collector-v01/PUBLIC-SOURCE-NOTES-fixed-full-v01.md) · [갱신 명세](reports/publication-update-2026-12-12-fixed-full-v01.json)
+
+
+## 시간 판정 분리0.1 공개
+
+[규약](ai-review-implementations/2026-12-12-n05-time-v01/time-decision-protocol-v01.md)·[결과](ai-review-implementations/2026-12-12-n05-time-v01/results-and-remaining-time-v01.md)·[집계](ai-review-implementations/2026-12-12-n05-time-v01/time-evidence-summary-v01.json)와 변경/추가 코드·선별 검사 자료 신규22개를 공개했습니다. 기존 후보·원실험·실패는 유지합니다. 로컬54개 통과, 진단2개 기능 완료와 성능 미평가, 정상 상한 미확정을 구분합니다.
+
+원시 출력·개인 경로·비공개 기대표·중복 사본은 로컬에 보존합니다. 공개본은 독립 재현 묶음이 아닙니다. 전체 수용·반복 일관성·실제 모델 정확성·의미 승인·M1 완료로 확대하지 않습니다. [공개 범위](ai-review-implementations/2026-12-12-n05-time-v01/PUBLIC-SOURCE-NOTES-time-v01.md) · [갱신 명세](reports/publication-update-2026-12-12-time-v01.json)

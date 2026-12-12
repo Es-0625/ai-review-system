@@ -1,0 +1,472 @@
+{
+  "schema_version": "N05-TIME-SEPARATION-RESULT-0.1",
+  "stage": "N05-P3",
+  "M1_complete": false,
+  "candidate_sha256": "2d1c15f73910d9afa087e5cacf8f46fac3335ca90ee2e82ec5cf4cf64a93b4a1",
+  "source_candidate_sha256": "32fb8ad67b7e4baf74678d03d8c14117e27e484248969c4a33c1a99e4db21219",
+  "local_checks": {
+    "new_time_axes": 25,
+    "existing_collector": 29,
+    "total": 54,
+    "passed": 54,
+    "failed": 0,
+    "cancelled": 0
+  },
+  "diagnostic_cases": [
+    {
+      "id": "T03",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 129511.363,
+      "functional": "passed",
+      "performance": "not_assessed",
+      "performance_requirement": null,
+      "safety": "settled",
+      "observation_primary_phases": "passed",
+      "legacy_comparison": {
+        "limit_ms": 60000,
+        "observed_over": true,
+        "counterfactual_old_run_outcome": "not_inferred"
+      },
+      "phases": [
+        {
+          "stage": "diagnostic.prepare",
+          "status": "fulfilled",
+          "duration_ms": 695.6879,
+          "start_ms": 87.6446,
+          "end_ms": 783.3325
+        },
+        {
+          "stage": "diagnostic.first_batch",
+          "status": "fulfilled",
+          "duration_ms": 49713.808300000004,
+          "start_ms": 823.2204,
+          "end_ms": 50537.0287
+        },
+        {
+          "stage": "diagnostic.independent_read",
+          "status": "returned",
+          "duration_ms": 4994.6702000000005,
+          "start_ms": 50541.579,
+          "end_ms": 55536.2492
+        },
+        {
+          "stage": "diagnostic.cached_batch",
+          "status": "fulfilled",
+          "duration_ms": 8848.746700000003,
+          "start_ms": 55536.2849,
+          "end_ms": 64385.0316
+        },
+        {
+          "stage": "diagnostic.next_batch",
+          "status": "fulfilled",
+          "duration_ms": 65209.818699999996,
+          "start_ms": 64385.07,
+          "end_ms": 129594.8887
+        },
+        {
+          "stage": "test.cleanup",
+          "status": "fulfilled",
+          "duration_ms": 0.7886999999900581,
+          "start_ms": 129595.9232,
+          "end_ms": 129596.7119
+        }
+      ],
+      "main_thread_evidence": {
+        "count": 7,
+        "interval_union_ms": 23063.638199999987,
+        "nested_intervals_not_summed": true
+      },
+      "native_collected_sha256": "fe5571fe0b63c047c0860df5fe722ecaa8d362a52fb70dcae55ce0e2ecb75fad",
+      "phase_summary_sha256": "fd9fac49b4532dd843464075dabde34d32409b2bfbdf248e8859278045afcbe7",
+      "prior_acceptance_status": "failed",
+      "prior_functional_interpretation": "not_completed",
+      "prior_native_counts": {
+        "test_count": 1,
+        "passed": 0,
+        "failed": 0,
+        "cancelled": 1,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "T04",
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "native_duration_ms": 92551.2035,
+      "functional": "passed",
+      "performance": "not_assessed",
+      "performance_requirement": null,
+      "safety": "settled",
+      "observation_primary_phases": "passed",
+      "legacy_comparison": {
+        "limit_ms": 60000,
+        "observed_over": true,
+        "counterfactual_old_run_outcome": "not_inferred"
+      },
+      "phases": [
+        {
+          "stage": "diagnostic.prepare",
+          "status": "fulfilled",
+          "duration_ms": 600.2481,
+          "start_ms": 70.1112,
+          "end_ms": 670.3593
+        },
+        {
+          "stage": "diagnostic.first_batch",
+          "status": "fulfilled",
+          "duration_ms": 37988.4737,
+          "start_ms": 706.0364,
+          "end_ms": 38694.5101
+        },
+        {
+          "stage": "diagnostic.independent_read",
+          "status": "returned",
+          "duration_ms": 3815.884800000007,
+          "start_ms": 38699.5347,
+          "end_ms": 42515.4195
+        },
+        {
+          "stage": "diagnostic.cached_batch",
+          "status": "fulfilled",
+          "duration_ms": 6314.731599999999,
+          "start_ms": 42515.4482,
+          "end_ms": 48830.1798
+        },
+        {
+          "stage": "diagnostic.next_batch",
+          "status": "fulfilled",
+          "duration_ms": 43783.2263,
+          "start_ms": 48830.2177,
+          "end_ms": 92613.444
+        },
+        {
+          "stage": "test.cleanup",
+          "status": "fulfilled",
+          "duration_ms": 0.9315999999962514,
+          "start_ms": 92617.9274,
+          "end_ms": 92618.859
+        }
+      ],
+      "main_thread_evidence": {
+        "count": 7,
+        "interval_union_ms": 17757.99439999999,
+        "nested_intervals_not_summed": true
+      },
+      "native_collected_sha256": "9abac8fa1f1084646b97210029e7c8afc51d349e98fa90b366ec34b20a89d3de",
+      "phase_summary_sha256": "dffce7cc6b0ff233a550643df9dbbdf8aad35e7837757db45248538d77ea979f",
+      "prior_acceptance_status": "failed",
+      "prior_functional_interpretation": "not_completed",
+      "prior_native_counts": {
+        "test_count": 1,
+        "passed": 0,
+        "failed": 0,
+        "cancelled": 1,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "diagnostic_repetitions": 1,
+  "diagnostic_native_counts": {
+    "test_count": 2,
+    "passed": 2,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "legacy_cutoff_ms": 60000,
+  "temporary_guard_ms": 180000,
+  "temporary_outer_guard_ms": 195000,
+  "guard_basis": "Provisional diagnostic allowance: three times the historical 60-second cutoff; outer guard adds existing 5-second cleanup plus 10-second exit allowances. Not a measured normal-time bound, product SLA, cost budget, or calibrated stall detector.",
+  "normal_duration_calibrated": false,
+  "performance_requirement": null,
+  "trace_integrity_passed": 8,
+  "trace_complete_main": 2,
+  "trace_partial_worker": 6,
+  "worker_create_exit_pairs": 6,
+  "job_process_observations": 6,
+  "external_termination_interventions": 0,
+  "gate_observations": {
+    "scope": "Completed monitor.gate intervals grouped by recorded wait/checkpoint metadata; not CPU time or causal attribution",
+    "cases": [
+      {
+        "id": "T03",
+        "gates": [
+          {
+            "meta": {
+              "checkpoint": "initial_preparation"
+            },
+            "count": 3,
+            "union_ms": 4892.692500000005
+          },
+          {
+            "meta": {
+              "checkpoint": "after_transport"
+            },
+            "count": 12,
+            "union_ms": 3100.258199999996
+          },
+          {
+            "meta": {
+              "checkpoint": "transport_event"
+            },
+            "count": 12,
+            "union_ms": 2738.9171999999976
+          },
+          {
+            "meta": {
+              "checkpoint": "before_actual_dispatch"
+            },
+            "count": 12,
+            "union_ms": 2702.075299999993
+          },
+          {
+            "meta": {
+              "checkpoint": "before_slot_publication"
+            },
+            "count": 12,
+            "union_ms": 2642.218800000007
+          },
+          {
+            "meta": {
+              "checkpoint": "before_adoption"
+            },
+            "count": 12,
+            "union_ms": 2557.951200000005
+          },
+          {
+            "meta": {
+              "checkpoint": "before_slot"
+            },
+            "count": 12,
+            "union_ms": 2519.7102000000054
+          },
+          {
+            "meta": {
+              "checkpoint": "before_dispatch"
+            },
+            "count": 12,
+            "union_ms": 2509.0812000000096
+          },
+          {
+            "meta": {
+              "checkpoint": "before_batch_completion_publication"
+            },
+            "count": 3,
+            "union_ms": 647.3033000000069
+          },
+          {
+            "meta": {
+              "checkpoint": "after_batch_result_publication"
+            },
+            "count": 3,
+            "union_ms": 618.7662000000128
+          },
+          {
+            "meta": {
+              "checkpoint": "after_batch_completion_publication"
+            },
+            "count": 3,
+            "union_ms": 608.5619999999908
+          },
+          {
+            "meta": {
+              "checkpoint": "before_batch_publication"
+            },
+            "count": 3,
+            "union_ms": 573.752999999997
+          },
+          {
+            "meta": {
+              "checkpoint": "before_predecessor_check"
+            },
+            "count": 3,
+            "union_ms": 427.40369999999575
+          }
+        ]
+      },
+      {
+        "id": "T04",
+        "gates": [
+          {
+            "meta": {
+              "checkpoint": "initial_preparation"
+            },
+            "count": 3,
+            "union_ms": 3635.939699999998
+          },
+          {
+            "meta": {
+              "checkpoint": "after_transport"
+            },
+            "count": 12,
+            "union_ms": 1769.0351000000046
+          },
+          {
+            "meta": {
+              "checkpoint": "before_slot"
+            },
+            "count": 12,
+            "union_ms": 1766.036900000006
+          },
+          {
+            "meta": {
+              "checkpoint": "transport_event"
+            },
+            "count": 12,
+            "union_ms": 1761.456999999973
+          },
+          {
+            "meta": {
+              "checkpoint": "before_actual_dispatch"
+            },
+            "count": 12,
+            "union_ms": 1759.7365999999806
+          },
+          {
+            "meta": {
+              "checkpoint": "before_dispatch"
+            },
+            "count": 12,
+            "union_ms": 1730.113100000006
+          },
+          {
+            "meta": {
+              "checkpoint": "before_adoption"
+            },
+            "count": 12,
+            "union_ms": 1704.8304999999982
+          },
+          {
+            "meta": {
+              "checkpoint": "before_slot_publication"
+            },
+            "count": 12,
+            "union_ms": 1652.9476000000195
+          },
+          {
+            "meta": {
+              "checkpoint": "before_batch_publication"
+            },
+            "count": 3,
+            "union_ms": 474.02010000000155
+          },
+          {
+            "meta": {
+              "checkpoint": "after_batch_completion_publication"
+            },
+            "count": 3,
+            "union_ms": 457.1286000000109
+          },
+          {
+            "meta": {
+              "checkpoint": "before_batch_completion_publication"
+            },
+            "count": 3,
+            "union_ms": 420.6990000000078
+          },
+          {
+            "meta": {
+              "checkpoint": "after_batch_result_publication"
+            },
+            "count": 3,
+            "union_ms": 406.05189999999857
+          },
+          {
+            "meta": {
+              "checkpoint": "before_predecessor_check"
+            },
+            "count": 3,
+            "union_ms": 363.5278999999939
+          }
+        ]
+      }
+    ]
+  },
+  "original_preservation": {
+    "status": "passed",
+    "scope": "Selected historical originals plus source candidate/data and sealed collector/fixed-run records; not all workspace",
+    "files": 43675,
+    "bytes": 1928752373,
+    "changes": [],
+    "actual_model_calls": 0
+  },
+  "application_audit": {
+    "status": "passed",
+    "source_candidate_sha256": "32fb8ad67b7e4baf74678d03d8c14117e27e484248969c4a33c1a99e4db21219",
+    "candidate_sha256": "2d1c15f73910d9afa087e5cacf8f46fac3335ca90ee2e82ec5cf4cf64a93b4a1",
+    "changed_existing": [
+      "candidate/acceptance-v01/dependency-pins.json",
+      "candidate/acceptance-v02/owned-run.mjs",
+      "candidate/test/m07-latency-finalization-write.test.mjs",
+      "records/copy-completion.json",
+      "records/preparation-dependencies.json"
+    ],
+    "new_candidate_files": [
+      "candidate/test/time-separation-v01.test.mjs",
+      "candidate/time-v01/assess.mjs",
+      "candidate/time-v01/policy.mjs",
+      "candidate/time-v01/trace-reader.mjs",
+      "candidate/time-v01/trace.mjs"
+    ],
+    "unchanged_candidate_files": 449,
+    "policy_files_unchanged": 50,
+    "original_assertions_unchanged": 63,
+    "source_worker_and_evidence_code_unchanged": true,
+    "location_only_rebindings": 2,
+    "required_full_files": 127,
+    "previous_required_files_retained": 126,
+    "local_checks": 54,
+    "actual_model_calls": 0,
+    "full_suite_executed": false,
+    "R3_B": "undetermined",
+    "approval_expanded": false
+  },
+  "setup_failure_preserved": {
+    "status": "failed",
+    "script": "prepare.py",
+    "stage": "copy_selected_source",
+    "observed_error": "Windows extended path prefix was duplicated for a resolved long path",
+    "winerrors": [
+      3,
+      2,
+      123
+    ],
+    "source_modified": false,
+    "candidate_tests_started": 0,
+    "model_calls": 0,
+    "recovery": "Idempotent prefix in prepare-v02.py; preserve existing copied files and compare bytes before reusing; create missing files only"
+  },
+  "actual_model_calls": 0,
+  "actual_environment_or_transport_probes": 0,
+  "full_suite_started": false,
+  "full_proof_issued": false,
+  "required_full_files": 127,
+  "previous_required_files_retained": 126,
+  "R3_B": "undetermined",
+  "approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "user_final_semantic_review": "not_run",
+  "repeat_consistency_verified": false,
+  "actual_model_semantic_accuracy_verified": false,
+  "general_full_report_integration_completed": false
+}

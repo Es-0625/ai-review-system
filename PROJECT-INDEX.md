@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 기능·처리시간·중단 판정 분리0.1
+
+[규약](ai-review-implementations/2026-12-12-n05-time-v01/time-decision-protocol-v01.md) · [결과](ai-review-implementations/2026-12-12-n05-time-v01/results-and-remaining-time-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-time-v01/time-evidence-summary-v01.json) · [재개](ai-review-implementations/2026-12-12-n05-time-v01/START-HERE-time-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-time-v01/PUBLIC-SOURCE-NOTES-time-v01.md). 로컬54개 통과, 임시 상한 진단T03/T04 각1회 기능 완료. 성능 요구 없음·미평가,180초 정상 상한 미확정, 전체127파일·반복 일관성·실제 모델 평가 미완료입니다.
+
 ## 고정10개 실제 로컬 실행0.1
 
 [결과](ai-review-implementations/2026-12-12-n05-collector-v01/results-and-remaining-fixed-full-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-collector-v01/fixed-full-evidence-summary-v01.json) · [재개](ai-review-implementations/2026-12-12-n05-collector-v01/START-HERE-fixed-full-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-collector-v01/PUBLIC-SOURCE-NOTES-fixed-full-v01.md). 고정10개 각1회에서8통과·T03/T04 시간 초과2건, 모든 자원 종료 확인, 전체126파일 차단. 원본·실패·R3-B 미확정·제한 승인 유지. 실제 모델 평가0회입니다.
