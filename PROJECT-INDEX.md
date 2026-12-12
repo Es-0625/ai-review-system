@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 취소 시험 대기 순서·시간 초과 정리 — 2026-12-12
+
+[결과](ai-review-implementations/2026-12-12-n05-track-v01/results-and-remaining-track-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-track-v01/track-evidence-summary-v01.json) · [다음 조건](ai-review-implementations/2026-12-12-n05-track-v01/next-scope-track-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-track-v01/START-HERE-track-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-track-v01/PUBLIC-SOURCE-NOTES-track-v01.md). 두 버전의 제어 순서 진단과 시험 도구 보완 뒤 관련77/77 통과. 제품275파일 유지, 최초 준비 실패·과거 실패·원본23593개 보존. 전체123파일·의미0.8 평가는 미실행입니다.
+
 ## 독립 검사 내 공유·T02 통과·취소 실패 — 2026-12-12
 
 [결과](ai-review-implementations/2026-12-12-n05-scope-v01/results-and-remaining-scope-v01.md) · [수치](ai-review-implementations/2026-12-12-n05-scope-v01/scope-evidence-summary-v01.json) · [다음 조건](ai-review-implementations/2026-12-12-n05-scope-v01/next-scope-scope-v01.md) · [재개 안내](ai-review-implementations/2026-12-12-n05-scope-v01/START-HERE-scope-v01.md) · [공개 범위](ai-review-implementations/2026-12-12-n05-scope-v01/PUBLIC-SOURCE-NOTES-scope-v01.md). 새25/25·저장2/2·T02 1회 통과와 별개로 취소 묶음은 최종 집계 없이 미종료입니다. 기존 원본17634개·실패·R3-B 미확정·제한 승인 보존, 실제 모델/프로브0회.

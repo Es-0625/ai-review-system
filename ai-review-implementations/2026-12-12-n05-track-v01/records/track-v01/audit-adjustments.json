@@ -1,0 +1,37 @@
+{
+  "status": "corrected_tool_findings_preserved",
+  "fixture_copy_failure": {
+    "status": "restored_missing_test_fixture_dependency",
+    "source": "<WORKSPACE>\\ai-review-implementations\\2026-12-12-n05-scope-v01\\records\\scope-v01\\copied-before.json",
+    "added_path": "records/scope-v01/copied-before.json",
+    "sha256": "6e453103ff5bd1ac19850e0a35845ea1e89445235cb85b7260ae0c8ca1c06e06",
+    "bytes": 1428172,
+    "required_record_seed_files_present": 4723,
+    "source_bytes_unchanged": true,
+    "candidate_code_changed": false,
+    "original_failure": "integration-run-01",
+    "original_result": {
+      "passed": 0,
+      "failed": 14,
+      "failure_type": "shared before hook ENOENT; individual assertions not reached"
+    },
+    "product_code_changed": false,
+    "retry_reason": "Concrete missing fixture manifest restored; original failed outputs retained",
+    "next_run": "integration-run-02",
+    "repair_helper_initial_check": {
+      "status": "initial_plain_path_existence_check_failed_after_successful_copy",
+      "plain_path_false_missing_count": 11,
+      "extended_path_missing_count": 0,
+      "initial_helper_preserved": "repair-fixture-input-before-path-fix.py",
+      "no_seed_bytes_replaced_by_check": true
+    }
+  },
+  "assertion_audit": {
+    "initial_result": "failed because helper polling assertion was included in the unchanged behavior-assertion comparison",
+    "initial_auditor_sha256": "a72ea81f7dc8b2c25286201ddb7e28597a1e9a6997307cdf6e4db2f75a397723",
+    "current_auditor_sha256": "8488baea14734e24a541f4b5f93dc6fae4c06ae334876cc24a080c75bbc17d65",
+    "correction": "Compare existing test-body assertion lines and separately verify unchanged 10000ms observation bound; lifecycle observe adds cancellation awareness.",
+    "existing_body_assertion_lines_preserved": 6,
+    "product_or_test_code_changed_by_audit_correction": false
+  }
+}

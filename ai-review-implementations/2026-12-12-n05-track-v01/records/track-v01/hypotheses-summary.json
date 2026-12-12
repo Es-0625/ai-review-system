@@ -1,0 +1,83 @@
+{
+  "status": "controlled_risks_reproduced_in_both_versions",
+  "historical_failure_cause_proven": false,
+  "diagnostic_cases": [
+    {
+      "version": "prior",
+      "kind": "H1",
+      "code": 0,
+      "expected_exit_code": 0,
+      "external_guard_fired": false,
+      "candidate_sha256": "7fa9935915bbc60852497ef2222b461bc77d4ea6258794619a1141845c91f1fe",
+      "observed": {
+        "periodic_reply_held": true,
+        "required_gate_pending": true,
+        "release_not_scheduled": true,
+        "monitor_aborted": false,
+        "worker_alive": true,
+        "dispatches": 0
+      },
+      "final_worker_thread_id": -1,
+      "dispatches": 0
+    },
+    {
+      "version": "prior",
+      "kind": "H2",
+      "code": 1,
+      "expected_exit_code": 1,
+      "external_guard_fired": false,
+      "candidate_sha256": "7fa9935915bbc60852497ef2222b461bc77d4ea6258794619a1141845c91f1fe",
+      "observed": {
+        "native_signal_aborted": true,
+        "required_gate_entered": true,
+        "body_pending": true,
+        "monitor_aborted": false,
+        "worker_alive": true,
+        "dispatches": 0
+      },
+      "final_worker_thread_id": -1,
+      "dispatches": 0
+    },
+    {
+      "version": "shared",
+      "kind": "H1",
+      "code": 0,
+      "expected_exit_code": 0,
+      "external_guard_fired": false,
+      "candidate_sha256": "4d209d2813bebbd2b5a07e84b2c8ce2a6f2c10a90be9015daf85996c479aae9d",
+      "observed": {
+        "periodic_reply_held": true,
+        "required_gate_pending": true,
+        "release_not_scheduled": true,
+        "monitor_aborted": false,
+        "worker_alive": true,
+        "dispatches": 0
+      },
+      "final_worker_thread_id": -1,
+      "dispatches": 0
+    },
+    {
+      "version": "shared",
+      "kind": "H2",
+      "code": 1,
+      "expected_exit_code": 1,
+      "external_guard_fired": false,
+      "candidate_sha256": "4d209d2813bebbd2b5a07e84b2c8ce2a6f2c10a90be9015daf85996c479aae9d",
+      "observed": {
+        "native_signal_aborted": true,
+        "required_gate_entered": true,
+        "body_pending": true,
+        "monitor_aborted": false,
+        "worker_alive": true,
+        "dispatches": 0
+      },
+      "final_worker_thread_id": -1,
+      "dispatches": 0
+    }
+  ],
+  "limits": [
+    "Controlled event order reproduces a risk, not the unrecorded chronology of the historical failure.",
+    "Intentional native timeout exits are diagnosis, not failed product acceptance or passing test counts.",
+    "No timing benchmark or causal performance attribution between versions."
+  ]
+}

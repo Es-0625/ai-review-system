@@ -149,3 +149,10 @@
 [결과](ai-review-implementations/2026-12-12-n05-scope-v01/results-and-remaining-scope-v01.md), 새 공유 구현·연결 코드·검사·선별 실행 도구와 수치 신규32개 파일을 추가했습니다. 원래 T02 1회 통과를 기록하되 취소 묶음의 시간 초과·프로세스 미종료·최종 집계 없음과 최초 기록명 실패를 분리해 보존했습니다. 전체 수용·의미 정확성·실제 모델 평가·M1 완료로 확대하지 않습니다.
 
 원시 출력·TAP/JSONL·중첩 사본·전체 백업/보존 목록·비공개 기대표·인증·개인 경로는 로컬에 남깁니다. 공개본은 독립 재현 묶음이나 실행 권한이 아닙니다. [의존성과 한계](ai-review-implementations/2026-12-12-n05-scope-v01/PUBLIC-SOURCE-NOTES-scope-v01.md) · [공개 갱신 명세](reports/publication-update-2026-12-12-scope-v01.json)
+
+
+## 2026-12-12 취소 시험 순서·정리 보완 공개
+
+[결과](ai-review-implementations/2026-12-12-n05-track-v01/results-and-remaining-track-v01.md), 수정 시험·새 검사/보조, 진단/실행 도구·선별 집계 신규26개를 공개했습니다. 고의 시간 초과 진단, 최초 자료 누락14실패, 도구 초기 오류를 최종 관련77개 통과와 구분합니다. 제품 코드·정책·기존 판정은 그대로이며 전체 수용·의미 정확성·실제 모델 평가·M1 완료로 확대하지 않습니다.
+
+원시 TAP/JSONL·진단 이벤트 열·전송 로그·사본·백업·전체 보존 목록·비공개 기대표·개인 경로는 로컬에 남깁니다. 공개본은 독립 재현 묶음이 아니며, 진단 도구는 수정 전 두 후보 바이트를 별도 복원해야 합니다. [의존성과 한계](ai-review-implementations/2026-12-12-n05-track-v01/PUBLIC-SOURCE-NOTES-track-v01.md) · [공개 갱신 명세](reports/publication-update-2026-12-12-track-v01.json)
