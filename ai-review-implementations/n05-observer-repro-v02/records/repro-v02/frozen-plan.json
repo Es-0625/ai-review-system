@@ -1,0 +1,270 @@
+{
+  "schema_version": "N05-OBSERVER-REPRO-PLAN-0.1",
+  "scope": "diagnostic",
+  "cases": [
+    {
+      "id": "R01",
+      "condition": "plain script with inherited observer",
+      "inner_tests": 0,
+      "expected_missing_contexts": 0,
+      "expected_target_context": true,
+      "reporter": null
+    },
+    {
+      "id": "R02",
+      "condition": "nested test with one relative path",
+      "inner_tests": 1,
+      "expected_missing_contexts": 1,
+      "expected_target_context": false,
+      "reporter": null
+    },
+    {
+      "id": "R03",
+      "condition": "nested test with one absolute path",
+      "inner_tests": 1,
+      "expected_missing_contexts": 1,
+      "expected_target_context": false,
+      "reporter": null
+    },
+    {
+      "id": "R04",
+      "condition": "nested test with two paths including Unicode and spaces",
+      "inner_tests": 2,
+      "expected_missing_contexts": 1,
+      "expected_target_context": false,
+      "reporter": null
+    },
+    {
+      "id": "R05",
+      "condition": "nested test with automatic discovery",
+      "inner_tests": 2,
+      "expected_missing_contexts": 1,
+      "expected_target_context": false,
+      "reporter": null
+    },
+    {
+      "id": "R06",
+      "condition": "nested test with explicit CLI import and no NODE_OPTIONS",
+      "inner_tests": 1,
+      "expected_missing_contexts": 1,
+      "expected_target_context": false,
+      "reporter": null
+    },
+    {
+      "id": "R07",
+      "condition": "nested test with a passive diagnostic reporter",
+      "inner_tests": 1,
+      "expected_missing_contexts": 1,
+      "expected_target_context": false,
+      "reporter": "passive"
+    },
+    {
+      "id": "R08",
+      "condition": "nested test with reporter importing the unchanged observer",
+      "inner_tests": 1,
+      "expected_missing_contexts": 0,
+      "expected_target_context": true,
+      "reporter": "observer_import"
+    },
+    {
+      "id": "R09",
+      "condition": "plain script without observer preload, negative control",
+      "inner_tests": 0,
+      "expected_missing_contexts": 1,
+      "expected_target_context": false,
+      "reporter": null
+    }
+  ],
+  "files": [
+    {
+      "path": "candidate/acceptance-v01/aggregate.mjs",
+      "bytes": 7590,
+      "sha256": "6ef025a60a40830a07de11c6c72b1ceed1bf6ad9a7c52de9a30a80f34740fe93"
+    },
+    {
+      "path": "candidate/acceptance-v01/readiness.mjs",
+      "bytes": 5086,
+      "sha256": "641a8f5869a780019eda79cbc2ab2886d91a6f291120d563022e02b7052c9379"
+    },
+    {
+      "path": "candidate/acceptance-v01/stages.mjs",
+      "bytes": 5229,
+      "sha256": "105f269e7e721f1ec1110e93acbfd3128beb61f8d7aff56a33a21094b9f366ec"
+    },
+    {
+      "path": "candidate/acceptance-v02/collect.mjs",
+      "bytes": 12756,
+      "sha256": "03a64776b6fa105d93852bfd392b99ea6f5a01148dc28dd66d4c7b729b5c2363"
+    },
+    {
+      "path": "candidate/acceptance-v02/job-guard.py",
+      "bytes": 11601,
+      "sha256": "1c22599b1871a953db2d9a9e9136b52e7ff014b12cd4578f7988d6cd6548854d"
+    },
+    {
+      "path": "candidate/acceptance-v02/observe.mjs",
+      "bytes": 2267,
+      "sha256": "84e7c466556a65013befa042540ac1e10274879f1d4d83b9487bdcebd04724d4"
+    },
+    {
+      "path": "candidate/acceptance-v02/owned-run.mjs",
+      "bytes": 6382,
+      "sha256": "6bce4d466ca5fb3377ac571352dc2cb0656c09db0391642e11e0b59960b48475"
+    },
+    {
+      "path": "candidate/acceptance-v02/reporter.mjs",
+      "bytes": 925,
+      "sha256": "7d5f47267530f2bda2bfbe93d2da6666d4d4d58fb112ed0c119ca425ab147b76"
+    },
+    {
+      "path": "candidate/acceptance-v03/execution-policy.json",
+      "bytes": 804,
+      "sha256": "87a1ccb123939c9be26be05935019f4ad868a9d97663c30c0f9bc69df846da3a"
+    },
+    {
+      "path": "candidate/acceptance-v03/formal-guard-basis-v01.json",
+      "bytes": 1533,
+      "sha256": "3035d4a0dc91629e3ff5b803b1d44edd2212a761ce72c4ecf9951dedc4b86750"
+    },
+    {
+      "path": "candidate/acceptance-v03/policy.mjs",
+      "bytes": 3398,
+      "sha256": "0ac20c5a9241b6ec9511dab2a4676084270f325937139a6ffce7976ae471e5c3"
+    },
+    {
+      "path": "candidate/acceptance-v03/report.mjs",
+      "bytes": 7967,
+      "sha256": "1dde428566eefa57fc442ea27a361e31aa06f9dd6865b377d12be876bfdb5299"
+    },
+    {
+      "path": "candidate/observability/phase-observer.mjs",
+      "bytes": 5946,
+      "sha256": "2f9a0bab0525348e450af6e7e8ec4eadbff5d301e7b1aa10b756afdc36b4868e"
+    },
+    {
+      "path": "candidate/preparation/readiness.mjs",
+      "bytes": 6747,
+      "sha256": "1fab7a16039fd6cbefd965428c6a3473accb9d3aaf2dd9a2fccbe8494873848e"
+    },
+    {
+      "path": "candidate/scripts/test-run-profile-latency-v01.mjs",
+      "bytes": 806,
+      "sha256": "bc5ae2657dc8d6619d8a6999a6b63a9220df154928d462c13f66770aa7448026"
+    },
+    {
+      "path": "fixtures/inner/한글 space.test.mjs",
+      "bytes": 208,
+      "sha256": "c3285564e2be464158c50c9a35cefa511154b455b367f32af46fff9e93c0760b"
+    },
+    {
+      "path": "fixtures/inner/first.test.mjs",
+      "bytes": 206,
+      "sha256": "94e7a1eb9c2a5fc9446641fe62c49725e0d13b4bee55822ddd4d067698a5703a"
+    },
+    {
+      "path": "fixtures/R01.test.mjs",
+      "bytes": 138,
+      "sha256": "d12c7e540fb8791685a68f22d9ad975fd72d15dac43a84ce5f5ed810fecb756f"
+    },
+    {
+      "path": "fixtures/R02.test.mjs",
+      "bytes": 138,
+      "sha256": "20114604ee553389d926c5e384d1e7878575e5f32783d6f554edaea5746bb6b0"
+    },
+    {
+      "path": "fixtures/R03.test.mjs",
+      "bytes": 138,
+      "sha256": "2c86d081c38a024aae5d6c8a7f85ba75aae69d70983140aff85a4c0d74caa7b4"
+    },
+    {
+      "path": "fixtures/R04.test.mjs",
+      "bytes": 138,
+      "sha256": "fdbb6a7103b8c1f4640bee28278b337e4b481f80c76d409091dc915dc539fcbe"
+    },
+    {
+      "path": "fixtures/R05.test.mjs",
+      "bytes": 138,
+      "sha256": "2d0a91b8082762abfb77ba5928216bfbc9c1a1435e4d157c29c8c339e0ca4cac"
+    },
+    {
+      "path": "fixtures/R06.test.mjs",
+      "bytes": 138,
+      "sha256": "3f1c91d2f38a81a05abfaf034ea3ed0191faa96c7250268aaa83d49b9c493631"
+    },
+    {
+      "path": "fixtures/R07.test.mjs",
+      "bytes": 138,
+      "sha256": "b1e165f09a6f008c062f88a3e334ee3bf3462933dba5c20a0775fe03e99b43a7"
+    },
+    {
+      "path": "fixtures/R08.test.mjs",
+      "bytes": 138,
+      "sha256": "2a025ab9112d82136aff2e2f44875ef3fae54f14bcc535fda160d87919d618a8"
+    },
+    {
+      "path": "fixtures/R09.test.mjs",
+      "bytes": 138,
+      "sha256": "e1af6ae0657e7932edd73bbf871e29ddd3d73172cc1afd43c8f04e387ed2c1f5"
+    },
+    {
+      "path": "probe/body-record.mjs",
+      "bytes": 798,
+      "sha256": "6a4472eb3c18923f7e0ac06b538d5821623a8cb1426ba3ffaae5b54e9e79b1e6"
+    },
+    {
+      "path": "probe/cases.json",
+      "bytes": 1712,
+      "sha256": "feae5a65365745c9ec29dfec1b49f38ad2d9ccd9a8c9a126819e0a0bfaac1784"
+    },
+    {
+      "path": "probe/coordinator-reporter.mjs",
+      "bytes": 791,
+      "sha256": "6575b851ee59be55db928dd4bdd440629b7c86705f4db34acb0e4e43d09a511c"
+    },
+    {
+      "path": "probe/harness.mjs",
+      "bytes": 2124,
+      "sha256": "8f41f0bda12a0a64ce220e4cbff01a01d36e89250ae7f100752a2ec3b05de8de"
+    },
+    {
+      "path": "probe/launch.mjs",
+      "bytes": 2435,
+      "sha256": "677f8942abb8044d76d9e8d18ccfa503623635470e9c36b62b48d9b8d4cd287c"
+    },
+    {
+      "path": "probe/observer-reporter.mjs",
+      "bytes": 186,
+      "sha256": "dd3f6cc7aa2c430c1cfb110c7b82f3727336ae277be55830f8c6b44391e9f321"
+    },
+    {
+      "path": "probe/plain-child.mjs",
+      "bytes": 130,
+      "sha256": "d4fd7c5e63338cc6f2f53d907129e6f2e0d4d9ea6daf6933d5e44f39124b520c"
+    },
+    {
+      "path": "probe/runtime-dependencies.mjs",
+      "bytes": 936,
+      "sha256": "2e5a4b0920e103fb10a3c05d570686a02aed93a5d404f9caf7847b887940ad74"
+    }
+  ],
+  "diagnostic_bundle_sha256": "99d13965f492fd733aabd9559da8fe17cc2a835b8980c5c8dda7bbd55d183c50",
+  "node_version": "v24.18.0",
+  "node_executable_sha256": "9a4eb5f1c29c6a2e93852ead46b999e284a6a5ca8bab4d4e241d587d025a52de",
+  "source_candidate_sha256": "2aa90aa1235ee7b433be5658c7a2138ba026f85724308c9a429ae967be265aa6",
+  "copy_files": 15,
+  "per_case_repetitions": 1,
+  "file_concurrency": 1,
+  "automatic_retries": 0,
+  "local_containment_ms": null,
+  "full_job_wall_limit_ms": null,
+  "stop_on_unconfirmed_termination": true,
+  "continue_independent_expected_unavailable": true,
+  "production_changes": false,
+  "full_suite_starts": 0,
+  "actual_model_calls": 0,
+  "actual_model_environment_probes": 0,
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "user_final": "not_run",
+  "M1_complete": false
+}

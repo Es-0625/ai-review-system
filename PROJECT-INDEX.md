@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 중첩 테스트 관찰 누락 진단0.2
+
+[계획](ai-review-implementations/n05-observer-repro-v02/minimal-reproduction-plan-v02.md) · [결과](ai-review-implementations/n05-observer-repro-v02/results-and-remaining-observer-v02.md) · [집계](ai-review-implementations/n05-observer-repro-v02/observer-evidence-summary-v02.json) · [재개](ai-review-implementations/n05-observer-repro-v02/START-HERE-observer-v02.md) · [공개 범위](ai-review-implementations/n05-observer-repro-v02/PUBLIC-SOURCE-NOTES-observer-v02.md). 진단 본문·사전 가설 대조 9/9, 기존 수집기 통과 2/9·검증 불가 7/9, 제품 수정·전체 증명 없음. 최초 구성 실패9건과 기존 실패·미확정을 보존합니다.
+
 ## 검사 자료·관찰 모듈 의존성 분리0.1
 
 [계획](ai-review-implementations/n05-dependencies-v01/dependency-separation-plan-v01.md) · [결과](ai-review-implementations/n05-dependencies-v01/results-and-remaining-dependencies-v01.md) · [집계](ai-review-implementations/n05-dependencies-v01/dependency-evidence-summary-v01.json) · [재개](ai-review-implementations/n05-dependencies-v01/START-HERE-dependencies-v01.md) · [공개 범위](ai-review-implementations/n05-dependencies-v01/PUBLIC-SOURCE-NOTES-dependencies-v01.md). 개별 검사 138/138 통과, 이전 미통과 39/39 확인, 공통 기능 미검증·전체 증명0. 공통 수용은 unavailable, 기능 unverified·성능 not_assessed·종료 settled입니다. 이전 전체 실패와 미검증은 유지합니다. R3-B 미확정과 제한 승인 유지입니다.

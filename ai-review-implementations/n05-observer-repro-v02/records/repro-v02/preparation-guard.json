@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "valid": {
+    "status": "passed",
+    "errors": [],
+    "tests_started": 0
+  },
+  "negative_controls": [
+    {
+      "condition": "missing",
+      "result": {
+        "status": "failed",
+        "errors": [
+          {
+            "path": "candidate/acceptance-v02/observe.mjs",
+            "code": "REPRO_BOOTSTRAP_UNAVAILABLE",
+            "message": "ENOENT: no such file or directory, lstat '<WORKSPACE>\\ai-review-implementations\\n05-observer-repro-v02\\records\\repro-v02\\preparation-guard\\missing\\candidate\\acceptance-v02\\observe.mjs'"
+          }
+        ],
+        "tests_started": 0
+      }
+    },
+    {
+      "condition": "tampered",
+      "result": {
+        "status": "failed",
+        "errors": [
+          {
+            "path": "candidate/acceptance-v02/observe.mjs",
+            "code": "REPRO_BOOTSTRAP_UNAVAILABLE",
+            "message": "Bootstrap bytes differ"
+          }
+        ],
+        "tests_started": 0
+      }
+    },
+    {
+      "condition": "unlisted",
+      "result": {
+        "status": "failed",
+        "errors": [
+          {
+            "path": "candidate/acceptance-v02/observe.mjs",
+            "code": "REPRO_BOOTSTRAP_UNAVAILABLE",
+            "message": "Runtime bootstrap is not pinned"
+          }
+        ],
+        "tests_started": 0
+      }
+    }
+  ],
+  "actual_test_starts": 0
+}

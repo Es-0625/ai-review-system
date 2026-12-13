@@ -1,0 +1,168 @@
+{
+  "schema_version": "N05-OBSERVER-EVIDENCE-0.2",
+  "scope": "minimal local diagnosis; not product acceptance",
+  "node_version": "v24.18.0",
+  "platform": "win32-x64",
+  "initial_setup_failure": {
+    "version": "0.1",
+    "cases": 9,
+    "body_entered": 0,
+    "reason": "missing dynamic observer preload in authored diagnostic bundle",
+    "original_preserved": true
+  },
+  "corrected_diagnostic": {
+    "diagnostic_cases": 9,
+    "native_outer_passed": 9,
+    "inner_tests_passed": 9,
+    "plain_script_bodies": 2,
+    "diagnostic_expectations_matched": 9,
+    "collector_passed": 2,
+    "collector_unavailable": 7,
+    "raw_records_hash_checked": 83,
+    "unchanged_source_copies": 15
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "target_role": "ordinary_node_script",
+      "target_pid": 34844,
+      "target_context_present": true,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [],
+      "collector_status": "passed",
+      "functional_status": "passed",
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R02",
+      "target_role": "nested_test_coordinator",
+      "target_pid": 29684,
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        41084
+      ],
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R03",
+      "target_role": "nested_test_coordinator",
+      "target_pid": 22792,
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        31380
+      ],
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R04",
+      "target_role": "nested_test_coordinator",
+      "target_pid": 26212,
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        23228,
+        43400
+      ],
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R05",
+      "target_role": "nested_test_coordinator",
+      "target_pid": 32784,
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        45012,
+        6892
+      ],
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R06",
+      "target_role": "nested_test_coordinator",
+      "target_pid": 20400,
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        33040
+      ],
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R07",
+      "target_role": "nested_test_coordinator",
+      "target_pid": 8744,
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        34652
+      ],
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R08",
+      "target_role": "nested_test_coordinator",
+      "target_pid": 33104,
+      "target_context_present": true,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        40768
+      ],
+      "collector_status": "passed",
+      "functional_status": "passed",
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R09",
+      "target_role": "ordinary_node_script",
+      "target_pid": 30356,
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [],
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "diagnostic_expectation_matched": true
+    }
+  ],
+  "all_owned_jobs_settled": true,
+  "performance": "not_assessed",
+  "structural_match_to_previous_four": true,
+  "exact_previous_command_replay": false,
+  "runtime_source_normalized_matches": 3,
+  "runtime_source_raw_identity": false,
+  "frozen_inputs_unchanged": true,
+  "original_preservation": {
+    "status": "passed",
+    "scope": "Selected source candidate/current meaning/archive, previous scoped and formal raw runs, and top-level source reports/manifests; not every nested historical fixture or the entire workspace",
+    "files": 1987,
+    "bytes": 114071029,
+    "changes": [],
+    "actual_model_calls": 0
+  },
+  "product_changes": false,
+  "original_four_reclassified": false,
+  "full_suite_starts": 0,
+  "full_proof_issued": false,
+  "actual_model_calls": 0,
+  "actual_model_environment_probes": 0,
+  "R3_B": "undetermined",
+  "approval_scope": "DEC01-DEC03 only; unchanged",
+  "approval_expanded": false,
+  "user_final": "not_run",
+  "M1_complete": false,
+  "next_recommendation": "Separate product copy: attach unchanged observer through nested test reporter; verify startup/binding/child coverage and failures, then compare the previous larger gaps. Do not exempt unobserved Node by name or exit code."
+}

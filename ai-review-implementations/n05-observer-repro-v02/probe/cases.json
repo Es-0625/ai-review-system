@@ -1,0 +1,17 @@
+{
+  "schema_version": "N05-OBSERVER-REPRO-CASES-0.1",
+  "cases": [
+    {"id":"R01","condition":"plain script with inherited observer","inner_tests":0,"expected_missing_contexts":0,"expected_target_context":true,"reporter":null},
+    {"id":"R02","condition":"nested test with one relative path","inner_tests":1,"expected_missing_contexts":1,"expected_target_context":false,"reporter":null},
+    {"id":"R03","condition":"nested test with one absolute path","inner_tests":1,"expected_missing_contexts":1,"expected_target_context":false,"reporter":null},
+    {"id":"R04","condition":"nested test with two paths including Unicode and spaces","inner_tests":2,"expected_missing_contexts":1,"expected_target_context":false,"reporter":null},
+    {"id":"R05","condition":"nested test with automatic discovery","inner_tests":2,"expected_missing_contexts":1,"expected_target_context":false,"reporter":null},
+    {"id":"R06","condition":"nested test with explicit CLI import and no NODE_OPTIONS","inner_tests":1,"expected_missing_contexts":1,"expected_target_context":false,"reporter":null},
+    {"id":"R07","condition":"nested test with a passive diagnostic reporter","inner_tests":1,"expected_missing_contexts":1,"expected_target_context":false,"reporter":"passive"},
+    {"id":"R08","condition":"nested test with reporter importing the unchanged observer","inner_tests":1,"expected_missing_contexts":0,"expected_target_context":true,"reporter":"observer_import"},
+    {"id":"R09","condition":"plain script without observer preload, negative control","inner_tests":0,"expected_missing_contexts":1,"expected_target_context":false,"reporter":null}
+  ],
+  "repetitions":1,
+  "automatic_retries":0,
+  "product_changes":false
+}

@@ -1,0 +1,459 @@
+{
+  "schema_version": "N05-OBSERVER-REPRO-ANALYSIS-0.2",
+  "status": "passed",
+  "scope": "post-execution diagnostic evidence audit, not product acceptance",
+  "node_version": "v24.18.0",
+  "platform": "win32-x64",
+  "diagnostic_cases": 9,
+  "native_outer_passed": 9,
+  "inner_tests_passed": 9,
+  "plain_script_bodies": 2,
+  "diagnostic_expectations_matched": 9,
+  "collector_passed": 2,
+  "collector_unavailable": 7,
+  "raw_records_hash_checked": 83,
+  "frozen_input_and_entry_unchanged": true,
+  "unchanged_source_copies": 15,
+  "rows": [
+    {
+      "id": "R01",
+      "condition": "plain script with inherited observer",
+      "target_pid": 34844,
+      "target_role": "ordinary_node_script",
+      "target_context_present": true,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [],
+      "body_records": 1,
+      "inner_counts": null,
+      "collector_status": "passed",
+      "functional_status": "passed",
+      "missing_context_pids": [],
+      "reporter": null,
+      "checks": {
+        "native_outer_passed": true,
+        "launch_succeeded": true,
+        "ownership_and_termination_settled": true,
+        "target_in_job_and_zero_exit": true,
+        "launcher_observed": true,
+        "target_context_matches_frozen_expectation": true,
+        "missing_pid_matches_target_only": true,
+        "collector_status_matches_expectation": true,
+        "body_records_match": true,
+        "body_parentage_matches": true,
+        "nested_bodies_observed": true,
+        "body_environment_correct": true,
+        "context_bindings_match": true,
+        "launch_environment_correct": true,
+        "explicit_import_correct": true,
+        "raw_hashes_unchanged": true
+      },
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R02",
+      "condition": "nested test with one relative path",
+      "target_pid": 29684,
+      "target_role": "nested_test_coordinator",
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        41084
+      ],
+      "body_records": 1,
+      "inner_counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0
+      },
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "missing_context_pids": [
+        29684
+      ],
+      "reporter": null,
+      "checks": {
+        "native_outer_passed": true,
+        "launch_succeeded": true,
+        "ownership_and_termination_settled": true,
+        "target_in_job_and_zero_exit": true,
+        "launcher_observed": true,
+        "target_context_matches_frozen_expectation": true,
+        "missing_pid_matches_target_only": true,
+        "collector_status_matches_expectation": true,
+        "body_records_match": true,
+        "body_parentage_matches": true,
+        "nested_bodies_observed": true,
+        "body_environment_correct": true,
+        "context_bindings_match": true,
+        "launch_environment_correct": true,
+        "explicit_import_correct": true,
+        "raw_hashes_unchanged": true,
+        "inner_counts_match": true
+      },
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R03",
+      "condition": "nested test with one absolute path",
+      "target_pid": 22792,
+      "target_role": "nested_test_coordinator",
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        31380
+      ],
+      "body_records": 1,
+      "inner_counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0
+      },
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "missing_context_pids": [
+        22792
+      ],
+      "reporter": null,
+      "checks": {
+        "native_outer_passed": true,
+        "launch_succeeded": true,
+        "ownership_and_termination_settled": true,
+        "target_in_job_and_zero_exit": true,
+        "launcher_observed": true,
+        "target_context_matches_frozen_expectation": true,
+        "missing_pid_matches_target_only": true,
+        "collector_status_matches_expectation": true,
+        "body_records_match": true,
+        "body_parentage_matches": true,
+        "nested_bodies_observed": true,
+        "body_environment_correct": true,
+        "context_bindings_match": true,
+        "launch_environment_correct": true,
+        "explicit_import_correct": true,
+        "raw_hashes_unchanged": true,
+        "inner_counts_match": true
+      },
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R04",
+      "condition": "nested test with two paths including Unicode and spaces",
+      "target_pid": 26212,
+      "target_role": "nested_test_coordinator",
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        23228,
+        43400
+      ],
+      "body_records": 2,
+      "inner_counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0
+      },
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "missing_context_pids": [
+        26212
+      ],
+      "reporter": null,
+      "checks": {
+        "native_outer_passed": true,
+        "launch_succeeded": true,
+        "ownership_and_termination_settled": true,
+        "target_in_job_and_zero_exit": true,
+        "launcher_observed": true,
+        "target_context_matches_frozen_expectation": true,
+        "missing_pid_matches_target_only": true,
+        "collector_status_matches_expectation": true,
+        "body_records_match": true,
+        "body_parentage_matches": true,
+        "nested_bodies_observed": true,
+        "body_environment_correct": true,
+        "context_bindings_match": true,
+        "launch_environment_correct": true,
+        "explicit_import_correct": true,
+        "raw_hashes_unchanged": true,
+        "inner_counts_match": true
+      },
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R05",
+      "condition": "nested test with automatic discovery",
+      "target_pid": 32784,
+      "target_role": "nested_test_coordinator",
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        45012,
+        6892
+      ],
+      "body_records": 2,
+      "inner_counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0
+      },
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "missing_context_pids": [
+        32784
+      ],
+      "reporter": null,
+      "checks": {
+        "native_outer_passed": true,
+        "launch_succeeded": true,
+        "ownership_and_termination_settled": true,
+        "target_in_job_and_zero_exit": true,
+        "launcher_observed": true,
+        "target_context_matches_frozen_expectation": true,
+        "missing_pid_matches_target_only": true,
+        "collector_status_matches_expectation": true,
+        "body_records_match": true,
+        "body_parentage_matches": true,
+        "nested_bodies_observed": true,
+        "body_environment_correct": true,
+        "context_bindings_match": true,
+        "launch_environment_correct": true,
+        "explicit_import_correct": true,
+        "raw_hashes_unchanged": true,
+        "inner_counts_match": true
+      },
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R06",
+      "condition": "nested test with explicit CLI import and no NODE_OPTIONS",
+      "target_pid": 20400,
+      "target_role": "nested_test_coordinator",
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        33040
+      ],
+      "body_records": 1,
+      "inner_counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0
+      },
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "missing_context_pids": [
+        20400
+      ],
+      "reporter": null,
+      "checks": {
+        "native_outer_passed": true,
+        "launch_succeeded": true,
+        "ownership_and_termination_settled": true,
+        "target_in_job_and_zero_exit": true,
+        "launcher_observed": true,
+        "target_context_matches_frozen_expectation": true,
+        "missing_pid_matches_target_only": true,
+        "collector_status_matches_expectation": true,
+        "body_records_match": true,
+        "body_parentage_matches": true,
+        "nested_bodies_observed": true,
+        "body_environment_correct": true,
+        "context_bindings_match": true,
+        "launch_environment_correct": true,
+        "explicit_import_correct": true,
+        "raw_hashes_unchanged": true,
+        "inner_counts_match": true
+      },
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R07",
+      "condition": "nested test with a passive diagnostic reporter",
+      "target_pid": 8744,
+      "target_role": "nested_test_coordinator",
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        34652
+      ],
+      "body_records": 1,
+      "inner_counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0
+      },
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "missing_context_pids": [
+        8744
+      ],
+      "reporter": {
+        "pid": 8744,
+        "events": 4,
+        "target_context": false,
+        "verified": true
+      },
+      "checks": {
+        "native_outer_passed": true,
+        "launch_succeeded": true,
+        "ownership_and_termination_settled": true,
+        "target_in_job_and_zero_exit": true,
+        "launcher_observed": true,
+        "target_context_matches_frozen_expectation": true,
+        "missing_pid_matches_target_only": true,
+        "collector_status_matches_expectation": true,
+        "body_records_match": true,
+        "body_parentage_matches": true,
+        "nested_bodies_observed": true,
+        "body_environment_correct": true,
+        "context_bindings_match": true,
+        "launch_environment_correct": true,
+        "explicit_import_correct": true,
+        "raw_hashes_unchanged": true,
+        "inner_counts_match": true,
+        "reporter_pid_and_binding_match": true,
+        "reporter_lifecycle_complete": true
+      },
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R08",
+      "condition": "nested test with reporter importing the unchanged observer",
+      "target_pid": 33104,
+      "target_role": "nested_test_coordinator",
+      "target_context_present": true,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [
+        40768
+      ],
+      "body_records": 1,
+      "inner_counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0
+      },
+      "collector_status": "passed",
+      "functional_status": "passed",
+      "missing_context_pids": [],
+      "reporter": {
+        "pid": 33104,
+        "events": 4,
+        "target_context": true,
+        "verified": true
+      },
+      "checks": {
+        "native_outer_passed": true,
+        "launch_succeeded": true,
+        "ownership_and_termination_settled": true,
+        "target_in_job_and_zero_exit": true,
+        "launcher_observed": true,
+        "target_context_matches_frozen_expectation": true,
+        "missing_pid_matches_target_only": true,
+        "collector_status_matches_expectation": true,
+        "body_records_match": true,
+        "body_parentage_matches": true,
+        "nested_bodies_observed": true,
+        "body_environment_correct": true,
+        "context_bindings_match": true,
+        "launch_environment_correct": true,
+        "explicit_import_correct": true,
+        "raw_hashes_unchanged": true,
+        "inner_counts_match": true,
+        "reporter_pid_and_binding_match": true,
+        "reporter_lifecycle_complete": true
+      },
+      "diagnostic_expectation_matched": true
+    },
+    {
+      "id": "R09",
+      "condition": "plain script without observer preload, negative control",
+      "target_pid": 30356,
+      "target_role": "ordinary_node_script",
+      "target_context_present": false,
+      "target_kernel_exit_code": 0,
+      "observed_nested_child_pids": [],
+      "body_records": 1,
+      "inner_counts": null,
+      "collector_status": "unavailable",
+      "functional_status": "unverified",
+      "missing_context_pids": [
+        30356
+      ],
+      "reporter": null,
+      "checks": {
+        "native_outer_passed": true,
+        "launch_succeeded": true,
+        "ownership_and_termination_settled": true,
+        "target_in_job_and_zero_exit": true,
+        "launcher_observed": true,
+        "target_context_matches_frozen_expectation": true,
+        "missing_pid_matches_target_only": true,
+        "collector_status_matches_expectation": true,
+        "body_records_match": true,
+        "body_parentage_matches": true,
+        "nested_bodies_observed": true,
+        "body_environment_correct": true,
+        "context_bindings_match": true,
+        "launch_environment_correct": true,
+        "explicit_import_correct": true,
+        "raw_hashes_unchanged": true
+      },
+      "diagnostic_expectation_matched": true
+    }
+  ],
+  "previous_gap_comparison": [
+    {
+      "previous_missing_pid": 38464,
+      "comparison_case": "R02",
+      "previous_children": 1,
+      "reproduction_children": 1,
+      "same_structure": true,
+      "exact_command_replay": false,
+      "qualification": "The old selection runner resolved relative requests and automatic discovery to explicit absolute paths. R02 and R05 also examine direct relative CLI and native discovery variants; this is a structural comparison, not a byte-identical replay."
+    },
+    {
+      "previous_missing_pid": 42912,
+      "comparison_case": "R03",
+      "previous_children": 1,
+      "reproduction_children": 1,
+      "same_structure": true,
+      "exact_command_replay": false,
+      "qualification": "The old selection runner resolved relative requests and automatic discovery to explicit absolute paths. R02 and R05 also examine direct relative CLI and native discovery variants; this is a structural comparison, not a byte-identical replay."
+    },
+    {
+      "previous_missing_pid": 42968,
+      "comparison_case": "R04",
+      "previous_children": 2,
+      "reproduction_children": 2,
+      "same_structure": true,
+      "exact_command_replay": false,
+      "qualification": "The old selection runner resolved relative requests and automatic discovery to explicit absolute paths. R02 and R05 also examine direct relative CLI and native discovery variants; this is a structural comparison, not a byte-identical replay."
+    },
+    {
+      "previous_missing_pid": 27144,
+      "comparison_case": "R05",
+      "previous_children": 2,
+      "reproduction_children": 2,
+      "same_structure": true,
+      "exact_command_replay": false,
+      "qualification": "The old selection runner resolved relative requests and automatic discovery to explicit absolute paths. R02 and R05 also examine direct relative CLI and native discovery variants; this is a structural comparison, not a byte-identical replay."
+    }
+  ],
+  "original_four_reclassified": false,
+  "product_changes": false,
+  "full_suite_starts": 0,
+  "full_proof_issued": false,
+  "actual_model_calls": 0,
+  "actual_model_environment_probes": 0,
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "user_final": "not_run",
+  "M1_complete": false
+}
