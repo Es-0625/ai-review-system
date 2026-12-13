@@ -1,0 +1,339 @@
+{
+  "schema_version": "N05-OBSERVER-CONNECTION-EVIDENCE-0.1",
+  "status": "passed",
+  "scope": "single scoped local run; not full product or model acceptance",
+  "counts": {
+    "test_count": 71,
+    "passed": 71,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "groups": {
+    "collector-boundaries-v01.test.mjs": {
+      "test_count": 29,
+      "passed": 29,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "nested-observer.test.mjs": {
+      "test_count": 26,
+      "passed": 26,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "test-selection.test.mjs": {
+      "test_count": 16,
+      "passed": 16,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "execution_status": "passed",
+  "functional": {
+    "status": "passed"
+  },
+  "performance": {
+    "status": "not_assessed",
+    "requirement": null
+  },
+  "safety": {
+    "status": "settled",
+    "quiescent": true,
+    "interventions": []
+  },
+  "process_observations": 119,
+  "delegated_owned_jobs": 10,
+  "selection_paths": [
+    {
+      "kind": "absolute_file",
+      "target_pid": 12444,
+      "owner_pid": 23692,
+      "child_pids": [
+        35672
+      ],
+      "test_count": 1,
+      "passed": 1,
+      "selection_preserved": true,
+      "parent_context_start_and_exit": true,
+      "collector_status": "passed",
+      "job_checked": true,
+      "full_fixture": false,
+      "product_full_suite_proof": false
+    },
+    {
+      "kind": "automatic_discovery",
+      "target_pid": 39344,
+      "owner_pid": 27076,
+      "child_pids": [
+        26312,
+        34168
+      ],
+      "test_count": 2,
+      "passed": 2,
+      "selection_preserved": true,
+      "parent_context_start_and_exit": true,
+      "collector_status": "passed",
+      "job_checked": true,
+      "full_fixture": true,
+      "product_full_suite_proof": false
+    },
+    {
+      "kind": "relative_file",
+      "target_pid": 40248,
+      "owner_pid": 35048,
+      "child_pids": [
+        22756
+      ],
+      "test_count": 1,
+      "passed": 1,
+      "selection_preserved": true,
+      "parent_context_start_and_exit": true,
+      "collector_status": "passed",
+      "job_checked": true,
+      "full_fixture": false,
+      "product_full_suite_proof": false
+    },
+    {
+      "kind": "two_unicode_space_files",
+      "target_pid": 38940,
+      "owner_pid": 25884,
+      "child_pids": [
+        35372,
+        46036
+      ],
+      "test_count": 2,
+      "passed": 2,
+      "selection_preserved": true,
+      "parent_context_start_and_exit": true,
+      "collector_status": "passed",
+      "job_checked": true,
+      "full_fixture": false,
+      "product_full_suite_proof": false
+    }
+  ],
+  "early_observation": [
+    {
+      "pid": 10172,
+      "file_concurrency": 4,
+      "observer_and_ready_before_actual_body": true,
+      "nested_status": "passed",
+      "job_checked": true
+    },
+    {
+      "pid": 41524,
+      "file_concurrency": "node_default",
+      "observer_and_ready_before_actual_body": true,
+      "nested_status": "passed",
+      "job_checked": true
+    }
+  ],
+  "real_negative_controls": [
+    {
+      "case": "actual-load-failure",
+      "collector_status": "failed",
+      "accepted": false,
+      "required_error_present": "NESTED_PROCESS_FAILURE",
+      "quiescent": true,
+      "native_outer_passed": 1,
+      "interpretation": "authored failing operation preserved; enclosing rejection assertion passed"
+    },
+    {
+      "case": "actual-unobserved",
+      "collector_status": "unavailable",
+      "accepted": false,
+      "required_error_present": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "quiescent": true,
+      "native_outer_passed": 1,
+      "interpretation": "authored failing operation preserved; enclosing rejection assertion passed"
+    }
+  ],
+  "mutated_evidence_cases": [
+    {
+      "case": "foreign-binding",
+      "status": "failed",
+      "errors": [
+        "NESTED_REPORTER_IDENTITY"
+      ]
+    },
+    {
+      "case": "foreign-pid",
+      "status": "failed",
+      "errors": [
+        "NESTED_CHILD_COVERAGE",
+        "NESTED_CONTEXT_INCOMPLETE",
+        "NESTED_JOB_OWNERSHIP",
+        "NESTED_PROCESS_LINK",
+        "NESTED_RECORD_UNAVAILABLE",
+        "NESTED_REPORTER_IDENTITY"
+      ]
+    },
+    {
+      "case": "foreign-run",
+      "status": "failed",
+      "errors": [
+        "NESTED_ARTIFACT_BINDING"
+      ]
+    },
+    {
+      "case": "known-failure",
+      "status": "failed",
+      "errors": [
+        "NESTED_PROCESS_FAILURE",
+        "NESTED_RECORD_UNAVAILABLE"
+      ]
+    },
+    {
+      "case": "missing-child",
+      "status": "unavailable",
+      "errors": [
+        "NESTED_CHILD_COVERAGE",
+        "NODE_DESCENDANT_CONTEXT_MISSING"
+      ]
+    },
+    {
+      "case": "missing-context-exit",
+      "status": "unavailable",
+      "errors": [
+        "HOST_EXIT_OR_OBSERVER_MISSING",
+        "NESTED_CONTEXT_INCOMPLETE"
+      ]
+    },
+    {
+      "case": "missing-end",
+      "status": "unavailable",
+      "errors": [
+        "NESTED_REPORTER_INCOMPLETE"
+      ]
+    },
+    {
+      "case": "missing-events",
+      "status": "unavailable",
+      "errors": [
+        "NESTED_RECORD_UNAVAILABLE"
+      ]
+    },
+    {
+      "case": "missing-file",
+      "status": "failed",
+      "errors": [
+        "NESTED_CASE_SUMMARY",
+        "NESTED_FILE_COVERAGE"
+      ]
+    },
+    {
+      "case": "missing-intent",
+      "status": "unavailable",
+      "errors": [
+        "NESTED_RECORD_UNAVAILABLE"
+      ]
+    },
+    {
+      "case": "missing-ready",
+      "status": "unavailable",
+      "errors": [
+        "NESTED_RECORD_UNAVAILABLE"
+      ]
+    },
+    {
+      "case": "missing-result",
+      "status": "unavailable",
+      "errors": [
+        "NESTED_RECORD_UNAVAILABLE"
+      ]
+    },
+    {
+      "case": "missing-total",
+      "status": "unavailable",
+      "errors": [
+        "NESTED_TOTAL_MISSING"
+      ]
+    },
+    {
+      "case": "swapped-ready",
+      "status": "failed",
+      "errors": [
+        "NESTED_ARTIFACT_BINDING",
+        "NESTED_PROCESS_LINK",
+        "NESTED_READY_CONTEXT_LINK"
+      ]
+    },
+    {
+      "case": "wrong-child-parent",
+      "status": "unavailable",
+      "errors": [
+        "NESTED_CHILD_COVERAGE"
+      ]
+    },
+    {
+      "case": "wrong-total",
+      "status": "failed",
+      "errors": [
+        "NESTED_FILE_TOTALS"
+      ]
+    }
+  ],
+  "raw_descriptors_rechecked": 110,
+  "application_audit": {
+    "status": "passed",
+    "source_candidate_sha256": "2aa90aa1235ee7b433be5658c7a2138ba026f85724308c9a429ae967be265aa6",
+    "candidate_sha256": "716cd996631337f664135b74c3032def98e921c0a02333ab6e7677ed54e8d807",
+    "changed_existing": [
+      "candidate/acceptance-v01/dependency-pins.json",
+      "candidate/acceptance-v02/collect.mjs",
+      "candidate/scripts/run-tests-latency-v01.mjs",
+      "candidate/scripts/run-tests.mjs",
+      "records/copy-completion.json",
+      "records/preparation-dependencies.json"
+    ],
+    "new_candidate_files": [
+      "candidate/acceptance-observer-v01/contract.mjs",
+      "candidate/acceptance-observer-v01/reporter.mjs",
+      "candidate/acceptance-observer-v01/run.mjs",
+      "candidate/test/nested-observer.test.mjs"
+    ],
+    "original_test_files_unchanged": 130,
+    "meaning_policy_files_unchanged": 50,
+    "observer_body_unchanged": true,
+    "process_ownership_and_time_policy_unchanged": true,
+    "historical_bundle_sha256": "673b80923d8586e6a8e780b49e35db7b6d5fbe773391fb922092a43e0d0bfe5e",
+    "local_selected_files": 3,
+    "new_boundary_declarations": 26,
+    "previous_selection_cases": 16,
+    "previous_collector_cases": 29,
+    "expected_native_cases": 71,
+    "actual_model_calls": 0,
+    "R3_B": "undetermined",
+    "approval_expanded": false
+  },
+  "candidate_sha256": "716cd996631337f664135b74c3032def98e921c0a02333ab6e7677ed54e8d807",
+  "candidate_sha256_after": "716cd996631337f664135b74c3032def98e921c0a02333ab6e7677ed54e8d807",
+  "historical_bundle_sha256": "673b80923d8586e6a8e780b49e35db7b6d5fbe773391fb922092a43e0d0bfe5e",
+  "original_preservation": {
+    "status": "passed",
+    "scope": "Copied source files, prior selected original/failure records and both observer reproduction versions; not every historical nested workspace copy",
+    "files": 7590,
+    "bytes": 376737705,
+    "changes": [],
+    "actual_model_calls": 0
+  },
+  "per_plan_repetitions": 1,
+  "automatic_retries": 0,
+  "full_suite_starts": 0,
+  "full_proof_issued": false,
+  "actual_model_calls": 0,
+  "actual_model_environment_or_transport_probes": 0,
+  "original_failures_reclassified": false,
+  "R3_B": "undetermined",
+  "approval_scope": "DEC01-DEC03 only; unchanged",
+  "approval_expanded": false,
+  "user_final": "not_run",
+  "M1_complete": false
+}

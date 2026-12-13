@@ -219,3 +219,10 @@
 [계획](ai-review-implementations/n05-observer-repro-v02/minimal-reproduction-plan-v02.md)·[결과](ai-review-implementations/n05-observer-repro-v02/results-and-remaining-observer-v02.md)·[집계](ai-review-implementations/n05-observer-repro-v02/observer-evidence-summary-v02.json)와 진단 코드·단순 가상 자료·검사 요약 44파일을 추가했습니다. 진단 본문·사전 가설 대조 9/9, 기존 수집기 통과 2/9·검증 불가 7/9, 제품 수정·전체 증명 없음. 최초 진단 구성 실패도 함께 공개합니다.
 
 제품 사본15파일·원시 로그·프로세스별 기록·선정 원본 전체 명세는 로컬에 보존하고 중복 공개하지 않습니다. 독립 실행 패키지는 아닙니다. [공개 범위](ai-review-implementations/n05-observer-repro-v02/PUBLIC-SOURCE-NOTES-observer-v02.md) · [갱신 명세](reports/publication-update-observer-repro-v02.json)
+
+
+## 중첩 테스트 관찰 연결0.1 공개
+
+[계획](ai-review-implementations/n05-observer-connection-v01/observer-connection-plan-v01.md)·[결과](ai-review-implementations/n05-observer-connection-v01/results-and-remaining-observer-connection-v01.md)·[집계](ai-review-implementations/n05-observer-connection-v01/observer-connection-evidence-v01.json)와 수정 코드·새 검사·사전/사후 요약 23파일을 추가했습니다. 로컬 71/71, 기존 네 선택 경로의 부모 관찰 연결 확인, 이번 공통 수집·기능 passed·종료 settled·성능 not_assessed, 전체 증명 없음. 의도적 실패 작업은 원기록대로 구분합니다.
+
+원시 실행 로그·프로세스별 기록·중복 제품 사본·비공개 기대 자료·전체 원본 목록은 로컬 보존합니다. 공개 변경 묶음은 독립 실행 패키지가 아닙니다. [공개 범위](ai-review-implementations/n05-observer-connection-v01/PUBLIC-SOURCE-NOTES-observer-connection-v01.md) · [갱신 명세](reports/publication-update-observer-connection-v01.json)

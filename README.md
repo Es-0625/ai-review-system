@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 관찰 누락 진단0.2: M1 미완료, N05-P3. 진단 본문·사전 가설 대조 9/9, 기존 수집기 통과 2/9·검증 불가 7/9, 제품 수정·전체 증명 없음. 최초 구성 실패9건도 보존했습니다. 실제 모델 호출·전체 재실행0회, R3-B 미확정·제한 승인 유지입니다.**
+**현재 상태 — 중첩 관찰 연결0.1: M1 미완료, N05-P3. 로컬 71/71, 기존 네 선택 경로의 부모 관찰 연결 확인, 이번 공통 수집·기능 passed·종료 settled·성능 not_assessed, 전체 증명 없음. 실제 모델 호출·제품 전체 실행0회, R3-B 미확정·제한 승인 유지입니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| 중첩 부모 관찰 연결·실패 차단 | [계획](ai-review-implementations/n05-observer-connection-v01/observer-connection-plan-v01.md) · [결과](ai-review-implementations/n05-observer-connection-v01/results-and-remaining-observer-connection-v01.md) · [재개](ai-review-implementations/n05-observer-connection-v01/START-HERE-observer-connection-v01.md) |
 | 중첩 테스트 부모 관찰 누락 진단 | [계획](ai-review-implementations/n05-observer-repro-v02/minimal-reproduction-plan-v02.md) · [결과](ai-review-implementations/n05-observer-repro-v02/results-and-remaining-observer-v02.md) · [재개](ai-review-implementations/n05-observer-repro-v02/START-HERE-observer-v02.md) |
 | 과거 비교 자료·관찰 모듈 분리 | [계획](ai-review-implementations/n05-dependencies-v01/dependency-separation-plan-v01.md) · [결과](ai-review-implementations/n05-dependencies-v01/results-and-remaining-dependencies-v01.md) · [재개](ai-review-implementations/n05-dependencies-v01/START-HERE-dependencies-v01.md) |
 | 정식 중단 정책·고정/전체 실행 | [계획](ai-review-implementations/n05-formal-v01/formal-policy-and-run-plan-v01.md) · [결과](ai-review-implementations/n05-formal-v01/results-and-remaining-formal-v01.md) · [재개](ai-review-implementations/n05-formal-v01/START-HERE-formal-v01.md) |
@@ -87,8 +88,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-별도 제품 적용본에서 중첩 검사 보고기에 기존 관찰 모듈을 연결하고, 원래 네 선택 경로와 모듈 누락·로드 실패·잘못된 실행 결합·종료 누락·일반 미관찰 Node의 차단을 좁게 검사합니다. 보고기 연결 시점과 기존 출력 호환성을 확인한 뒤 이전 전체의 관찰 누락도 각각 대조합니다. [결과와 재개](ai-review-implementations/n05-observer-repro-v02/START-HERE-observer-v02.md)
+이전 전체 실패의 Node 문맥 누락46건·종료/관찰4건을 원시 기록의 부모/자식·실제 호출 경로와 대조합니다. 이번 연결로 설명되는 항목, 다른 진입점, 종료 기록 문제를 나누고 남은 보완·재실행 범위를 정합니다. 과거 판정을 수정하거나 전체 실행을 먼저 재개하지 않습니다. [결과와 재개](ai-review-implementations/n05-observer-connection-v01/START-HERE-observer-connection-v01.md)
 
-이전 전체의 Node 문맥46건·종료/관찰4건과 시간 초과는 별도 검증합니다. 전체 로컬 증명·실제 모델 의미 정확성·반복 일관성·사용자 최종 확인·M1 완료 기준 종합은 남습니다. R3-B 미확정과 DEC01–DEC03 제한 승인을 유지합니다.
+기존 시간 초과·전체 로컬 증명·실제 모델 의미 정확성·반복 일관성·사용자 최종 확인·M1 완료 기준 종합은 남습니다. R3-B 미확정과 DEC01–DEC03 제한 승인을 유지합니다.
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.

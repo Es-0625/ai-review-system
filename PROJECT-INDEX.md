@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 중첩 테스트 관찰 연결0.1
+
+[계획](ai-review-implementations/n05-observer-connection-v01/observer-connection-plan-v01.md) · [결과](ai-review-implementations/n05-observer-connection-v01/results-and-remaining-observer-connection-v01.md) · [집계](ai-review-implementations/n05-observer-connection-v01/observer-connection-evidence-v01.json) · [재개](ai-review-implementations/n05-observer-connection-v01/START-HERE-observer-connection-v01.md) · [공개 범위](ai-review-implementations/n05-observer-connection-v01/PUBLIC-SOURCE-NOTES-observer-connection-v01.md). 로컬 71/71, 기존 네 선택 경로의 부모 관찰 연결 확인, 이번 공통 수집·기능 passed·종료 settled·성능 not_assessed, 전체 증명 없음. 기존 실패·R3-B 미확정·제한 승인을 유지합니다.
+
 ## 중첩 테스트 관찰 누락 진단0.2
 
 [계획](ai-review-implementations/n05-observer-repro-v02/minimal-reproduction-plan-v02.md) · [결과](ai-review-implementations/n05-observer-repro-v02/results-and-remaining-observer-v02.md) · [집계](ai-review-implementations/n05-observer-repro-v02/observer-evidence-summary-v02.json) · [재개](ai-review-implementations/n05-observer-repro-v02/START-HERE-observer-v02.md) · [공개 범위](ai-review-implementations/n05-observer-repro-v02/PUBLIC-SOURCE-NOTES-observer-v02.md). 진단 본문·사전 가설 대조 9/9, 기존 수집기 통과 2/9·검증 불가 7/9, 제품 수정·전체 증명 없음. 최초 구성 실패9건과 기존 실패·미확정을 보존합니다.
