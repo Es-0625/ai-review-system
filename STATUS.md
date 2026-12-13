@@ -1,5 +1,19 @@
 # 현재 진행 상태
 
+**M1 미완료 · N05-P3 · 과거 관찰 오류50건 대조 완료: 중첩 CLI 대응1·전송 종료 증거4·호출 연결 미확인45. 과거 해결 처리0건, 제품/모델 실행0회.**
+
+- 46개 문맥 누락과4개 종료/관찰 누락을 모두 PID별로 대조했습니다. 중첩1건은 현재 수정한 CLI와 같은 경로지만 정확한 사본 준비 시나리오는 새 버전에서 미실행입니다.
+- 전송4건은 부모2528·호출 인자·자료 경로가 직접 연결됩니다. 시작 문맥과 운영체제 종료가 있으나 종료 요청·signal의 연결 기록이 부족합니다. 전송 exit_code null을 미종료로 단정하지 않습니다.
+- 나머지45건은 자체 문맥·관찰된 자식·개별 호출 PID 연결이 없습니다. 격리 환경에서 관찰 설정을 전달하지 않는 호출 계열은 확인했지만 건수·시각만으로 PID별 원인을 확정하지 않았습니다.
+- 기존 원시 해시411개 일치, 선정 원본7,044파일/133,057,141바이트 변경0입니다. 분석 확인은 기능·의미 통과가 아니며 기존 전체failed·기능unverified·기록unavailable을 유지합니다.
+- R3-B undetermined·DEC01–DEC03 제한 승인·사용자 최종 의미 확인not_run·M1 미완료입니다. 직전71/71도 당시 좁은 범위로 유지합니다.
+
+**다음 권고:** 보조 가상 서버의 호출·PID·소유·역할·종료 요청·Node close·운영체제 종료를 연결하는 규약과 최소 재현 계획을 정합니다. 격리와 일반 미관찰 Node 차단을 유지하고, 전체 실행보다 좁은 재현을 먼저 준비합니다.
+
+[계획](ai-review-implementations/n05-observation-audit-v01/observation-audit-plan-v01.md) · [결과](ai-review-implementations/n05-observation-audit-v01/results-and-remaining-observation-audit-v01.md) · [50행 근거표](ai-review-implementations/n05-observation-audit-v01/pid-evidence-table-v01.md) · [집계](ai-review-implementations/n05-observation-audit-v01/observation-audit-summary-v01.json) · [재개](ai-review-implementations/n05-observation-audit-v01/START-HERE-observation-audit-v01.md)
+
+## 이전 상태 기록 — 아래 수치와 권고는 당시 기준
+
 **M1 미완료 · N05-P3 · 중첩 관찰 연결0.1 · 로컬 71/71, 기존 네 선택 경로의 부모 관찰 연결 확인, 이번 공통 수집·기능 passed·종료 settled·성능 not_assessed, 전체 증명 없음.**
 
 - 별도 사본의 두 CLI와 공통 수집기에 관찰 보고기·실행 결합·파일/요약/종료 대조를 연결했습니다. 기존 관찰 본체·Job·시간 정책과 일반 미관찰 Node의 필수 문맥 규칙은 유지했습니다.

@@ -226,3 +226,7 @@
 [계획](ai-review-implementations/n05-observer-connection-v01/observer-connection-plan-v01.md)·[결과](ai-review-implementations/n05-observer-connection-v01/results-and-remaining-observer-connection-v01.md)·[집계](ai-review-implementations/n05-observer-connection-v01/observer-connection-evidence-v01.json)와 수정 코드·새 검사·사전/사후 요약 23파일을 추가했습니다. 로컬 71/71, 기존 네 선택 경로의 부모 관찰 연결 확인, 이번 공통 수집·기능 passed·종료 settled·성능 not_assessed, 전체 증명 없음. 의도적 실패 작업은 원기록대로 구분합니다.
 
 원시 실행 로그·프로세스별 기록·중복 제품 사본·비공개 기대 자료·전체 원본 목록은 로컬 보존합니다. 공개 변경 묶음은 독립 실행 패키지가 아닙니다. [공개 범위](ai-review-implementations/n05-observer-connection-v01/PUBLIC-SOURCE-NOTES-observer-connection-v01.md) · [갱신 명세](reports/publication-update-observer-connection-v01.json)
+
+## 과거 관찰 누락 대조0.1 갱신
+
+[계획](ai-review-implementations/n05-observation-audit-v01/observation-audit-plan-v01.md) · [결과](ai-review-implementations/n05-observation-audit-v01/results-and-remaining-observation-audit-v01.md) · [50행 근거표](ai-review-implementations/n05-observation-audit-v01/pid-evidence-table-v01.md) · [집계](ai-review-implementations/n05-observation-audit-v01/observation-audit-summary-v01.json) · [재개](ai-review-implementations/n05-observation-audit-v01/START-HERE-observation-audit-v01.md)을 추가했습니다. 원래50건을 1·4·45로 분리하되 해결 처리0건을 유지했습니다. 제품 소스 변경·제품 검사·모델 호출은0회입니다. 공개 범위는 보고서·정제된 집계·분석 코드이며 원시 로그·호출 원문·상세 해시 명세·인증 자료·중복 사본은 제외합니다. 기존 원본과 실패·R3-B 미확정·제한 승인을 유지했습니다. [갱신 명세](reports/publication-update-n05-observation-audit-v01.json)를 참고하세요.

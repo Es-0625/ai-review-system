@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 과거 관찰 누락 대조0.1
+
+[계획](ai-review-implementations/n05-observation-audit-v01/observation-audit-plan-v01.md) · [결과](ai-review-implementations/n05-observation-audit-v01/results-and-remaining-observation-audit-v01.md) · [50행 근거표](ai-review-implementations/n05-observation-audit-v01/pid-evidence-table-v01.md) · [집계](ai-review-implementations/n05-observation-audit-v01/observation-audit-summary-v01.json) · [재개](ai-review-implementations/n05-observation-audit-v01/START-HERE-observation-audit-v01.md). M1 미완료 · N05-P3 · 과거 관찰 오류50건 대조 완료: 중첩 CLI 대응1·전송 종료 증거4·호출 연결 미확인45. 과거 해결 처리0건, 제품/모델 실행0회. R3-B 미확정·제한 승인을 유지합니다.
+
 ## 중첩 테스트 관찰 연결0.1
 
 [계획](ai-review-implementations/n05-observer-connection-v01/observer-connection-plan-v01.md) · [결과](ai-review-implementations/n05-observer-connection-v01/results-and-remaining-observer-connection-v01.md) · [집계](ai-review-implementations/n05-observer-connection-v01/observer-connection-evidence-v01.json) · [재개](ai-review-implementations/n05-observer-connection-v01/START-HERE-observer-connection-v01.md) · [공개 범위](ai-review-implementations/n05-observer-connection-v01/PUBLIC-SOURCE-NOTES-observer-connection-v01.md). 로컬 71/71, 기존 네 선택 경로의 부모 관찰 연결 확인, 이번 공통 수집·기능 passed·종료 settled·성능 not_assessed, 전체 증명 없음. 기존 실패·R3-B 미확정·제한 승인을 유지합니다.

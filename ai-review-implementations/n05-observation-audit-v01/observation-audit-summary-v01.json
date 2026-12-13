@@ -1,0 +1,1162 @@
+{
+  "schema_version": "N05-OBSERVATION-AUDIT-0.1",
+  "audit_status": "completed",
+  "scope": "read-only comparison of existing 50 observation errors; no product or model execution",
+  "run_id": "af5a49a0-7e24-4c1d-9618-0815655fea61",
+  "original_error_counts": {
+    "HOST_EXIT_OR_OBSERVER_MISSING": 4,
+    "NODE_DESCENDANT_CONTEXT_MISSING": 46
+  },
+  "groups": {
+    "transport_context_start_without_exit": 4,
+    "nested_test_parent_same_patched_cli": 1,
+    "unlinked_node_context_missing": 45
+  },
+  "unlinked_exit_codes": {
+    "1": 41,
+    "19": 2,
+    "21": 1,
+    "22": 1
+  },
+  "raw_hash_verification": {
+    "status": "passed",
+    "files": 411
+  },
+  "original_full_result": {
+    "native_status": "failed",
+    "native_counts": {
+      "test_count": 1962,
+      "passed": 1919,
+      "failed": 40,
+      "cancelled": 3,
+      "skipped": 0,
+      "todo": 0
+    },
+    "record_integrity": "unavailable",
+    "functional": {
+      "status": "unverified"
+    },
+    "performance": {
+      "status": "not_assessed",
+      "requirement": null
+    },
+    "safety": {
+      "status": "settled",
+      "quiescent": true,
+      "interventions": []
+    },
+    "full_proof_issued": false
+  },
+  "kernel_total_processes": 393,
+  "kernel_active_processes": 0,
+  "job_event_parent_command_fields_available": false,
+  "invocation_inventory": [
+    {
+      "server": "fake-appserver.mjs",
+      "invocations": 37,
+      "spawn_one_records": 34,
+      "spawn_zero_records": 1,
+      "missing_summary_with_stdout": 2,
+      "per_pid_binding": "unavailable except four context-linked transport cases"
+    },
+    {
+      "server": "latency-appserver.mjs",
+      "invocations": 4,
+      "spawn_one_records": 4,
+      "spawn_zero_records": 0,
+      "missing_summary_with_stdout": 0,
+      "per_pid_binding": "unavailable except four context-linked transport cases"
+    },
+    {
+      "server": "p3c-fake-server.mjs",
+      "invocations": 9,
+      "spawn_one_records": 9,
+      "spawn_zero_records": 0,
+      "missing_summary_with_stdout": 0,
+      "per_pid_binding": "unavailable except four context-linked transport cases"
+    }
+  ],
+  "pid_rows": [
+    {
+      "original_error": "HOST_EXIT_OR_OBSERVER_MISSING",
+      "pid": 16512,
+      "kernel": {
+        "created_ms": 304897187.0,
+        "exit_ms": 304897265.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": "context-16512-0.jsonl",
+      "parent_pid": 2528,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "transport_context_start_without_exit",
+      "artifact": "ai-review-implementations/n05-formal-v01/records/live-connection-v01/latency-tests/case-VkzleN/app",
+      "parent_source": "ai-review-implementations/n05-formal-v01/candidate/test/m07-latency-transport.test.mjs",
+      "scenario": "success",
+      "binding": "exact context argv equals invocation; instructions file identifies artifact",
+      "transport_status": "failed",
+      "transport_error": "Synthetic control changed during preparation",
+      "transport_exit_code": null,
+      "synthetic_dispatch_count": 0,
+      "stop_intent_pid_result_recorded": false,
+      "current_nested_observer_applicability": "different transport spawn and cleanup path"
+    },
+    {
+      "original_error": "HOST_EXIT_OR_OBSERVER_MISSING",
+      "pid": 33552,
+      "kernel": {
+        "created_ms": 304898343.0,
+        "exit_ms": 304898406.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": "context-33552-0.jsonl",
+      "parent_pid": 2528,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "transport_context_start_without_exit",
+      "artifact": "ai-review-implementations/n05-formal-v01/records/live-connection-v01/latency-tests/case-5lomQz/app",
+      "parent_source": "ai-review-implementations/n05-formal-v01/candidate/test/m07-latency-transport.test.mjs",
+      "scenario": "success",
+      "binding": "exact context argv equals invocation; instructions file identifies artifact",
+      "transport_status": "failed",
+      "transport_error": "Fresh async beforeDispatch gate did not pass",
+      "transport_exit_code": null,
+      "synthetic_dispatch_count": 0,
+      "stop_intent_pid_result_recorded": false,
+      "current_nested_observer_applicability": "different transport spawn and cleanup path"
+    },
+    {
+      "original_error": "HOST_EXIT_OR_OBSERVER_MISSING",
+      "pid": 42104,
+      "kernel": {
+        "created_ms": 304897593.0,
+        "exit_ms": 304898031.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": "context-42104-0.jsonl",
+      "parent_pid": 2528,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "transport_context_start_without_exit",
+      "artifact": "ai-review-implementations/n05-formal-v01/records/live-connection-v01/latency-tests/case-EKx8sB/app",
+      "parent_source": "ai-review-implementations/n05-formal-v01/candidate/test/m07-latency-transport.test.mjs",
+      "scenario": "success",
+      "binding": "exact context argv equals invocation; instructions file identifies artifact",
+      "transport_status": "failed",
+      "transport_error": "Synthetic permission changed",
+      "transport_exit_code": null,
+      "synthetic_dispatch_count": 0,
+      "stop_intent_pid_result_recorded": false,
+      "current_nested_observer_applicability": "different transport spawn and cleanup path"
+    },
+    {
+      "original_error": "HOST_EXIT_OR_OBSERVER_MISSING",
+      "pid": 8492,
+      "kernel": {
+        "created_ms": 304898718.0,
+        "exit_ms": 304898828.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": "context-8492-0.jsonl",
+      "parent_pid": 2528,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "transport_context_start_without_exit",
+      "artifact": "ai-review-implementations/n05-formal-v01/records/live-connection-v01/latency-tests/case-bMRseb/app",
+      "parent_source": "ai-review-implementations/n05-formal-v01/candidate/test/m07-latency-transport.test.mjs",
+      "scenario": "inflight",
+      "binding": "exact context argv equals invocation; instructions file identifies artifact",
+      "transport_status": "cancelled",
+      "transport_error": "Cancelled by caller",
+      "transport_exit_code": null,
+      "synthetic_dispatch_count": 1,
+      "stop_intent_pid_result_recorded": false,
+      "current_nested_observer_applicability": "different transport spawn and cleanup path"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 21984,
+      "kernel": {
+        "created_ms": 304346500.0,
+        "exit_ms": 304346640.0,
+        "exit_code": 0,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [
+        28280
+      ],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "nested_test_parent_same_patched_cli",
+      "child_source": "ai-review-implementations/n05-formal-v01/records/v03-tests/case-mqyrZC/copy/candidate/test/readiness-sentinel.test.mjs",
+      "artifact": "ai-review-implementations/n05-formal-v01/records/v03-tests/case-mqyrZC/copy/records/test-runs/readiness-child-ready-1797106484904-4f15a529.json",
+      "linked_launcher_pid": 31536,
+      "launcher_parent_pid": 33636,
+      "binding": "child directly names target parent; unique sentinel command and copied CLI path link the route; direct launcher-to-target PID edge unavailable",
+      "current_nested_observer_applicability": "same CLI mechanism patched; exact copied-readiness scenario not reexecuted"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 30356,
+      "kernel": {
+        "created_ms": 304861546.0,
+        "exit_ms": 304870265.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 39688,
+      "kernel": {
+        "created_ms": 304873546.0,
+        "exit_ms": 304893171.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 46052,
+      "kernel": {
+        "created_ms": 304884468.0,
+        "exit_ms": 304893171.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 43692,
+      "kernel": {
+        "created_ms": 304896296.0,
+        "exit_ms": 304896656.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 33228,
+      "kernel": {
+        "created_ms": 305975390.0,
+        "exit_ms": 305975453.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 45780,
+      "kernel": {
+        "created_ms": 305975453.0,
+        "exit_ms": 305975515.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 2216,
+      "kernel": {
+        "created_ms": 305975531.0,
+        "exit_ms": 305975593.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 38576,
+      "kernel": {
+        "created_ms": 305975609.0,
+        "exit_ms": 305975671.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 40572,
+      "kernel": {
+        "created_ms": 305975687.0,
+        "exit_ms": 305975750.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 43364,
+      "kernel": {
+        "created_ms": 305975750.0,
+        "exit_ms": 305975828.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 1904,
+      "kernel": {
+        "created_ms": 305975843.0,
+        "exit_ms": 305975906.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 8396,
+      "kernel": {
+        "created_ms": 305975921.0,
+        "exit_ms": 305975984.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 26916,
+      "kernel": {
+        "created_ms": 305976000.0,
+        "exit_ms": 305976062.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 3752,
+      "kernel": {
+        "created_ms": 306003421.0,
+        "exit_ms": 306003484.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 43072,
+      "kernel": {
+        "created_ms": 306003500.0,
+        "exit_ms": 306003609.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 23132,
+      "kernel": {
+        "created_ms": 306003656.0,
+        "exit_ms": 306003718.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 7088,
+      "kernel": {
+        "created_ms": 306003734.0,
+        "exit_ms": 306003796.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 44864,
+      "kernel": {
+        "created_ms": 306003812.0,
+        "exit_ms": 306003875.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 23020,
+      "kernel": {
+        "created_ms": 306003890.0,
+        "exit_ms": 306003953.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 14068,
+      "kernel": {
+        "created_ms": 306003968.0,
+        "exit_ms": 306004125.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 12200,
+      "kernel": {
+        "created_ms": 306004140.0,
+        "exit_ms": 306004203.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 3604,
+      "kernel": {
+        "created_ms": 306004218.0,
+        "exit_ms": 306004296.0,
+        "exit_code": 19,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 29476,
+      "kernel": {
+        "created_ms": 306004296.0,
+        "exit_ms": 306004359.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 10148,
+      "kernel": {
+        "created_ms": 306004375.0,
+        "exit_ms": 306004437.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 15372,
+      "kernel": {
+        "created_ms": 306004453.0,
+        "exit_ms": 306004515.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 45340,
+      "kernel": {
+        "created_ms": 306004531.0,
+        "exit_ms": 306004578.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 33384,
+      "kernel": {
+        "created_ms": 306004593.0,
+        "exit_ms": 306004640.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 42408,
+      "kernel": {
+        "created_ms": 306004656.0,
+        "exit_ms": 306004703.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 13728,
+      "kernel": {
+        "created_ms": 306004718.0,
+        "exit_ms": 306004765.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 40500,
+      "kernel": {
+        "created_ms": 306004781.0,
+        "exit_ms": 306004843.0,
+        "exit_code": 21,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 34132,
+      "kernel": {
+        "created_ms": 306004859.0,
+        "exit_ms": 306004921.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 38680,
+      "kernel": {
+        "created_ms": 306004937.0,
+        "exit_ms": 306005000.0,
+        "exit_code": 22,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 17100,
+      "kernel": {
+        "created_ms": 306005031.0,
+        "exit_ms": 306005093.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 17844,
+      "kernel": {
+        "created_ms": 306005109.0,
+        "exit_ms": 306005187.0,
+        "exit_code": 19,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 31980,
+      "kernel": {
+        "created_ms": 306005203.0,
+        "exit_ms": 306005281.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 10568,
+      "kernel": {
+        "created_ms": 306005328.0,
+        "exit_ms": 306005390.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 7160,
+      "kernel": {
+        "created_ms": 306005406.0,
+        "exit_ms": 306005468.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 9888,
+      "kernel": {
+        "created_ms": 306005484.0,
+        "exit_ms": 306005546.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 45216,
+      "kernel": {
+        "created_ms": 306005562.0,
+        "exit_ms": 306005640.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 33056,
+      "kernel": {
+        "created_ms": 306005640.0,
+        "exit_ms": 306005718.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 21352,
+      "kernel": {
+        "created_ms": 306005734.0,
+        "exit_ms": 306005796.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 24496,
+      "kernel": {
+        "created_ms": 306005812.0,
+        "exit_ms": 306005875.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 32080,
+      "kernel": {
+        "created_ms": 306005906.0,
+        "exit_ms": 306005968.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 15644,
+      "kernel": {
+        "created_ms": 306005984.0,
+        "exit_ms": 306006062.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    },
+    {
+      "original_error": "NODE_DESCENDANT_CONTEXT_MISSING",
+      "pid": 34964,
+      "kernel": {
+        "created_ms": 306006078.0,
+        "exit_ms": 306006156.0,
+        "exit_code": 1,
+        "exit_observation": "completion_notification"
+      },
+      "own_context": null,
+      "parent_pid": null,
+      "observed_child_pids": [],
+      "explicit_auxiliary_control": false,
+      "historical_error_resolved": false,
+      "exact_new_scenario_execution": "not_run",
+      "group": "unlinked_node_context_missing",
+      "binding": "kernel PID and exit only; no context, observed child or explicit auxiliary control",
+      "current_nested_observer_applicability": "not established"
+    }
+  ],
+  "source_comparison": [
+    {
+      "path": "test/m07-copy-readiness.test.mjs",
+      "old_sha256": "bff3f76250ff108944219075e7946bf243b75ddaa07c1ad50a99b08470b2f9f9",
+      "current_sha256": "bff3f76250ff108944219075e7946bf243b75ddaa07c1ad50a99b08470b2f9f9",
+      "equal": true
+    },
+    {
+      "path": "test/m07-latency-transport.test.mjs",
+      "old_sha256": "12848436ded6717dba0255fdf8022f56fc1ed6c2aab62023be82412bafbec28b",
+      "current_sha256": "12848436ded6717dba0255fdf8022f56fc1ed6c2aab62023be82412bafbec28b",
+      "equal": true
+    },
+    {
+      "path": "test/transport-live.test.mjs",
+      "old_sha256": "6f679ae17237cd9a88f2334cadcea5a57ccb702c2499f977af359f813adf9bd1",
+      "current_sha256": "6f679ae17237cd9a88f2334cadcea5a57ccb702c2499f977af359f813adf9bd1",
+      "equal": true
+    },
+    {
+      "path": "test/p3c-runtime.test.mjs",
+      "old_sha256": "23c8d127c7e31146492bef6283e41452744571d688afb122d2216de9c06084f6",
+      "current_sha256": "23c8d127c7e31146492bef6283e41452744571d688afb122d2216de9c06084f6",
+      "equal": true
+    },
+    {
+      "path": "test/m07-latency-runtime-fixtures.mjs",
+      "old_sha256": "1900adb12fc8098ac77a6de643003bac6f5404bbb3a23e2cb2e9916fb782d742",
+      "current_sha256": "1900adb12fc8098ac77a6de643003bac6f5404bbb3a23e2cb2e9916fb782d742",
+      "equal": true
+    },
+    {
+      "path": "transport/appserver.mjs",
+      "old_sha256": "44d24d14cffb0d66f186d2260d366206eabed09f41dbd2cbcd072320d6caa4d2",
+      "current_sha256": "44d24d14cffb0d66f186d2260d366206eabed09f41dbd2cbcd072320d6caa4d2",
+      "equal": true
+    },
+    {
+      "path": "transport-latency-v01/appserver.mjs",
+      "old_sha256": "19ec61f6d9764d94bc223f99d242f0ddd4298515cce0db181d3413968d29aa50",
+      "current_sha256": "19ec61f6d9764d94bc223f99d242f0ddd4298515cce0db181d3413968d29aa50",
+      "equal": true
+    },
+    {
+      "path": "acceptance-v02/observe.mjs",
+      "old_sha256": "84e7c466556a65013befa042540ac1e10274879f1d4d83b9487bdcebd04724d4",
+      "current_sha256": "84e7c466556a65013befa042540ac1e10274879f1d4d83b9487bdcebd04724d4",
+      "equal": true
+    },
+    {
+      "path": "acceptance-v02/job-guard.py",
+      "old_sha256": "1c22599b1871a953db2d9a9e9136b52e7ff014b12cd4578f7988d6cd6548854d",
+      "current_sha256": "1c22599b1871a953db2d9a9e9136b52e7ff014b12cd4578f7988d6cd6548854d",
+      "equal": true
+    },
+    {
+      "path": "scripts/run-tests.mjs",
+      "old_sha256": "69f7db7fc94866d10cbde4541027e1f5e8277444a83888ac5c1a935e2b52c167",
+      "current_sha256": "d6b8527d0d1886b9b6dbd0b87e36ae9a931c742dcfb91a1b8bb1c875b3dc2de1",
+      "equal": false
+    },
+    {
+      "path": "scripts/run-tests-latency-v01.mjs",
+      "old_sha256": "a98ff517959faf229ba05e7ef3ad25bbe177707cf4b6a0ab7b6d7ae88b96cbb2",
+      "current_sha256": "75b8b91bdeb11985b82ea023eb03c1da688ebeaa4eed52693bb9d3df9a5503a5",
+      "equal": false
+    }
+  ],
+  "previous_scoped_counts": {
+    "test_count": 71,
+    "passed": 71,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "previous_scoped_files": [
+    "collector-boundaries-v01.test.mjs",
+    "nested-observer.test.mjs",
+    "test-selection.test.mjs"
+  ],
+  "actual_model_calls_this_audit": 0,
+  "product_test_runs_this_audit": 0,
+  "historical_errors_reclassified_as_passed": 0,
+  "R3_B": "undetermined",
+  "user_final_semantic_review": "not_run",
+  "approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "M1": "incomplete"
+}
