@@ -1,0 +1,343 @@
+{
+  "schema_version": "N05-AUX-REPRODUCTION-PLAN-0.1",
+  "status": "planned_not_executed",
+  "execution_ready": false,
+  "execution_argv": null,
+  "protocol": "aux-process-protocol-v01.md",
+  "product_base": "ai-review-implementations/n05-observer-connection-v01",
+  "allowed_scopes": [
+    "local_check",
+    "diagnostic"
+  ],
+  "formal_acceptance_allowed": false,
+  "actual_model_execution_allowed": false,
+  "environment_profiles": [
+    "empty",
+    "systemroot_only",
+    "inherited_original"
+  ],
+  "automatic_retry": false,
+  "automatic_policy_change": false,
+  "static_cases": [
+    {
+      "id": "S01",
+      "expected_evidence_status": "passed",
+      "variants": [
+        "natural_zero_complete"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S02",
+      "expected_evidence_status": "passed",
+      "variants": [
+        "expected_nonzero_19_preserved"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S03",
+      "expected_evidence_status": "passed",
+      "variants": [
+        "sent_signal_node_code_null",
+        "not_sent_then_observed_natural_no_js_context",
+        "threw_then_observed_natural_no_js_context"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S04",
+      "expected_evidence_status": "passed",
+      "variants": [
+        "authored_missing_executable_no_child"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S05",
+      "expected_evidence_status": "unavailable",
+      "variants": [
+        "required_journal_missing",
+        "unfinished_partial_last_line"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S06",
+      "expected_evidence_status": "failed",
+      "variants": [
+        "closed_journal_hash_mismatch",
+        "closed_journal_bad_json"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S07",
+      "expected_evidence_status": "failed",
+      "variants": [
+        "wrong_run",
+        "wrong_shard",
+        "wrong_plan_hash"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S08",
+      "expected_evidence_status": "failed",
+      "variants": [
+        "wrong_owner",
+        "child_from_other_job"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S09",
+      "expected_evidence_status": "failed",
+      "variants": [
+        "duplicate_pid_creation"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S10",
+      "expected_evidence_status": "failed",
+      "variants": [
+        "wrong_fixture_hash",
+        "wrong_executable_hash",
+        "wrong_argv_shape",
+        "wrong_environment_profile"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S11",
+      "expected_evidence_status": "failed",
+      "variants": [
+        "general_node_role_spoof",
+        "test_host_role_spoof",
+        "worker_role_spoof",
+        "real_server_role_spoof"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S12",
+      "expected_evidence_status": "failed",
+      "variants": [
+        "outside_root",
+        "symlink",
+        "reparse_point"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S13",
+      "expected_evidence_status": "unavailable",
+      "variants": [
+        "sent_without_close_or_job_exit",
+        "not_sent_with_only_context_start",
+        "threw_with_only_context_start"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S14",
+      "expected_evidence_status": "failed",
+      "variants": [
+        "sequence_gap",
+        "owner_clock_reversal",
+        "duplicate_finalize"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S15",
+      "expected_evidence_status": "unavailable",
+      "variants": [
+        "unregistered_unobserved_node"
+      ],
+      "actual_status": "not_run"
+    },
+    {
+      "id": "S16",
+      "expected_evidence_status": "failed",
+      "variants": [
+        "contradictory_context_identity",
+        "contradictory_worker_record"
+      ],
+      "actual_status": "not_run"
+    }
+  ],
+  "process_cases": [
+    {
+      "id": "R01",
+      "scenario": "isolated_natural_zero",
+      "expected_evidence_status": "passed",
+      "expected_fixture": "matched",
+      "environment_profile": "empty",
+      "actual_status": "not_run"
+    },
+    {
+      "id": "R02",
+      "scenario": "isolated_expected_exit_19",
+      "expected_evidence_status": "passed",
+      "expected_fixture": "matched",
+      "environment_profile": "systemroot_only",
+      "actual_status": "not_run"
+    },
+    {
+      "id": "R03",
+      "scenario": "control_before_fake_dispatch",
+      "expected_evidence_status": "passed",
+      "expected_fake_dispatches": 0,
+      "environment_profile": "inherited_original",
+      "actual_status": "not_run"
+    },
+    {
+      "id": "R04",
+      "scenario": "cancel_after_fake_dispatch",
+      "expected_evidence_status": "passed",
+      "expected_fake_dispatches": 1,
+      "environment_profile": "inherited_original",
+      "actual_status": "not_run"
+    },
+    {
+      "id": "R05",
+      "scenario": "authored_spawn_failure",
+      "expected_evidence_status": "passed",
+      "expected_child_pid": null,
+      "expected_target_kind": "authored_missing_target",
+      "actual_status": "not_run"
+    },
+    {
+      "id": "R06",
+      "scenario": "duplicate_cancel_after_close",
+      "expected_evidence_status": "passed",
+      "expected_control": "skipped_already_closed",
+      "actual_status": "not_run"
+    },
+    {
+      "id": "R07",
+      "scenario": "journal_failure_after_spawn",
+      "expected_evidence_status": "unavailable",
+      "expected_safety": "settled",
+      "actual_status": "not_run"
+    },
+    {
+      "id": "R08",
+      "scenario": "ordinary_unregistered_node_exit_zero",
+      "expected_evidence_status": "unavailable",
+      "expected_safety": "settled",
+      "actual_status": "not_run"
+    }
+  ],
+  "regression_files": [
+    {
+      "file": "candidate/test/test-selection.test.mjs",
+      "historical_native_count": 16,
+      "actual_status": "not_run"
+    },
+    {
+      "file": "candidate/test/collector-boundaries-v01.test.mjs",
+      "historical_native_count": 29,
+      "actual_status": "not_run"
+    },
+    {
+      "file": "candidate/test/nested-observer.test.mjs",
+      "historical_native_count": 26,
+      "actual_status": "not_run"
+    }
+  ],
+  "integration_files": [
+    {
+      "id": "I01",
+      "file": "candidate/test/m07-copy-readiness.test.mjs",
+      "historical_counts": {
+        "test_count": 23,
+        "passed": 23,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "actual_status": "not_run"
+    },
+    {
+      "id": "I02",
+      "file": "candidate/test/m07-latency-transport.test.mjs",
+      "historical_counts": {
+        "test_count": 6,
+        "passed": 6,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "actual_status": "not_run"
+    },
+    {
+      "id": "I03",
+      "file": "candidate/test/p3c-runtime.test.mjs",
+      "historical_counts": {
+        "test_count": 17,
+        "passed": 17,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "actual_status": "not_run"
+    },
+    {
+      "id": "I04",
+      "file": "candidate/test/transport-live.test.mjs",
+      "historical_counts": {
+        "test_count": 41,
+        "passed": 41,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "actual_status": "not_run"
+    },
+    {
+      "id": "I05",
+      "file": "candidate/test/m07-latency-runtime.test.mjs",
+      "historical_counts": {
+        "test_count": 6,
+        "passed": 5,
+        "failed": 0,
+        "cancelled": 1
+      },
+      "known_timeout_unresolved": true,
+      "actual_status": "not_run"
+    }
+  ],
+  "phase_order": [
+    "P1_static",
+    "P2_local_process",
+    "P3_regression",
+    "P4_integration"
+  ],
+  "future_execution": {
+    "repeats_per_case": 1,
+    "concurrency": 1,
+    "advance_only_after_outer_expectations_pass": true,
+    "abort_new_spawns_on_unsettled_or_preservation_failure": true,
+    "diagnostic_native_case_ms": 180000,
+    "diagnostic_outer_case_ms": 195000,
+    "time_purpose": "contain_incomplete_execution_not_cost_or_performance",
+    "full_job_wall_limit_ms": null
+  },
+  "approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "R3_B": "undetermined",
+  "user_final_semantic_review": "not_run",
+  "actual_model_calls_this_work": 0,
+  "product_test_runs_this_work": 0,
+  "M1": "incomplete",
+  "planned_counts": {
+    "static_cases": 16,
+    "static_variants": 36,
+    "process_cases": 8,
+    "regression_files": 3,
+    "integration_files": 5
+  }
+}

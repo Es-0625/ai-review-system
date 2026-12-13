@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 보조 프로세스 기록 규약·최소 재현 계획0.1
+
+[규약](ai-review-planning/n05-aux-process-protocol-v01/aux-process-protocol-v01.md) · [재현 계획](ai-review-planning/n05-aux-process-protocol-v01/minimal-reproduction-plan-v01.md) · [사례 명세](ai-review-planning/n05-aux-process-protocol-v01/reproduction-cases-v01.json) · [작성 결과](ai-review-planning/n05-aux-process-protocol-v01/planning-result-and-next-v01.md) · [재개](ai-review-planning/n05-aux-process-protocol-v01/START-HERE-aux-process-protocol-v01.md). M1 미완료 · N05-P3 · 보조 프로세스 기록 규약·최소 재현 계획0.1 완료. 자료16종/36변형·로컬 프로세스8종은 모두 미실행, 구현·제품 검사·모델 실행0회. R3-B 미확정·제한 승인을 유지합니다.
+
 ## 과거 관찰 누락 대조0.1
 
 [계획](ai-review-implementations/n05-observation-audit-v01/observation-audit-plan-v01.md) · [결과](ai-review-implementations/n05-observation-audit-v01/results-and-remaining-observation-audit-v01.md) · [50행 근거표](ai-review-implementations/n05-observation-audit-v01/pid-evidence-table-v01.md) · [집계](ai-review-implementations/n05-observation-audit-v01/observation-audit-summary-v01.json) · [재개](ai-review-implementations/n05-observation-audit-v01/START-HERE-observation-audit-v01.md). M1 미완료 · N05-P3 · 과거 관찰 오류50건 대조 완료: 중첩 CLI 대응1·전송 종료 증거4·호출 연결 미확인45. 과거 해결 처리0건, 제품/모델 실행0회. R3-B 미확정·제한 승인을 유지합니다.

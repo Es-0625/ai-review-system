@@ -230,3 +230,7 @@
 ## 과거 관찰 누락 대조0.1 갱신
 
 [계획](ai-review-implementations/n05-observation-audit-v01/observation-audit-plan-v01.md) · [결과](ai-review-implementations/n05-observation-audit-v01/results-and-remaining-observation-audit-v01.md) · [50행 근거표](ai-review-implementations/n05-observation-audit-v01/pid-evidence-table-v01.md) · [집계](ai-review-implementations/n05-observation-audit-v01/observation-audit-summary-v01.json) · [재개](ai-review-implementations/n05-observation-audit-v01/START-HERE-observation-audit-v01.md)을 추가했습니다. 원래50건을 1·4·45로 분리하되 해결 처리0건을 유지했습니다. 제품 소스 변경·제품 검사·모델 호출은0회입니다. 공개 범위는 보고서·정제된 집계·분석 코드이며 원시 로그·호출 원문·상세 해시 명세·인증 자료·중복 사본은 제외합니다. 기존 원본과 실패·R3-B 미확정·제한 승인을 유지했습니다. [갱신 명세](reports/publication-update-n05-observation-audit-v01.json)를 참고하세요.
+
+## 보조 프로세스 기록 규약·최소 재현 계획0.1 갱신
+
+[규약](ai-review-planning/n05-aux-process-protocol-v01/aux-process-protocol-v01.md) · [재현 계획](ai-review-planning/n05-aux-process-protocol-v01/minimal-reproduction-plan-v01.md) · [사례 명세](ai-review-planning/n05-aux-process-protocol-v01/reproduction-cases-v01.json) · [작성 결과](ai-review-planning/n05-aux-process-protocol-v01/planning-result-and-next-v01.md) · [재개](ai-review-planning/n05-aux-process-protocol-v01/START-HERE-aux-process-protocol-v01.md)을 추가했습니다. 자료16종/36변형·로컬8종의 숫자는 계획이며 실행 결과가 아닙니다. 제품 수정·제품 검사·모델 실행은0회입니다. 선정 원본7,068파일 변경0과 R3-B 미확정·제한 승인을 유지했습니다. 공개 범위는 계획·규약·사례 명세·출처 지문·문서 검사 요약이며 원시 로그·상세 해시 명세·호출 원문·인증 자료는 제외합니다. [갱신 명세](reports/publication-update-n05-aux-process-protocol-v01.json)를 참고하세요.

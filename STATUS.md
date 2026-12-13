@@ -1,5 +1,19 @@
 # 현재 진행 상태
 
+**M1 미완료 · N05-P3 · 보조 프로세스 기록 규약·최소 재현 계획0.1 완료. 자료16종/36변형·로컬 프로세스8종은 모두 미실행, 구현·제품 검사·모델 실행0회.**
+
+- 부모의 호출·실제 PID·종료 요청·Node code/signal·Job 종료를 연결하는 규약을 작성했습니다. 고정된 로컬 가상 서버에만 적용하며 일반 Node·중첩 부모·검사 호스트·Worker·실제 모델의 관찰 의무는 유지합니다.
+- 자료16종/36변형과 실제 로컬 재현8종, 기존 경계3파일·관련 경로5파일을 단계별로 고정했습니다. 모든 실제 결과는not_run이며 실행 준비false·실행 인자null입니다.
+- 누락unavailable·모순failed·기대된 차단의 외부 검사 통과를 구분합니다. 기존 시간 초과 파일은 마지막에 확인하고 관찰 충분성과 기능 판정을 분리합니다.
+- 문서 ID·개수·과거 결과·소스23파일을 대조했습니다. 선정 원본7,068파일/137,308,195바이트 변경0입니다. 문서 확인은 제품 검사나 의미 정확성 통과가 아닙니다.
+- 원래50건의 해결 처리0, 이전 전체failed, R3-B undetermined·DEC01–DEC03 제한 승인·사용자 최종 의미 확인not_run·M1 미완료를 유지합니다.
+
+**다음 권고:** 별도 적용본에 부모 기록기·두 전송 경로·수집 검증기·검사 측 기대표를 연결하고 자료16종/36변형과 실행 준비 차단까지 확인합니다. 실제 자식8종과 기존 경로 재실행은 후속 고정 계획으로 분리합니다.
+
+[규약](ai-review-planning/n05-aux-process-protocol-v01/aux-process-protocol-v01.md) · [재현 계획](ai-review-planning/n05-aux-process-protocol-v01/minimal-reproduction-plan-v01.md) · [사례 명세](ai-review-planning/n05-aux-process-protocol-v01/reproduction-cases-v01.json) · [작성 결과](ai-review-planning/n05-aux-process-protocol-v01/planning-result-and-next-v01.md) · [재개](ai-review-planning/n05-aux-process-protocol-v01/START-HERE-aux-process-protocol-v01.md)
+
+## 이전 상태 기록 — 아래 수치와 권고는 당시 기준
+
 **M1 미완료 · N05-P3 · 과거 관찰 오류50건 대조 완료: 중첩 CLI 대응1·전송 종료 증거4·호출 연결 미확인45. 과거 해결 처리0건, 제품/모델 실행0회.**
 
 - 46개 문맥 누락과4개 종료/관찰 누락을 모두 PID별로 대조했습니다. 중첩1건은 현재 수정한 CLI와 같은 경로지만 정확한 사본 준비 시나리오는 새 버전에서 미실행입니다.
