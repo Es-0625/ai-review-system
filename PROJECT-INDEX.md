@@ -1,5 +1,9 @@
 # 문서 색인
 
+## 검사 자료·관찰 모듈 의존성 분리0.1
+
+[계획](ai-review-implementations/n05-dependencies-v01/dependency-separation-plan-v01.md) · [결과](ai-review-implementations/n05-dependencies-v01/results-and-remaining-dependencies-v01.md) · [집계](ai-review-implementations/n05-dependencies-v01/dependency-evidence-summary-v01.json) · [재개](ai-review-implementations/n05-dependencies-v01/START-HERE-dependencies-v01.md) · [공개 범위](ai-review-implementations/n05-dependencies-v01/PUBLIC-SOURCE-NOTES-dependencies-v01.md). 개별 검사 138/138 통과, 이전 미통과 39/39 확인, 공통 기능 미검증·전체 증명0. 공통 수용은 unavailable, 기능 unverified·성능 not_assessed·종료 settled입니다. 이전 전체 실패와 미검증은 유지합니다. R3-B 미확정과 제한 승인 유지입니다.
+
 ## 정식 정책·고정/전체 실행0.1
 
 [계획](ai-review-implementations/n05-formal-v01/formal-policy-and-run-plan-v01.md) · [결과](ai-review-implementations/n05-formal-v01/results-and-remaining-formal-v01.md) · [집계](ai-review-implementations/n05-formal-v01/formal-evidence-summary-v01.json) · [재개](ai-review-implementations/n05-formal-v01/START-HERE-formal-v01.md) · [공개 범위](ai-review-implementations/n05-formal-v01/PUBLIC-SOURCE-NOTES-formal-v01.md). 로컬84/84, 고정10/10 유효, 전체 시작1·전체 로컬 증명0. 고정 통과 후 전체128파일을 한 번 실행했으나 전체 수용은 failed이며 증명을 발급하지 않았습니다. R3-B 미확정과 제한 승인 유지입니다.

@@ -1,0 +1,947 @@
+{
+  "status": "passed",
+  "previous_failures": [
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "comparison fixes six original outputs and 36 unique cross-version evaluations",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "actual payload omits original verdicts and generated arm/repeat identities; common content stays equal",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "changed common expectation is visible to hash comparison",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-review-boundaries.test.mjs",
+      "name": "adapter failure with confirmed source terminal preserves the correct continuation boundary",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-review-boundaries.test.mjs",
+      "name": "adapter failure with unconfirmed source terminal preserves the correct continuation boundary",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-review-boundaries.test.mjs",
+      "name": "adapter failure with missing source terminal preserves the correct continuation boundary",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-review-boundaries.test.mjs",
+      "name": "dispatch with unknown terminal stops at first slot and preserves the known dispatch count",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-review-boundaries.test.mjs",
+      "name": "adapter source receipt missing lowers cached validity without a new invocation",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-review-boundaries.test.mjs",
+      "name": "adapter source receipt tampered lowers cached validity without a new invocation",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-review-boundaries.test.mjs",
+      "name": "failed evaluator reason is visible in the rendered comparison, not only in internal row.error",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-review-boundaries.test.mjs",
+      "name": "cached terminal result missing returns a preserved current failure view without dispatch",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-review-boundaries.test.mjs",
+      "name": "cached terminal result tampered returns a preserved current failure view without dispatch",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "36 slots use both preserved evaluators without generation or promoting violation to evaluator failure",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "both evaluator formats stay separate and all malformed responses remain without retries",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "cached missing raw evidence invalidates current view without replacing original or re-calling",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "cached tampered raw evidence invalidates current view without replacing original or re-calling",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "start without finish is unknown and never automatically repeated",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "explicit aborted run sends no calls and is resumable only as unstarted slots",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "pending pause stops later calls and retains late bytes",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "pending cancel stops later calls and retains late bytes",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "pending change stops later calls and retains late bytes",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "control disappearance fails closed without waiting for a model retry",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "completed local failure consumes one scheduled attempt and remaining slots still run",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "original bug: existing test plus nonexistent comparison-recovery file is blocked before either executes",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "missing first argument also blocks a valid later file",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "one missing file cannot silently run zero tests and exit successfully",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "every missing argument is reported together with its original index",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "directory is not an explicitly requested test file",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "blank explicit path is blocked: \"\"",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "blank explicit path is blocked: \"   \"",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "a file used as a parent directory is a missing test path",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "an unmatched absolute file path is diagnosed without partial execution",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "explicit wildcard is not silently expanded into a different test selection",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "valid relative file runs exactly that file and links its selection record",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "valid absolute file path is still supported",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "two exact files including Unicode and spaces both execute",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "omitting explicit paths retains complete automatic discovery and local proof",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "empty automatic discovery blocks instead of invoking implicit broader Node discovery",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "test-selection.test.mjs",
+      "name": "repeated invalid requests preserve distinct evidence without any test attempt",
+      "previous_native_status": "failed",
+      "previous_failure_type": "testCodeFailure",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    }
+  ],
+  "previous_normal": [
+    {
+      "file": "comparison-binding.test.mjs",
+      "name": "existing alternate code bundle is rejected explicitly before preflight instead of hashing a different loaded implementation",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-cli.test.mjs",
+      "name": "comparison CLI has no implicit actual or simulation default",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-cli.test.mjs",
+      "name": "comparison CLI without fresh live proof returns hold and no dispatch",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "comparison rejects duplicate slot",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "comparison rejects shrunk schedule",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "comparison rejects changed order",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "comparison rejects bad version path",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "comparison rejects source byte mismatch",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "comparison rejects absent source",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "comparison rejects source outside bundle",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "comparison rejects new old-style response schema pin",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "comparison rejects model setting mismatch",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "comparison rejects user-approved expectation fabrication",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-plan.test.mjs",
+      "name": "plan lock bytes are checked independently of JSON shape",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "exports both pure comparison report functions",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "an empty execution retains all planned denominators and zero known calls",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "complete valid results retain 36 slots, 12 triples and 18 corresponding pairs",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "three identical wrong M07 judgments remain consistent but mismatch the development expectation",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "a changed M07 in a complete triple is inconsistent",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "full eight-status consistency detects a change outside M07",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "reason and evidence wording differences do not change status-vector consistency",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "three valid undetermined judgments have consistency but no claimed expectation match",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "a missing third repeat stays not_run and leaves that triple unassessed",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "failed unavailable unknown and not_run results never disappear or become semantic violations",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "a failed validity preserves semantic-looking raw verdicts without counting them",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "claimed passed validity with missing verdict is failed and excluded",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "claimed passed validity with extra verdict is failed and excluded",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "claimed passed validity with wrong order is failed and excluded",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "claimed passed validity with duplicate check ID is failed and excluded",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "claimed passed validity with unknown semantic status is failed and excluded",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "claimed passed validity with missing reason is failed and excluded",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "claimed passed validity with blank reason is failed and excluded",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "claimed passed validity with non-array references is failed and excluded",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "claimed passed validity with invalid reference span is failed and excluded",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "claimed passed validity with null verdicts is failed and excluded",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "OLD unavailable and NEW failed validity remain distinct even for malformed results",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "a NEW passed result requires an assessment object while OLD may have null",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "an interrupted result retains original validity but is not semantically eligible",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "even structurally valid verdicts from incomplete execution are excluded",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "paired comparison shows OLD to NEW M07 for the exact same source and E repeat",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "valid verdicts on different E repeats do not become a pair",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "a failed paired NEW result cannot supply an after judgment",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "duplicate result slots are rejected instead of overwriting",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "unknown result slots are rejected instead of extending the denominator",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "result source_id must agree with scheduled slot metadata",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "result evaluator must agree with scheduled slot metadata",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "result repeat must agree with scheduled slot metadata",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid schedule with 35 slots is rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid schedule with duplicate slot IDs is rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid schedule with duplicated source/evaluator/repeat tuple is rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid schedule with unknown source is rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid schedule with unknown evaluator is rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid schedule with out-of-range repeat is rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid development expectations with missing source are rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid development expectations with duplicated source are rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid development expectations with unknown source are rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid development expectations with unconfirmed authority relabeled confirmed are rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid development expectations with unsupported expected status are rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "simulation preserves null actual_model_calls in totals and affected evaluator subtotal",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "simulation preserves null simulated_model_calls in totals and affected evaluator subtotal",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "live preserves null actual_model_calls in totals and affected evaluator subtotal",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "live preserves null simulated_model_calls in totals and affected evaluator subtotal",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "unreported calls on incomplete execution are unknown rather than assumed zero",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "explicit not_run rows have zero calls even when null is provided",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "known model counts are summed without inferring them from execution mode",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid model count -1 is rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid model count 0.5 is rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid model count Infinity is rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid model count NaN is rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "invalid model count 1 is rejected",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "a not_run row claiming calls is rejected as contradictory evidence",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "unknown status enum cannot be silently categorized",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "unknown validity enum cannot be silently categorized",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "an unsupported execution mode cannot silently become live",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "caller-provided confirmation never promotes this comparison to user approval",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "generation R and evaluator E are distinct metadata on all original/variant groups",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "summary and rendering accept frozen input and do not read referenced files",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "rendered simulation states limitations, stable denominators, groups and every before/after pair",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "rendered live mode retains pending confirmation rather than announcing accuracy",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-report.test.mjs",
+      "name": "render escapes halt text and displays unknown counts explicitly",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "live path without current authorization/environment never invokes injected transport",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "simulation requires explicit local transport and cannot accept a live kind",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "schedule filters cannot silently shrink the planned denominator",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    },
+    {
+      "file": "comparison-runner.test.mjs",
+      "name": "runner cannot bind a different code bundle from the statically loaded providers",
+      "current_native_status": "passed",
+      "skip": false,
+      "todo": false
+    }
+  ],
+  "not_a_whole_suite_result": true
+}

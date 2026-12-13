@@ -205,3 +205,10 @@
 [계획](ai-review-implementations/n05-formal-v01/formal-policy-and-run-plan-v01.md)·[결과](ai-review-implementations/n05-formal-v01/results-and-remaining-formal-v01.md)·[집계](ai-review-implementations/n05-formal-v01/formal-evidence-summary-v01.json)와 변경/추가 코드·선별 검사 자료 신규22개를 공개했습니다. 로컬84/84, 고정10/10 유효, 전체 시작1·전체 로컬 증명0. 고정 통과 후 전체128파일을 한 번 실행했으나 전체 수용은 failed이며 증명을 발급하지 않았습니다. 기존 후보·원실험·실패는 유지합니다.
 
 원시 출력·개인 경로·비공개 기대표·중복 사본은 로컬 보존하며 공개본은 독립 재현 묶음이 아닙니다. 실제 모델 의미 정확성·반복 일관성·의미 승인·M1 완료와 구분합니다. [공개 범위](ai-review-implementations/n05-formal-v01/PUBLIC-SOURCE-NOTES-formal-v01.md) · [갱신 명세](reports/publication-update-formal-v01.json)
+
+
+## 검사 자료·의존성 분리0.1 공개
+
+[계획](ai-review-implementations/n05-dependencies-v01/dependency-separation-plan-v01.md)·[결과](ai-review-implementations/n05-dependencies-v01/results-and-remaining-dependencies-v01.md)·[집계](ai-review-implementations/n05-dependencies-v01/dependency-evidence-summary-v01.json)와 변경 코드·선별 확인 자료 41개를 새로 공개했습니다. 개별 검사 138/138 통과, 이전 미통과 39/39 확인, 공통 기능 미검증·전체 증명0. 공통 수용은 unavailable, 기능 unverified·성능 not_assessed·종료 settled입니다. 이전 전체 실패와 미검증은 유지합니다.
+
+과거 자료 묶음295파일·비공개 기대표·원시 입력/출력·중첩 사본·원시 로그는 로컬에 보존하고 공개하지 않습니다. 공개 변경 묶음은 독립 실행 패키지가 아닙니다. [공개 범위](ai-review-implementations/n05-dependencies-v01/PUBLIC-SOURCE-NOTES-dependencies-v01.md) · [갱신 명세](reports/publication-update-dependencies-v01.json)

@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — 정식 정책·실행0.1: M1 미완료, N05-P3. 로컬84/84, 고정10/10 유효, 전체 시작1·전체 로컬 증명0. 고정 통과 후 전체128파일을 한 번 실행했으나 전체 수용은 failed이며 증명을 발급하지 않았습니다. T03/T04의180초는 임시 중단 제어값이며 정상 시간·성능 요구·비용 예산이 아닙니다. 원본·실패·R3-B 미확정·제한 승인을 유지합니다.**
+**현재 상태 — 자료·의존성 분리0.1: M1 미완료, N05-P3. 개별 검사 138/138 통과, 이전 미통과 39/39 확인, 공통 기능 미검증·전체 증명0. 공통 수용은 unavailable, 기능 unverified·성능 not_assessed·종료 settled입니다. 이전 전체 실패와 미검증은 유지합니다. 실제 모델 호출·전체 재실행0회이며 R3-B 미확정·제한 승인을 유지합니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| 과거 비교 자료·관찰 모듈 분리 | [계획](ai-review-implementations/n05-dependencies-v01/dependency-separation-plan-v01.md) · [결과](ai-review-implementations/n05-dependencies-v01/results-and-remaining-dependencies-v01.md) · [재개](ai-review-implementations/n05-dependencies-v01/START-HERE-dependencies-v01.md) |
 | 정식 중단 정책·고정/전체 실행 | [계획](ai-review-implementations/n05-formal-v01/formal-policy-and-run-plan-v01.md) · [결과](ai-review-implementations/n05-formal-v01/results-and-remaining-formal-v01.md) · [재개](ai-review-implementations/n05-formal-v01/START-HERE-formal-v01.md) |
 | 공통 수용 보고서·정식 재개 조건 | [규약](ai-review-implementations/n05-acceptance-v03/common-acceptance-protocol-v03.md) · [결과](ai-review-implementations/n05-acceptance-v03/results-and-remaining-acceptance-v03.md) · [재개](ai-review-implementations/n05-acceptance-v03/START-HERE-acceptance-v03.md) |
 | 기능·처리시간·중단 판정 분리 | [규약](ai-review-implementations/2026-12-12-n05-time-v01/time-decision-protocol-v01.md) · [결과](ai-review-implementations/2026-12-12-n05-time-v01/results-and-remaining-time-v01.md) · [재개](ai-review-implementations/2026-12-12-n05-time-v01/START-HERE-time-v01.md) |
@@ -85,8 +86,8 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 ## 다음 작업
 
-preflight의 계측 의존성과 과거·현재 검사 자료 연결을 먼저 분리하는 보완안을 정합니다. 원래 버전의 독립 자료 묶음과 검사 사본의 필수 모듈 구성을 검토하고 좁은 로컬 검사로 확인합니다. 하위 프로세스 관찰 누락과 시간 초과는 별도로 분석하며, 기대값 덮어쓰기·제한 일괄 확대·자동 재시도는 하지 않습니다. [결과와 재개](ai-review-implementations/n05-formal-v01/START-HERE-formal-v01.md)
+이번 좁은 실행의 Node 문맥 누락4개를 최소 사례로 분리하는 계획을 세웁니다. 중첩 검사 조정 과정의 관찰 시작 경로와 역할 증명을 확인한 뒤 이전 전체의 관찰 누락에도 적용되는지 대조합니다. 오류를 무시하는 예외를 먼저 넣지 않습니다. 시간 초과3건·하위 프로세스 시간 초과1건은 별도 검증하며 한도를 일괄 늘리지 않습니다. [결과와 재개](ai-review-implementations/n05-dependencies-v01/START-HERE-dependencies-v01.md)
 
-실제 모델 의미 정확성·반복 일관성·사용자 최종 확인·M1 완료 기준 종합은 별도로 남습니다. 이번 로컬 검사 및 정식 실행과 의미 승인을 구분하며 R3-B 미확정과 DEC01–DEC03 제한 승인을 유지합니다. [정책](ai-review-implementations/n05-formal-v01/formal-policy-and-run-plan-v01.md)
+전체 로컬 증명·실제 모델 의미 정확성·반복 일관성·사용자 최종 확인·M1 완료 기준 종합은 별도로 남습니다. R3-B 미확정과 DEC01–DEC03 제한 승인을 유지합니다.
 
 라이선스는 아직 지정하지 않았습니다. 외부 프로젝트는 재사용 후보로 검토한 것과 실제 도입한 것을 구분해 각 문서에 기록합니다.
