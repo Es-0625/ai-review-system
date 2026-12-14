@@ -1,0 +1,817 @@
+{
+  "schema_version": "N05-P2-ACTUAL-RUN-REPORT-0.2",
+  "status": "failed",
+  "evidence_origin": "actual_local_process_execution",
+  "current_plan": {
+    "path": "p2-plan-v04.json",
+    "sha256": "3881d69393d57ed8d58d212d0a900b33fb0d0bdd2c778090b11a115a9b7d0b1c"
+  },
+  "actual_output_relative_path": "ai-review-implementations/n05-aux-p2-v02/records/p2-v02/process-run-01",
+  "repeats_per_case": 1,
+  "concurrency": 1,
+  "aggregate": {
+    "planned_cases": 8,
+    "attempted_cases": 3,
+    "not_run_cases": 5,
+    "external_passed": 2,
+    "external_failed": 1,
+    "native_tests": 3,
+    "native_passed": 3,
+    "native_failed": 0,
+    "collection_passed": 3,
+    "environment_stage_checks": 12,
+    "environment_stage_passed": 12,
+    "safety_settled": 3,
+    "role_checks_passed": 2,
+    "job_process_entries": 15,
+    "identity_evidence_established": 14,
+    "identity_evidence_missing": 1,
+    "warning_cases": 3
+  },
+  "cases": [
+    {
+      "case_id": "R01",
+      "execution_status": "started_once",
+      "external_status": "passed",
+      "external_errors": [],
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "collection_status": "passed",
+      "collection_errors": [],
+      "host_assertions": "passed",
+      "case_phase": "complete",
+      "case_failure": null,
+      "environment_status": "passed",
+      "environment_stages": [
+        {
+          "stage": "controller",
+          "status": "passed",
+          "key_count": 109,
+          "key_names_sha256": "cc1568e297f9dd1e39a67f9045f123016e70ecb7bd14f076c9e30d2650c7c084",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        },
+        {
+          "stage": "helper_received",
+          "status": "passed",
+          "key_count": 109,
+          "key_names_sha256": "cc1568e297f9dd1e39a67f9045f123016e70ecb7bd14f076c9e30d2650c7c084",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        },
+        {
+          "stage": "root",
+          "status": "passed",
+          "key_count": 119,
+          "key_names_sha256": "f8daa07e5076cb452bf545fac06afee483190e0154e3b4d549a77bf7ea32c021",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        },
+        {
+          "stage": "host",
+          "status": "passed",
+          "key_count": 121,
+          "key_names_sha256": "8fcf476d8e723d8093896e4d81f97739d6dc1f6ed6d758f4027182a324c2b12a",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        }
+      ],
+      "role_status": "passed",
+      "role_errors": [],
+      "reported_role_candidate_counts": {
+        "root": 1,
+        "host": 1,
+        "auxiliary": 1,
+        "support": 2
+      },
+      "role_candidate_counts_are_not_verification": true,
+      "job_total_processes": 5,
+      "observed_image_counts": {
+        "conhost.exe": 2,
+        "node.exe": 3
+      },
+      "identity_evidence_established": 5,
+      "identity_evidence_missing": 0,
+      "process_entries": [
+        {
+          "entry": 1,
+          "image_name": "node.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 4,
+          "exit_event_seq": 12,
+          "notification_recorded_delta_ms": 312.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 2,
+          "image_name": "conhost.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 5,
+          "exit_event_seq": 15,
+          "notification_recorded_delta_ms": 312.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 3,
+          "image_name": "node.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 6,
+          "exit_event_seq": 11,
+          "notification_recorded_delta_ms": 219.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 4,
+          "image_name": "node.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 7,
+          "exit_event_seq": 9,
+          "notification_recorded_delta_ms": 0.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 5,
+          "image_name": "conhost.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 8,
+          "exit_event_seq": 10,
+          "notification_recorded_delta_ms": 0.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        }
+      ],
+      "job_status": "passed",
+      "job_complete": true,
+      "job_quiescent": true,
+      "job_active_processes": 0,
+      "job_intervention_count": 0,
+      "job_errors": [],
+      "safety": "settled",
+      "requires_stop": false,
+      "case_result_present": true,
+      "outer_assessment_present": true,
+      "transport": null,
+      "max_listeners_warning_count": 1,
+      "collector_raw_references_verified": 12,
+      "outer_raw_references_verified": 5,
+      "private_evidence_fingerprints": [
+        {
+          "path": "input.json",
+          "sha256": "43946287b589768e9e9c55545e96fd99a975bd39b1378c390d977bd0e5a805b0",
+          "bytes": 1314
+        },
+        {
+          "path": "job-config.json",
+          "sha256": "135c9ff578ba9e3d11eeb1312ab7ef0606bda750da3cd20e9dfd296659ca9069",
+          "bytes": 17892
+        },
+        {
+          "path": "job-summary.json",
+          "sha256": "b377eed2913457f6d5cba6b9707ade091cdb5f41cc602d5629738fd2bef3c43d",
+          "bytes": 3760
+        },
+        {
+          "path": "job-events.jsonl",
+          "sha256": "0efc2fab20b2dc6e01ee51bbfdf39f386e23afac66a7a2f926be6b95e7dc366d",
+          "bytes": 4673
+        },
+        {
+          "path": "collected.json",
+          "sha256": "cf952c47f14b2d5ac9601dfb98467925065d8b0454392ce96d14db85fcb32176",
+          "bytes": 8389
+        },
+        {
+          "path": "case-result.json",
+          "sha256": "1af88c1196a22a3bc6c92d26df997930bfa0c292b0c1d45df2ce17ab2112fe56",
+          "bytes": 855
+        },
+        {
+          "path": "outer-assessment.json",
+          "sha256": "377907b094bd2f673117f81d25b262a81563dc938d563f8c19443c1bf8fc8c33",
+          "bytes": 2202
+        },
+        {
+          "path": "raw.spec.txt",
+          "sha256": "e4f89d5b5c1e8fd99abd90c1a711fd0b558cb5d2d2b80d6bfbb277dce17f056d",
+          "bytes": 169
+        },
+        {
+          "path": "raw.stderr.txt",
+          "sha256": "05b48a799700393bb42df8b96ebc3ad40339e7ac42fba05c9e5aca9b8206caa4",
+          "bytes": 267
+        },
+        {
+          "path": "native-events.jsonl",
+          "sha256": "dc0b424bc4d80140083ec0a09a84349dfad2c49ae8a271f6a083dcc9c1e35492",
+          "bytes": 7076
+        }
+      ]
+    },
+    {
+      "case_id": "R02",
+      "execution_status": "started_once",
+      "external_status": "passed",
+      "external_errors": [],
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "collection_status": "passed",
+      "collection_errors": [],
+      "host_assertions": "passed",
+      "case_phase": "complete",
+      "case_failure": null,
+      "environment_status": "passed",
+      "environment_stages": [
+        {
+          "stage": "controller",
+          "status": "passed",
+          "key_count": 109,
+          "key_names_sha256": "cc1568e297f9dd1e39a67f9045f123016e70ecb7bd14f076c9e30d2650c7c084",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        },
+        {
+          "stage": "helper_received",
+          "status": "passed",
+          "key_count": 109,
+          "key_names_sha256": "cc1568e297f9dd1e39a67f9045f123016e70ecb7bd14f076c9e30d2650c7c084",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        },
+        {
+          "stage": "root",
+          "status": "passed",
+          "key_count": 119,
+          "key_names_sha256": "f8daa07e5076cb452bf545fac06afee483190e0154e3b4d549a77bf7ea32c021",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        },
+        {
+          "stage": "host",
+          "status": "passed",
+          "key_count": 121,
+          "key_names_sha256": "8fcf476d8e723d8093896e4d81f97739d6dc1f6ed6d758f4027182a324c2b12a",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        }
+      ],
+      "role_status": "passed",
+      "role_errors": [],
+      "reported_role_candidate_counts": {
+        "root": 1,
+        "host": 1,
+        "auxiliary": 1,
+        "support": 2
+      },
+      "role_candidate_counts_are_not_verification": true,
+      "job_total_processes": 5,
+      "observed_image_counts": {
+        "conhost.exe": 2,
+        "node.exe": 3
+      },
+      "identity_evidence_established": 5,
+      "identity_evidence_missing": 0,
+      "process_entries": [
+        {
+          "entry": 1,
+          "image_name": "node.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 4,
+          "exit_event_seq": 12,
+          "notification_recorded_delta_ms": 313.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 2,
+          "image_name": "conhost.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 5,
+          "exit_event_seq": 15,
+          "notification_recorded_delta_ms": 313.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 3,
+          "image_name": "node.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 6,
+          "exit_event_seq": 11,
+          "notification_recorded_delta_ms": 203.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 4,
+          "image_name": "node.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 19,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 7,
+          "exit_event_seq": 9,
+          "notification_recorded_delta_ms": 0.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 5,
+          "image_name": "conhost.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 8,
+          "exit_event_seq": 10,
+          "notification_recorded_delta_ms": 16.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        }
+      ],
+      "job_status": "passed",
+      "job_complete": true,
+      "job_quiescent": true,
+      "job_active_processes": 0,
+      "job_intervention_count": 0,
+      "job_errors": [],
+      "safety": "settled",
+      "requires_stop": false,
+      "case_result_present": true,
+      "outer_assessment_present": true,
+      "transport": null,
+      "max_listeners_warning_count": 1,
+      "collector_raw_references_verified": 12,
+      "outer_raw_references_verified": 5,
+      "private_evidence_fingerprints": [
+        {
+          "path": "input.json",
+          "sha256": "c33a6016a0f5c7924609ca2d130f854c9f4476f20fef3f78a266a0d859eb2375",
+          "bytes": 1314
+        },
+        {
+          "path": "job-config.json",
+          "sha256": "c007f14e36791d4a9fcfa66a27f0e275756673eed5819370abcd24a299769275",
+          "bytes": 17892
+        },
+        {
+          "path": "job-summary.json",
+          "sha256": "7fd9a4064bb4d74c50ae7e84946a6e1efd037fb8c205faeb1bc8566c30cf5f93",
+          "bytes": 3761
+        },
+        {
+          "path": "job-events.jsonl",
+          "sha256": "d2c0d3cb35e5788df9d6395859df64bc91ea7f92b463c52d557444babd51dd20",
+          "bytes": 4658
+        },
+        {
+          "path": "collected.json",
+          "sha256": "a36baf0b3aadfbf11bae20f0fa550280dbdaa944b9df2481cabdd63c17547a88",
+          "bytes": 8390
+        },
+        {
+          "path": "case-result.json",
+          "sha256": "a990ed2002a36cd503cd2e779343edde2762b773d97d5afc6c9382e074b0b948",
+          "bytes": 866
+        },
+        {
+          "path": "outer-assessment.json",
+          "sha256": "efafe2d1475dae9d827a2f80d423851063ce08228962bc3d5d05700670a93e05",
+          "bytes": 2203
+        },
+        {
+          "path": "raw.spec.txt",
+          "sha256": "7b2a7849b939b5144ab8a0da3b33041e8ec5d292bd9b90b755a50c38095ca772",
+          "bytes": 169
+        },
+        {
+          "path": "raw.stderr.txt",
+          "sha256": "12a1d16922b8d80d9fb722d59808f616a572c4db98828ed7bb6d1fb27d7cd822",
+          "bytes": 267
+        },
+        {
+          "path": "native-events.jsonl",
+          "sha256": "ef020bb6e5805e4b1233c7ef3241d84c9d0a83c34f2047cea51c28412c16c9d9",
+          "bytes": 7075
+        }
+      ]
+    },
+    {
+      "case_id": "R03",
+      "execution_status": "started_once",
+      "external_status": "failed",
+      "external_errors": [
+        "P2_PROCESS_ROLES"
+      ],
+      "native_counts": {
+        "test_count": 1,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "collection_status": "passed",
+      "collection_errors": [],
+      "host_assertions": "passed",
+      "case_phase": "complete",
+      "case_failure": null,
+      "environment_status": "passed",
+      "environment_stages": [
+        {
+          "stage": "controller",
+          "status": "passed",
+          "key_count": 109,
+          "key_names_sha256": "cc1568e297f9dd1e39a67f9045f123016e70ecb7bd14f076c9e30d2650c7c084",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        },
+        {
+          "stage": "helper_received",
+          "status": "passed",
+          "key_count": 109,
+          "key_names_sha256": "cc1568e297f9dd1e39a67f9045f123016e70ecb7bd14f076c9e30d2650c7c084",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        },
+        {
+          "stage": "root",
+          "status": "passed",
+          "key_count": 119,
+          "key_names_sha256": "f8daa07e5076cb452bf545fac06afee483190e0154e3b4d549a77bf7ea32c021",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        },
+        {
+          "stage": "host",
+          "status": "passed",
+          "key_count": 121,
+          "key_names_sha256": "8fcf476d8e723d8093896e4d81f97739d6dc1f6ed6d758f4027182a324c2b12a",
+          "added_key_count": 0,
+          "removed_key_count": 0
+        }
+      ],
+      "role_status": "failed",
+      "role_errors": [
+        "P2_ROLE_IMAGE_IDENTITY",
+        "P2_ROLE_PROCESS_IDENTITY",
+        "P2_ROLE_CREATION_LINK",
+        "P2_ROLE_SUPPORT_POLICY"
+      ],
+      "reported_role_candidate_counts": {
+        "root": 1,
+        "host": 1,
+        "auxiliary": 1,
+        "support": 2
+      },
+      "role_candidate_counts_are_not_verification": true,
+      "job_total_processes": 5,
+      "observed_image_counts": {
+        "conhost.exe": 1,
+        "node.exe": 3,
+        "unknown": 1
+      },
+      "identity_evidence_established": 4,
+      "identity_evidence_missing": 1,
+      "process_entries": [
+        {
+          "entry": 1,
+          "image_name": "node.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 4,
+          "exit_event_seq": 12,
+          "notification_recorded_delta_ms": 313.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 2,
+          "image_name": "conhost.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 5,
+          "exit_event_seq": 15,
+          "notification_recorded_delta_ms": 313.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 3,
+          "image_name": "node.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 0,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 6,
+          "exit_event_seq": 11,
+          "notification_recorded_delta_ms": 203.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 4,
+          "image_name": "node.exe",
+          "identity_evidence": "established",
+          "recorded_in_owned_job": true,
+          "image_identity_status": "verified",
+          "creation_identity_present": true,
+          "exit_code": 1,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 7,
+          "exit_event_seq": 9,
+          "notification_recorded_delta_ms": 0.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": null
+        },
+        {
+          "entry": 5,
+          "image_name": null,
+          "identity_evidence": "not_established",
+          "recorded_in_owned_job": false,
+          "image_identity_status": "unavailable",
+          "creation_identity_present": false,
+          "exit_code": null,
+          "exit_observation": "completion_notification",
+          "created_event_seq": 8,
+          "exit_event_seq": 10,
+          "notification_recorded_delta_ms": 0.0,
+          "delta_is_process_lifetime": false,
+          "raw_membership_false_is_api_successful_negative": false
+        }
+      ],
+      "job_status": "passed",
+      "job_complete": true,
+      "job_quiescent": true,
+      "job_active_processes": 0,
+      "job_intervention_count": 0,
+      "job_errors": [],
+      "safety": "settled",
+      "requires_stop": true,
+      "case_result_present": true,
+      "outer_assessment_present": true,
+      "transport": {
+        "target": "pinned local authored appserver fixture",
+        "model_execution": false,
+        "process_spawn_count": 1,
+        "stdin_methods": [
+          "initialize",
+          "initialized",
+          "config/read",
+          "thread/start"
+        ],
+        "turn_start_dispatch_count": 0,
+        "status": "failed",
+        "expected_negative_transport_result": true,
+        "before_dispatch_gate_reached": true,
+        "controls": [
+          "sent"
+        ],
+        "child_close": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "model_configuration_is_not_model_execution": true
+      },
+      "max_listeners_warning_count": 1,
+      "collector_raw_references_verified": 13,
+      "outer_raw_references_verified": 5,
+      "private_evidence_fingerprints": [
+        {
+          "path": "input.json",
+          "sha256": "e2a4536fe55609ddd4c6c5e5f39829f8e56f089cf83527bf624f97a58b06c050",
+          "bytes": 1314
+        },
+        {
+          "path": "job-config.json",
+          "sha256": "aaf32c8f7cf74683603b1cf5459ab36db01edea1a68bde88f897f5892b5e3eb2",
+          "bytes": 17892
+        },
+        {
+          "path": "job-summary.json",
+          "sha256": "5db3d1451c285ca804d0102e75d1d4dfdb691f946d272ddafacd86c7f9ce4dfe",
+          "bytes": 3625
+        },
+        {
+          "path": "job-events.jsonl",
+          "sha256": "5d4813ca6d27a2f6561d8dd5687ec4025a8f1a3d16e357f5ff55be5c5c323d67",
+          "bytes": 4519
+        },
+        {
+          "path": "collected.json",
+          "sha256": "908a216a4c74c31e09f6bb993cb6a65194e5ac130fea11f8c4f10ed78867481e",
+          "bytes": 8516
+        },
+        {
+          "path": "case-result.json",
+          "sha256": "2ecabea938deec95289f0076f08ecd64d35f2b2807e0032892b57d2e167be695",
+          "bytes": 2858
+        },
+        {
+          "path": "outer-assessment.json",
+          "sha256": "802641cda6dd3b4a03cfea136697719e1793c59364a8601d50c63998ab694cd5",
+          "bytes": 2347
+        },
+        {
+          "path": "raw.spec.txt",
+          "sha256": "0525fb99caeaddc09a5c519e3d008b796055a6954ebcc8c96e8a8cb6bc930ac1",
+          "bytes": 169
+        },
+        {
+          "path": "raw.stderr.txt",
+          "sha256": "31c6ec175ba8bb14d78f5e3541809c774e996c976507293c4e6767cdacca50ec",
+          "bytes": 267
+        },
+        {
+          "path": "native-events.jsonl",
+          "sha256": "f4dad69f1961b8900f0fb852031f8be8010b735aba5393dac471100452b1d531",
+          "bytes": 7075
+        }
+      ]
+    },
+    {
+      "case_id": "R04",
+      "execution_status": "not_run",
+      "external_status": "not_run",
+      "reason": "preflight_or_binding_failure",
+      "evidence_files": 0
+    },
+    {
+      "case_id": "R05",
+      "execution_status": "not_run",
+      "external_status": "not_run",
+      "reason": "preflight_or_binding_failure",
+      "evidence_files": 0
+    },
+    {
+      "case_id": "R06",
+      "execution_status": "not_run",
+      "external_status": "not_run",
+      "reason": "preflight_or_binding_failure",
+      "evidence_files": 0
+    },
+    {
+      "case_id": "R07",
+      "execution_status": "not_run",
+      "external_status": "not_run",
+      "reason": "preflight_or_binding_failure",
+      "evidence_files": 0
+    },
+    {
+      "case_id": "R08",
+      "execution_status": "not_run",
+      "external_status": "not_run",
+      "reason": "preflight_or_binding_failure",
+      "evidence_files": 0
+    }
+  ],
+  "driver": {
+    "status": "completed",
+    "exit_code": 2,
+    "elapsed_seconds": 7.01500000001397,
+    "automatic_retry": false
+  },
+  "fresh_environment_preflight": {
+    "status": "passed",
+    "platform": "win32",
+    "pointer_bits": 64,
+    "empty_job_probe": true,
+    "journal_fault_probe": true,
+    "current_helper_identity_probe": true,
+    "empty_job_negative_membership_probe": true,
+    "process_assignment_tested": false,
+    "fixture_processes_started": 0,
+    "model_calls": 0
+  },
+  "continuation": {
+    "stop_reason": "preflight_or_binding_failure",
+    "boundary_failures": [],
+    "observed_identity_failure_stopped_later_cases": true,
+    "later_cases_started_after_R03": 0,
+    "deferred_directory_count": 0,
+    "all_possible_stop_paths_proven": false
+  },
+  "diagnosis": {
+    "new_failure": "R03 one process identity unavailable",
+    "unknown_image_is_conhost": "unconfirmed",
+    "missing_membership_false_means_outside_owned_job": "not_established",
+    "api_return_and_last_error_detail": "not_recorded",
+    "short_lifetime_or_observation_delay": "hypothesis_not_proven",
+    "notification_timestamp_delta_is_lifetime": false,
+    "role_support_count_in_failed_output": "candidate_assignment_not_verified_role"
+  },
+  "prior_actual_comparison": {
+    "source": "ai-review-runs/n05-aux-p2-run-v01",
+    "prior_plan": "p2-plan-v02.json",
+    "prior_started": 8,
+    "prior_external_passed": 0,
+    "prior_R03_environment": "failed",
+    "prior_R03_target_scenario": "not_reached",
+    "current_R03_environment": "passed",
+    "current_R03_target_scenario": "reached",
+    "prior_R03_case_and_outer_reports": "absent",
+    "current_R03_case_and_outer_reports": "present",
+    "prior_stop_reason": null,
+    "identical_condition_repeat": false
+  },
+  "preservation": {
+    "original_files_unchanged": 18017,
+    "original_bytes_unchanged": 453276848,
+    "original_aliases_unchanged": 8,
+    "fixed_dependencies_verified": 516,
+    "actual_run_files": 86,
+    "actual_run_bytes": 239334,
+    "collector_reference_checks": 37,
+    "outer_reference_checks": 15,
+    "total_reference_checks": 52,
+    "unique_referenced_files_verified": 49,
+    "local_run_seal_sha256": "4751c3894e5ec238a2136b100839f1b6bbd99317ca352d53fb2faebbf9366d44"
+  },
+  "candidate_modified": false,
+  "fixed_expectations_modified": false,
+  "results_rewritten": false,
+  "actual_model_calls": 0,
+  "automatic_retries": 0,
+  "P2": "failed",
+  "P3": "not_run",
+  "P4": "not_run",
+  "M1": "incomplete",
+  "R3_B": "undetermined",
+  "approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "user_final_semantic_review": "not_run",
+  "full_proof_issued": false
+}

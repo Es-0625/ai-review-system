@@ -250,3 +250,7 @@
 ## P2 실패 보완 적용본0.2 갱신
 
 [보완 결과](ai-review-implementations/n05-aux-p2-v02/results-and-remaining-aux-p2-v02.md) · [규약](ai-review-implementations/n05-aux-p2-v02/correction-contract-aux-p2-v02.md) · [집계](ai-review-implementations/n05-aux-p2-v02/p2-correction-evidence-v02.json) · [소스 지문](ai-review-implementations/n05-aux-p2-v02/source-snapshot-aux-p2-v02.json) · [재개](ai-review-implementations/n05-aux-p2-v02/START-HERE-aux-p2-v02.md) 및 변경·신규 소스 25파일을 공개했습니다. 최종 82/82·14/14·5/5는 로컬/진입점 결과이며 실제 8종 재실행은 0회입니다. v03 추가 검사 0/2 실패와 이전 실제 0/8 실패를 구분해 남겼습니다. 원시 기록·실제 환경 키 목록·승인 자료·절대 경로 계획·중복 후보는 제외했습니다. [공개 범위](ai-review-implementations/n05-aux-p2-v02/PUBLIC-SOURCE-NOTES-aux-p2-v02.md) · [갱신 명세](reports/publication-update-n05-aux-p2-v02.json)
+
+## v04 P2 실제 재실행 결과 0.2 갱신
+
+[실제 결과](ai-review-runs/n05-aux-p2-run-v02/results-and-remaining-aux-p2-run-v02.md) · [사례 대조](ai-review-runs/n05-aux-p2-run-v02/case-evidence-table-v02.md) · [집계](ai-review-runs/n05-aux-p2-run-v02/p2-actual-evidence-v02.json) · [재개](ai-review-runs/n05-aux-p2-run-v02/START-HERE-aux-p2-run-v02.md)와 읽기 전용 분석 코드·지문을 공개했습니다. 계획 8종 중 3종 실행·종합 2 통과/1 실패·후속 5 미실행과 자료 감사 통과를 구분합니다. 원시 로그·실제 환경 키 목록·절대 경로·실행 승인 원문·중복 후보는 제외했습니다. R03 신원 누락 원인은 미확정이며 R3-B 미확정·제한 승인을 유지합니다. [공개 범위](ai-review-runs/n05-aux-p2-run-v02/PUBLIC-SOURCE-NOTES-aux-p2-run-v02.md) · [갱신 명세](reports/publication-update-n05-aux-p2-run-v02.json)

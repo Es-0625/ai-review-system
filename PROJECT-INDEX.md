@@ -1,5 +1,9 @@
 # 문서 색인
 
+## v04 P2 실제 재실행 결과 0.2
+
+[실제 결과](ai-review-runs/n05-aux-p2-run-v02/results-and-remaining-aux-p2-run-v02.md) · [사례 대조](ai-review-runs/n05-aux-p2-run-v02/case-evidence-table-v02.md) · [집계](ai-review-runs/n05-aux-p2-run-v02/p2-actual-evidence-v02.json) · [재개](ai-review-runs/n05-aux-p2-run-v02/START-HERE-aux-p2-run-v02.md). M1 미완료 · N05-P3 · 고정 v04 P2 계획 8종 중 3종 실행: 종합 2 통과·1 실패·후속 5 미실행. 기본 검사 3/3·종료 확인 3/3, 모델 호출 0회. R03의 목표 동작 통과와 신원 미확인에 따른 종합 실패를 분리하고, 후속 5건 차단과 기존 원본·실패·미확정을 보존했습니다.
+
 ## P2 실패 보완 적용·로컬 검사0.2
 
 [보완 결과](ai-review-implementations/n05-aux-p2-v02/results-and-remaining-aux-p2-v02.md) · [규약](ai-review-implementations/n05-aux-p2-v02/correction-contract-aux-p2-v02.md) · [집계](ai-review-implementations/n05-aux-p2-v02/p2-correction-evidence-v02.json) · [소스 지문](ai-review-implementations/n05-aux-p2-v02/source-snapshot-aux-p2-v02.json) · [재개](ai-review-implementations/n05-aux-p2-v02/START-HERE-aux-p2-v02.md). M1 미완료 · N05-P3 · P2 실패 보완 적용, 최종 로컬 82/82·Python 14/14·진입점 5/5. 새 실제 실행 0/8, 이전 실제 종합 0/8 실패 보존. 실제 재실행·의미 승인·M1 완료로 확대하지 않습니다.
