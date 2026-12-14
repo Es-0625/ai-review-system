@@ -1,5 +1,9 @@
 # 문서 색인
 
+## P2 실제 프로세스 8종 실행 결과0.1
+
+[실제 결과](ai-review-runs/n05-aux-p2-run-v01/results-and-remaining-aux-p2-run-v01.md) · [사례 대조](ai-review-runs/n05-aux-p2-run-v01/case-evidence-table-v01.md) · [집계](ai-review-runs/n05-aux-p2-run-v01/p2-actual-evidence-v01.json) · [재개](ai-review-runs/n05-aux-p2-run-v01/START-HERE-aux-p2-run-v01.md). M1 미완료 · N05-P3 · P2 실제 8/8종 각 1회 실행, 종합 통과 0/8. 기본 검사 6/8·소유 Job 종료 확인 8/8, 모델 호출 0회. 초기 환경 실패·종합 기대 불일치·중단 정책 공백을 기록하고 기존 실패와 미확정을 보존했습니다.
+
 ## P2 실제 프로세스 8종 실행 준비0.1
 
 [준비 규약](ai-review-implementations/n05-aux-p2-v01/p2-execution-preparation-v01.md) · [결과](ai-review-implementations/n05-aux-p2-v01/results-and-remaining-aux-p2-v01.md) · [집계](ai-review-implementations/n05-aux-p2-v01/p2-preparation-evidence-v01.json) · [소스 지문](ai-review-implementations/n05-aux-p2-v01/source-snapshot-aux-p2-v01.json) · [재개](ai-review-implementations/n05-aux-p2-v01/START-HERE-aux-p2-v01.md). M1 미완료 · N05-P3 · P2 실제 프로세스 8/8종 준비, 실제 실행 0/8. 최종 로컬 35/35·진입점 4/4, 환경·기록 저장 실패 사전검사 통과, 모델 호출 0회. 실제 P2/P3/P4는 not_run이며 원본·실패·미확정을 유지합니다.

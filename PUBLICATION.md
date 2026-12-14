@@ -242,3 +242,7 @@
 ## P2 실제 프로세스 8종 준비0.1 갱신
 
 [준비 규약](ai-review-implementations/n05-aux-p2-v01/p2-execution-preparation-v01.md) · [결과](ai-review-implementations/n05-aux-p2-v01/results-and-remaining-aux-p2-v01.md) · [집계](ai-review-implementations/n05-aux-p2-v01/p2-preparation-evidence-v01.json) · [소스 지문](ai-review-implementations/n05-aux-p2-v01/source-snapshot-aux-p2-v01.json) · [재개](ai-review-implementations/n05-aux-p2-v01/START-HERE-aux-p2-v01.md)와 변경·신규 소스 30파일을 공개했습니다. 최종 로컬 35/35·진입점 4/4와 환경·파일 장애 확인은 준비 검사이며 실제 8종 재현은 0/8입니다. 공개 후보는 변경 파일 묶음으로, 중복 후보·로컬 고정 계획의 절대 경로·원시/모의 기록·상세 보존 명세는 제외했습니다. 원본·기존 실패·R3-B 미확정·제한 승인을 유지합니다. [공개 범위](ai-review-implementations/n05-aux-p2-v01/PUBLIC-SOURCE-NOTES-aux-p2-v01.md) · [갱신 명세](reports/publication-update-n05-aux-p2-v01.json)
+
+## P2 실제 프로세스 8종 실행 결과0.1 갱신
+
+[실제 결과](ai-review-runs/n05-aux-p2-run-v01/results-and-remaining-aux-p2-run-v01.md) · [사례 대조](ai-review-runs/n05-aux-p2-run-v01/case-evidence-table-v01.md) · [집계](ai-review-runs/n05-aux-p2-run-v01/p2-actual-evidence-v01.json) · [재개](ai-review-runs/n05-aux-p2-run-v01/START-HERE-aux-p2-run-v01.md)와 읽기 전용 분석 코드·지문을 공개했습니다. 실제 실행 8/8·기본 검사 6/8·종합 0/8·소유 Job 종료 확인 8/8을 분리합니다. 원시 로그·절대 경로·실행 승인 원문·환경 값·중복 후보는 제외했습니다. R03·R04 목표 단계 미진입과 중단 정책 공백, R3-B 미확정·제한 승인을 유지합니다. [공개 범위](ai-review-runs/n05-aux-p2-run-v01/PUBLIC-SOURCE-NOTES-aux-p2-run-v01.md) · [갱신 명세](reports/publication-update-n05-aux-p2-run-v01.json)
