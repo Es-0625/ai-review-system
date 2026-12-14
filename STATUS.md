@@ -1,5 +1,19 @@
 # 현재 진행 상태
 
+**M1 미완료 · N05-P3 · 보조 프로세스 규약 첫 구현·P1 완료. 고정 자료 36/36·보강 검사 20/20·진입점 차단 2/2, 실제 자식 재현·모델 호출 0회.**
+
+- 부모 기록기·두 전송 경로·수집 검증기·기대표를 별도 사본에 연결했습니다. 최종 16종/36변형과 보강 20검사를 통과했으며, 지정 파일 누락·P2 준비 미완료는 실제 검사 진입점에서 본문 시작 전에 차단됐습니다.
+- 최초 S13의 35/36 실패와 이후 소스·자료 변경을 모두 보존했습니다. 잘못된 OS 회계 자료는 지금도 거부하며, 최종 통과를 같은 조건의 반복 일관성 시험으로 해석하지 않습니다.
+- 선정 원본 12,878파일/407,776,327바이트와 기존 검사 131파일 변경 0입니다. 저장 자료 지문 1,704건·수집 결과 145개·소스 사본 36개를 대조했습니다.
+- 실제 OS 자식 재현 P2, 기존 회귀 P3, 관련 경로 P4는 not_run입니다. 모의 사건과 Windows 디렉터리 junction 범위의 확인이며 전체 프로세스 동작·모든 링크 종류의 검증이 아닙니다.
+- 원래 관찰 공백 50건의 해결 처리 0, 이전 전체 failed, 전체 증명 없음, R3-B undetermined·DEC01–DEC03 제한 승인·사용자 최종 의미 확인 not_run·M1 미완료를 유지합니다.
+
+**다음 권고:** P2 실행기와 R01–R08 고정 자료·기대표·의존 지문·실행 인자·소유 Job·진단 보호 정책을 별도 버전에 연결하고 환경·실행 조건 사전검사를 준비합니다. 실제 8종 실행은 준비 결과와 고정 실행 조건을 갖춘 뒤 진행합니다.
+
+[결과](ai-review-implementations/n05-aux-process-v01/results-and-remaining-aux-process-v01.md) · [적용 규약](ai-review-implementations/n05-aux-process-v01/implementation-contract-aux-process-v01.md) · [집계](ai-review-implementations/n05-aux-process-v01/aux-process-evidence-v02.json) · [소스 지문](ai-review-implementations/n05-aux-process-v01/source-snapshot-aux-process-v01.json) · [재개](ai-review-implementations/n05-aux-process-v01/START-HERE-aux-process-v01.md)
+
+## 이전 상태 기록 — 아래 수치와 권고는 당시 기준
+
 **M1 미완료 · N05-P3 · 보조 프로세스 기록 규약·최소 재현 계획0.1 완료. 자료16종/36변형·로컬 프로세스8종은 모두 미실행, 구현·제품 검사·모델 실행0회.**
 
 - 부모의 호출·실제 PID·종료 요청·Node code/signal·Job 종료를 연결하는 규약을 작성했습니다. 고정된 로컬 가상 서버에만 적용하며 일반 Node·중첩 부모·검사 호스트·Worker·실제 모델의 관찰 의무는 유지합니다.

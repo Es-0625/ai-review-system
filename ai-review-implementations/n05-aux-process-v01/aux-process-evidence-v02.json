@@ -1,0 +1,166 @@
+{
+  "schema_version": "N05-AUX-IMPLEMENTATION-RESULT-0.2",
+  "status": "static_stage_passed",
+  "scope": "protocol implementation and P1 static evidence; no actual OS-child reproduction",
+  "supersedes_as_current_summary_only": "aux-process-evidence-v01.json",
+  "runs": [
+    {
+      "id": "p1-run-01",
+      "status": "failed",
+      "variants": 36,
+      "matched": 35,
+      "extra_checks": 13,
+      "extra_passed": 13,
+      "actual_child_spawns": 0,
+      "actual_model_calls": 0
+    },
+    {
+      "id": "p1-run-02",
+      "status": "passed",
+      "variants": 36,
+      "matched": 36,
+      "extra_checks": 17,
+      "extra_passed": 17,
+      "actual_child_spawns": 0,
+      "actual_model_calls": 0
+    },
+    {
+      "id": "p1-run-03",
+      "status": "passed",
+      "variants": 36,
+      "matched": 36,
+      "extra_checks": 18,
+      "extra_passed": 18,
+      "actual_child_spawns": 0,
+      "actual_model_calls": 0
+    },
+    {
+      "id": "p1-run-06",
+      "status": "passed",
+      "variants": 36,
+      "matched": 36,
+      "extra_checks": 20,
+      "extra_passed": 20,
+      "actual_child_spawns": 0,
+      "actual_model_calls": 0
+    }
+  ],
+  "latest_run": "p1-run-06",
+  "current_cases": 16,
+  "current_variants": 36,
+  "current_matched": 36,
+  "current_extra_checks": 20,
+  "current_extra_passed": 20,
+  "entrypoint_block_history": [
+    {
+      "id": "p1-run-04",
+      "status": "failed",
+      "errors": [
+        "AUX_REQUIRED_FILE_MISSING"
+      ],
+      "ready": false,
+      "spawns_started": 0,
+      "actual_model_calls": 0,
+      "body_directory_created": false,
+      "static_variants_started": 0,
+      "outer_expected_block_check": "passed"
+    },
+    {
+      "id": "p1-run-05",
+      "status": "unavailable",
+      "errors": [
+        "AUX_PROCESS_PHASE_NOT_READY"
+      ],
+      "ready": false,
+      "spawns_started": 0,
+      "actual_model_calls": 0,
+      "body_directory_created": false,
+      "static_variants_started": 0,
+      "outer_expected_block_check": "passed"
+    },
+    {
+      "id": "p1-run-07",
+      "status": "failed",
+      "errors": [
+        "AUX_REQUIRED_FILE_MISSING"
+      ],
+      "ready": false,
+      "spawns_started": 0,
+      "actual_model_calls": 0,
+      "body_directory_created": false,
+      "static_variants_started": 0,
+      "outer_expected_block_check": "passed"
+    },
+    {
+      "id": "p1-run-08",
+      "status": "unavailable",
+      "errors": [
+        "AUX_PROCESS_PHASE_NOT_READY"
+      ],
+      "ready": false,
+      "spawns_started": 0,
+      "actual_model_calls": 0,
+      "body_directory_created": false,
+      "static_variants_started": 0,
+      "outer_expected_block_check": "passed"
+    }
+  ],
+  "current_entrypoint_blocks": [
+    "p1-run-07",
+    "p1-run-08"
+  ],
+  "syntax_files": 9,
+  "source_snapshot_files_verified": 36,
+  "existing_test_files_unchanged": 131,
+  "copied_files": 6261,
+  "changed_copy_files": [
+    "candidate/acceptance-v01/dependency-pins.json",
+    "candidate/acceptance-v02/collect.mjs",
+    "candidate/transport-latency-v01/appserver.mjs",
+    "candidate/transport/appserver.mjs",
+    "records/copy-completion.json",
+    "records/preparation-dependencies.json"
+  ],
+  "new_candidate_files": [
+    "candidate/auxiliary-v01/common.mjs",
+    "candidate/auxiliary-v01/contract.mjs",
+    "candidate/auxiliary-v01/journal.mjs",
+    "candidate/auxiliary-v01/readiness.mjs",
+    "candidate/test/aux-static-check.mjs",
+    "candidate/test/aux-static-fixtures.mjs"
+  ],
+  "selected_original_files": 12878,
+  "selected_original_bytes": 407776327,
+  "changed_original_files": 0,
+  "raw_hashes_verified": 1704,
+  "collected_artifacts_checked": 145,
+  "runtime": {
+    "node_version": "v24.18.0",
+    "platform": "win32",
+    "executable_sha256": "9a4eb5f1c29c6a2e93852ead46b999e284a6a5ca8bab4d4e241d587d025a52de"
+  },
+  "actual_child_spawns": 0,
+  "actual_model_calls": 0,
+  "P2": "not_run",
+  "P3": "not_run",
+  "P4": "not_run",
+  "P2_execution_ready": false,
+  "R3_B": "undetermined",
+  "approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "user_final_semantic_review": "not_run",
+  "M1": "incomplete",
+  "full_proof_issued": false,
+  "path_alias_scope": "Both S12 aliases used actual Windows directory junctions; file symlink and other reparse tags not exercised",
+  "first_failure_cause": "S13 fixture combined missing close with null kernel accounting bounds; strict existing PROCESS_ACCOUNTING correctly failed it",
+  "first_failure_resolution": "New fixture keeps valid OS accounting and omits Node exit/close; original run preserved",
+  "changes_after_run_03": [
+    "Record pending cleanup request with a distinct control ID and reused_control_id without a second kill",
+    "Check complete observation plus expectation mismatch remains a functional and collection failure"
+  ],
+  "not_a_repeated_consistency_trial": true
+}

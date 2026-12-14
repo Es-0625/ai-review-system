@@ -234,3 +234,7 @@
 ## 보조 프로세스 기록 규약·최소 재현 계획0.1 갱신
 
 [규약](ai-review-planning/n05-aux-process-protocol-v01/aux-process-protocol-v01.md) · [재현 계획](ai-review-planning/n05-aux-process-protocol-v01/minimal-reproduction-plan-v01.md) · [사례 명세](ai-review-planning/n05-aux-process-protocol-v01/reproduction-cases-v01.json) · [작성 결과](ai-review-planning/n05-aux-process-protocol-v01/planning-result-and-next-v01.md) · [재개](ai-review-planning/n05-aux-process-protocol-v01/START-HERE-aux-process-protocol-v01.md)을 추가했습니다. 자료16종/36변형·로컬8종의 숫자는 계획이며 실행 결과가 아닙니다. 제품 수정·제품 검사·모델 실행은0회입니다. 선정 원본7,068파일 변경0과 R3-B 미확정·제한 승인을 유지했습니다. 공개 범위는 계획·규약·사례 명세·출처 지문·문서 검사 요약이며 원시 로그·상세 해시 명세·호출 원문·인증 자료는 제외합니다. [갱신 명세](reports/publication-update-n05-aux-process-protocol-v01.json)를 참고하세요.
+
+## 보조 프로세스 규약 적용·P1 검사0.1 갱신
+
+[결과](ai-review-implementations/n05-aux-process-v01/results-and-remaining-aux-process-v01.md) · [적용 규약](ai-review-implementations/n05-aux-process-v01/implementation-contract-aux-process-v01.md) · [집계](ai-review-implementations/n05-aux-process-v01/aux-process-evidence-v02.json) · [소스 지문](ai-review-implementations/n05-aux-process-v01/source-snapshot-aux-process-v01.json) · [재개](ai-review-implementations/n05-aux-process-v01/START-HERE-aux-process-v01.md)와 변경·신규 소스 9파일을 공개했습니다. 최신 결과는 고정 자료 36/36·보강 20/20·진입점 차단 2/2이며 실제 자식 재현과 모델 호출은 0회입니다. 최초 실패와 버전별 차이는 집계·결과 문서에 보존하고 원시 로그·중복 사본은 로컬에 남겼습니다. 공개 후보는 독립 실행 패키지가 아닌 변경 파일 묶음입니다. [공개 범위](ai-review-implementations/n05-aux-process-v01/PUBLIC-SOURCE-NOTES-aux-process-v01.md) · [갱신 명세](reports/publication-update-n05-aux-process-v01.json)
