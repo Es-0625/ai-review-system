@@ -1,0 +1,128 @@
+{
+  "schema_version": "N05-AUX-P2-PREPARATION-RESULT-0.1",
+  "status": "preparation_passed",
+  "current_plan": {
+    "path": "p2-plan-v02.json",
+    "sha256": "b686e59b94205280e4eda08dcc62ebd321a9e58bed7eb0ae1a5466a155373f2d"
+  },
+  "prepared_cases": 8,
+  "actual_reproduction_cases_started": 0,
+  "technical_ready": true,
+  "execution_authorized": false,
+  "source_snapshot_files": 30,
+  "required_files": 509,
+  "local_check_history": [
+    {
+      "id": "local-check-01",
+      "plan": "p2-plan-v01.json",
+      "checks": 32,
+      "passed": 32
+    },
+    {
+      "id": "local-check-02",
+      "plan": "p2-plan-v02.json",
+      "checks": 35,
+      "passed": 35
+    }
+  ],
+  "current_local_checks": 35,
+  "current_local_passed": 35,
+  "current_entrypoint_checks": 4,
+  "current_entrypoint_passed": 4,
+  "entrypoint_results": [
+    {
+      "name": "preflight",
+      "outer_check": "passed",
+      "inner_status": "passed",
+      "errors": [],
+      "cases_started": 0
+    },
+    {
+      "name": "missing-file",
+      "outer_check": "passed",
+      "inner_status": "failed",
+      "errors": [
+        "P2_REQUIRED_FILE_MISSING"
+      ],
+      "cases_started": 0
+    },
+    {
+      "name": "unapproved",
+      "outer_check": "passed",
+      "inner_status": "not_started",
+      "errors": [
+        "P2_EXECUTION_NOT_AUTHORIZED"
+      ],
+      "cases_started": 0
+    },
+    {
+      "name": "simulation-not-authority",
+      "outer_check": "passed",
+      "inner_status": "not_started",
+      "errors": [
+        "P2_EXECUTION_NOT_AUTHORIZED"
+      ],
+      "cases_started": 0
+    }
+  ],
+  "environment": {
+    "platform": "win32",
+    "pointer_bits": 64,
+    "node_version": "v24.18.0",
+    "node_sha256": "9a4eb5f1c29c6a2e93852ead46b999e284a6a5ca8bab4d4e241d587d025a52de",
+    "python_version": "3.12.10",
+    "python_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+    "empty_job_probe": true,
+    "journal_fault_probe": true,
+    "actual_process_assignment_tested": false
+  },
+  "node_journal_probe": {
+    "status": "passed",
+    "writer_status": "unavailable",
+    "persistence_error_codes": [
+      "EPERM"
+    ],
+    "readable_regular_journal_preserved": true,
+    "scripted_kill_calls": 1,
+    "evidence_scope": "real Node filesystem append failure with scripted EventEmitter; no OS child or owned Job execution"
+  },
+  "syntax_files": 21,
+  "preservation": {
+    "status": "passed",
+    "original_files_unchanged": 15610,
+    "original_bytes_unchanged": 427965773,
+    "original_aliases_unchanged": 8,
+    "copied_files": 477,
+    "changed_copy_files": [
+      "candidate/acceptance-v02/owned-run.mjs"
+    ],
+    "new_candidate_files": 29,
+    "old_test_files_unchanged": 131,
+    "fixed_dependency_files_verified": 509,
+    "current_source_snapshot_files_verified": 30,
+    "actual_case_output_directory_exists": false
+  },
+  "P2": "not_run",
+  "P3": "not_run",
+  "P4": "not_run",
+  "actual_model_calls": 0,
+  "automatic_retries": 0,
+  "M1": "incomplete",
+  "full_proof_issued": false,
+  "R3_B": "undetermined",
+  "approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "user_final_semantic_review": "not_run",
+  "limits": [
+    "simulated sequencing is not actual process execution",
+    "empty Job probe does not prove process assignment or nested containment",
+    "inherited host environment shape is calculated and must match at actual binding",
+    "public change bundle excludes raw logs and is not standalone",
+    "source hashes narrow accidental drift; same-host adversarial races are not proven absent"
+  ],
+  "next_recommendation": "Execute fixed R01-R08 once each under the separate actual-execution scope, preserve failures and stop on unsettled/binding/source failures; do not auto-run P3/P4"
+}

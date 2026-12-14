@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — M1 미완료 · N05-P3 · 보조 프로세스 규약 첫 구현·P1 완료. 고정 자료 36/36·보강 검사 20/20·진입점 차단 2/2, 실제 자식 재현·모델 호출 0회. R3-B 미확정·제한 승인 유지입니다.**
+**현재 상태 — M1 미완료 · N05-P3 · P2 실제 프로세스 8/8종 준비, 실제 실행 0/8. 최종 로컬 35/35·진입점 4/4, 환경·기록 저장 실패 사전검사 통과, 모델 호출 0회. R3-B 미확정·제한 승인 유지입니다.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -28,6 +28,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 | 목적 | 문서 |
 |---|---|
 | 최신 진행 상태와 남은 작업 | [현재 상태](STATUS.md) |
+| 보조 프로세스 8종 실행 준비·사전검사 | [준비 규약](ai-review-implementations/n05-aux-p2-v01/p2-execution-preparation-v01.md) · [결과](ai-review-implementations/n05-aux-p2-v01/results-and-remaining-aux-p2-v01.md) · [집계](ai-review-implementations/n05-aux-p2-v01/p2-preparation-evidence-v01.json) · [소스 지문](ai-review-implementations/n05-aux-p2-v01/source-snapshot-aux-p2-v01.json) · [재개](ai-review-implementations/n05-aux-p2-v01/START-HERE-aux-p2-v01.md) |
 | 보조 프로세스 규약 적용·자료 검사 | [결과](ai-review-implementations/n05-aux-process-v01/results-and-remaining-aux-process-v01.md) · [적용 규약](ai-review-implementations/n05-aux-process-v01/implementation-contract-aux-process-v01.md) · [집계](ai-review-implementations/n05-aux-process-v01/aux-process-evidence-v02.json) · [소스 지문](ai-review-implementations/n05-aux-process-v01/source-snapshot-aux-process-v01.json) · [재개](ai-review-implementations/n05-aux-process-v01/START-HERE-aux-process-v01.md) |
 | 보조 프로세스 기록 규약·최소 재현 계획 | [규약](ai-review-planning/n05-aux-process-protocol-v01/aux-process-protocol-v01.md) · [재현 계획](ai-review-planning/n05-aux-process-protocol-v01/minimal-reproduction-plan-v01.md) · [사례 명세](ai-review-planning/n05-aux-process-protocol-v01/reproduction-cases-v01.json) · [작성 결과](ai-review-planning/n05-aux-process-protocol-v01/planning-result-and-next-v01.md) · [재개](ai-review-planning/n05-aux-process-protocol-v01/START-HERE-aux-process-protocol-v01.md) |
 | 과거 전체의 관찰 누락50건 대조 | [계획](ai-review-implementations/n05-observation-audit-v01/observation-audit-plan-v01.md) · [결과](ai-review-implementations/n05-observation-audit-v01/results-and-remaining-observation-audit-v01.md) · [50행 근거표](ai-review-implementations/n05-observation-audit-v01/pid-evidence-table-v01.md) · [집계](ai-review-implementations/n05-observation-audit-v01/observation-audit-summary-v01.json) · [재개](ai-review-implementations/n05-observation-audit-v01/START-HERE-observation-audit-v01.md) |

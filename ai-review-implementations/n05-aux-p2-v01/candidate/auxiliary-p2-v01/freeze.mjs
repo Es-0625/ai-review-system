@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import {resolve,join} from 'node:path';
+import {createPlan,inspectReadiness} from './plan.mjs';
+import {hash,put} from '../auxiliary-v01/common.mjs';
+const root=resolve(import.meta.dirname,'../..'),environmentRef=process.argv[2],version=process.argv[3];
+if(!environmentRef||process.argv.length!==4||!/^v\d{2}$/.test(version??''))throw new Error('Explicit environment report and new plan version required');
+const plan=createPlan(root,environmentRef),check=inspectReadiness(root,plan);
+if(check.status!=='passed')throw new Error(JSON.stringify(check));
+const name='p2-plan-'+version+'.json';plan.execution_argv_template[3]=name;
+put(join(root,name),plan);
+const sha256=hash(fs.readFileSync(join(root,name)));
+put(join(root,'p2-plan-lock-'+version+'.json'),{path:name,sha256});
+put(join(root,'p2-authorization-'+version+'.json'),{schema_version:'N05-AUX-P2-AUTHORIZATION-0.1',approved:false,scope:'P2_local_process',plan_sha256:sha256,case_ids:plan.case_ids,repeats_per_case:1,actual_model_execution_allowed:false,reason:'Current work authorizes preparation and preflight only'});
+put(join(root,'records/p2-v01/freeze-check-'+version+'.json'),{...check,plan_sha256:sha256,required_files:plan.required_files.length,P2:'not_run',P3:'not_run',P4:'not_run'});
+console.log(JSON.stringify({status:'frozen',technical_ready:true,execution_authorized:false,plan_sha256:sha256,required_files:plan.required_files.length,cases:plan.cases.length,actual_reproduction_cases_started:0}));
