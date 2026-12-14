@@ -1,0 +1,1153 @@
+{
+  "schema_version": "N05-P2-CORRECTION-EVIDENCE-0.2",
+  "status": "local_correction_passed",
+  "current_plan": {
+    "path": "p2-plan-v04.json",
+    "sha256": "3881d69393d57ed8d58d212d0a900b33fb0d0bdd2c778090b11a115a9b7d0b1c"
+  },
+  "current_local_checks": 82,
+  "current_local_passed": 82,
+  "current_helper_checks": 14,
+  "current_helper_passed": 14,
+  "current_entrypoint_checks": 5,
+  "current_entrypoint_passed": 5,
+  "current_syntax_files": 20,
+  "initial_v03": {
+    "local_checks": 80,
+    "local_passed": 80,
+    "helper_checks": 14,
+    "helper_passed": 14,
+    "later_gap_checks": 2,
+    "later_gap_passed": 0,
+    "later_gap_status": "failed",
+    "gap_results": [
+      {
+        "name": "ordinary functional failure with complete bindings may continue after settled Job",
+        "expected_requires_stop": false,
+        "actual_requires_stop": true,
+        "status": "failed"
+      },
+      {
+        "name": "registered auxiliary PID must match the case child",
+        "expected_status": "failed",
+        "actual_status": "passed",
+        "status": "failed"
+      }
+    ]
+  },
+  "local_results": [
+    {
+      "name": "complete fixed preparation passes without execution",
+      "status": "passed"
+    },
+    {
+      "name": "missing selected host blocks without fallback discovery",
+      "status": "passed"
+    },
+    {
+      "name": "empty exact file selection blocks",
+      "status": "passed"
+    },
+    {
+      "name": "changed dependency hash blocks",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate or missing case blocks",
+      "status": "passed"
+    },
+    {
+      "name": "modified child arguments block",
+      "status": "passed"
+    },
+    {
+      "name": "modified inherited environment shape blocks",
+      "status": "passed"
+    },
+    {
+      "name": "R05 cannot use an existing runtime as an absent target",
+      "status": "passed"
+    },
+    {
+      "name": "ordinary R08 cannot acquire the auxiliary exemption",
+      "status": "passed"
+    },
+    {
+      "name": "diagnostic protection cannot change silently",
+      "status": "passed"
+    },
+    {
+      "name": "formal execution cannot use this preparation",
+      "status": "passed"
+    },
+    {
+      "name": "actual model calls remain forbidden",
+      "status": "passed"
+    },
+    {
+      "name": "automatic retry remains forbidden",
+      "status": "passed"
+    },
+    {
+      "name": "R3-B cannot be promoted",
+      "status": "passed"
+    },
+    {
+      "name": "DEC01-03 approval scope cannot expand",
+      "status": "passed"
+    },
+    {
+      "name": "user final meaning cannot be inferred",
+      "status": "passed"
+    },
+    {
+      "name": "original live latency gate still blocks",
+      "status": "passed"
+    },
+    {
+      "name": "derived local adapter rejects callers outside observation scope",
+      "status": "passed"
+    },
+    {
+      "name": "preparation authorization does not authorize execution",
+      "status": "passed"
+    },
+    {
+      "name": "authorization for a different plan blocks",
+      "status": "passed"
+    },
+    {
+      "name": "missing authorization is unavailable",
+      "status": "passed"
+    },
+    {
+      "name": "authored test authorization cannot authorize actual execution",
+      "status": "passed"
+    },
+    {
+      "name": "changed fixed-plan digest blocks the next execution boundary",
+      "status": "passed"
+    },
+    {
+      "name": "changed authorization digest blocks the next execution boundary",
+      "status": "passed"
+    },
+    {
+      "name": "changed runtime digest blocks the next execution boundary",
+      "status": "passed"
+    },
+    {
+      "name": "unauthorized entry invokes neither probe nor owned runner",
+      "status": "passed"
+    },
+    {
+      "name": "simulated eight-case sequence preserves two unavailable results",
+      "status": "passed"
+    },
+    {
+      "name": "settled ordinary mismatch remains failed and retains other cases",
+      "status": "passed"
+    },
+    {
+      "name": "unsettled owned job stops later cases without retry",
+      "status": "passed"
+    },
+    {
+      "name": "dependency change stops the next case without touching source files",
+      "status": "passed"
+    },
+    {
+      "name": "pre-existing cancellation starts no probe or case",
+      "status": "passed"
+    },
+    {
+      "name": "unexpected error is not accepted as an expected unavailable case",
+      "status": "passed"
+    },
+    {
+      "name": "wrong owner cannot reuse an otherwise correct case result",
+      "status": "passed"
+    },
+    {
+      "name": "owned runner writes auxiliary bindings before the substituted helper spawn",
+      "status": "passed"
+    },
+    {
+      "name": "environment probe used no fixture and verified readable append failure",
+      "status": "passed"
+    },
+    {
+      "name": "environment stage contract explicitly adds Node worker identity",
+      "status": "passed"
+    },
+    {
+      "name": "case-insensitive duplicate environment keys fail closed",
+      "status": "passed"
+    },
+    {
+      "name": "unexpected environment key blocks at controller",
+      "status": "passed"
+    },
+    {
+      "name": "unexpected environment key blocks at helper_received",
+      "status": "passed"
+    },
+    {
+      "name": "unexpected environment key blocks at root",
+      "status": "passed"
+    },
+    {
+      "name": "unexpected environment key blocks at host",
+      "status": "passed"
+    },
+    {
+      "name": "missing worker identity is distinguished from an added key",
+      "status": "passed"
+    },
+    {
+      "name": "stage traces cannot forge passed status or a different run binding",
+      "status": "passed"
+    },
+    {
+      "name": "early scope failure persists its original cause before body",
+      "status": "passed"
+    },
+    {
+      "name": "early plan-hash failure persists its original cause before body",
+      "status": "passed"
+    },
+    {
+      "name": "early plan-missing failure persists its original cause before body",
+      "status": "passed"
+    },
+    {
+      "name": "early environment failure persists its original cause before body",
+      "status": "passed"
+    },
+    {
+      "name": "early fixture-environment failure persists its original cause before body",
+      "status": "passed"
+    },
+    {
+      "name": "ordinary body assertion remains a functional failure",
+      "status": "passed"
+    },
+    {
+      "name": "successful envelope writes a nonblocking completed report",
+      "status": "passed"
+    },
+    {
+      "name": "untrusted missing scope has no output-directory fallback",
+      "status": "passed"
+    },
+    {
+      "name": "R03 environment-failed blocks R04-R08 and writes outer failure",
+      "status": "passed"
+    },
+    {
+      "name": "R03 missing-report blocks R04-R08 and writes outer failure",
+      "status": "passed"
+    },
+    {
+      "name": "R03 invalid-report blocks R04-R08 and writes outer failure",
+      "status": "passed"
+    },
+    {
+      "name": "R03 missing-helper-trace blocks R04-R08 and writes outer failure",
+      "status": "passed"
+    },
+    {
+      "name": "R03 modified-trace blocks R04-R08 and writes outer failure",
+      "status": "passed"
+    },
+    {
+      "name": "helper original failure survives missing case report",
+      "status": "passed"
+    },
+    {
+      "name": "verified support processes preserve total and role counts",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects same name outside pinned system path",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects right path wrong binary hash",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects unavailable binary identity",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects support substituted for target child",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects outside the owned Job",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects missing kernel creation identity",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects missing creation linkage",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects wrong individual exit identity",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects missing exit evidence",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects unknown additional process",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects duplicate PID accounting",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects root resume without assignment",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects unbound host",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects aggregate count only",
+      "status": "passed"
+    },
+    {
+      "name": "role verifier rejects support pin without OS directory provenance",
+      "status": "passed"
+    },
+    {
+      "name": "unknown process blocks the next batch case",
+      "status": "passed"
+    },
+    {
+      "name": "missing host and a coincidentally matching total cannot pass",
+      "status": "passed"
+    },
+    {
+      "name": "support image drift blocks before another case",
+      "status": "passed"
+    },
+    {
+      "name": "verified support count 0 remains valid",
+      "status": "passed"
+    },
+    {
+      "name": "verified support count 1 remains valid",
+      "status": "passed"
+    },
+    {
+      "name": "third support process exceeds the fixed allowance",
+      "status": "passed"
+    },
+    {
+      "name": "kernel active zero can bound an unobserved individual exit",
+      "status": "passed"
+    },
+    {
+      "name": "ordinary host assertion failure preserves failure and continues only with valid bindings",
+      "status": "passed"
+    },
+    {
+      "name": "auxiliary PID mismatch blocks the following case",
+      "status": "passed"
+    }
+  ],
+  "helper_results": [
+    {
+      "name": "JS/Python environment vector 1",
+      "status": "passed"
+    },
+    {
+      "name": "JS/Python environment vector 2",
+      "status": "passed"
+    },
+    {
+      "name": "JS/Python environment vector 3",
+      "status": "passed"
+    },
+    {
+      "name": "JS/Python environment vector 4",
+      "status": "passed"
+    },
+    {
+      "name": "JS/Python environment vector 5",
+      "status": "passed"
+    },
+    {
+      "name": "JS/Python environment vector 6",
+      "status": "passed"
+    },
+    {
+      "name": "JS/Python environment vector 7",
+      "status": "passed"
+    },
+    {
+      "name": "JS/Python environment vector 8",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate environment keys rejected",
+      "status": "passed"
+    },
+    {
+      "name": "case-insensitive removal and override",
+      "status": "passed"
+    },
+    {
+      "name": "failed environment record persists before raising",
+      "status": "passed"
+    },
+    {
+      "name": "image bytes fingerprinted without execution",
+      "status": "passed"
+    },
+    {
+      "name": "missing image remains unavailable",
+      "status": "passed"
+    },
+    {
+      "name": "missing image path remains unavailable",
+      "status": "passed"
+    }
+  ],
+  "entrypoint_results": [
+    {
+      "name": "fixed-preflight",
+      "status": "passed",
+      "exit_code": 0,
+      "inner_status": "passed",
+      "inner_errors": [],
+      "actual_reproduction_cases_started": 0
+    },
+    {
+      "name": "missing-selected-file",
+      "status": "passed",
+      "exit_code": 2,
+      "inner_status": "failed",
+      "inner_errors": [
+        "P2_REQUIRED_FILE_MISSING"
+      ],
+      "actual_reproduction_cases_started": 0
+    },
+    {
+      "name": "unapproved",
+      "status": "passed",
+      "exit_code": 2,
+      "inner_status": "not_started",
+      "inner_errors": [
+        "P2_EXECUTION_NOT_AUTHORIZED"
+      ],
+      "actual_reproduction_cases_started": 0
+    },
+    {
+      "name": "authored-approval",
+      "status": "passed",
+      "exit_code": 2,
+      "inner_status": "not_started",
+      "inner_errors": [
+        "P2_EXECUTION_NOT_AUTHORIZED"
+      ],
+      "actual_reproduction_cases_started": 0
+    },
+    {
+      "name": "stale-v03-plan",
+      "status": "passed",
+      "exit_code": 2,
+      "inner_status": "failed",
+      "inner_errors": [
+        "P2_REQUIRED_FILE_CHANGED"
+      ],
+      "actual_reproduction_cases_started": 0
+    }
+  ],
+  "simulated_controls": [
+    {
+      "case": "all-eight",
+      "inner_status": "passed",
+      "stop_reason": null,
+      "simulated_case_requests": 8,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "passed"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "aux-pid-mismatch",
+      "inner_status": "failed",
+      "stop_reason": "preflight_or_binding_failure",
+      "simulated_case_requests": 1,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "dependency-drift",
+      "inner_status": "failed",
+      "stop_reason": "source_or_original_preservation_failure",
+      "simulated_case_requests": 1,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "not_run",
+          "reason": "source_or_original_preservation_failure"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "not_run",
+          "reason": "source_or_original_preservation_failure"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "not_run",
+          "reason": "source_or_original_preservation_failure"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "not_run",
+          "reason": "source_or_original_preservation_failure"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "not_run",
+          "reason": "source_or_original_preservation_failure"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "not_run",
+          "reason": "source_or_original_preservation_failure"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "not_run",
+          "reason": "source_or_original_preservation_failure"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "helper-cause",
+      "inner_status": "failed",
+      "stop_reason": "preflight_or_binding_failure",
+      "simulated_case_requests": 1,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "ordinary-host-failure",
+      "inner_status": "failed",
+      "stop_reason": null,
+      "simulated_case_requests": 8,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "passed"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "ordinary-mismatch",
+      "inner_status": "failed",
+      "stop_reason": null,
+      "simulated_case_requests": 8,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "passed"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "stop-environment-failed",
+      "inner_status": "failed",
+      "stop_reason": "preflight_or_binding_failure",
+      "simulated_case_requests": 3,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "stop-invalid-report",
+      "inner_status": "failed",
+      "stop_reason": "preflight_or_binding_failure",
+      "simulated_case_requests": 3,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "stop-missing-helper-trace",
+      "inner_status": "failed",
+      "stop_reason": "preflight_or_binding_failure",
+      "simulated_case_requests": 3,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "stop-missing-report",
+      "inner_status": "failed",
+      "stop_reason": "preflight_or_binding_failure",
+      "simulated_case_requests": 3,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "stop-modified-trace",
+      "inner_status": "failed",
+      "stop_reason": "preflight_or_binding_failure",
+      "simulated_case_requests": 3,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "unknown-role",
+      "inner_status": "failed",
+      "stop_reason": "preflight_or_binding_failure",
+      "simulated_case_requests": 2,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        }
+      ],
+      "actual_model_calls": 0
+    },
+    {
+      "case": "unsettled",
+      "inner_status": "failed",
+      "stop_reason": "unsettled_owned_job",
+      "simulated_case_requests": 4,
+      "actual_reproduction_cases_started": 0,
+      "results": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "not_run",
+          "reason": "unsettled_owned_job"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "not_run",
+          "reason": "unsettled_owned_job"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "not_run",
+          "reason": "unsettled_owned_job"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "not_run",
+          "reason": "unsettled_owned_job"
+        }
+      ],
+      "actual_model_calls": 0
+    }
+  ],
+  "environment_reconciliation": {
+    "schema_version": "N05-P2-ENVIRONMENT-RECONCILIATION-0.1",
+    "method": "read-only current environment key reconstruction against preserved old hashes; no fixture run",
+    "expected_old_hash": "997f0fd4a3bb2a1d12fcfef0975e6d60accea621b671a32787bd49ff8e949efe",
+    "actual_old_hash": "8fcf476d8e723d8093896e4d81f97739d6dc1f6ed6d758f4027182a324c2b12a",
+    "current_old_prediction": "997f0fd4a3bb2a1d12fcfef0975e6d60accea621b671a32787bd49ff8e949efe",
+    "current_old_prediction_plus_worker_id": "8fcf476d8e723d8093896e4d81f97739d6dc1f6ed6d758f4027182a324c2b12a",
+    "expected_hash_reproduced": true,
+    "actual_hash_reproduced": true,
+    "runtime_version": "v24.18.0",
+    "runtime_sha256": "9a4eb5f1c29c6a2e93852ead46b999e284a6a5ca8bab4d4e241d587d025a52de",
+    "installed_runner_source_sha256": "792ca88e75b3626e0d3ff6edb24d00fe924979099d56536c0c74b1b2600da72b",
+    "installed_runner_assigns_worker_id": true,
+    "official_reference": "https://nodejs.org/download/release/v24.18.0/docs/api/test.html#contextworkerid",
+    "limit": "Original per-stage key lists were not recorded. This is a new reconstruction, not a replacement of the old evidence.",
+    "environment_values_recorded": false,
+    "actual_reproduction_cases_started": 0,
+    "actual_model_calls": 0
+  },
+  "local_api_checks": {
+    "status": "passed",
+    "empty_job_probe": true,
+    "journal_fault_probe": true,
+    "current_helper_identity_probe": true,
+    "empty_job_negative_membership_probe": true,
+    "process_assignment_tested": false,
+    "fixture_processes_started": 0,
+    "model_calls": 0
+  },
+  "source_counts": {
+    "copied": 509,
+    "changed": 18,
+    "new": 7,
+    "unchanged": 491,
+    "unchanged_test_files": 139,
+    "fixed_dependency_files": 516
+  },
+  "preservation": {
+    "original_files_unchanged": 16579,
+    "original_bytes_unchanged": 441546631,
+    "original_aliases_unchanged": 8
+  },
+  "actual_reproduction_cases_started": 0,
+  "actual_model_calls": 0,
+  "technical_ready": true,
+  "execution_authorized": false,
+  "latest_actual_P2": {
+    "source": "ai-review-runs/n05-aux-p2-run-v01",
+    "status": "failed",
+    "started": 8,
+    "external_passed": 0,
+    "rewritten": false
+  },
+  "P2_current_version": "not_run",
+  "P3": "not_run",
+  "P4": "not_run",
+  "M1": "incomplete",
+  "R3_B": "undetermined",
+  "approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "user_final_semantic_review": "not_run",
+  "full_proof_issued": false,
+  "remaining_limits": [
+    "No actual R01-R08 rerun, model evaluation, or repeated consistency evidence.",
+    "Image verification pins the queried canonical on-disk path and SHA256 plus process and Job identity; it is not Authenticode or loaded-memory attestation.",
+    "Fast child/conhost observation with the extended helper remains to be demonstrated in actual P2.",
+    "Support range is 0-2 (R05: 0-1) for this fixed local fixture policy, not a generic Windows exemption.",
+    "Original warning and observation-gap records are not marked resolved."
+  ]
+}
