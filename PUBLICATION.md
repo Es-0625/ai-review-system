@@ -254,3 +254,7 @@
 ## v04 P2 실제 재실행 결과 0.2 갱신
 
 [실제 결과](ai-review-runs/n05-aux-p2-run-v02/results-and-remaining-aux-p2-run-v02.md) · [사례 대조](ai-review-runs/n05-aux-p2-run-v02/case-evidence-table-v02.md) · [집계](ai-review-runs/n05-aux-p2-run-v02/p2-actual-evidence-v02.json) · [재개](ai-review-runs/n05-aux-p2-run-v02/START-HERE-aux-p2-run-v02.md)와 읽기 전용 분석 코드·지문을 공개했습니다. 계획 8종 중 3종 실행·종합 2 통과/1 실패·후속 5 미실행과 자료 감사 통과를 구분합니다. 원시 로그·실제 환경 키 목록·절대 경로·실행 승인 원문·중복 후보는 제외했습니다. R03 신원 누락 원인은 미확정이며 R3-B 미확정·제한 승인을 유지합니다. [공개 범위](ai-review-runs/n05-aux-p2-run-v02/PUBLIC-SOURCE-NOTES-aux-p2-run-v02.md) · [갱신 명세](reports/publication-update-n05-aux-p2-run-v02.json)
+
+## M1 완료 작업 중간 기록 0.1
+
+[중간 결과](ai-review-runs/m1-completion-v01/progress-snapshot-v01.md) · [AC별 남은 작업](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v02.md) · [F01 확인](ai-review-runs/m1-completion-v01/f01-representative-confirmation-v01.md) · [공개 범위](ai-review-runs/m1-completion-v01/PUBLIC-SOURCE-NOTES-v01.md)를 추가했습니다. P2 새 성공과 앞선 실패, 필수 검사 10/10과 진행 중인 전체 검사를 구분합니다. 선택 소스는 독립 실행 패키지가 아닙니다. 공개 전 로컬 사용자 절대 경로와 인증 자료 패턴을 검사했습니다.

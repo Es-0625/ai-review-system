@@ -1,0 +1,75 @@
+{
+  "schema_version": "N05-FORMAL-GUARD-BASIS-0.3",
+  "kind": "provisional_formal_containment_declaration",
+  "applies_to": [
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T07",
+    "T08"
+  ],
+  "unit": "ms",
+  "native_case_limit": 180000,
+  "basis_source": {
+    "workspace_relative_path": "ai-review-implementations/2026-12-12-n05-time-v01/time-evidence-summary-v01.json",
+    "sha256": "7562c41d6ed3f2b70a410e24f2204c66a5d8a9a895e759ba9c96d0d1a545cea4"
+  },
+  "prior_diagnostic_observations": [
+    {
+      "case_id": "T03",
+      "duration_ms": 129511.363,
+      "functional": "passed",
+      "native_collected_sha256": "fe5571fe0b63c047c0860df5fe722ecaa8d362a52fb70dcae55ce0e2ecb75fad"
+    },
+    {
+      "case_id": "T04",
+      "duration_ms": 92551.2035,
+      "functional": "passed",
+      "native_collected_sha256": "9abac8fa1f1084646b97210029e7c8afc51d349e98fa90b366ec34b20a89d3de"
+    },
+    {
+      "case_id": "T02",
+      "duration_ms": 58254.1797,
+      "functional": "passed",
+      "native_collected_sha256": "39a8f5c2872cbf8931dee7a87b730f2eb8a64a768ec9493dfcb2c8c436b309f3",
+      "source": "preserved diagnostic copy; only selected timeout and import resolution changed"
+    },
+    {
+      "case_id": "T05",
+      "duration_ms": 50543.2617,
+      "functional": "passed",
+      "native_collected_sha256": "701708c0866fac659adc4c894e552ee24623106af5a73c92fca5029faa2fe9c6",
+      "source": "preserved diagnostic copy; only selected timeout and import resolution changed"
+    },
+    {
+      "case_id": "T08",
+      "duration_ms": 54920.9296,
+      "functional": "passed",
+      "native_collected_sha256": "57564a74d99382dda06b8024efeb191779aefe5d51a21adabdcea447d3e85e3a",
+      "source": "preserved diagnostic copy; only selected timeout and import resolution changed"
+    },
+    {
+      "case_id": "T07",
+      "duration_ms": 45545.7402,
+      "functional": "passed",
+      "native_collected_sha256": "2b9d96b3c18c27749b178c1cb549b08cd0bef60f20655053f3750afea83b8e54",
+      "source": "separate diagnostic after explicit source-scope rollback; not formal acceptance"
+    }
+  ],
+  "maximum_observed_ms": 129511.363,
+  "headroom_ms": 50488.637,
+  "selection_reason": "T07 completed in 45545.7402 ms after reverting the unproven standalone source-scope experiment. Its previous 45000 ms timeout is not a functional failure or a performance requirement. Explicitly apply the existing 180000 ms containment guard to this measured case, preserving both original runs and the diagnostic. No assertion changes or automatic retry.",
+  "normal_duration_calibrated": false,
+  "performance_requirement": null,
+  "cost_budget": null,
+  "full_job_wall_limit_ms": null,
+  "external_diagnostic_195000_ms_applied_to_formal_job": false,
+  "on_expiration": "preserve native timeout and functional not_completed; block full proof; no automatic retry or limit increase",
+  "approval_expanded": false,
+  "R3_B": "undetermined",
+  "prior_basis": {
+    "path": "candidate/acceptance-v03/formal-guard-basis-v02.json",
+    "sha256": "5acf982c1daf75507987c4b61357337d4e354943e2f9312a3a8058e9b928bce9"
+  }
+}

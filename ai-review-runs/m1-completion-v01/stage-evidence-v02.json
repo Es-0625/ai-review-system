@@ -1,0 +1,475 @@
+{
+  "schema_version": "M1-COMPLETION-STAGE-0.2",
+  "M1_complete": false,
+  "priority": [
+    "consistency",
+    "accuracy",
+    "cost_management"
+  ],
+  "P2_runs": [
+    {
+      "candidate": "n05-aux-p2-v03",
+      "status": "failed",
+      "planned": 8,
+      "counts": {
+        "failed": 1,
+        "not_run": 7
+      },
+      "cases": [
+        {
+          "case_id": "R01",
+          "actual_status": "failed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "not_run",
+          "reason": "preflight_or_binding_failure"
+        }
+      ],
+      "source": {
+        "path": "ai-review-implementations/n05-aux-p2-v03/records/p2-v02/process-run-01/summary.json",
+        "sha256": "7cec1bcc1b01db7284b68957a4ea42ce0f3966249ba92a585ece265cc9ca5eaa"
+      },
+      "actual_model_calls": 0
+    },
+    {
+      "candidate": "n05-aux-p2-v04",
+      "status": "passed",
+      "planned": 8,
+      "counts": {
+        "passed": 8
+      },
+      "cases": [
+        {
+          "case_id": "R01",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R02",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R03",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R04",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R05",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R06",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R07",
+          "actual_status": "passed"
+        },
+        {
+          "case_id": "R08",
+          "actual_status": "passed"
+        }
+      ],
+      "source": {
+        "path": "ai-review-implementations/n05-aux-p2-v04/records/p2-v02/process-run-01/summary.json",
+        "sha256": "9848a69ede7e812c3e6b97fa85e6cf84f7110316fe528d76774bc3475c786356"
+      },
+      "actual_model_calls": 0
+    }
+  ],
+  "formal_runs": [
+    {
+      "run": "01",
+      "status": "failed",
+      "fixed_counts": {
+        "passed": 7,
+        "failed": 3
+      },
+      "fixed_cases": [
+        {
+          "id": "T01",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T02",
+          "status": "failed",
+          "functional": {
+            "status": "not_completed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T03",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T04",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T05",
+          "status": "failed",
+          "functional": {
+            "status": "not_completed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T06",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T07",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T08",
+          "status": "failed",
+          "functional": {
+            "status": "not_completed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T09",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T10",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        }
+      ],
+      "full_starts": 0,
+      "full_counts": null,
+      "full_proof_issued": false,
+      "source": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-01/summary.json",
+        "sha256": "5bca2f2bf5e11e7305d3512d8d94f537ed342d23478ebcadfdd47b22e2b45693"
+      },
+      "actual_model_calls": 0
+    },
+    {
+      "run": "02",
+      "status": "failed",
+      "fixed_counts": {
+        "passed": 9,
+        "failed": 1
+      },
+      "fixed_cases": [
+        {
+          "id": "T01",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T02",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T03",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T04",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T05",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T06",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T07",
+          "status": "failed",
+          "functional": {
+            "status": "not_completed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T08",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T09",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        },
+        {
+          "id": "T10",
+          "status": "passed",
+          "functional": {
+            "status": "passed"
+          },
+          "safety": {
+            "status": "settled",
+            "quiescent": true,
+            "interventions": []
+          }
+        }
+      ],
+      "full_starts": 0,
+      "full_counts": null,
+      "full_proof_issued": false,
+      "source": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-02/summary.json",
+        "sha256": "455df59eac1c908230735e8248266451d14d2c3e2c5d30c492265cffbd392137"
+      },
+      "actual_model_calls": 0
+    },
+    {
+      "run": "03",
+      "status": "running_or_unfinished",
+      "full_proof_issued": false
+    }
+  ],
+  "related_stage_sources": {
+    "p3-run-01/summary.json": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/p3-run-01/summary.json",
+      "sha256": "cb7e939656b96467d66deb4987a60be00133e6ebdc87dc03e2da6537a538e3eb"
+    },
+    "p4-bridge-summary.json": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/p4-bridge-summary.json",
+      "sha256": "ac754afa633cb719f82c81757f8fdda676363cfc323232786f2d8c0d5343a8d8"
+    },
+    "p4-bridge-v02-summary.json": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/p4-bridge-v02-summary.json",
+      "sha256": "a474beae52eabca7d9ef21db0e5dee582c03f40b1f2eb9909dfe70888b1d391e"
+    },
+    "p4-bridge-v03-summary.json": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/p4-bridge-v03-summary.json",
+      "sha256": "00f99af0b19106357aa7be12709bc6094612e1254f645d9ca74d96577ee20dff"
+    },
+    "source-scope-v01-summary.json": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/source-scope-v01-summary.json",
+      "sha256": "09235ba6a8d4c67afdd446e123ddec844a8cdd922e6ec54806e4ab7d9a2d1747"
+    },
+    "source-scope-targets-v01-summary.json": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/source-scope-targets-v01-summary.json",
+      "sha256": "f9d0a22ebc5027a3fc2d95b13dee79d0741760c9ce2fcb22588fa2ada3a87de4"
+    },
+    "source-scope-diagnostic-summary-v01.json": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/source-scope-diagnostic-summary-v01.json",
+      "sha256": "192161f657bde8bead9beb35f4d6c690a5a667b8dfbeeb296560ea1db2dbb58b"
+    },
+    "t07-rollback-diagnostic-summary-v01.json": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/t07-rollback-diagnostic-summary-v01.json",
+      "sha256": "c0737f46b8166df8eacbed3758889405f1a03a3eab668369cc710f43a1e179ab"
+    },
+    "formal-guard-v05-change.json": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-guard-v05-change.json",
+      "sha256": "2ac460c15b619430c4749a15fb5815caccca9c606c71b81b10bd1993cf061bb5"
+    },
+    "f01-user-confirmation-02.json": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/f01-user-confirmation-02.json",
+      "sha256": "08c93a3d1e907eafa31116467157476bddca42751480c62b2038d90a3c93a39f"
+    },
+    "f01-current-compatibility-v01.json": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/f01-current-compatibility-v01.json",
+      "sha256": "35605903af013adf1a6f7c36e0d9a350df24fc0d40a42d27ab0b1641affd9744"
+    }
+  },
+  "F01_user_confirmed_representatives": [
+    "N01",
+    "N02",
+    "N03",
+    "B01"
+  ],
+  "F01_whole_approval": false,
+  "F01_current_intake_compatibility": {
+    "checked": 2,
+    "passed": 2,
+    "new_model_calls": 0,
+    "n05_report_created": false
+  },
+  "M07_approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "M07_whole_user_final": "not_run",
+  "old_72_is_current_M1_whole_flow_proof": false,
+  "new_model_calls_in_recorded_stage": 0,
+  "full_08_model_evaluation_started": false,
+  "remaining": [
+    "current full formal proof",
+    "current fixed 18 actual semantic reassessment",
+    "generic M07 policy connection",
+    "whole original-request comparison",
+    "S/E and R01-R03 evidence map",
+    "separated evaluation materials and user meaning checks",
+    "AC01-AC08 final disposition"
+  ]
+}
