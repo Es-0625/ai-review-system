@@ -1,5 +1,15 @@
 # 현재 진행 상태
 
+**M1 미완료 · 통합 필수 10/10 통과 · 전체 135/135 파일 검사 종료, 실패 파일 8개 · F01 대표 의미 4항목 확인.**
+
+[정식 검사 03 결과](ai-review-runs/m1-completion-v01/formal-local-result-v01.md) · [AC별 남은 작업](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v02.md) · [F01 원본 연결](ai-review-runs/m1-completion-v01/f01-representative-source-bindings-v01.md)
+
+전체 native 검사 2046건: 통과 2013·실패 16·취소 17·건너뜀 0·TODO 0. 기록 무결성 `unavailable`, 리소스 정리 `settled`. 전체 통과 증명을 발급하지 않았으며, 최신 S08 실제 모델 호출은 0회입니다.
+
+다음 단계는 실패 파일 전체를 원래 소스·기능 단언·시간값으로 각각 한 번 분리 진단하는 것입니다. 진단을 정식 전체 통과로 대체하지 않습니다. 기존 실패와 원본, R3-B 미확정·DEC01–DEC03 범위를 유지합니다. F01 동의는 대표 4판단에 한정됩니다.
+
+## 이전 중간 상태 — 전체 실행 도중의 기록
+
 **M1 미완료 · P2 실제 8/8, 통합 필수 10/10 통과 · 전체 135개 검사 파일 진행 중 · F01 대표 의미 4항목 확인.**
 
 [중간 결과](ai-review-runs/m1-completion-v01/progress-snapshot-v01.md) · [AC별 남은 작업](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v02.md) · [F01 확인](ai-review-runs/m1-completion-v01/f01-representative-confirmation-v01.md) · [공개 범위](ai-review-runs/m1-completion-v01/PUBLIC-SOURCE-NOTES-v01.md)

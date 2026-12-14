@@ -1,0 +1,127 @@
+{
+  "schema_version": "M1-FIXED-FULL-OBSERVATION-0.1",
+  "scope": "interim_selected_completed_events_not_final_full_acceptance",
+  "candidate_sha256": "222b1dd2b68498006facd88fa2416dda7503d37a57438b6e4b82b89e6b8654ee",
+  "same_candidate": true,
+  "same_assertions": true,
+  "fixed_file_concurrency": 1,
+  "full_file_concurrency": 4,
+  "rows": [
+    {
+      "id": "T01",
+      "name": "latency real worker preserves periodic full false and fresh required full true",
+      "sequential_formal_status": "passed",
+      "sequential_duration_ms": 31650.8828,
+      "concurrent_native_completed_passed": false,
+      "concurrent_native_duration_ms": 36009.3205,
+      "concurrent_failure_type": "testCodeFailure",
+      "native_event_seq": 2962,
+      "native_event_line_sha256": "8f11958e26a2c4549ad7713eb43235030ff6988853939009291460364761ef18"
+    },
+    {
+      "id": "T02",
+      "name": "latency SPEC02 syntactically valid receipt byte mismatch cannot authorize a later independent read",
+      "sequential_formal_status": "passed",
+      "sequential_duration_ms": 59045.2647,
+      "concurrent_native_completed_passed": true,
+      "concurrent_native_duration_ms": 97050.561,
+      "concurrent_failure_type": null,
+      "native_event_seq": 2995,
+      "native_event_line_sha256": "73d4ee07deff2304bc926b0b33fa3f8bba9f411ff17ad2b4e6202cdeb4f2bafe"
+    },
+    {
+      "id": "T03",
+      "name": "latency SPEC02 exact receipt after EIO confirms once with diagnostic storage available",
+      "sequential_formal_status": "passed",
+      "sequential_duration_ms": 85108.8237,
+      "concurrent_native_completed_passed": true,
+      "concurrent_native_duration_ms": 136219.7506,
+      "concurrent_failure_type": null,
+      "native_event_seq": 3134,
+      "native_event_line_sha256": "0645c83e3b7c9637eb0962505d97fd19801fc2ba19c7b0709af19059a945f84a"
+    },
+    {
+      "id": "T04",
+      "name": "latency SPEC02 exact receipt after EIO confirms once with diagnostic storage unavailable",
+      "sequential_formal_status": "passed",
+      "sequential_duration_ms": 85007.2631,
+      "concurrent_native_completed_passed": true,
+      "concurrent_native_duration_ms": 147973.002,
+      "concurrent_failure_type": null,
+      "native_event_seq": 4475,
+      "native_event_line_sha256": "c1de73f13ce7af57e5e50fdabb0b710402d1c4e20bebc46b3d0953d552ae10e0"
+    },
+    {
+      "id": "T05",
+      "name": "latency SPEC03 known receipt failure stays failed for cached and predecessor gates even with storage errors",
+      "sequential_formal_status": "passed",
+      "sequential_duration_ms": 48572.7425,
+      "concurrent_native_completed_passed": true,
+      "concurrent_native_duration_ms": 94101.5827,
+      "concurrent_failure_type": null,
+      "native_event_seq": 4517,
+      "native_event_line_sha256": "f0aa0235b4547c1b04a095cfa9c4653215e3de05892a198314d747a5b8a4f04d"
+    },
+    {
+      "id": "T06",
+      "name": "latency SPEC01 final receipt failure cannot adopt earlier completion or report",
+      "sequential_formal_status": "passed",
+      "sequential_duration_ms": 42533.2247,
+      "concurrent_native_completed_passed": false,
+      "concurrent_native_duration_ms": 45754.0849,
+      "concurrent_failure_type": "testTimeoutFailure",
+      "native_event_seq": 4473,
+      "native_event_line_sha256": "c6e26648486f38c6a94b6d47d4124def9c2824174450cd1b8dcc448aa5fb3182"
+    },
+    {
+      "id": "T07",
+      "name": "latency SPEC01 older successful receipt cannot cover failed cached finalization",
+      "sequential_formal_status": "passed",
+      "sequential_duration_ms": 48886.453,
+      "concurrent_native_completed_passed": true,
+      "concurrent_native_duration_ms": 84739.8534,
+      "concurrent_failure_type": null,
+      "native_event_seq": 4505,
+      "native_event_line_sha256": "af4bea0418211f353c23777a4e54f7058d4f18fb36d17cd84ecacd0248bbdf8e"
+    },
+    {
+      "id": "T08",
+      "name": "latency SPEC01 unlock before receipt is incomplete and exact finalized receipts allow normal recheck",
+      "sequential_formal_status": "passed",
+      "sequential_duration_ms": 55333.3567,
+      "concurrent_native_completed_passed": true,
+      "concurrent_native_duration_ms": 97053.7234,
+      "concurrent_failure_type": null,
+      "native_event_seq": 4588,
+      "native_event_line_sha256": "0d45638c5f5d527f5bab1dda4ca3be15b997e3f11974e4db38a0459d136c063c"
+    },
+    {
+      "id": "T09",
+      "name": "latency QUALITY01 real provider and N05 retain raw usage and accounting for known_zero_then_cancel",
+      "sequential_formal_status": "passed",
+      "sequential_duration_ms": 2240.6885,
+      "concurrent_native_completed_passed": true,
+      "concurrent_native_duration_ms": 7406.4908,
+      "concurrent_failure_type": null,
+      "native_event_seq": 4775,
+      "native_event_line_sha256": "1619016c6da204806cd5ba0ac897b360e483e8b9ce7c979a160607258d7957ab"
+    },
+    {
+      "id": "T10",
+      "name": "latency QUALITY01 real provider and N05 retain raw usage and accounting for unknown_count_then_cancel",
+      "sequential_formal_status": "passed",
+      "sequential_duration_ms": 2367.055,
+      "concurrent_native_completed_passed": true,
+      "concurrent_native_duration_ms": 7676.7738,
+      "concurrent_failure_type": null,
+      "native_event_seq": 4783,
+      "native_event_line_sha256": "9b20cbca3c37f4c9471d4eca2fa068103c40180686df4a4bc76351f0a9a86b01"
+    }
+  ],
+  "formal_full_status": "running_with_known_failures",
+  "causal_effect_established": false,
+  "other_conditions_note": "Whole-file execution includes its sibling tests; current system conditions and time differ. This is an observed association, not an isolated proof that concurrency is the sole cause.",
+  "actual_model_calls": 0,
+  "R3_B": "undetermined",
+  "approval_expanded": false
+}

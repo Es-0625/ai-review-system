@@ -1,5 +1,9 @@
 # 문서 색인
 
+## M1 정식 전체 검사 03 종료
+
+[정식 검사 03 결과](ai-review-runs/m1-completion-v01/formal-local-result-v01.md) — 전체 native 검사 2046건: 통과 2013·실패 16·취소 17·건너뜀 0·TODO 0. 기록 무결성 `unavailable`, 리소스 정리 `settled`. 전체 통과 증명을 발급하지 않았으며, 최신 S08 실제 모델 호출은 0회입니다.
+
 ## F01 대표 확인의 원본 연결 0.1
 
 [F01 대표 원본 연결](ai-review-runs/m1-completion-v01/f01-representative-source-bindings-v01.md) — N01·N02·N03·B01의 4판단과 근거 사건 6개의 지문을 연결했습니다. 다른 반복·출력 전체·M1 승인은 추가하지 않았습니다.

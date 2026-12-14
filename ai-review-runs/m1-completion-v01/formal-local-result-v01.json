@@ -1,0 +1,766 @@
+{
+  "schema_version": "M1-FORMAL-03-RESULT-0.1",
+  "M1_complete": false,
+  "status": "failed",
+  "candidate_sha256": "222b1dd2b68498006facd88fa2416dda7503d37a57438b6e4b82b89e6b8654ee",
+  "fixed": {
+    "status": "passed",
+    "passed": 10,
+    "planned": 10
+  },
+  "full": {
+    "status": "failed",
+    "required_files": 135,
+    "completed_files": 135,
+    "failed_files": 8,
+    "counts": {
+      "test_count": 2046,
+      "passed": 2013,
+      "failed": 16,
+      "cancelled": 17,
+      "skipped": 0,
+      "todo": 0
+    },
+    "native_failure_types": {
+      "hookFailed": 14,
+      "testCodeFailure": 2,
+      "testTimeoutFailure": 17
+    },
+    "functional": {
+      "status": "unverified"
+    },
+    "record_integrity": "unavailable",
+    "record_integrity_errors": [
+      "COLLECTOR_EVIDENCE_ERRORS"
+    ],
+    "raw_verification": {
+      "status": "passed",
+      "errors": [],
+      "files": 632
+    },
+    "safety": {
+      "status": "settled",
+      "quiescent": true,
+      "interventions": []
+    },
+    "performance": {
+      "status": "not_assessed",
+      "requirement": null
+    },
+    "collector_error_codes": [
+      "PROCESS_FAILURE",
+      "KNOWN_NATIVE_FAILURE",
+      "NATIVE_TOTALS",
+      "CASE_FILE_FAILURE",
+      "CASE_FILE_FAILURE",
+      "CASE_FILE_FAILURE",
+      "CASE_FILE_FAILURE",
+      "CASE_FILE_FAILURE",
+      "CASE_FILE_FAILURE",
+      "CASE_FILE_FAILURE",
+      "CASE_FILE_FAILURE",
+      "CASE_HOST_CROSSCHECK",
+      "T01_STAGE_BINDING"
+    ],
+    "failed_file_details": [
+      {
+        "file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "status": "failed",
+        "counts": {
+          "test_count": 14,
+          "passed": 0,
+          "failed": 14,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "cases": [
+          {
+            "name": "fixed scope real batch equals original independent validation and retains R3-B approval limits",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope independently rejects changed plan bytes",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope independently rejects changed policy bytes",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope independently rejects changed expected bytes",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope independently rejects changed approval bytes",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope independently rejects changed input bytes",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope independently rejects changed raw bytes",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope independently rejects changed wire bytes",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope independently rejects changed completion bytes",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope independently rejects changed receipt bytes",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope repeated read cannot reuse success after source deletion",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope final recheck blocks changed snapshot after row validation",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope final recheck blocks missing snapshot after row validation",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "fixed scope final recheck blocks missing_after_failed snapshot after row validation",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          }
+        ]
+      },
+      {
+        "file": "candidate/test/m07-latency-check-kinds.test.mjs",
+        "status": "failed",
+        "counts": {
+          "test_count": 2,
+          "passed": 1,
+          "failed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "cases": [
+          {
+            "name": "latency real worker preserves periodic full false and fresh required full true",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          }
+        ]
+      },
+      {
+        "file": "candidate/test/m07-latency-failure-priority.test.mjs",
+        "status": "failed",
+        "counts": {
+          "test_count": 2,
+          "passed": 1,
+          "failed": 0,
+          "cancelled": 1,
+          "skipped": 0,
+          "todo": 0
+        },
+        "cases": [
+          {
+            "name": "latency SPEC03 predecessor diagnostic failure cannot erase an already observed receipt failure",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          }
+        ]
+      },
+      {
+        "file": "candidate/test/m07-latency-finalization-boundaries.test.mjs",
+        "status": "failed",
+        "counts": {
+          "test_count": 3,
+          "passed": 0,
+          "failed": 0,
+          "cancelled": 3,
+          "skipped": 0,
+          "todo": 0
+        },
+        "cases": [
+          {
+            "name": "latency SPEC01 completion mutation after publication cannot finish the current invocation",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency SPEC01 exact receipt mutation missing receipt and known failure remain distinct",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency SPEC01 orphan proposed report cannot be covered by an older receipt",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          }
+        ]
+      },
+      {
+        "file": "candidate/test/m07-latency-finalization-write.test.mjs",
+        "status": "failed",
+        "counts": {
+          "test_count": 8,
+          "passed": 7,
+          "failed": 0,
+          "cancelled": 1,
+          "skipped": 0,
+          "todo": 0
+        },
+        "cases": [
+          {
+            "name": "latency SPEC02 read-back unavailability keeps current call on hold without claiming persisted observations",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          }
+        ]
+      },
+      {
+        "file": "candidate/test/m07-latency-finalization.test.mjs",
+        "status": "failed",
+        "counts": {
+          "test_count": 5,
+          "passed": 2,
+          "failed": 0,
+          "cancelled": 3,
+          "skipped": 0,
+          "todo": 0
+        },
+        "cases": [
+          {
+            "name": "latency SPEC01 cleanup failure remains blocked without lock even when failure markers persist",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency SPEC01 cleanup failure remains blocked without lock even when failure markers cannot persist",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency SPEC01 final receipt failure cannot adopt earlier completion or report",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          }
+        ]
+      },
+      {
+        "file": "candidate/test/m07-latency-integrity.test.mjs",
+        "status": "failed",
+        "counts": {
+          "test_count": 7,
+          "passed": 0,
+          "failed": 0,
+          "cancelled": 7,
+          "skipped": 0,
+          "todo": 0
+        },
+        "cases": [
+          {
+            "name": "latency real worker retains code guard over isolated bytes during active transport",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency real worker retains plan guard over isolated bytes during active transport",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency real worker retains request guard over isolated bytes during active transport",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency real worker retains permission guard over isolated bytes during active transport",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency real worker retains local_proof guard over isolated bytes during active transport",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency real worker retains environment guard over isolated bytes during active transport",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency real worker retains environment_missing guard over isolated bytes during active transport",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          }
+        ]
+      },
+      {
+        "file": "candidate/test/m07-latency-storage.test.mjs",
+        "status": "failed",
+        "counts": {
+          "test_count": 5,
+          "passed": 2,
+          "failed": 1,
+          "cancelled": 2,
+          "skipped": 0,
+          "todo": 0
+        },
+        "cases": [
+          {
+            "name": "latency publication and fallback EIO cannot return an earlier passing artifact",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency known failed slot remains failed when lock cleanup is unavailable",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          },
+          {
+            "name": "latency successful batch followed by lock cleanup failure withdraws passing artifact",
+            "native_status": "failed",
+            "functional": {
+              "status": "unverified",
+              "reason": "record integrity not established"
+            },
+            "observed_duration_ms": null
+          }
+        ]
+      }
+    ],
+    "failed_native_events": [
+      {
+        "seq": 2283,
+        "name": "fixed scope real batch equals original independent validation and retains R3-B approval limits",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 82175.6647
+      },
+      {
+        "seq": 2285,
+        "name": "fixed scope independently rejects changed plan bytes",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 1.0051
+      },
+      {
+        "seq": 2287,
+        "name": "fixed scope independently rejects changed policy bytes",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 0.3696
+      },
+      {
+        "seq": 2289,
+        "name": "fixed scope independently rejects changed expected bytes",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 0.2199
+      },
+      {
+        "seq": 2291,
+        "name": "fixed scope independently rejects changed approval bytes",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 0.2295
+      },
+      {
+        "seq": 2293,
+        "name": "fixed scope independently rejects changed input bytes",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 0.1962
+      },
+      {
+        "seq": 2295,
+        "name": "fixed scope independently rejects changed raw bytes",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 0.1943
+      },
+      {
+        "seq": 2297,
+        "name": "fixed scope independently rejects changed wire bytes",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 2.3969
+      },
+      {
+        "seq": 2299,
+        "name": "fixed scope independently rejects changed completion bytes",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 0.2608
+      },
+      {
+        "seq": 2301,
+        "name": "fixed scope independently rejects changed receipt bytes",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 0.1773
+      },
+      {
+        "seq": 2303,
+        "name": "fixed scope repeated read cannot reuse success after source deletion",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 0.1253
+      },
+      {
+        "seq": 2305,
+        "name": "fixed scope final recheck blocks changed snapshot after row validation",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 0.1761
+      },
+      {
+        "seq": 2307,
+        "name": "fixed scope final recheck blocks missing snapshot after row validation",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 0.1201
+      },
+      {
+        "seq": 2309,
+        "name": "fixed scope final recheck blocks missing_after_failed snapshot after row validation",
+        "reported_file": "candidate/test/fixed-read-integration-v01.test.mjs",
+        "native_failure_type": "hookFailed",
+        "duration_ms": 0.1137
+      },
+      {
+        "seq": 2962,
+        "name": "latency real worker preserves periodic full false and fresh required full true",
+        "reported_file": "candidate/test/m07-latency-test-lifecycle.mjs",
+        "native_failure_type": "testCodeFailure",
+        "duration_ms": 36009.3205
+      },
+      {
+        "seq": 2989,
+        "name": "latency SPEC03 predecessor diagnostic failure cannot erase an already observed receipt failure",
+        "reported_file": "candidate/test/m07-latency-test-lifecycle.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 45241.4504
+      },
+      {
+        "seq": 2991,
+        "name": "latency SPEC01 completion mutation after publication cannot finish the current invocation",
+        "reported_file": "candidate/test/m07-latency-finalization-boundaries.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 46337.4555
+      },
+      {
+        "seq": 2993,
+        "name": "latency SPEC01 exact receipt mutation missing receipt and known failure remain distinct",
+        "reported_file": "candidate/test/m07-latency-finalization-boundaries.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 46129.2367
+      },
+      {
+        "seq": 3060,
+        "name": "latency SPEC01 orphan proposed report cannot be covered by an older receipt",
+        "reported_file": "candidate/test/m07-latency-finalization-boundaries.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 93340.0252
+      },
+      {
+        "seq": 3136,
+        "name": "latency SPEC01 cleanup failure remains blocked without lock even when failure markers persist",
+        "reported_file": "candidate/test/m07-latency-test-lifecycle.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 45753.2833
+      },
+      {
+        "seq": 4462,
+        "name": "latency SPEC01 cleanup failure remains blocked without lock even when failure markers cannot persist",
+        "reported_file": "candidate/test/m07-latency-test-lifecycle.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 47636.518
+      },
+      {
+        "seq": 4472,
+        "name": "latency real worker retains code guard over isolated bytes during active transport",
+        "reported_file": "candidate/test/m07-latency-integrity.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 36117.9417
+      },
+      {
+        "seq": 4473,
+        "name": "latency SPEC01 final receipt failure cannot adopt earlier completion or report",
+        "reported_file": "candidate/test/m07-latency-test-lifecycle.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 45754.0849
+      },
+      {
+        "seq": 4477,
+        "name": "latency real worker retains plan guard over isolated bytes during active transport",
+        "reported_file": "candidate/test/m07-latency-integrity.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 39682.1393
+      },
+      {
+        "seq": 4500,
+        "name": "latency real worker retains request guard over isolated bytes during active transport",
+        "reported_file": "candidate/test/m07-latency-integrity.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 39378.156
+      },
+      {
+        "seq": 4501,
+        "name": "latency SPEC02 read-back unavailability keeps current call on hold without claiming persisted observations",
+        "reported_file": "candidate/test/m07-latency-test-lifecycle.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 45783.4036
+      },
+      {
+        "seq": 4508,
+        "name": "latency real worker retains permission guard over isolated bytes during active transport",
+        "reported_file": "candidate/test/m07-latency-integrity.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 39880.2918
+      },
+      {
+        "seq": 4514,
+        "name": "latency real worker retains local_proof guard over isolated bytes during active transport",
+        "reported_file": "candidate/test/m07-latency-integrity.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 39444.1378
+      },
+      {
+        "seq": 4646,
+        "name": "latency real worker retains environment guard over isolated bytes during active transport",
+        "reported_file": "candidate/test/m07-latency-integrity.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 38503.1642
+      },
+      {
+        "seq": 4701,
+        "name": "latency real worker retains environment_missing guard over isolated bytes during active transport",
+        "reported_file": "candidate/test/m07-latency-integrity.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 40228.4667
+      },
+      {
+        "seq": 4781,
+        "name": "latency publication and fallback EIO cannot return an earlier passing artifact",
+        "reported_file": "candidate/test/m07-latency-storage.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 60009.8727
+      },
+      {
+        "seq": 4799,
+        "name": "latency known failed slot remains failed when lock cleanup is unavailable",
+        "reported_file": "candidate/test/m07-latency-storage.test.mjs",
+        "native_failure_type": "testTimeoutFailure",
+        "duration_ms": 11537.0219
+      },
+      {
+        "seq": 4801,
+        "name": "latency successful batch followed by lock cleanup failure withdraws passing artifact",
+        "reported_file": "candidate/test/m07-latency-storage.test.mjs",
+        "native_failure_type": "testCodeFailure",
+        "duration_ms": 2020.1527
+      }
+    ]
+  },
+  "candidate_after_check": "passed",
+  "full_proof_issued": false,
+  "original_preservation": {
+    "status": "passed",
+    "scope": "content hashes of all protected original files and exact alias link targets",
+    "source_manifest_sha256": "ca62500ff158ee396a32769f794a8a51c350f85b4019113a57ffaf4fadeb5212",
+    "files_checked": 20826,
+    "bytes_checked": 480959879,
+    "unchanged": 20826,
+    "failures": [],
+    "alias_records_retained": 8,
+    "alias_links_revalidated": true,
+    "aliases_unchanged": 8,
+    "originals_modified_by_this_check": false
+  },
+  "actual_model_calls": 0,
+  "latest_S08_actual_calls": 0,
+  "R3_B": "undetermined",
+  "F01_confirmed_representatives": [
+    "N01",
+    "N02",
+    "N03",
+    "B01"
+  ],
+  "M07_approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "approval_expanded": false,
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-03/summary.json",
+      "sha256": "2d9293989575fcd165322682adbe15acf6d07e90496ca6d4ec83ed1f973efd0c"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-03/full/collected.json",
+      "sha256": "8b6f047bae90eb713ad47c1f9a6cfc7154e2afeca440e95cd06a2c362f3df908"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-03/full/common-report.json",
+      "sha256": "fab825a3ef0f307c081376538ee2f9d3dc470654302fe8123aa42f2dfa260fd8"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-03/full/native-events.jsonl",
+      "sha256": "35ef4962830e2370cd53f42c70c759e893e93e9e5fc0a5bedc8a832b30f760aa"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-03/after-full-check.json",
+      "sha256": "9d30ec336a58cbdc7318367f2fcb5928428a73a1f276c3b65c5063afe30a447d"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-plan-03/plan.json",
+      "sha256": "d97687999a696c6c1e1733b5900d3d34041364e9ab0f6b5be530304bbbc13f7a"
+    }
+  ]
+}
