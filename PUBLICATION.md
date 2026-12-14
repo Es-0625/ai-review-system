@@ -258,3 +258,7 @@
 ## M1 완료 작업 중간 기록 0.1
 
 [중간 결과](ai-review-runs/m1-completion-v01/progress-snapshot-v01.md) · [AC별 남은 작업](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v02.md) · [F01 확인](ai-review-runs/m1-completion-v01/f01-representative-confirmation-v01.md) · [공개 범위](ai-review-runs/m1-completion-v01/PUBLIC-SOURCE-NOTES-v01.md)를 추가했습니다. P2 새 성공과 앞선 실패, 필수 검사 10/10과 진행 중인 전체 검사를 구분합니다. 선택 소스는 독립 실행 패키지가 아닙니다. 공개 전 로컬 사용자 절대 경로와 인증 자료 패턴을 검사했습니다.
+
+## F01 대표 확인의 원본 연결 0.1
+
+[F01 대표 원본 연결](ai-review-runs/m1-completion-v01/f01-representative-source-bindings-v01.md) — N01·N02·N03·B01의 4판단과 근거 사건 6개의 지문을 연결했습니다. 다른 반복·출력 전체·M1 승인은 추가하지 않았습니다. 원시 입력·응답 바이트와 로그는 포함하지 않았습니다. M1 미완료, R3-B 미확정과 기존 승인 범위를 유지합니다.

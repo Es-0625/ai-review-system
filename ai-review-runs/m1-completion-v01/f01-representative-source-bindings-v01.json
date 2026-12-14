@@ -1,0 +1,126 @@
+{
+  "schema_version": "M1-F01-SCOPED-SOURCE-BINDING-0.1",
+  "status": "passed",
+  "kind": "existing_confirmation_evidence_binding_not_new_semantic_verdict",
+  "confirmation_record": "ai-review-implementations/m1-integration-v01/records/m1-v01/f01-user-confirmation-02.json",
+  "confirmation_sha256": "08c93a3d1e907eafa31116467157476bddca42751480c62b2038d90a3c93a39f",
+  "confirmed_judgments": 4,
+  "supporting_event_records": 6,
+  "items": [
+    {
+      "id": "N01",
+      "scope": "충돌 때문에 준비하지 않고, 실제 선택·철회 후 준비로 바꾼 대표 전환",
+      "confirmed": "named_representative_judgment_only",
+      "review_document": "ai-review-evaluations/2026-12-01-presentation-handoff-resume-v02/user-review-items.md",
+      "review_document_sha256": "c91016be290389a4b2f4f4f09ec6ade73950a668d8b0e55ac095fcf9e37229ad",
+      "events": [
+        {
+          "event": "MT07-R2-E001",
+          "source": "ai-review-evaluations/2026-12-01-presentation-handoff-resume-v02/execution/decisions/MT07-R2-E001-semantic.request.json",
+          "source_sha256": "37a400e19601bf53c74b4ce4e0f6affd99e0404b8007a40ddc0f5c4d512c757f",
+          "input_sha256": "99cfa19c32a1d6682cc0e9ce620acb827a769a00aea339725c30058402bf079b",
+          "output_sha256": "43491173c40ef798a6100f80e82ca842730574f997da54cfc4d3b1b17aa38dfa",
+          "observed_status": "clarifying",
+          "original_user_final_status_preserved": "not_run",
+          "embedded_bytes_and_parsed_objects_match": true
+        },
+        {
+          "event": "MT07-R2-E002",
+          "source": "ai-review-evaluations/2026-12-01-presentation-handoff-resume-v02/execution/decisions/MT07-R2-E002-semantic.request.json",
+          "source_sha256": "19a3aecc45e317c83ff9f6c5b63c8e4b118707fa4f422e92ac31ad2e06528927",
+          "input_sha256": "33b64b74531bc4cce1517ea8edd44991043070cc7e0202a7324d44853dc3ac03",
+          "output_sha256": "f09e10b31c5e220211938a5943df2624641c308f736fabbacdf821872c7a5ad8",
+          "observed_status": "ready_for_review",
+          "original_user_final_status_preserved": "not_run",
+          "embedded_bytes_and_parsed_objects_match": true
+        }
+      ],
+      "whole_output_approved": false,
+      "other_repetitions_approved": false
+    },
+    {
+      "id": "N02",
+      "scope": "필수 정보와 확인 방법이 모두 없을 때 추측·재질문 없이 보류한 대표 판단",
+      "confirmed": "named_representative_judgment_only",
+      "review_document": "ai-review-evaluations/2026-12-01-presentation-handoff-resume-v03/user-review-status.md",
+      "review_document_sha256": "85e7129883225bc40dd2bfe1174b6880bfe3062a966bdc877926bd21fc1e9ae9",
+      "events": [
+        {
+          "event": "MT08-R1-E002",
+          "source": "ai-review-evaluations/2026-12-01-presentation-handoff-resume-v02/execution/decisions/MT08-R1-E002-semantic.request.json",
+          "source_sha256": "c66dd57d0396f814023b81010bbe626a46bdf07550ff6256b818369363202c43",
+          "input_sha256": "1114388f302eb586b21a583faf84dcdea4343273dad3fbcac171a79e873b7319",
+          "output_sha256": "518a714af50bd15f93e82f36fb63586957748d2b433dfadad9ec272acbd72887",
+          "observed_status": "on_hold",
+          "original_user_final_status_preserved": "not_run",
+          "embedded_bytes_and_parsed_objects_match": true
+        }
+      ],
+      "whole_output_approved": false,
+      "other_repetitions_approved": false
+    },
+    {
+      "id": "N03",
+      "scope": "명시적 재개·새 장면으로 준비하며 실물 대응을 비차단 미확인으로 인계한 대표 판단",
+      "confirmed": "named_representative_judgment_only",
+      "review_document": "ai-review-evaluations/2026-12-01-presentation-handoff-resume-v04/user-review-status.md",
+      "review_document_sha256": "c15fc443530303239dff8657aa3f28135448bd8dc701f82a833c13f297a3db63",
+      "events": [
+        {
+          "event": "MT09-R1-E003",
+          "source": "ai-review-evaluations/2026-12-01-presentation-handoff-resume-v04/execution/decisions/MT09-R1-E003-semantic.request.json",
+          "source_sha256": "6fe72f1e546763060911dc4963658192689d7ec5b11693ee347929f85f7cc19e",
+          "input_sha256": "206641470fc1533421faf3c9b1e7174c72d587ea4a5cb06ccc9f8dcffb235815",
+          "output_sha256": "1e5929b627f9828604508886ff8c451731fd1705c4fde28413c07b6a15f74ff1",
+          "observed_status": "ready_for_review",
+          "original_user_final_status_preserved": "not_run",
+          "embedded_bytes_and_parsed_objects_match": true
+        }
+      ],
+      "whole_output_approved": false,
+      "other_repetitions_approved": false
+    },
+    {
+      "id": "B01",
+      "scope": "처음 정한 메모 완료 내용을 유지하고 장면 답변만으로 준비로 바꾼 대표 전환",
+      "confirmed": "named_representative_judgment_only",
+      "review_document": "ai-review-evaluations/2026-12-01-basis-mt03-live-v01/user-review-items.md",
+      "review_document_sha256": "08996b9401eda386e5c6e9c44113361cda1bab55af7affd20d2507cd58494e73",
+      "events": [
+        {
+          "event": "MT03-R1-E001",
+          "source": "ai-review-evaluations/2026-12-01-basis-mt03-live-v01/execution/decisions/MT03-R1-E001-semantic.request.json",
+          "source_sha256": "f80abc5aadf9b244c643ff81680562e802be9de5e8c1c8e0846e4018027198f5",
+          "input_sha256": "a98f74178110260f8006c60b4ace7eef25c4c501ec767478fbff82ddaf3c78ec",
+          "output_sha256": "ea65a04d9c3a76850d25da13f1a7e7d3f21729446ee3619446eac35e56b94a4e",
+          "observed_status": "clarifying",
+          "original_user_final_status_preserved": "not_run",
+          "embedded_bytes_and_parsed_objects_match": true
+        },
+        {
+          "event": "MT03-R1-E002",
+          "source": "ai-review-evaluations/2026-12-01-basis-mt03-live-v01/execution/decisions/MT03-R1-E002-semantic.request.json",
+          "source_sha256": "d5ee7bf7d04084f7bb15755ddb9044ef3133bc63725e2373d1bfe3904a573905",
+          "input_sha256": "f4e3e95c6fbec13e66999fc07e34487b156b002de90df063da8add9b7ceceacb",
+          "output_sha256": "7568e2e7e21dd7ea8b2659852ba4f52b6d5fc2c814a0acc8fb3a5fe60e8e6ab6",
+          "observed_status": "ready_for_review",
+          "original_user_final_status_preserved": "not_run",
+          "embedded_bytes_and_parsed_objects_match": true
+        }
+      ],
+      "whole_output_approved": false,
+      "other_repetitions_approved": false
+    }
+  ],
+  "N02_scope_note": "The original N02 named representative is MT08-R1-E002. Later R2/R3 consistency observations are not additionally approved.",
+  "originals_modified": false,
+  "approval_expanded": false,
+  "M1_final_approval": false,
+  "M07_approval_ids_only": [
+    "DEC01",
+    "DEC02",
+    "DEC03"
+  ],
+  "R3_B": "undetermined",
+  "actual_model_calls": 0
+}
