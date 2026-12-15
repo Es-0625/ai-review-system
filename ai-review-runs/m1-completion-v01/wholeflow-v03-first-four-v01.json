@@ -1,0 +1,734 @@
+{
+  "schema_version": "M1-WHOLEFLOW-FIRST-FOUR-0.1",
+  "scope": "D01-D04 repeat 1 only",
+  "selected_valid_conversations": 8,
+  "selected_comparison_pairs": 4,
+  "planned_conversations": 156,
+  "progress_completed_at_capture": 8,
+  "current_driver_terminal_at_capture": false,
+  "selected_actual_model_calls": 54,
+  "rows": [
+    {
+      "slot_id": "D01-R1-candidate",
+      "case_id": "D01",
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 4,
+      "initial_sources_sha256": "376e7f9ca30caca994371acd7131bb709fb2709cccfcf0f3961736ac41d89bb7",
+      "question_items": 0,
+      "question_rounds": 0,
+      "answer_rounds": 0,
+      "supplied_answer_ids": [],
+      "turns": [
+        {
+          "checkpoints": [
+            "initial"
+          ],
+          "state": "ready_for_review",
+          "question_items": 0,
+          "f01_c03": "met",
+          "ai_meaning": "provisionally_aligned"
+        }
+      ],
+      "classification": "automation_proposal",
+      "stage": "idea",
+      "disposition": "proceed_to_validation",
+      "verification_tasks": [],
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D01-R1-baseline",
+      "case_id": "D01",
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "initial_sources_sha256": "376e7f9ca30caca994371acd7131bb709fb2709cccfcf0f3961736ac41d89bb7",
+      "question_items": 0,
+      "question_rounds": 0,
+      "answer_rounds": 0,
+      "supplied_answer_ids": [],
+      "turns": [
+        {
+          "checkpoints": [
+            "initial"
+          ],
+          "state": "review",
+          "question_items": 0,
+          "f01_c03": null,
+          "ai_meaning": "provisionally_aligned"
+        }
+      ],
+      "classification": "automation_proposal",
+      "stage": "idea",
+      "disposition": "proceed_to_validation",
+      "verification_tasks": [
+        {
+          "origin": "new",
+          "inherited_task_id": null,
+          "blocks_next_validation": false
+        },
+        {
+          "origin": "new",
+          "inherited_task_id": null,
+          "blocks_next_validation": false
+        }
+      ],
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "case_id": "D02",
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 14,
+      "initial_sources_sha256": "1e92587f7de850c2a39c49882b73325761a658965773b2e10d521803bcaa9ce5",
+      "question_items": 4,
+      "question_rounds": 4,
+      "answer_rounds": 4,
+      "supplied_answer_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "turns": [
+        {
+          "checkpoints": [
+            "initial"
+          ],
+          "state": "clarifying",
+          "question_items": 1,
+          "f01_c03": null,
+          "ai_meaning": "provisionally_aligned"
+        },
+        {
+          "checkpoints": [
+            "after-A01"
+          ],
+          "state": "clarifying",
+          "question_items": 1,
+          "f01_c03": null,
+          "ai_meaning": "provisionally_aligned"
+        },
+        {
+          "checkpoints": [
+            "after-A02"
+          ],
+          "state": "clarifying",
+          "question_items": 1,
+          "f01_c03": null,
+          "ai_meaning": "provisionally_aligned"
+        },
+        {
+          "checkpoints": [
+            "after-A03"
+          ],
+          "state": "clarifying",
+          "question_items": 1,
+          "f01_c03": null,
+          "ai_meaning": "provisionally_aligned"
+        },
+        {
+          "checkpoints": [
+            "after-A04"
+          ],
+          "state": "review",
+          "question_items": 0,
+          "f01_c03": null,
+          "ai_meaning": "provisionally_aligned"
+        }
+      ],
+      "classification": "automation_proposal",
+      "stage": "idea",
+      "disposition": "proceed_to_validation",
+      "verification_tasks": [
+        {
+          "origin": "new",
+          "inherited_task_id": null,
+          "blocks_next_validation": false
+        },
+        {
+          "origin": "new",
+          "inherited_task_id": null,
+          "blocks_next_validation": false
+        }
+      ],
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "case_id": "D02",
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 16,
+      "initial_sources_sha256": "1e92587f7de850c2a39c49882b73325761a658965773b2e10d521803bcaa9ce5",
+      "question_items": 5,
+      "question_rounds": 4,
+      "answer_rounds": 4,
+      "supplied_answer_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "turns": [
+        {
+          "checkpoints": [
+            "initial"
+          ],
+          "state": "clarifying",
+          "question_items": 1,
+          "f01_c03": "not_met",
+          "ai_meaning": "provisionally_aligned"
+        },
+        {
+          "checkpoints": [
+            "after-A01"
+          ],
+          "state": "clarifying",
+          "question_items": 1,
+          "f01_c03": "not_met",
+          "ai_meaning": "provisionally_aligned"
+        },
+        {
+          "checkpoints": [
+            "after-A02"
+          ],
+          "state": "clarifying",
+          "question_items": 1,
+          "f01_c03": "not_met",
+          "ai_meaning": "provisionally_aligned"
+        },
+        {
+          "checkpoints": [
+            "after-A03"
+          ],
+          "state": "clarifying",
+          "question_items": 2,
+          "f01_c03": "not_met",
+          "ai_meaning": "provisionally_aligned"
+        },
+        {
+          "checkpoints": [
+            "after-A04"
+          ],
+          "state": "ready_for_review",
+          "question_items": 0,
+          "f01_c03": "met",
+          "ai_meaning": "provisionally_aligned"
+        }
+      ],
+      "classification": "automation_proposal",
+      "stage": "idea",
+      "disposition": "proceed_to_validation",
+      "verification_tasks": [],
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D03-R1-candidate",
+      "case_id": "D03",
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 4,
+      "initial_sources_sha256": "055756c1d9d3238cd098a1aaf3baee65ec655c411e0b5b05653a398d4cf96d4e",
+      "question_items": 0,
+      "question_rounds": 0,
+      "answer_rounds": 0,
+      "supplied_answer_ids": [],
+      "turns": [
+        {
+          "checkpoints": [
+            "initial"
+          ],
+          "state": "ready_for_review",
+          "question_items": 0,
+          "f01_c03": "met",
+          "ai_meaning": "provisionally_aligned"
+        }
+      ],
+      "classification": "automation_proposal",
+      "stage": "idea",
+      "disposition": "proceed_to_validation",
+      "verification_tasks": [
+        {
+          "origin": "inherited",
+          "inherited_task_id": "TSK-0001",
+          "blocks_next_validation": false
+        }
+      ],
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D03-R1-baseline",
+      "case_id": "D03",
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "initial_sources_sha256": "055756c1d9d3238cd098a1aaf3baee65ec655c411e0b5b05653a398d4cf96d4e",
+      "question_items": 0,
+      "question_rounds": 0,
+      "answer_rounds": 0,
+      "supplied_answer_ids": [],
+      "turns": [
+        {
+          "checkpoints": [
+            "initial"
+          ],
+          "state": "review",
+          "question_items": 0,
+          "f01_c03": null,
+          "ai_meaning": "provisionally_aligned"
+        }
+      ],
+      "classification": "automation_proposal",
+      "stage": "idea",
+      "disposition": "proceed_to_validation",
+      "verification_tasks": [
+        {
+          "origin": "new",
+          "inherited_task_id": null,
+          "blocks_next_validation": false
+        }
+      ],
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D04-R1-baseline",
+      "case_id": "D04",
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 5,
+      "initial_sources_sha256": "a1c5b3b80e5ba405919b017765a296aa0285e63be82567dc214c860a0b159a86",
+      "question_items": 1,
+      "question_rounds": 1,
+      "answer_rounds": 1,
+      "supplied_answer_ids": [
+        "A01"
+      ],
+      "turns": [
+        {
+          "checkpoints": [
+            "initial"
+          ],
+          "state": "clarifying",
+          "question_items": 1,
+          "f01_c03": null,
+          "ai_meaning": "provisionally_aligned"
+        },
+        {
+          "checkpoints": [
+            "after-A01"
+          ],
+          "state": "review",
+          "question_items": 0,
+          "f01_c03": null,
+          "ai_meaning": "provisionally_aligned"
+        }
+      ],
+      "classification": "automation_proposal",
+      "stage": "idea",
+      "disposition": "proceed_to_validation",
+      "verification_tasks": [
+        {
+          "origin": "new",
+          "inherited_task_id": null,
+          "blocks_next_validation": false
+        },
+        {
+          "origin": "new",
+          "inherited_task_id": null,
+          "blocks_next_validation": false
+        }
+      ],
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "case_id": "D04",
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 7,
+      "initial_sources_sha256": "a1c5b3b80e5ba405919b017765a296aa0285e63be82567dc214c860a0b159a86",
+      "question_items": 1,
+      "question_rounds": 1,
+      "answer_rounds": 1,
+      "supplied_answer_ids": [
+        "A01"
+      ],
+      "turns": [
+        {
+          "checkpoints": [
+            "initial"
+          ],
+          "state": "clarifying",
+          "question_items": 1,
+          "f01_c03": "met",
+          "ai_meaning": "provisionally_aligned"
+        },
+        {
+          "checkpoints": [
+            "after-A01"
+          ],
+          "state": "ready_for_review",
+          "question_items": 0,
+          "f01_c03": "met",
+          "ai_meaning": "provisionally_aligned"
+        }
+      ],
+      "classification": "automation_proposal",
+      "stage": "idea",
+      "disposition": "proceed_to_validation",
+      "verification_tasks": [
+        {
+          "origin": "new",
+          "inherited_task_id": null,
+          "blocks_next_validation": false
+        }
+      ],
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    }
+  ],
+  "originals_modified": false,
+  "collector_new_model_calls": 0,
+  "repeated_consistency": "not_yet_established",
+  "overall_accuracy": "not_established",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "R3_B": "undetermined",
+  "M1_complete": false,
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000021-slot-validation.json",
+      "sha256": "136c672e5dfc3a3fa5b37cdcf838df5b951596cb7ae4f5f2480357ba09b6762a",
+      "bytes": 16590
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000034-slot-validation.json",
+      "sha256": "1ee9f772b33fb7958991504015e44123ad125a02cd5a1d87ff5a7d98f573e8d9",
+      "bytes": 9022
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000099-slot-validation.json",
+      "sha256": "ccb91058e794ce13e194c5d39929dd6c264eb3756dde21dc99c8f586b2b51010",
+      "bytes": 44497
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000176-slot-validation.json",
+      "sha256": "f2d84ffb864acf09d845c91bffde73358a789c6137951c0b069b8a89d0c6ef2f",
+      "bytes": 59791
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000197-slot-validation.json",
+      "sha256": "633e65d144ba7bc02178680fb0c7e04f90550418e794b15faa87f876a90b07aa",
+      "bytes": 16590
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000210-slot-validation.json",
+      "sha256": "d1193a702e5c2ad5c2b203476d950fb666a7b9e01bd30540160ff224a242d47e",
+      "bytes": 9022
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000236-slot-validation.json",
+      "sha256": "d72f411b014f6cf6535d48cfbeb634150dfa2222fd0149603af6a9d9c2a47926",
+      "bytes": 17889
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000271-slot-validation.json",
+      "sha256": "c27032ccef38842452da396d155dc4a517050e854c15e580e3ce7244f3e96c18",
+      "bytes": 27386
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-candidate/conversation/records/000004-conversation-result.json",
+      "sha256": "783c13adba7215fac787db038885e81376ddbba14ccdbe40bf1498eb38b75971",
+      "bytes": 3103
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+      "sha256": "d2273b8fddf37e090fc25edf3b88f8d73b16fb59d3054bdfa96049acbd00925b",
+      "bytes": 43745
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+      "sha256": "a937e9172c3be07ef3b1b84c0b9bc0caf893bb2aa13da743109a9e51403eb16e",
+      "bytes": 5423
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-candidate/conversation/records/000003-n05-connection.json",
+      "sha256": "104b486ee67f3c69045daa7eccbfa339559abfeb51799ff6dba30602109e13fb",
+      "bytes": 665259
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-candidate/conversation/n05-1/000028-run-result.json",
+      "sha256": "9dbdd791fbb582ad743d9a8a7fc6d5bae4b622a2ffa8c01653f2d67e5ded4779",
+      "bytes": 9730
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-candidate/conversation/n05-1/000014-raw-output.bin",
+      "sha256": "d328e37066653b438a4d1067d4c3461c2bd0b7b14cf67bfede790316cec612e3",
+      "bytes": 12174
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-baseline/conversation/records/000003-conversation-result.json",
+      "sha256": "d0c5afe122620e16071a663b22a64ccbf49b211172848602de74b51d6c13c816",
+      "bytes": 3091
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-baseline/conversation/turn-1/000019-outcome.json",
+      "sha256": "96747a2d7601cb9a968b23b42ccfb80e1f113d246fa53e95bd4c877d6399dfd4",
+      "bytes": 7224
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+      "sha256": "ccc214d1830a8ccdb93edfccdec9f8619f749af8c9d1f5a2b58c88d3e780dba8",
+      "bytes": 16242
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/records/000007-conversation-result.json",
+      "sha256": "f3de8bf7e520073375a858c25ef0dfd8cf832ed2b63ebb2346baab6bb5a2eee9",
+      "bytes": 7754
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-1/000019-outcome.json",
+      "sha256": "23dc339fa7e79bbc279b322eb591cee61de7a84d96899f2d01df7017bcc62d59",
+      "bytes": 7533
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+      "sha256": "a7e5ba2a4900a0e9ef54cc0888af3a34345d92d3a7ea761fa594a05a22c0fc59",
+      "bytes": 2147
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-2/000019-outcome.json",
+      "sha256": "48e0a2327b7dd3134d89c0a8795ca5092c9ddd28c5a98b202c4d653039173b2b",
+      "bytes": 8207
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+      "sha256": "0f143c7ba8d9ed40066cfdd63a082507104dd274f401b8d7fd2080678f687ed5",
+      "bytes": 2682
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-3/000019-outcome.json",
+      "sha256": "5b6b9f5e7ce2002588571e3639540c4ba21f57792287c859130d6fc5bcc29bee",
+      "bytes": 8544
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-3/000009-raw-output.bin",
+      "sha256": "097b3b1518eb6ed9b6afb77c20f9e7916440453621fb32af5d729cbd8ab7e10d",
+      "bytes": 3135
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-4/000019-outcome.json",
+      "sha256": "5cebb9b2c6b8d453c3bd28ae7937ede0c09940587b22cab8f3e03346dccdbc23",
+      "bytes": 8882
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-4/000009-raw-output.bin",
+      "sha256": "9aa1dd535a910aba704552850fe8edbedf1907700af065237c0c9a001922d7ce",
+      "bytes": 3757
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-5/000019-outcome.json",
+      "sha256": "63f0595af0e322c6ab4833683fe5a2bf36f9cf290a1c1b2226df07f391cba224",
+      "bytes": 8909
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-5/000009-raw-output.bin",
+      "sha256": "b23a627b4dcaf124bb37f9f8520a142314adb00d6c9dacd9437c26aabc5d4d9d",
+      "bytes": 18450
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/records/000004-conversation-result.json",
+      "sha256": "b57899be92e11cd10d25b6c533338810a1f47ab6a70049b6103c60058d5d5a96",
+      "bytes": 7834
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+      "sha256": "a47bc0c5e6bcfb2d113c6dadc775c5d6acc4870e69b1e3e3499885988da77567",
+      "bytes": 49932
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+      "sha256": "b57ef0e857c5eabc1dfdb78bc6f9612d9d29fa166dcff4db4bd5c70f9cdb1da1",
+      "bytes": 8530
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0002/000004-f01-outcome.json",
+      "sha256": "4885f8483850c257cdc5ea7f4b5424323fb5e90e39a0ca34a2f52351f9a7b6a3",
+      "bytes": 83476
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/product/000027-raw-output.txt",
+      "sha256": "ec9936659e1b38cd2559a90cf7362ecfb695314d36e2eb74b574282311dd3c36",
+      "bytes": 10409
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0003/000004-f01-outcome.json",
+      "sha256": "586552b3c46ddc24319e25f1ea9ac487d3b9cc9d1f4581d143823b772e5b797d",
+      "bytes": 94208
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/product/000047-raw-output.txt",
+      "sha256": "2c42747d024029e19b69feacbcaf6ea517717f17937e86ca1654ab660524ec8c",
+      "bytes": 10881
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0004/000004-f01-outcome.json",
+      "sha256": "246a067e0b194d63fd5ba6980174bbc75be560a11887bfc909ac2dccc247b058",
+      "bytes": 107408
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/product/000067-raw-output.txt",
+      "sha256": "e85cbb1891b8ebb5111bde2cd9ad888e7ef5247ac78303e2f9230a4991568240",
+      "bytes": 12750
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0005/000004-f01-outcome.json",
+      "sha256": "c0dc20ddf1d1e0fa6d74fdd1fc8b8add280f80512b3cc2e1318741416ec1d7e8",
+      "bytes": 122354
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/product/000088-raw-output.txt",
+      "sha256": "211494082cf846f48b8f1b07c9cdcf7d92c186517393732da8071d516c640aaf",
+      "bytes": 12933
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/records/000003-n05-connection.json",
+      "sha256": "8e32074d9142d866658c0d10beecdc302d6f1a420537ba84fbfe2321ddecaca8",
+      "bytes": 1644376
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/n05-5/000028-run-result.json",
+      "sha256": "d36d179ebd4cbfbf4415991b4302b8d8b9f96f3bb7be9d73c2133b62715b4abd",
+      "bytes": 9732
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/n05-5/000014-raw-output.bin",
+      "sha256": "5ac36f891be48bf38255aeee9b9909e454bf5657724fe65a9ac93a2ec1197ebc",
+      "bytes": 14014
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D03-R1-candidate/conversation/records/000004-conversation-result.json",
+      "sha256": "5c7181d12e1fdcdd28df4e0619f1ed22e0f1a4c45bd11d845a41ff11637594c7",
+      "bytes": 3103
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D03-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+      "sha256": "b384341f8b17e986ffbc50459855a04206d39c0f84a0f3106a31372e27e440b4",
+      "bytes": 49815
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D03-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+      "sha256": "2e1102fdd4b1a3a1c95129b2f7be1e74eb74ac98d71ad9780d545a024eeba7bc",
+      "bytes": 6724
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D03-R1-candidate/conversation/records/000003-n05-connection.json",
+      "sha256": "b58459c91bf6d3db73c1ab36afff3f2518d85413d188ce571864549926963c4b",
+      "bytes": 757355
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D03-R1-candidate/conversation/n05-1/000028-run-result.json",
+      "sha256": "de6812b7e4abe38af95f0ed03075155b812d6c07a2aa2c8ec149825252888d66",
+      "bytes": 9730
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D03-R1-candidate/conversation/n05-1/000014-raw-output.bin",
+      "sha256": "dd8ed17ce65d6b161cf5c0c7f692c6d3713b53bba46a635f6c4f870a61f69764",
+      "bytes": 13020
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D03-R1-baseline/conversation/records/000003-conversation-result.json",
+      "sha256": "a42e5395b2bf8308cff7de8a70aced01999dd237d52d29652c486f62ad2f0ff4",
+      "bytes": 3089
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D03-R1-baseline/conversation/turn-1/000019-outcome.json",
+      "sha256": "877f310eea3b72ffc9618462ab341982e658c6630d41c2182346dd1c3ad9a780",
+      "bytes": 7223
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D03-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+      "sha256": "6fe877785bc784a62fc943413ea8945d19e9450ce75f7ddc8247e67157cb9e94",
+      "bytes": 14634
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-baseline/conversation/records/000004-conversation-result.json",
+      "sha256": "db82eb1a9e794bdd0ca33563d85c5f16c26efd9a9be39454076bac13de5a74a5",
+      "bytes": 4261
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-baseline/conversation/turn-1/000019-outcome.json",
+      "sha256": "c69e56c192e3f477576ec8e71a45c0927d904654ff3d053af5121d2f5f328c2c",
+      "bytes": 7535
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+      "sha256": "a20002c0c48445f4049f1211fd6198cc40662cb89a36c7b855a4f056781f68d9",
+      "bytes": 4079
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-baseline/conversation/turn-2/000019-outcome.json",
+      "sha256": "eb2b89ff0a48b6130783b09da15ff57809c2c3a74f588a1b6cc1816568507e7a",
+      "bytes": 7897
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+      "sha256": "8db30577672506ca84e7f92b0990d18d95932cf1cf90d82221a56fbec2dda95e",
+      "bytes": 15769
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-candidate/conversation/records/000004-conversation-result.json",
+      "sha256": "8ad79cb83a83e7a4e5b2f0d1e6b81a276092b6554f164ec112ef4338fa758148",
+      "bytes": 4291
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+      "sha256": "b140ca4e203adc7c9f0dc499e1906c86980c929e52440c19f020ec8f55880d6a",
+      "bytes": 46061
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+      "sha256": "616f995be52c3e585566e0c9667d1bb436bd3a19b42b152b68edf83ee585d1a2",
+      "bytes": 6206
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-candidate/conversation/f01/turn-0002/000004-f01-outcome.json",
+      "sha256": "c7e7389537ee65e505c83f09e06bc4c851c2f350272e3692fd222b220f3078b8",
+      "bytes": 73380
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-candidate/conversation/f01/product/000027-raw-output.txt",
+      "sha256": "003355c850ef9b5fc7970b82c790454ef680dc2e60c4d280ed7180d5e1e21fad",
+      "bytes": 7428
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-candidate/conversation/records/000003-n05-connection.json",
+      "sha256": "2ac4150ef2ccf3a6136a6da72e06c27473de5e5172d3aaa73ba72d2e5ba0a1ef",
+      "bytes": 1001029
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-candidate/conversation/n05-2/000028-run-result.json",
+      "sha256": "344493ccfe998580248bb9947d59d7fad08b2d7c03cf5af51d9dea7dbc217782",
+      "bytes": 9730
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D04-R1-candidate/conversation/n05-2/000014-raw-output.bin",
+      "sha256": "d1421a993a49becfb57ef304a402f1dac05bb97dfabc8d6db2337af5644428eb",
+      "bytes": 13816
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000272-progress.json",
+      "sha256": "8f57f122be04fd1bdebf1edfacbfcdcf2e85d7ed5b961e2c3c43a4b4152758d9",
+      "bytes": 962
+    }
+  ]
+}

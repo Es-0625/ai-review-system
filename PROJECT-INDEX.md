@@ -1,5 +1,15 @@
 # 문서 색인
 
+**M1 미완료 · 전체 대화 실행 03의 첫 8/156건 유효 · D01–D04 첫 비교 완료, D05 진행 중.**
+
+[첫 네 사례 중간 결과](ai-review-runs/m1-completion-v01/wholeflow-v03-first-four-v01.md) · [집계 단위](ai-review-runs/m1-completion-v01/wholeflow-comparison-units-v01.md) · [사용자 확인 범위](ai-review-runs/m1-completion-v01/s08-user-confirmation-v01.md)
+
+D01–D04의 첫 후보·기준선 8개 대화가 유효하며 해당 호출 합계는 54회입니다. 같은 처음 원문과 순서가 같은 사전 답변을 사용했습니다. D02는 네 선택을 순서대로 처리했고, D03은 30% 희망과 실제 효과 미확인을 구분했습니다. D04는 충돌을 임의로 해소하지 않고 답변 후 조건과 이력을 갱신했습니다. 세 번 반복, 나머지 고정 자료, 개발 이후 분리 자료, 사용자 최종 의미 확인과 AC01–AC08 최종 판정은 남아 있습니다. U01/U02는 지정 과거 원출력 필드에 한정한 확인입니다. 이 새 8개 출력이나 M1 전체 승인으로 확대하지 않습니다. R3-B undetermined, 전체 user_final not_run, 승인 확대 false를 유지합니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 문서 색인
+
 **M1 미완료 · 전체 대화 실행 03의 첫 4/156건 유효 · D02 후보·기준선 연속 대화 완료, D03 진행 중.**
 
 [D02 연속 대화 비교](ai-review-runs/m1-completion-v01/wholeflow-v03-d02-pair-v01.md) · [고정 비교의 집계 단위](ai-review-runs/m1-completion-v01/wholeflow-comparison-units-v01.md) · [사용자 확인 범위](ai-review-runs/m1-completion-v01/s08-user-confirmation-v01.md)
