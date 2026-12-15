@@ -1,0 +1,81 @@
+{
+  "schema_version": "M1-BASELINE-WORKFLOW-RESULT-0.1",
+  "result": {
+    "schema_version": "M1-WHOLEFLOW-BASELINE-WORKFLOW-LOCAL-0.1",
+    "status": "passed",
+    "counts": {
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "exit_code": 0,
+    "source_unchanged": true,
+    "actual_model_calls": 0,
+    "active_candidate_applied": false,
+    "wholeflow_execution": "not_run",
+    "natural_language_semantic_accuracy": "not_evaluated",
+    "M1_complete": false,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "artifacts": {
+      "plan.json": {
+        "sha256": "a2d179fb403ef02455f884004b0d528b01f382f127dee0c2da8e7b6a5ce2154c",
+        "bytes": 871
+      },
+      "stdout.tap": {
+        "sha256": "60bb46f2adab3510670a9320d1706bfb036d3f499dded0c425412291b0231eb2",
+        "bytes": 4637
+      },
+      "stderr.txt": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  },
+  "preparation": {
+    "status": "prepared_not_executed",
+    "source": "wholeflow-transport-proposal-v01/f01-transport.mjs",
+    "source_sha256": "a116c9762335fad3fe0b9ae74b4720e8a50765f50f9f769da5ff77fd7670bc03",
+    "adaptation": "interface, artifact labels, schema label and error labels only; transport receipt and control checks unchanged",
+    "actual_model_calls": 0,
+    "active_candidate_applied": false
+  },
+  "preparation_sha256": "658bf9dacf5a2aefa6e003d4b359baf9efb52027a5b79c3d2d4317f719dc4eec",
+  "source_files": {
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v01/bound-transport.mjs": "5b38f07eb90c567dd99c2b73aa25c5817e4eefb24067dab8a6dfc27fa9a0db80",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v01/fixtures.mjs": "4c1108e145f3e01c5eb4d2a8f906023d0a4879547acc73109e5edc9904682cb0",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v01/render.mjs": "7184a54953b5b0f4f4ee78689609e889c7c36f90ddc66194e8753a22c6b642f2",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v01/reply.mjs": "82365ad9c26a56e23096d6715863a520a9438f38f6096592b8127df237c472f7",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v01/turn.mjs": "f756b16feeec09de200563f972321909471de86c275693b04d9b577b67c9da16",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v01/workflow.test.mjs": "656964e0f5d0fec39d131656f552b1f4918e627eb3eb280b3a7a48bc5ea002b6"
+  },
+  "summary_path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-local-v01/summary.json",
+  "summary_sha256": "d0646e47dc57ca42fafb4f80f181f54d41c3ce218ab8a88589fe0014971895ac",
+  "implemented_scope": [
+    "single_turn_with_actual_local_checks",
+    "exact_delivered_evaluation_question_receipt",
+    "ledger_reply_continuation",
+    "shared_current_control_predicate",
+    "raw_and_unknown_count_preservation",
+    "deterministic_baseline_markdown"
+  ],
+  "not_implemented_or_not_run": [
+    "complete_wholeflow_comparison_driver",
+    "hold_resume_and_changed_request_continuation",
+    "actual_runtime_preflight_connection",
+    "fresh_actual_model_comparison",
+    "semantic_accuracy_evaluation"
+  ],
+  "delivery_target": "local_evaluation_router_not_actual_user",
+  "models_called": 0,
+  "real_user_messages_sent": 0,
+  "candidate_applied": false,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

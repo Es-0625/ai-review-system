@@ -1,5 +1,11 @@
 # 문서 색인
 
+## 단순 기준선 설계와 로컬 연결
+
+[기준선 연결안](ai-review-runs/m1-completion-v01/wholeflow-baseline-plan-v01.md) · [규약 11개 검사](ai-review-runs/m1-completion-v01/wholeflow-baseline-contract-result-v01.md) · [대화·제어 20개 검사](ai-review-runs/m1-completion-v01/wholeflow-baseline-workflow-result-v01.md)
+
+정식 04는 계속 진행 중입니다. 기준선은 후보 F01 요약을 받지 않고 같은 최초 요청에서 질문 또는 검토하는 경로로 구체화했습니다. 별도 사본에서 규약 11개와 한 회차·답변 원장·전송·제어·표시 20개 로컬 검사를 각각 한 번 통과했습니다. 실제 모델 호출과 실제 사용자 메시지 전달은 0회입니다. 보류 재개·요청 변경 뒤 문맥 연결, 전체 비교 실행기, 실제 환경 연결·모델 비교와 의미 평가는 아직 남아 있습니다. 현재 후보와 활성 정식 계획은 변경하지 않았습니다.
+
 ## 전체 흐름 연결 사본과 보존한 실패
 
 [답변 원장](ai-review-runs/m1-completion-v01/wholeflow-ledger-result-v01.md) · [F01→N05](ai-review-runs/m1-completion-v01/wholeflow-bridge-result-v01.md) · [전송·실패 연결](ai-review-runs/m1-completion-v01/wholeflow-transport-result-v01.md) · [질문→보고서 로컬 재생](ai-review-runs/m1-completion-v01/wholeflow-chain-result-v01.md)

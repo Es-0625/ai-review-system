@@ -1,0 +1,88 @@
+{
+  "schema_version": "M1-BASELINE-CONTRACT-RESULT-0.1",
+  "result": {
+    "schema_version": "M1-WHOLEFLOW-BASELINE-LOCAL-0.1",
+    "status": "passed",
+    "counts": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "exit_code": 0,
+    "source_unchanged": true,
+    "actual_model_calls": 0,
+    "active_candidate_applied": false,
+    "wholeflow_execution": "not_run",
+    "natural_language_semantic_accuracy": "not_evaluated",
+    "M1_complete": false,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "artifacts": {
+      "plan.json": {
+        "sha256": "6d7e36fab9865fde2aa1f6b0c109ad026d121216846861008d414609028cabd3",
+        "bytes": 896
+      },
+      "stdout.tap": {
+        "sha256": "90709c1d6727e33dd967f628959c429902524c8055b4575ea616080cd9db24b5",
+        "bytes": 2471
+      },
+      "stderr.txt": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  },
+  "preparation": {
+    "status": "prepared_not_executed",
+    "scope": "separate_simple_baseline_contract",
+    "active_candidate_applied": false,
+    "reused_sources": [
+      {
+        "path": "general-m07-candidate-proposal-v02/candidate/src/contracts.mjs",
+        "sha256": "11d84e0129c5e3a4d8fe176c575cb0d943054246a6f304a7a222a6e3be1601d4"
+      },
+      {
+        "path": "general-m07-candidate-proposal-v02/candidate/src/review-validator.mjs",
+        "sha256": "675300c09d0e99e234c0ae207a9f09423098333d7a4d88424c28c30b6534b0a7"
+      },
+      {
+        "path": "general-m07-candidate-proposal-v02/candidate/schema/contract.json",
+        "sha256": "faebd1d7ae0c6bd90b705c89c39305e4e70b7a2ac906de0caf06645ba3e82efc"
+      }
+    ],
+    "adaptations": [
+      "schema path points at this separate copy",
+      "append separate BaselineInput/BaselineTurn definitions",
+      "expose unchanged common review check functions"
+    ],
+    "existing_definitions_unchanged": true,
+    "originals_unchanged": true,
+    "actual_model_calls": 0,
+    "user_final": "not_run",
+    "approval_expanded": false
+  },
+  "preparation_sha256": "bf48368d4cd95cd51ec4508dcc945bf98754107a7e11c2bff23ed5650e616bb0",
+  "source_files": {
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-proposal-v01/baseline-prompt.txt": "ac5270737c54c86628527f99afe97000739555126b99f4a193e7a77e1b16ae57",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-proposal-v01/baseline-validator.mjs": "9416929436b2de78997ec99926b859afd4aaabc30d89895b2393dc9105138ec2",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-proposal-v01/baseline.test.mjs": "2188a7c7a4c9dd182aa6f1004fcc3009099d5a993a4b63312c1bf99d08739d5a",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-proposal-v01/common-review-checks.mjs": "8939cf2cf218e1a917992a0237e205cac0b81125f87151ec69e818778c2eb333",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-proposal-v01/contract.json": "277f38622a369b1c0d6fc658d72922a3ad1977ce79f11e93a1ba5d24f38adf8b",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-proposal-v01/contracts.mjs": "1df6bc70e74f60f800e5da1e1b9e84cb6e5bf723e9d65888bfa1dc772e174516"
+  },
+  "summary_path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-local-v01/summary.json",
+  "summary_sha256": "006cd96335fa6e0780377a35671ebee66dc6aeb681224f76bf43649d4a9b446f",
+  "baseline_contract": "implemented_in_separate_copy",
+  "baseline_conversation_workflow": "not_implemented",
+  "fresh_actual_model_comparison": "not_run",
+  "models_called": 0,
+  "candidate_applied": false,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

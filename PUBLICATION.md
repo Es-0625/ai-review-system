@@ -288,3 +288,9 @@
 [답변 원장](ai-review-runs/m1-completion-v01/wholeflow-ledger-result-v01.md) · [F01→N05](ai-review-runs/m1-completion-v01/wholeflow-bridge-result-v01.md) · [전송·실패 연결](ai-review-runs/m1-completion-v01/wholeflow-transport-result-v01.md) · [질문→보고서 로컬 재생](ai-review-runs/m1-completion-v01/wholeflow-chain-result-v01.md)
 
 정식 04는 계속 진행 중입니다. 별도 전체 흐름 연결 사본에서 답변 원장 6개, 저장된 F01→N05 5개, 전송·실패 연결 7개, 질문부터 보고서까지의 로컬 재생 3개를 확인했습니다. 최초 가상 응답의 고정 목적 문구 오류 2건도 보존했습니다. 새 모델 호출·현재 후보 적용·실제 전체 비교·새 의미 정확성 평가는 수행하지 않았습니다. 일반 M07 관련 9파일 검사와 S08 실제 평가도 아직 미실행입니다. F01 확인은 N01·N02·N03·B01 대표 판단에 한정합니다. R3-B undetermined와 기존 DEC01–DEC03 범위를 유지하고 M1 전체 승인을 추가하지 않습니다. 원시 로그·내부 프로세스 정보·개인 절대 경로는 제외했습니다. 최종 원본 보존 검사는 전체 종료 후 별도 기록합니다.
+
+## 단순 기준선 설계와 로컬 연결
+
+[기준선 연결안](ai-review-runs/m1-completion-v01/wholeflow-baseline-plan-v01.md) · [규약 11개 검사](ai-review-runs/m1-completion-v01/wholeflow-baseline-contract-result-v01.md) · [대화·제어 20개 검사](ai-review-runs/m1-completion-v01/wholeflow-baseline-workflow-result-v01.md)
+
+정식 04는 계속 진행 중입니다. 기준선은 후보 F01 요약을 받지 않고 같은 최초 요청에서 질문 또는 검토하는 경로로 구체화했습니다. 별도 사본에서 규약 11개와 한 회차·답변 원장·전송·제어·표시 20개 로컬 검사를 각각 한 번 통과했습니다. 실제 모델 호출과 실제 사용자 메시지 전달은 0회입니다. 보류 재개·요청 변경 뒤 문맥 연결, 전체 비교 실행기, 실제 환경 연결·모델 비교와 의미 평가는 아직 남아 있습니다. 현재 후보와 활성 정식 계획은 변경하지 않았습니다. F01 확인은 N01·N02·N03·B01 대표 판단에 한정합니다. R3-B undetermined와 기존 DEC01–DEC03 범위를 유지하고 M1 전체 승인을 추가하지 않습니다. 원시 로그·내부 프로세스 정보·개인 절대 경로는 제외했습니다. 최종 원본 보존 검사는 전체 종료 후 별도 기록합니다.

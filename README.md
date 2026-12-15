@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — M1 미완료 · 정식 04 실행 중 · 전체 112/136 파일 완료 관측 · 실패 파일 1개 관측 · 전체 증명 없음.**
+**현재 상태 — M1 미완료 · 정식 04 실행 중 · 전체 114/136 파일 완료 관측 · 실패 파일 1개 관측 · 전체 증명 없음.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -27,6 +27,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 | 목적 | 문서 |
 |---|---|
+| 단순 기준선 준비 결과 | [기준선 연결안](ai-review-runs/m1-completion-v01/wholeflow-baseline-plan-v01.md) · [규약 11개 검사](ai-review-runs/m1-completion-v01/wholeflow-baseline-contract-result-v01.md) · [대화·제어 20개 검사](ai-review-runs/m1-completion-v01/wholeflow-baseline-workflow-result-v01.md) |
 | 전체 흐름 연결의 국소 결과 | [답변 원장](ai-review-runs/m1-completion-v01/wholeflow-ledger-result-v01.md) · [F01→N05](ai-review-runs/m1-completion-v01/wholeflow-bridge-result-v01.md) · [전송·실패 연결](ai-review-runs/m1-completion-v01/wholeflow-transport-result-v01.md) · [질문→보고서 로컬 재생](ai-review-runs/m1-completion-v01/wholeflow-chain-result-v01.md) |
 | 일반 M07 사본 결과와 남은 연결 | [일반 M07 보고서 연결](ai-review-runs/m1-completion-v01/general-m07-report-result-v01.md) · [과거 규약 호환](ai-review-runs/m1-completion-v01/general-m07-history-result-v01.md) · [전체 연결 사본 준비](ai-review-runs/m1-completion-v01/general-m07-candidate-preparation-v01.md) |
 | 진행 중인 검사와 후속 설계 | [시간 초과 관측](ai-review-runs/m1-completion-v01/formal04-timeout-observation-v01.md) · [경계 검사 보완안](ai-review-runs/m1-completion-v01/formal04-boundary-followup-v01.md) · [일반 M07 설계](ai-review-runs/m1-completion-v01/general-m07-followup-plan-v01.md) · [시나리오 범위 대조](ai-review-runs/m1-completion-v01/scenario-inventory-v01.md) |
