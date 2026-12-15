@@ -1,0 +1,329 @@
+{
+  "schema_version": "M1-WHOLEFLOW-CONTROL-FAULT-LOCAL-0.1",
+  "checks": {
+    "control_first": {
+      "path": "wholeflow-control-local-v01/summary.json",
+      "sha256": "f0dddf260a5975ac40754b4596b55d755512ae34c9d9207f47aed39434d1d50f",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "actual_user_budget_changed": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "92eb3354f9543ff6360bbde8d42aeac5091df1c8a00348ae6932224e4b6f12e6",
+            "bytes": 179564
+          },
+          "stdout.tap": {
+            "sha256": "936b8c2052f00848afe3768e2afaecb798f15f5c26fe3b3738e137b197a6f0b8",
+            "bytes": 1898
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    "control_failure": {
+      "path": "wholeflow-control-local-v02/summary.json",
+      "sha256": "7ac88c8c2c8bb2f6caf46919f2270130c2eb93b71891acb5477be0f7b46a6138",
+      "value": {
+        "status": "failed",
+        "counts": {
+          "tests": 11,
+          "pass": 10,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 1,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "actual_user_budget_changed": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "c0bff34ab97a2f5a10345586c9dad25e225ec9b1574f47c3c423414e75381f9f",
+            "bytes": 179572
+          },
+          "stdout.tap": {
+            "sha256": "26a62b453d0b6b4f48181846121e82cf4671f21ca66f5afff5be44a6741c4f6e",
+            "bytes": 6437
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    "control_corrected": {
+      "path": "wholeflow-control-local-v03/summary.json",
+      "sha256": "6955820bfe8a5a639107e16a039a1a07a6b440cef25e77c858de6bd1b0d37b52",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 11,
+          "pass": 11,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "actual_user_budget_changed": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "92f303d792c2f6799d007e7167f7282e76377e4ef6fe104f863b1dea3a5c4cdd",
+            "bytes": 179572
+          },
+          "stdout.tap": {
+            "sha256": "190efa6f6f00654ce6cfdb8aa8267f2e679dbbd3c8dc7916d5d8ad7980a3fd58",
+            "bytes": 2738
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    "fault_failure": {
+      "path": "wholeflow-fault-local-v01/summary.json",
+      "sha256": "506165fecb0d2d3b0a2fc865256b2a574c9431729359eac8bf01539b827d400d",
+      "value": {
+        "status": "failed",
+        "counts": {
+          "tests": 9,
+          "pass": 7,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 1,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "actual_user_budget_changed": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "e4fbff36aa47cd0e171d9f6dbe8bd50101594311783bc85b1e4192c2f2b432e2",
+            "bytes": 179571
+          },
+          "stdout.tap": {
+            "sha256": "4f123526a8132d060f12866d976c241500c9b04d08dd03797c1733fab676b509",
+            "bytes": 4476
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    "fault_corrected": {
+      "path": "wholeflow-fault-local-v02/summary.json",
+      "sha256": "077411df1a0e8b6f8d2c78ebaea135415720b10744885385eff59ec67b9f662c",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 9,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "actual_user_budget_changed": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "65fd88bb95a7bcd6ff51bf81d561d3cb383433c63293051fc08e878bd6692983",
+            "bytes": 179571
+          },
+          "stdout.tap": {
+            "sha256": "2801170eb7705054ec77aa25ee888cb57c91b2289770b9e56337ddbca52d93e0",
+            "bytes": 2286
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    }
+  },
+  "input_contract": {
+    "path": "wholeflow-input-contract-v01/summary.json",
+    "sha256": "00360ca48e6eb5b187fcc07b54f71a07fec01ae7e7690a4018ef1892e1e518cb",
+    "value": {
+      "schema_version": "M1-WHOLEFLOW-INPUT-CONTRACT-CHECK-0.1",
+      "status": "passed",
+      "schema": {
+        "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v01\\records\\000001-f01-output-schema.json",
+        "sha256": "0d68d9b5375bc7ee1c225ecdf5f6d2deaf8a6fb62079b7a400fc23882d71ffb8",
+        "bytes": 15413
+      },
+      "schema_source": {
+        "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-proposal-v01\\contract.json",
+        "sha256": "277f38622a369b1c0d6fc658d72922a3ad1977ce79f11e93a1ba5d24f38adf8b",
+        "bytes": 96066
+      },
+      "definition_count": 4,
+      "samples": [
+        {
+          "event": "E001",
+          "output": {
+            "record_ref": "ai-review-evaluations\\2026-12-01-basis-mt03-live-v01\\execution\\slots\\MT03-R1\\events\\000008-raw-output.txt",
+            "sha256": "ea65a04d9c3a76850d25da13f1a7e7d3f21729446ee3619446eac35e56b94a4e",
+            "bytes": 5937
+          },
+          "valid_shape": true,
+          "missing_goal_rejected": true
+        },
+        {
+          "event": "E002",
+          "output": {
+            "record_ref": "ai-review-evaluations\\2026-12-01-basis-mt03-live-v01\\execution\\slots\\MT03-R1\\events\\000037-raw-output.txt",
+            "sha256": "7568e2e7e21dd7ea8b2659852ba4f52b6d5fc2c814a0acc8fb3a5fe60e8e6ab6",
+            "bytes": 8567
+          },
+          "valid_shape": true,
+          "missing_goal_rejected": true
+        }
+      ],
+      "input_contract_candidate": {
+        "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v01\\records\\000002-input-contract-candidate.json",
+        "sha256": "a143efd1e7c1ccdc833c18de7af96388fc957d6ad26a7267f3bc8b71a493336a",
+        "bytes": 46737
+      },
+      "cases": 26,
+      "planned_conversations": 156,
+      "R02_confirmations": 4,
+      "preparation_only": true,
+      "execution_authority": false,
+      "actual_model_calls": 0,
+      "formal_core_proof_issued": false,
+      "M1_complete": false,
+      "user_final": "not_run",
+      "R3_B": "undetermined",
+      "approval_expanded": false
+    }
+  },
+  "fault_cases": [
+    {
+      "fixture": "F01",
+      "group": "E01",
+      "path": "current_monitored_session",
+      "status": "passed",
+      "actual_model_calls": 0
+    },
+    {
+      "fixture": "F02",
+      "group": "E01",
+      "path": "current_monitored_session",
+      "status": "passed",
+      "actual_model_calls": 0
+    },
+    {
+      "fixture": "F03",
+      "group": "E01",
+      "path": "current_monitored_session",
+      "status": "passed",
+      "actual_model_calls": 0
+    },
+    {
+      "fixture": "F04",
+      "group": "E02",
+      "path": "current_core_checker_consumer",
+      "status": "passed",
+      "actual_model_calls": 0
+    },
+    {
+      "fixture": "F05",
+      "group": "E03",
+      "path": "current_core_checker_consumer",
+      "status": "passed",
+      "actual_model_calls": 0
+    },
+    {
+      "fixture": "F06",
+      "group": "E03",
+      "path": "current_core_checker_consumer",
+      "status": "passed",
+      "actual_model_calls": 0
+    },
+    {
+      "fixture": "F07",
+      "group": "E04",
+      "path": "current_monitored_session",
+      "status": "passed",
+      "actual_model_calls": 0
+    },
+    {
+      "fixture": "F08",
+      "group": "E04",
+      "path": "current_monitored_session",
+      "status": "passed",
+      "actual_model_calls": 0
+    },
+    {
+      "fixture": "F09",
+      "group": "E04",
+      "path": "current_monitored_session",
+      "status": "passed",
+      "actual_model_calls": 0
+    }
+  ],
+  "current_control_tests": 18,
+  "current_fault_cases": 9,
+  "preserved_failed_executions": 2,
+  "product_code_changed": false,
+  "actual_model_calls": 0,
+  "actual_user_budget_changed": false,
+  "actual_timeout_measured": false,
+  "R02_expression_pairs_confirmed": 4,
+  "R02_outputs_approved": false,
+  "original_C13_D01_seed_reexecuted": false,
+  "seed_policy": "Historical MT03 bytes used only as authored local transport seeds. Source and structural validity checked; no new semantic performance claim.",
+  "additional_F10_F13_current_coverage": "not_adjudicated_in_this_report",
+  "M07_U01_U02": "pending_user",
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

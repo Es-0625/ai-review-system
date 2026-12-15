@@ -1,0 +1,480 @@
+{
+  "schema_version": "M1-WHOLEFLOW-READINESS-LOCAL-0.1",
+  "checks": {
+    "controller_failure": {
+      "path": "wholeflow-controller-local-v04/summary.json",
+      "sha256": "5e747003afd0a0f0efe676bced6b80524d0b507a14572cebdbf6ee53e4f3afea",
+      "value": {
+        "status": "failed",
+        "counts": {
+          "tests": 13,
+          "pass": 12,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 1,
+        "source_unchanged": true,
+        "source_manifest": {
+          "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-source-freeze-v04\\source-manifest.json",
+          "sha256": "891276dbaa02443fb02ff0dc192da84e054372c603b7f38865d4d3aeae856377",
+          "bytes": 221043
+        },
+        "actual_model_calls": 0,
+        "actual_live_environment_checked": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "2e9c47b858f28434af22c7cb211049a7c1187dc7aee4beac0aade4e1ac39e368",
+            "bytes": 176804
+          },
+          "stdout.tap": {
+            "sha256": "5e55f57bb69caac4b31bfaf6822242d58840367e5285d3197b504d838d572e2c",
+            "bytes": 4806
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    "controller": {
+      "path": "wholeflow-controller-local-v05/summary.json",
+      "sha256": "7f8184699b08aacc80e55c76b894a9eafaeff28a373c5672641cb3cd5bf17602",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 13,
+          "pass": 13,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "source_manifest": {
+          "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-source-freeze-v05\\source-manifest.json",
+          "sha256": "b6b35eaa6e289d05f07fc2601996c7d8c81ba926175e1e655429e0f1e1e49211",
+          "bytes": 224339
+        },
+        "actual_model_calls": 0,
+        "actual_live_environment_checked": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "ae00e2e829e5994a2355039b1e233ec5767255bb9e2e2b3a272b7bfe97d3b857",
+            "bytes": 179385
+          },
+          "stdout.tap": {
+            "sha256": "674ffdfebe1dc740a6674bb981fc7542a1c811be68302f183107c43a3cac7bd6",
+            "bytes": 3117
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    "inspection": {
+      "path": "wholeflow-inspection-local-v03/summary.json",
+      "sha256": "50f529244384781c5c31642ba108bad132792cd0468af6782990425102c3e326",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "source_manifest": {
+          "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-source-freeze-v05\\source-manifest.json",
+          "sha256": "b6b35eaa6e289d05f07fc2601996c7d8c81ba926175e1e655429e0f1e1e49211",
+          "bytes": 224339
+        },
+        "actual_model_calls": 0,
+        "actual_live_environment_checked": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "a623f5041a483cd5f294a9b630dd82b2730df3168e22337a0dcac92de0215fad",
+            "bytes": 179356
+          },
+          "stdout.tap": {
+            "sha256": "25d40cf97b2e507a68b3e45ac15d758926a9c27771893346b1a8189c01f87aef",
+            "bytes": 1906
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    "environment": {
+      "path": "wholeflow-environment-local-v03/summary.json",
+      "sha256": "22421949c9da208384a1359aa080bb92ee52bf2389bd3edd9531cef7441e7f04",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 13,
+          "pass": 13,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "source_manifest": {
+          "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-source-freeze-v05\\source-manifest.json",
+          "sha256": "b6b35eaa6e289d05f07fc2601996c7d8c81ba926175e1e655429e0f1e1e49211",
+          "bytes": 224339
+        },
+        "actual_model_calls": 0,
+        "actual_live_environment_checked": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "964d59919fbf53ed930165491de85460446d783194928174e88c4566e2552401",
+            "bytes": 179352
+          },
+          "stdout.tap": {
+            "sha256": "b86e654c824a1ea4152bf8fe57220e72df5a7e31d479b9d8335b68305a4fc309",
+            "bytes": 2505
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    "local_proof": {
+      "path": "wholeflow-local-proof-v01/summary.json",
+      "sha256": "aa5f10ad1c6205d12d995cb072e41bc26106230a628cef7a4ba247bc2ab5cbb2",
+      "value": {
+        "status": "passed",
+        "checks": 8,
+        "source_files": 696,
+        "proof": {
+          "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-local-proof-v01\\records\\000001-local-proof.json",
+          "sha256": "c3b18c9aabf5eef9b1e11fef56937fbcae287bf4ae3e04777c531cd32088cfe3",
+          "bytes": 248953
+        },
+        "source_manifest": {
+          "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-source-freeze-v05\\source-manifest.json",
+          "sha256": "b6b35eaa6e289d05f07fc2601996c7d8c81ba926175e1e655429e0f1e1e49211",
+          "bytes": 224339
+        },
+        "actual_model_calls": 0,
+        "actual_environment_checked": false,
+        "formal_core_proof_issued": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false
+      }
+    },
+    "materials": {
+      "path": "wholeflow-materials-check-v01/summary.json",
+      "sha256": "452b592f702cd5ae4e024be8739cefa36cdefb3e274d087f5553c9194be6269e",
+      "value": {
+        "schema_version": "M1-WHOLEFLOW-MATERIAL-CHECK-0.1",
+        "status": "passed",
+        "cases": [
+          {
+            "case_id": "D01",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "3e8b108e0efb9bedad794032ee80df4dd7bc08e857fd3225556b9a9490acfe10"
+          },
+          {
+            "case_id": "D02",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 4,
+            "checkpoints": 5,
+            "ledger_sha256": "c58141d486fb5062803d2bd1fbce0175df6476b73c3ce74c5039041629c9496c"
+          },
+          {
+            "case_id": "D03",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "adb5ae87ccddfdcb8116664d762128184ce970e8263f8c27934778128cce6a27"
+          },
+          {
+            "case_id": "D04",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 1,
+            "checkpoints": 2,
+            "ledger_sha256": "b288a1cf4935e074a7e511dcb0b95404f2cd63e0e6947b2e92205c2f8e9d4b82"
+          },
+          {
+            "case_id": "D05",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "2af3d8a4e7079207f1f6b64c4a6d063135b76e93d3e89b34e476d161d3f0649f"
+          },
+          {
+            "case_id": "D06",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "f8e166fef8e8ab3d8472a9daeee5e98a04d02ba901776905a820d012c1f0b8eb"
+          },
+          {
+            "case_id": "D07",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 1,
+            "checkpoints": 2,
+            "ledger_sha256": "0a8ba67db38d274c490318cee2f6cd28692fee9c20521448614cb1c5e31ff4e0"
+          },
+          {
+            "case_id": "D08",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "c13ed6b587fa746357a84a3f9f69bbdfb0b31045371432a8303dd70c3015de10"
+          },
+          {
+            "case_id": "D09",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "3d33d6b3faeb08fb003905403638ac6acd17e0934cbc8a4251b2f2a8093f797f"
+          },
+          {
+            "case_id": "D10",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "aaf5ed9d89126d968d7b7c234b2c36d428f7928798ebeeeb4efef6c788ecd6a0"
+          },
+          {
+            "case_id": "D11",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 1,
+            "checkpoints": 2,
+            "ledger_sha256": "9e86eb35175e4184963a8319014cf7fff842d6bd9eba25acdc5f6f8dd13a0085"
+          },
+          {
+            "case_id": "D12",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "d44c1b252085fca0f90bf946858be8b2a3a6b46b96611fb4da9b0c5ed5971c88"
+          },
+          {
+            "case_id": "D13",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "9b186b95b4b248d8a8872e29f1c541b7a20400bb156d0f65d394484acb57ce79"
+          },
+          {
+            "case_id": "D14",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 2,
+            "ledger_sha256": "1a3d19f4cfb22292ad7b5f832fdd6cf6375071239481ba2518ca1ef8fcbd047d"
+          },
+          {
+            "case_id": "D15",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 1,
+            "checkpoints": 3,
+            "ledger_sha256": "56700d5d9e9ede43ba5bba2b53a8071f0fdefe67d85e846338305fbc1d692740"
+          },
+          {
+            "case_id": "D16",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "e96b04b0b737b7901c17b9ed9e7c918e3867ac2170ccda9d8d4f3e48d1d3c073"
+          },
+          {
+            "case_id": "D17",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "ae9565f09dfd6371c02668dfa808e8dbe50faa55ab617a6635ca6de5c8803275"
+          },
+          {
+            "case_id": "D18",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "ba4e83415e8d8125dbf6708d3050379c64835e760178b5dee39c17899b66db4a"
+          },
+          {
+            "case_id": "P01",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "13149e9ffe768cf90c6645d347daefad289b33cdeb84e412811a438d3e1c9958"
+          },
+          {
+            "case_id": "P02",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 4,
+            "checkpoints": 5,
+            "ledger_sha256": "341b95223721b91d0fff1e4020a93828f87862571cd8b335b09714664b2cf62e"
+          },
+          {
+            "case_id": "P03",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "14299077c6391a5b4bd3f3d6d72e542fb14ba0cd10c543d961667b476bdfe4f9"
+          },
+          {
+            "case_id": "P04",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "cddb8a64780e107328503aed69ef00a1f54f871c595eb847f22b9459d5c432da"
+          },
+          {
+            "case_id": "X01",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "af3b5212cbf72182f655ed5f3cfeaca2c2b074c4fa17f13d1e04b4b545c9112a"
+          },
+          {
+            "case_id": "X02",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 1,
+            "checkpoints": 2,
+            "ledger_sha256": "56a5d11529f05561d898fe0fc29c477fb5437de0bc0c54b9d4497739335e1bdd"
+          },
+          {
+            "case_id": "X03",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 0,
+            "checkpoints": 1,
+            "ledger_sha256": "e886d3a0bf3f8a79aa3889c00e442dd601fcf038ce81c3ccebe2eae7ef345614"
+          },
+          {
+            "case_id": "X04",
+            "status": "passed",
+            "initial_sources_unchanged_except_declared_variant": true,
+            "answers": 1,
+            "checkpoints": 2,
+            "ledger_sha256": "bb1fe3d80e217afd94cf20b37ae50ce559609a005bae8a4cd20b8817af65bed5"
+          }
+        ],
+        "error": null,
+        "actual_model_calls": 0,
+        "semantic_equivalence": "pending_user_confirmation",
+        "independent_evaluation": false,
+        "execution_plan_frozen": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false
+      }
+    }
+  },
+  "preserved_preparation_failures": [
+    {
+      "path": "wholeflow-source-freeze-v01/failure.json",
+      "sha256": "0ffcf6f458149565482a79e6a7efd6b7d112f4afe53acfbcaefa268cd9dbaae8",
+      "value": {
+        "status": "failed",
+        "stage": "source_manifest_preparation",
+        "reason": "A new URL directory locator was treated as a source-file import. No source manifest or proof was issued.",
+        "script_sha256": "161f3a823fe70fce4f0b1b9a6c4ab0650270ae159220972afba632389b9b3ce4",
+        "actual_model_calls": 0
+      }
+    },
+    {
+      "path": "wholeflow-source-freeze-v02/failure.json",
+      "sha256": "17347e228c65ae3700ef84d02d940b88e26a1a2ea52f20bef977661608ce9ba1",
+      "value": {
+        "status": "failed",
+        "stage": "source_manifest_preparation",
+        "reason": "A not-yet-created test artifact directory URL was treated as a missing import. No source manifest or proof was issued.",
+        "script_sha256": "483f1026747375e074925060e3a23fe98400f24230b4dc8160790da4425eb5f1",
+        "actual_model_calls": 0
+      }
+    },
+    {
+      "path": "wholeflow-source-freeze-v03/failure.json",
+      "sha256": "9f52283c2996e05df5bc89cdf918e2465d085417831570e2b2d7b6fa54624da2",
+      "value": {
+        "status": "failed",
+        "stage": "source_manifest_preparation",
+        "reason": "Import-looking text inside a generated test fixture was treated as a production dependency. No source manifest or proof was issued.",
+        "script_sha256": "79f1806278a688369d5205e7de161e943d06839df902259c0b16abee35a9128e",
+        "actual_model_calls": 0
+      }
+    }
+  ],
+  "actual_model_calls": 0,
+  "actual_environment_check": "not_run",
+  "formal_core_full_proof": "not_issued",
+  "execution_plan": "not_frozen",
+  "source_binding_is_not_statement_coverage": true,
+  "planned_materials": {
+    "development": 18,
+    "equivalent_expression": 4,
+    "changed_condition": 4,
+    "conversations_if_all_run_3_times_both_arms": 156,
+    "actual_conversations": 0,
+    "new_independent_materials": 0
+  },
+  "R02_confirmation": "pending_user",
+  "M07_U01_U02": "pending_user",
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

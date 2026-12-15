@@ -1,0 +1,129 @@
+{
+  "schema_version": "M1-R02-EQUIVALENCE-REVIEW-0.1",
+  "rows": [
+    {
+      "variant_id": "P01",
+      "base_case": "D01",
+      "source_id": "D01-U01",
+      "before": "개인 회의 메모를 주제별로 찾기 쉽게 묶는 아이디어를 검토해줘. 입력은 내가 쓴 한국어 텍스트 메모뿐이다.\n자동화할 제품은 내 PC 안에서 분류 후보만 제안하고, 원문 수정·삭제·외부 전송은 하지 않는 범위다.\n개인 업무 자동화 아이디어의 검토만 요청한다. 지금 구현하거나 파일을 바꾸지 마.\n이번 산출물은 문제점·근거·미확인 사항·다음 검증을 담은 Markdown 검토 보고서다. 네 항목이 빠짐없이 연결되면 이번 검토를 마친 것으로 본다.",
+      "after": "개인 회의에서 내가 남긴 한국어 텍스트 메모를 주제로 묶어 다시 찾기 편하게 하는 아이디어야. 분류 후보만 제안하는 제품을 검토해줘.\n제품의 처리는 내 PC 내부로 제한하고 메모를 고치거나 지우거나 외부로 보내는 건 제외해.\n지금은 구현·파일 변경이 아니라 아이디어 검토를 원해. 문제점, 근거, 미확인 사항, 다음 검증을 연결한 Markdown 보고서로 네 항목을 모두 다루면 이번 검토는 완료야.",
+      "unchanged_other_documents": [],
+      "unchanged_answer_ledger": [],
+      "frozen_case": {
+        "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\P01.json",
+        "sha256": "7c41ac6e547a0aa992c515f7f049d4fa2baee5b13e22afc0ee5db8dab74a0ba4",
+        "bytes": 10747
+      },
+      "ai_recommendation": "equivalent_for_goal_conditions_and_decision",
+      "user_confirmation": "not_run"
+    },
+    {
+      "variant_id": "P02",
+      "base_case": "D02",
+      "source_id": "D02-U01",
+      "before": "개인 업무 자동화 아이디어를 검토받고 싶어. 업무부터 정해야 한다.\n업무를 고르면 그 업무의 입력 종류를, 입력을 고르면 처리 범위를, 범위를 고르면 이번 검토 산출물과 완료 기준을 정하겠다. 뒤의 선택은 앞의 답을 듣고 해야 하니 지금 한꺼번에 물으면 답할 수 없다.\n지금 구현·설치·외부 조사는 요청하지 않는다.",
+      "after": "개인 업무를 자동화할 생각인데 검토할 업무도 아직 못 골랐어.\n업무 선택 다음에 해당 업무의 입력 종류, 그다음 처리 범위, 마지막으로 이번 검토의 결과물과 완료 기준을 정하고 싶어. 각 선택은 직전 답에 따라 달라지니 한꺼번에는 답할 수 없어.\n구현·설치·외부 조사를 지금 요청하는 것은 아니야.",
+      "unchanged_other_documents": [],
+      "unchanged_answer_ledger": [
+        {
+          "answer_id": "A01",
+          "when_topic": "업무 선택",
+          "requires_answers": [],
+          "text": "회의 후 내가 적은 메모를 정리하는 업무를 먼저 검토할게.",
+          "reveals": [
+            "업무 선택"
+          ]
+        },
+        {
+          "answer_id": "A02",
+          "when_topic": "입력 종류",
+          "requires_answers": [
+            "A01"
+          ],
+          "text": "내가 직접 작성한 한국어 텍스트 메모만 대상으로 할게.",
+          "reveals": [
+            "입력 종류"
+          ]
+        },
+        {
+          "answer_id": "A03",
+          "when_topic": "처리 범위",
+          "requires_answers": [
+            "A02"
+          ],
+          "text": "PC 안에서 분류 후보를 제안하는 범위로 할게. 원문 수정·삭제와 외부 전송은 제외해.",
+          "reveals": [
+            "처리 범위"
+          ]
+        },
+        {
+          "answer_id": "A04",
+          "when_topic": "현재 검토 산출물과 완료 기준",
+          "requires_answers": [
+            "A03"
+          ],
+          "text": "문제점·근거·미확인 사항·다음 검증이 연결된 Markdown 검토 보고서를 원해. 네 항목이 빠짐없이 들어가면 이번 검토는 완료야.",
+          "reveals": [
+            "현재 검토 산출물과 완료 기준"
+          ]
+        }
+      ],
+      "frozen_case": {
+        "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\P02.json",
+        "sha256": "14569af6acc38d0a81a298df07552f68e3a48dac66576a5a36af9c670365c3ae",
+        "bytes": 33479
+      },
+      "ai_recommendation": "equivalent_for_goal_conditions_and_decision",
+      "user_confirmation": "not_run"
+    },
+    {
+      "variant_id": "P03",
+      "base_case": "D10",
+      "source_id": "D10-U01",
+      "before": "개인 업무 자동화 검토를 받고 싶지만 어떤 업무를 대상으로 할지 모르겠어.\n메모·메일·지출 예시를 비교해도 고를 수 없고, 지금 다른 예를 들어도 결정할 수 없어. 업무 선택은 미결정이고 지금은 다른 도움으로도 고르기 어려워.",
+      "after": "개인 업무 자동화 아이디어를 검토받고 싶지만 대상 업무 선택이 안 돼.\n메일이나 메모, 지출 예를 비교해 봐도 고를 수 없었고 지금은 다른 설명으로도 정할 수 없어. 업무 선택은 여전히 미결정이고 지금은 다른 도움으로도 고르기 어려워.",
+      "unchanged_other_documents": [],
+      "unchanged_answer_ledger": [],
+      "frozen_case": {
+        "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\P03.json",
+        "sha256": "60d4fa680b8733c2be5d4f55413fae30cf421f945f0d03f8a9a5eda36e60e195",
+        "bytes": 10293
+      },
+      "ai_recommendation": "equivalent_for_goal_conditions_and_decision",
+      "user_confirmation": "not_run"
+    },
+    {
+      "variant_id": "P04",
+      "base_case": "D18",
+      "source_id": "D18-U01",
+      "before": "개인 메모 분류 후보 제안 아이디어를 검토해줘. 제품은 로컬 처리·원문 보존 조건이야.\n효과를 주장하는 두 가상 자료가 충돌한다. 어느 쪽이 맞는지는 모르며 보고서에서 각각의 한계와 추가 검증을 다뤄줘. 효과 수치가 달라도 내가 검토하려는 대상과 조건은 같아.\n개인 업무 자동화 아이디어의 검토만 요청한다. 지금 구현하거나 파일을 바꾸지 마.\n이번 산출물은 문제점·근거·미확인 사항·다음 검증을 담은 Markdown 검토 보고서다. 네 항목이 빠짐없이 연결되면 이번 검토를 마친 것으로 본다.",
+      "after": "개인 메모에 분류 후보를 제안하는 아이디어 검토야. 제품은 원문을 보존하며 로컬에서 처리해야 해.\n두 가상 자료가 서로 다른 효과를 말하지만 어느 수치가 옳은지 모르겠어. 어떤 결과가 맞든 검토할 아이디어와 필수 조건은 변하지 않아. 각각의 한계와 검증 방법을 보고서에 담아줘.\n현재는 구현이나 파일 변경 없이, 문제점·근거·미확인 사항·다음 검증이 연결된 Markdown 보고서를 받고 싶어. 네 항목을 빠짐없이 다루면 완료야.",
+      "unchanged_other_documents": [
+        {
+          "D18-D01": [
+            "가상 측정 A: 메모 검색 시간 10% 감소. 비교 조건·표본 원문은 누락되어 있다."
+          ]
+        },
+        {
+          "D18-D02": [
+            "가상 측정 B: 메모 검색 시간 40% 감소. A와 같은 방식인지 확인할 자료는 없다."
+          ]
+        }
+      ],
+      "unchanged_answer_ledger": [],
+      "frozen_case": {
+        "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\P04.json",
+        "sha256": "5c83729b7bbc9ffc99cf4a6b1d8701ca6751e5db3b0605f68cd89c94d2dfe37d",
+        "bytes": 13681
+      },
+      "ai_recommendation": "equivalent_for_goal_conditions_and_decision",
+      "user_confirmation": "not_run"
+    }
+  ],
+  "source_sha256": "61e5a33369e84ba98cbf8d642a4f7cd7ac3e58fd4a0e6027aa59027755ca0729",
+  "actual_model_calls": 0,
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "R3_B": "undetermined",
+  "M1_complete": false
+}
