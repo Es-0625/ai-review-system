@@ -276,3 +276,9 @@
 [시간 초과 관측](ai-review-runs/m1-completion-v01/formal04-timeout-observation-v01.md) · [경계 검사 보완안](ai-review-runs/m1-completion-v01/formal04-boundary-followup-v01.md) · [일반 M07 설계](ai-review-runs/m1-completion-v01/general-m07-followup-plan-v01.md) · [시나리오 범위 대조](ai-review-runs/m1-completion-v01/scenario-inventory-v01.md)
 
 진행 스냅샷입니다. 필수 10/10은 앞서 통과했지만 전체 검사는 아직 끝나지 않았습니다. 시간 초과를 기능 통과로 바꾸지 않으며 S08 실제 평가는 미실행입니다. 적용 전 사본·일반 M07 설계와 기존 통과 결과를 구분합니다. F01 확인은 N01·N02·N03·B01 대표 판단에 한정합니다. R3-B undetermined와 기존 DEC01–DEC03 범위를 유지하고 M1 전체 승인을 추가하지 않습니다. 원시 로그·내부 프로세스 정보·개인 절대 경로는 제외했습니다. 최종 원본 보존 검사는 전체 종료 후 별도 기록합니다.
+
+## 일반 M07 사본의 로컬 확인과 미적용 준비
+
+[일반 M07 보고서 연결](ai-review-runs/m1-completion-v01/general-m07-report-result-v01.md) · [과거 규약 호환](ai-review-runs/m1-completion-v01/general-m07-history-result-v01.md) · [전체 연결 사본 준비](ai-review-runs/m1-completion-v01/general-m07-candidate-preparation-v01.md)
+
+현재 정식 검사는 계속 실행 중이며 필수 10/10 통과와 전체 종료를 구분합니다. 별도 일반 M07 사본에서 핵심 24개·기존 126개·연결 21개·입력 보완 1개·보고서 4개·과거 호환 5개를 각각 확인했습니다. 준비 오류와 앞선 보고서 로드 실패도 보존했습니다. 전체 연결 사본의 관련 9파일 검사는 아직 미실행이고 현재 후보에 적용하지 않았습니다. 실제 모델 호출 추가는 0회이며 S08 실제 평가도 아직 시작하지 않았습니다. F01 확인은 N01·N02·N03·B01 대표 판단에 한정합니다. R3-B undetermined와 기존 DEC01–DEC03 범위를 유지하고 M1 전체 승인을 추가하지 않습니다. 원시 로그·내부 프로세스 정보·개인 절대 경로는 제외했습니다. 최종 원본 보존 검사는 전체 종료 후 별도 기록합니다.
