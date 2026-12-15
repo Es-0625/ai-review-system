@@ -1,5 +1,15 @@
 # 문서 색인
 
+**M1 미완료 · 전체 대화 실행 03의 첫 3/156건 유효 · D02 후보의 연속 대화 진행 중.**
+
+[고정 비교의 집계 단위](ai-review-runs/m1-completion-v01/wholeflow-comparison-units-v01.md) · [첫 비교쌍 실제 관측](ai-review-runs/m1-completion-v01/wholeflow-v03-first-pair-v01.md) · [사용자 확인 범위](ai-review-runs/m1-completion-v01/s08-user-confirmation-v01.md)
+
+현재 관측은 D01 첫 후보·기준선과 D02 첫 기준선의 유효 대화 3건입니다. 전체 78개 사례·반복 쌍 중 사전 기대상 보고서 시점이 있는 쌍은 63개, 보류·범위 밖 종료만 있는 쌍은 15개입니다. D14의 변경 전후를 나누면 보고서 시점별 쌍은 66개입니다. 이는 실제 성공 수가 아니며 보류를 수정 문제 0건으로 세지 않습니다. 진행 중인 동결 평가 자료·프롬프트·검증기·일정은 변경하지 않았습니다. U01/U02는 지정 과거 원출력의 필드만 확인되었습니다. 새 전체 대화 출력·other 분류·실제 변환·M1 승인으로 확대하지 않습니다. R3-B undetermined, 전체 user_final not_run, 승인 확대 false를 유지합니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 문서 색인
+
 **M1 미완료 · 전체 대화 실행 03 첫 D01 후보·기준선 2/156건 유효 · D02 연속 질문 평가 진행 중.**
 
 [첫 비교쌍 실제 관측](ai-review-runs/m1-completion-v01/wholeflow-v03-first-pair-v01.md) · [최종 판정의 근거 대조](ai-review-runs/m1-completion-v01/m1-final-adjudication-checklist-v01.md) · [사용자 확인 범위](ai-review-runs/m1-completion-v01/s08-user-confirmation-v01.md)
