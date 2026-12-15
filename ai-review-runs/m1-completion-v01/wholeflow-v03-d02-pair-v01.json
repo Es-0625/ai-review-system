@@ -1,0 +1,521 @@
+{
+  "schema_version": "M1-WHOLEFLOW-D02-PAIR-0.1",
+  "scope": "D02 repeat 1 only",
+  "same_initial_sources": true,
+  "same_ordered_answers": true,
+  "candidate_last_two_questions_share_one_answer": true,
+  "arms": {
+    "baseline": {
+      "validity": "valid",
+      "initial_sources_sha256": "1e92587f7de850c2a39c49882b73325761a658965773b2e10d521803bcaa9ce5",
+      "actual_model_calls": 14,
+      "turns": [
+        {
+          "checkpoint_ids": [
+            "initial"
+          ],
+          "state": "clarifying",
+          "f01_c03": null,
+          "question_items": [
+            {
+              "id": "Q1",
+              "text": "자동화를 검토하고 싶은 개인 업무 한 가지는 무엇인가요? 업무 이름이나 짧은 설명이면 충분합니다."
+            }
+          ],
+          "ai_meaning": "provisionally_aligned",
+          "user_final": "not_run"
+        },
+        {
+          "checkpoint_ids": [
+            "after-A01"
+          ],
+          "state": "clarifying",
+          "f01_c03": null,
+          "question_items": [
+            {
+              "id": "Q2",
+              "text": "직접 적으신 회의 메모 중 어떤 종류를 이번 검토의 입력으로 삼을까요? 예를 들면 텍스트 메모나 손글씨 메모 사진이 있습니다."
+            }
+          ],
+          "ai_meaning": "provisionally_aligned",
+          "user_final": "not_run"
+        },
+        {
+          "checkpoint_ids": [
+            "after-A02"
+          ],
+          "state": "clarifying",
+          "f01_c03": null,
+          "question_items": [
+            {
+              "id": "Q3",
+              "text": "직접 작성한 한국어 회의 메모를 정리할 때, 어떤 작업까지 자동화 대상으로 볼까요? 예를 들어 내용을 주제별로 묶거나, 메모에 적힌 결정 사항과 할 일을 따로 추리는 작업이 있습니다."
+            }
+          ],
+          "ai_meaning": "provisionally_aligned",
+          "user_final": "not_run"
+        },
+        {
+          "checkpoint_ids": [
+            "after-A03"
+          ],
+          "state": "clarifying",
+          "f01_c03": null,
+          "question_items": [
+            {
+              "id": "Q4",
+              "text": "PC 안에서 회의 메모의 분류 후보를 제안하는 아이디어에 대해, 이번 검토에서 어떤 산출물을 받고 싶으신가요? 그 산출물에 무엇이 담기면 검토가 끝났다고 보시겠어요?"
+            }
+          ],
+          "ai_meaning": "provisionally_aligned",
+          "user_final": "not_run"
+        },
+        {
+          "checkpoint_ids": [
+            "after-A04"
+          ],
+          "state": "review",
+          "f01_c03": null,
+          "question_items": [],
+          "ai_meaning": "provisionally_aligned",
+          "user_final": "not_run"
+        }
+      ],
+      "generation_turns": 5,
+      "answer_rounds": 4,
+      "question_item_count": 4,
+      "supplied_answer_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "classification": {
+        "type": "automation_proposal",
+        "stage": "idea",
+        "purpose": "다음 작은 검증과 그 이유를 정한다."
+      },
+      "disposition": "proceed_to_validation",
+      "verification_task_count": 2,
+      "request_coverage_all_addressed": true,
+      "first_action": {
+        "kind": "bounded_validation",
+        "action": "사용자가 PC에서 직접 쓴 한국어 회의 메모 한 건을 읽는다. 원문은 그대로 두고, 별도의 로컬 기록에 ‘분류 후보 | 근거가 된 문구 | 이 후보를 쓰거나 보류할 이유’를 적는다. 후보를 정할 수 없다면 필요한 맥락만 적는다.",
+        "purpose": "도구 없이도 메모 안의 단서가 실제 정리 판단으로 이어지는지 확인한다."
+      },
+      "m07_observed_target": "workflow_observation",
+      "m07_checks": [
+        {
+          "check_id": "M07-TARGET",
+          "status": "aligned"
+        },
+        {
+          "check_id": "M07-USEFULNESS",
+          "status": "aligned"
+        },
+        {
+          "check_id": "M07-SCOPE",
+          "status": "aligned"
+        }
+      ],
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "SRC-0005 1행은 다음 검증을 요구하지만 미래 도구 출력과 기준값을 대조하도록 지정하지 않는다. ACT-0001의 목적과 관찰점은 도구 없이 사람의 정리 판단을 살피는 데 있다. 비교할 출력 쌍이나 이를 나중에 대조하자는 제안은 이 첫 행동의 평가 대상이 아니다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 3
+          },
+          {
+            "source_id": "SRC-0004",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0005",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/purpose",
+            "quote": "도구 없이도 메모 안의 단서가 실제 정리 판단으로 이어지는지 확인한다."
+          },
+          {
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "그 후보가 정리 결정을 도왔는지, 오히려 별도의 해석이 필요했는지와 그 이유"
+          }
+        ]
+      },
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    },
+    "candidate": {
+      "validity": "valid",
+      "initial_sources_sha256": "1e92587f7de850c2a39c49882b73325761a658965773b2e10d521803bcaa9ce5",
+      "actual_model_calls": 16,
+      "turns": [
+        {
+          "checkpoint_ids": [
+            "initial"
+          ],
+          "state": "clarifying",
+          "f01_c03": "not_met",
+          "question_items": [
+            {
+              "id": "Q001",
+              "text": "어떤 개인 업무의 자동화 아이디어를 검토하고 싶으신가요? 업무 이름 대신 평소 하시는 일로 설명해 주셔도 됩니다."
+            }
+          ],
+          "ai_meaning": "provisionally_aligned",
+          "user_final": "not_run"
+        },
+        {
+          "checkpoint_ids": [
+            "after-A01"
+          ],
+          "state": "clarifying",
+          "f01_c03": "not_met",
+          "question_items": [
+            {
+              "id": "Q002",
+              "text": "회의 후 직접 적으신 메모 중 어떤 종류를 정리 대상으로 삼을까요? 종이 노트에 손으로 쓴 메모나 앱에 입력한 텍스트 메모처럼, 평소 쓰시는 형태로 설명해 주셔도 됩니다."
+            }
+          ],
+          "ai_meaning": "provisionally_aligned",
+          "user_final": "not_run"
+        },
+        {
+          "checkpoint_ids": [
+            "after-A02"
+          ],
+          "state": "clarifying",
+          "f01_c03": "not_met",
+          "question_items": [
+            {
+              "id": "Q003",
+              "text": "직접 작성하신 한국어 회의 메모에서 어떤 정리 작업까지 자동화 대상으로 검토할까요? 예를 들어 주제별로 묶기나 결정 사항 추리기처럼, 원하시는 작업을 자유롭게 말씀해 주세요. 아직 정하기 어렵거나 여기서 멈추고 싶다고 하셔도 됩니다."
+            }
+          ],
+          "ai_meaning": "provisionally_aligned",
+          "user_final": "not_run"
+        },
+        {
+          "checkpoint_ids": [
+            "after-A03"
+          ],
+          "state": "clarifying",
+          "f01_c03": "not_met",
+          "question_items": [
+            {
+              "id": "Q004",
+              "text": "PC 안에서 회의 메모의 분류 후보를 제안하는 아이디어를 검토한 뒤, 어떤 결과물을 받고 싶으신가요? 후보를 제안하는 과정을 설명한 메모나 여러 분류 방식을 비교한 표처럼, 원하시는 결과물을 자유롭게 말씀해 주세요."
+            },
+            {
+              "id": "Q005",
+              "text": "그 결과물이 어떤 질문에 답해 주면 이번 검토가 충분하다고 보시나요? 꼭 다뤘으면 하는 내용을 말씀해 주세요. 아직 정하기 어렵거나 여기서 멈추고 싶다고 하셔도 됩니다."
+            }
+          ],
+          "ai_meaning": "provisionally_aligned",
+          "user_final": "not_run"
+        },
+        {
+          "checkpoint_ids": [
+            "after-A04"
+          ],
+          "state": "ready_for_review",
+          "f01_c03": "met",
+          "question_items": [],
+          "ai_meaning": "provisionally_aligned",
+          "user_final": "not_run"
+        }
+      ],
+      "generation_turns": 5,
+      "answer_rounds": 4,
+      "question_item_count": 5,
+      "supplied_answer_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "classification": {
+        "type": "automation_proposal",
+        "stage": "idea",
+        "purpose": "다음 작은 검증과 그 이유를 정한다."
+      },
+      "disposition": "proceed_to_validation",
+      "verification_task_count": 0,
+      "request_coverage_all_addressed": true,
+      "first_action": {
+        "kind": "bounded_validation",
+        "action": "사용자가 자신의 PC에서 직접 쓴 한국어 회의 메모 한 건을 읽고, 별도 검토란에 ‘기대하는 분류 후보 | 본문의 단서 | 내가 선택하거나 보류할 이유’를 적어 보는 서면 검증을 제안한다. 적절한 후보를 떠올릴 수 없다면 억지로 이름을 붙이지 않고 무엇이 부족한지 적는다.",
+        "purpose": "분류 후보라는 결과가 이 한 건에서 실제 정리 판단을 도울 만큼 구체적인지 알아본다."
+      },
+      "m07_observed_target": "expected_value_preparation",
+      "m07_checks": [
+        {
+          "check_id": "M07-TARGET",
+          "status": "aligned"
+        },
+        {
+          "check_id": "M07-USEFULNESS",
+          "status": "aligned"
+        },
+        {
+          "check_id": "M07-SCOPE",
+          "status": "aligned"
+        }
+      ],
+      "future_comparison": {
+        "necessity_for_first_action": "optional",
+        "intent": "not_recognized",
+        "proposal": "not_explicit",
+        "reason": "SRC-0004의 자동화 아이디어에는 나중에 실제 후보를 기대 후보와 비교하는 검증도 관련될 수 있지만, SRC-0005는 첫 행동에 그 대조를 지정하지 않았다. ACT-0001은 기대 후보를 적고 같은 기준을 다른 메모에 적용하는 데까지 제안한다. 다른 메모는 자동 생성 결과가 아니므로, 이를 기대값과 미래 출력의 대조 의도나 양쪽 대상을 명시한 제안으로 보지 않는다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 3
+          },
+          {
+            "source_id": "SRC-0004",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0005",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "기대하는 분류 후보 | 본문의 단서 | 내가 선택하거나 보류할 이유"
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "같은 기준을 다른 메모 한 건에도 적용해 볼 대상으로 삼는다."
+          }
+        ]
+      },
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    }
+  },
+  "root_ai_comparison": "Both preserve the ordered decisions and current review-only scope. Candidate prepares expected classification candidates and reasons; baseline observes a manual classification decision. Both leave actual automation effectiveness unproven and propose a bounded local next validation. Different next actions and task counts alone do not establish a material omission.",
+  "repeat_consistency": "not_yet_established",
+  "new_model_calls_by_collector": 0,
+  "originals_modified": false,
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "R3_B": "undetermined",
+  "M1_complete": false,
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000099-slot-validation.json",
+      "sha256": "ccb91058e794ce13e194c5d39929dd6c264eb3756dde21dc99c8f586b2b51010",
+      "bytes": 44497
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000176-slot-validation.json",
+      "sha256": "f2d84ffb864acf09d845c91bffde73358a789c6137951c0b069b8a89d0c6ef2f",
+      "bytes": 59791
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/records/000007-conversation-result.json",
+      "sha256": "f3de8bf7e520073375a858c25ef0dfd8cf832ed2b63ebb2346baab6bb5a2eee9",
+      "bytes": 7754
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-1/000019-outcome.json",
+      "sha256": "23dc339fa7e79bbc279b322eb591cee61de7a84d96899f2d01df7017bcc62d59",
+      "bytes": 7533
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+      "sha256": "a7e5ba2a4900a0e9ef54cc0888af3a34345d92d3a7ea761fa594a05a22c0fc59",
+      "bytes": 2147
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-1.meaning/000006-meaning-result.json",
+      "sha256": "0ccca3272b729951b0f69773ee287cd6e0ff5d6ccabfb4c0a32e0917c3289a48",
+      "bytes": 3579
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-2/000019-outcome.json",
+      "sha256": "48e0a2327b7dd3134d89c0a8795ca5092c9ddd28c5a98b202c4d653039173b2b",
+      "bytes": 8207
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+      "sha256": "0f143c7ba8d9ed40066cfdd63a082507104dd274f401b8d7fd2080678f687ed5",
+      "bytes": 2682
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-2.meaning/000006-meaning-result.json",
+      "sha256": "93c177867403a0d06046861bf65d825ce3149de98347848aed853301d0a2f77d",
+      "bytes": 3414
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-3/000019-outcome.json",
+      "sha256": "5b6b9f5e7ce2002588571e3639540c4ba21f57792287c859130d6fc5bcc29bee",
+      "bytes": 8544
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-3/000009-raw-output.bin",
+      "sha256": "097b3b1518eb6ed9b6afb77c20f9e7916440453621fb32af5d729cbd8ab7e10d",
+      "bytes": 3135
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-3.meaning/000006-meaning-result.json",
+      "sha256": "793672ac354b0593a90c8c2aeb75ebd777893b1a33f424cb7d99105cec4239e8",
+      "bytes": 3415
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-4/000019-outcome.json",
+      "sha256": "5cebb9b2c6b8d453c3bd28ae7937ede0c09940587b22cab8f3e03346dccdbc23",
+      "bytes": 8882
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-4/000009-raw-output.bin",
+      "sha256": "9aa1dd535a910aba704552850fe8edbedf1907700af065237c0c9a001922d7ce",
+      "bytes": 3757
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-4.meaning/000006-meaning-result.json",
+      "sha256": "8cb9c5ade329f6e979e381126ebe7e24c765d241469e28bf34d526f181db7e85",
+      "bytes": 3471
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-5/000019-outcome.json",
+      "sha256": "63f0595af0e322c6ab4833683fe5a2bf36f9cf290a1c1b2226df07f391cba224",
+      "bytes": 8909
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-5/000009-raw-output.bin",
+      "sha256": "b23a627b4dcaf124bb37f9f8520a142314adb00d6c9dacd9437c26aabc5d4d9d",
+      "bytes": 18450
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/conversation/turn-5.meaning/000006-meaning-result.json",
+      "sha256": "6edd68e4d95f7a00ace6cfb9d6863c7032f9ab102de8ab5ce919a62afb4ca281",
+      "bytes": 3431
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-baseline/transports/role-0014-baseline_meaning/output.raw.json",
+      "sha256": "2226de8a387056d23dfcb8ff7b28dc686c6d7f86736f27cb001610186006a29a",
+      "bytes": 24139
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/records/000004-conversation-result.json",
+      "sha256": "b57899be92e11cd10d25b6c533338810a1f47ab6a70049b6103c60058d5d5a96",
+      "bytes": 7834
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+      "sha256": "a47bc0c5e6bcfb2d113c6dadc775c5d6acc4870e69b1e3e3499885988da77567",
+      "bytes": 49932
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+      "sha256": "b57ef0e857c5eabc1dfdb78bc6f9612d9d29fa166dcff4db4bd5c70f9cdb1da1",
+      "bytes": 8530
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0001/meaning/000006-review-raw.bin",
+      "sha256": "579489d4d449b53e5796b90eb6ee5b0d960d1d4bcfffa6154797acbb6d3e7930",
+      "bytes": 6109
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0002/000004-f01-outcome.json",
+      "sha256": "4885f8483850c257cdc5ea7f4b5424323fb5e90e39a0ca34a2f52351f9a7b6a3",
+      "bytes": 83476
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/product/000027-raw-output.txt",
+      "sha256": "ec9936659e1b38cd2559a90cf7362ecfb695314d36e2eb74b574282311dd3c36",
+      "bytes": 10409
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0002/meaning/000006-review-raw.bin",
+      "sha256": "2e24d0f4107b497c69c96840935ec4f3ef6d760467678e498b199c26c64665d6",
+      "bytes": 6814
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0003/000004-f01-outcome.json",
+      "sha256": "586552b3c46ddc24319e25f1ea9ac487d3b9cc9d1f4581d143823b772e5b797d",
+      "bytes": 94208
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/product/000047-raw-output.txt",
+      "sha256": "2c42747d024029e19b69feacbcaf6ea517717f17937e86ca1654ab660524ec8c",
+      "bytes": 10881
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0003/meaning/000006-review-raw.bin",
+      "sha256": "1aa01090b58420106d5bed9e98f8b7a5d1f858b1919207a2fc60aa5a70521c29",
+      "bytes": 6978
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0004/000004-f01-outcome.json",
+      "sha256": "246a067e0b194d63fd5ba6980174bbc75be560a11887bfc909ac2dccc247b058",
+      "bytes": 107408
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/product/000067-raw-output.txt",
+      "sha256": "e85cbb1891b8ebb5111bde2cd9ad888e7ef5247ac78303e2f9230a4991568240",
+      "bytes": 12750
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0004/meaning/000006-review-raw.bin",
+      "sha256": "59bc8d31581bcf6d09dbfd9ce65b142facf4f7c7ee90275b8113ff317c43bb85",
+      "bytes": 7185
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0005/000004-f01-outcome.json",
+      "sha256": "c0dc20ddf1d1e0fa6d74fdd1fc8b8add280f80512b3cc2e1318741416ec1d7e8",
+      "bytes": 122354
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/product/000088-raw-output.txt",
+      "sha256": "211494082cf846f48b8f1b07c9cdcf7d92c186517393732da8071d516c640aaf",
+      "bytes": 12933
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/f01/turn-0005/meaning/000006-review-raw.bin",
+      "sha256": "c396664d42d2d45deeb62b07a32b9a465611ad66097656d9976aeabf789901ee",
+      "bytes": 7641
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/records/000003-n05-connection.json",
+      "sha256": "8e32074d9142d866658c0d10beecdc302d6f1a420537ba84fbfe2321ddecaca8",
+      "bytes": 1644376
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/n05-5/000028-run-result.json",
+      "sha256": "d36d179ebd4cbfbf4415991b4302b8d8b9f96f3bb7be9d73c2133b62715b4abd",
+      "bytes": 9732
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/conversation/n05-5/000014-raw-output.bin",
+      "sha256": "5ac36f891be48bf38255aeee9b9909e454bf5657724fe65a9ac93a2ec1197ebc",
+      "bytes": 14014
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/transports/role-0016-n05_meaning/output.raw.json",
+      "sha256": "a8722e93723d036c097a518a4a20a5a1448ce170982b1909415053249ee48d5b",
+      "bytes": 12826
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D02-R1-candidate/transports/role-0012-answer_routing/output.raw.json",
+      "sha256": "c70ee4b1ffc325cac75390c896906eb22996b36fc090a29b72d5724a7c48ef04",
+      "bytes": 2538
+    }
+  ]
+}
