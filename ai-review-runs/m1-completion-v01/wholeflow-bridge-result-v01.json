@@ -1,0 +1,100 @@
+{
+  "schema_version": "M1-WHOLEFLOW-BRIDGE-RESULT-0.1",
+  "results": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-bridge-local-v01/summary.json",
+      "sha256": "4b1c3109068b47785991c27a6b5ce4427355bae272b9079794cd64fd0795b8ad",
+      "result": {
+        "schema_version": "M1-WHOLEFLOW-BRIDGE-LOCAL-0.1",
+        "status": "failed",
+        "counts": {
+          "tests": 5,
+          "pass": 3,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 1,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "active_candidate_applied": false,
+        "fresh_wholeflow_model_execution": "not_run",
+        "natural_language_semantic_accuracy": "not_evaluated",
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "3320a7678581999d5046e2bd895c004316e7b575ef483aee0655050e20c8c85a",
+            "bytes": 502
+          },
+          "stdout.tap": {
+            "sha256": "1fbbdda4e77f038e2bcc494852d5fbd51096702de5f3ca273241732d2355a3ca",
+            "bytes": 4596
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-bridge-local-v02/summary.json",
+      "sha256": "8805ae2fa5df7a66ff06bc937452eb73ee51b9be77fbfd54b7ab669882332430",
+      "result": {
+        "schema_version": "M1-WHOLEFLOW-BRIDGE-LOCAL-0.1",
+        "status": "passed",
+        "counts": {
+          "tests": 5,
+          "pass": 5,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "active_candidate_applied": false,
+        "fresh_wholeflow_model_execution": "not_run",
+        "natural_language_semantic_accuracy": "not_evaluated",
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "6d5fddcae50ef2ec4c59ecfb9f76edcb58656c4d86cd261777dbab24157b686a",
+            "bytes": 502
+          },
+          "stdout.tap": {
+            "sha256": "2acc8af4b3c05d524f51bcb37ef6fe873775f51fcaf7e93c7f43ce58d2242a04",
+            "bytes": 1298
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    }
+  ],
+  "original_f01_compatibility_artifacts_reverified": 20,
+  "original_f01_bytes_unchanged": true,
+  "correction": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-bridge-preparation-v02.json",
+    "sha256": "2ba0c77579af5168ce320431afff3ce793b12d21b5a6e8a9104b6997c0ea9a4a",
+    "reason": "Authored normal fixture used wrong fixed purpose; corrected in a new version while preserving two failed outputs."
+  },
+  "product_bridge_changed_between_runs": false,
+  "validators_relaxed": false,
+  "actual_model_calls_added": 0,
+  "fresh_wholeflow_model_execution": "not_run",
+  "candidate_applied": false,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "approval_expanded": false
+}
