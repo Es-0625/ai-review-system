@@ -1,5 +1,15 @@
 # 현재 진행 상태
 
+**M1 미완료 · 경계 관련 48/48 · 일반 M07 140/140 · 통합 정식 06 실행 중 · 새 전체 증명 미발급.**
+
+[경계 정책·일반 M07 통합 결과](ai-review-runs/m1-completion-v01/guard-and-general-integration-result-v01.md)
+
+정식 04의 45초 취소와 첫 관련 검사 2실패를 보존했습니다. 명시된 경계 적용 범위와 검사 기대값을 맞춰 48/48, 일반 M07 별도 사본에서 140/140을 확인했습니다. 지정 43경로를 적용한 후보로 필수 10개와 전체 139파일 검사를 동결했습니다. 실행 중이므로 완료나 실제 AI 정확성을 주장하지 않습니다.
+
+F01 확인은 N01·N02·N03·B01 대표 판단에 한정합니다. R3-B 미확정과 M07 DEC01–DEC03 범위를 유지하며 M1 전체 승인을 추가하지 않습니다.
+
+## 이전 정식 검사 04 기록
+
 **M1 미완료 · 정식 검사 04 failed · 필수 10/10 · 전체 2055사례: 통과 2054·실패 0·취소 1 · 전체 증명 false.**
 
 [정식 검사 04 결과](ai-review-runs/m1-completion-v01/formal04-result-v01.md) · [기준선 재개·변경 30개 검사](ai-review-runs/m1-completion-v01/wholeflow-baseline-resume-result-v01.md) · [기준선 감시 연결 37개 검사](ai-review-runs/m1-completion-v01/wholeflow-baseline-monitor-result-v01.md) · [의미 연결 잔여 범위](ai-review-runs/m1-completion-v01/wholeflow-meaning-connection-gap-v01.md) · [답변 연결 17개 검사](ai-review-runs/m1-completion-v01/wholeflow-routing-review-result-v01.md) · [기준선 의미 연결 53개 검사와 8실패 보존](ai-review-runs/m1-completion-v01/wholeflow-baseline-meaning-result-v01.md)
