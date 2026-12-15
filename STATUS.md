@@ -1,5 +1,13 @@
 # 현재 진행 상태
 
+**M1 미완료 · 목표 변경 대화 연결 16/16 · 역할별 기록 검사 12/12 · 정식 07 전체 검사 진행 중.**
+
+[목표 변경과 단계별 근거 연결](ai-review-runs/m1-completion-v01/wholeflow-conversation-schedule-result-v01.md) · [역할별 호출 기록 검사와 보존한 실패](ai-review-runs/m1-completion-v01/wholeflow-conversation-audit-result-v01.md)
+
+변경 전후 보고서를 보존하고 도착한 사건에만 의미 기준을 적용하는 후보·기준선 연결을 로컬에서 확인했습니다. 전체 단계의 가상 호출도 원수신증에서 다시 집계했습니다. 실제 새 AI 비교는 아직 실행하지 않았으며 이 결과를 의미 정확성이나 M1 완료로 간주하지 않습니다. F01 확인은 N01·N02·N03·B01 대표 판단만 해당합니다. M07 DEC01–DEC03, R3-B 미확정, 전체 사용자 확인 not_run을 유지합니다.
+
+## 이전 통합 검사와 대화 연결
+
 **M1 미완료 · 정식 06 필수 T06 시간 초과 보존 · 정책 0.8 관련 50/50 · 정식 07 필수 10/10 후 전체 진행 중.**
 
 [정식 06 실패](ai-review-runs/m1-completion-v01/formal06-result-v01.md) · [정책 0.8 관련 50개 검사](ai-review-runs/m1-completion-v01/finalization-guard-result-v01.md) · [F01 의미 연결](ai-review-runs/m1-completion-v01/wholeflow-f01-meaning-result-v01.md) · [두 방식의 대화 연결](ai-review-runs/m1-completion-v01/wholeflow-conversation-result-v01.md)

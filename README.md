@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — M1 미완료 · 정식 06 필수 T06 시간 초과 보존 · 정책 0.8 관련 50/50 · 정식 07 필수 10/10 후 전체 진행 중.**
+**현재 상태 — M1 미완료 · 목표 변경 대화 연결 16/16 · 역할별 기록 검사 12/12 · 정식 07 전체 검사 진행 중.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -27,6 +27,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 | 목적 | 문서 |
 |---|---|
+| 대화 중 목표 변경·호출 기록 | [목표 변경과 단계별 근거 연결](ai-review-runs/m1-completion-v01/wholeflow-conversation-schedule-result-v01.md) · [역할별 호출 기록 검사와 보존한 실패](ai-review-runs/m1-completion-v01/wholeflow-conversation-audit-result-v01.md) |
 | 정식 검사·전체 흐름 연결 | [정식 06 실패](ai-review-runs/m1-completion-v01/formal06-result-v01.md) · [정책 0.8 관련 50개 검사](ai-review-runs/m1-completion-v01/finalization-guard-result-v01.md) · [F01 의미 연결](ai-review-runs/m1-completion-v01/wholeflow-f01-meaning-result-v01.md) · [두 방식의 대화 연결](ai-review-runs/m1-completion-v01/wholeflow-conversation-result-v01.md) |
 | 통합 후보 검사 진행 | [경계 정책·일반 M07 통합 결과](ai-review-runs/m1-completion-v01/guard-and-general-integration-result-v01.md) |
 | 새 후보 정식 검사 결과 | [정식 검사 04 결과](ai-review-runs/m1-completion-v01/formal04-result-v01.md) · [기준선 재개·변경 30개 검사](ai-review-runs/m1-completion-v01/wholeflow-baseline-resume-result-v01.md) · [기준선 감시 연결 37개 검사](ai-review-runs/m1-completion-v01/wholeflow-baseline-monitor-result-v01.md) · [의미 연결 잔여 범위](ai-review-runs/m1-completion-v01/wholeflow-meaning-connection-gap-v01.md) · [답변 연결 17개 검사](ai-review-runs/m1-completion-v01/wholeflow-routing-review-result-v01.md) · [기준선 의미 연결 53개 검사와 8실패 보존](ai-review-runs/m1-completion-v01/wholeflow-baseline-meaning-result-v01.md) |

@@ -306,3 +306,7 @@
 ## M1 최종 정리 정책과 전체 흐름 연결
 
 [정식 06 실패](ai-review-runs/m1-completion-v01/formal06-result-v01.md) · [정책 0.8 관련 50개 검사](ai-review-runs/m1-completion-v01/finalization-guard-result-v01.md) · [F01 의미 연결](ai-review-runs/m1-completion-v01/wholeflow-f01-meaning-result-v01.md) · [두 방식의 대화 연결](ai-review-runs/m1-completion-v01/wholeflow-conversation-result-v01.md)와 근거 지문을 추가했습니다. 정식 06의 T06 시간 초과와 전체 미시작을 보존했습니다. 최종 정리 3항목을 기존 검사 기준에 연결해 관련 50/50을 확인하고 정식 07의 필수 10개를 통과한 뒤 전체 139파일 검사를 진행합니다. 별도 F01 의미 연결은 8/8, 감시 연결은 처음 2실패와 대기 시험 종료를 보존한 새 시험 자료에서 9/9, 후보·기준선 대화 연결은 8/8입니다. 로컬 가상 전송 검사이며 실제 전체 AI 비교나 의미 정확성의 증거는 아닙니다. F01 확인은 N01·N02·N03·B01 대표 판단에 한정합니다. R3-B 미확정과 M07 DEC01–DEC03 범위를 유지하며 M1 전체 승인을 추가하지 않습니다. 원시 로그·인증 정보·개인 절대 경로는 제외했습니다.
+
+## M1 목표 변경과 호출 기록 연결
+
+[목표 변경과 단계별 근거 연결](ai-review-runs/m1-completion-v01/wholeflow-conversation-schedule-result-v01.md) · [역할별 호출 기록 검사와 보존한 실패](ai-review-runs/m1-completion-v01/wholeflow-conversation-audit-result-v01.md)를 추가했습니다. 변경 전후 보고서를 보존하고 도착한 사건에만 의미 기준을 적용하는 후보·기준선 연결을 로컬에서 확인했습니다. 전체 단계의 가상 호출도 원수신증에서 다시 집계했습니다. 실제 새 AI 비교는 아직 실행하지 않았으며 이 결과를 의미 정확성이나 M1 완료로 간주하지 않습니다. F01 확인은 N01·N02·N03·B01 대표 판단만 해당합니다. M07 DEC01–DEC03, R3-B 미확정, 전체 사용자 확인 not_run을 유지합니다. 원시 로그·인증 정보·개인 절대 경로는 공개하지 않았습니다.

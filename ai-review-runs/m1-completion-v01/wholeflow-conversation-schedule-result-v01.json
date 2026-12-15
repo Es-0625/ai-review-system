@@ -1,0 +1,104 @@
+{
+  "schema_version": "M1-CONVERSATION-SCHEDULE-LOCAL-0.1",
+  "observed": {
+    "conversation": {
+      "path": "wholeflow-conversation-local-v02/summary.json",
+      "sha256": "8467d55aa240046cc59fc73c9ed0bd3c7470b998a4d5883c45104e01f67402f8",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 16,
+          "pass": 16,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "active_candidate_applied": false,
+        "actual_model_wholeflow_comparison": "not_run",
+        "role_accounting": "not_yet_aggregated",
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "8debee76df5b77ce013eb8891c9a12fa4ae1ee312714ca473ab9e1ae33dc7e4a",
+            "bytes": 4143
+          },
+          "stdout.tap": {
+            "sha256": "3b319355888f295de3493ca5e12d430abc4ff7698b0a5edc7f9650a12320fa77",
+            "bytes": 3961
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    "audit": {
+      "path": "wholeflow-conversation-audit-local-v03/summary.json",
+      "sha256": "97fd81e57345b25a5a25b3d800f79043d553bc55b3a2556a4d3cb57a0ba97c9e",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "replayed_model_calls": 0,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "cfc86ced8cc1b4fb0e5721cda5ba45afeee55822a24c99b1d47b541af7a7dc25",
+            "bytes": 850
+          },
+          "stdout.tap": {
+            "sha256": "abb651cf6bae29cd34ac430c28fbb8fbdfee91fcd7170f06912e75ece941525a",
+            "bytes": 2906
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    }
+  },
+  "active_candidate_changed": false,
+  "actual_model_calls": 0,
+  "actual_wholeflow_comparison": "not_run",
+  "scope": [
+    "original single-phase regression",
+    "goal change after initial output",
+    "goal change after delivered answer",
+    "new phase still needs an answer",
+    "phase-specific evaluator criteria",
+    "archive previous reports",
+    "all-phase role accounting"
+  ],
+  "not_established": [
+    "actual new AI judgment accuracy",
+    "full live transport ownership and preflight",
+    "frozen fair comparison schedule",
+    "user confirmation of equivalent expressions",
+    "all AC01-AC08"
+  ],
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}
