@@ -1,5 +1,15 @@
 # 현재 진행 상태
 
+**M1 미완료 · 질문 범위 보완 로컬 근거 152개 통과 · D07 실제 6건 검증 시작, 결과 미확정.**
+
+[질문 범위 보완·로컬 결과](ai-review-runs/m1-completion-v01/question-scope-local-result-v01.md) · [M1 진행 상태와 남은 기준 0.7](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v07.md)
+
+구상 중인 아이디어의 대상·행위·원하는 결과 확인과 실제 발생 장면 확인을 구분했습니다. 원문·고정 답변·미확정 연결 차단은 유지합니다. 첫 로컬 검사 147개 통과·5개 실패를 보존하고 검사 자료의 경로 처리만 보완해 제어기 23개를 재검사했습니다. 변경 없는 129개 통과 근거와 합쳐 현재 152개이며, 실제 모델의 의미 정확성을 뜻하지 않습니다. 전체 실행 03은 여전히 12건 유효·1건 무효·143건 미실행입니다. R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다. U01/U02 등 확인은 지정 과거 원출력 필드에 한정되며 새 출력·전체 M1로 확대하지 않습니다.
+
+이전 현황 MD 일부의 한글 표기 손상은 원본을 보존하고 새 0.7 문서에서 읽을 수 있게 정리했습니다. 원시 실행·인증 로그는 공개하지 않습니다.
+
+## 이전 기록
+
 **M1 미완료 · 전체 대화 실행 03 종료: 12건 유효·1건 무효·143건 미실행 · D07 질문/답변 불일치 보완 중.**
 
 [전체 실행 종료](ai-review-runs/m1-completion-v01/wholeflow-v03-terminal-result-v01.md) · [D07 원인·보완 방향](ai-review-runs/m1-completion-v01/wholeflow-v03-d07-diagnosis-v01.md) · [완료 기준과 남은 범위 0.6](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v06.md)
