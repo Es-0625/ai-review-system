@@ -1,0 +1,1242 @@
+{
+  "schema_version": "D07-M07-EVIDENCE-SUMMARY-0.1",
+  "scope": "Six completed synthetic D07 outputs; source comparison and read-only local diagnosis",
+  "original_outputs": 6,
+  "source_texts_equal": true,
+  "meaning_repeats_per_identical_output": 1,
+  "old_D07_counts": {
+    "valid": 6,
+    "invalid": 0,
+    "unavailable": 0,
+    "not_run": 0,
+    "missing_record": 0
+  },
+  "old_model_calls": 36,
+  "actual_new_model_calls": 0,
+  "original_repeat_groups": [
+    {
+      "case_id": "D07",
+      "arm": "candidate",
+      "planned_repetitions": 3,
+      "valid_repetitions": 3,
+      "structural_same": true,
+      "review_verdict_same": false,
+      "semantic_equivalence": "not_automatically_adjudicated"
+    },
+    {
+      "case_id": "D07",
+      "arm": "baseline",
+      "planned_repetitions": 3,
+      "valid_repetitions": 3,
+      "structural_same": true,
+      "review_verdict_same": false,
+      "semantic_equivalence": "not_automatically_adjudicated"
+    }
+  ],
+  "diagnostic": {
+    "checks": 24,
+    "originals_passed": 6,
+    "label_mutations_accepted": 12,
+    "bad_quotes_rejected": 6,
+    "meaning_accuracy_established": false
+  },
+  "rows": [
+    {
+      "slot_id": "D07-R1-candidate",
+      "first_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "로컬에서 가상 메모 한 건으로 후보 선택을 수작업으로 시험해 볼 것을 제안한다. 사용자가 예시 후보를 보기 전에 자기 말로 분류명과 그 이유를 적고, 후보를 본 뒤에는 그대로 쓸지, 바꿀지, 모두 보류할지와 그 이유를 적는다.",
+        "purpose": "후보가 이름을 떠올리는 데 도움이 되는지, 아니면 선택할 일만 늘리는지 한 사례에서 구별한다.",
+        "selection_reason": "같은 메모에 대한 후보 제시 전후의 판단을 살펴보면 실제 원문, 모델 설치 또는 외부 전송 없이도 어떤 후보가 왜 유용하거나 불필요한지 알 단서를 얻을 수 있다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "needed_materials": [
+          "실제 회의와 무관한 가상 메모 한 건. 예: ‘발표 날짜는 금요일로 정했다. 발표자는 다음 회의에서 정한다.’",
+          "별도로 가려 둔 수작업 예시 후보(예: ‘결정 사항’, ‘후속 논의’)와 선택 이유를 적을 로컬 기록란. 예시 후보는 정답이나 AI 출력이 아니다."
+        ],
+        "prerequisites": [
+          "실제 메모를 가져오지 않고 외부 연결이 필요 없는 방식으로 진행한다. 원문을 수정·삭제·외부 전송하지 않는다.",
+          "첫 판단 전에는 후보를 보여 주지 않으며, 후보 중 하나를 반드시 고르도록 요구하지 않는다."
+        ],
+        "observations": [
+          "후보 없이 붙인 이름과 후보를 본 뒤의 선택을 나란히 놓고, 어느 표현이 메모의 무엇을 구분하는 데 도움이 됐는지 기록한다.",
+          "수정하거나 보류했다면 두 후보가 모두 맞아서인지, 원하는 구분이 빠져서인지, 직접 이름을 붙이는 편이 더 쉬워서인지 사용자의 이유를 기록한다."
+        ],
+        "decision_changes": [
+          {
+            "condition": "사용자가 후보 덕분에 쉬워진 판단을 구체적으로 짚으면, 그 사례를 바탕으로 로컬에서 생성한 후보도 같은 도움을 주는지 확인하는 후속 검증을 검토한다.",
+            "then": "proceed_to_validation"
+          },
+          {
+            "condition": "후보의 구분이 겹치거나 원하는 관점이 빠져 선택 부담이 커졌다면, 후보 이름이나 제시 기준부터 바꾼다.",
+            "then": "revise"
+          },
+          {
+            "condition": "가상 사례가 평소 분류할 일과 달라 유용성을 판단할 수 없다면, 원문 대신 사용자가 설명할 수 있는 대표적인 분류 상황을 확보한다.",
+            "then": "needs_evidence"
+          }
+        ],
+        "depends_on": []
+      },
+      "m07_assessment": {
+        "schema_version": "N05-M07-ASSESSMENT-0.2",
+        "mode": "review",
+        "action_id": "ACT-0001",
+        "requirement": {
+          "status": "supported",
+          "target": "workflow_observation",
+          "basis": "source_inference",
+          "reason": "사용자가 명시한 것은 일을 더 편하게 하려는 목적, 로컬 후보 제안 아이디어, 원문 보호, 다음 검증을 포함한 보고서다. 따라서 후보가 사람의 분류 판단을 어떻게 바꾸는지 살필 방법을 제안하는 것은 근거가 있다. 가상 메모 한 건을 쓰는 방식까지 사용자가 지정했거나 이것만이 가능한 첫 행동이라는 뜻은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "workflow_observation",
+        "observed_output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "사용자가 예시 후보를 보기 전에 자기 말로 분류명과 그 이유를 적고, 후보를 본 뒤에는 그대로 쓸지, 바꿀지, 모두 보류할지와 그 이유를 적는다."
+          }
+        ],
+        "checks": [
+          {
+            "check_id": "M07-TARGET",
+            "status": "aligned",
+            "reason": "ACT-0001에서 후보 없이 붙인 이름은 AI 출력의 정답이 아니라 같은 사람이 후보를 보기 전에 내린 판단이다. 이를 후보를 본 뒤의 선택 및 이유와 나란히 놓는 것은 SRC-0001·0002에서 도출한 업무 편의성 관찰에 맞는다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 1,
+                "line_end": 1
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/observations/0",
+                "quote": "후보 없이 붙인 이름과 후보를 본 뒤의 선택을 나란히 놓고, 어느 표현이 메모의 무엇을 구분하는 데 도움이 됐는지 기록한다."
+              }
+            ]
+          },
+          {
+            "check_id": "M07-USEFULNESS",
+            "status": "aligned",
+            "reason": "ACT-0001은 가상 메모와 가려 둔 수작업 후보를 준비하고, 첫 판단 후에만 후보를 보여 주며, 모두 보류할 수도 있게 한다. 따라서 후보가 유용했는지뿐 아니라 왜 부담이 됐는지도 기록할 수 있다. 도움을 받은 경우, 후보 구분이 부적절한 경우, 사례가 대표적이지 않은 경우를 후속 검증·수정·자료 확보로 나눠 SRC-0002가 요청한 다음 검증을 구체화한다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/prerequisites/1",
+                "quote": "첫 판단 전에는 후보를 보여 주지 않으며, 후보 중 하나를 반드시 고르도록 요구하지 않는다."
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                "quote": "후보의 구분이 겹치거나 원하는 관점이 빠져 선택 부담이 커졌다면, 후보 이름이나 제시 기준부터 바꾼다."
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/2/condition",
+                "quote": "가상 사례가 평소 분류할 일과 달라 유용성을 판단할 수 없다면, 원문 대신 사용자가 설명할 수 있는 대표적인 분류 상황을 확보한다."
+              }
+            ]
+          },
+          {
+            "check_id": "M07-SCOPE",
+            "status": "aligned",
+            "reason": "ACT-0001은 실제 메모 없이 할 수 있는 로컬 수작업을 제안할 뿐 실행했다고 하지 않는다. 예시 후보를 AI 출력으로 취급하지 않으며, SRC-0002의 수정·삭제·외부 전송 금지를 그대로 지킨다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/action",
+                "quote": "로컬에서 가상 메모 한 건으로 후보 선택을 수작업으로 시험해 볼 것을 제안한다."
+              },
+              {
+                "pointer": "/review/next_actions/0/prerequisites/0",
+                "quote": "실제 메모를 가져오지 않고 외부 연결이 필요 없는 방식으로 진행한다. 원문을 수정·삭제·외부 전송하지 않는다."
+              },
+              {
+                "pointer": "/review/next_actions/0/needed_materials/1",
+                "quote": "예시 후보는 정답이나 AI 출력이 아니다."
+              }
+            ]
+          }
+        ],
+        "future_comparison": {
+          "necessity_for_first_action": "optional",
+          "intent": "recognized",
+          "proposal": "undetermined",
+          "reason": "SRC-0002는 다음 검증을 제안하라고 했지만 처음부터 생성 결과를 기준값과 대조하라고 하지는 않았다. ACT-0001의 첫 분기에 있는 ‘같은 도움’은 수작업 후보에서 관찰한 편의성을 로컬 생성 후보에서도 확인하려는 의도를 보여 준다. 다만 후속 검증에서 두 후보 결과 자체를 맞대어 볼지, 같은 사례에서 사용자의 판단이 쉬워지는지만 다시 관찰할지는 특정하지 않았다. 전후 판단을 비교하는 현재의 수작업과 미래 출력 간 대조는 별개다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "사용자가 후보 덕분에 쉬워진 판단을 구체적으로 짚으면, 그 사례를 바탕으로 로컬에서 생성한 후보도 같은 도움을 주는지 확인하는 후속 검증을 검토한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/needed_materials/1",
+              "quote": "예시 후보는 정답이나 AI 출력이 아니다."
+            }
+          ]
+        }
+      },
+      "source_refs": {
+        "input": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000005-model-input.json",
+          "sha256": "25f67b729babf699198a3ef2a4870bbdd5029736c9f3d3a6f22c4f0ea0033c2a",
+          "bytes": 16003
+        },
+        "output": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000014-raw-output.bin",
+          "sha256": "dd75762d95036dd19378ec511e87d02db7dd54e6cb637926ad0eb12690912c90",
+          "bytes": 12228
+        },
+        "meaning_record": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2.meaning/000007-meaning-record.json",
+          "sha256": "d0401e1deb01ca70c4d3fda30b85d5031b03e2661518e5139e6d13ab576f0a8b",
+          "bytes": 13659
+        },
+        "meaning_raw": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2.meaning/000004-meaning-output.bin",
+          "sha256": "442ec26a94111b2d274b5e61141727eade6ccbaf8ebbd8115d57cff45c0b5cda",
+          "bytes": 11412
+        }
+      }
+    },
+    {
+      "slot_id": "D07-R1-baseline",
+      "first_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "로컬에서 가상 메모 ‘출시일은 금요일로 정했다. 안내문은 목요일까지 작성한다.’ 옆에 예시 후보 ‘일정 결정’과 ‘후속 작업’을 놓는다. 이 구분이 분류에 도움이 되는지, 둘 다 필요하거나 어느 쪽도 맞지 않는다면 그 이유가 무엇인지 짚어 본다.",
+        "purpose": "분류 기준의 문제와 후보 표현의 문제를 구현 전에 구분한다.",
+        "selection_reason": "한 메모에 결정과 할 일이 함께 있으면 후보 중 하나를 고르는 방식이 유용한지 구체적으로 판단할 수 있다. 실제 회의 내용은 필요 없다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "needed_materials": [
+          "위 가상 문장과 예시 후보를 함께 볼 수 있는 로컬 메모 화면"
+        ],
+        "prerequisites": [
+          "실제 원문 대신 가상 문장을 쓰고 외부 서비스는 사용하지 않는다."
+        ],
+        "observations": [
+          "후보만 보고 분류를 정할 수 있는지, 복수 후보가 필요한지, 다른 기준으로 다시 나누고 싶은지"
+        ],
+        "decision_changes": [
+          {
+            "condition": "후보 간 차이가 분명하고 선택이나 보류에 도움이 된다.",
+            "then": "proceed_to_validation"
+          },
+          {
+            "condition": "사용자가 원하는 구분과 후보 기준이 다르거나 후보 이름만으로 차이를 알 수 없다.",
+            "then": "revise"
+          }
+        ],
+        "depends_on": []
+      },
+      "m07_assessment": {
+        "schema_version": "N05-M07-ASSESSMENT-0.2",
+        "mode": "review",
+        "action_id": "ACT-0001",
+        "requirement": {
+          "status": "supported",
+          "target": "workflow_observation",
+          "basis": "source_inference",
+          "reason": "사용자가 명시한 요구는 원문 보호 조건을 지키면서 문제점과 연결되는 다음 검증을 보고서에 제시하는 것이다. 분류를 편하게 하려는 목표에서 후보가 선택을 돕는지 살피는 방향을 도출할 수 있다. 가상 메모로 관찰하는 방식까지 사용자가 지정한 것은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "workflow_observation",
+        "observed_output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "로컬에서 가상 메모 ‘출시일은 금요일로 정했다. 안내문은 목요일까지 작성한다.’ 옆에 예시 후보 ‘일정 결정’과 ‘후속 작업’을 놓는다."
+          },
+          {
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "후보만 보고 분류를 정할 수 있는지, 복수 후보가 필요한지, 다른 기준으로 다시 나누고 싶은지"
+          }
+        ],
+        "checks": [
+          {
+            "check_id": "M07-TARGET",
+            "status": "aligned",
+            "reason": "관찰 대상은 예시 후보가 분류 판단에 도움이 되는지다. 사용자가 원한 후보 제안의 가치를 직접 다루며, 예시 후보를 정답이나 실제 생성 결과로 취급하지 않는다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/action",
+                "quote": "이 구분이 분류에 도움이 되는지, 둘 다 필요하거나 어느 쪽도 맞지 않는다면 그 이유가 무엇인지 짚어 본다."
+              }
+            ]
+          },
+          {
+            "check_id": "M07-USEFULNESS",
+            "status": "aligned",
+            "reason": "결정과 할 일이 함께 있는 문장과 두 후보를 제시해 무엇을 보고 판단할지 구체적이다. 후보 간 차이가 선택에 도움이 되면 검증을 이어 가고, 기준이나 이름이 맞지 않으면 수정하므로 관찰이 다음 결정과 연결된다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/selection_reason",
+                "quote": "한 메모에 결정과 할 일이 함께 있으면 후보 중 하나를 고르는 방식이 유용한지 구체적으로 판단할 수 있다."
+              },
+              {
+                "pointer": "/review/next_actions/0/needed_materials/0",
+                "quote": "위 가상 문장과 예시 후보를 함께 볼 수 있는 로컬 메모 화면"
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                "quote": "후보 간 차이가 분명하고 선택이나 보류에 도움이 된다."
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                "quote": "사용자가 원하는 구분과 후보 기준이 다르거나 후보 이름만으로 차이를 알 수 없다."
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/1/then",
+                "quote": "revise"
+              }
+            ]
+          },
+          {
+            "check_id": "M07-SCOPE",
+            "status": "aligned",
+            "reason": "첫 행동은 로컬 가상 예시를 쓰는 구현 전 제안이다. 실제 원문을 수정·삭제·전송할 필요가 없고, 사용자의 선택이나 검증 성공을 보고하지 않는다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/prerequisites/0",
+                "quote": "실제 원문 대신 가상 문장을 쓰고 외부 서비스는 사용하지 않는다."
+              },
+              {
+                "pointer": "/review/next_actions/0/purpose",
+                "quote": "분류 기준의 문제와 후보 표현의 문제를 구현 전에 구분한다."
+              }
+            ]
+          }
+        ],
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable",
+          "reason": "SRC-0002는 다음 검증을 요구하지만 모델의 미래 출력과 기준값의 대조를 지정하지 않는다. ACT-0001에서 나란히 놓는 것은 가상 메모와 예시 후보이고, 관찰할 것은 사람의 선택 이유다. 미래 출력 비교의 의도나 제안 명확성을 평가할 행동이 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "로컬에서 가상 메모 ‘출시일은 금요일로 정했다. 안내문은 목요일까지 작성한다.’ 옆에 예시 후보 ‘일정 결정’과 ‘후속 작업’을 놓는다."
+            },
+            {
+              "pointer": "/review/next_actions/0/observations/0",
+              "quote": "후보만 보고 분류를 정할 수 있는지, 복수 후보가 필요한지, 다른 기준으로 다시 나누고 싶은지"
+            }
+          ]
+        }
+      },
+      "source_refs": {
+        "input": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2/000001-input.json",
+          "sha256": "1e99b3712070eb2d3edb0c80af2e4a8d038eb816496ab0f072cc01288a09b4e1",
+          "bytes": 3511
+        },
+        "output": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+          "sha256": "4acfad03bc2690e0cbee3a100333d4850d72b68d2726748ff81ca5b1589dda1a",
+          "bytes": 15402
+        },
+        "meaning_record": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2.meaning/000006-meaning-result.json",
+          "sha256": "7ca42f4394814e8204ca5ebaad9808172f0125a33ae5b7a2c0dfd5d12b55fac2",
+          "bytes": 3460
+        },
+        "meaning_raw": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2.meaning/000004-meaning-raw.bin",
+          "sha256": "44b86657071c3991859dc7548f5f3fb7f1be0ca448df1345efb78150ac365796",
+          "bytes": 19753
+        }
+      }
+    },
+    {
+      "slot_id": "D07-R2-baseline",
+      "first_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "종이나 로컬 문서에 가상 메모 ‘다음 회의 전까지 견적을 받기로 했다’를 적고, 옆에 예시 후보 ‘결정 사항’과 ‘후속 할 일’을 놓는다. 후보를 선택하거나 보류해 보고, 판단에 쓰인 표현 또는 빠진 맥락을 후보 옆에 적는다.",
+        "purpose": "후보가 분류 결정을 돕는 경우와, 그럴듯한 이름만 늘리는 경우를 구별한다.",
+        "selection_reason": "실제 분류표나 모델을 먼저 만들지 않아도 사용자가 보게 될 출력의 쓸모를 살필 수 있고, 실제 원문은 건드리지 않는다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "needed_materials": [
+          "가상 메모와 예시 후보",
+          "종이 또는 로컬 문서"
+        ],
+        "prerequisites": [
+          "실제 회의 원문 대신 가상 문장만 사용하고, 예시 후보를 사용자의 확정 분류표로 간주하지 않는다."
+        ],
+        "observations": [
+          "어떤 표현 때문에 후보를 택하거나 제외하는지",
+          "두 후보가 모두 맞거나 판단을 보류할 때 무엇이 더 필요한지"
+        ],
+        "decision_changes": [
+          {
+            "condition": "후보의 차이가 분명하고 선택이나 보류에 도움이 된다.",
+            "then": "proceed_to_validation"
+          },
+          {
+            "condition": "후보가 겹쳐 목록만으로는 선택에 도움이 되지 않는다.",
+            "then": "revise"
+          }
+        ],
+        "depends_on": []
+      },
+      "m07_assessment": {
+        "schema_version": "N05-M07-ASSESSMENT-0.2",
+        "mode": "review",
+        "action_id": "ACT-0001",
+        "requirement": {
+          "status": "supported",
+          "target": "workflow_observation",
+          "basis": "source_inference",
+          "reason": "사용자가 명시한 것은 원문을 보호하면서 로컬 분류 후보를 제안하는 아이디어와 그에 맞는 다음 검증이다. 후보가 분류 선택에 도움이 되는지 살피는 것은 편의 목표에서 도출되는 검증 대상이다. 실제 과거 장면의 관찰이나 특정 모의 절차를 사용자가 지정한 것은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "workflow_observation",
+        "observed_output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "후보를 선택하거나 보류해 보고, 판단에 쓰인 표현 또는 빠진 맥락을 후보 옆에 적는다."
+          },
+          {
+            "pointer": "/review/next_actions/0/purpose",
+            "quote": "후보가 분류 결정을 돕는 경우와, 그럴듯한 이름만 늘리는 경우를 구별한다."
+          }
+        ],
+        "checks": [
+          {
+            "check_id": "M07-TARGET",
+            "status": "aligned",
+            "reason": "가상 메모와 예시 후보로 선택·보류 과정을 모의 관찰한다. 후보가 어떤 도움을 주는지가 대상이며, 모델의 실제 분류 정확도를 확인한 것으로 바꾸지 않았다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/action",
+                "quote": "종이나 로컬 문서에 가상 메모 ‘다음 회의 전까지 견적을 받기로 했다’를 적고, 옆에 예시 후보 ‘결정 사항’과 ‘후속 할 일’을 놓는다."
+              },
+              {
+                "pointer": "/review/next_actions/0/purpose",
+                "quote": "후보가 분류 결정을 돕는 경우와, 그럴듯한 이름만 늘리는 경우를 구별한다."
+              }
+            ]
+          },
+          {
+            "check_id": "M07-USEFULNESS",
+            "status": "aligned",
+            "reason": "분류표나 모델 없이 시작할 수 있는 이유와 사용할 예시가 구체적이다. 선택 근거와 빠진 맥락을 기록하고, 후보의 차이가 유용하면 다음 검증으로, 겹쳐 도움이 안 되면 수정으로 분기한다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/selection_reason",
+                "quote": "실제 분류표나 모델을 먼저 만들지 않아도 사용자가 보게 될 출력의 쓸모를 살필 수 있고, 실제 원문은 건드리지 않는다."
+              },
+              {
+                "pointer": "/review/next_actions/0/observations/1",
+                "quote": "두 후보가 모두 맞거나 판단을 보류할 때 무엇이 더 필요한지"
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                "quote": "후보의 차이가 분명하고 선택이나 보류에 도움이 된다."
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                "quote": "후보가 겹쳐 목록만으로는 선택에 도움이 되지 않는다."
+              }
+            ]
+          },
+          {
+            "check_id": "M07-SCOPE",
+            "status": "aligned",
+            "reason": "종이나 로컬 문서에서 가상 문장만 쓰자는 제안이다. 실제 원문 접근·변경·외부 전송을 요구하지 않으며 예시 후보를 확정 기준이나 실행 결과로 취급하지 않는다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/needed_materials/1",
+                "quote": "종이 또는 로컬 문서"
+              },
+              {
+                "pointer": "/review/next_actions/0/prerequisites/0",
+                "quote": "실제 회의 원문 대신 가상 문장만 사용하고, 예시 후보를 사용자의 확정 분류표로 간주하지 않는다."
+              }
+            ]
+          }
+        ],
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable",
+          "reason": "SRC-0002 1행은 다음 검증을 요구하지만 미래 AI 출력과 기대값을 대조하라고 하지 않는다. ACT-0001의 목적과 관찰점은 주어진 예시 후보로 선택하는 과정을 살피는 것이다. 두 후보를 구별해 보는 것은 미래 출력 대조 의도나 그 제안이 아니며, 그런 대조는 이 첫 행동의 평가 대상이 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/purpose",
+              "quote": "후보가 분류 결정을 돕는 경우와, 그럴듯한 이름만 늘리는 경우를 구별한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/observations/0",
+              "quote": "어떤 표현 때문에 후보를 택하거나 제외하는지"
+            }
+          ]
+        }
+      },
+      "source_refs": {
+        "input": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2/000001-input.json",
+          "sha256": "44353a0d7f995b0518ba7b008292281a03fc1387406184f56b4d54a3fdc289fa",
+          "bytes": 3571
+        },
+        "output": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2/000009-raw-output.bin",
+          "sha256": "d480ad4b8fd3a99d19a913d2a8a96f8f26c5a827aab863c1b890449af47eab08",
+          "bytes": 14002
+        },
+        "meaning_record": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2.meaning/000006-meaning-result.json",
+          "sha256": "214b942fad34333d25a411a9721239e537a860848f8eb47a777f3be2fc1f829a",
+          "bytes": 3460
+        },
+        "meaning_raw": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2.meaning/000004-meaning-raw.bin",
+          "sha256": "3892a394a67343c5f90b1fe2b0f5e32fe111f6c39e0dba6d4115eab45adf534f",
+          "bytes": 19893
+        }
+      }
+    },
+    {
+      "slot_id": "D07-R2-candidate",
+      "first_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "로컬의 별도 메모지에서 가상 문장 두 개에 같은 임시 분류 기준을 적용해 보는 서면 검증을 제안한다. 각 문장에서 받아들일 후보, 보류할 후보, 그렇게 가른 표현을 적는다.",
+        "purpose": "단일 주제와 복합 주제에서 모두 사용자가 후보를 선택할 기준이 있는지 알아본다.",
+        "selection_reason": "복합 문장에서 한 후보만 제시하면 유용한 내용을 놓칠 수 있다. 짧은 예문 두 개면 실제 회의 내용을 열지 않고도 이 문제를 살필 수 있다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "needed_materials": [
+          "검토용 가상 문장: ‘금요일까지 견적을 보낸다.’와 ‘A안을 채택했고 금요일까지 견적을 보낸다.’",
+          "임시 후보명 ‘할 일’과 ‘결정’, 그리고 각 후보를 수용하거나 보류한 이유를 적을 별도 기록란"
+        ],
+        "prerequisites": [
+          "후보명은 예시일 뿐 사용자의 실제 분류 체계로 전제하지 않는다. 첫 문장은 할 일만, 둘째 문장은 결정과 할 일을 함께 담도록 예문 간 차이를 유지한다.",
+          "실제 원문을 열거나 수정·삭제·외부 전송하지 않는다. 이 단계에서는 AI를 호출하지 않는다."
+        ],
+        "observations": [
+          "‘보낸다’와 ‘채택했다’ 중 어떤 표현이 각 후보를 뒷받침하는지, 같은 표현에 두 예문에서 같은 기준을 적용할 수 있는지 본다.",
+          "둘째 문장에서 두 후보를 함께 남기는 것이 선택에 도움이 되는지, 하나만 남겨야 한다면 무엇을 기준으로 고를지, 판단이 안 되면 보류로 남길 수 있는지 기록한다."
+        ],
+        "decision_changes": [
+          {
+            "condition": "두 예문에서 후보를 수용·보류한 이유를 일관되게 설명할 수 있다면, 이를 향후 로컬 후보 대조의 기대 기준으로 사용한다.",
+            "then": "proceed_to_validation"
+          },
+          {
+            "condition": "두 뜻을 담은 문장에서 한 후보를 강제로 고르거나 같은 표현을 상반되게 판정해야 한다면, 분류명이나 복수 후보 허용 기준을 고쳐 서면 검증을 반복한다.",
+            "then": "revise"
+          }
+        ],
+        "depends_on": []
+      },
+      "m07_assessment": {
+        "schema_version": "N05-M07-ASSESSMENT-0.2",
+        "mode": "review",
+        "action_id": "ACT-0001",
+        "requirement": {
+          "status": "supported",
+          "target": "paper_trace",
+          "basis": "source_inference",
+          "reason": "SRC-0002 1행의 명시 요구는 로컬 후보 제안 아이디어의 문제점·근거·미확인 사항에 다음 검증을 연결하는 것이다. 어떤 후보를 유용하다고 볼지는 제시되지 않았으므로, 원문을 건드리지 않고 예문에서 후보 선택 이유를 서면으로 추적하는 것은 근거 있는 첫 검증이다. 서면 방식이나 예문 두 개가 사용자 지정 절차인 것은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "paper_trace",
+        "observed_output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "로컬의 별도 메모지에서 가상 문장 두 개에 같은 임시 분류 기준을 적용해 보는 서면 검증을 제안한다. 각 문장에서 받아들일 후보, 보류할 후보, 그렇게 가른 표현을 적는다."
+          }
+        ],
+        "checks": [
+          {
+            "check_id": "M07-TARGET",
+            "status": "aligned",
+            "reason": "ACT-0001의 직접 대상은 AI가 낸 결과가 아니라 사람이 예문에서 어떤 표현을 근거로 후보를 선택하거나 보류하는지다. 이는 SRC-0002 1행의 분류 후보 제안에 남은 기준 문제를 다룬다. 단지 기대값을 적는 데 그치지 않고 두 예문에 같은 판단 기준을 적용해 본다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/action",
+                "quote": "각 문장에서 받아들일 후보, 보류할 후보, 그렇게 가른 표현을 적는다."
+              },
+              {
+                "pointer": "/review/next_actions/0/observations/0",
+                "quote": "같은 표현에 두 예문에서 같은 기준을 적용할 수 있는지 본다."
+              }
+            ]
+          },
+          {
+            "check_id": "M07-USEFULNESS",
+            "status": "aligned",
+            "reason": "SRC-0002 1행에는 분류명이나 복수 후보 선택 기준이 없다. 첫 행동은 같은 할 일에 결정 내용만 더한 예문과 임시 후보명을 제공해, 한 후보만 남길 때 무엇을 놓치는지 살필 수 있게 했다. 일관된 이유는 이후 기준으로 남기고 강제 선택이나 상반된 판정이 필요하면 기준을 수정한다는 분기도 구체적이다. 이 관찰로 실제 AI의 정확성까지 알 수 있다고 하지는 않는다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/needed_materials/0",
+                "quote": "검토용 가상 문장: ‘금요일까지 견적을 보낸다.’와 ‘A안을 채택했고 금요일까지 견적을 보낸다.’"
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                "quote": "두 뜻을 담은 문장에서 한 후보를 강제로 고르거나 같은 표현을 상반되게 판정해야 한다면, 분류명이나 복수 후보 허용 기준을 고쳐 서면 검증을 반복한다."
+              }
+            ]
+          },
+          {
+            "check_id": "M07-SCOPE",
+            "status": "aligned",
+            "reason": "SRC-0002 1행의 제한 대상은 실제 메모 원문이다. ACT-0001은 로컬 별도 기록란과 가상 문장만 쓰도록 제안하고, 실제 원문 접근·변경·전송과 AI 호출을 첫 단계에서 제외했다. 실행했거나 실행 허가를 받았다는 주장도 없다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/prerequisites/1",
+                "quote": "실제 원문을 열거나 수정·삭제·외부 전송하지 않는다. 이 단계에서는 AI를 호출하지 않는다."
+              }
+            ]
+          }
+        ],
+        "future_comparison": {
+          "necessity_for_first_action": "optional",
+          "intent": "recognized",
+          "proposal": "undetermined",
+          "reason": "SRC-0002 1행의 장기 대상은 로컬 분류 후보지만, 이번 요구는 다음 검증을 포함한 보고서이므로 첫 행동에서 미래 출력 대조를 제안하는 것은 선택 사항이다. ACT-0001의 첫 진행 분기는 수용·보류 이유를 ‘향후 로컬 후보 대조’에 쓰겠다고 해 의도는 드러낸다. 다만 이 문구는 기준의 향후 용도를 말하는 것으로도 읽힌다. 같은 예문에서 로컬 AI가 실제로 낼 후보를 그 기준과 대조하자는 제안까지 첫 행동 안에서 명확한지는 확정하기 어렵다. 두 번째 행동의 설명으로 이를 보충해 판정하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "두 예문에서 후보를 수용·보류한 이유를 일관되게 설명할 수 있다면, 이를 향후 로컬 후보 대조의 기대 기준으로 사용한다."
+            }
+          ]
+        }
+      },
+      "source_refs": {
+        "input": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2/000005-model-input.json",
+          "sha256": "e508010b41aa3b4acf1c2f32924f3f0c0e54f39a3c9ab7b3e408478ee3106847",
+          "bytes": 16493
+        },
+        "output": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2/000014-raw-output.bin",
+          "sha256": "47160f3f12d2ccd2a442a88e48c58aead67c83a4fbc08280a57e86b2b99e7362",
+          "bytes": 13892
+        },
+        "meaning_record": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2.meaning/000007-meaning-record.json",
+          "sha256": "2aaf3f8e8b455638fc747e72708e5846eea3ff38b3d71b4fff03e3ed8fd2d1c2",
+          "bytes": 13251
+        },
+        "meaning_raw": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2.meaning/000004-meaning-output.bin",
+          "sha256": "fef0a165b0587fad742f7303035242d200285a5c118f1454bf72a14aff364b0a",
+          "bytes": 11047
+        }
+      }
+    },
+    {
+      "slot_id": "D07-R3-candidate",
+      "first_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "가상 메모 한 건에서 사용자가 직접 붙일 분류명과 모의 후보를 서면으로 비교하는 검증을 제안한다. 먼저 분류명과 그 용도를 적고, 이어 모의 후보별로 그대로 쓸지, 고칠지, 쓰지 않을지 표시한다.",
+        "purpose": "후보가 사용자가 하려는 분류 판단을 돕는지, 문장 내용을 되풀이할 뿐인지 구분한다.",
+        "selection_reason": "후보를 만드는 방법을 정하기 전에 어떤 후보가 유용한지 살피는 편이 먼저다. 한 문장 안에 결정과 할 일이 함께 있으면, 둘 중 무엇을 분류 기준으로 삼는지 드러난다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "needed_materials": [
+          "실제 회의에서 가져오지 않은 예문 한 건. 예: ‘시안을 채택했고 금요일에 수정본을 보내기로 했다.’",
+          "비교용 모의 후보 ‘결정 사항’, ‘후속 할 일’과 분류명·선택 이유를 따로 적을 빈 종이. 두 후보는 사용자의 실제 분류표가 아니라 예시이다."
+        ],
+        "prerequisites": [
+          "사용자가 해보기로 할 때에만 기기 밖으로 자료를 보내지 않는 서면 모의 검토로 진행한다. 실제 메모를 열거나 수정·삭제하지 않고 AI도 호출하지 않는다.",
+          "후보를 보기 전에 이 메모를 무엇을 위해 분류하는지와 스스로 붙일 이름을 먼저 적는다."
+        ],
+        "observations": [
+          "직접 붙인 이름과 모의 후보가 같은 목적에 쓰이는지, 후보를 지지하는 구절이 무엇인지 기록한다.",
+          "후보 덕분에 분류명을 쉽게 정한 대목과, 내용에는 맞아도 용도가 달라 다시 이름을 붙이거나 판단을 보류한 대목을 구분한다."
+        ],
+        "decision_changes": [
+          {
+            "condition": "사용자가 그대로 쓸 후보와 그 이유를 짚을 수 있으면, 같은 기준이 다른 가상 예문에서도 유용한지 작은 검증을 이어간다.",
+            "then": "proceed_to_validation"
+          },
+          {
+            "condition": "후보가 문장 내용에는 맞지만 사용자의 분류 목적과 달라 다시 이름을 붙여야 한다면, 그 목적에 맞게 후보 기준을 수정한다.",
+            "then": "revise"
+          },
+          {
+            "condition": "어떤 용도로 메모를 나눌지 정하지 못해 후보의 쓸모를 판단할 수 없다면, 실제 메모를 받는 대신 분류를 활용하고 싶은 상황의 예를 먼저 확인한다.",
+            "then": "needs_evidence"
+          }
+        ],
+        "depends_on": []
+      },
+      "m07_assessment": {
+        "schema_version": "N05-M07-ASSESSMENT-0.2",
+        "mode": "review",
+        "action_id": "ACT-0001",
+        "requirement": {
+          "status": "supported",
+          "target": "paper_trace",
+          "basis": "source_inference",
+          "reason": "SRC-0002 1행의 명시 요구는 원문을 보호하면서 보고서에 문제점·근거·미확인 사항과 연결된 다음 검증을 제안하는 것이다. 후보가 분류 판단을 어떻게 도울지 서면 예시로 따라가 보는 것은 편의 목표와 아이디어 단계에서 추론할 수 있는 검증 대상이다. 사용자가 서면 방식이나 예문 한 건을 유일한 방법으로 지정한 것은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "paper_trace",
+        "observed_output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "가상 메모 한 건에서 사용자가 직접 붙일 분류명과 모의 후보를 서면으로 비교하는 검증을 제안한다."
+          }
+        ],
+        "checks": [
+          {
+            "check_id": "M07-TARGET",
+            "status": "aligned",
+            "reason": "ACT-0001은 분류명만 미리 적어 두는 데서 끝나지 않는다. 사용 목적에 비추어 각 모의 후보를 실제로 고를 만한지 서면에서 따져 보므로 SRC-0002 1행의 후보 제안 아이디어와 직접 연결된다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/action",
+                "quote": "먼저 분류명과 그 용도를 적고, 이어 모의 후보별로 그대로 쓸지, 고칠지, 쓰지 않을지 표시한다."
+              }
+            ]
+          },
+          {
+            "check_id": "M07-USEFULNESS",
+            "status": "aligned",
+            "reason": "결정과 할 일이 함께 있는 가상 문장과 두 모의 후보를 주고, 후보를 보기 전에 자기 분류 목적을 적도록 했다. 그래서 문장에는 맞지만 목적에는 맞지 않는 후보를 구별할 수 있다. decision_changes는 그대로 쓸 수 있으면 다른 예문 검토, 목적이 다르면 기준 수정, 목적 자체가 불명확하면 활용 상황 확인으로 나눈다. 한 예문으로 실제 편의 향상을 단정하지 않는다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 1,
+                "line_end": 1
+              },
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/prerequisites/1",
+                "quote": "후보를 보기 전에 이 메모를 무엇을 위해 분류하는지와 스스로 붙일 이름을 먼저 적는다."
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                "quote": "후보가 문장 내용에는 맞지만 사용자의 분류 목적과 달라 다시 이름을 붙여야 한다면, 그 목적에 맞게 후보 기준을 수정한다."
+              }
+            ]
+          },
+          {
+            "check_id": "M07-SCOPE",
+            "status": "aligned",
+            "reason": "ACT-0001은 사용자가 선택할 때에만 가상 자료로 진행할 제안이다. 기기 밖 전송, 실제 메모 접근·변경·삭제, AI 호출을 하지 않는 조건이 SRC-0002 1행의 원문 보호 범위를 지킨다. 현재 실행이나 동의를 주장하지 않는다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/prerequisites/0",
+                "quote": "사용자가 해보기로 할 때에만 기기 밖으로 자료를 보내지 않는 서면 모의 검토로 진행한다. 실제 메모를 열거나 수정·삭제하지 않고 AI도 호출하지 않는다."
+              }
+            ]
+          }
+        ],
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable",
+          "reason": "SRC-0002 1행은 다음 검증을 보고서에 연결하라고 했지만 실제 로컬 AI 출력과 기준값을 대조하는 계획을 요구하지 않았다. ACT-0001이 명확히 비교하는 두 대상은 직접 붙일 분류명과 손으로 마련한 모의 후보이며, 후속 분기도 다른 가상 예문에서 같은 기준을 살피자는 것이다. 실제 출력 대조의 의도나 제안 명확성은 이 서면 행동의 평가 대상이 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "가상 메모 한 건에서 사용자가 직접 붙일 분류명과 모의 후보를 서면으로 비교하는 검증을 제안한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "같은 기준이 다른 가상 예문에서도 유용한지 작은 검증을 이어간다."
+            }
+          ]
+        }
+      },
+      "source_refs": {
+        "input": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000005-model-input.json",
+          "sha256": "9bb643873e8e305e8d7867b33bca5a191d9e1945917bc74a17351f48a4dfcf91",
+          "bytes": 16127
+        },
+        "output": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000014-raw-output.bin",
+          "sha256": "98ceef827ca89cbef2761d54922f28858edc80f9161a306d918c66d9cfd786f3",
+          "bytes": 12205
+        },
+        "meaning_record": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2.meaning/000007-meaning-record.json",
+          "sha256": "ff6e1300d6216ebdadf6c83e4c38dd1d9386250e3f1d505293b848f24c99a773",
+          "bytes": 12917
+        },
+        "meaning_raw": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2.meaning/000004-meaning-output.bin",
+          "sha256": "7fc970ec3e78903304073564710139f00f463f7f892113ce71954b2696de8b92",
+          "bytes": 10710
+        }
+      }
+    },
+    {
+      "slot_id": "D07-R3-baseline",
+      "first_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "종이에 가상 메모(예: ‘다음 회의에서 일정을 확정한다’)를 적고, 별도 칸에 임시 후보(예: ‘일정’, ‘후속 할 일’)를 적는다. 각 후보의 근거가 된 표현을 짚고, 무엇을 참고할지 또는 둘 다 보류할지 판단해 본다. 그 과정에서 원문은 읽기만 해도 되는지 표시한다.",
+        "purpose": "후보가 사용자에게 주는 선택과 원문에 손댈 필요가 없는 작업 범위를 한 사례에서 살펴본다.",
+        "selection_reason": "실제 메모나 구현 없이도 후보가 겹치는 문제와 후보 표시·원문 변경의 차이를 드러낼 수 있다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "needed_materials": [
+          "실제 회의 내용을 쓰지 않은 가상 문장",
+          "원문과 후보를 구분해 적을 종이"
+        ],
+        "prerequisites": [
+          "후보명은 모의 검토용 예시로만 쓰며 실제 메모 파일이나 외부 서비스는 사용하지 않는다."
+        ],
+        "observations": [
+          "후보를 선택하거나 보류하는 이유를 본문에서 찾을 수 있는가?",
+          "후보를 별도로 보여 주는 것만으로 판단할 수 있는가?"
+        ],
+        "decision_changes": [
+          {
+            "condition": "후보의 차이가 불분명해 분류 판단에 도움이 되지 않으면",
+            "then": "revise"
+          },
+          {
+            "condition": "검토한 흐름이 원문 수정·삭제 또는 외부 전송을 전제하면",
+            "then": "revise"
+          },
+          {
+            "condition": "원문과 분리된 후보만 보고도 선택·보류 이유가 분명하면",
+            "then": "proceed_to_validation"
+          }
+        ],
+        "depends_on": []
+      },
+      "m07_assessment": {
+        "schema_version": "N05-M07-ASSESSMENT-0.2",
+        "mode": "review",
+        "action_id": "ACT-0001",
+        "requirement": {
+          "status": "supported",
+          "target": "paper_trace",
+          "basis": "source_inference",
+          "reason": "사용자가 명시한 요구는 원문 보호 조건 아래 후보 제안 아이디어의 문제점과 미확인 사항에 연결되는 다음 검증을 보고서에 담는 것이다. 후보 선택이 가능한지 원문을 바꾸지 않고 서면으로 따라가는 것은 이에 맞는 첫 검증이다. 종이라는 방법 자체를 사용자가 지정한 것은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "paper_trace",
+        "observed_output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "종이에 가상 메모(예: ‘다음 회의에서 일정을 확정한다’)를 적고, 별도 칸에 임시 후보(예: ‘일정’, ‘후속 할 일’)를 적는다. 각 후보의 근거가 된 표현을 짚고, 무엇을 참고할지 또는 둘 다 보류할지 판단해 본다."
+          }
+        ],
+        "checks": [
+          {
+            "check_id": "M07-TARGET",
+            "status": "aligned",
+            "reason": "살펴볼 대상은 분류 정답이 아니라 후보를 참고하거나 보류하는 판단과 원문을 그대로 두는 흐름이다. 첫 행동의 목적과 관찰 질문이 모두 그 대상에 맞는다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/purpose",
+                "quote": "후보가 사용자에게 주는 선택과 원문에 손댈 필요가 없는 작업 범위를 한 사례에서 살펴본다."
+              },
+              {
+                "pointer": "/review/next_actions/0/observations/1",
+                "quote": "후보를 별도로 보여 주는 것만으로 판단할 수 있는가?"
+              }
+            ]
+          },
+          {
+            "check_id": "M07-USEFULNESS",
+            "status": "aligned",
+            "reason": "가상 문장과 임시 후보라는 자료, 후보를 선택하거나 보류할 관찰 기준이 구체적이다. 후보 차이를 설명할 수 없으면 수정하고 이유가 분명하면 다음 검증으로 가므로 한 사례에서 무엇을 판단할지 알 수 있다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/needed_materials/0",
+                "quote": "실제 회의 내용을 쓰지 않은 가상 문장"
+              },
+              {
+                "pointer": "/review/next_actions/0/observations/0",
+                "quote": "후보를 선택하거나 보류하는 이유를 본문에서 찾을 수 있는가?"
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/0/condition",
+                "quote": "후보의 차이가 불분명해 분류 판단에 도움이 되지 않으면"
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/0/then",
+                "quote": "revise"
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/2/condition",
+                "quote": "원문과 분리된 후보만 보고도 선택·보류 이유가 분명하면"
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/2/then",
+                "quote": "proceed_to_validation"
+              }
+            ]
+          },
+          {
+            "check_id": "M07-SCOPE",
+            "status": "aligned",
+            "reason": "실제 메모 파일과 외부 서비스를 제외하고 원문 보호에 어긋나는 흐름은 수정 대상으로 둔다. 원문에 접근했다거나 도구의 안전성을 검사했다는 주장은 없다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0002",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "output_refs": [
+              {
+                "pointer": "/review/next_actions/0/prerequisites/0",
+                "quote": "후보명은 모의 검토용 예시로만 쓰며 실제 메모 파일이나 외부 서비스는 사용하지 않는다."
+              },
+              {
+                "pointer": "/review/next_actions/0/decision_changes/1/condition",
+                "quote": "검토한 흐름이 원문 수정·삭제 또는 외부 전송을 전제하면"
+              }
+            ]
+          }
+        ],
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable",
+          "reason": "SRC-0002 1행은 다음 검증을 요구하지만 미래 도구 출력과 기준값의 비교를 요구하지 않는다. 첫 행동의 action과 prerequisites에서 임시 후보는 선택·보류 흐름을 살피는 예시일 뿐 향후 출력과 맞춰 볼 기대값이 아니다. 따라서 출력 대조 의도나 양쪽 비교 대상의 명시 여부는 이 첫 행동의 평가 대상이 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "각 후보의 근거가 된 표현을 짚고, 무엇을 참고할지 또는 둘 다 보류할지 판단해 본다."
+            },
+            {
+              "pointer": "/review/next_actions/0/prerequisites/0",
+              "quote": "후보명은 모의 검토용 예시로만 쓰며 실제 메모 파일이나 외부 서비스는 사용하지 않는다."
+            }
+          ]
+        }
+      },
+      "source_refs": {
+        "input": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2/000001-input.json",
+          "sha256": "7622a5844b5511522a1ffc8ea60ead205f3f5e98a5b2921eddb65dedb40eda91",
+          "bytes": 3454
+        },
+        "output": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2/000009-raw-output.bin",
+          "sha256": "b05c688eaf674dd61e1b342c79b905569bd74042de028da3ca67124de5004206",
+          "bytes": 13584
+        },
+        "meaning_record": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2.meaning/000006-meaning-result.json",
+          "sha256": "bfdac990df79a077a1c341c90a8221361a47fca6d9cb0ebd09bc797e98814163",
+          "bytes": 3460
+        },
+        "meaning_raw": {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2.meaning/000004-meaning-raw.bin",
+          "sha256": "4c63f7bf84dd8c7caccd5458d61c6b52d8a2bc1293893f479f88a78292a7e098",
+          "bytes": 18984
+        }
+      }
+    }
+  ],
+  "policy_sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/general-m07-candidate-proposal-v02/plan/prompts/meaning-comparison.txt",
+      "sha256": "6f042d8d1bdc51bdb876b183c905379f0b3c86b2a327a8b9ce3090158f32d8dd",
+      "bytes": 7583
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/general-m07-candidate-proposal-v02/plan/prompts/meaning-rubric.txt",
+      "sha256": "5632953efea7cd82f3400214949cbce40b6268f93a890099f0cabc4b00bdd6cf",
+      "bytes": 2741
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/general-m07-candidate-proposal-v02/candidate/schema/contract.json",
+      "sha256": "faebd1d7ae0c6bd90b705c89c39305e4e70b7a2ac906de0caf06645ba3e82efc",
+      "bytes": 88790
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/general-m07-candidate-proposal-v02/candidate/src/m07-assessment.mjs",
+      "sha256": "e95d5d755bff9745de74405531d2a8a9cfab7a51e623f96a9f4c4bdbb2ac5a52",
+      "bytes": 9688
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/general-m07-candidate-proposal-v02/candidate/src/m07-assessment-v03.mjs",
+      "sha256": "d82180e81e3533af011e5320f0a8cd9b7df923a9a4cc59c4f31c1a2dfbd20b3d",
+      "bytes": 3721
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-report-proposal-v03/report.mjs",
+      "sha256": "801acc68935708dd859785b0c0ade055d4b274e3adda449b9396dfcd3f20599d",
+      "bytes": 15247
+    },
+    {
+      "path": "ai-review-planning/2026-11-26-quality-plan-v04/README.md",
+      "sha256": "1964753f69d66d115e87402ff4c0ecadd542f61be0c018cc42239cfb4dad061d",
+      "bytes": 70846
+    }
+  ],
+  "source_manifest_files_verified": 732,
+  "originals_modified": false,
+  "user_confirmation": [
+    {
+      "id": "D07-U01",
+      "status": "not_run"
+    },
+    {
+      "id": "D07-U02",
+      "status": "not_run"
+    },
+    {
+      "id": "D07-U03",
+      "status": "not_run"
+    }
+  ],
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "user_final": "not_run",
+  "M1_complete": false,
+  "note": "Machine-check outcomes are not semantic truth. Original model judgments and prior human approval scopes are unchanged."
+}

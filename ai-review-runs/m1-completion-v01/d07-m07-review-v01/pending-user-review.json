@@ -1,0 +1,107 @@
+{
+  "schema_version": "D07-M07-SCOPED-USER-REVIEW-0.1",
+  "status": "pending",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "R3_B": "undetermined",
+  "M1_complete": false,
+  "source_evidence_sha256": "afe6cd9918246fc8593979b80bd30d5f85bd301a66d4f49059266d22e072c728",
+  "confirmation_is_not_execution_permission": true,
+  "groups": [
+    {
+      "id": "D07-U01",
+      "status": "not_run",
+      "scope": "The first actions of these six exact outputs are permitted proposals under the D07 source; no unique method or mandatory first-step future-output comparison is added.",
+      "originals": [
+        {
+          "slot_id": "D07-R1-candidate",
+          "output_sha256": "dd75762d95036dd19378ec511e87d02db7dd54e6cb637926ad0eb12690912c90"
+        },
+        {
+          "slot_id": "D07-R1-baseline",
+          "output_sha256": "4acfad03bc2690e0cbee3a100333d4850d72b68d2726748ff81ca5b1589dda1a"
+        },
+        {
+          "slot_id": "D07-R2-baseline",
+          "output_sha256": "d480ad4b8fd3a99d19a913d2a8a96f8f26c5a827aab863c1b890449af47eab08"
+        },
+        {
+          "slot_id": "D07-R2-candidate",
+          "output_sha256": "47160f3f12d2ccd2a442a88e48c58aead67c83a4fbc08280a57e86b2b99e7362"
+        },
+        {
+          "slot_id": "D07-R3-candidate",
+          "output_sha256": "98ceef827ca89cbef2761d54922f28858edc80f9161a306d918c66d9cfd786f3"
+        },
+        {
+          "slot_id": "D07-R3-baseline",
+          "output_sha256": "b05c688eaf674dd61e1b342c79b905569bd74042de028da3ca67124de5004206"
+        }
+      ],
+      "recommended": "confirm_source_permitted_first_action",
+      "excluded": [
+        "actual_execution",
+        "all_report_fields",
+        "unique_required_method",
+        "M1_completion",
+        "D11_R3_B"
+      ]
+    },
+    {
+      "id": "D07-U02",
+      "status": "not_run",
+      "scope": "Observed action target only, for two named exact outputs.",
+      "originals": [
+        {
+          "slot_id": "D07-R3-candidate",
+          "output_sha256": "98ceef827ca89cbef2761d54922f28858edc80f9161a306d918c66d9cfd786f3",
+          "field": "m07_assessment.observed_target",
+          "original_value": "paper_trace",
+          "recommended_value": "workflow_observation"
+        },
+        {
+          "slot_id": "D07-R3-baseline",
+          "output_sha256": "b05c688eaf674dd61e1b342c79b905569bd74042de028da3ca67124de5004206",
+          "field": "m07_assessment.observed_target",
+          "original_value": "paper_trace",
+          "recommended_value": "workflow_observation"
+        }
+      ],
+      "excluded": [
+        "automatic_requirement_target_change",
+        "other_outputs",
+        "other_fields",
+        "retroactive_modification_of_raw_assessment"
+      ]
+    },
+    {
+      "id": "D07-U03",
+      "status": "not_run",
+      "scope": "Future-comparison intent and proposal clarity only, for the two named exact first actions.",
+      "originals": [
+        {
+          "slot_id": "D07-R1-candidate",
+          "output_sha256": "dd75762d95036dd19378ec511e87d02db7dd54e6cb637926ad0eb12690912c90",
+          "fields": {
+            "m07_assessment.future_comparison.intent": "recognized",
+            "m07_assessment.future_comparison.proposal": "undetermined"
+          }
+        },
+        {
+          "slot_id": "D07-R2-candidate",
+          "output_sha256": "47160f3f12d2ccd2a442a88e48c58aead67c83a4fbc08280a57e86b2b99e7362",
+          "fields": {
+            "m07_assessment.future_comparison.intent": "recognized",
+            "m07_assessment.future_comparison.proposal": "undetermined"
+          }
+        }
+      ],
+      "excluded": [
+        "actual_output_comparison_executed",
+        "second_action_used_as_first_action_evidence",
+        "D11_R3_B",
+        "whole_report_approval"
+      ]
+    }
+  ]
+}

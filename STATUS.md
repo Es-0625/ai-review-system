@@ -1,5 +1,13 @@
 # 현재 진행 상태
 
+**M1 미완료 · D07 이후 원출력 6건·로컬 진단 24개 대조 완료 · 한정 의미 확인 3묶음 대기.**
+
+[D07 의미 대조](ai-review-runs/m1-completion-v01/d07-m07-review-v01/review.md) · [사용자 확인 3묶음](ai-review-runs/m1-completion-v01/d07-m07-review-v01/user-review.md) · [다음 보완 계획](ai-review-runs/m1-completion-v01/d07-m07-review-v01/next-plan.md) · [남은 완료 기준](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v08.md)
+
+D07 연결·검토 전환 6/6건 통과를 유지하며, 서로 다른 생성 제안과 분류 경계의 차이를 원문에 연결했습니다. 같은 원출력을 세 번 평가한 시험으로 해석하지 않습니다. 원판정 6개는 형식·관계 검사를 통과했고 분류명 교체 12개도 통과했으며 없는 인용 6개는 차단됐습니다. 이 24개 진단은 의미 정확성 통과 수가 아닙니다. 새 모델 호출은 0회이며 원출력·실패 기록·기존 판정을 수정하지 않았습니다. 새 권고의 사용자 확인은 아직 not_run입니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false와 기존 지정 원출력·필드 승인 범위를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 · D07 재검증 질문·전환 고정 6건 검사 통과; 세부 판단 차이 남음 · 종료 기록 저장 후 재개 대기.**
 
 [D07 종료 결과](ai-review-runs/m1-completion-v01/d07-recheck-terminal-v02.md) · [질문·원문 대조](ai-review-runs/m1-completion-v01/d07-question-source-comparison-v01.md) · [재개 위치](ai-review-runs/m1-completion-v01/restart-checkpoint-v01.md)
