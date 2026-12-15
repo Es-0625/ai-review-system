@@ -1,0 +1,174 @@
+{
+  "schema_version": "M1-S08-PROOF-GAP-REPORT-0.1",
+  "status": "missing_tests_added_full_check_pending",
+  "formal08_status": "passed",
+  "formal08_counts": {
+    "test_count": 2104,
+    "passed": 2104,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "preparation": {
+    "schema_version": "M1-S08-PREPARATION-FAILURE-OBSERVATION-0.1",
+    "source_kind": "captured_exec_command_result_and_saved_artifacts",
+    "command": "node records/m1-v01/prepare-live-s08-v07.mjs",
+    "observed_exit_code": 1,
+    "observed_error": "EvidenceError: Current proof lacks required semantic0.8 live connection regressions",
+    "stage": "inspectLive18LocalProof before request/control/permission/environment creation",
+    "script": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/prepare-live-s08-v07.mjs",
+      "sha256": "6657483d102dd2fdc395e736e6a6dc06df88eb95423330d49d7c634366a260f9"
+    },
+    "preserved_projection_outputs": [
+      {
+        "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-01/full-proof-projection-raw.json",
+        "sha256": "4be037ee3e4e63224faecf37c9e4e41712f08380419e4500c1ae127df5f97f7f"
+      },
+      {
+        "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-01/full-proof-projection.json",
+        "sha256": "67c6a28e76714a9eda52d02179ed30525a6900a6f6f377ca33c38f402c48a193"
+      }
+    ],
+    "environment_probe_started": false,
+    "actual_model_calls": 0,
+    "note": "Tool-reported terminal error captured after execution; not a rerun or reconstructed raw model output."
+  },
+  "cause": "build-s08.py copied fixtures, contract and integration tests but omitted the semantics test file; synthetic proofs enumerated required names without actual native coverage.",
+  "missing_native_tests": [
+    "s08 live connection current semantic request preserves public private split and source counts",
+    "s08 live connection rejects old meaning and old OC34 exclusion without widening approval",
+    "s08 live connection incomplete raw and unresolved catalog stay unavailable",
+    "s08 live connection rejects stale plan private substitution and public request tampering"
+  ],
+  "local_check": {
+    "schema_version": "M1-S08-SEMANTIC-TEST-LOCAL-RESULT-0.1",
+    "status": "passed",
+    "counts": {
+      "test_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "record_integrity": "passed",
+    "functional": {
+      "status": "passed"
+    },
+    "safety": {
+      "status": "settled",
+      "quiescent": true,
+      "interventions": []
+    },
+    "errors": [],
+    "candidate_sha256": "c305091df674b4ddabc9546731b7695ea88892f00194369c0ac2e0e6cc2871b2",
+    "planned_test_sha256": "9772614e9d7a4bf626fb72cb3746587fec46fcb773af0e3dd99b0f0c3f0384ca",
+    "source_unchanged": true,
+    "active_candidate_modified": false,
+    "missing_native_tests_before": [
+      "s08 live connection current semantic request preserves public private split and source counts",
+      "s08 live connection rejects old meaning and old OC34 exclusion without widening approval",
+      "s08 live connection incomplete raw and unresolved catalog stay unavailable",
+      "s08 live connection rejects stale plan private substitution and public request tampering"
+    ],
+    "observed_added_tests": [
+      "s08 live connection current semantic request preserves public private split and source counts",
+      "s08 live connection rejects old meaning and old OC34 exclusion without widening approval",
+      "s08 live connection incomplete raw and unresolved catalog stay unavailable",
+      "s08 live connection rejects stale plan private substitution and public request tampering"
+    ],
+    "missing_required_names_after": [],
+    "coverage_scope": "Original native formal08 names plus actual new diagnostic names for gap detection only; not a composite formal proof.",
+    "required_entries": 155,
+    "unique_required_entries": 155,
+    "formal_proof": false,
+    "formal_reuse_allowed": false,
+    "proof_gate_weakened": false,
+    "actual_model_calls": 0,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false
+  },
+  "application": {
+    "schema_version": "M1-S08-SEMANTIC-TEST-APPLICATION-0.1",
+    "status": "applied",
+    "before_candidate_sha256": "c305091df674b4ddabc9546731b7695ea88892f00194369c0ac2e0e6cc2871b2",
+    "after_candidate_sha256": "fce897e69eaa0f829cb8121aa0de43366400eb257be5659f22089c431bcd834c",
+    "files": [
+      {
+        "path": "candidate/test/m07-s08-live-semantics.test.mjs",
+        "before_sha256": null,
+        "after_sha256": "9772614e9d7a4bf626fb72cb3746587fec46fcb773af0e3dd99b0f0c3f0384ca",
+        "operation": "add"
+      }
+    ],
+    "local_check": {
+      "path": "records/m1-v01/s08-semantic-tests-local-v01/summary.json",
+      "sha256": "bcc5ae6367aa3f2b0404d327d096654bb8b1b2ce9acb705b48c6881fea1579a1"
+    },
+    "formal08_summary_sha256": "62aee5a02d6d074945b28571985b08aa92e5777c57388a526b9e1c258b93478f",
+    "product_modules_changed": false,
+    "proof_gate_weakened": false,
+    "existing_tests_changed": false,
+    "native_timeouts_changed": false,
+    "T01_limits_changed": false,
+    "actual_model_calls": 0,
+    "full_proof_issued": false,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false
+  },
+  "original_projection_preserved": true,
+  "product_modules_changed": false,
+  "proof_gate_weakened": false,
+  "formal09_status": "prepared_not_run",
+  "formal09_expected_files": 140,
+  "formal09_expected_tests": 2108,
+  "actual_model_calls": 0,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-08/summary.json",
+      "sha256": "62aee5a02d6d074945b28571985b08aa92e5777c57388a526b9e1c258b93478f"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/candidate/controller-s08-live-v01/local-proof.mjs",
+      "sha256": "153d0eaee846cacfe926f693f004e7f38d5ed44d32d2c6501cde4fe8202b0572"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/build-s08.py",
+      "sha256": "5d85e4f487e7365224f6efbf8c020abb58774ae8567dff5e83c834923fd4ea1f"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/candidate/test/m07-s08-live-fixtures.mjs",
+      "sha256": "faff7a35ea2f4dc231d7e5c542549fe0b6c2551f274084f4da96ba4421aa9323"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/s08-semantic-tests-proposal-v01/manifest.json",
+      "sha256": "824de8d4057679fc70436f0b64caac1b88c0327772d9a4f8be5ab0bfa70be81a"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/s08-semantic-tests-local-v01/summary.json",
+      "sha256": "bcc5ae6367aa3f2b0404d327d096654bb8b1b2ce9acb705b48c6881fea1579a1"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/s08-semantic-tests-application-v01/change.json",
+      "sha256": "4fb0390c4303cee19df970f208fe7ddd98cba349a4cbf436d285fa3e44862fea"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/candidate/test/m07-s08-live-semantics.test.mjs",
+      "sha256": "9772614e9d7a4bf626fb72cb3746587fec46fcb773af0e3dd99b0f0c3f0384ca"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-01/preparation-observation-v01.json",
+      "sha256": "b49f5266ddff567864cfceaba4555148b813573a90f6ad1b255e5c54f1bf7fb7"
+    }
+  ]
+}

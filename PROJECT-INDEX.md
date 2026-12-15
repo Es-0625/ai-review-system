@@ -1,5 +1,15 @@
 # 문서 색인
 
+**M1 미완료 · 정식 08: 2104/2104 통과 · S08 준비는 필수 검사 4개 누락으로 차단 · 누락 보완 4/4 통과.**
+
+[정식 08 통과 범위](ai-review-runs/m1-completion-v01/formal08-result-v01.md) · [S08 누락·보완 결과](ai-review-runs/m1-completion-v01/s08-proof-gap-result-v01.md) · [정식 09 조건](ai-review-runs/m1-completion-v01/formal09-operating-plan-v01.md)
+
+기존 139파일 전체 검사와 원시 근거·자원 정리는 통과했습니다. 실제 평가 준비 단계에서 필수 의미 검사 파일의 누락을 발견했습니다. 진입 검증 기준은 유지하고 새 시험 파일 하나를 추가했으며 별도 네 검사는 통과했습니다. 새 후보의 전체 140파일 검사는 아직 실행 전입니다. 이전 실패·통과·준비 차단을 각각 보존했고 실제 모델 호출은 0입니다. R02 P01–P04는 입력 표현 동등성만 확인되었습니다. F01 대표 네 판단과 M07 DEC01–DEC03의 승인 범위를 유지합니다. M07-U01/U02 대기, R3-B 미확정, 전체 사용자 확인 not_run, 승인 확대 false입니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 문서 색인
+
 **M1 미완료 · 정식 07: 통과 2098·실패 1·취소 5 · 분리 진단 19/19 · 취소 정리 연결 보완 11/11.**
 
 [정식 07 종료](ai-review-runs/m1-completion-v01/formal07-result-v01.md) · [분리 진단](ai-review-runs/m1-completion-v01/formal07-diagnostic-result-v01.md) · [소유권 연결 보완](ai-review-runs/m1-completion-v01/integrity-owner-result-v01.md) · [정식 08 조건](ai-review-runs/m1-completion-v01/formal08-operating-plan-v01.md)
