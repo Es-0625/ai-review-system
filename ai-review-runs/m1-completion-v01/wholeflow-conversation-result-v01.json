@@ -1,0 +1,162 @@
+{
+  "schema_version": "M1-WHOLEFLOW-CONVERSATION-LOCAL-0.1",
+  "observed": {
+    "session_before": {
+      "path": "records/m1-v01/wholeflow-f01-session-local-v01/summary.json",
+      "sha256": "1b8320c73bc13312c0c7dd8adc4cd2d8e6cbc0786c078a94f54842ba895e43f7",
+      "value": {
+        "status": "failed",
+        "counts": {
+          "tests": 3,
+          "pass": 1,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 1,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "active_candidate_applied": false,
+        "owned_process_cleanup_verified": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "cf9c95183af95cccfd31315450e99e9e94874971fcb6a4ef3d2d59d3b373b97d",
+            "bytes": 1167
+          },
+          "stdout.tap": {
+            "sha256": "e6b4a3f857c48695351daad0dac5bfe9e8e922c7883c2a14ffa98ed16670af90",
+            "bytes": 2446
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    "session_after": {
+      "path": "records/m1-v01/wholeflow-f01-session-local-v02/summary.json",
+      "sha256": "f649eafae633103fd025aab2e438937b562b1c38c492e26d9f1fa606fbc4cb2d",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 9,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "active_candidate_applied": false,
+        "owned_process_cleanup_verified": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "e5816871e1cd0d2cda75c1941cf4a920516379e0b68ce2051c69d3934c3db489",
+            "bytes": 1167
+          },
+          "stdout.tap": {
+            "sha256": "cb520f812c5d1551eae8fa4a44e7fdee8655e9001a6563f1285c45c5e95b9cd9",
+            "bytes": 2115
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    },
+    "conversation": {
+      "path": "records/m1-v01/wholeflow-conversation-local-v01/summary.json",
+      "sha256": "9228dd7aa19800f9f298aa85dd7d40ee789cf9de141c771c3e5284ab67692c54",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "active_candidate_applied": false,
+        "actual_model_wholeflow_comparison": "not_run",
+        "role_accounting": "not_yet_aggregated",
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "0f2870f5b86cbbfc07576b33686cc7d53a3a338461e9e56b29a39b680b012f94",
+            "bytes": 3740
+          },
+          "stdout.tap": {
+            "sha256": "ec88b8af524fb173e1d01fd06b1c2139ad4beb86b7ad30e18359dd923c88f6cc",
+            "bytes": 1965
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    }
+  },
+  "session_preparation": {
+    "previous_failure_summary_sha256": "1b8320c73bc13312c0c7dd8adc4cd2d8e6cbc0786c078a94f54842ba895e43f7",
+    "previous_intervention_sha256": "267cfdb70696eb937dcf99c07af23364f2ee8d9cd4c29022bf60ba0df778e16e",
+    "product_wrapper_identical": true,
+    "changes": [
+      "Add the required locator to valid synthetic control source",
+      "Start the intentionally unresolved observation only after its turn_started callback can complete and the stop can be scheduled",
+      "Add malformed control source regression; do not weaken source-backed user control rules"
+    ],
+    "expected_tests": 9,
+    "actual_model_calls": 0,
+    "M1_complete": false,
+    "approval_expanded": false
+  },
+  "intervention_record_sha256": "267cfdb70696eb937dcf99c07af23364f2ee8d9cd4c29022bf60ba0df778e16e",
+  "active_candidate_applied": false,
+  "actual_model_calls": 0,
+  "actual_wholeflow_comparison": "not_run",
+  "coverage": [
+    "persistent_f01_state",
+    "generation_and_meaning_control_monitor",
+    "actual_saved_delivery_to_fixed_ledger",
+    "same_initial_sources_for_both_arms",
+    "no_invented_answer",
+    "routing_undetermined_block",
+    "late_control_block",
+    "saved_ledger_mutation_block",
+    "four_sequential_answers",
+    "f01_ready_to_n05_report",
+    "n05_semantic_violation_block"
+  ],
+  "remaining": [
+    "exact role-receipt accounting and fair pair-run schedule",
+    "live transport process ownership and fresh preflight",
+    "freeze scenarios/criteria/current comparison implementation",
+    "separated data and R02 user equivalence confirmation",
+    "actual wholeflow comparison and AC01-AC08 evidence assessment"
+  ],
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

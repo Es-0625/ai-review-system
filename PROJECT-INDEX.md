@@ -1,5 +1,11 @@
 # 문서 색인
 
+## M1 최종 정리 정책과 전체 흐름 연결
+
+[정식 06 실패](ai-review-runs/m1-completion-v01/formal06-result-v01.md) · [정책 0.8 관련 50개 검사](ai-review-runs/m1-completion-v01/finalization-guard-result-v01.md) · [F01 의미 연결](ai-review-runs/m1-completion-v01/wholeflow-f01-meaning-result-v01.md) · [두 방식의 대화 연결](ai-review-runs/m1-completion-v01/wholeflow-conversation-result-v01.md) — 정식 06의 T06 시간 초과와 전체 미시작을 보존했습니다. 최종 정리 3항목을 기존 검사 기준에 연결해 관련 50/50을 확인하고 정식 07의 필수 10개를 통과한 뒤 전체 139파일 검사를 진행합니다. 별도 F01 의미 연결은 8/8, 감시 연결은 처음 2실패와 대기 시험 종료를 보존한 새 시험 자료에서 9/9, 후보·기준선 대화 연결은 8/8입니다. 로컬 가상 전송 검사이며 실제 전체 AI 비교나 의미 정확성의 증거는 아닙니다.
+
+[시나리오 범위 대조](ai-review-runs/m1-completion-v01/scenario-inventory-v01.md)는 기존 기획의 선언과 실제 전체 판정을 구분합니다.
+
 ## M1 경계 정책·일반 의미 통합
 
 [경계 정책·일반 M07 통합 결과](ai-review-runs/m1-completion-v01/guard-and-general-integration-result-v01.md) — 정식 04의 45초 취소와 첫 관련 검사 2실패를 보존했습니다. 명시된 경계 적용 범위와 검사 기대값을 맞춰 48/48, 일반 M07 별도 사본에서 140/140을 확인했습니다. 지정 43경로를 적용한 후보로 필수 10개와 전체 139파일 검사를 동결했습니다. 실행 중이므로 완료나 실제 AI 정확성을 주장하지 않습니다.

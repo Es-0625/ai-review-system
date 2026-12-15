@@ -1,5 +1,15 @@
 # 현재 진행 상태
 
+**M1 미완료 · 정식 06 필수 T06 시간 초과 보존 · 정책 0.8 관련 50/50 · 정식 07 필수 10/10 후 전체 진행 중.**
+
+[정식 06 실패](ai-review-runs/m1-completion-v01/formal06-result-v01.md) · [정책 0.8 관련 50개 검사](ai-review-runs/m1-completion-v01/finalization-guard-result-v01.md) · [F01 의미 연결](ai-review-runs/m1-completion-v01/wholeflow-f01-meaning-result-v01.md) · [두 방식의 대화 연결](ai-review-runs/m1-completion-v01/wholeflow-conversation-result-v01.md)
+
+정식 06의 T06 시간 초과와 전체 미시작을 보존했습니다. 최종 정리 3항목을 기존 검사 기준에 연결해 관련 50/50을 확인하고 정식 07의 필수 10개를 통과한 뒤 전체 139파일 검사를 진행합니다. 별도 F01 의미 연결은 8/8, 감시 연결은 처음 2실패와 대기 시험 종료를 보존한 새 시험 자료에서 9/9, 후보·기준선 대화 연결은 8/8입니다. 로컬 가상 전송 검사이며 실제 전체 AI 비교나 의미 정확성의 증거는 아닙니다.
+
+F01 확인은 N01·N02·N03·B01 대표 판단에 한정합니다. R3-B 미확정과 M07 DEC01–DEC03 범위를 유지하며 M1 전체 승인을 추가하지 않습니다.
+
+## 이전 통합 후보 검사 기록
+
 **M1 미완료 · 경계 관련 48/48 · 일반 M07 140/140 · 통합 정식 06 실행 중 · 새 전체 증명 미발급.**
 
 [경계 정책·일반 M07 통합 결과](ai-review-runs/m1-completion-v01/guard-and-general-integration-result-v01.md)
