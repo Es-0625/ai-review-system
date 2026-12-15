@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — M1 미완료 · 정식 07에서 실패·취소 관측, 전체 수집 중 · 별도 전송 연결 10/10·6/6·3/3.**
+**현재 상태 — M1 미완료 · 비교 제어기 8/8·검사 실행 분리 8/8 로컬 통과 · 정식 전체 검사는 실패 관측 후 계속 수집 중.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -27,6 +27,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 | 목적 | 문서 |
 |---|---|
+| 비교 제어기·검사 실행 분리 | [쌍별 제어기와 보존한 실패](ai-review-runs/m1-completion-v01/wholeflow-controller-result-v01.md) · [중단 감시와 검사 실행 분리](ai-review-runs/m1-completion-v01/wholeflow-inspection-result-v01.md) |
 | 정식 실패 관측·전송 제어 | [정식 07 중간 실패 관측](ai-review-runs/m1-completion-v01/formal07-interim-observation-v01.md) · [전송 제어와 전체 대화 연결](ai-review-runs/m1-completion-v01/wholeflow-dispatch-result-v01.md) |
 | 대화 중 목표 변경·호출 기록 | [목표 변경과 단계별 근거 연결](ai-review-runs/m1-completion-v01/wholeflow-conversation-schedule-result-v01.md) · [역할별 호출 기록 검사와 보존한 실패](ai-review-runs/m1-completion-v01/wholeflow-conversation-audit-result-v01.md) |
 | 정식 검사·전체 흐름 연결 | [정식 06 실패](ai-review-runs/m1-completion-v01/formal06-result-v01.md) · [정책 0.8 관련 50개 검사](ai-review-runs/m1-completion-v01/finalization-guard-result-v01.md) · [F01 의미 연결](ai-review-runs/m1-completion-v01/wholeflow-f01-meaning-result-v01.md) · [두 방식의 대화 연결](ai-review-runs/m1-completion-v01/wholeflow-conversation-result-v01.md) |

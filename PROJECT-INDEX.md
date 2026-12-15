@@ -1,5 +1,13 @@
 # 문서 색인
 
+**M1 미완료 · 비교 제어기 8/8·검사 실행 분리 8/8 로컬 통과 · 정식 전체 검사는 실패 관측 후 계속 수집 중.**
+
+[쌍별 제어기와 보존한 실패](ai-review-runs/m1-completion-v01/wholeflow-controller-result-v01.md) · [중단 감시와 검사 실행 분리](ai-review-runs/m1-completion-v01/wholeflow-inspection-result-v01.md)
+
+비교 제어기 최초 2개 실패를 보존하고 시험용 질문 전달 연결을 보완했습니다. 무거운 사전검사는 별도 Worker에서 수행하고 부모의 중단 감시와 작업자 종료 확인을 유지했습니다. 검사 실행 분리 8개와 연결된 제어기 8개는 로컬 통과했으며 실제 모델 호출은 0입니다. 정식 07의 실패·취소와 전체 수집은 별개이며 실제 환경 검사와 모델 실행은 여전히 차단합니다. F01 확인은 N01·N02·N03·B01 대표 판단만 해당합니다. M07 DEC01–DEC03, R3-B 미확정, 전체 사용자 확인 not_run을 유지합니다.
+
+## 이전 문서 색인
+
 **M1 미완료 · 정식 07에서 실패·취소 관측, 전체 수집 중 · 별도 전송 연결 10/10·6/6·3/3.**
 
 [정식 07 중간 실패 관측](ai-review-runs/m1-completion-v01/formal07-interim-observation-v01.md) · [전송 제어와 전체 대화 연결](ai-review-runs/m1-completion-v01/wholeflow-dispatch-result-v01.md)
