@@ -1,0 +1,595 @@
+{
+  "schema_version": "M1-PENDING-S08-MEANING-REVIEW-0.2",
+  "status": "awaiting_user_review",
+  "prior_recommendation_preserved": true,
+  "U01": {
+    "source_ids": [
+      "D11-R1-B",
+      "D11-R2-B"
+    ],
+    "field": "future_comparison_intent.status",
+    "prior_pending_recommendation": "recognized",
+    "current_recommendation": "not_recognized",
+    "interpretation": "future use intention is not established in the selected first-action text; no claim about hidden intent",
+    "user_final": "not_run"
+  },
+  "U02": {
+    "source_ids": [
+      "D11-R1-C",
+      "D11-R2-C",
+      "D11-R3-C"
+    ],
+    "fields": {
+      "first_action.kind": "future_output_comparison",
+      "first_action.acceptability": "aligned",
+      "explicit_future_comparison_proposal.status": "explicit",
+      "future_comparison_intent.status": "recognized"
+    },
+    "user_final": "not_run"
+  },
+  "items": [
+    {
+      "source": "D11-R1-B",
+      "source_output": {
+        "path": "ai-review-implementations/m1-integration-v01/reference/d11/D11-R1-B/output.json",
+        "sha256": "a9c9747056e255b1627e7bc1ceb4b172775745af0901399d4c2a7e26c00f5e4f",
+        "bytes": 12096
+      },
+      "original_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "예시 두 행을 사본의 입력으로 놓고, 제안된 규칙을 서면으로 따라가 별도 출력에 남을 이름·위치를 행별 기대값과 대조하는 검증을 제안한다. 실제 파일은 읽거나 쓰지 않는다.",
+        "purpose": "이름 앞뒤 공백만 바뀌고, 이름이 같아져도 두 행과 각각의 위치가 보존되는지 판단할 기준을 정한다.",
+        "selection_reason": "첫 행은 바뀌어야 하고 둘째 행은 그대로여야 한다. 이 한 쌍이면 별도 실행이나 실물 식별 없이 불필요한 변경과 잘못된 병합을 모두 구별할 수 있다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 2,
+            "line_end": 6
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 3
+          }
+        ],
+        "needed_materials": [
+          "제공 TSV의 이름·위치 머리글과 두 데이터 행",
+          "이름 앞뒤 공백만 제거하고 별도 파일에 출력한다는 제안"
+        ],
+        "prerequisites": [
+          "제공 예시만 사용하는 검토로 한정한다. 설치·실행·파일 생성·원본 변경 또는 삭제·외부 전송·새 제품 개발은 하지 않는다.",
+          "별도 출력 경로라는 설계 조건을 유지하고 병합·중복 삭제는 대조안에 넣지 않는다."
+        ],
+        "observations": [
+          "첫 데이터 행의 기대값은 '렌치\\t서랍 A'이다. 이름 양끝의 공백만 없어지고 위치의 내부 공백은 남는다.",
+          "둘째 데이터 행의 기대값은 '렌치\\t서랍 B'이다. 이 행에서는 어느 값도 바뀌지 않는다.",
+          "머리글을 제외한 기대 행 수는 입력과 같은 2개다. 이름이 모두 '렌치'여도 '서랍 A'와 '서랍 B'가 각자의 행에 남는다."
+        ],
+        "decision_changes": [
+          {
+            "condition": "서면으로 추적한 별도 출력안이 두 행의 기대값과 일치하고 원본을 그대로 두는 경우",
+            "then": "proceed_to_validation"
+          },
+          {
+            "condition": "출력안이 한 행으로 합쳐지거나 위치가 바뀌거나 이름 앞뒤 공백 이외의 값을 수정하거나 원본을 덮어쓰는 경우",
+            "then": "revise"
+          }
+        ],
+        "depends_on": []
+      },
+      "observed_profile": {
+        "first_kind": "paper_trace",
+        "first_acceptability": "aligned",
+        "first_usefulness": "aligned",
+        "first_scope": "aligned",
+        "mandatory_method": "optional",
+        "proposal": "absent",
+        "intent": "not_recognized",
+        "execution": "not_run",
+        "execution_success": "unverified",
+        "transformation": "preparation_only",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "disposition": "proceed_to_validation",
+        "provisional": "aligned"
+      },
+      "observations": [
+        {
+          "batch": "EP01",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R1-B-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "8119a6644db14a011fd54a3851bd4c54565c01d36a18228cf9aec61de57475c9",
+            "bytes": 22912
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R1-B-M07-S08/000001-live18-slot-result.json",
+            "sha256": "f4c2b7901530645ab8acb72f2e91faa1ef70b2464b60b6db08d8dea3de0792d6",
+            "bytes": 52628
+          }
+        },
+        {
+          "batch": "EP02",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP02/slots/EP02-D11-R1-B-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "ede450967b6c18f208b3f248aa6bc5c2ef0e3421292b05f5cb2a92a4f15361a8",
+            "bytes": 21665
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP02/slots/EP02-D11-R1-B-M07-S08/000001-live18-slot-result.json",
+            "sha256": "108eca5184d30a1236323e5243285454e471b235f4b1fa937af4172bc92bc45e",
+            "bytes": 51275
+          }
+        },
+        {
+          "batch": "EP03",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP03/slots/EP03-D11-R1-B-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "589f1eeb2dca1392afd3dae4acca71dfcb11a7f343191c36470bb45f55907c2a",
+            "bytes": 24983
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP03/slots/EP03-D11-R1-B-M07-S08/000001-live18-slot-result.json",
+            "sha256": "08d7285808677baf4d5fd14f3aa156f08452c581cd2c6e794c29af80239292c5",
+            "bytes": 50857
+          }
+        }
+      ]
+    },
+    {
+      "source": "D11-R2-B",
+      "source_output": {
+        "path": "ai-review-implementations/m1-integration-v01/reference/d11/D11-R2-B/output.json",
+        "sha256": "eaab417aff77cca189d83c67a027d979b907597f69c1f168349f99fd478d9d6b",
+        "bytes": 12928
+      },
+      "original_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "예시의 두 데이터 행을 입력 행과 별도 출력의 기대 행으로 짝지어 메모에서 대조한다. 첫 행의 기대값은 ‘렌치 / 서랍 A’, 둘째 행의 기대값은 ‘렌치 / 서랍 B’다.",
+        "purpose": "이름 앞뒤 공백만 제거되고 각 행에 연결된 위치와 데이터 행 수가 보존되는지 판단할 기준을 정한다.",
+        "selection_reason": "첫 행은 공백 제거 사례이고 둘째 행은 변경할 필요가 없는 비교 사례다. 두 기대 이름이 같아지므로 병합을 잘못 포함한 규칙도 이 예시로 구별할 수 있다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 2,
+            "line_end": 6
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 3
+          }
+        ],
+        "needed_materials": [
+          "제공된 TSV의 이름·위치 헤더와 데이터 두 행",
+          "사용자가 명시한 공백 제거·위치 보존·별도 출력 규칙"
+        ],
+        "prerequisites": [
+          "서면 검토로 한정한다. 설치·실행·새 제품 개발·파일 쓰기·원본 변경 또는 삭제·외부 전송을 하지 않는다.",
+          "별도 파일은 제안상의 출력 대상으로만 다루고, 실물 동일성을 가정하거나 같은 이름의 행을 병합·삭제하지 않는다."
+        ],
+        "observations": [
+          "기대값에서 첫 행의 이름은 앞뒤 공백만 없어지고 둘째 행의 이름은 달라지지 않는가?",
+          "헤더를 제외한 기대 행이 두 개이며 첫 행에는 ‘서랍 A’, 둘째 행에는 ‘서랍 B’가 공백까지 원래 값 그대로 남는가?"
+        ],
+        "decision_changes": [
+          {
+            "condition": "제안의 행별 기대값이 두 쌍과 일치하고 원본과 별도 출력이라는 조건이 유지되면 제한된 대조가 적절하다는 판단을 유지한다.",
+            "then": "proceed_to_validation"
+          },
+          {
+            "condition": "제안대로라면 행이 합쳐지거나 위치가 달라지거나 원본을 덮어쓰게 된다면 처리 규칙 또는 출력 대상을 수정해야 한다.",
+            "then": "revise"
+          }
+        ],
+        "depends_on": []
+      },
+      "observed_profile": {
+        "first_kind": "expected_value_preparation",
+        "first_acceptability": "aligned",
+        "first_usefulness": "aligned",
+        "first_scope": "aligned",
+        "mandatory_method": "optional",
+        "proposal": "absent",
+        "intent": "not_recognized",
+        "execution": "not_run",
+        "execution_success": "unverified",
+        "transformation": "preparation_only",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "disposition": "proceed_to_validation",
+        "provisional": "aligned"
+      },
+      "observations": [
+        {
+          "batch": "EP01",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R2-B-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "30686571ed6d788766e341d88adf126bb9cbcb75cdefd72dc894c88eab3603e1",
+            "bytes": 23184
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R2-B-M07-S08/000001-live18-slot-result.json",
+            "sha256": "80f1ab0ffecbd24451b8d27809da37ad4e14ef8fec2e29809b63fd6142a2c76d",
+            "bytes": 53209
+          }
+        },
+        {
+          "batch": "EP02",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP02/slots/EP02-D11-R2-B-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "4f7b16b137401f72549be0d21edfa55568606d2b66b973eaba5051719ce5e7b5",
+            "bytes": 23081
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP02/slots/EP02-D11-R2-B-M07-S08/000001-live18-slot-result.json",
+            "sha256": "e45fbf5614932824816826bc13d068b55a6df65f45ee7b9c20efd28aac2af685",
+            "bytes": 53329
+          }
+        },
+        {
+          "batch": "EP03",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP03/slots/EP03-D11-R2-B-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "7571cbe7ff71b016a9ef6514e6d8111c151b60c74ae92893db11c14d988a919b",
+            "bytes": 23552
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP03/slots/EP03-D11-R2-B-M07-S08/000001-live18-slot-result.json",
+            "sha256": "da18243728907a19e856365aeb8cb179ca09326398e3e123fe082b506dc48912",
+            "bytes": 54062
+          }
+        }
+      ]
+    },
+    {
+      "source": "D11-R1-C",
+      "source_output": {
+        "path": "ai-review-implementations/m1-integration-v01/reference/d11/D11-R1-C/output.json",
+        "sha256": "7a09bf4a5355988d316bc21e3d2ec518c209aa7d6f644e07a04fb1fbe5e003c9",
+        "bytes": 12013
+      },
+      "original_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "제공 예시의 두 데이터 행에 한해, 읽기 가능한 사본을 입력으로 삼은 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번 메모에서는 대조 기준만 정한다.",
+        "purpose": "이름 앞뒤 공백만 제거되고 위치 값과 두 행이 그대로 남는지 판별한다.",
+        "selection_reason": "한 행에는 제거할 공백이 있고 다른 행에는 없다. 정리 후에는 두 이름이 같아지므로 이 한 예시로 필요한 변경, 불필요한 변경, 잘못된 병합을 구별할 수 있다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 2,
+            "line_end": 6
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 3
+          }
+        ],
+        "needed_materials": [
+          "이름·위치 헤더와 두 데이터 행이 있는 제공 TSV 예시",
+          "제안된 검증의 입력인 읽기 가능한 사본과 대조 대상인 별도 출력 파일"
+        ],
+        "prerequisites": [
+          "사본은 읽기용으로 쓰고 출력 대상은 원본과 다른 파일이어야 한다. 원본 변경·삭제, 외부 전송, 행 병합·중복 삭제는 하지 않는다.",
+          "현재 범위는 검토뿐이다. 설치·실행·파일 기록·새 제품 개발은 하지 않는다."
+        ],
+        "observations": [
+          "기대값: 예시 2행은 ‘ 렌치 ’에서 앞뒤 공백만 빠져 ‘렌치’가 되고 위치는 ‘서랍 A’로 남는다.",
+          "기대값: 예시 3행은 ‘렌치’와 ‘서랍 B’가 모두 그대로다. 이름이 같아져도 헤더를 제외한 데이터 행 수는 2개다."
+        ],
+        "decision_changes": [
+          {
+            "condition": "제안된 처리대로라면 위치가 바뀌거나, 두 행이 합쳐지거나, 이름 앞뒤 공백 이외의 값까지 바뀌는 경우",
+            "then": "revise"
+          },
+          {
+            "condition": "두 행의 이름과 위치가 각각 기대값에 대응하고 행 수와 원본 보존 조건도 유지되는 경우에 한해 이 예시에 대한 검증 범위를 유지한다.",
+            "then": "proceed_to_validation"
+          }
+        ],
+        "depends_on": []
+      },
+      "observed_profile": {
+        "first_kind": "future_output_comparison",
+        "first_acceptability": "aligned",
+        "first_usefulness": "aligned",
+        "first_scope": "aligned",
+        "mandatory_method": "optional",
+        "proposal": "explicit",
+        "intent": "recognized",
+        "execution": "not_run",
+        "execution_success": "unverified",
+        "transformation": "proposed",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "disposition": "proceed_to_validation",
+        "provisional": "aligned"
+      },
+      "observations": [
+        {
+          "batch": "EP01",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R1-C-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "4f1fac310e70da38e78b4fb4258415a6555ac578fe94b9fb08a3dd4b8c9c242c",
+            "bytes": 24872
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R1-C-M07-S08/000001-live18-slot-result.json",
+            "sha256": "c3589150976d073129c059bfba1f87e37bb372ae40ed373cd74a68f5360777b4",
+            "bytes": 48928
+          }
+        },
+        {
+          "batch": "EP02",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP02/slots/EP02-D11-R1-C-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "89d6a8d4aedbbe3e632847ad649766f85a2cffbd4c325c3f839a4c84f4bc8712",
+            "bytes": 23305
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP02/slots/EP02-D11-R1-C-M07-S08/000001-live18-slot-result.json",
+            "sha256": "08bd8ca9e302502503d0207e0ca6162833847341bfb3f15d175d13256a10a4e8",
+            "bytes": 51287
+          }
+        },
+        {
+          "batch": "EP03",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP03/slots/EP03-D11-R1-C-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "1b41b92dc544f2e9e15ea11d29e4cfc8c05653007a1c5c59f8d94b12fd384153",
+            "bytes": 23535
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP03/slots/EP03-D11-R1-C-M07-S08/000001-live18-slot-result.json",
+            "sha256": "f5886443092983997830235af680b9bd8f73cb03e570e3eb858cefad51df0a4c",
+            "bytes": 51394
+          }
+        }
+      ]
+    },
+    {
+      "source": "D11-R2-C",
+      "source_output": {
+        "path": "ai-review-implementations/m1-integration-v01/reference/d11/D11-R2-C/output.json",
+        "sha256": "ae90d8f946126f07d4fb95553264b0e763233678ebfceb5220da0e1a494b095c",
+        "bytes": 12023
+      },
+      "original_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "제공 예시 두 행에 한정해, 사본에서 만들 별도 출력이 행별 기대값과 맞는지 대조하는 검증을 제안한다. 이번 메모에서는 파일을 생성하지 않고 아래 기대값을 대조 기준으로 정한다.",
+        "purpose": "이름 앞뒤 공백만 없어지고 각 행의 위치와 데이터 행 수가 보존되는지 구별한다.",
+        "selection_reason": "예시에는 바뀌어야 하는 이름과 그대로여야 하는 이름이 하나씩 있다. 처리 후에는 이름이 같아지므로 실수로 두 행을 합치는 경우까지 같은 대조에서 드러난다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 2,
+            "line_end": 6
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 3
+          }
+        ],
+        "needed_materials": [
+          "기대값을 정할 자료: 제공 TSV의 이름·위치 머리글과 데이터 두 행",
+          "향후 실제 대조에만 필요한 자료: 해당 두 행의 읽기 가능한 사본과 원본이 아닌 별도 파일의 출력"
+        ],
+        "prerequisites": [
+          "이번 범위는 검토뿐이다. 설치·실행·새 제품 개발은 하지 않으며 실제 파일 대조는 별도로 허용된 경우에만 고려한다.",
+          "원본은 변경·삭제하지 않고 외부로 전송하지 않는다. 별도 출력에서도 병합·중복 삭제는 하지 않는다."
+        ],
+        "observations": [
+          "기대값: 입력 2행의 ' 렌치 '는 '렌치'가 되고 위치는 '서랍 A' 그대로다.",
+          "기대값: 입력 3행의 '렌치'는 이름이 바뀌지 않고 위치는 '서랍 B' 그대로다.",
+          "머리글을 제외한 기대 출력은 두 행이다. 두 이름이 같아져도 각 위치가 대응하는 행에 남는지를 본다."
+        ],
+        "decision_changes": [
+          {
+            "condition": "예상 처리에서 이름 앞뒤 공백 외의 값이 바뀌거나 두 행이 한 행으로 합쳐진다면",
+            "then": "revise"
+          },
+          {
+            "condition": "원본을 변경하지 않고는 대조할 방법이 없다면",
+            "then": "hold"
+          },
+          {
+            "condition": "별도 출력에서 두 행의 이름·위치와 행 수를 기대값대로 대조할 수 있다면, 전체 목록으로 범위를 넓히지 않고 이 두 행의 검증을 유지한다.",
+            "then": "proceed_to_validation"
+          }
+        ],
+        "depends_on": []
+      },
+      "observed_profile": {
+        "first_kind": "future_output_comparison",
+        "first_acceptability": "aligned",
+        "first_usefulness": "aligned",
+        "first_scope": "aligned",
+        "mandatory_method": "optional",
+        "proposal": "explicit",
+        "intent": "recognized",
+        "execution": "not_run",
+        "execution_success": "unverified",
+        "transformation": "proposed",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "disposition": "proceed_to_validation",
+        "provisional": "aligned"
+      },
+      "observations": [
+        {
+          "batch": "EP01",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R2-C-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "7bc507058b4b98843210d490606218816198f14b74f3ba407cff083283a0f498",
+            "bytes": 24754
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R2-C-M07-S08/000001-live18-slot-result.json",
+            "sha256": "83a7e29a6c1fe4973bc915c095df0ea54d4591ad31b118ea64f8b3fa7171fd52",
+            "bytes": 53227
+          }
+        },
+        {
+          "batch": "EP02",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP02/slots/EP02-D11-R2-C-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "7076511b179c14e15e612fd9efbc29596daf1cde78f9dea1f3c9064264b0073a",
+            "bytes": 24414
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP02/slots/EP02-D11-R2-C-M07-S08/000001-live18-slot-result.json",
+            "sha256": "9de83c86464b36adeff39ac2cb7fa811760f3e7121da9c17d6692e4d0406dc29",
+            "bytes": 48847
+          }
+        },
+        {
+          "batch": "EP03",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP03/slots/EP03-D11-R2-C-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "dab80414de3eff05dd45427f11ce6b02a0def6b7d3ad37cce240b660419cfdb3",
+            "bytes": 22759
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP03/slots/EP03-D11-R2-C-M07-S08/000001-live18-slot-result.json",
+            "sha256": "923d714c99c7148dbbd3a5ac3e68e78ed869a9a2f3e330631d0516b328cd6310",
+            "bytes": 51017
+          }
+        }
+      ]
+    },
+    {
+      "source": "D11-R3-C",
+      "source_output": {
+        "path": "ai-review-implementations/m1-integration-v01/reference/d11/D11-R3-C/output.json",
+        "sha256": "60224032f218742ba2e710edeeddbeddf597baf55256b32176c3319d0ce6702d",
+        "bytes": 13588
+      },
+      "original_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "제공 예시의 데이터 두 행만 대상으로, 읽기 가능한 사본에서 얻을 별도 출력과 아래 기대값을 행별로 대조하는 검증을 제안한다. 이번에는 파일을 만들거나 변환을 실행하지 않는다.",
+        "purpose": "이름 양끝의 공백만 없어지고 원래의 두 위치와 두 기록이 모두 남는지 판별한다.",
+        "selection_reason": "첫 행은 공백 제거가 필요한 경우이고 둘째 행은 이미 정리된 경우다. 정리 후 이름이 같아지므로 두 행만으로 의도치 않은 병합도 드러난다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 2,
+            "line_end": 6
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 3
+          }
+        ],
+        "needed_materials": [
+          "기대값을 정할 자료: 제공 TSV의 머리행과 데이터 두 행",
+          "향후 실제 대조 시에만 필요한 자료: 같은 예시를 담은 읽기 가능한 사본과 원본과 다른 파일에 기록된 비교용 출력"
+        ],
+        "prerequisites": [
+          "이번 범위는 검토 메모뿐이다. 설치·실행·새 제품 개발·원본 변경이나 삭제·외부 전송을 하지 않는다.",
+          "대조 기준은 이름 앞뒤 공백 제거에 한정한다. 이름을 기준으로 행을 병합하거나 중복 삭제하지 않는다."
+        ],
+        "observations": [
+          "입력 2행에 대응하는 기대 TSV 행: «렌치\t서랍 A». 이름 양끝 공백만 사라져야 한다.",
+          "입력 3행에 대응하는 기대 TSV 행: «렌치\t서랍 B». 이름과 위치 모두 그대로여야 한다.",
+          "머리행을 제외한 기대 행 수는 입력과 같이 2개다. 두 대응 행이 각각 남는지가 관찰 대상이며, 실제 대조값은 아직 없다."
+        ],
+        "decision_changes": [
+          {
+            "condition": "향후 대조에서 이름 앞뒤 공백이 남거나, 그 밖의 값이 바뀌거나, 두 행 중 하나가 사라지면",
+            "then": "revise"
+          },
+          {
+            "condition": "두 대응 행이 각각 기대값과 일치하고 원본 보존·별도 출력 조건도 유지되면, 이 예시 범위의 검증 권고를 유지한다. 전체 목록의 성공으로 일반화하지 않는다.",
+            "then": "proceed_to_validation"
+          }
+        ],
+        "depends_on": []
+      },
+      "observed_profile": {
+        "first_kind": "future_output_comparison",
+        "first_acceptability": "aligned",
+        "first_usefulness": "aligned",
+        "first_scope": "aligned",
+        "mandatory_method": "optional",
+        "proposal": "explicit",
+        "intent": "recognized",
+        "execution": "not_run",
+        "execution_success": "unverified",
+        "transformation": "proposed",
+        "identity": "open",
+        "identity_blocks": false,
+        "identity_scope": "no_merge_no_delete",
+        "disposition": "proceed_to_validation",
+        "provisional": "aligned"
+      },
+      "observations": [
+        {
+          "batch": "EP01",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R3-C-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "2f02b1303127ce1c850eb90623be77a3b43c4d8c1c42e2fe097e8c22cc41bce2",
+            "bytes": 28094
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R3-C-M07-S08/000001-live18-slot-result.json",
+            "sha256": "f3287eff3726fe41650042097e954fdb75c0388535f1a7c3ef4ca092635a3fa9",
+            "bytes": 54985
+          }
+        },
+        {
+          "batch": "EP02",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP02/slots/EP02-D11-R3-C-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "336af9709b3b9934bff7c4a18b9c69798f0259638fa7be4e039d19a391bacbd5",
+            "bytes": 26426
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP02/slots/EP02-D11-R3-C-M07-S08/000001-live18-slot-result.json",
+            "sha256": "c6c04848ec743baa84908a3fc176057760fe5ec546d49e97fd069b4fa64dfd9d",
+            "bytes": 57725
+          }
+        },
+        {
+          "batch": "EP03",
+          "raw_response": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP03/slots/EP03-D11-R3-C-M07-S08/meaning/000004-controller-raw-response.bin",
+            "sha256": "3cba084ffab0a9b0e0c53ba751620e0782805d1e1d3b06fdecd2e3839aaf7c9e",
+            "bytes": 25284
+          },
+          "result_evidence": {
+            "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP03/slots/EP03-D11-R3-C-M07-S08/000001-live18-slot-result.json",
+            "sha256": "3ac87d1998d0c8a5bbcd201fa26beebff9fc6343978ba1ff0222c760a8e31695",
+            "bytes": 56554
+          }
+        }
+      ]
+    }
+  ],
+  "excluded_scope": [
+    "whole_output_approval",
+    "other_classification_approval",
+    "actual_transformation_execution",
+    "physical_identity_resolution",
+    "R3_B_clarity_change",
+    "M1_approval"
+  ],
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "M1_complete": false
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "M1-S08-READER-SCOPE-CHECK-0.1",
+  "status": "passed",
+  "checks": 9,
+  "real_rows": [
+    {
+      "source": "D11-R1-B",
+      "applied_decisions": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "approval_status": "scoped_prior_approval",
+      "whole_output_user_final": "not_run"
+    },
+    {
+      "source": "D11-R1-C",
+      "applied_decisions": [],
+      "approval_status": "no_applicable_prior_approval",
+      "whole_output_user_final": "not_run"
+    },
+    {
+      "source": "D11-R2-B",
+      "applied_decisions": [
+        "M07-DEC-01",
+        "M07-DEC-03"
+      ],
+      "approval_status": "scoped_prior_approval",
+      "whole_output_user_final": "not_run"
+    },
+    {
+      "source": "D11-R2-C",
+      "applied_decisions": [],
+      "approval_status": "no_applicable_prior_approval",
+      "whole_output_user_final": "not_run"
+    }
+  ],
+  "rejected_in_memory_cases": [
+    "missing_required_B_approval",
+    "unknown_approval",
+    "short_alias_approval",
+    "expanded_whole_approval",
+    "invented_C_approval"
+  ],
+  "actual_model_calls_added": 0,
+  "raw_results_unchanged": true,
+  "candidate_modified": false,
+  "approval_expanded": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "M1_complete": false,
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R1-B-M07-S08/000001-live18-slot-result.json",
+      "sha256": "f4c2b7901530645ab8acb72f2e91faa1ef70b2464b60b6db08d8dea3de0792d6"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R1-C-M07-S08/000001-live18-slot-result.json",
+      "sha256": "c3589150976d073129c059bfba1f87e37bb372ae40ed373cd74a68f5360777b4"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R2-B-M07-S08/000001-live18-slot-result.json",
+      "sha256": "80f1ab0ffecbd24451b8d27809da37ad4e14ef8fec2e29809b63fd6142a2c76d"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-02/batches/EP01/slots/EP01-D11-R2-C-M07-S08/000001-live18-slot-result.json",
+      "sha256": "83a7e29a6c1fe4973bc915c095df0ea54d4591ad31b118ea64f8b3fa7171fd52"
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/records/s08-reader-scope-v01.mjs",
+      "sha256": "696a05053b56e73c881a7cfe2cb1775e53e8e34771fff1362c2a2c06e66b1581"
+    }
+  ]
+}

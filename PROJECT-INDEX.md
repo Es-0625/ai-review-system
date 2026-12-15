@@ -1,5 +1,15 @@
 # 문서 색인
 
+**M1 미완료 · S08 실제 18/18 유효·6자료 3회 판단 일치 · 전체 대화 실행 02 환경 통과·실제 비교 진행.**
+
+[S08 실제 결과](ai-review-runs/m1-completion-v01/s08-actual-result-v01.md) · [의미 확인 두 항목](ai-review-runs/m1-completion-v01/pending-s08-meaning-review-v02.md) · [전체 대화 경로 보완](ai-review-runs/m1-completion-v01/wholeflow-runtime-path-result-v01.md) · [실행 02 환경 통과](ai-review-runs/m1-completion-v01/wholeflow-v02-environment-result-v01.md)
+
+정식 09의 2108/2108 통과 근거를 사용한 고정 실제 18건과 읽기 전용 감사 188개가 통과했습니다. 612/612 개발 기대표 대조는 204후보의 반복 관측이며 의미 정확도 100%가 아닙니다. 수집기의 정식 승인 ID와 C의 승인 없음 처리를 보완했고 중간 검사 실패를 보존했습니다. 최초 전체 대화 실행은 같은 파일의 경로 구분자 표기 불일치로 환경에서 차단돼 모델 호출 0·156개 미실행이었습니다. 새 좌표 작성 경계만 보완하고 로컬 5/5 및 새 환경 검사를 통과해 실행 02의 전체 대화를 시작했습니다. 최종 대화 결과는 아직 집계하지 않았습니다. R02 P01–P04는 입력 표현 동등성만 확인됐습니다. F01 대표 네 판단과 M07 DEC01–DEC03의 한정 승인, R3-B undetermined를 유지합니다. M07-U01은 원문 첫 행동에서 미래 사용 의도가 확인되지 않는다는 한정 권고로 갱신했고 U02 권고는 유지했으며 두 항목은 사용자 확인 대기입니다. 전체 user_final not_run, 승인 확대 false입니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 문서 색인
+
 **M1 미완료 · 정식 09: 140파일·2108/2108 통과 · S08 실제 평가 진행 중 · 전체 대화 진입 연결 준비.**
 
 [정식 09 결과](ai-review-runs/m1-completion-v01/formal09-result-v01.md) · [전체 대화 진입 계획](ai-review-runs/m1-completion-v01/wholeflow-actual-entry-plan-v01.md)

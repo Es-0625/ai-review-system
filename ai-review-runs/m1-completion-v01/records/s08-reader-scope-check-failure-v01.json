@@ -1,0 +1,21 @@
+{
+  "schema_version": "M1-S08-READER-SCOPE-CHECK-FAILURE-0.1",
+  "status": "failed",
+  "stage": "read_only_local_check",
+  "command": "node records/check-s08-reader-scope-v01.mjs",
+  "exit_code": 1,
+  "observed_error": "TypeError: Cannot read properties of undefined (reading 'D11-R1-B')",
+  "observation_kind": "captured_tool_result_not_reconstructed_raw_log",
+  "cause": "approval_scope is on the pinned outer live plan manifest, not the base semantic plan manifest",
+  "source": {
+    "name": "check-s08-reader-scope-v01.mjs",
+    "sha256": "e4ad10ca3304630eaf54b41589824fc213f1bdb9ccc1acc6718b0259ddc3626d"
+  },
+  "actual_model_calls_added": 0,
+  "raw_results_modified": false,
+  "candidate_modified": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}
