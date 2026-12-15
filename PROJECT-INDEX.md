@@ -1,5 +1,11 @@
 # 문서 색인
 
+## M1 정식 04 중간 관측
+
+[시간 초과 관측](ai-review-runs/m1-completion-v01/formal04-timeout-observation-v01.md) · [경계 검사 보완안](ai-review-runs/m1-completion-v01/formal04-boundary-followup-v01.md) · [일반 M07 설계](ai-review-runs/m1-completion-v01/general-m07-followup-plan-v01.md) · [시나리오 범위 대조](ai-review-runs/m1-completion-v01/scenario-inventory-v01.md)
+
+진행 스냅샷입니다. 필수 10/10은 앞서 통과했지만 전체 검사는 아직 끝나지 않았습니다. 시간 초과를 기능 통과로 바꾸지 않으며 S08 실제 평가는 미실행입니다. 적용 전 사본·일반 M07 설계와 기존 통과 결과를 구분합니다.
+
 ## M1 실패 진단·정책 0.6 관련 검사
 
 [정책·시험 자료 보완과 로컬 결과](ai-review-runs/m1-completion-v01/fixture-profile-local-result-v01.md) — 원래 정식 03의 실패·취소와 전체 증명 미발급은 유지합니다. 관련 국소 검사도 정식 전체 통과를 뜻하지 않습니다. 실제 모델 호출 0회이며, 새 정식 전체 증명이 있어야 S08 환경·전송 확인과 실제 평가를 진행합니다.

@@ -1,5 +1,15 @@
 # 현재 진행 상태
 
+**M1 미완료 · 정식 04 실행 중 · 전체 67/136 파일 완료 관측 · 시간 초과 1건 · 전체 증명 없음.**
+
+[시간 초과 관측](ai-review-runs/m1-completion-v01/formal04-timeout-observation-v01.md) · [경계 검사 보완안](ai-review-runs/m1-completion-v01/formal04-boundary-followup-v01.md) · [일반 M07 설계](ai-review-runs/m1-completion-v01/general-m07-followup-plan-v01.md) · [시나리오 범위 대조](ai-review-runs/m1-completion-v01/scenario-inventory-v01.md)
+
+진행 스냅샷입니다. 필수 10/10은 앞서 통과했지만 전체 검사는 아직 끝나지 않았습니다. 시간 초과를 기능 통과로 바꾸지 않으며 S08 실제 평가는 미실행입니다. 적용 전 사본·일반 M07 설계와 기존 통과 결과를 구분합니다.
+
+F01 확인은 N01·N02·N03·B01 대표 판단에 한정합니다. R3-B undetermined와 기존 DEC01–DEC03 범위를 유지하고 M1 전체 승인을 추가하지 않습니다.
+
+## 이전 관련 검사 결과
+
 **M1 미완료 · 원래 실패 8파일 분리 진단 46/46 통과 · 정책 0.6 관련 검사 53/53 통과, 판정 passed · F01 대표 의미 4항목 확인.**
 
 [정책·시험 자료 보완과 로컬 결과](ai-review-runs/m1-completion-v01/fixture-profile-local-result-v01.md) · [일반 M07 잔여 연결](ai-review-runs/m1-completion-v01/general-m07-source-audit-v01.md)

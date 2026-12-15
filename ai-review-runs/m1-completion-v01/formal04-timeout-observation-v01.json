@@ -1,0 +1,73 @@
+{
+  "schema_version": "M1-FORMAL04-TIMEOUT-OBSERVATION-0.1",
+  "case": "latency SPEC01 orphan proposed report cannot be covered by an older receipt",
+  "test_file": "candidate/test/m07-latency-finalization-boundaries.test.mjs",
+  "current_native_timeout_ms": 45000,
+  "current_duration_ms": 45007.158,
+  "prior_diagnostic_duration_ms": 46689.479,
+  "test_file_sha256": "c1aa3d1191478c4b08750f5fa089239cfb838f965be14c0a969c36b3ada448c7",
+  "test_file_bytes_unchanged": true,
+  "prior_candidate_sha256": "222b1dd2b68498006facd88fa2416dda7503d37a57438b6e4b82b89e6b8654ee",
+  "current_candidate_sha256": "67f417e9827434ca58d08af058a2c32de05f6db32685099a51aa366963538712",
+  "case_in_fixed_ten": false,
+  "performance_requirement": null,
+  "formal_guard_applies_to": [
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T07",
+    "T08"
+  ],
+  "live_stream_prefix": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-04/full/native-events.jsonl",
+    "bytes": 2289247,
+    "sha256": "d0b9dc186105264b618e3494ed51219b4e1ea9bbefba6a7a42500d5a5e206d78",
+    "whole_stream_terminal_claimed": false,
+    "verification": "sha256 of exactly the first recorded bytes in the final stream"
+  },
+  "source_records": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/isolated-full-failure-diagnostic-v02-D04/native-events.jsonl",
+      "sha256": "9461fd0f99c1b0d0f9d8859ead097ff806e30a2edea6c8e286fed91c7d8c32a7"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/isolated-full-failure-diagnostic-v02-D04/input.json",
+      "sha256": "75d2776b8eb87c2b774f61d11fae3e1ed2f288560b6a15b656ff66e7dc67a4bd"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-plan-03/plan.json",
+      "sha256": "d97687999a696c6c1e1733b5900d3d34041364e9ab0f6b5be530304bbbc13f7a"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-plan-04/plan.json",
+      "sha256": "f81b28e920e49414a70f0f18f88acbe597d455380ede49b3a85b751e7d3049f9"
+    }
+  ],
+  "functional_assertion_failure_observed": false,
+  "functional_pass_claimed": false,
+  "formal_run_still_active_at_capture": true,
+  "candidate_or_policy_changed": false,
+  "extra_execution_started": false,
+  "actual_model_calls_added": 0,
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "reported_native_outcomes": [
+    {
+      "source": "current_native_event",
+      "passed": false,
+      "duration_ms": 45007.158,
+      "error_type": "testTimeoutFailure",
+      "error_message": "test timed out after 45000ms"
+    },
+    {
+      "source": "prior_isolated_native_event",
+      "passed": true,
+      "duration_ms": 46689.479,
+      "error_type": null,
+      "error_message": null
+    }
+  ],
+  "public_redaction": "Native event bodies and process metadata remain local; measured outcomes and source hashes are retained."
+}
