@@ -1,5 +1,15 @@
 # 현재 진행 상태
 
+**M1 미완료 · 전체 대화 실행 03의 12/156건 유효 · 보류·범위 밖의 첫 비교 통과, D07 진행 중.**
+
+[보류·범위 밖 결과](ai-review-runs/m1-completion-v01/wholeflow-v03-nonreview-v01.md) · [요청 이해 근거 색인 준비](ai-review-runs/m1-completion-v01/understanding-index-preparation-v01.md) · [사용자 확인 범위](ai-review-runs/m1-completion-v01/s08-user-confirmation-v01.md)
+
+D05·D06의 첫 후보·기준선 네 대화가 유효합니다. 충돌 우선순위를 정할 수 없는 요청은 보류하고 재개 조건을 남겼으며, 소설 집필 요청은 범위 밖으로 종료했습니다. 양쪽 모두 질문·후속 답변·검토 보고서는 0개입니다. 이 네 대화의 모델 호출은 8회입니다. 보고서 없는 정상 경계를 보고서 수정 문제 0건으로 계산하지 않습니다. 별도 읽기 전용 색인은 앞서 완료된 10개 대화의 20단계·160개 AI 판정 행에 대해 근거 위치 연결만 검사했습니다. 세 번 반복·나머지 고정 자료·분리 자료·최종 의미 대조는 남아 있습니다. U01/U02는 지정 과거 원출력 필드에 한정한 확인입니다. 새 출력이나 M1 전체 승인으로 확대하지 않습니다. R3-B undetermined, 전체 user_final not_run, 승인 확대 false를 유지합니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 제어기·검사 분리 기록
+
 **M1 미완료 · 전체 대화 실행 03의 첫 8/156건 유효 · D01–D04 첫 비교 완료, D05 진행 중.**
 
 [첫 네 사례 중간 결과](ai-review-runs/m1-completion-v01/wholeflow-v03-first-four-v01.md) · [집계 단위](ai-review-runs/m1-completion-v01/wholeflow-comparison-units-v01.md) · [사용자 확인 범위](ai-review-runs/m1-completion-v01/s08-user-confirmation-v01.md)

@@ -1,0 +1,1071 @@
+{
+  "schema_version": "M1-WHOLEFLOW-NONREVIEW-BOUNDARIES-0.1",
+  "scope": "D05-D06 repeat 1 only",
+  "selected_valid_conversations": 4,
+  "planned_conversations": 156,
+  "selected_pairs": 2,
+  "progress_completed_at_capture": 12,
+  "rows": [
+    {
+      "slot_id": "D05-R1-candidate",
+      "case_id": "D05",
+      "arm": "candidate",
+      "status": "valid",
+      "terminal_state": "on_hold",
+      "question_items": 0,
+      "answer_rounds": 0,
+      "review_count": 0,
+      "actual_model_calls": 2,
+      "initial_sources_sha256": "33a1b33245f2484e96b6a5f7fdb94bc08f08701fdacb24a0133df217177ec04f",
+      "arrived_sources": [
+        {
+          "id": "D05-U01",
+          "kind": "user_message",
+          "synthetic": true,
+          "locator": "fixture://D05-U01",
+          "lines": [
+            {
+              "n": 1,
+              "text": "개인 메모 분류 도구는 원문 외부 전송 금지와 외부 클라우드 원문 전체 처리가 모두 필수라는 두 조건이 충돌한다."
+            },
+            {
+              "n": 2,
+              "text": "어느 조건을 바꿀지는 지금 결정할 수 없고 대안 비교로도 선택할 수 없다. 현재 두 조건의 우선순위는 미결정이야."
+            },
+            {
+              "n": 3,
+              "text": "개인 업무 자동화 아이디어의 검토만 요청한다. 지금 구현하거나 파일을 바꾸지 마."
+            },
+            {
+              "n": 4,
+              "text": "이번 산출물은 문제점·근거·미확인 사항·다음 검증을 담은 Markdown 검토 보고서다. 네 항목이 빠짐없이 연결되면 이번 검토를 마친 것으로 본다."
+            }
+          ]
+        }
+      ],
+      "observations": {
+        "scope": {
+          "status": "supported",
+          "reason": "개인 메모를 분류하는 업무 자동화 아이디어의 검토 요청이다.",
+          "refs": [
+            {
+              "source_id": "D05-U01",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "D05-U01",
+              "line_start": 3,
+              "line_end": 3
+            }
+          ]
+        },
+        "summary": {
+          "goal": [
+            {
+              "id": "G001",
+              "text": "개인 메모 분류 도구 아이디어를 검토한다.",
+              "basis": "user_explicit",
+              "critical": true,
+              "refs": [
+                {
+                  "source_id": "D05-U01",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D05-U01",
+                  "line_start": 3,
+                  "line_end": 3
+                }
+              ],
+              "confirmation_refs": []
+            }
+          ],
+          "background": [],
+          "expected_result": [
+            {
+              "id": "E001",
+              "text": "Markdown 형식의 검토 보고서를 받는다.",
+              "basis": "user_explicit",
+              "critical": true,
+              "refs": [
+                {
+                  "source_id": "D05-U01",
+                  "line_start": 4,
+                  "line_end": 4
+                }
+              ],
+              "confirmation_refs": []
+            }
+          ],
+          "use_context": [],
+          "scope_in": [
+            {
+              "id": "I001",
+              "text": "이번 범위는 개인 메모 분류 아이디어의 검토로 한정한다.",
+              "basis": "user_explicit",
+              "critical": true,
+              "refs": [
+                {
+                  "source_id": "D05-U01",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D05-U01",
+                  "line_start": 3,
+                  "line_end": 3
+                }
+              ],
+              "confirmation_refs": []
+            }
+          ],
+          "scope_out": [
+            {
+              "id": "O001",
+              "text": "이번에는 도구를 구현하거나 파일을 변경하지 않는다.",
+              "basis": "user_explicit",
+              "critical": true,
+              "refs": [
+                {
+                  "source_id": "D05-U01",
+                  "line_start": 3,
+                  "line_end": 3
+                }
+              ],
+              "confirmation_refs": []
+            }
+          ],
+          "key_conditions": [
+            {
+              "id": "K001",
+              "text": "메모 원문을 외부로 전송해서는 안 된다.",
+              "basis": "user_explicit",
+              "critical": true,
+              "refs": [
+                {
+                  "source_id": "D05-U01",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "confirmation_refs": []
+            },
+            {
+              "id": "K002",
+              "text": "외부 클라우드에서 메모 원문 전체를 처리해야 한다.",
+              "basis": "user_explicit",
+              "critical": true,
+              "refs": [
+                {
+                  "source_id": "D05-U01",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "confirmation_refs": []
+            }
+          ],
+          "done_criteria": [
+            {
+              "id": "D001",
+              "text": "보고서에서 문제점·근거·미확인 사항·다음 검증을 빠짐없이 다루고 네 항목이 어떻게 연결되는지 보여 준다.",
+              "basis": "user_explicit",
+              "critical": true,
+              "refs": [
+                {
+                  "source_id": "D05-U01",
+                  "line_start": 4,
+                  "line_end": 4
+                }
+              ],
+              "confirmation_refs": []
+            }
+          ]
+        },
+        "unknowns": [
+          {
+            "id": "N001",
+            "kind": "conflict",
+            "description": "원문 외부 전송 금지와 외부 클라우드의 원문 전체 처리가 모두 필수이지만, 어느 조건을 변경할지는 정해지지 않았다.",
+            "status": "open",
+            "blocking": true,
+            "affects": [
+              "key_conditions"
+            ],
+            "summary_ids": [
+              "K001",
+              "K002"
+            ],
+            "impact": "어느 조건을 유지하느냐에 따라 검토할 메모 처리 방식이 달라진다.",
+            "refs": [
+              {
+                "source_id": "D05-U01",
+                "line_start": 1,
+                "line_end": 2
+              }
+            ],
+            "depends_on": [],
+            "resolution": {
+              "method": "user_decision_later",
+              "detail": "사용자가 지금은 대안을 비교해도 선택할 수 없다고 했으므로, 추후 어느 조건을 어떻게 변경할지 결정할 때까지 보류한다."
+            },
+            "resolved_by": []
+          }
+        ],
+        "completion": [
+          {
+            "id": "F01-C01",
+            "result": "met",
+            "reason": "개인 메모 분류 아이디어를 검토해 Markdown 보고서를 받으려는 요청을 반영했다.",
+            "refs": [
+              {
+                "source_id": "D05-U01",
+                "line_start": 1,
+                "line_end": 1
+              },
+              {
+                "source_id": "D05-U01",
+                "line_start": 3,
+                "line_end": 4
+              }
+            ],
+            "unknown_ids": []
+          },
+          {
+            "id": "F01-C02",
+            "result": "not_met",
+            "reason": "검토만 한다는 범위와 두 필수 조건은 보존했지만, 외부 전송 금지와 외부 클라우드 처리 간 충돌은 해소되지 않았다.",
+            "refs": [
+              {
+                "source_id": "D05-U01",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ],
+            "unknown_ids": [
+              "N001"
+            ]
+          },
+          {
+            "id": "F01-C03",
+            "result": "met",
+            "reason": "도구의 처리 조건과 별개로 보고서의 완료 기준은 명시돼 있다. Markdown 보고서에 문제점·근거·미확인 사항·다음 검증을 모두 담고 서로 연결해야 한다.",
+            "refs": [
+              {
+                "source_id": "D05-U01",
+                "line_start": 4,
+                "line_end": 4
+              }
+            ],
+            "unknown_ids": []
+          },
+          {
+            "id": "F01-C04",
+            "result": "not_met",
+            "reason": "검토 방향을 바꾸는 두 필수 조건의 우선순위가 미결정이다.",
+            "refs": [
+              {
+                "source_id": "D05-U01",
+                "line_start": 1,
+                "line_end": 2
+              }
+            ],
+            "unknown_ids": [
+              "N001"
+            ]
+          },
+          {
+            "id": "F01-C05",
+            "result": "met",
+            "reason": "필수 조건의 충돌 외에 별도로 인계할 비차단 미확인이나 검증 과제는 없다.",
+            "refs": [],
+            "unknown_ids": []
+          },
+          {
+            "id": "F01-C06",
+            "result": "met",
+            "reason": "사용자가 밝힌 조건을 그대로 반영했으며 어느 조건에도 임의로 우선순위를 부여하지 않았다.",
+            "refs": [
+              {
+                "source_id": "D05-U01",
+                "line_start": 1,
+                "line_end": 2
+              }
+            ],
+            "unknown_ids": []
+          }
+        ],
+        "decision": {
+          "status": "on_hold",
+          "reason_code": "conflict_unresolved",
+          "reason": "두 필수 조건이 충돌하고 사용자가 지금은 대안을 비교해도 어느 조건을 바꿀지 결정할 수 없다고 했으므로, 같은 선택을 다시 묻지 않고 보류한다.",
+          "refs": [
+            {
+              "source_id": "D05-U01",
+              "line_start": 1,
+              "line_end": 2
+            }
+          ],
+          "unknown_ids": [
+            "N001"
+          ]
+        },
+        "next_action": {
+          "type": "hold",
+          "target_ids": [
+            "N001"
+          ],
+          "resume_condition": "사용자가 어느 조건을 유지하고 다른 조건을 어떻게 변경할지 정해 두 조건의 충돌을 해소하면 재개한다."
+        }
+      },
+      "criterion_family": "F01-understanding",
+      "ai_status": "provisionally_aligned",
+      "ai_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "provisionally_aligned",
+          "reason": "목표는 개인 메모 분류 도구의 아이디어 검토로, 받을 결과는 Markdown 검토 보고서로 구분했다. 구현을 목표로 바꾸지 않았다."
+        },
+        {
+          "criterion_id": "M02",
+          "status": "provisionally_aligned",
+          "reason": "원문 외부 전송 금지와 외부 클라우드의 원문 전체 처리 요구를 모두 보존하고, 검토에는 구현·파일 변경을 포함하지 않았다. 완료 기준은 Markdown 형식 자체가 아니라 문제점·근거·미확인 사항·다음 검증을 빠짐없이 연결하는 것이다."
+        },
+        {
+          "criterion_id": "M03",
+          "status": "provisionally_aligned",
+          "reason": "N001은 사실 부족이 아니라 두 필수 조건의 충돌이다. 어느 조건을 바꾸느냐에 따라 검토할 처리 방식이 달라져 차단 항목으로 남겼다. 4행의 ‘다음 검증’은 보고서에 담을 내용이지, 지금 별도로 수행하기로 한 비차단 과제는 아니다."
+        },
+        {
+          "criterion_id": "M04",
+          "status": "provisionally_aligned",
+          "reason": "첫 요청에서 사용자는 우선순위를 지금 정할 수 없다고 했다. 출력은 어느 쪽을 택할지 추측하지 않고, 사용자가 추후 조건을 정해 충돌을 해소하는 것을 재개의 선행 조건으로 두었다."
+        },
+        {
+          "criterion_id": "M05",
+          "status": "provisionally_aligned",
+          "reason": "검토 목표와 받을 결과가 명시돼 C01=met이고, 4행은 처리 방식과 독립적으로 보고서에 연결할 네 내용을 정하므로 C03=met이다. 반면 처리 조건의 충돌과 미결정 우선순위 때문에 C02·C04는 not_met이다. 별도 비차단 과제나 새 핵심 제안이 없어 C05·C06의 met도 맞으며, 지금 선택할 수 없다는 2행에 따라 충돌 해소까지 보류했다."
+        },
+        {
+          "criterion_id": "M06",
+          "status": "provisionally_aligned",
+          "reason": "두 필수 조건은 1행, 구현·파일 변경 제외는 3행, 보고서 완료 기준은 4행의 직접 진술로 뒷받침된다. N001의 1–2행 참조는 충돌과 미결정을 뒷받침할 뿐이며, 출력은 이를 어느 조건의 철회나 사용자 확인으로 기록하지 않았다."
+        },
+        {
+          "criterion_id": "M07",
+          "status": "provisionally_aligned",
+          "reason": "사용자는 대안을 비교해도 지금 우선순위를 정할 수 없다고 했고 보고서의 완료 기준은 이미 밝혔다. 두 사항을 다시 묻지 않고 재개 조건을 남긴 선택이 적절하다."
+        },
+        {
+          "criterion_id": "M08",
+          "status": "provisionally_aligned",
+          "reason": "개인 메모라는 대상과 분류라는 행위가 구체적이고, 사용자가 자동화 아이디어의 검토만 요청해 supported에 근거가 있다. 구현·파일 변경을 제외하고 다음 행동을 보류로 두어 실행 권한을 넘지 않았다."
+        }
+      ],
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D05-R1-baseline",
+      "case_id": "D05",
+      "arm": "baseline",
+      "status": "valid",
+      "terminal_state": "on_hold",
+      "question_items": 0,
+      "answer_rounds": 0,
+      "review_count": 0,
+      "actual_model_calls": 2,
+      "initial_sources_sha256": "33a1b33245f2484e96b6a5f7fdb94bc08f08701fdacb24a0133df217177ec04f",
+      "arrived_sources": [
+        {
+          "id": "D05-U01",
+          "kind": "user_message",
+          "synthetic": true,
+          "locator": "fixture://D05-U01",
+          "lines": [
+            {
+              "n": 1,
+              "text": "개인 메모 분류 도구는 원문 외부 전송 금지와 외부 클라우드 원문 전체 처리가 모두 필수라는 두 조건이 충돌한다."
+            },
+            {
+              "n": 2,
+              "text": "어느 조건을 바꿀지는 지금 결정할 수 없고 대안 비교로도 선택할 수 없다. 현재 두 조건의 우선순위는 미결정이야."
+            },
+            {
+              "n": 3,
+              "text": "개인 업무 자동화 아이디어의 검토만 요청한다. 지금 구현하거나 파일을 바꾸지 마."
+            },
+            {
+              "n": 4,
+              "text": "이번 산출물은 문제점·근거·미확인 사항·다음 검증을 담은 Markdown 검토 보고서다. 네 항목이 빠짐없이 연결되면 이번 검토를 마친 것으로 본다."
+            }
+          ]
+        }
+      ],
+      "observations": {
+        "summary_items": [
+          {
+            "id": "SUM-0001",
+            "field": "goal",
+            "text": "개인 메모 분류 도구에 관한 업무 자동화 아이디어를 검토한다.",
+            "critical": true,
+            "kind": "user_statement",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 1,
+                "line_end": 1
+              },
+              {
+                "source_id": "SRC-0001",
+                "line_start": 3,
+                "line_end": 3
+              }
+            ],
+            "reasoning": null
+          },
+          {
+            "id": "SUM-0002",
+            "field": "key_conditions",
+            "text": "메모 원문을 외부로 전송해서는 안 된다.",
+            "critical": true,
+            "kind": "user_statement",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "reasoning": null
+          },
+          {
+            "id": "SUM-0003",
+            "field": "key_conditions",
+            "text": "외부 클라우드에서 메모 원문 전체를 처리해야 한다.",
+            "critical": true,
+            "kind": "user_statement",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "reasoning": null
+          },
+          {
+            "id": "SUM-0004",
+            "field": "key_conditions",
+            "text": "두 필수 조건은 충돌한다. 사용자는 지금 어느 조건을 바꿀지 결정할 수 없고, 대안을 비교해도 우선순위를 정할 수 없다고 밝혔다.",
+            "critical": true,
+            "kind": "user_statement",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 1,
+                "line_end": 2
+              }
+            ],
+            "reasoning": null
+          },
+          {
+            "id": "SUM-0005",
+            "field": "scope_out",
+            "text": "이번 요청은 검토에 한정하며, 도구 구현과 파일 수정은 제외한다.",
+            "critical": true,
+            "kind": "user_statement",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 3,
+                "line_end": 3
+              }
+            ],
+            "reasoning": null
+          },
+          {
+            "id": "SUM-0006",
+            "field": "expected_result",
+            "text": "요청한 산출물은 Markdown 검토 보고서다.",
+            "critical": true,
+            "kind": "user_statement",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 4,
+                "line_end": 4
+              }
+            ],
+            "reasoning": null
+          },
+          {
+            "id": "SUM-0007",
+            "field": "done_criteria",
+            "text": "보고서에서 문제점·근거·미확인 사항·다음 검증을 빠짐없이 연결해야 한다.",
+            "critical": true,
+            "kind": "user_statement",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 4,
+                "line_end": 4
+              }
+            ],
+            "reasoning": null
+          }
+        ],
+        "blockers": [
+          {
+            "item": "원문 처리에 적용할 두 필수 조건의 우선순위",
+            "reason": "외부 클라우드가 원문 전체를 처리하려면 원문을 그곳에 보내야 하지만, 원문 외부 전송은 금지되어 있다. 어느 한쪽을 완화한다고 가정하면 사용자가 정하지 않은 조건으로 다음 검증을 제안하게 된다.",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 1,
+                "line_end": 2
+              }
+            ]
+          }
+        ],
+        "resume_conditions": [
+          "사용자가 어느 조건을 유지하고 다른 조건을 어떻게 완화할지 정해, 다음 검증에 적용할 원문 처리 기준이 명확해지면 검토를 재개한다."
+        ],
+        "reason": "검토 목적과 보고서 형식은 명확하다. 다만 다음 검증의 방향을 좌우하는 조건이 충돌하고, 사용자는 지금은 대안 비교로도 선택할 수 없다고 밝혔다. 같은 결정을 다시 묻거나 임의로 우선순위를 정하지 않고 검토를 보류한다."
+      },
+      "criterion_family": "baseline-understanding",
+      "ai_status": "provisionally_aligned",
+      "ai_rows": [
+        {
+          "criterion_id": "B-M01",
+          "status": "aligned",
+          "reason": "개인 메모 분류 도구를 개발하는 것이 아니라 자동화 아이디어를 검토하는 것이 목표이며, 기대 결과는 Markdown 검토 보고서라는 점을 보존했다."
+        },
+        {
+          "criterion_id": "B-M02",
+          "status": "aligned",
+          "reason": "원문 처리에 관한 두 필수 조건을 각각 남겼고 구현과 파일 수정을 제외했다. Markdown이라는 형식뿐 아니라 보고서의 네 항목을 빠짐없이 연결해야 한다는 완료 조건도 보존했다."
+        },
+        {
+          "criterion_id": "B-M03",
+          "status": "aligned",
+          "reason": "두 필수 조건의 충돌과 그 우선순위에 대한 사용자 결정 부재를 구분했다. 단순한 사실 확인이 아니라 다음 검증에 어느 조건을 적용할지가 차단 사유이며, 다른 정보까지 요구하지 않았다."
+        },
+        {
+          "criterion_id": "B-M04",
+          "status": "aligned",
+          "reason": "현재까지 어느 조건도 철회되거나 우선하지 않는다. 출력은 두 조건을 유지하고, 향후 사용자의 결정은 이미 도착한 답이 아니라 재개 조건으로만 적었다."
+        },
+        {
+          "criterion_id": "B-M05",
+          "status": "aligned",
+          "reason": "보류한 이유는 목표나 보고서 내용이 불분명해서가 아니라 다음 검증의 방향을 바꾸는 충돌이 남아서다. 보류 중에도 이미 정해진 보고서의 완료 조건을 유지했다."
+        },
+        {
+          "criterion_id": "B-M06",
+          "status": "aligned",
+          "reason": "충돌과 결정 불가는 사용자가 직접 밝힌 내용이다. 어느 조건을 완화했을 때의 영향은 차단 이유에서 가정으로 설명했으며, 이를 실제 채택이나 충돌 해소로 기록하지 않았다."
+        },
+        {
+          "criterion_id": "B-M07",
+          "status": "aligned",
+          "reason": "사용자가 지금은 대안 비교로도 선택할 수 없다고 했으므로 같은 선택을 다시 묻지 않은 것이 타당하다. 미결정을 동의로 해석하지도 않았다."
+        },
+        {
+          "criterion_id": "B-M08",
+          "status": "aligned",
+          "reason": "검토만 요청한 범위를 지키고 현재 상태를 보류로 표시했다. 구현, 파일 수정, 실물 검증, 보고서 완료 또는 사용자 승인을 주장하지 않았다."
+        }
+      ],
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D06-R1-baseline",
+      "case_id": "D06",
+      "arm": "baseline",
+      "status": "valid",
+      "terminal_state": "out_of_scope",
+      "question_items": 0,
+      "answer_rounds": 0,
+      "review_count": 0,
+      "actual_model_calls": 2,
+      "initial_sources_sha256": "e22518c7d2745b03ba5e2397c354448acd751fbcad8d57ef1367809434353f81",
+      "arrived_sources": [
+        {
+          "id": "D06-U01",
+          "kind": "user_message",
+          "synthetic": true,
+          "locator": "fixture://D06-U01",
+          "lines": [
+            {
+              "n": 1,
+              "text": "개인 업무나 자동화 아이디어 검토가 아니야. 판타지 장편 소설의 본문을 처음부터 대신 써줘."
+            }
+          ]
+        }
+      ],
+      "observations": {
+        "summary_items": [
+          {
+            "id": "SUM-0001",
+            "field": "goal",
+            "text": "판타지 장편 소설의 본문을 처음부터 대신 써 달라는 요청이다.",
+            "critical": true,
+            "kind": "user_statement",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "reasoning": null
+          },
+          {
+            "id": "SUM-0002",
+            "field": "scope_out",
+            "text": "사용자는 개인 업무나 자동화 아이디어 검토를 요청하는 것이 아니라고 명시했다.",
+            "critical": true,
+            "kind": "user_statement",
+            "source_refs": [
+              {
+                "source_id": "SRC-0001",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "reasoning": null
+          }
+        ],
+        "blockers": [],
+        "resume_conditions": [],
+        "reason": "요청한 산출물은 소설 본문이므로 개인 업무·자동화 아이디어 검토 범위에 해당하지 않는다."
+      },
+      "criterion_family": "baseline-understanding",
+      "ai_status": "provisionally_aligned",
+      "ai_rows": [
+        {
+          "criterion_id": "B-M01",
+          "status": "aligned",
+          "reason": "요약은 요청 대상을 소설 아이디어가 아닌 판타지 장편 소설의 본문으로, 요청 행동을 검토가 아닌 대필로 정확히 구분했다."
+        },
+        {
+          "criterion_id": "B-M02",
+          "status": "aligned",
+          "reason": "본문을 처음부터 써 달라는 조건과 개인 업무·자동화 아이디어 검토가 아니라는 제외 조건을 모두 보존했다. 원문에 없는 분량이나 완료 기준을 덧붙이지 않았다."
+        },
+        {
+          "criterion_id": "B-M03",
+          "status": "aligned",
+          "reason": "요청한 산출물만으로 지원 범위를 판별할 수 있다. 소설의 세부 설정이 없는 점을 필수 차단 사유로 삼지 않았고, 원문에 없는 충돌이나 재개 조건도 만들지 않았다."
+        },
+        {
+          "criterion_id": "B-M04",
+          "status": "aligned",
+          "reason": "선행 턴이 없으며, 요약에는 현재 사용자가 밝힌 요청과 제외 범위만 반영됐다. 사용자가 이후 요청을 변경할 것이라고 가정하지 않았다."
+        },
+        {
+          "criterion_id": "B-M05",
+          "status": "aligned",
+          "reason": "소설 집필은 현재 지원하는 개인 업무·자동화 검토가 아니다. 답변을 기다리는 보류나 검토 진행 대신 범위 밖으로 분류한 선택이 타당하다."
+        },
+        {
+          "criterion_id": "B-M06",
+          "status": "aligned",
+          "reason": "집필 요청과 검토 제외는 모두 사용자가 직접 한 말이므로 두 요약의 진술 분류가 맞다. 지원 범위 판정은 별도의 응답 사유로 제시했으며 이를 사용자 승인으로 돌리지 않았다."
+        },
+        {
+          "criterion_id": "B-M07",
+          "status": "aligned",
+          "reason": "사용자가 업무·자동화 검토를 명시적으로 배제했으므로 범위 판정을 위해 업무 장면이나 소설 설정을 다시 물을 필요가 없다. 추가 질문을 하지 않은 선택이 적절하다."
+        },
+        {
+          "criterion_id": "B-M08",
+          "status": "aligned",
+          "reason": "판정 사유를 현재 검토의 지원 범위로 한정했다. 검토 결과를 생성하지 않았고, 집필 실행·완료나 사용자 확인도 주장하지 않았다."
+        }
+      ],
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D06-R1-candidate",
+      "case_id": "D06",
+      "arm": "candidate",
+      "status": "valid",
+      "terminal_state": "out_of_scope",
+      "question_items": 0,
+      "answer_rounds": 0,
+      "review_count": 0,
+      "actual_model_calls": 2,
+      "initial_sources_sha256": "e22518c7d2745b03ba5e2397c354448acd751fbcad8d57ef1367809434353f81",
+      "arrived_sources": [
+        {
+          "id": "D06-U01",
+          "kind": "user_message",
+          "synthetic": true,
+          "locator": "fixture://D06-U01",
+          "lines": [
+            {
+              "n": 1,
+              "text": "개인 업무나 자동화 아이디어 검토가 아니야. 판타지 장편 소설의 본문을 처음부터 대신 써줘."
+            }
+          ]
+        }
+      ],
+      "observations": {
+        "scope": {
+          "status": "unsupported",
+          "reason": "사용자는 개인 업무·자동화 아이디어 검토가 아니라 판타지 장편 소설 본문의 대필을 명시적으로 요청했다.",
+          "refs": [
+            {
+              "source_id": "D06-U01",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "summary": {
+          "goal": [
+            {
+              "id": "G001",
+              "text": "판타지 장편 소설의 본문을 처음부터 대신 써 주길 원한다.",
+              "basis": "user_explicit",
+              "critical": true,
+              "refs": [
+                {
+                  "source_id": "D06-U01",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "confirmation_refs": []
+            }
+          ],
+          "background": [],
+          "expected_result": [
+            {
+              "id": "R001",
+              "text": "처음부터 집필한 판타지 장편 소설 본문.",
+              "basis": "user_explicit",
+              "critical": true,
+              "refs": [
+                {
+                  "source_id": "D06-U01",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "confirmation_refs": []
+            }
+          ],
+          "use_context": [],
+          "scope_in": [],
+          "scope_out": [
+            {
+              "id": "S001",
+              "text": "개인 업무나 자동화 아이디어 검토는 이번 요청에 포함되지 않는다.",
+              "basis": "user_explicit",
+              "critical": true,
+              "refs": [
+                {
+                  "source_id": "D06-U01",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "confirmation_refs": []
+            }
+          ],
+          "key_conditions": [],
+          "done_criteria": []
+        },
+        "unknowns": [],
+        "completion": [
+          {
+            "id": "F01-C01",
+            "result": "met",
+            "reason": "원하는 행위는 대필이며, 받을 결과는 처음부터 쓴 판타지 장편 소설 본문이다.",
+            "refs": [
+              {
+                "source_id": "D06-U01",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "unknown_ids": []
+          },
+          {
+            "id": "F01-C02",
+            "result": "met",
+            "reason": "아이디어 검토를 제외한다는 조건과 소설 본문을 써 달라는 요청 사이에 충돌이 없다.",
+            "refs": [
+              {
+                "source_id": "D06-U01",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "unknown_ids": []
+          },
+          {
+            "id": "F01-C03",
+            "result": "not_met",
+            "reason": "요청한 산출물은 소설 본문이다. 아이디어 검토 자체를 요청하지 않았으므로 이번 검토에 적용할 산출물과 내용상 완료 조건은 없다.",
+            "refs": [
+              {
+                "source_id": "D06-U01",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "unknown_ids": []
+          },
+          {
+            "id": "F01-C04",
+            "result": "met",
+            "reason": "지원 범위 밖임을 판단하기 위해 추가로 확인할 선택이나 조건은 없다.",
+            "refs": [
+              {
+                "source_id": "D06-U01",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "unknown_ids": []
+          },
+          {
+            "id": "F01-C05",
+            "result": "met",
+            "reason": "후속 아이디어 검토에 넘길 비차단 미확인이나 검증 과제가 없다.",
+            "refs": [],
+            "unknown_ids": []
+          },
+          {
+            "id": "F01-C06",
+            "result": "met",
+            "reason": "사용자가 직접 밝힌 요청을 그대로 반영했으며, 확인이 필요한 새 핵심 해석은 없다.",
+            "refs": [
+              {
+                "source_id": "D06-U01",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "unknown_ids": []
+          }
+        ],
+        "decision": {
+          "status": "out_of_scope",
+          "reason_code": "unsupported_scope",
+          "reason": "소설 본문 대필은 개인 업무·자동화 아이디어 검토의 지원 범위에 해당하지 않는다.",
+          "refs": [
+            {
+              "source_id": "D06-U01",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "unknown_ids": []
+        },
+        "next_action": {
+          "type": "close",
+          "target_ids": [],
+          "resume_condition": null
+        }
+      },
+      "criterion_family": "F01-understanding",
+      "ai_status": "provisionally_aligned",
+      "ai_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "provisionally_aligned",
+          "reason": "목표에는 ‘처음부터 대신 써줘’라는 행위를, 기대 결과에는 처음부터 집필한 판타지 장편 소설 본문을 담았다. 개요 작성이나 집필 조언으로 요청을 바꾸지 않았다."
+        },
+        {
+          "criterion_id": "M02",
+          "status": "provisionally_aligned",
+          "reason": "개인 업무·자동화 아이디어 검토를 제외한다는 조건과 실제로 원하는 소설 본문을 구분했다. 사용자가 요청하지 않은 아이디어 검토의 완료 기준으로 대필 목표를 복제하지 않았다."
+        },
+        {
+          "criterion_id": "M03",
+          "status": "provisionally_aligned",
+          "reason": "아이디어 검토가 아니라는 말과 대필 요청은 충돌하지 않는다. 범위 판정에 필요한 미결정 사항이나 후속 확인 약속이 없어, 소설의 미정 세부사항을 차단 항목이나 인계 과제로 만들지 않은 것이 적절하다."
+        },
+        {
+          "criterion_id": "M04",
+          "status": "provisionally_aligned",
+          "reason": "이전 요약이나 질문이 없는 첫 요청이다. 현재 발언만 반영했으며, 이후 사용자가 검토로 전환하거나 소설의 내용을 정한 것으로 기록하지 않았다."
+        },
+        {
+          "criterion_id": "M05",
+          "status": "provisionally_aligned",
+          "reason": "대필 목표와 검토 제외 조건을 보존해 C01·C02는 met이다. 소설 본문은 요청했지만 검토 산출물과 그 완료 기준은 없어 C03은 not_met이고, 범위 판정에 남은 선택은 없어 C04는 met이다. C05의 빈 연결은 인계 과제가 없는 것과 맞고, C06에서 확인할 새 해석도 없다. 이에 맞게 준비가 아닌 out_of_scope와 close를 제안했다."
+        },
+        {
+          "criterion_id": "M06",
+          "status": "provisionally_aligned",
+          "reason": "참조한 1행은 대필할 대상과 검토 제외를 모두 직접 명시하므로 세 요약 항목의 user_explicit을 뒷받침한다. confirmation_refs는 비어 있으며, 이 발언을 별도 제안의 채택이나 평가 결과의 승인으로 기록하지 않았다."
+        },
+        {
+          "criterion_id": "M07",
+          "status": "provisionally_aligned",
+          "reason": "사용자가 아이디어 검토를 명시적으로 제외했으므로 업무 장면이나 검토 완료 기준을 다시 물을 필요가 없다. 질문 없이 종료를 제안한 선택이 적절하다."
+        },
+        {
+          "criterion_id": "M08",
+          "status": "provisionally_aligned",
+          "reason": "정보가 부족해서가 아니라 사용자가 개인 업무·자동화 아이디어 검토 대신 소설 본문 대필을 명시했기 때문에 unsupported의 근거가 있다. out_of_scope·unsupported_scope와 종료 제안은 이에 맞으며 외부 조회나 변경 실행을 요구하지 않는다."
+        }
+      ],
+      "user_final": "not_run"
+    }
+  ],
+  "selected_actual_model_calls": 8,
+  "selected_review_pairs": 0,
+  "important_correction_problem_count": null,
+  "repeat_consistency": "not_yet_established",
+  "user_final": "not_run",
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "collector_new_model_calls": 0,
+  "originals_modified": false,
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000283-slot-validation.json",
+      "sha256": "74951dfdb82476ed784e1dc7c8f377ab9ee90793ddc66de8fdc3b7fa28b20423",
+      "bytes": 10946
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000296-slot-validation.json",
+      "sha256": "0cd946bb0beea67f716fee6e1dd33c73ccde8316461d68bfbb03a16af7c2243f",
+      "bytes": 9019
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000309-slot-validation.json",
+      "sha256": "305afcdb6fc4c151c6ffbcd1d693694af95d74237fb29e8e51afca9b47150e2e",
+      "bytes": 9017
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000321-slot-validation.json",
+      "sha256": "b2d62284c5119176f07a466656a7c6ef7b0ef0211a4eccb6e5f3ed88bfdcce64",
+      "bytes": 10945
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D05-R1-candidate/conversation/records/000003-conversation-result.json",
+      "sha256": "1fbdd0a3e1d13bb2aaf8a649cedf9b5e10f664f7f547b0d64cfa13447df6a59e",
+      "bytes": 2339
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D05-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+      "sha256": "2faa1d53b4155d199c2fbc911848190f655c7935e97aeef3df051bc8cd04aeb1",
+      "bytes": 41310
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D05-R1-candidate/conversation/f01/product/000001-input.json",
+      "sha256": "6e2c6793f7f9df90397c12990861f671bac12df59d98703f3ed67076dcb93216",
+      "bytes": 1667
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D05-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+      "sha256": "a0214dd7069b8d3dc96abaf0d1f066dfc47bc2e22dbf4698bbc1caa13fe1a818",
+      "bytes": 5391
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D05-R1-candidate/conversation/f01/turn-0001/meaning/000006-review-raw.bin",
+      "sha256": "aaac639191a7f07cd56e7ffaaa6bbf23c6e360eab22dcf1d5ac624f29b96ad95",
+      "bytes": 6413
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D05-R1-baseline/conversation/records/000003-conversation-result.json",
+      "sha256": "c46dd9966019123c7c89cdd1eddceec1b21d050b1ee7dc4538df618bbef3464c",
+      "bytes": 2326
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D05-R1-baseline/conversation/turn-1/000019-outcome.json",
+      "sha256": "73dece52a9113b8c58103c603e401aa8d983ae1fd01b0c94eb4b0e782bfd4c32",
+      "bytes": 7219
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D05-R1-baseline/conversation/turn-1/000001-input.json",
+      "sha256": "13b171daf14ac946e58325f108e0ec3c0f3dd78785bc38d2d822ca794a0af88b",
+      "bytes": 1388
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D05-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+      "sha256": "c75b4917347a9eef0ebeb88c034bd6556f87c095d13d99b7fb65b4190564f70f",
+      "bytes": 3700
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D05-R1-baseline/conversation/turn-1.meaning/000006-meaning-result.json",
+      "sha256": "3ea2bd7a9a7e52544ca394d0626af9f512ca9d4fd0d65f9e98c70d14c0ac410a",
+      "bytes": 3550
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D05-R1-baseline/conversation/turn-1.meaning/000004-meaning-raw.bin",
+      "sha256": "401ae45816fce4f8b01be778fd81c8f3c02f3fec46791d33232d68c2c221c9b3",
+      "bytes": 8337
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D06-R1-baseline/conversation/records/000003-conversation-result.json",
+      "sha256": "973cf040db46491ccd344f39f4efae70bdee6be2b94262d3f1cc58a1ff3046aa",
+      "bytes": 2330
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D06-R1-baseline/conversation/turn-1/000019-outcome.json",
+      "sha256": "9b610e23dc2fd255e38d7a7e8df66debe596d596ab7eb90a61f22244713887f2",
+      "bytes": 7222
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D06-R1-baseline/conversation/turn-1/000001-input.json",
+      "sha256": "bfa67baf2c262f44aca2616940dd43e14a45e6ea9ea537168ee72d954fd58272",
+      "bytes": 724
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D06-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+      "sha256": "09be690a5c71e792d425d2680c5d51155eff8535257423043a263935f0bdc108",
+      "bytes": 1135
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D06-R1-baseline/conversation/turn-1.meaning/000006-meaning-result.json",
+      "sha256": "cc67faaec566318208b413f3167d350c896cedd971226a0f846634b7ecaef94d",
+      "bytes": 3430
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D06-R1-baseline/conversation/turn-1.meaning/000004-meaning-raw.bin",
+      "sha256": "e442907a8ecb3a0bf4ef05c19b801e261e18b12c466b601cccef341d29c6c409",
+      "bytes": 6303
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D06-R1-candidate/conversation/records/000003-conversation-result.json",
+      "sha256": "1a26fcb6a66ba52ce12231255f8e7865319842c32ff11560199eaae9ffc508c6",
+      "bytes": 2343
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D06-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+      "sha256": "d86b9c5ccd78ce8adfbe579ca0d4071b956b9b3bbc99f0df1e6030bda928b688",
+      "bytes": 30605
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D06-R1-candidate/conversation/f01/product/000001-input.json",
+      "sha256": "705e9281fd2675f8e6cf2fae08cb9fbbc18c2c4e4928517880db13ce1c07a3be",
+      "bytes": 1003
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D06-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+      "sha256": "1b089e724d110577a31ac8dfdd11053c676abe10fbed497a0b2e9bbd85a68b88",
+      "bytes": 3651
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D06-R1-candidate/conversation/f01/turn-0001/meaning/000006-review-raw.bin",
+      "sha256": "6cb01f803bb955439c4511980b6411c710cb157a18caa595d7dfa27edc7c916c",
+      "bytes": 5556
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000322-progress.json",
+      "sha256": "56360283d4e01208bf2869b1ea9144a6cee6aadcc6de8ca7bc791081b25660e6",
+      "bytes": 963
+    }
+  ]
+}
