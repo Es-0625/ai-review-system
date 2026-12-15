@@ -1,0 +1,115 @@
+{
+  "schema_version": "M1-BASELINE-MONITOR-RESULT-0.1",
+  "result": {
+    "schema_version": "M1-WHOLEFLOW-BASELINE-MONITOR-LOCAL-0.1",
+    "status": "passed",
+    "counts": {
+      "tests": 37,
+      "pass": 37,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "exit_code": 0,
+    "source_unchanged": true,
+    "actual_model_calls": 0,
+    "active_candidate_applied": false,
+    "wholeflow_execution": "not_run",
+    "natural_language_semantic_accuracy": "not_evaluated",
+    "M1_complete": false,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "artifacts": {
+      "plan.json": {
+        "sha256": "4e129932049cab96594f054c820382d7f0e834f947f4984c081f0b90376fbc59",
+        "bytes": 1186
+      },
+      "stdout.tap": {
+        "sha256": "dfbcadcc8c3c75055597269ddf032e450646ceda47bb3394352594e6acdb8d94",
+        "bytes": 8887
+      },
+      "stderr.txt": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  },
+  "preparation": {
+    "status": "prepared_not_executed",
+    "source_sha256": {
+      "bound-transport.mjs": "5b38f07eb90c567dd99c2b73aa25c5817e4eefb24067dab8a6dfc27fa9a0db80",
+      "control-continuation.mjs": "2f1fabdf1e91e392f1382e5e2d21544712887eb1c0b6f9eef891de686060dd20",
+      "fixtures.mjs": "4c1108e145f3e01c5eb4d2a8f906023d0a4879547acc73109e5edc9904682cb0",
+      "render.mjs": "7184a54953b5b0f4f4ee78689609e889c7c36f90ddc66194e8753a22c6b642f2",
+      "reply.mjs": "82365ad9c26a56e23096d6715863a520a9438f38f6096592b8127df237c472f7",
+      "turn.mjs": "a10a09acaa12cb8cf856990500ceefed25a44526411fcae5143a7d3d7ba3367b",
+      "workflow.test.mjs": "a5811447d145d281cb4d4876f12bb78e36d519068d90a423f94eaaed5ab7fbbc"
+    },
+    "originals_unchanged": true,
+    "shared_monitor_source": "general-m07-candidate-proposal-v02/candidate/evaluation/control-monitor.mjs",
+    "shared_monitor_sha256": "6d57cbec572eb1c095b474199f27a0c8c60512482b279049006949753d3ecd68",
+    "changes": [
+      "shared control-monitor wrapper",
+      "synchronous current gate after transport failure",
+      "count preservation before receipt-file lookup"
+    ],
+    "actual_model_calls": 0,
+    "active_candidate_applied": false
+  },
+  "prior_gap_observation": {
+    "schema_version": "M1-BASELINE-PENDING-CONTROL-OBSERVATION-0.1",
+    "status": "gap_reproduced",
+    "observation": {
+      "settled": false
+    },
+    "observation_guard_ms": 100,
+    "observed_elapsed_ms": 106.05330000000001,
+    "guard_scope": "one local diagnostic observation window, not a product timeout or cost cap",
+    "after_provider_released": {
+      "state": "cancelled",
+      "accepted": false,
+      "artifact": {
+        "record_ref": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-pending-control-observation-v01\\turn\\000004-outcome.json",
+        "sha256": "5926286e8c0ecc9aa419bc239decf046ab4a5c21be2585387c52246be390e9ed",
+        "bytes": 1726
+      }
+    },
+    "transport_factory_calls": 0,
+    "actual_model_calls": 0,
+    "original_source_sha256": "a10a09acaa12cb8cf856990500ceefed25a44526411fcae5143a7d3d7ba3367b",
+    "active_candidate_applied": false,
+    "M1_complete": false,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false
+  },
+  "prior_gap_observation_sha256": "03525b9071826cbb05d445bbf45908b1011f3f7667b0dbe43908a399f25a85f2",
+  "source_files": {
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v03/bound-transport.mjs": "5b38f07eb90c567dd99c2b73aa25c5817e4eefb24067dab8a6dfc27fa9a0db80",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v03/control-continuation.mjs": "2f1fabdf1e91e392f1382e5e2d21544712887eb1c0b6f9eef891de686060dd20",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v03/fixtures.mjs": "4c1108e145f3e01c5eb4d2a8f906023d0a4879547acc73109e5edc9904682cb0",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v03/monitor.test.mjs": "07b45fb3142148ad214158f258b57f202f280c8c0a852d17634187b1768f0b5c",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v03/monitored-turn.mjs": "cac779ed8b1464436c9480fe186d5b154294afbc390bde25d205be53ee1974bc",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v03/render.mjs": "7184a54953b5b0f4f4ee78689609e889c7c36f90ddc66194e8753a22c6b642f2",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v03/reply.mjs": "82365ad9c26a56e23096d6715863a520a9438f38f6096592b8127df237c472f7",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v03/turn.mjs": "d639321f5513477b54fdeb7aadafb346f3c8c68f57b4a8dd5e87094e74f00050",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v03/workflow.test.mjs": "a974c990aca335d6ad59b927d5e2d6ef344d634f585a55596a16468588db7ef1"
+  },
+  "summary_path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-monitor-local-v01/summary.json",
+  "summary_sha256": "9b8597bc719972f10529404724dfa52da91dc06802da22cd4dbd8ce79b757f8a",
+  "regression_test_bodies": 30,
+  "new_test_bodies": 7,
+  "required_entrypoint_for_monitored_path": "runMonitoredBaselineTurn",
+  "monitor_reused_unchanged": true,
+  "new_product_timeout_or_cost_cap": false,
+  "whole_execution_deadline_ms": null,
+  "models_called": 0,
+  "candidate_applied": false,
+  "actual_runtime_connection": "not_run",
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

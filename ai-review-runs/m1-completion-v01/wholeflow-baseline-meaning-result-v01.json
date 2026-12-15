@@ -1,0 +1,129 @@
+{
+  "schema_version": "M1-BASELINE-MEANING-REPORT-0.1",
+  "runs": [
+    {
+      "version": "v01",
+      "result": {
+        "schema_version": "M1-BASELINE-MEANING-LOCAL-0.1",
+        "status": "failed",
+        "counts": {
+          "tests": 53,
+          "pass": 45,
+          "fail": 8,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 1,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "active_candidate_applied": false,
+        "wholeflow_execution": "not_run",
+        "natural_language_semantic_accuracy": "not_evaluated",
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "647af213e85917b23b69f1fd7a54660dc17990df43729befa192842235a86abd",
+            "bytes": 2961
+          },
+          "stdout.tap": {
+            "sha256": "722a2d3ed9b27964a08afb248bb28d9243dd9ac14153fb4d3675ad9ff0774e44",
+            "bytes": 25280
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      "summary_sha256": "2dc52f6ca47e17e4f2e67d717ffe9649a14c00838542b2c2fe0497a5b743ddb6",
+      "failed_test_names": [
+        "held model result resumes only with a fresh user-source event and keeps prior raw history",
+        "pause before any response resumes from the preserved original input without inventing a prior model turn",
+        "explicit changed request increments revision and retains the earlier accepted result as history only",
+        "late request-change block excludes its unadopted raw from the changed request conversation",
+        "cancelled request cannot be reopened as resume or change under the same request",
+        "stale revision or altered resumed input is rejected before another dispatch",
+        "omitting an accepted turn from the later history chain is detected before invocation",
+        "changed continuation bytes do not grant a fresh call after preparation"
+      ]
+    },
+    {
+      "version": "v02",
+      "result": {
+        "schema_version": "M1-BASELINE-MEANING-LOCAL-0.1",
+        "status": "passed",
+        "counts": {
+          "tests": 53,
+          "pass": 53,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "active_candidate_applied": false,
+        "wholeflow_execution": "not_run",
+        "natural_language_semantic_accuracy": "not_evaluated",
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "2216fd21851a8d70cf7e59b763d9ad27964e505943085738150ec4faf3d8faa9",
+            "bytes": 2961
+          },
+          "stdout.tap": {
+            "sha256": "1aa5dbaff1da1d6d29ca79abd491c6b7f933eac8813e637a4c92148786eeb0ac",
+            "bytes": 12548
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      "summary_sha256": "15a0777f624477b618283db2490b46a253236a1560d8ef3fff13c4ac795092a3",
+      "failed_test_names": []
+    }
+  ],
+  "prior_failure_reason": "control continuation reader still required outcome 0.2 after the turn added required semantic evidence in outcome 0.3",
+  "current_sources": {
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v05/bound-transport.mjs": "5b38f07eb90c567dd99c2b73aa25c5817e4eefb24067dab8a6dfc27fa9a0db80",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v05/control-continuation.mjs": "42d647ce8cefd1562218fe67a0f7efe1b2c0261eadb1c37b2ba0e93f2bcc22da",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v05/fixtures.mjs": "4c1108e145f3e01c5eb4d2a8f906023d0a4879547acc73109e5edc9904682cb0",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v05/monitor.test.mjs": "07b45fb3142148ad214158f258b57f202f280c8c0a852d17634187b1768f0b5c",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v05/monitored-turn.mjs": "e8c3b2c513f44fb39d3a6428b4d73bd61e0770497544ead4c944b4feb6d9aca4",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v05/render.mjs": "03154cf4c81dca86c3bf008ae2c1232a0d55ef01fe88f4c91a984ae96a7b4e05",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v05/reply.mjs": "82365ad9c26a56e23096d6715863a520a9438f38f6096592b8127df237c472f7",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v05/turn.mjs": "0f4c60f98a107eb2c765d46b051d0ac9aede60153ff5420f1a1c63e282002072",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-workflow-proposal-v05/workflow.test.mjs": "eb77017798bd6cd93940ea386cedf49afd766c41669d4a12f4e578be6a014893",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-meaning-proposal-v02/contract.mjs": "d86161fb8c7010c752c90289f74a6b51f104b7fde82c78461d3ca16e492e422e",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-meaning-proposal-v02/meaning.test.mjs": "7ec291379feb60a7646e53615e2a1ba49c5cd0217bc78ce01025227b78706d67",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-meaning-proposal-v02/prompt.txt": "d49f321e9c160d4f7d3c54d443a47203a8fdf746d86da09886f27869444c5188",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-meaning-proposal-v02/provider.mjs": "ce18c9aa7ca4e5d4dcb13251fe23d9f716fe320fc450c3716dd4315e64ab3a27",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/general-m07-candidate-proposal-v02/candidate/src/m07-assessment.mjs": "e95d5d755bff9745de74405531d2a8a9cfab7a51e623f96a9f4c4bdbb2ac5a52",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/general-m07-candidate-proposal-v02/candidate/src/m07-assessment-v03.mjs": "d82180e81e3533af011e5320f0a8cd9b7df923a9a4cc59c4f31c1a2dfbd20b3d",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/general-m07-candidate-proposal-v02/candidate/evaluation/control-monitor.mjs": "6d57cbec572eb1c095b474199f27a0c8c60512482b279049006949753d3ecd68",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/general-m07-candidate-proposal-v02/plan/prompts/meaning-comparison.txt": "6f042d8d1bdc51bdb876b183c905379f0b3c86b2a327a8b9ce3090158f32d8dd",
+    "ai-review-implementations/m1-integration-v01/records/m1-v01/general-m07-candidate-proposal-v02/plan/prompts/meaning-rubric.txt": "5632953efea7cd82f3400214949cbce40b6268f93a890099f0cabc4b00bdd6cf"
+  },
+  "prior_sources_preserved": true,
+  "required_entrypoint": "wholeflow-baseline-workflow-proposal-v05/runMonitoredBaselineTurn",
+  "live_semantic_required": true,
+  "regression_test_bodies": 37,
+  "new_test_bodies": 16,
+  "models_called": 0,
+  "candidate_applied": false,
+  "actual_comparison": "not_run",
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}
