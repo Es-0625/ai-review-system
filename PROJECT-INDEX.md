@@ -1,5 +1,15 @@
 # 문서 색인
 
+**M1 미완료 · 전체 대화 실행 03 종료: 12건 유효·1건 무효·143건 미실행 · D07 질문/답변 불일치 보완 중.**
+
+[전체 실행 종료](ai-review-runs/m1-completion-v01/wholeflow-v03-terminal-result-v01.md) · [D07 원인·보완 방향](ai-review-runs/m1-completion-v01/wholeflow-v03-d07-diagnosis-v01.md) · [완료 기준과 남은 범위 0.6](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v06.md)
+
+D07 후보가 실제로 불편했던 장면을 질문했지만 고정 답변에는 대상 아이디어와 원하는 보고서만 있어 답변 연결이 undetermined로 차단됐습니다. 구조 검사 passed와 의미 연결 가능 여부는 구분됐고, 없는 경험을 만들어 진행하지 않았습니다. 실행 03은 실제 호출 65회·자동 재시도 0으로 종료됐습니다. 이전 실행 01–02를 포함한 관측 호출은 67회이며 프로젝트 전체 비용 합계가 아닙니다. 요청 이해 근거 색인은 23단계·184개 AI 판정 행의 위치를 연결했으며 의미 정확성을 새로 확정하지 않았습니다. 원장과 차단은 유지하고 후보·기준선 질문에 필요한 구체성의 경계를 별도 버전에서 보완합니다. U01/U02는 지정 과거 원출력 필드에 한정한 확인입니다. 새 출력·D07 판단·M1 전체 승인으로 확대하지 않습니다. R3-B undetermined, 전체 user_final not_run, 승인 확대 false를 유지합니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 문서 색인
+
 **M1 미완료 · 전체 대화 실행 03의 12/156건 유효 · 보류·범위 밖의 첫 비교 통과, D07 진행 중.**
 
 [보류·범위 밖 결과](ai-review-runs/m1-completion-v01/wholeflow-v03-nonreview-v01.md) · [요청 이해 근거 색인 준비](ai-review-runs/m1-completion-v01/understanding-index-preparation-v01.md) · [사용자 확인 범위](ai-review-runs/m1-completion-v01/s08-user-confirmation-v01.md)

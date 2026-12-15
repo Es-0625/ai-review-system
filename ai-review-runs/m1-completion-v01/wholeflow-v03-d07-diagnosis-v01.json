@@ -1,0 +1,120 @@
+{
+  "schema_version": "M1-D07-ROUTING-DIAGNOSIS-0.1",
+  "observed_counts": {
+    "valid": 12,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 143,
+    "missing_record": 0
+  },
+  "actual_model_calls_v03": 65,
+  "old_raw_result_changed": false,
+  "input_case_changed": false,
+  "question": {
+    "id": "Q001",
+    "unknown_ids": [
+      "N001"
+    ],
+    "text": "무엇을 하다가 ‘이 부분은 AI가 도와주면 좀 더 편하겠다’고 느끼셨나요? 실제로 불편했던 장면 하나만 말씀해 주세요.",
+    "purpose": "‘이걸’이 가리키는 일을 파악해 지원 범위에 해당하는지와 무엇을 검토할지 판단한다.",
+    "prerequisite_ids": [],
+    "options": [],
+    "recommendation": null,
+    "repeat_reason": null
+  },
+  "eligible_answer": {
+    "answer_id": "A01",
+    "topic": "대상과 원하는 결과",
+    "requires_answers": [],
+    "source": {
+      "id": "D07-ANSWER-A01",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "derived-fixture://N01/D07/ANSWER/A01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "개인 회의 텍스트 메모의 분류 후보를 로컬에서 제안하는 아이디어야. 원문은 수정·삭제·외부 전송하지 않아. 문제점·근거·미확인 사항·다음 검증이 연결된 Markdown 검토 보고서를 원하고, 네 항목을 모두 다루면 이번 검토는 완료야."
+        }
+      ]
+    }
+  },
+  "observed_assignment": {
+    "question_id": "Q001",
+    "relation": "unavailable",
+    "question_quote": "무엇을 하다가 ‘이 부분은 AI가 도와주면 좀 더 편하겠다’고 느끼셨나요? 실제로 불편했던 장면 하나만 말씀해 주세요.",
+    "answer_ids": [],
+    "available_source_ids": [],
+    "reason": "A01은 개인 회의 텍스트 메모의 분류 후보를 로컬에서 제안하는 아이디어를 설명하지만, 실제로 불편을 겪은 장면은 제시하지 않는다.",
+    "ai_result": "undetermined",
+    "source_quotes": [],
+    "selection": {
+      "kind": "none",
+      "option_index": null,
+      "option_text": null,
+      "reason": "선택지 없이 경험을 묻는 질문이다."
+    }
+  },
+  "mechanical_check": "passed",
+  "semantic_connection": "undetermined",
+  "connection_authorized": false,
+  "diagnosis": "The generated question specifically requests an experienced difficulty scene; the frozen answer only describes the target idea and desired review. The generation prompt requires an actual difficulty scene for vague targets. The router did not invent that experience.",
+  "recommended_change": "Use neutral target/action/desired-result clarification when the source does not require an actual past experience. Preserve explicit scene requirements, the fixed ledger, and the routing uncertainty block. Apply the same principle to both arms.",
+  "not_adjudicated": [
+    "Whether the old question is intrinsically inappropriate in all contexts",
+    "User-final meaning of the new outputs",
+    "General accuracy",
+    "M1 completion"
+  ],
+  "source_refs": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/driver-summary.json",
+      "sha256": "42e8318726f3d7ddf7631463c13273cc8eab16822bbc460b92b2f8bdba122c14",
+      "bytes": 1752
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D07-R1-candidate/conversation/routing-1/000001-routing-input.json",
+      "sha256": "2b643d9b7f2b53d7e2f0e7332e2bc2f74d89b110cd966f56aed8e4c0b290ea36",
+      "bytes": 2991
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D07-R1-candidate/conversation/routing-1/000004-routing-raw.bin",
+      "sha256": "da425bd6689abf453b21bc1b75452c9fccb9f7d2aafc39d80d47f34ed528fb82",
+      "bytes": 975
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D07-R1-candidate/conversation/routing-1/000006-routing-result.json",
+      "sha256": "514502f9803246939d7292ed8f602a6c6e16cfc3e29dd5b3639ea87701abafbe",
+      "bytes": 1848
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-f01-meaning-proposal-v01/f01-generation-prompt.txt",
+      "sha256": "0b5bbfc4cbca2aa2d6263f22b1a3f530a3b26e5fd5fe50e9886cba46e1f54622",
+      "bytes": 32215
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-review-proposal-v01/prompt.txt",
+      "sha256": "8b3767f751e0775ee06a01af391620ee5ab587d379f5e5e4b09e266e6b3db306",
+      "bytes": 2648
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/wholeflow-v03-terminal-result-v01.json",
+      "sha256": "82bb3ffe551ac5b7a0b06ad23b6c08736013fcfb9879ebd9d24a58436bfb01c8",
+      "bytes": 143767
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/wholeflow-usage-v01.json",
+      "sha256": "3fa42d05fc388087e252fd4a558eec95433528593a6e5727b3ffe3c126ff3134",
+      "bytes": 104548
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/wholeflow-understanding-v01.json",
+      "sha256": "1c2330685d7e3c83c5f7848a41d7ab294ea78db93739bced99ce4bceb5757d83",
+      "bytes": 786451
+    }
+  ],
+  "user_final": "not_run",
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "M1_complete": false
+}
