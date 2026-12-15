@@ -1,0 +1,106 @@
+{
+  "schema_version": "M1-WHOLEFLOW-AUTHORIZATION-RESULT-0.1",
+  "status": "passed_local_checks",
+  "controller_version": "0.8",
+  "changes": [
+    "Use the current bound execution permission user_message as live N05 stage source_ref",
+    "Keep simulation records separate from live user-source evidence",
+    "Validate exact plan and source/proof bindings, request membership and revision",
+    "Preserve downstream intake and current control guards"
+  ],
+  "checks": [
+    {
+      "role": "controller",
+      "tests": 23,
+      "passed": 23,
+      "actual_model_calls": 0
+    },
+    {
+      "role": "inspection",
+      "tests": 8,
+      "passed": 8,
+      "actual_model_calls": 0
+    },
+    {
+      "role": "environment",
+      "tests": 14,
+      "passed": 14,
+      "actual_model_calls": 0
+    }
+  ],
+  "newly_executed_tests": 45,
+  "newly_passed_tests": 45,
+  "actual_model_calls": 0,
+  "source_files": 698,
+  "source_manifest_sha256": "50ed77e289aa1921dedd5f02b6f2e2937d10ecad23b4c5868aaf277826cbc1a7",
+  "local_proof_roles": 8,
+  "unchanged_role_evidence_reused": [
+    "conversation",
+    "accounting",
+    "dispatch",
+    "dispatch_factory",
+    "dispatch_coupling"
+  ],
+  "source_binding_is_not_statement_coverage": true,
+  "old_source_preservation": "passed",
+  "original_failure_preserved": true,
+  "current_actual_attempt": "not_assessed_in_this_local_report",
+  "product_intake_checker_modified": false,
+  "formal09_candidate_changed": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-controller-v08-preparation.json",
+      "sha256": "4212060bc638a7582ddd52cbe8d1cebeb81d5f0ab6feb64c0d4c91f4d2574ee3",
+      "bytes": 1441
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-controller-local-v08/summary.json",
+      "sha256": "b3d1d3589d86d06db7177c2c505dbf81e46abf6652993928f9f51fce10010098",
+      "bytes": 1086
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-controller-local-v08/plan.json",
+      "sha256": "714001385bdf5c26a1c3525896798390c76435230411dd117b968b8b242dc745",
+      "bytes": 179904
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-inspection-local-v06/summary.json",
+      "sha256": "540fd3b3488f6aa19bcca3fa9417b277109ecdb9e2178229a4dd02c2e94cfa09",
+      "bytes": 1084
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-inspection-local-v06/plan.json",
+      "sha256": "c45668a96f32f87c02316aeaf589a1733566463bc50aeec345c7edacb178728b",
+      "bytes": 179839
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-environment-local-v06/summary.json",
+      "sha256": "34d5fdc9f5553b936babe524858c67c2c248f93643b3bdc4eb6789fcde50703b",
+      "bytes": 1086
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-environment-local-v06/plan.json",
+      "sha256": "e2d90e7d93872f017bd3c9f3fcf927c0e38d23ae7e01ca50deca0093fc22501a",
+      "bytes": 179835
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-local-proof-v03/summary.json",
+      "sha256": "8a6cfe7cb75eab03a8be92323bd9c807ba2e89225e55bbb91d84b0b31345e624",
+      "bytes": 885
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-source-freeze-v08/source-manifest.json",
+      "sha256": "50ed77e289aa1921dedd5f02b6f2e2937d10ecad23b4c5868aaf277826cbc1a7",
+      "bytes": 224952
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/driver-summary.json",
+      "sha256": "44d528bcd15fc345625fa2ab6de0d4fa6f312130e1e77a1ad6307f75f4adcdcb",
+      "bytes": 1749
+    }
+  ]
+}

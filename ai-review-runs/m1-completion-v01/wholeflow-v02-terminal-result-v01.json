@@ -1,0 +1,94 @@
+{
+  "schema_version": "M1-WHOLEFLOW-V02-TERMINAL-REPORT-0.1",
+  "status": "incomplete",
+  "planned_conversations": 156,
+  "counts": {
+    "valid": 0,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 155,
+    "missing_record": 0
+  },
+  "actual_model_calls": 2,
+  "automatic_retries": 0,
+  "first_slot": "D01-R1-candidate",
+  "f01_automatic": "passed",
+  "f01_ai_meaning": "provisionally_aligned",
+  "f01_decision": "ready_for_review",
+  "n05_generation_model_calls": 0,
+  "n05_meaning_model_calls": 0,
+  "baseline_model_calls": 0,
+  "failure_gate": "N05-G08",
+  "failure_reason": "실제 실행은 현재 사용자 권한 출처가 필요함",
+  "root_cause": "The controller created a live stage authorization with descriptive source text but omitted source=user_message and the captured source_ref required by the unchanged checker.",
+  "outer_execution_user_source_present": true,
+  "new_user_permission_required": false,
+  "local_coverage_gap": "Prior controller success tests used simulation; no successful live-mode stage-authorization handoff was exercised.",
+  "candidate_baseline_comparison": "not_available",
+  "repeat_consistency": "not_available",
+  "R02_output_comparison": "not_run",
+  "failure_preserved": true,
+  "raw_outputs_modified": false,
+  "same_attempt_retried": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/driver-summary.json",
+      "sha256": "44d528bcd15fc345625fa2ab6de0d4fa6f312130e1e77a1ad6307f75f4adcdcb",
+      "bytes": 1749
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/execution/records/000015-pair-result.json",
+      "sha256": "394d6e8f71590802da4ad368f7c080bb42d6472e45eaa765091c9a2770ade596",
+      "bytes": 38423
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/report-records/000001-wholeflow-report.json",
+      "sha256": "00384b873664917272ace26eb856be3638c9afed6d7334930e990e26f0ff4e0b",
+      "bytes": 159146
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/execution/D01-R1-candidate/conversation/records/000003-conversation-result.json",
+      "sha256": "a4040afbf5b0ee1132c3fb7ec5de5930118040cfa88a781db0e01e31623e99af",
+      "bytes": 2465
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/execution/records/000013-slot-validation.json",
+      "sha256": "8576773452ae560d03dc185e2fcfae84c5a89fb82b341887915d42e53caae3e5",
+      "bytes": 10976
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/execution/D01-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+      "sha256": "89c2531b835dca5b755f717a8dc7db9ebbe5d41a115522d2c6f36a7b75ab59c8",
+      "bytes": 44230
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/execution/D01-R1-candidate/conversation/n05-1.control/000001-control.json",
+      "sha256": "f3563fc68bb480891e28cff9fa00315c5d37601dcb0d5d55570919e7833d2fa8",
+      "bytes": 2077
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/execution/records/000011-stage-authorization.json",
+      "sha256": "8072730ee38b5c0bd3ca047f8b824b53be576960bcd2a13738e6b7000842d235",
+      "bytes": 525
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/coordinates.json",
+      "sha256": "47694ad265f6f636802e2971b5903bc17b6fb2a1ba94efbdc16098f9d18c6d8a",
+      "bytes": 6019
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/records/000003-permission.json",
+      "sha256": "57c607b6d23bb6dab0b63df6a97264ae869b17ea709a79b8b6d777b0f4e54607",
+      "bytes": 1669
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v02/captured-execution-request.md",
+      "sha256": "fa71b2281ac556fca35f248ab4e3b1f98e9dfedea1247675a556129b1ffbb644",
+      "bytes": 272
+    }
+  ]
+}

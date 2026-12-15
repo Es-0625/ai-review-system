@@ -1,5 +1,15 @@
 # 문서 색인
 
+**M1 미완료 · 전체 대화 실행 02 권한 연결 오류 보존 · 보완 로컬 45/45 통과 · 실행 03 환경 통과·실제 비교 진행.**
+
+[실행 02 종료 결과](ai-review-runs/m1-completion-v01/wholeflow-v02-terminal-result-v01.md) · [권한 연결 보완](ai-review-runs/m1-completion-v01/wholeflow-authorization-result-v01.md) · [완료 기준과 남은 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v05.md)
+
+실행 02는 첫 후보 F01 생성·AI 대조를 통과했지만 하위 권한에 기존 사용자 지시 원문 참조를 전달하지 못해 N05-G08에서 차단됐습니다. 유효 0·무효 1·미실행 155, 실제 모델 호출 2회입니다. 상위 실행 승인은 존재하므로 반복 승인을 요구하지 않았습니다. 새 제어기 0.8은 정확한 원문과 현재 계획·요청 버전을 연결하며 기존 취소·일시정지·철회 검사를 유지합니다. 제어기 23·검사 경로 8·환경 14개가 통과했고 새 698파일과 8역할 근거를 연결했습니다. 실행 03의 준비 및 새 환경 검사 통과 후 실제 전체 대화 비교를 시작했습니다. 종료 결과는 아직 집계하지 않았습니다. R02 P01–P04 입력 표현 동등성, F01 네 대표 판단, M07 세 한정 결정의 범위를 유지합니다. M07-U01/U02는 별도 사용자 확인 대기, R3-B undetermined, 전체 user_final not_run, 승인 확대 false입니다. 정식 09와 S08 고정 18건의 통과가 일반 전체 비교나 M1 완료를 대신하지 않습니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 문서 색인
+
 **M1 미완료 · S08 실제 18/18 유효·6자료 3회 판단 일치 · 전체 대화 실행 02 환경 통과·실제 비교 진행.**
 
 [S08 실제 결과](ai-review-runs/m1-completion-v01/s08-actual-result-v01.md) · [의미 확인 두 항목](ai-review-runs/m1-completion-v01/pending-s08-meaning-review-v02.md) · [전체 대화 경로 보완](ai-review-runs/m1-completion-v01/wholeflow-runtime-path-result-v01.md) · [실행 02 환경 통과](ai-review-runs/m1-completion-v01/wholeflow-v02-environment-result-v01.md)
