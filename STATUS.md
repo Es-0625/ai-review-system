@@ -1,5 +1,13 @@
 # 현재 진행 상태
 
+**M1 미완료 · D07 재검증 질문·전환 고정 6건 검사 통과; 세부 판단 차이 남음 · 종료 기록 저장 후 재개 대기.**
+
+[D07 종료 결과](ai-review-runs/m1-completion-v01/d07-recheck-terminal-v02.md) · [질문·원문 대조](ai-review-runs/m1-completion-v01/d07-question-source-comparison-v01.md) · [재개 위치](ai-review-runs/m1-completion-v01/restart-checkpoint-v01.md)
+
+D07 후보·기준선 각 3회 계획의 실제 결과는 {"valid": 6, "invalid": 0, "unavailable": 0, "not_run": 0, "missing_record": 0}입니다. 실제 모델 호출 36회, 자동 재시도 0입니다. 구조·연결·AI 대조와 자연어 전체의 사용자 최종 확인을 구분합니다. 이전 전체 실행 03과 원출력·실패 기록을 보존했으며, 다음 전체 비교를 시작하지 않았습니다. 이번 결과는 고정 D07에 한정됩니다. 후보·기준선의 구조는 각각 세 번 동일하지만 M07 세부 판단 지문은 동일하지 않아 전체 판단 일관성은 아직 통과로 표시하지 않습니다. 최초 집계 0.1의 상태 영역 혼동과 실패 표시는 보존했고, 0.2에서 기존 규칙에 맞춰 원판단·실행 상태를 각각 검사했습니다. 집계 도구의 정상·오류 로컬 검사 22개는 통과했으며 모델 재실행은 없습니다. R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다. 기존 확인은 지정 과거 출력·필드에 한정됩니다.
+
+## 이전 기록
+
 **M1 미완료 · 질문 범위 보완 로컬 근거 152개 통과 · D07 실제 6건 검증 시작, 결과 미확정.**
 
 [질문 범위 보완·로컬 결과](ai-review-runs/m1-completion-v01/question-scope-local-result-v01.md) · [M1 진행 상태와 남은 기준 0.7](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v07.md)
