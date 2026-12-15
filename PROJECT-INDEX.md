@@ -1,5 +1,9 @@
 # 문서 색인
 
+## M1 실패 진단·정책 0.6 관련 검사
+
+[정책·시험 자료 보완과 로컬 결과](ai-review-runs/m1-completion-v01/fixture-profile-local-result-v01.md) — 원래 정식 03의 실패·취소와 전체 증명 미발급은 유지합니다. 관련 국소 검사도 정식 전체 통과를 뜻하지 않습니다. 실제 모델 호출 0회이며, 새 정식 전체 증명이 있어야 S08 환경·전송 확인과 실제 평가를 진행합니다.
+
 ## M1 정식 전체 검사 03 종료
 
 [정식 검사 03 결과](ai-review-runs/m1-completion-v01/formal-local-result-v01.md) — 전체 native 검사 2046건: 통과 2013·실패 16·취소 17·건너뜀 0·TODO 0. 기록 무결성 `unavailable`, 리소스 정리 `settled`. 전체 통과 증명을 발급하지 않았으며, 최신 S08 실제 모델 호출은 0회입니다.

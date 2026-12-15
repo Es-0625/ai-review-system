@@ -1,5 +1,15 @@
 # 현재 진행 상태
 
+**M1 미완료 · 원래 실패 8파일 분리 진단 46/46 통과 · 정책 0.6 관련 검사 53/53 통과, 판정 passed · F01 대표 의미 4항목 확인.**
+
+[정책·시험 자료 보완과 로컬 결과](ai-review-runs/m1-completion-v01/fixture-profile-local-result-v01.md) · [일반 M07 잔여 연결](ai-review-runs/m1-completion-v01/general-m07-source-audit-v01.md)
+
+원래 정식 03의 실패·취소와 전체 증명 미발급은 유지합니다. 관련 국소 검사도 정식 전체 통과를 뜻하지 않습니다. 실제 모델 호출 0회이며, 새 정식 전체 증명이 있어야 S08 환경·전송 확인과 실제 평가를 진행합니다.
+
+F01 동의는 대표 4판단에 한정합니다. R3-B 미확정과 기존 DEC01–DEC03 범위를 유지하며, 다른 의미 판단이나 M1 전체 승인을 추가하지 않습니다.
+
+## 이전 정식 검사 03 종료 상태
+
 **M1 미완료 · 통합 필수 10/10 통과 · 전체 135/135 파일 검사 종료, 실패 파일 8개 · F01 대표 의미 4항목 확인.**
 
 [정식 검사 03 결과](ai-review-runs/m1-completion-v01/formal-local-result-v01.md) · [AC별 남은 작업](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v02.md) · [F01 원본 연결](ai-review-runs/m1-completion-v01/f01-representative-source-bindings-v01.md)

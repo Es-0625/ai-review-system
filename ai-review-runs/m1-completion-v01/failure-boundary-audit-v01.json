@@ -1,0 +1,100 @@
+{
+  "schema_version": "M1-FAILURE-BOUNDARY-AUDIT-0.1",
+  "status": "observed_without_regrading",
+  "candidate_sha256": "222b1dd2b68498006facd88fa2416dda7503d37a57438b6e4b82b89e6b8654ee",
+  "fixed_read_hook": {
+    "native_hook_failures": 14,
+    "native_hook_limit_ms": 90000,
+    "body_start_events": 0,
+    "error_events": 14,
+    "end_events": 14,
+    "native_and_end_names_match": true,
+    "full_crosscheck_status": "failed",
+    "isolated_counts": {
+      "test_count": 14,
+      "passed": 14,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "T01": {
+    "full_binding_matches": true,
+    "pid_in_owned_job": true,
+    "full_phases": {
+      "preparation": {
+        "status": "failed",
+        "elapsed_ms": 35996.3869,
+        "limit_ms": 30000
+      },
+      "verification": {
+        "status": "not_run",
+        "elapsed_ms": null,
+        "limit_ms": 20000
+      },
+      "cleanup": {
+        "status": "passed",
+        "elapsed_ms": 0.7085000000006403,
+        "limit_ms": 5000
+      }
+    },
+    "isolated_phases": {
+      "preparation": {
+        "status": "passed",
+        "elapsed_ms": 21190.6467,
+        "limit_ms": 30000
+      },
+      "verification": {
+        "status": "passed",
+        "elapsed_ms": 7444.652000000002,
+        "limit_ms": 20000
+      },
+      "cleanup": {
+        "status": "passed",
+        "elapsed_ms": 5.322899999999208,
+        "limit_ms": 5000
+      }
+    }
+  },
+  "original_full_verdict": {
+    "record_integrity": "unavailable",
+    "functional": {
+      "status": "unverified"
+    },
+    "raw_verification": "passed",
+    "full_proof_issued": false
+  },
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-03/full/collected.json",
+      "sha256": "8b6f047bae90eb713ad47c1f9a6cfc7154e2afeca440e95cd06a2c362f3df908"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-03/full/common-report.json",
+      "sha256": "fab825a3ef0f307c081376538ee2f9d3dc470654302fe8123aa42f2dfa260fd8"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-03/full/context-36600-0.jsonl",
+      "sha256": "0aaa9107d125e2fa3a7ab95e747ed459bcd5df357f8a4c432d387153f1baaf49"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/isolated-full-failure-diagnostic-v02-D01/collected.json",
+      "sha256": "522a21b60ed47372346dd31118187653e966b262ce475e4a529b55b29ce19a23"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/isolated-full-failure-diagnostic-v02-D02/collected.json",
+      "sha256": "624ac5349646abdc6f420f672c250a90d0abacbd32a9cb41dd03e53f4f4daa87"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/candidate/acceptance-v02/collect.mjs",
+      "sha256": "7580f31ca2876b9b0ff83dfbc0871ed1b6e9d45f7362a7b42b723e08758e4a99"
+    }
+  ],
+  "causal_conclusion": "not_established",
+  "source_changed": false,
+  "original_verdict_changed": false,
+  "actual_model_calls": 0,
+  "R3_B": "undetermined",
+  "approval_expanded": false
+}

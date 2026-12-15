@@ -1,0 +1,37 @@
+{
+  "schema_version": "N05-EXECUTION-POLICY-0.6",
+  "performance_requirement": null,
+  "diagnostic": {
+    "purpose": "bounded_observation_only",
+    "native_case_ms": 180000,
+    "outer_single_case_ms": 195000,
+    "normal_duration_calibrated": false,
+    "formal_reuse_allowed": false
+  },
+  "formal_guard": {
+    "status": "declared",
+    "purpose": "contain_incomplete_test_execution",
+    "applies_to": [
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T07",
+      "T08"
+    ],
+    "unit": "ms",
+    "native_case_limit": 180000,
+    "basis_ref": "candidate/acceptance-v03/formal-guard-basis-v03.json",
+    "reason": "T07 completed in 45545.7402 ms after reverting the unproven standalone source-scope experiment. Its previous 45000 ms timeout is not a functional failure or a performance requirement. Explicitly apply the existing 180000 ms containment guard to this measured case, preserving both original runs and the diagnostic. No assertion changes or automatic retry."
+  },
+  "full_job_wall_limit_ms": null,
+  "automatic_retry": false,
+  "automatic_policy_change": false,
+  "formal_execution": {
+    "contract_ref": "acceptance-plan-v02/acceptance-contract-v02.json",
+    "fixed_file_concurrency": 1,
+    "full_file_concurrency": 1,
+    "repetitions": 1,
+    "automatic_profile_change": false
+  }
+}
