@@ -1,5 +1,15 @@
 # 문서 색인
 
+**M1 미완료 · 제어 18개·오류 13개 로컬 확인 · 준비용 계획의 실제 실행 차단 보완 · 정식 검사 실패 진단 대기.**
+
+[추가 오류 4군](ai-review-runs/m1-completion-v01/wholeflow-extra-fault-result-v01.md) · [준비용 계획 차단](ai-review-runs/m1-completion-v01/wholeflow-entry-guard-result-v01.md) · [AC01–AC08 잔여 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v03.md)
+
+추가 F10–F13의 검사 보고서 불일치·기존 blocking 은폐·행동 불일치·제한 설정 오류를 확인했습니다. 실제 실행 입구에는 준비용/미지정 계획을 거부하는 조건을 연결했으며 제어기 15/15·작업자 8/8·환경 규약 14/14가 통과했습니다. 시험 자료의 새 전제 누락 실패도 보존했습니다. 현재 실제 환경·모델 호출은 0이며 정식 07 전체 결과의 실패·취소가 실제 평가 전환을 차단합니다. R02 확인은 P01–P04의 표현 동등성에만 한정합니다. 기존 F01 N01·N02·N03·B01 대표 판단과 M07 DEC01–DEC03의 승인 범위를 유지합니다. M07-U01/U02 대기, R3-B 미확정, 전체 사용자 확인 not_run, 승인 확대 false입니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 문서 색인
+
 **M1 미완료 · R02 표현 동등성 4쌍 확인 · 제어 18개·오류 9종 로컬 통과 · 실제 평가 전환 보류.**
 
 [표현 동등성 확인 범위](ai-review-runs/m1-completion-v01/r02-equivalence-confirmation-v01.md) · [제어·오류 결과와 남은 조건](ai-review-runs/m1-completion-v01/wholeflow-control-fault-result-v01.md) · [실행 준비 근거](ai-review-runs/m1-completion-v01/wholeflow-readiness-result-v01.md)

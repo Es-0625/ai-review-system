@@ -1,0 +1,81 @@
+{
+  "schema_version": "M1-WHOLEFLOW-EXTRA-FAULT-LOCAL-0.1",
+  "observed_summary": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-extra-fault-local-v01/summary.json",
+    "sha256": "b94a14c19c5a80b8cf9410209a219c6230b8de1683c146fbc8cc3bbbe9331e2d",
+    "value": {
+      "status": "passed",
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "exit_code": 0,
+      "source_unchanged": true,
+      "actual_model_calls": 0,
+      "actual_user_budget_changed": false,
+      "M1_complete": false,
+      "R3_B": "undetermined",
+      "user_final": "not_run",
+      "approval_expanded": false,
+      "artifacts": {
+        "plan.json": {
+          "sha256": "d20f893172463dbccd3ae0aefd6535a68d40b77dd4aeccb4d3a74cf99d00c387",
+          "bytes": 179571
+        },
+        "stdout.tap": {
+          "sha256": "2cf6ca3b808a6265afdd1ef54c5bc178c3156e74b760893c54905bcffe07cc41",
+          "bytes": 1121
+        },
+        "stderr.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "fixture": "F10",
+      "minimum_check": "V14",
+      "observed": "failed report binding blocks mismatched exact output bytes",
+      "mode": "current_core_checker_boundary"
+    },
+    {
+      "fixture": "F11",
+      "minimum_check": "V05",
+      "observed": "previous blocking unknown cannot disappear without resolution and change record",
+      "mode": "current_monitored_session"
+    },
+    {
+      "fixture": "F12",
+      "minimum_check": "V11",
+      "observed": "ready status and ask_user action mismatch blocks adoption",
+      "mode": "current_monitored_session"
+    },
+    {
+      "fixture": "F13",
+      "minimum_check": "V01",
+      "observed": "four budget shape mutations each blocked before generation",
+      "branches": 4,
+      "mode": "current_monitored_session"
+    }
+  ],
+  "current_controls_tests": 18,
+  "current_failure_tests": 13,
+  "native_tests_total_across_current_sets": 31,
+  "planned_control_fixture_groups": 14,
+  "planned_fault_fixture_groups": 13,
+  "literal_original_C13_D01_seed_reexecuted": false,
+  "scope_caveat": "Current code boundary evidence uses structurally checked historical MT03 output copies as synthetic fixtures. It is not new semantic/model evaluation or a literal rerun of every original scenario.",
+  "actual_model_calls": 0,
+  "product_code_changed": false,
+  "actual_user_budget_changed": false,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

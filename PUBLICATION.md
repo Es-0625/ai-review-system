@@ -322,3 +322,7 @@
 ## M1 R02 확인과 제어·오류 경계
 
 [표현 동등성 확인 범위](ai-review-runs/m1-completion-v01/r02-equivalence-confirmation-v01.md) · [제어·오류 결과와 남은 조건](ai-review-runs/m1-completion-v01/wholeflow-control-fault-result-v01.md) · [실행 준비 근거](ai-review-runs/m1-completion-v01/wholeflow-readiness-result-v01.md)를 추가했습니다. 현재 F01 경로의 제어 18개와 최소 오류 9종을 확인했습니다. 최초 시험 자료 연결 오류와 필드 경로 오류는 보존하고 새 사본에서 교정했습니다. 제품 코드·사용자 시간/비용 제한은 변경하지 않았고 실제 모델 호출은 0입니다. 정식 07 전체 검사에서 관측한 실패·취소는 별도로 남아 실제 환경 검사와 모델 평가를 차단합니다. 준비 일정 156건은 실행 결과나 실행 권한이 아닙니다. 사용자의 새 확인은 P01–P04 네 쌍의 표현 동등성만 해당합니다. 기존 F01 N01·N02·N03·B01 대표 판단과 M07 DEC01–DEC03의 범위를 유지합니다. M07-U01/U02 대기, R3-B 미확정, 전체 사용자 확인 not_run이며 실제 결과·M1 전체로 승인을 확대하지 않았습니다. 원시 로그·인증 정보·개인 절대 경로는 공개하지 않았습니다.
+
+## M1 준비 계획 차단과 추가 오류·잔여 완료 기준
+
+[추가 오류 4군](ai-review-runs/m1-completion-v01/wholeflow-extra-fault-result-v01.md) · [준비용 계획 차단](ai-review-runs/m1-completion-v01/wholeflow-entry-guard-result-v01.md) · [AC01–AC08 잔여 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v03.md)를 추가했습니다. 추가 F10–F13의 검사 보고서 불일치·기존 blocking 은폐·행동 불일치·제한 설정 오류를 확인했습니다. 실제 실행 입구에는 준비용/미지정 계획을 거부하는 조건을 연결했으며 제어기 15/15·작업자 8/8·환경 규약 14/14가 통과했습니다. 시험 자료의 새 전제 누락 실패도 보존했습니다. 현재 실제 환경·모델 호출은 0이며 정식 07 전체 결과의 실패·취소가 실제 평가 전환을 차단합니다. R02 확인은 P01–P04의 표현 동등성에만 한정합니다. 기존 F01 N01·N02·N03·B01 대표 판단과 M07 DEC01–DEC03의 승인 범위를 유지합니다. M07-U01/U02 대기, R3-B 미확정, 전체 사용자 확인 not_run, 승인 확대 false입니다. 원시 로그·인증 정보·개인 절대 경로는 공개하지 않았습니다.

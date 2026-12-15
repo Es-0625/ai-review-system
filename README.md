@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — M1 미완료 · R02 표현 동등성 4쌍 확인 · 제어 18개·오류 9종 로컬 통과 · 실제 평가 전환 보류.**
+**현재 상태 — M1 미완료 · 제어 18개·오류 13개 로컬 확인 · 준비용 계획의 실제 실행 차단 보완 · 정식 검사 실패 진단 대기.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -27,6 +27,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 | 목적 | 문서 |
 |---|---|
+| 준비 계획 차단·추가 오류·잔여 완료 기준 | [추가 오류 4군](ai-review-runs/m1-completion-v01/wholeflow-extra-fault-result-v01.md) · [준비용 계획 차단](ai-review-runs/m1-completion-v01/wholeflow-entry-guard-result-v01.md) · [AC01–AC08 잔여 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v03.md) |
 | R02 확인·제어·오류 검사 | [표현 동등성 확인 범위](ai-review-runs/m1-completion-v01/r02-equivalence-confirmation-v01.md) · [제어·오류 결과와 남은 조건](ai-review-runs/m1-completion-v01/wholeflow-control-fault-result-v01.md) · [실행 준비 근거](ai-review-runs/m1-completion-v01/wholeflow-readiness-result-v01.md) |
 | 비교 제어기·검사 실행 분리 | [쌍별 제어기와 보존한 실패](ai-review-runs/m1-completion-v01/wholeflow-controller-result-v01.md) · [중단 감시와 검사 실행 분리](ai-review-runs/m1-completion-v01/wholeflow-inspection-result-v01.md) |
 | 정식 실패 관측·전송 제어 | [정식 07 중간 실패 관측](ai-review-runs/m1-completion-v01/formal07-interim-observation-v01.md) · [전송 제어와 전체 대화 연결](ai-review-runs/m1-completion-v01/wholeflow-dispatch-result-v01.md) |
