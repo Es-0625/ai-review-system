@@ -1,0 +1,210 @@
+{
+  "schema_version": "M1-FORMAL07-TERMINAL-REPORT-0.1",
+  "status": "failed",
+  "candidate_sha256": "8d09207d7dcc37a199ddcc8212db8185f66d016707cad4fca8069dab034b5eed",
+  "fixed_planned": 10,
+  "fixed_passed": 10,
+  "full_starts": 1,
+  "required_files": 139,
+  "collected_files": 139,
+  "all_required_files_collected": true,
+  "native_counts": {
+    "test_count": 2104,
+    "passed": 2098,
+    "failed": 1,
+    "cancelled": 5,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failure_observations": [
+    {
+      "file": "candidate/test/m07-latency-check-kinds.test.mjs",
+      "name": "latency real worker preserves periodic full false and fresh required full true",
+      "native_status": "failed",
+      "duration_ms": 46922.7118,
+      "failure_type": "testCodeFailure",
+      "native_error": {
+        "name": "Error",
+        "message": "{\"phases\":{\"preparation\":{\"status\":\"passed\",\"start_ms\":863.4825,\"end_ms\":27663.5763,\"elapsed_ms\":26800.093800000002,\"limit_ms\":30000,\"failure_detected_ms\":null,\"cancellation_sent_ms\":null,\"errors\":[]},\"verification\":{\"status\":\"failed\",\"start_ms\":27664.7148,\"end_ms\":47696.238,\"elapsed_ms\":20031.523199999996,\"limit_ms\":20000,\"failure_detected_ms\":47684.3243,\"cancellation_sent_ms\":47685.0836,\"errors\":[{\"code\":\"PHASE_DEADLINE\",\"message\":\"verification deadline detected\"}]},\"cleanup\":{\"status\":\"passed\",\"start_ms\":47695.2894,\"end_ms\":47723.7021,\"elapsed_ms\":28.41270000000077,\"limit_ms\":5000,\"failure_detected_ms\":null,\"cancellation_sent_ms\":null,\"errors\":[]}},\"errors\":[]}\n\n'failed' !== 'passed'\n",
+        "code": "ERR_TEST_FAILURE",
+        "failureType": "testCodeFailure",
+        "cause": {
+          "name": "AssertionError",
+          "message": "{\"phases\":{\"preparation\":{\"status\":\"passed\",\"start_ms\":863.4825,\"end_ms\":27663.5763,\"elapsed_ms\":26800.093800000002,\"limit_ms\":30000,\"failure_detected_ms\":null,\"cancellation_sent_ms\":null,\"errors\":[]},\"verification\":{\"status\":\"failed\",\"start_ms\":27664.7148,\"end_ms\":47696.238,\"elapsed_ms\":20031.523199999996,\"limit_ms\":20000,\"failure_detected_ms\":47684.3243,\"cancellation_sent_ms\":47685.0836,\"errors\":[{\"code\":\"PHASE_DEADLINE\",\"message\":\"verification deadline detected\"}]},\"cleanup\":{\"status\":\"passed\",\"start_ms\":47695.2894,\"end_ms\":47723.7021,\"elapsed_ms\":28.41270000000077,\"limit_ms\":5000,\"failure_detected_ms\":null,\"cancellation_sent_ms\":null,\"errors\":[]}},\"errors\":[]}\n\n'failed' !== 'passed'\n",
+          "code": "ERR_ASSERTION"
+        }
+      },
+      "observed_boundary": "phase_deadline"
+    },
+    {
+      "file": "candidate/test/m07-latency-failure-priority.test.mjs",
+      "name": "latency SPEC03 predecessor diagnostic failure cannot erase an already observed receipt failure",
+      "native_status": "failed",
+      "duration_ms": 47305.1995,
+      "failure_type": "testTimeoutFailure",
+      "native_error": {
+        "name": "Error",
+        "message": "test timed out after 45000ms",
+        "code": "ERR_TEST_FAILURE",
+        "failureType": "testTimeoutFailure",
+        "cause": "test timed out after 45000ms"
+      },
+      "observed_boundary": "native_case_timeout"
+    },
+    {
+      "file": "candidate/test/m07-latency-finalization-write.test.mjs",
+      "name": "latency SPEC02 read-back unavailability keeps current call on hold without claiming persisted observations",
+      "native_status": "failed",
+      "duration_ms": 47459.2346,
+      "failure_type": "testTimeoutFailure",
+      "native_error": {
+        "name": "Error",
+        "message": "test timed out after 45000ms",
+        "code": "ERR_TEST_FAILURE",
+        "failureType": "testTimeoutFailure",
+        "cause": "test timed out after 45000ms"
+      },
+      "observed_boundary": "native_case_timeout"
+    },
+    {
+      "file": "candidate/test/m07-latency-integrity.test.mjs",
+      "name": "latency real worker retains code guard over isolated bytes during active transport",
+      "native_status": "failed",
+      "duration_ms": 55763.0774,
+      "failure_type": "testTimeoutFailure",
+      "native_error": {
+        "name": "Error",
+        "message": "test timed out after 30000ms",
+        "code": "ERR_TEST_FAILURE",
+        "failureType": "testTimeoutFailure",
+        "cause": "test timed out after 30000ms"
+      },
+      "observed_boundary": "native_case_timeout"
+    },
+    {
+      "file": "candidate/test/m07-latency-integrity.test.mjs",
+      "name": "latency real worker retains plan guard over isolated bytes during active transport",
+      "native_status": "failed",
+      "duration_ms": 64960.428,
+      "failure_type": "testTimeoutFailure",
+      "native_error": {
+        "name": "Error",
+        "message": "test timed out after 30000ms",
+        "code": "ERR_TEST_FAILURE",
+        "failureType": "testTimeoutFailure",
+        "cause": "test timed out after 30000ms"
+      },
+      "observed_boundary": "native_case_timeout"
+    },
+    {
+      "file": "candidate/test/m07-latency-integrity.test.mjs",
+      "name": "latency real worker retains request guard over isolated bytes during active transport",
+      "native_status": "failed",
+      "duration_ms": 41969.8404,
+      "failure_type": "testTimeoutFailure",
+      "native_error": {
+        "name": "Error",
+        "message": "test timed out after 30000ms",
+        "code": "ERR_TEST_FAILURE",
+        "failureType": "testTimeoutFailure",
+        "cause": "test timed out after 30000ms"
+      },
+      "observed_boundary": "native_case_timeout"
+    }
+  ],
+  "record_integrity": "unavailable",
+  "functional": {
+    "status": "unverified"
+  },
+  "performance": {
+    "status": "not_assessed",
+    "requirement": null
+  },
+  "safety": {
+    "status": "settled",
+    "quiescent": true,
+    "interventions": []
+  },
+  "collector_errors": [
+    {
+      "code": "PROCESS_FAILURE",
+      "status": "failed",
+      "detail": null
+    },
+    {
+      "code": "KNOWN_NATIVE_FAILURE",
+      "status": "failed",
+      "detail": null
+    },
+    {
+      "code": "NATIVE_TOTALS",
+      "status": "failed",
+      "detail": null
+    },
+    {
+      "code": "CASE_FILE_FAILURE",
+      "status": "failed",
+      "detail": "ai-review-implementations\\m1-integration-v01\\candidate\\test\\m07-latency-check-kinds.test.mjs"
+    },
+    {
+      "code": "CASE_FILE_FAILURE",
+      "status": "failed",
+      "detail": "ai-review-implementations\\m1-integration-v01\\candidate\\test\\m07-latency-failure-priority.test.mjs"
+    },
+    {
+      "code": "CASE_FILE_FAILURE",
+      "status": "failed",
+      "detail": "ai-review-implementations\\m1-integration-v01\\candidate\\test\\m07-latency-finalization-write.test.mjs"
+    },
+    {
+      "code": "CASE_FILE_FAILURE",
+      "status": "failed",
+      "detail": "ai-review-implementations\\m1-integration-v01\\candidate\\test\\m07-latency-integrity.test.mjs"
+    },
+    {
+      "code": "T01_STAGE_BINDING",
+      "status": "failed",
+      "detail": null
+    }
+  ],
+  "after_full_frozen_check": {
+    "status": "passed",
+    "errors": [],
+    "missing": [],
+    "tests_started": 0,
+    "actual_model_calls": 0
+  },
+  "source_unchanged": true,
+  "full_proof_issued": false,
+  "actual_model_calls": 0,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/summary.json",
+      "sha256": "8f1f45d6de95dfe1c5a7881163940ddb23dbc83c924c818da2befc3000e0bbad"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/full/collected.json",
+      "sha256": "7c0f3376b6492b7eacf8860403ca548bc2a3fd309d2db91e3ec1ae339b18f8a3"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/full/common-report.json",
+      "sha256": "fc37e76cf5ce2c8f3b68ff3bd1dad9946dd6b38ec7219c85d01853d66f5fee91"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/full/native-events.jsonl",
+      "sha256": "b017edb9cdd26778d5da08f0c1bb5ff2c9eb0c1ce8b5f7664003e11cdc706518"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/after-full-check.json",
+      "sha256": "9d30ec336a58cbdc7318367f2fcb5928428a73a1f276c3b65c5063afe30a447d"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-plan-07/plan.json",
+      "sha256": "7a66cc76d42591aff34acc6a22e2f0f861f03bba667cf1786f27cec34f6cae86"
+    }
+  ]
+}

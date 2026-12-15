@@ -1,0 +1,1476 @@
+{
+  "schema_version": "M1-FORMAL07-DIAGNOSTIC-REPORT-0.1",
+  "status": "passed",
+  "candidate_sha256": "8d09207d7dcc37a199ddcc8212db8185f66d016707cad4fca8069dab034b5eed",
+  "formal_full_counts": {
+    "test_count": 2104,
+    "passed": 2098,
+    "failed": 1,
+    "cancelled": 5,
+    "skipped": 0,
+    "todo": 0
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "file": "candidate/test/m07-latency-check-kinds.test.mjs",
+      "status": "passed",
+      "before_counts": {
+        "test_count": 2,
+        "passed": 1,
+        "failed": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "after_counts": {
+        "test_count": 2,
+        "passed": 2,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "source_unchanged": true,
+      "quiescent": true,
+      "functional": {
+        "status": "passed"
+      },
+      "safety": {
+        "status": "settled",
+        "quiescent": true,
+        "interventions": []
+      },
+      "trace": {
+        "file_count": 2,
+        "sources": [
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D01/phase/trace-45368-0.jsonl",
+            "sha256": "5cc163057428e11ffe48c93396449b7a7bf87401badb887ff7dbde7aa72e5392"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D01/phase/trace-45368-2.jsonl",
+            "sha256": "be59ba27d94358cb556c222cf1b48843835ed73595b5823bcab775b1937b7e71"
+          }
+        ],
+        "issues": [
+          {
+            "file": "trace-45368-2.jsonl",
+            "issue": "process_exit_event_absent"
+          }
+        ],
+        "test_ids": [
+          "T01",
+          "U01",
+          "unassigned"
+        ],
+        "unassigned_events": 2,
+        "statistics_are_nested_and_not_additive": true,
+        "stage_durations": [
+          {
+            "stage": "cleanup.resource",
+            "count": 2,
+            "min_ms": 0.12829999999996744,
+            "median_ms": 2.2194999999990728,
+            "max_ms": 4.310699999998178,
+            "sum_ms_nonadditive": 4.4389999999981455
+          },
+          {
+            "stage": "code.snapshot",
+            "count": 27,
+            "min_ms": 42.012500000000045,
+            "median_ms": 89.10710000000108,
+            "max_ms": 5023.0774,
+            "sum_ms_nonadditive": 7359.415300000003
+          },
+          {
+            "stage": "current.inspect",
+            "count": 18,
+            "min_ms": 112.14390000000094,
+            "median_ms": 119.73819999999978,
+            "max_ms": 926.345400000002,
+            "sum_ms_nonadditive": 4613.187600000001
+          },
+          {
+            "stage": "environment.inspect",
+            "count": 4,
+            "min_ms": 783.3486999999986,
+            "median_ms": 788.6864499999974,
+            "max_ms": 814.4476000000013,
+            "sum_ms_nonadditive": 3175.169199999995
+          },
+          {
+            "stage": "fixture.copy_directories",
+            "count": 1,
+            "min_ms": 750.0549000000001,
+            "median_ms": 750.0549000000001,
+            "max_ms": 750.0549000000001,
+            "sum_ms_nonadditive": 750.0549000000001
+          },
+          {
+            "stage": "fixture.copy_seeds",
+            "count": 1,
+            "min_ms": 4.453500000000076,
+            "median_ms": 4.453500000000076,
+            "max_ms": 4.453500000000076,
+            "sum_ms_nonadditive": 4.453500000000076
+          },
+          {
+            "stage": "fixture.create",
+            "count": 2,
+            "min_ms": 370.7681,
+            "median_ms": 3079.1232000000005,
+            "max_ms": 5787.478300000001,
+            "sum_ms_nonadditive": 6158.246400000001
+          },
+          {
+            "stage": "fixture.import",
+            "count": 6,
+            "min_ms": 0.6844999999993888,
+            "median_ms": 0.9028999999995904,
+            "max_ms": 439.88120000000004,
+            "sum_ms_nonadditive": 457.8013999999987
+          },
+          {
+            "stage": "fixture.isolated_total",
+            "count": 1,
+            "min_ms": 16426.9787,
+            "median_ms": 16426.9787,
+            "max_ms": 16426.9787,
+            "sum_ms_nonadditive": 16426.9787
+          },
+          {
+            "stage": "fixture.synthetic_probe",
+            "count": 1,
+            "min_ms": 9398.2964,
+            "median_ms": 9398.2964,
+            "max_ms": 9398.2964,
+            "sum_ms_nonadditive": 9398.2964
+          },
+          {
+            "stage": "monitor.dispose",
+            "count": 2,
+            "min_ms": 0.030300000000011096,
+            "median_ms": 2.1663999999999817,
+            "max_ms": 4.302499999999952,
+            "sum_ms_nonadditive": 4.332799999999963
+          },
+          {
+            "stage": "monitor.gate",
+            "count": 1,
+            "min_ms": 1.2941000000000145,
+            "median_ms": 1.2941000000000145,
+            "max_ms": 1.2941000000000145,
+            "sum_ms_nonadditive": 1.2941000000000145
+          },
+          {
+            "stage": "permission.inspect",
+            "count": 18,
+            "min_ms": 3.3950999999997293,
+            "median_ms": 3.7465999999985797,
+            "max_ms": 16.816899999999805,
+            "sum_ms_nonadditive": 82.50259999999435
+          },
+          {
+            "stage": "plan.load",
+            "count": 4,
+            "min_ms": 319.09929999999997,
+            "median_ms": 715.66955,
+            "max_ms": 766.5010000000002,
+            "sum_ms_nonadditive": 2516.9394
+          },
+          {
+            "stage": "plan.verify",
+            "count": 18,
+            "min_ms": 18.038399999999456,
+            "median_ms": 20.109799999999268,
+            "max_ms": 22.325000000000728,
+            "sum_ms_nonadditive": 365.2217999999939
+          },
+          {
+            "stage": "proof.inspect",
+            "count": 18,
+            "min_ms": 4.984700000000885,
+            "median_ms": 5.743000000000393,
+            "max_ms": 42.802999999999884,
+            "sum_ms_nonadditive": 140.1101000000017
+          },
+          {
+            "stage": "test.body",
+            "count": 2,
+            "min_ms": 382.968,
+            "median_ms": 10240.35285,
+            "max_ms": 20097.737699999998,
+            "sum_ms_nonadditive": 20480.7057
+          },
+          {
+            "stage": "test.cleanup",
+            "count": 2,
+            "min_ms": 0.26080000000001746,
+            "median_ms": 0.3272500000000207,
+            "max_ms": 0.3937000000000239,
+            "sum_ms_nonadditive": 0.6545000000000414
+          },
+          {
+            "stage": "worker.construct",
+            "count": 2,
+            "min_ms": 1.356300000000033,
+            "median_ms": 2.126900000001399,
+            "max_ms": 2.897500000002765,
+            "sum_ms_nonadditive": 4.253800000002798
+          },
+          {
+            "stage": "worker.lifetime",
+            "count": 2,
+            "min_ms": 5.612900000000025,
+            "median_ms": 1831.4094999999998,
+            "max_ms": 3657.2060999999994,
+            "sum_ms_nonadditive": 3662.8189999999995
+          },
+          {
+            "stage": "worker.perform",
+            "count": 4,
+            "min_ms": 0.10639999999693828,
+            "median_ms": 914.6855500000001,
+            "max_ms": 1688.892200000002,
+            "sum_ms_nonadditive": 3518.3696999999993
+          },
+          {
+            "stage": "worker.terminate",
+            "count": 2,
+            "min_ms": 4.1159000000000106,
+            "median_ms": 4.147150000000352,
+            "max_ms": 4.178400000000693,
+            "sum_ms_nonadditive": 8.294300000000703
+          }
+        ]
+      },
+      "case_comparisons": [
+        {
+          "name": "latency required gate cannot impersonate reserved periodic checkpoint",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 750.7132,
+          "diagnostic_duration_ms": 384.9893,
+          "original_error": null,
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency real worker preserves periodic full false and fresh required full true",
+          "original_native_status": "failed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 46922.7118,
+          "diagnostic_duration_ms": 20099.2357,
+          "original_error": {
+            "name": "Error",
+            "message": "{\"phases\":{\"preparation\":{\"status\":\"passed\",\"start_ms\":863.4825,\"end_ms\":27663.5763,\"elapsed_ms\":26800.093800000002,\"limit_ms\":30000,\"failure_detected_ms\":null,\"cancellation_sent_ms\":null,\"errors\":[]},\"verification\":{\"status\":\"failed\",\"start_ms\":27664.7148,\"end_ms\":47696.238,\"elapsed_ms\":20031.523199999996,\"limit_ms\":20000,\"failure_detected_ms\":47684.3243,\"cancellation_sent_ms\":47685.0836,\"errors\":[{\"code\":\"PHASE_DEADLINE\",\"message\":\"verification deadline detected\"}]},\"cleanup\":{\"status\":\"passed\",\"start_ms\":47695.2894,\"end_ms\":47723.7021,\"elapsed_ms\":28.41270000000077,\"limit_ms\":5000,\"failure_detected_ms\":null,\"cancellation_sent_ms\":null,\"errors\":[]}},\"errors\":[]}\n\n'failed' !== 'passed'\n",
+            "code": "ERR_TEST_FAILURE",
+            "failureType": "testCodeFailure",
+            "cause": {
+              "name": "AssertionError",
+              "message": "{\"phases\":{\"preparation\":{\"status\":\"passed\",\"start_ms\":863.4825,\"end_ms\":27663.5763,\"elapsed_ms\":26800.093800000002,\"limit_ms\":30000,\"failure_detected_ms\":null,\"cancellation_sent_ms\":null,\"errors\":[]},\"verification\":{\"status\":\"failed\",\"start_ms\":27664.7148,\"end_ms\":47696.238,\"elapsed_ms\":20031.523199999996,\"limit_ms\":20000,\"failure_detected_ms\":47684.3243,\"cancellation_sent_ms\":47685.0836,\"errors\":[{\"code\":\"PHASE_DEADLINE\",\"message\":\"verification deadline detected\"}]},\"cleanup\":{\"status\":\"passed\",\"start_ms\":47695.2894,\"end_ms\":47723.7021,\"elapsed_ms\":28.41270000000077,\"limit_ms\":5000,\"failure_detected_ms\":null,\"cancellation_sent_ms\":null,\"errors\":[]}},\"errors\":[]}\n\n'failed' !== 'passed'\n",
+              "code": "ERR_ASSERTION"
+            }
+          },
+          "diagnostic_error": null
+        }
+      ],
+      "record_integrity": "passed",
+      "scope_valid": true,
+      "t01_phases": {
+        "preparation": {
+          "status": "passed",
+          "start_ms": 454.0939,
+          "end_ms": 16881.7581,
+          "elapsed_ms": 16427.6642,
+          "limit_ms": 30000,
+          "failure_detected_ms": null,
+          "cancellation_sent_ms": null,
+          "errors": []
+        },
+        "verification": {
+          "status": "passed",
+          "start_ms": 16883.9772,
+          "end_ms": 20540.386,
+          "elapsed_ms": 3656.4087999999974,
+          "limit_ms": 20000,
+          "failure_detected_ms": null,
+          "cancellation_sent_ms": null,
+          "errors": []
+        },
+        "cleanup": {
+          "status": "passed",
+          "start_ms": 20541.3903,
+          "end_ms": 20546.7,
+          "elapsed_ms": 5.309700000001612,
+          "limit_ms": 5000,
+          "failure_detected_ms": null,
+          "cancellation_sent_ms": null,
+          "errors": []
+        }
+      },
+      "t01_verification_observed": {
+        "worker_jobs": 4,
+        "behavior_assertions": 6
+      }
+    },
+    {
+      "id": "D02",
+      "file": "candidate/test/m07-latency-failure-priority.test.mjs",
+      "status": "passed",
+      "before_counts": {
+        "test_count": 2,
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 1,
+        "skipped": 0,
+        "todo": 0
+      },
+      "after_counts": {
+        "test_count": 2,
+        "passed": 2,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "source_unchanged": true,
+      "quiescent": true,
+      "functional": {
+        "status": "passed"
+      },
+      "safety": {
+        "status": "settled",
+        "quiescent": true,
+        "interventions": []
+      },
+      "trace": {
+        "file_count": 5,
+        "sources": [
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D02/phase/trace-8128-0.jsonl",
+            "sha256": "c2cf60d7ce4263f693005658caa8579d72df5d2d3af572758fb6904a5a817f3b"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D02/phase/trace-8128-1.jsonl",
+            "sha256": "48ddb3fa71acabf796f16f3560d851633e204e444a85f33b2b73c6fb326ba12d"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D02/phase/trace-8128-2.jsonl",
+            "sha256": "ec13930741caeef637baac1e18a1529fb48998d7cd8a0d519767183a1251881e"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D02/phase/trace-8128-3.jsonl",
+            "sha256": "1be1da754bee1b4429f7e9beedfbfa88f961430a61c20e45428cc8fff000df48"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D02/phase/trace-8128-4.jsonl",
+            "sha256": "f793ab0fd3d1629e4c966110f931fb8cdcf78ae03ac4a185a8879f4824111828"
+          }
+        ],
+        "issues": [
+          {
+            "file": "trace-8128-1.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-8128-2.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-8128-3.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-8128-4.jsonl",
+            "issue": "process_exit_event_absent"
+          }
+        ],
+        "test_ids": [
+          "U01",
+          "U02",
+          "unassigned"
+        ],
+        "unassigned_events": 2,
+        "statistics_are_nested_and_not_additive": true,
+        "stage_durations": [
+          {
+            "stage": "cleanup.resource",
+            "count": 2,
+            "min_ms": 0.05890000000363216,
+            "median_ms": 0.06115000000136206,
+            "max_ms": 0.06339999999909196,
+            "sum_ms_nonadditive": 0.12230000000272412
+          },
+          {
+            "stage": "code.snapshot",
+            "count": 102,
+            "min_ms": 35.3762999999999,
+            "median_ms": 83.3273999999983,
+            "max_ms": 184.2743000000046,
+            "sum_ms_nonadditive": 8450.307700000001
+          },
+          {
+            "stage": "current.inspect",
+            "count": 100,
+            "min_ms": 43.76680000000033,
+            "median_ms": 101.79680000000008,
+            "max_ms": 225.8064000000013,
+            "sum_ms_nonadditive": 10095.868999999999
+          },
+          {
+            "stage": "evidence.read_batch",
+            "count": 11,
+            "min_ms": 1.6208000000001448,
+            "median_ms": 1721.990899999997,
+            "max_ms": 1838.5476999999992,
+            "sum_ms_nonadditive": 15619.734999999993
+          },
+          {
+            "stage": "fixture.create",
+            "count": 2,
+            "min_ms": 505.808,
+            "median_ms": 572.048049999999,
+            "max_ms": 638.2880999999979,
+            "sum_ms_nonadditive": 1144.096099999998
+          },
+          {
+            "stage": "monitor.dispose",
+            "count": 4,
+            "min_ms": 4.519800000001851,
+            "median_ms": 7.4325000000008,
+            "max_ms": 9.761599999997998,
+            "sum_ms_nonadditive": 29.14640000000145
+          },
+          {
+            "stage": "monitor.gate",
+            "count": 100,
+            "min_ms": 48.73570000000018,
+            "median_ms": 112.5702999999994,
+            "max_ms": 888.4752999999982,
+            "sum_ms_nonadditive": 13846.657200000001
+          },
+          {
+            "stage": "monitor.track",
+            "count": 12,
+            "min_ms": 117.61720000000014,
+            "median_ms": 238.0545000000011,
+            "max_ms": 297.8613,
+            "sum_ms_nonadditive": 2770.8473000000095
+          },
+          {
+            "stage": "plan.load",
+            "count": 6,
+            "min_ms": 360.4796,
+            "median_ms": 587.9294000000009,
+            "max_ms": 648.9835999999996,
+            "sum_ms_nonadditive": 3237.4083999999993
+          },
+          {
+            "stage": "plan.verify",
+            "count": 100,
+            "min_ms": 6.868799999999965,
+            "median_ms": 15.750949999998738,
+            "max_ms": 56.74569999999949,
+            "sum_ms_nonadditive": 1591.3976999999998
+          },
+          {
+            "stage": "runner.batch",
+            "count": 4,
+            "min_ms": 2831.1777999999977,
+            "median_ms": 11382.783150000001,
+            "max_ms": 21466.7268,
+            "sum_ms_nonadditive": 47063.4709
+          },
+          {
+            "stage": "test.body",
+            "count": 2,
+            "min_ms": 23294.622,
+            "median_ms": 28408.885350000004,
+            "max_ms": 33523.148700000005,
+            "sum_ms_nonadditive": 56817.77070000001
+          },
+          {
+            "stage": "test.cleanup",
+            "count": 2,
+            "min_ms": 0.570400000004156,
+            "median_ms": 0.6895500000009633,
+            "max_ms": 0.8086999999977706,
+            "sum_ms_nonadditive": 1.3791000000019267
+          },
+          {
+            "stage": "worker.construct",
+            "count": 4,
+            "min_ms": 1.2453999999997905,
+            "median_ms": 1.3383499999981723,
+            "max_ms": 1.8792999999999438,
+            "sum_ms_nonadditive": 5.801399999996079
+          },
+          {
+            "stage": "worker.lifetime",
+            "count": 4,
+            "min_ms": 2708.7413000000015,
+            "median_ms": 11316.681,
+            "max_ms": 21455.826899999996,
+            "sum_ms_nonadditive": 46797.9302
+          },
+          {
+            "stage": "worker.perform",
+            "count": 100,
+            "min_ms": 44.88830000000007,
+            "median_ms": 104.47910000000047,
+            "max_ms": 787.8155999999981,
+            "sum_ms_nonadditive": 12602.152700000006
+          },
+          {
+            "stage": "worker.terminate",
+            "count": 4,
+            "min_ms": 4.2291000000041095,
+            "median_ms": 6.802400000000489,
+            "max_ms": 9.424700000003213,
+            "sum_ms_nonadditive": 27.2586000000083
+          }
+        ]
+      },
+      "case_comparisons": [
+        {
+          "name": "latency SPEC03 predecessor diagnostic failure cannot erase an already observed receipt failure",
+          "original_native_status": "failed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 47305.1995,
+          "diagnostic_duration_ms": 23298.6246,
+          "original_error": {
+            "name": "Error",
+            "message": "test timed out after 45000ms",
+            "code": "ERR_TEST_FAILURE",
+            "failureType": "testTimeoutFailure",
+            "cause": "test timed out after 45000ms"
+          },
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency SPEC02 syntactically valid receipt byte mismatch cannot authorize a later independent read",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 71943.1887,
+          "diagnostic_duration_ms": 33526.4484,
+          "original_error": null,
+          "diagnostic_error": null
+        }
+      ],
+      "record_integrity": "passed",
+      "scope_valid": true
+    },
+    {
+      "id": "D03",
+      "file": "candidate/test/m07-latency-finalization-write.test.mjs",
+      "status": "passed",
+      "before_counts": {
+        "test_count": 8,
+        "passed": 7,
+        "failed": 0,
+        "cancelled": 1,
+        "skipped": 0,
+        "todo": 0
+      },
+      "after_counts": {
+        "test_count": 8,
+        "passed": 8,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "source_unchanged": true,
+      "quiescent": true,
+      "functional": {
+        "status": "passed"
+      },
+      "safety": {
+        "status": "settled",
+        "quiescent": true,
+        "interventions": []
+      },
+      "trace": {
+        "file_count": 11,
+        "sources": [
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/phase/trace-40616-0.jsonl",
+            "sha256": "eeeee33b894603620f4ed1560e6d2836b89df07ad346a40e35b0a05b8dc9aec4"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/phase/trace-40616-1.jsonl",
+            "sha256": "b0fbb1d77ecdb5be587c203d6758e4c09736b7f2ffca98cd27f23a9a2d2f5a77"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/phase/trace-40616-10.jsonl",
+            "sha256": "8ae14a277197cabe25117d52bd869ed949fb8aeada22bb4603be08b698872952"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/phase/trace-40616-2.jsonl",
+            "sha256": "edb033abef55cde58af867f071efeb61f36af661b3f3c1dcc043c956a4cd5bfc"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/phase/trace-40616-3.jsonl",
+            "sha256": "a892fec07b56ad5ebe01bcbfa884007cd90f272f922df53aff2d120751ac6d75"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/phase/trace-40616-4.jsonl",
+            "sha256": "19b1cdf5416362d304675a17d5474e1eb6958c81a62f5539660a7bb9ff03170f"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/phase/trace-40616-5.jsonl",
+            "sha256": "fa1ec29f682dc974b16f4bc0abb61f965cd1e31583badcf542de92c41486fb0c"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/phase/trace-40616-6.jsonl",
+            "sha256": "0fe10ba30751fe8d4d900af18cf7f0d5775f71650e5f220b9a9f8e61ffa6a640"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/phase/trace-40616-7.jsonl",
+            "sha256": "3430cdc8cd7ea3a14f3b21bddb88df10c38be86e9467bcb8b82bac04d9e4a5da"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/phase/trace-40616-8.jsonl",
+            "sha256": "5f77db375167f2027ecc79419b79bdc0683257d9d96898d7d45bcab8868c8450"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/phase/trace-40616-9.jsonl",
+            "sha256": "1a045fded003419c31afec5e8dc5ed37845a9e13e7c10e39c94144f9f6f8b59b"
+          }
+        ],
+        "issues": [
+          {
+            "file": "trace-40616-1.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-40616-10.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-40616-2.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-40616-3.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-40616-4.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-40616-5.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-40616-6.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-40616-7.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-40616-8.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-40616-9.jsonl",
+            "issue": "process_exit_event_absent"
+          }
+        ],
+        "test_ids": [
+          "U01",
+          "U02",
+          "U03",
+          "U04",
+          "U05",
+          "U06",
+          "U07",
+          "U08",
+          "unassigned"
+        ],
+        "unassigned_events": 2,
+        "statistics_are_nested_and_not_additive": true,
+        "stage_durations": [
+          {
+            "stage": "cleanup.resource",
+            "count": 15,
+            "min_ms": 0.042199999996228144,
+            "median_ms": 0.05580000000190921,
+            "max_ms": 0.24139999999897555,
+            "sum_ms_nonadditive": 1.2669000000241795
+          },
+          {
+            "stage": "code.snapshot",
+            "count": 312,
+            "min_ms": 30.168800000000374,
+            "median_ms": 81.84355000000505,
+            "max_ms": 153.1472999999969,
+            "sum_ms_nonadditive": 25523.50150000002
+          },
+          {
+            "stage": "current.inspect",
+            "count": 304,
+            "min_ms": 38.21399999999994,
+            "median_ms": 100.1356999999989,
+            "max_ms": 180.01469999999972,
+            "sum_ms_nonadditive": 30271.396100000005
+          },
+          {
+            "stage": "diagnostic.cached_batch",
+            "count": 2,
+            "min_ms": 3495.237899999993,
+            "median_ms": 3507.347249999997,
+            "max_ms": 3519.4566000000013,
+            "sum_ms_nonadditive": 7014.694499999994
+          },
+          {
+            "stage": "diagnostic.first_batch",
+            "count": 2,
+            "min_ms": 18260.2614,
+            "median_ms": 20839.28765,
+            "max_ms": 23418.313899999994,
+            "sum_ms_nonadditive": 41678.5753
+          },
+          {
+            "stage": "diagnostic.independent_read",
+            "count": 4,
+            "min_ms": 1773.1346000000194,
+            "median_ms": 1877.719050000007,
+            "max_ms": 2017.0594999999994,
+            "sum_ms_nonadditive": 7545.632200000033
+          },
+          {
+            "stage": "diagnostic.next_batch",
+            "count": 2,
+            "min_ms": 22883.4458,
+            "median_ms": 22919.145950000006,
+            "max_ms": 22954.84610000001,
+            "sum_ms_nonadditive": 45838.29190000001
+          },
+          {
+            "stage": "diagnostic.prepare",
+            "count": 2,
+            "min_ms": 343.6035,
+            "median_ms": 487.5917000000021,
+            "max_ms": 631.5799000000043,
+            "sum_ms_nonadditive": 975.1834000000042
+          },
+          {
+            "stage": "evidence.read_batch",
+            "count": 22,
+            "min_ms": 1.3727000000071712,
+            "median_ms": 1787.2425500000063,
+            "max_ms": 2016.909499999998,
+            "sum_ms_nonadditive": 29228.376000000047
+          },
+          {
+            "stage": "fixture.create",
+            "count": 8,
+            "min_ms": 340.0758,
+            "median_ms": 640.9133999999976,
+            "max_ms": 683.0767999999953,
+            "sum_ms_nonadditive": 4881.226299999988
+          },
+          {
+            "stage": "monitor.dispose",
+            "count": 10,
+            "min_ms": 2.690599999972619,
+            "median_ms": 5.342350000002625,
+            "max_ms": 14.303699999989476,
+            "sum_ms_nonadditive": 59.33059999995021
+          },
+          {
+            "stage": "monitor.gate",
+            "count": 304,
+            "min_ms": 42.99389999999994,
+            "median_ms": 110.48415000000114,
+            "max_ms": 920.6270000000077,
+            "sum_ms_nonadditive": 40456.93270000003
+          },
+          {
+            "stage": "monitor.track",
+            "count": 36,
+            "min_ms": 92.63050000000021,
+            "median_ms": 231.04359999998996,
+            "max_ms": 314.1895000000004,
+            "sum_ms_nonadditive": 8179.103599999999
+          },
+          {
+            "stage": "plan.load",
+            "count": 18,
+            "min_ms": 282.5749,
+            "median_ms": 605.9056999999957,
+            "max_ms": 674.6720999999961,
+            "sum_ms_nonadditive": 10285.97929999999
+          },
+          {
+            "stage": "plan.verify",
+            "count": 304,
+            "min_ms": 6.165800000002491,
+            "median_ms": 15.758050000000367,
+            "max_ms": 26.443499999993946,
+            "sum_ms_nonadditive": 4749.258800000017
+          },
+          {
+            "stage": "runner.batch",
+            "count": 10,
+            "min_ms": 2844.5387000000046,
+            "median_ms": 19341.4314,
+            "max_ms": 23418.23419999999,
+            "sum_ms_nonadditive": 141615.55180000002
+          },
+          {
+            "stage": "test.body",
+            "count": 8,
+            "min_ms": 658.051999999996,
+            "median_ms": 11815.080750000001,
+            "max_ms": 52385.9837,
+            "sum_ms_nonadditive": 154214.12569999998
+          },
+          {
+            "stage": "test.cleanup",
+            "count": 8,
+            "min_ms": 0.3147999999928288,
+            "median_ms": 0.38940000000729924,
+            "max_ms": 0.8215999999956694,
+            "sum_ms_nonadditive": 4.034199999994598
+          },
+          {
+            "stage": "worker.construct",
+            "count": 10,
+            "min_ms": 1.1428000000014435,
+            "median_ms": 1.2341000000014901,
+            "max_ms": 1.5936000000001513,
+            "sum_ms_nonadditive": 12.670900000006327
+          },
+          {
+            "stage": "worker.lifetime",
+            "count": 10,
+            "min_ms": 2741.383600000001,
+            "median_ms": 19331.0916,
+            "max_ms": 23407.145300000004,
+            "sum_ms_nonadditive": 140794.13270000002
+          },
+          {
+            "stage": "worker.perform",
+            "count": 304,
+            "min_ms": 39.229499999999916,
+            "median_ms": 102.41829999999754,
+            "max_ms": 812.1165000000001,
+            "sum_ms_nonadditive": 37101.91369999998
+          },
+          {
+            "stage": "worker.terminate",
+            "count": 10,
+            "min_ms": 2.408400000014808,
+            "median_ms": 4.936799999999494,
+            "max_ms": 13.950599999996484,
+            "sum_ms_nonadditive": 55.52450000000317
+          }
+        ]
+      },
+      "case_comparisons": [
+        {
+          "name": "latency SPEC02 exact receipt after EIO confirms once with diagnostic storage available",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 143885.0241,
+          "diagnostic_duration_ms": 47041.5788,
+          "original_error": null,
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency SPEC02 exact receipt after EIO confirms once with diagnostic storage unavailable",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 167808.5615,
+          "diagnostic_duration_ms": 52389.3266,
+          "original_error": null,
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency SPEC02 single read-back never confirms partial receipt",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 2346.0731,
+          "diagnostic_duration_ms": 693.2693,
+          "original_error": null,
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency SPEC02 single read-back never confirms missing receipt",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 2126.3423,
+          "diagnostic_duration_ms": 710.1228,
+          "original_error": null,
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency SPEC02 single read-back never confirms mismatch receipt",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 2782.5209,
+          "diagnostic_duration_ms": 659.104,
+          "original_error": null,
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency SPEC02 single read-back never confirms unreadable receipt",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 2021.2812,
+          "diagnostic_duration_ms": 685.256,
+          "original_error": null,
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency SPEC02 read-back unavailability keeps current call on hold without claiming persisted observations",
+          "original_native_status": "failed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 47459.2346,
+          "diagnostic_duration_ms": 22922.1711,
+          "original_error": {
+            "name": "Error",
+            "message": "test timed out after 45000ms",
+            "code": "ERR_TEST_FAILURE",
+            "failureType": "testTimeoutFailure",
+            "cause": "test timed out after 45000ms"
+          },
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency SPEC03 known receipt failure stays failed for cached and predecessor gates even with storage errors",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 91306.7877,
+          "diagnostic_duration_ms": 29128.2578,
+          "original_error": null,
+          "diagnostic_error": null
+        }
+      ],
+      "record_integrity": "passed",
+      "scope_valid": true
+    },
+    {
+      "id": "D04",
+      "file": "candidate/test/m07-latency-integrity.test.mjs",
+      "status": "passed",
+      "before_counts": {
+        "test_count": 7,
+        "passed": 4,
+        "failed": 0,
+        "cancelled": 3,
+        "skipped": 0,
+        "todo": 0
+      },
+      "after_counts": {
+        "test_count": 7,
+        "passed": 7,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "source_unchanged": true,
+      "quiescent": true,
+      "functional": {
+        "status": "passed"
+      },
+      "safety": {
+        "status": "settled",
+        "quiescent": true,
+        "interventions": []
+      },
+      "trace": {
+        "file_count": 8,
+        "sources": [
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D04/phase/trace-10148-0.jsonl",
+            "sha256": "35da4fd31276512ec25d352fc83e33a9efbad034a56142d4990de69aa1b0f30c"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D04/phase/trace-10148-1.jsonl",
+            "sha256": "139f76648f6ee86b15cc1f57eab9c404d539ac093d365510dfffaa8a2c708e2d"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D04/phase/trace-10148-2.jsonl",
+            "sha256": "2ea44fd1447313e74d1ce9c8005443bf33dfe7948bf35076600f9b3a002aa132"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D04/phase/trace-10148-3.jsonl",
+            "sha256": "ec2d7f124a50607921dc9d26e0a6242ea6e84d17752dc8d4bf60f1aedabeb1f0"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D04/phase/trace-10148-4.jsonl",
+            "sha256": "81cad9e0877e3da4aee5ac7449a0b931be8bca880a82f09cdd9cc3f73dfb6518"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D04/phase/trace-10148-5.jsonl",
+            "sha256": "c9da47fa81acb6120373a7bc7705778b1af472a5cd634f8bfd98d4ea1c1dac9d"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D04/phase/trace-10148-6.jsonl",
+            "sha256": "79d5733112be0e2278406a2aae06ff6e3f3010279b66486125e81fc44c9f49d9"
+          },
+          {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D04/phase/trace-10148-7.jsonl",
+            "sha256": "f8222a8ef1834d7a97eeba0b6de9f9fdd126f1d9aae767c03f470cef84c852a4"
+          }
+        ],
+        "issues": [
+          {
+            "file": "trace-10148-1.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-10148-2.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-10148-3.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-10148-4.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-10148-5.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-10148-6.jsonl",
+            "issue": "process_exit_event_absent"
+          },
+          {
+            "file": "trace-10148-7.jsonl",
+            "issue": "process_exit_event_absent"
+          }
+        ],
+        "test_ids": [
+          "unassigned"
+        ],
+        "unassigned_events": 1723,
+        "statistics_are_nested_and_not_additive": true,
+        "stage_durations": [
+          {
+            "stage": "code.snapshot",
+            "count": 173,
+            "min_ms": 70.63189999999304,
+            "median_ms": 81.36030000000028,
+            "max_ms": 3121.1372999999994,
+            "sum_ms_nonadditive": 31202.586699999985
+          },
+          {
+            "stage": "current.inspect",
+            "count": 117,
+            "min_ms": 84.23929999999746,
+            "median_ms": 111.8949999999968,
+            "max_ms": 967.5398000000023,
+            "sum_ms_nonadditive": 19221.320500000023
+          },
+          {
+            "stage": "environment.inspect",
+            "count": 16,
+            "min_ms": 4.10470000001078,
+            "median_ms": 783.2961000000032,
+            "max_ms": 824.2756000000008,
+            "sum_ms_nonadditive": 10946.950800000002
+          },
+          {
+            "stage": "fixture.copy_directories",
+            "count": 7,
+            "min_ms": 777.5003,
+            "median_ms": 1497.2831000000006,
+            "max_ms": 1563.1034,
+            "sum_ms_nonadditive": 9806.419099999996
+          },
+          {
+            "stage": "fixture.copy_seeds",
+            "count": 7,
+            "min_ms": 3.8536000000000286,
+            "median_ms": 7.270499999998719,
+            "max_ms": 8.115999999994528,
+            "sum_ms_nonadditive": 47.949500000000285
+          },
+          {
+            "stage": "fixture.create",
+            "count": 7,
+            "min_ms": 3023.3785999999964,
+            "median_ms": 3416.1186000000016,
+            "max_ms": 3712.0702,
+            "sum_ms_nonadditive": 23569.696599999996
+          },
+          {
+            "stage": "fixture.import",
+            "count": 49,
+            "min_ms": 0.2628999999942607,
+            "median_ms": 0.8841999999967811,
+            "max_ms": 264.50240000001213,
+            "sum_ms_nonadditive": 1804.7249000000274
+          },
+          {
+            "stage": "fixture.isolated_total",
+            "count": 7,
+            "min_ms": 13304.410799999998,
+            "median_ms": 14075.242499999993,
+            "max_ms": 14602.565600000002,
+            "sum_ms_nonadditive": 98273.6482
+          },
+          {
+            "stage": "fixture.synthetic_probe",
+            "count": 7,
+            "min_ms": 8577.046000000002,
+            "median_ms": 8873.720799999996,
+            "max_ms": 9848.9084,
+            "sum_ms_nonadditive": 62966.13289999998
+          },
+          {
+            "stage": "monitor.dispose",
+            "count": 7,
+            "min_ms": 3.53349999999773,
+            "median_ms": 5.9909999999945285,
+            "max_ms": 9.161499999998341,
+            "sum_ms_nonadditive": 43.85599999998158
+          },
+          {
+            "stage": "monitor.gate",
+            "count": 21,
+            "min_ms": 0.06309999999939464,
+            "median_ms": 0.1077000000004773,
+            "max_ms": 1819.6465000000007,
+            "sum_ms_nonadditive": 12549.832199999992
+          },
+          {
+            "stage": "monitor.track",
+            "count": 7,
+            "min_ms": 10.142999999996391,
+            "median_ms": 130.8078999999998,
+            "max_ms": 156.23090000000957,
+            "sum_ms_nonadditive": 743.7774999999856
+          },
+          {
+            "stage": "permission.inspect",
+            "count": 114,
+            "min_ms": 2.8752999999996973,
+            "median_ms": 3.540550000005169,
+            "max_ms": 12.062800000000607,
+            "sum_ms_nonadditive": 431.06240000000435
+          },
+          {
+            "stage": "plan.load",
+            "count": 21,
+            "min_ms": 579.6025999999999,
+            "median_ms": 728.9104000000007,
+            "max_ms": 958.705099999992,
+            "sum_ms_nonadditive": 15837.55239999999
+          },
+          {
+            "stage": "plan.verify",
+            "count": 116,
+            "min_ms": 1.8882999999987078,
+            "median_ms": 19.490950000003068,
+            "max_ms": 37.127800000002026,
+            "sum_ms_nonadditive": 2315.425500000031
+          },
+          {
+            "stage": "proof.inspect",
+            "count": 115,
+            "min_ms": 0.7222000000037951,
+            "median_ms": 5.585599999991246,
+            "max_ms": 26.952499999999418,
+            "sum_ms_nonadditive": 805.1664000000492
+          },
+          {
+            "stage": "worker.construct",
+            "count": 7,
+            "min_ms": 1.1899999999877764,
+            "median_ms": 1.3594999999986612,
+            "max_ms": 2.254899999999907,
+            "sum_ms_nonadditive": 10.39079999999376
+          },
+          {
+            "stage": "worker.lifetime",
+            "count": 7,
+            "min_ms": 1800.0030000000042,
+            "median_ms": 1943.4544999999962,
+            "max_ms": 1973.7602000000043,
+            "sum_ms_nonadditive": 13358.091000000013
+          },
+          {
+            "stage": "worker.perform",
+            "count": 12,
+            "min_ms": 87.02300000000105,
+            "median_ms": 1644.7314999999944,
+            "max_ms": 1707.0691000000006,
+            "sum_ms_nonadditive": 12246.782799999983
+          },
+          {
+            "stage": "worker.terminate",
+            "count": 7,
+            "min_ms": 3.275900000000547,
+            "median_ms": 5.713199999998324,
+            "max_ms": 8.838500000001659,
+            "sum_ms_nonadditive": 41.863900000000285
+          }
+        ]
+      },
+      "case_comparisons": [
+        {
+          "name": "latency real worker retains code guard over isolated bytes during active transport",
+          "original_native_status": "failed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 55763.0774,
+          "diagnostic_duration_ms": 16538.2657,
+          "original_error": {
+            "name": "Error",
+            "message": "test timed out after 30000ms",
+            "code": "ERR_TEST_FAILURE",
+            "failureType": "testTimeoutFailure",
+            "cause": "test timed out after 30000ms"
+          },
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency real worker retains plan guard over isolated bytes during active transport",
+          "original_native_status": "failed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 64960.428,
+          "diagnostic_duration_ms": 16552.727,
+          "original_error": {
+            "name": "Error",
+            "message": "test timed out after 30000ms",
+            "code": "ERR_TEST_FAILURE",
+            "failureType": "testTimeoutFailure",
+            "cause": "test timed out after 30000ms"
+          },
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency real worker retains request guard over isolated bytes during active transport",
+          "original_native_status": "failed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 41969.8404,
+          "diagnostic_duration_ms": 16018.5021,
+          "original_error": {
+            "name": "Error",
+            "message": "test timed out after 30000ms",
+            "code": "ERR_TEST_FAILURE",
+            "failureType": "testTimeoutFailure",
+            "cause": "test timed out after 30000ms"
+          },
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency real worker retains permission guard over isolated bytes during active transport",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 20042.8696,
+          "diagnostic_duration_ms": 15330.0739,
+          "original_error": null,
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency real worker retains local_proof guard over isolated bytes during active transport",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 19538.2008,
+          "diagnostic_duration_ms": 15986.6851,
+          "original_error": null,
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency real worker retains environment guard over isolated bytes during active transport",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 18086.4981,
+          "diagnostic_duration_ms": 15255.3778,
+          "original_error": null,
+          "diagnostic_error": null
+        },
+        {
+          "name": "latency real worker retains environment_missing guard over isolated bytes during active transport",
+          "original_native_status": "passed",
+          "diagnostic_native_status": "passed",
+          "original_duration_ms": 19079.2835,
+          "diagnostic_duration_ms": 15998.914,
+          "original_error": null,
+          "diagnostic_error": null
+        }
+      ],
+      "record_integrity": "passed",
+      "scope_valid": true
+    }
+  ],
+  "fixed_vs_full_T01": [
+    {
+      "selection": "fixed-T01",
+      "source": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/fixed-T01/stages/T01-51828-d3402b18-71a5-4587-a00c-d8cbd825c969/summary.json",
+        "sha256": "3f8bf2927efc4d0cd111c8aa00ea91a860e5070bc5e7e9e136038e7237c541e5"
+      },
+      "status": "passed",
+      "phases": {
+        "preparation": {
+          "status": "passed",
+          "start_ms": 74.4593,
+          "end_ms": 26298.1554,
+          "elapsed_ms": 26223.6961,
+          "limit_ms": 30000,
+          "failure_detected_ms": null,
+          "cancellation_sent_ms": null,
+          "errors": []
+        },
+        "verification": {
+          "status": "passed",
+          "start_ms": 26299.5203,
+          "end_ms": 34195.5394,
+          "elapsed_ms": 7896.019100000001,
+          "limit_ms": 20000,
+          "failure_detected_ms": null,
+          "cancellation_sent_ms": null,
+          "errors": []
+        },
+        "cleanup": {
+          "status": "passed",
+          "start_ms": 34197.029,
+          "end_ms": 34207.5452,
+          "elapsed_ms": 10.516199999998207,
+          "limit_ms": 5000,
+          "failure_detected_ms": null,
+          "cancellation_sent_ms": null,
+          "errors": []
+        }
+      },
+      "verification_observed": {
+        "worker_jobs": 4,
+        "behavior_assertions": 6
+      }
+    },
+    {
+      "selection": "full",
+      "source": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/full/stages/T01-9764-7fc985bb-47b4-4cd1-bacb-edfd4f0279b9/summary.json",
+        "sha256": "e444c6a61ad38611bd4b4b56b112932654400d1ad30bd4449d05ce68045b96cc"
+      },
+      "status": "failed",
+      "phases": {
+        "preparation": {
+          "status": "passed",
+          "start_ms": 863.4825,
+          "end_ms": 27663.5763,
+          "elapsed_ms": 26800.093800000002,
+          "limit_ms": 30000,
+          "failure_detected_ms": null,
+          "cancellation_sent_ms": null,
+          "errors": []
+        },
+        "verification": {
+          "status": "failed",
+          "start_ms": 27664.7148,
+          "end_ms": 47696.238,
+          "elapsed_ms": 20031.523199999996,
+          "limit_ms": 20000,
+          "failure_detected_ms": 47684.3243,
+          "cancellation_sent_ms": 47685.0836,
+          "errors": [
+            {
+              "code": "PHASE_DEADLINE",
+              "message": "verification deadline detected"
+            }
+          ]
+        },
+        "cleanup": {
+          "status": "passed",
+          "start_ms": 47695.2894,
+          "end_ms": 47723.7021,
+          "elapsed_ms": 28.41270000000077,
+          "limit_ms": 5000,
+          "failure_detected_ms": null,
+          "cancellation_sent_ms": null,
+          "errors": []
+        }
+      },
+      "verification_observed": null
+    }
+  ],
+  "source_unchanged": true,
+  "file_concurrency_original": 1,
+  "file_concurrency_diagnostic": 1,
+  "repetitions": 1,
+  "native_timeouts_changed": false,
+  "phase_guards_changed": false,
+  "functional_assertions_changed": false,
+  "trace_overhead_added": true,
+  "causal_conclusion": "not_established_by_this_collection",
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-summary-v02.json",
+      "sha256": "3f1c0edeba43417941934c0dfab6286345c4c9f857ed8a69b7570680a55fef1e"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-plan-v02.json",
+      "sha256": "b057a831f103385dda1d3380a249905eaf658c07bc864eee6c3320cbd6e421f5"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/summary.json",
+      "sha256": "8f1f45d6de95dfe1c5a7881163940ddb23dbc83c924c818da2befc3000e0bbad"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/full/collected.json",
+      "sha256": "7c0f3376b6492b7eacf8860403ca548bc2a3fd309d2db91e3ec1ae339b18f8a3"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/fixed-T01/stages/T01-51828-d3402b18-71a5-4587-a00c-d8cbd825c969/summary.json",
+      "sha256": "3f8bf2927efc4d0cd111c8aa00ea91a860e5070bc5e7e9e136038e7237c541e5"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/full/stages/T01-9764-7fc985bb-47b4-4cd1-bacb-edfd4f0279b9/summary.json",
+      "sha256": "e444c6a61ad38611bd4b4b56b112932654400d1ad30bd4449d05ce68045b96cc"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D01/collected.json",
+      "sha256": "87174498c8d418b9284b85142fd2bc06047dac60e848cfca173e958aa3421481"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D01/common-report.json",
+      "sha256": "93cd9249f40c9d5e0b7c73ccc6a31a07f5a340bcb3f8688616d9d1558a0ae6ca"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D02/collected.json",
+      "sha256": "8dfb9e287d347016e76e436f0ea5b8b695998667e872b196fa31777d3ec2e215"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D02/common-report.json",
+      "sha256": "9c2b3cfe19c8b3f95b837791815f85091914e658f9492b9da6c459e836b137c8"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/collected.json",
+      "sha256": "2fae55ac017502d67af0a332106a2bd1200d2840c8e9be88e19fdd5546c3041f"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D03/common-report.json",
+      "sha256": "5aee9aaf5ae44b7c9d6d4415e34a5f5e1145b5002b9fe9066f95987dcbbeb87c"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D04/collected.json",
+      "sha256": "a6aceaccbdefffabca7617e1c3f014ded4e3d9ace117682714215655f3327559"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal07-diagnostic-v02-D04/common-report.json",
+      "sha256": "6448d70aa8c5fbbd0e9c85f9f02ee8b1759efe6bc400e89d734f4f079e3f1ebd"
+    }
+  ],
+  "formal_proof": false,
+  "formal_reuse_allowed": false,
+  "actual_model_calls": 0,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

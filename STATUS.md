@@ -1,5 +1,15 @@
 # 현재 진행 상태
 
+**M1 미완료 · 정식 07: 통과 2098·실패 1·취소 5 · 분리 진단 19/19 · 취소 정리 연결 보완 11/11.**
+
+[정식 07 종료](ai-review-runs/m1-completion-v01/formal07-result-v01.md) · [분리 진단](ai-review-runs/m1-completion-v01/formal07-diagnostic-result-v01.md) · [소유권 연결 보완](ai-review-runs/m1-completion-v01/integrity-owner-result-v01.md) · [정식 08 조건](ai-review-runs/m1-completion-v01/formal08-operating-plan-v01.md)
+
+전체 139파일의 실패 원본을 보존했습니다. 취소된 세 검사의 Worker가 다음 검사까지 남은 연결 누락을 확인하고 시험 파일의 가져오기 한 줄을 기존 정리 래퍼로 바꿨습니다. 관련 11개 검사는 통과했지만 새 후보의 전체 통과 증명은 아직 없습니다. 최초 지연 원인은 미확정이며 실제 모델 호출은 0입니다. 다음 정식 검사는 다른 로컬 검사·사본 생성 작업과 겹치지 않는 조건으로 계획했습니다. R02 P01–P04는 입력 표현 동등성만 확인되었습니다. F01 대표 네 판단과 M07 DEC01–DEC03의 승인 범위를 유지합니다. M07-U01/U02 대기, R3-B 미확정, 전체 사용자 확인 not_run, 승인 확대 false입니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 제어기·검사 분리 기록
+
 **M1 미완료 · 전체 대화 결과 집계 로컬 8/8 · 실제 의미 정확성·전체 평가 미확인.**
 
 [전체 대화 결과 집계와 표시](ai-review-runs/m1-completion-v01/wholeflow-report-result-v01.md) · [AC01–AC08 잔여 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v03.md)

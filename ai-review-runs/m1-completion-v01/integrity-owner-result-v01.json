@@ -1,0 +1,142 @@
+{
+  "schema_version": "M1-INTEGRITY-OWNER-RESULT-0.1",
+  "local_check": {
+    "schema_version": "M1-INTEGRITY-OWNER-LOCAL-RESULT-0.1",
+    "status": "passed",
+    "counts": {
+      "test_count": 11,
+      "passed": 11,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "common_record_integrity": "passed",
+    "functional": {
+      "status": "passed"
+    },
+    "safety": {
+      "status": "settled",
+      "quiescent": true,
+      "interventions": []
+    },
+    "errors": [],
+    "worker_boundaries": [
+      {
+        "name": "latency real worker retains code guard over isolated bytes during active transport",
+        "worker_thread_id": 1,
+        "created_ms": 12714.8195,
+        "exit_ms": 14649.6804,
+        "case_end_ms": 14652.8615,
+        "exit_before_case_end": true
+      },
+      {
+        "name": "latency real worker retains plan guard over isolated bytes during active transport",
+        "worker_thread_id": 2,
+        "created_ms": 28094.4277,
+        "exit_ms": 29982.9389,
+        "case_end_ms": 29984.2555,
+        "exit_before_case_end": true
+      },
+      {
+        "name": "latency real worker retains request guard over isolated bytes during active transport",
+        "worker_thread_id": 3,
+        "created_ms": 43696.5072,
+        "exit_ms": 45502.258,
+        "case_end_ms": 45503.4978,
+        "exit_before_case_end": true
+      },
+      {
+        "name": "latency real worker retains permission guard over isolated bytes during active transport",
+        "worker_thread_id": 4,
+        "created_ms": 59035.1966,
+        "exit_ms": 60830.8179,
+        "case_end_ms": 60832.0619,
+        "exit_before_case_end": true
+      },
+      {
+        "name": "latency real worker retains local_proof guard over isolated bytes during active transport",
+        "worker_thread_id": 5,
+        "created_ms": 74494.3596,
+        "exit_ms": 76517.3574,
+        "case_end_ms": 76518.936,
+        "exit_before_case_end": true
+      },
+      {
+        "name": "latency real worker retains environment guard over isolated bytes during active transport",
+        "worker_thread_id": 6,
+        "created_ms": 90683.0813,
+        "exit_ms": 92725.0532,
+        "case_end_ms": 92726.3713,
+        "exit_before_case_end": true
+      },
+      {
+        "name": "latency real worker retains environment_missing guard over isolated bytes during active transport",
+        "worker_thread_id": 7,
+        "created_ms": 107010.9948,
+        "exit_ms": 109295.396,
+        "case_end_ms": 109296.4624,
+        "exit_before_case_end": true
+      }
+    ],
+    "boundary_errors": [],
+    "source_unchanged": true,
+    "candidate_sha256": "8d09207d7dcc37a199ddcc8212db8185f66d016707cad4fca8069dab034b5eed",
+    "planned_test_sha256": "4b820b0f865cbbec2f15e69c224f921fcf667bbba170e2bc3705fca7f59950c9",
+    "actual_model_calls": 0,
+    "formal_proof": false,
+    "active_candidate_modified": false,
+    "native_timeouts_changed": false,
+    "T01_limits_changed": false,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false
+  },
+  "application": {
+    "schema_version": "M1-INTEGRITY-OWNER-APPLICATION-0.1",
+    "status": "applied",
+    "before_candidate_sha256": "8d09207d7dcc37a199ddcc8212db8185f66d016707cad4fca8069dab034b5eed",
+    "after_candidate_sha256": "c305091df674b4ddabc9546731b7695ea88892f00194369c0ac2e0e6cc2871b2",
+    "files": [
+      {
+        "path": "candidate/test/m07-latency-integrity.test.mjs",
+        "before_sha256": "3af499e06f1d5194b26e64c53cd6e576f177512eaa1a02f5e0f2a551c6ce61ce",
+        "after_sha256": "4b820b0f865cbbec2f15e69c224f921fcf667bbba170e2bc3705fca7f59950c9",
+        "backup": "ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\integrity-owner-application-v01\\before\\candidate\\test\\m07-latency-integrity.test.mjs"
+      }
+    ],
+    "local_check": {
+      "path": "records/m1-v01/integrity-owner-local-v01/summary.json",
+      "sha256": "af0cf3184488e5e4b1bb49b15c0f36ccd401f6e36c8930c438e68470ec4d26e9"
+    },
+    "original_formal_summary_sha256": "8f1f45d6de95dfe1c5a7881163940ddb23dbc83c924c818da2befc3000e0bbad",
+    "functional_assertions_changed": false,
+    "native_timeouts_changed": false,
+    "T01_limits_changed": false,
+    "production_modules_changed": false,
+    "full_proof_issued": false,
+    "actual_model_calls": 0,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false
+  },
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/integrity-owner-local-v01/summary.json",
+      "sha256": "af0cf3184488e5e4b1bb49b15c0f36ccd401f6e36c8930c438e68470ec4d26e9"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/integrity-owner-application-v01/change.json",
+      "sha256": "4510cb97760a7ad987ad2d2c54b3b3ee4deca058b0db17168608134a7ae9f9ed"
+    }
+  ],
+  "current_formal_proof": false,
+  "formal08_status": "prepared_not_run",
+  "actual_model_calls": 0,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

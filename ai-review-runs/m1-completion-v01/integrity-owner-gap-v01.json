@@ -1,0 +1,107 @@
+{
+  "schema_version": "M1-INTEGRITY-TEST-OWNER-GAP-0.1",
+  "source_file": "ai-review-implementations/m1-integration-v01/candidate/test/m07-latency-integrity.test.mjs",
+  "source_sha256": "3af499e06f1d5194b26e64c53cd6e576f177512eaa1a02f5e0f2a551c6ce61ce",
+  "context": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/full/context-36528-0.jsonl",
+    "sha256": "d67459c1fdcc41ff45a120135b16f3e79036be9f9f0f794c344e483d8dad96f8"
+  },
+  "rows": [
+    {
+      "name": "latency real worker retains code guard over isolated bytes during active transport",
+      "native_status": "failed",
+      "worker_thread_id": 1,
+      "test_start_ms": 101.5548,
+      "test_end_ms": 55864.038,
+      "worker_created_ms": 55796.6655,
+      "worker_exit_ms": 180873.2577,
+      "worker_lived_after_test_end_ms": 125009.21969999999,
+      "later_tests_started_before_exit": [
+        "latency real worker retains plan guard over isolated bytes during active transport",
+        "latency real worker retains request guard over isolated bytes during active transport",
+        "latency real worker retains permission guard over isolated bytes during active transport"
+      ]
+    },
+    {
+      "name": "latency real worker retains plan guard over isolated bytes during active transport",
+      "native_status": "failed",
+      "worker_thread_id": 2,
+      "test_start_ms": 55868.1323,
+      "test_end_ms": 120828.3437,
+      "worker_created_ms": 120703.185,
+      "worker_exit_ms": 181037.9687,
+      "worker_lived_after_test_end_ms": 60209.625,
+      "later_tests_started_before_exit": [
+        "latency real worker retains request guard over isolated bytes during active transport",
+        "latency real worker retains permission guard over isolated bytes during active transport"
+      ]
+    },
+    {
+      "name": "latency real worker retains request guard over isolated bytes during active transport",
+      "native_status": "failed",
+      "worker_thread_id": 3,
+      "test_start_ms": 120828.6146,
+      "test_end_ms": 162798.3017,
+      "worker_created_ms": 162685.5864,
+      "worker_exit_ms": 180904.2155,
+      "worker_lived_after_test_end_ms": 18105.91379999998,
+      "later_tests_started_before_exit": [
+        "latency real worker retains permission guard over isolated bytes during active transport"
+      ]
+    },
+    {
+      "name": "latency real worker retains permission guard over isolated bytes during active transport",
+      "native_status": "passed",
+      "worker_thread_id": 4,
+      "test_start_ms": 162798.5793,
+      "test_end_ms": 182841.2754,
+      "worker_created_ms": 180813.029,
+      "worker_exit_ms": 182840.6945,
+      "worker_lived_after_test_end_ms": 0,
+      "later_tests_started_before_exit": []
+    },
+    {
+      "name": "latency real worker retains local_proof guard over isolated bytes during active transport",
+      "native_status": "passed",
+      "worker_thread_id": 5,
+      "test_start_ms": 182841.6122,
+      "test_end_ms": 202379.6352,
+      "worker_created_ms": 200163.7766,
+      "worker_exit_ms": 202379.073,
+      "worker_lived_after_test_end_ms": 0,
+      "later_tests_started_before_exit": []
+    },
+    {
+      "name": "latency real worker retains environment guard over isolated bytes during active transport",
+      "native_status": "passed",
+      "worker_thread_id": 6,
+      "test_start_ms": 202379.9053,
+      "test_end_ms": 220466.261,
+      "worker_created_ms": 218234.1101,
+      "worker_exit_ms": 220465.8416,
+      "worker_lived_after_test_end_ms": 0,
+      "later_tests_started_before_exit": []
+    },
+    {
+      "name": "latency real worker retains environment_missing guard over isolated bytes during active transport",
+      "native_status": "passed",
+      "worker_thread_id": 7,
+      "test_start_ms": 220466.5009,
+      "test_end_ms": 239545.6531,
+      "worker_created_ms": 237288.6006,
+      "worker_exit_ms": 239545.1031,
+      "worker_lived_after_test_end_ms": 0,
+      "later_tests_started_before_exit": []
+    }
+  ],
+  "observation": "Workers created during three cancelled native cases exited only after later case starts in the same host.",
+  "source_finding": "This file imports node:test directly. The existing latency lifecycle wrapper forwards cancellation, owns monitor cleanup and awaits body/cleanup before the next case.",
+  "initial_timeout_cause_established": false,
+  "T01_timeout_cause_established": false,
+  "formal_result_changed": false,
+  "actual_model_calls": 0,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

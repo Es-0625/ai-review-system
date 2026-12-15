@@ -330,3 +330,7 @@
 ## M1 전체 대화 결과 집계와 표시 검사
 
 [전체 대화 결과 집계와 표시](ai-review-runs/m1-completion-v01/wholeflow-report-result-v01.md) · [AC01–AC08 잔여 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v03.md)를 추가했습니다. 집계기는 실패·미실행·누락을 예정 대화 수 안에 유지하며, 구조 일치와 판단값 일치·사용자 의미 확인을 구분합니다. 저장된 가상 대화 결과를 사용한 검사이고 새 실제 모델 호출은 0입니다. 정식 07의 관측된 실패·취소가 실제 평가 전환을 차단합니다. R02 P01–P04는 입력 표현 동등성만 확인되었습니다. F01 대표 네 판단과 M07 DEC01–DEC03의 승인 범위를 유지합니다. M07-U01/U02 대기, R3-B 미확정, 전체 사용자 확인 not_run, 승인 확대 false입니다. 원시 로그·인증 정보·개인 절대 경로는 공개하지 않았습니다.
+
+## M1 정식 07 종료와 취소 정리 연결 보완
+
+[정식 07 종료](ai-review-runs/m1-completion-v01/formal07-result-v01.md) · [분리 진단](ai-review-runs/m1-completion-v01/formal07-diagnostic-result-v01.md) · [소유권 연결 보완](ai-review-runs/m1-completion-v01/integrity-owner-result-v01.md) · [정식 08 조건](ai-review-runs/m1-completion-v01/formal08-operating-plan-v01.md)를 추가했습니다. 전체 139파일의 실패 원본을 보존했습니다. 취소된 세 검사의 Worker가 다음 검사까지 남은 연결 누락을 확인하고 시험 파일의 가져오기 한 줄을 기존 정리 래퍼로 바꿨습니다. 관련 11개 검사는 통과했지만 새 후보의 전체 통과 증명은 아직 없습니다. 최초 지연 원인은 미확정이며 실제 모델 호출은 0입니다. 다음 정식 검사는 다른 로컬 검사·사본 생성 작업과 겹치지 않는 조건으로 계획했습니다. R02 P01–P04는 입력 표현 동등성만 확인되었습니다. F01 대표 네 판단과 M07 DEC01–DEC03의 승인 범위를 유지합니다. M07-U01/U02 대기, R3-B 미확정, 전체 사용자 확인 not_run, 승인 확대 false입니다. 원시 로그·인증 정보·개인 절대 경로는 공개하지 않았습니다. 공개한 시험 소스 두 파일은 변경 대조용이며 M1의 모든 실행 자료를 갖춘 독립 배포 묶음을 뜻하지 않습니다.
