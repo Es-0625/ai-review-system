@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — M1 미완료 · 전체 대화 실행 02 권한 연결 오류 보존 · 보완 로컬 45/45 통과 · 실행 03 환경 통과·실제 비교 진행.**
+**현재 상태 — M1 미완료 · M07-U01/U02 지정 필드 사용자 확인 기록 · R3-B 미확정 유지 · 전체 대화 실제 검증 진행 중.**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -27,6 +27,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 | 목적 | 문서 |
 |---|---|
+| M07-U01/U02 사용자 확인 범위 | [사용자 의미 확인 범위](ai-review-runs/m1-completion-v01/s08-user-confirmation-v01.md) · [전체 대화 권한 보완](ai-review-runs/m1-completion-v01/wholeflow-authorization-result-v01.md) · [완료 기준과 남은 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v05.md) |
 | 전체 대화 권한 연결 실패·보완 | [실행 02 종료 결과](ai-review-runs/m1-completion-v01/wholeflow-v02-terminal-result-v01.md) · [권한 연결 보완](ai-review-runs/m1-completion-v01/wholeflow-authorization-result-v01.md) · [완료 기준과 남은 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v05.md) |
 | S08 실제 결과·전체 대화 경로 보완 | [S08 실제 결과](ai-review-runs/m1-completion-v01/s08-actual-result-v01.md) · [의미 확인 두 항목](ai-review-runs/m1-completion-v01/pending-s08-meaning-review-v02.md) · [전체 대화 경로 보완](ai-review-runs/m1-completion-v01/wholeflow-runtime-path-result-v01.md) · [실행 02 환경 통과](ai-review-runs/m1-completion-v01/wholeflow-v02-environment-result-v01.md) |
 | 정식 09 통과·전체 대화 진입 계획 | [정식 09 결과](ai-review-runs/m1-completion-v01/formal09-result-v01.md) · [전체 대화 진입 계획](ai-review-runs/m1-completion-v01/wholeflow-actual-entry-plan-v01.md) |

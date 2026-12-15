@@ -1,5 +1,15 @@
 # 현재 진행 상태
 
+**M1 미완료 · M07-U01/U02 지정 필드 사용자 확인 기록 · R3-B 미확정 유지 · 전체 대화 실제 검증 진행 중.**
+
+[사용자 의미 확인 범위](ai-review-runs/m1-completion-v01/s08-user-confirmation-v01.md) · [전체 대화 권한 보완](ai-review-runs/m1-completion-v01/wholeflow-authorization-result-v01.md) · [완료 기준과 남은 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v05.md)
+
+사용자는 U01의 R1-B/R2-B 비교 의도 not_recognized 한 필드, U02의 R1-C/R2-C/R3-C 첫 행동·적절성·제안 명확성·비교 의도 네 필드에 한정해 각각 동의했습니다. 원출력 5개의 지정 필드 14곳을 별도 부록에 연결했고 원문·원출력·이전 미확인 기록 37개 파일의 불변을 확인했습니다. 실행 중 동결 자료를 수정하지 않았습니다. 전체 대화 실행 03은 환경 검사와 이전에 차단됐던 첫 N05 권한 검사를 통과해 보고서 생성을 진행하고 있으며 최종 결과는 아직 미확인입니다. M07-U01/U02는 이제 해당 범위에서 확인 완료이며 이전 문서의 대기는 당시 상태입니다. other 분류·전체 출력·새 전체 대화 결과·실제 변환·실물 동일성·R3-B·M1 전체 승인으로 확대하지 않습니다. R02 입력 동등성·F01 대표 판단·기존 M07 한정 결정은 각각 유지합니다. R3-B undetermined, 전체 user_final not_run, 승인 확대 false입니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 제어기·검사 분리 기록
+
 **M1 미완료 · 전체 대화 실행 02 권한 연결 오류 보존 · 보완 로컬 45/45 통과 · 실행 03 환경 통과·실제 비교 진행.**
 
 [실행 02 종료 결과](ai-review-runs/m1-completion-v01/wholeflow-v02-terminal-result-v01.md) · [권한 연결 보완](ai-review-runs/m1-completion-v01/wholeflow-authorization-result-v01.md) · [완료 기준과 남은 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v05.md)
