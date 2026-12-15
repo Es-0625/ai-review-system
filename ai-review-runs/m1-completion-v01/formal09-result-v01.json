@@ -1,0 +1,328 @@
+{
+  "schema_version": "M1-FORMAL09-TERMINAL-REPORT-0.1",
+  "status": "passed",
+  "candidate_sha256": "fce897e69eaa0f829cb8121aa0de43366400eb257be5659f22089c431bcd834c",
+  "formal_run_id": "0ebba316-70e3-4323-9369-6b480959ce03",
+  "fixed_planned": 10,
+  "fixed_passed": 10,
+  "full_starts": 1,
+  "required_files": 140,
+  "collected_files": 140,
+  "native_counts": {
+    "test_count": 2108,
+    "passed": 2108,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "native_full_elapsed_ms": 7216283.8549,
+  "record_integrity": "passed",
+  "functional": {
+    "status": "passed"
+  },
+  "performance": {
+    "status": "not_assessed",
+    "requirement": null
+  },
+  "safety": {
+    "status": "settled",
+    "quiescent": true,
+    "interventions": []
+  },
+  "raw_verification": {
+    "status": "passed",
+    "errors": [],
+    "files": 645
+  },
+  "process_counts": {
+    "total_processes": 455,
+    "active_processes": 0,
+    "terminated_processes": 0
+  },
+  "source_unchanged": true,
+  "after_full_frozen_check": {
+    "status": "passed",
+    "errors": [],
+    "missing": [],
+    "tests_started": 0,
+    "actual_model_calls": 0
+  },
+  "full_proof_issued": true,
+  "prior_failed_or_cancelled_comparison": [
+    {
+      "file": "candidate/test/m07-latency-check-kinds.test.mjs",
+      "name": "latency real worker preserves periodic full false and fresh required full true",
+      "formal07": "failed",
+      "formal09": "passed",
+      "formal07_observed_duration_ms": 46922.7118,
+      "formal09_observed_duration_ms": 18469.2579
+    },
+    {
+      "file": "candidate/test/m07-latency-failure-priority.test.mjs",
+      "name": "latency SPEC03 predecessor diagnostic failure cannot erase an already observed receipt failure",
+      "formal07": "failed",
+      "formal09": "passed",
+      "formal07_observed_duration_ms": 47305.1995,
+      "formal09_observed_duration_ms": 20976.7781
+    },
+    {
+      "file": "candidate/test/m07-latency-finalization-write.test.mjs",
+      "name": "latency SPEC02 read-back unavailability keeps current call on hold without claiming persisted observations",
+      "formal07": "failed",
+      "formal09": "passed",
+      "formal07_observed_duration_ms": 47459.2346,
+      "formal09_observed_duration_ms": 23056.643
+    },
+    {
+      "file": "candidate/test/m07-latency-integrity.test.mjs",
+      "name": "latency real worker retains code guard over isolated bytes during active transport",
+      "formal07": "failed",
+      "formal09": "passed",
+      "formal07_observed_duration_ms": 55763.0774,
+      "formal09_observed_duration_ms": 16233.526
+    },
+    {
+      "file": "candidate/test/m07-latency-integrity.test.mjs",
+      "name": "latency real worker retains plan guard over isolated bytes during active transport",
+      "formal07": "failed",
+      "formal09": "passed",
+      "formal07_observed_duration_ms": 64960.428,
+      "formal09_observed_duration_ms": 15926.5948
+    },
+    {
+      "file": "candidate/test/m07-latency-integrity.test.mjs",
+      "name": "latency real worker retains request guard over isolated bytes during active transport",
+      "formal07": "failed",
+      "formal09": "passed",
+      "formal07_observed_duration_ms": 41969.8404,
+      "formal09_observed_duration_ms": 15681.8012
+    }
+  ],
+  "integrity_owner_order": [
+    {
+      "name": "latency real worker retains code guard over isolated bytes during active transport",
+      "native_status": "passed",
+      "worker_thread_id": 1,
+      "test_start_ms": 57.9216,
+      "worker_created_ms": 14225.1484,
+      "worker_exit_ms": 16288.7862,
+      "test_end_ms": 16290.7163,
+      "worker_exited_before_test_end": true
+    },
+    {
+      "name": "latency real worker retains plan guard over isolated bytes during active transport",
+      "native_status": "passed",
+      "worker_thread_id": 2,
+      "test_start_ms": 16291.8731,
+      "worker_created_ms": 30245.7884,
+      "worker_exit_ms": 32217.4833,
+      "test_end_ms": 32218.2687,
+      "worker_exited_before_test_end": true
+    },
+    {
+      "name": "latency real worker retains request guard over isolated bytes during active transport",
+      "native_status": "passed",
+      "worker_thread_id": 3,
+      "test_start_ms": 32218.5629,
+      "worker_created_ms": 46022.0899,
+      "worker_exit_ms": 47899.3491,
+      "test_end_ms": 47900.2202,
+      "worker_exited_before_test_end": true
+    },
+    {
+      "name": "latency real worker retains permission guard over isolated bytes during active transport",
+      "native_status": "passed",
+      "worker_thread_id": 4,
+      "test_start_ms": 47900.4443,
+      "worker_created_ms": 61570.8251,
+      "worker_exit_ms": 63400.332,
+      "test_end_ms": 63401.054,
+      "worker_exited_before_test_end": true
+    },
+    {
+      "name": "latency real worker retains local_proof guard over isolated bytes during active transport",
+      "native_status": "passed",
+      "worker_thread_id": 5,
+      "test_start_ms": 63401.3823,
+      "worker_created_ms": 77153.0522,
+      "worker_exit_ms": 79252.1488,
+      "test_end_ms": 79253.0929,
+      "worker_exited_before_test_end": true
+    },
+    {
+      "name": "latency real worker retains environment guard over isolated bytes during active transport",
+      "native_status": "passed",
+      "worker_thread_id": 6,
+      "test_start_ms": 79253.3586,
+      "worker_created_ms": 94040.7974,
+      "worker_exit_ms": 96039.1446,
+      "test_end_ms": 96039.7316,
+      "worker_exited_before_test_end": true
+    },
+    {
+      "name": "latency real worker retains environment_missing guard over isolated bytes during active transport",
+      "native_status": "passed",
+      "worker_thread_id": 7,
+      "test_start_ms": 96039.9291,
+      "worker_created_ms": 109649.3528,
+      "worker_exit_ms": 111663.9877,
+      "test_end_ms": 111664.656,
+      "worker_exited_before_test_end": true
+    }
+  ],
+  "t01": {
+    "fixed_phases": {
+      "preparation": {
+        "status": "passed",
+        "start_ms": 58.8839,
+        "end_ms": 15564.9479,
+        "elapsed_ms": 15506.063999999998,
+        "limit_ms": 30000,
+        "failure_detected_ms": null,
+        "cancellation_sent_ms": null,
+        "errors": []
+      },
+      "verification": {
+        "status": "passed",
+        "start_ms": 15566.0771,
+        "end_ms": 19187.4008,
+        "elapsed_ms": 3621.323699999999,
+        "limit_ms": 20000,
+        "failure_detected_ms": null,
+        "cancellation_sent_ms": null,
+        "errors": []
+      },
+      "cleanup": {
+        "status": "passed",
+        "start_ms": 19188.5033,
+        "end_ms": 19193.8073,
+        "elapsed_ms": 5.304000000000087,
+        "limit_ms": 5000,
+        "failure_detected_ms": null,
+        "cancellation_sent_ms": null,
+        "errors": []
+      }
+    },
+    "full_phases": {
+      "preparation": {
+        "status": "passed",
+        "start_ms": 411.0511,
+        "end_ms": 15392.2909,
+        "elapsed_ms": 14981.2398,
+        "limit_ms": 30000,
+        "failure_detected_ms": null,
+        "cancellation_sent_ms": null,
+        "errors": []
+      },
+      "verification": {
+        "status": "passed",
+        "start_ms": 15393.1568,
+        "end_ms": 18869.8831,
+        "elapsed_ms": 3476.7262999999984,
+        "limit_ms": 20000,
+        "failure_detected_ms": null,
+        "cancellation_sent_ms": null,
+        "errors": []
+      },
+      "cleanup": {
+        "status": "passed",
+        "start_ms": 18870.9841,
+        "end_ms": 18875.2291,
+        "elapsed_ms": 4.244999999998981,
+        "limit_ms": 5000,
+        "failure_detected_ms": null,
+        "cancellation_sent_ms": null,
+        "errors": []
+      }
+    },
+    "verification_observed": {
+      "worker_jobs": 4,
+      "behavior_assertions": 6
+    }
+  },
+  "prior_evidence_unchanged": true,
+  "initial_timeout_cause_established": false,
+  "actual_model_calls": 0,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "R02_confirmation_scope": "P01-P04 input expression equivalence only",
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-09/summary.json",
+      "sha256": "2a80aae21c6dac4848a353beb111ae2723a5979806fa52a7c1d4ce773130351d"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-09/full/collected.json",
+      "sha256": "8342b281ebb6b57b2d14143d47e52bcb2c6291aa361aa926033f62a37fa210dc"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-09/full/common-report.json",
+      "sha256": "a8fd996574a55b57c23b6e3cc14b89eb9e51a9cd301113bfe7b9bfd161c0ef5a"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-09/full/native-events.jsonl",
+      "sha256": "55cb23ad18fd6700449f7db49c875547dc177274c5ade7add2e26b8a4aeeaf22"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-09/full/job-summary.json",
+      "sha256": "f57b5d0a411d45e1fbc8465b3041238e51d992eb52f0e8df25d0efde1db79f07"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-09/after-full-check.json",
+      "sha256": "9d30ec336a58cbdc7318367f2fcb5928428a73a1f276c3b65c5063afe30a447d"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-09/full-local-proof.json",
+      "sha256": "3d3202504d837442e41d5050796c2d55c0d4bd97afbf4fe96c2b8c244e73c289"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-plan-09/plan.json",
+      "sha256": "5fcf1238a70390f296700c4c744d5da5e58ec51b5e655f55af7271ef08d5b80a"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal09-operating-conditions-v01.json",
+      "sha256": "a58d0905720f1378db9b949e250c87105e8b88f4aed39cf596037a31dd9a1999"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/s08-semantic-tests-application-v01/change.json",
+      "sha256": "4fb0390c4303cee19df970f208fe7ddd98cba349a4cbf436d285fa3e44862fea"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-09/full/context-47124-0.jsonl",
+      "sha256": "2b51e0c16320afc8c542f6322914ca3e6bf4acccdc342c8b701a46d5dc9d4637"
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/formal07-result-v01.json",
+      "sha256": "53ee01db4411a47d916649e88d362599d15a95053557c9661c4d14527690f535"
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/formal08-result-v01.json",
+      "sha256": "7f2bab0eb8a6124f6cd099de7263d36da9438ed724a6888aca6b0d5825cd9cba"
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/s08-proof-gap-result-v01.json",
+      "sha256": "2877fd9bb2a02594a446ae4f64732f4eae1c2247b5491a509448cedb64ac6a3c"
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-01/preparation-observation-v01.json",
+      "sha256": "b49f5266ddff567864cfceaba4555148b813573a90f6ad1b255e5c54f1bf7fb7"
+    }
+  ],
+  "added_semantic_tests_observed": [
+    "s08 live connection current semantic request preserves public private split and source counts",
+    "s08 live connection rejects old meaning and old OC34 exclusion without widening approval",
+    "s08 live connection incomplete raw and unresolved catalog stay unavailable",
+    "s08 live connection rejects stale plan private substitution and public request tampering"
+  ],
+  "prior_source_bindings_rechecked": 21,
+  "preserved_preparation_observation": {
+    "path": "ai-review-implementations/m1-integration-v01/records/live-connection-v01/s08-live-v01/actual-run-01/preparation-observation-v01.json",
+    "sha256": "b49f5266ddff567864cfceaba4555148b813573a90f6ad1b255e5c54f1bf7fb7"
+  },
+  "proof_gate_weakened": false,
+  "native_timeouts_changed": false,
+  "product_modules_changed_since_formal08": false
+}

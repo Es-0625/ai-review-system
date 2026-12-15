@@ -1,5 +1,15 @@
 # 현재 진행 상태
 
+**M1 미완료 · 정식 09: 140파일·2108/2108 통과 · S08 실제 평가 진행 중 · 전체 대화 진입 연결 준비.**
+
+[정식 09 결과](ai-review-runs/m1-completion-v01/formal09-result-v01.md) · [전체 대화 진입 계획](ai-review-runs/m1-completion-v01/wholeflow-actual-entry-plan-v01.md)
+
+S08의 누락 검사 네 개를 포함한 동일 전체 실행에서 모두 통과했고 원시 근거·정리·현재 적용본 불변도 확인했습니다. 새 actual-run-02의 진입 준비와 첫 환경 검사를 통과해 실제 평가를 시작했습니다. 전체 대화는 기존 26종·156개 일정을 유지하며, 선행 실제 평가와 감사 통과 조건을 연결한 스크립트의 문법 검사까지 마쳤습니다. 현재까지의 로컬 통과를 실제 의미 정확성이나 M1 완료로 표시하지 않습니다. R02 P01–P04는 입력 표현 동등성만 확인되었습니다. F01 대표 네 판단과 M07 DEC01–DEC03의 승인 범위를 유지합니다. M07-U01/U02 대기, R3-B 미확정, 전체 사용자 확인 not_run, 승인 확대 false입니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 제어기·검사 분리 기록
+
 **M1 미완료 · 정식 08: 2104/2104 통과 · S08 준비는 필수 검사 4개 누락으로 차단 · 누락 보완 4/4 통과.**
 
 [정식 08 통과 범위](ai-review-runs/m1-completion-v01/formal08-result-v01.md) · [S08 누락·보완 결과](ai-review-runs/m1-completion-v01/s08-proof-gap-result-v01.md) · [정식 09 조건](ai-review-runs/m1-completion-v01/formal09-operating-plan-v01.md)
