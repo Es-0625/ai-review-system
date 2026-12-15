@@ -1,0 +1,43 @@
+{
+  "schema_version": "M1-FORMAL07-INTERIM-OBSERVATION-0.1",
+  "terminal": false,
+  "run_id": "1c776ff6-9030-4158-8232-a18ccc327ea7",
+  "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/formal-run-07/full/native-events.jsonl",
+  "observed_complete_prefix_bytes": 2403867,
+  "observed_complete_prefix_sha256": "c15239a633c09383f21ec976fac86c0ad80cc0c1987af03dccfe475d5255c80e",
+  "files_complete": 51,
+  "counts_completed_files": {
+    "tests": 885,
+    "passed": 883,
+    "failed": 1,
+    "cancelled": 1,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failure_observations": [
+    {
+      "name": "latency real worker preserves periodic full false and fresh required full true",
+      "duration_ms": 46922.7118,
+      "failure_type": "testCodeFailure",
+      "message": "{\"phases\":{\"preparation\":{\"status\":\"passed\",\"start_ms\":863.4825,\"end_ms\":27663.5763,\"elapsed_ms\":26800.093800000002,\"limit_ms\":30000,\"failure_detected_ms\":null,\"cancellation_sent_ms\":null,\"errors\":[]},\"verification\":{\"status\":\"failed\",\"start_ms\":27664.7148,\"end_ms\":47696.238,\"elapsed_ms\":20031.523199999996,\"limit_ms\":20000,\"failure_detected_ms\":47684.3243,\"cancellation_sent_ms\":47685.0836,\"errors\":[{\"code\":\"PHASE_DEADLINE\",\"message\":\"verification deadline detected\"}]},\"cleanup\":{\"status\":\"passed\",\"start_ms\":47695.2894,\"end_ms\":47723.7021,\"elapsed_ms\":28.41270000000077,\"limit_ms\":5000,\"failure_detected_ms\":null,\"cancellation_sent_ms\":null,\"errors\":[]}},\"errors\":[]}\n\n'failed' !== 'passed'\n",
+      "classification": "phase_deadline",
+      "source_seq": 4685
+    },
+    {
+      "name": "latency SPEC03 predecessor diagnostic failure cannot erase an already observed receipt failure",
+      "duration_ms": 47305.1995,
+      "failure_type": "testTimeoutFailure",
+      "message": "test timed out after 45000ms",
+      "classification": "native_case_timeout",
+      "source_seq": 4694
+    }
+  ],
+  "diagnostic_models": 0,
+  "actual_model_calls": 0,
+  "new_probe_permitted": false,
+  "failure_cause_established": false,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

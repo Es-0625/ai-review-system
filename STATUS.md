@@ -1,5 +1,13 @@
 # 현재 진행 상태
 
+**M1 미완료 · 정식 07에서 실패·취소 관측, 전체 수집 중 · 별도 전송 연결 10/10·6/6·3/3.**
+
+[정식 07 중간 실패 관측](ai-review-runs/m1-completion-v01/formal07-interim-observation-v01.md) · [전송 제어와 전체 대화 연결](ai-review-runs/m1-completion-v01/wholeflow-dispatch-result-v01.md)
+
+정식 07에서 T01 검증 단계의 20초 초과와 다른 사례의 45초 초과가 관측됐습니다. 현재 후보와 원시 실패를 유지하며 전체 결과를 수집합니다. 별도 사본의 전송 경계 10개·역할 연결 6개·전체 대화 3개는 로컬 통과했습니다. 실제 환경 검사와 모델 평가는 차단하며, 이 로컬 결과를 정식 통과나 의미 정확성으로 대체하지 않습니다. F01 확인은 N01·N02·N03·B01 대표 판단만 해당합니다. M07 DEC01–DEC03, R3-B 미확정, 전체 사용자 확인 not_run을 유지합니다.
+
+## 이전 통합 검사와 대화 연결
+
 **M1 미완료 · 목표 변경 대화 연결 16/16 · 역할별 기록 검사 12/12 · 정식 07 전체 검사 진행 중.**
 
 [목표 변경과 단계별 근거 연결](ai-review-runs/m1-completion-v01/wholeflow-conversation-schedule-result-v01.md) · [역할별 호출 기록 검사와 보존한 실패](ai-review-runs/m1-completion-v01/wholeflow-conversation-audit-result-v01.md)
