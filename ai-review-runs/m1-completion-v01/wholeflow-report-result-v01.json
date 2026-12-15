@@ -1,0 +1,148 @@
+{
+  "schema_version": "M1-WHOLEFLOW-REPORT-LOCAL-0.1",
+  "active_reporter": "wholeflow-report-proposal-v03",
+  "checks": {
+    "v01": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-report-local-v01/summary.json",
+      "sha256": "c8da646802f45ea9cbe7bda47c14c9140bf247994736277578247c0ce9805f9a",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 6,
+          "pass": 6,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "actual_user_budget_changed": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "612c2b3c151ecef69d6626f7619659317004dffb144ac2e0b4449daf58792b6e",
+            "bytes": 179777
+          },
+          "stdout.tap": {
+            "sha256": "d85b68d10865fd2b2b073d614560745db18389887d7dbae69512bf85bef7a2f1",
+            "bytes": 1521
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      "bound_source_count": 699
+    },
+    "v02": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-report-local-v02/summary.json",
+      "sha256": "e30cfa6560b18bedffb15176ebc2e86140c4da2fd44c0b8d8e480522acaf0fa7",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "actual_user_budget_changed": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "4f14cd104d1327e2e473c91ef2be67491adcf8071033d3e8a17acf09fdb2e7a9",
+            "bytes": 179777
+          },
+          "stdout.tap": {
+            "sha256": "3a38b4025dcb3e9a343f2b1303c2e38b83fc22e2c68149e4a8f360c99c05c632",
+            "bytes": 1778
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      "bound_source_count": 699
+    },
+    "v03": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-report-local-v03/summary.json",
+      "sha256": "b91a5fcdda421558625a7c4f2a35a7c192225c69e942c5df36595648ac869cb3",
+      "value": {
+        "status": "passed",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "exit_code": 0,
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "actual_user_budget_changed": false,
+        "M1_complete": false,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "artifacts": {
+          "plan.json": {
+            "sha256": "8e086086379e28c7c9a82998fc12d52e7cff237a99ff4dc8f7c7b2c198fb3f3d",
+            "bytes": 179777
+          },
+          "stdout.tap": {
+            "sha256": "bc37f352bab3930dd472f47b9b27e78321426c5d5b60fafd72fb346c7d74c60f",
+            "bytes": 2023
+          },
+          "stderr.txt": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      "bound_source_count": 699
+    }
+  },
+  "local_cases": [
+    "six_saved_simulated_conversations",
+    "invalid_and_not_run_denominator",
+    "missing_result_unknown",
+    "duplicate_slot_rejection",
+    "approval_expansion_rejection",
+    "corrupt_reference_unavailable",
+    "judgment_enum_vs_explanation_text",
+    "display_labels_by_evidence_status"
+  ],
+  "source_manifest_used": "wholeflow-source-freeze-v07",
+  "execution_manifest_includes_reporter": false,
+  "reporter_sources": {
+    "fixtures.json": "2a6a8d20b725806d3250a129e9b72cd4da7af2fba12faba66db909b23fe98c86",
+    "report.mjs": "801acc68935708dd859785b0c0ade055d4b274e3adda449b9396dfcd3f20599d",
+    "report.test.mjs": "ad22a845a61345597ae99d8d1be9fdf77a7146278e27851836e88bc384d572f7"
+  },
+  "comparison_unit": "N05 criterion rows per shared review checkpoint; not unique errors",
+  "F01_and_baseline_understanding_criteria_merged": false,
+  "structural_consistency_is_semantic_accuracy": false,
+  "R02_R03_actual_outputs_tested": false,
+  "actual_model_calls": 0,
+  "actual_new_model_calls": 0,
+  "originals_modified": false,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

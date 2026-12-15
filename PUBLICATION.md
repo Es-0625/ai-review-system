@@ -326,3 +326,7 @@
 ## M1 준비 계획 차단과 추가 오류·잔여 완료 기준
 
 [추가 오류 4군](ai-review-runs/m1-completion-v01/wholeflow-extra-fault-result-v01.md) · [준비용 계획 차단](ai-review-runs/m1-completion-v01/wholeflow-entry-guard-result-v01.md) · [AC01–AC08 잔여 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v03.md)를 추가했습니다. 추가 F10–F13의 검사 보고서 불일치·기존 blocking 은폐·행동 불일치·제한 설정 오류를 확인했습니다. 실제 실행 입구에는 준비용/미지정 계획을 거부하는 조건을 연결했으며 제어기 15/15·작업자 8/8·환경 규약 14/14가 통과했습니다. 시험 자료의 새 전제 누락 실패도 보존했습니다. 현재 실제 환경·모델 호출은 0이며 정식 07 전체 결과의 실패·취소가 실제 평가 전환을 차단합니다. R02 확인은 P01–P04의 표현 동등성에만 한정합니다. 기존 F01 N01·N02·N03·B01 대표 판단과 M07 DEC01–DEC03의 승인 범위를 유지합니다. M07-U01/U02 대기, R3-B 미확정, 전체 사용자 확인 not_run, 승인 확대 false입니다. 원시 로그·인증 정보·개인 절대 경로는 공개하지 않았습니다.
+
+## M1 전체 대화 결과 집계와 표시 검사
+
+[전체 대화 결과 집계와 표시](ai-review-runs/m1-completion-v01/wholeflow-report-result-v01.md) · [AC01–AC08 잔여 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v03.md)를 추가했습니다. 집계기는 실패·미실행·누락을 예정 대화 수 안에 유지하며, 구조 일치와 판단값 일치·사용자 의미 확인을 구분합니다. 저장된 가상 대화 결과를 사용한 검사이고 새 실제 모델 호출은 0입니다. 정식 07의 관측된 실패·취소가 실제 평가 전환을 차단합니다. R02 P01–P04는 입력 표현 동등성만 확인되었습니다. F01 대표 네 판단과 M07 DEC01–DEC03의 승인 범위를 유지합니다. M07-U01/U02 대기, R3-B 미확정, 전체 사용자 확인 not_run, 승인 확대 false입니다. 원시 로그·인증 정보·개인 절대 경로는 공개하지 않았습니다.

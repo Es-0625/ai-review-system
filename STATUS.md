@@ -1,5 +1,15 @@
 # 현재 진행 상태
 
+**M1 미완료 · 전체 대화 결과 집계 로컬 8/8 · 실제 의미 정확성·전체 평가 미확인.**
+
+[전체 대화 결과 집계와 표시](ai-review-runs/m1-completion-v01/wholeflow-report-result-v01.md) · [AC01–AC08 잔여 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v03.md)
+
+집계기는 실패·미실행·누락을 예정 대화 수 안에 유지하며, 구조 일치와 판단값 일치·사용자 의미 확인을 구분합니다. 저장된 가상 대화 결과를 사용한 검사이고 새 실제 모델 호출은 0입니다. 정식 07의 관측된 실패·취소가 실제 평가 전환을 차단합니다. R02 P01–P04는 입력 표현 동등성만 확인되었습니다. F01 대표 네 판단과 M07 DEC01–DEC03의 승인 범위를 유지합니다. M07-U01/U02 대기, R3-B 미확정, 전체 사용자 확인 not_run, 승인 확대 false입니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 제어기·검사 분리 기록
+
 **M1 미완료 · 제어 18개·오류 13개 로컬 확인 · 준비용 계획의 실제 실행 차단 보완 · 정식 검사 실패 진단 대기.**
 
 [추가 오류 4군](ai-review-runs/m1-completion-v01/wholeflow-extra-fault-result-v01.md) · [준비용 계획 차단](ai-review-runs/m1-completion-v01/wholeflow-entry-guard-result-v01.md) · [AC01–AC08 잔여 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v03.md)
