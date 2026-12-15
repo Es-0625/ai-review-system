@@ -1,5 +1,15 @@
 # 문서 색인
 
+**M1 미완료 · 전체 대화 실행 03 첫 D01 후보·기준선 2/156건 유효 · D02 연속 질문 평가 진행 중.**
+
+[첫 비교쌍 실제 관측](ai-review-runs/m1-completion-v01/wholeflow-v03-first-pair-v01.md) · [최종 판정의 근거 대조](ai-review-runs/m1-completion-v01/m1-final-adjudication-checklist-v01.md) · [사용자 확인 범위](ai-review-runs/m1-completion-v01/s08-user-confirmation-v01.md)
+
+D01 첫 후보와 기준선은 같은 원문에서 시작해 각각 실제 모델 4회·2회로 유효한 보고서를 남겼습니다. 목표·명시 제약·현재 검토 범위와 효과 미검증을 보존했습니다. 별도 확인 과제 수는 다르지만 그 수만으로 누락 오류를 확정하지 않습니다. 전체 반복 일관성·다른 사례·분리 자료의 결과는 아직 없습니다. 이어지는 D02는 선행 결정을 따라 질문·답변 대조를 수행 중입니다. 최종 대조는 기존 AC01–AC08을 유지하며 자동 위반 행 수와 같은 원인별 실제 수정 항목 수를 구분합니다. M07-U01/U02는 지정 원출력의 필드만 사용자 확인 완료입니다. R02 입력 동등성·F01 대표 판단·기존 M07 한정 결정도 각각 범위를 유지합니다. 새 D01 출력 전체나 나머지 결과를 승인한 것으로 확대하지 않습니다. R3-B undetermined, 전체 user_final not_run, 승인 확대 false입니다.
+
+이전 준비 문서의 R02 pending은 당시 상태입니다. 현재 확인 상태는 새 확인 기록을 따릅니다. 공개 사본의 경로 정리는 공개용 변환이며 원자료 해시·실행 권한을 재발급하지 않습니다.
+
+## 이전 문서 색인
+
 **M1 미완료 · M07-U01/U02 지정 필드 사용자 확인 기록 · R3-B 미확정 유지 · 전체 대화 실제 검증 진행 중.**
 
 [사용자 의미 확인 범위](ai-review-runs/m1-completion-v01/s08-user-confirmation-v01.md) · [전체 대화 권한 보완](ai-review-runs/m1-completion-v01/wholeflow-authorization-result-v01.md) · [완료 기준과 남은 범위](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v05.md)

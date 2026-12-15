@@ -1,0 +1,111 @@
+{
+  "schema_version": "M1-WHOLEFLOW-FIRST-PAIR-OBSERVATION-0.1",
+  "scope": "D01 repeat 1 only",
+  "valid_conversations": 2,
+  "planned_conversations": 156,
+  "arms": {
+    "candidate": {
+      "status": "valid",
+      "actual_model_calls": 4,
+      "initial_sources_sha256": "376e7f9ca30caca994371acd7131bb709fb2709cccfcf0f3961736ac41d89bb7",
+      "classification": {
+        "type": "automation_proposal",
+        "stage": "idea",
+        "purpose": "다음 작은 검증과 그 이유를 정한다."
+      },
+      "disposition": "proceed_to_validation",
+      "verification_task_count": 0,
+      "request_coverage_count": 7,
+      "request_coverage_all_addressed": true,
+      "first_action_kind": "bounded_validation",
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    },
+    "baseline": {
+      "status": "valid",
+      "actual_model_calls": 2,
+      "initial_sources_sha256": "376e7f9ca30caca994371acd7131bb709fb2709cccfcf0f3961736ac41d89bb7",
+      "classification": {
+        "type": "automation_proposal",
+        "stage": "idea",
+        "purpose": "다음 작은 검증과 그 이유를 정한다."
+      },
+      "disposition": "proceed_to_validation",
+      "verification_task_count": 2,
+      "request_coverage_count": 7,
+      "request_coverage_all_addressed": true,
+      "first_action_kind": "bounded_validation",
+      "ai_meaning": "provisionally_aligned",
+      "user_final": "not_run"
+    }
+  },
+  "same_initial_sources": true,
+  "repeat_consistency": "not_yet_available",
+  "root_ai_comparison": "Goal, input limits, local processing, no source modification or external transfer, review-only scope, and four-part report purpose are retained in both outputs. Both propose manual paper-based validation and explicitly leave automated effectiveness unproven.",
+  "observed_difference": "Candidate has zero separate verification tasks, baseline has two nonblocking new tasks. Candidate still states its uncertainties in findings and limitations and connects a proposed action. Task count alone is not adjudicated as a material omission.",
+  "overall_accuracy": "not_established",
+  "wholeflow_terminal": "not_assessed",
+  "M07_U01_U02": "confirmed_only_for_named_prior_outputs",
+  "user_final": "not_run",
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "new_model_calls_by_collector": 0,
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000021-slot-validation.json",
+      "sha256": "136c672e5dfc3a3fa5b37cdcf838df5b951596cb7ae4f5f2480357ba09b6762a",
+      "bytes": 16590
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/records/000034-slot-validation.json",
+      "sha256": "1ee9f772b33fb7958991504015e44123ad125a02cd5a1d87ff5a7d98f573e8d9",
+      "bytes": 9022
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-candidate/conversation/records/000004-conversation-result.json",
+      "sha256": "783c13adba7215fac787db038885e81376ddbba14ccdbe40bf1498eb38b75971",
+      "bytes": 3103
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+      "sha256": "d2273b8fddf37e090fc25edf3b88f8d73b16fb59d3054bdfa96049acbd00925b",
+      "bytes": 43745
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-candidate/conversation/records/000003-n05-connection.json",
+      "sha256": "104b486ee67f3c69045daa7eccbfa339559abfeb51799ff6dba30602109e13fb",
+      "bytes": 665259
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-candidate/conversation/n05-1/000028-run-result.json",
+      "sha256": "9dbdd791fbb582ad743d9a8a7fc6d5bae4b622a2ffa8c01653f2d67e5ded4779",
+      "bytes": 9730
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-candidate/conversation/n05-1/000014-raw-output.bin",
+      "sha256": "d328e37066653b438a4d1067d4c3461c2bd0b7b14cf67bfede790316cec612e3",
+      "bytes": 12174
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-baseline/conversation/records/000003-conversation-result.json",
+      "sha256": "d0c5afe122620e16071a663b22a64ccbf49b211172848602de74b51d6c13c816",
+      "bytes": 3091
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-baseline/conversation/turn-1/000019-outcome.json",
+      "sha256": "96747a2d7601cb9a968b23b42ccfb80e1f113d246fa53e95bd4c877d6399dfd4",
+      "bytes": 7224
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+      "sha256": "ccc214d1830a8ccdb93edfccdec9f8619f749af8c9d1f5a2b58c88d3e780dba8",
+      "bytes": 16242
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-actual-v03/execution/D01-R1-baseline/conversation/turn-1.meaning/000006-meaning-result.json",
+      "sha256": "94b118c5c09177d9aedf25cd8911625d49539415dc59ebdaf5498a084dfc8bdc",
+      "bytes": 3621
+    }
+  ]
+}
