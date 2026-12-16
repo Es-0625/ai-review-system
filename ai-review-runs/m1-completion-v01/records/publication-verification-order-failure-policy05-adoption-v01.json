@@ -1,0 +1,19 @@
+{
+  "status": "verification_attempt_rejected_before_local_fetch_completed",
+  "operation": "verify-publication-policy05-adoption-v01.py",
+  "expected_remote_commit": "177cf349408161192d699ebecca2c9f75dddf370",
+  "expected_tree": "f6319a13a0fca089c266c9b7fbc056a0a7ec34ed",
+  "git_fetch_native_session": 52161,
+  "observed_exit_code": 1,
+  "failed_assertion": "assert git('rev-parse','origin/main').strip()==expected",
+  "cause": "The coordinator invoked dependent local verification after git fetch yielded a running session instead of waiting for process completion.",
+  "remote_update_tool_reported_success": true,
+  "local_index_reset_executed": false,
+  "receipt_created_by_failed_attempt": false,
+  "recovery_requirement": "Wait for the already-running fetch to complete, inspect its exit, then perform local exact-blob verification against the same published commit. Do not republish or change trial data.",
+  "product_evaluation_reexecuted": false,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

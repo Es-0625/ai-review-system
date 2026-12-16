@@ -1,0 +1,27 @@
+{
+  "schema_version": "M1-U04-SEMANTIC-BOUNDARY-CASES-0.1",
+  "scope": "Exact model-view binding at the new semantic adoption boundary; synthetic local records only",
+  "frozen_before_adapter_source_changes": true,
+  "expected_tests": 11,
+  "repetitions": 1,
+  "automatic_retry": false,
+  "tests": [
+    "current POLv04 exact projection accepts bound synthetic evidence",
+    "changed source prose in a receipt-bound payload is rejected",
+    "changed accepted condition in a receipt-bound payload is rejected",
+    "changed first action in a receipt-bound payload is rejected",
+    "changed upstream AI status in a receipt-bound payload is rejected",
+    "changed upstream AI reason in a receipt-bound payload is rejected",
+    "additional oracle data outside the exact projection is rejected",
+    "an old policy version cannot select a legacy projection fallback",
+    "mutated saved raw response bytes fail their original hash binding",
+    "a changed raw output hash in the transport receipt is rejected",
+    "a changed model payload hash in the transport receipt is rejected"
+  ],
+  "actual_model_calls": 0,
+  "actual_probe_calls": 0,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}
