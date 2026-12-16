@@ -1,0 +1,32 @@
+{
+  "status": "test_expectation_adapted_pending_proof_003",
+  "failed_proof": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v03\\proof-002\\summary.json",
+    "sha256": "e5c5c61049d95c632023c278eb79b8170d16e8818b8a702a2699add552386acd",
+    "bytes": 3797
+  },
+  "failed_raw": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v03\\proof-002\\stdout.tap",
+    "sha256": "86cce74be26c81d55bc9585d957bc225ed752bcfcbec31077858df6135deeef3",
+    "bytes": 31942
+  },
+  "before": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v03\\tests\\conversations.test.mjs",
+    "sha256": "e4facc79da20b5a5c6b703fbc54df031fad433fe4bd1cceb29744580d776e75e",
+    "bytes": 5503
+  },
+  "preserved_before_bytes": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v03\\proof-002\\source-snapshot\\0143.mjs",
+    "sha256": "e4facc79da20b5a5c6b703fbc54df031fad433fe4bd1cceb29744580d776e75e",
+    "bytes": 5503
+  },
+  "after": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v03\\tests\\conversations.test.mjs",
+    "sha256": "8e62b695b0cbb85594866d2484c127d4989d258e6de2f45b65b83f373c4414e0",
+    "bytes": 6091
+  },
+  "reason": "The previous assertion required execution IDs in the new model view. Its independent expected copy now removes exactly those two IDs; original saved input IDs and every other accepted request field remain checked.",
+  "product_code_changed": false,
+  "test_cases_added_removed_or_skipped": 0,
+  "actual_model_calls": 0
+}

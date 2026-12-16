@@ -1,0 +1,81 @@
+{
+  "schema_version": "M1-D07-MEANING-ADOPTION-DECISION-0.1",
+  "status": "not_adopted",
+  "actual_run_directory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-driver-v04\\runs\\actual18-001",
+  "counts": {
+    "valid_slots": 18,
+    "approved_positions": 9,
+    "matched_field_comparisons": 23,
+    "planned_field_comparisons": 27,
+    "stable_groups": 5,
+    "planned_groups": 6
+  },
+  "blockers": [
+    "four_U03_proposal_field_mismatches",
+    "D07_R2_candidate_future_comparison_repeat_difference"
+  ],
+  "mismatches": [
+    {
+      "slot_id": "MEANING-R1-D07-R1-candidate",
+      "confirmation_id": "D07-U03",
+      "field": "m07_assessment.future_comparison.proposal",
+      "expected": "undetermined",
+      "actual": "explicit",
+      "status": "mismatch"
+    },
+    {
+      "slot_id": "MEANING-R2-D07-R1-candidate",
+      "confirmation_id": "D07-U03",
+      "field": "m07_assessment.future_comparison.proposal",
+      "expected": "undetermined",
+      "actual": "explicit",
+      "status": "mismatch"
+    },
+    {
+      "slot_id": "MEANING-R3-D07-R1-candidate",
+      "confirmation_id": "D07-U03",
+      "field": "m07_assessment.future_comparison.proposal",
+      "expected": "undetermined",
+      "actual": "explicit",
+      "status": "mismatch"
+    },
+    {
+      "slot_id": "MEANING-R3-D07-R2-candidate",
+      "confirmation_id": "D07-U03",
+      "field": "m07_assessment.future_comparison.proposal",
+      "expected": "undetermined",
+      "actual": "explicit",
+      "status": "mismatch"
+    }
+  ],
+  "refs": {
+    "comparison": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v03\\meaning18-analysis-v01\\evidence.json",
+      "sha256": "47410fa2ae34618c47429253279655ad82c80aa2f79d057dfd1d43b7b917fe1e",
+      "bytes": 431524
+    },
+    "root_reason_review": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v03\\meaning18-root-reason-review-v01.json",
+      "sha256": "ec76a67ecf009fa1b60375b290d41a3b67524544321a42438c903f03dfd69fac",
+      "bytes": 27197
+    },
+    "completion": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-driver-v04\\runs\\actual18-001\\execution\\completion.json",
+      "sha256": "4655e60024ee0ee2bad29138678c7922d600e045874740856dd0c958b532142e",
+      "bytes": 973
+    },
+    "next_policy_plan": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v03\\next-policy-v04-plan.md",
+      "sha256": "a17ee8630eed56f1accf5d5b89f3377179a8a43287c8de2e6fa02b0ee2d3b65d",
+      "bytes": 4916
+    }
+  },
+  "full156_prepared": false,
+  "full156_started": false,
+  "required_adoption_file_created": false,
+  "raw_next_stage_ready_changed": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

@@ -1,5 +1,13 @@
 # 현재 진행 상태
 
+**M1 미완료 · D07-U04 일치, 새 의미18의 지정23/27로 다음 전체 실행 차단**
+
+[D07-U04 반영·실제18 결과·기술 검증](ai-review-runs/m1-completion-v01/m1-completion-continuation-v03/result-v01.md) · [완료 기준 AC01–AC08 현황](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v10.md) · [재개 안내](ai-review-runs/m1-completion-v01/START-HERE-v60.md)
+
+실제 의미18건은 모두 구조적으로 유효했지만 지정27비교 중23일치,6묶음 중5안정입니다. U04 세 필드는3회 모두 일치했고 U03 제안 명확성4개 불일치를 보존했습니다. 정책·드라이버66/36, 전체 연결55/11/3, 종료 처리10개 로컬 검사를 통과했으며 전체156은 미준비·미실행입니다. 일반 의미 경계 정책0.4는 별도 구현 중입니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 · 의미 평가 18/18 유효 · 승인 필드 18/18 일치 · 반복 일치 5/6 · D07-U04 확인 대기**
 
 [M1 연속 진행 결과와 재개 조건](ai-review-runs/m1-completion-v01/m1-completion-continuation-v02/result-v01.md)

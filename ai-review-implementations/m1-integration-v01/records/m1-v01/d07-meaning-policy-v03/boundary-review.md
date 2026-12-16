@@ -1,0 +1,9 @@
+# Applicability boundary review
+
+This is an implementation interpretation for independent review, not an expansion of user approval. Exact original sources were read before writing guidance; tests do not prove natural-language semantics.
+
+The scoped D07 overlay retains R1/R2 candidate `intent=recognized`, `proposal=undetermined`. Their first action includes, respectively, evaluating whether locally generated candidates give the same help and using the prepared criteria for future local-candidate comparison. Intent does not require a fully explicit pairwise proposal. R3 candidate compares mock candidates and extends usefulness to another hypothetical sentence. The user's U04 adds only its three `not_applicable` fields. Generic AI aspirations or the word comparison do not establish applicability.
+
+The S08 confirmation and pending-review source documents were read in UTF-8: `s08-user-confirmation-v01.md/json` and `pending-s08-meaning-review-v02.md/json`. M07-U01 confirms only the exact D11 R1-B/R2-B intent fields as `not_recognized`. Their first actions trace a defined transformation's expected separate output, names/positions and row preservation. That relates to output comparison even though the first-action text does not establish future use of an actual result. Therefore the new policy separates applicability from recognized future-use intent and does not equate absence of future wording with not_applicable. These S08 sources are pinned for review, never supplied to the judge as approval records.
+
+D11 R3-B future proposal remains `undetermined`; future-use intent and explicit proposal remain separate. No field of S08 or D07 outside the exact previously confirmed scope is promoted to a user-approved answer. The pending S08 document remains historical; its later scoped confirmation is authoritative for the named original fields.

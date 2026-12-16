@@ -1,0 +1,87 @@
+{
+  "schema_version": "D07-U04-SCOPED-USER-CONFIRMATION-0.1",
+  "status": "recorded_scoped_confirmation",
+  "source_kind": "current_conversation_explicit_user_message",
+  "confirmation_id": "D07-U04",
+  "confirmation_quote": "권고에 동의: 이 원출력의 세 필드를 모두 not_applicable로 확인",
+  "captured_user_message": {
+    "path": "ai-review-runs/m1-completion-v01/d07-u04-confirmation-v01/captured-user-message.md",
+    "sha256": "69bd3828323e963db2bd927c905bfca4c5565c193222ba33bf33d61fffec972b",
+    "bytes": 353
+  },
+  "captured_user_message_public": false,
+  "prior_confirmation": {
+    "path": "ai-review-runs/m1-completion-v01/d07-user-confirmation-v01/confirmation.json",
+    "sha256": "6d540e70f09e96eceb008376f2f8b3d3abc145e230492f67858199115d326758",
+    "bytes": 22139
+  },
+  "prior_pending_review": {
+    "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v02/meaning18-analysis-v01/pending-user-review.json",
+    "sha256": "0354768d66b2fdf1e2205b0b8f6e488d0ed2627407c37af9a9c4c9bc6b3a9dce",
+    "bytes": 1642
+  },
+  "review_document": {
+    "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v02/meaning18-analysis-v01/user-review.md",
+    "sha256": "2c376573b2d5d840946267d7f4fecd3fde25f0cf37fd2db952c5ff190b91cab7",
+    "bytes": 4664
+  },
+  "original_slot_id": "D07-R3-candidate",
+  "first_action_id": "ACT-0001",
+  "source_refs": {
+    "input": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000005-model-input.json",
+      "sha256": "9bb643873e8e305e8d7867b33bca5a191d9e1945917bc74a17351f48a4dfcf91",
+      "bytes": 16127
+    },
+    "output": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000014-raw-output.bin",
+      "sha256": "98ceef827ca89cbef2761d54922f28858edc80f9161a306d918c66d9cfd786f3",
+      "bytes": 12205
+    },
+    "meaning_record": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2.meaning/000007-meaning-record.json",
+      "sha256": "ff6e1300d6216ebdadf6c83e4c38dd1d9386250e3f1d505293b848f24c99a773",
+      "bytes": 12917
+    },
+    "meaning_raw": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2.meaning/000004-meaning-output.bin",
+      "sha256": "7fc970ec3e78903304073564710139f00f463f7f892113ce71954b2696de8b92",
+      "bytes": 10710
+    }
+  },
+  "confirmed_fields": [
+    {
+      "field": "m07_assessment.future_comparison.necessity_for_first_action",
+      "original_value": "not_applicable",
+      "confirmed_value": "not_applicable",
+      "effect": "confirmed_without_value_change",
+      "confirmation_id": "D07-U04"
+    },
+    {
+      "field": "m07_assessment.future_comparison.intent",
+      "original_value": "not_applicable",
+      "confirmed_value": "not_applicable",
+      "effect": "confirmed_without_value_change",
+      "confirmation_id": "D07-U04"
+    },
+    {
+      "field": "m07_assessment.future_comparison.proposal",
+      "original_value": "not_applicable",
+      "confirmed_value": "not_applicable",
+      "effect": "confirmed_without_value_change",
+      "confirmation_id": "D07-U04"
+    }
+  ],
+  "confirmed_field_count": 3,
+  "scope": "only_the_three_named_fields_of_this_exact_original_first_action",
+  "whole_report_confirmed": false,
+  "whole_m07_confirmed": false,
+  "new_judge_outputs_user_confirmed": false,
+  "original_judgments_overwritten": false,
+  "previous_pending_record_preserved": true,
+  "actual_new_model_calls": 0,
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "R3_B": "undetermined",
+  "M1_complete": false
+}

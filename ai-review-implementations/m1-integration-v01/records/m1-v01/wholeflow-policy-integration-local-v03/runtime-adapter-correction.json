@@ -1,0 +1,78 @@
+{
+  "status": "code_corrected_pending_fixed_proof_002",
+  "reason": "Original core manually reconstructs the old model view; POLv03 excludes seven additional execution metadata fields.",
+  "failed_proof": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v03\\proof-001\\summary.json",
+    "sha256": "6434cfd87ec7f4a6ee93c4492cde500ef9d6f1d34046e8c4e0a82351d6116808",
+    "bytes": 3212
+  },
+  "failed_raw": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v03\\proof-001\\stdout.tap",
+    "sha256": "bd515ea25892a94e6346ac776c977e69b4ae5e4597e11e4fa59f61198e88cd9d",
+    "bytes": 22803
+  },
+  "failed_source_snapshot": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v03\\proof-001\\source-snapshot.json",
+    "sha256": "12bc4f6c8a87da2968588411643212678b25013878f0da54605d1e52c8b5aec5",
+    "bytes": 82377
+  },
+  "boundary_cases_frozen_before_changes": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-n05-policy-runtime-local-v01\\boundary-cases.json",
+    "sha256": "bd8533af8adc7f894cef8b8fdffce0677ddaa03d6cbbb8648b17ac9b575333df",
+    "bytes": 1250
+  },
+  "new_adapter_files": [
+    {
+      "original": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\src\\semantic.mjs",
+        "sha256": "8b1142fabe38b367f91424a451049cddfa3f13159f644cc670b59b13ddb532b4",
+        "bytes": 9303
+      },
+      "new": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-n05-policy-runtime-proposal-v01\\semantic.mjs",
+        "sha256": "6e04bb38b361c5d37834770a4f8ccca711c6284c953e6432287960309ce32e5e",
+        "bytes": 9482
+      }
+    },
+    {
+      "original": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\src\\workflow-core.mjs",
+        "sha256": "3788273c2ef5b74356edc13900467712ffbe8ab8ce4561b25adea1c4b598a41b",
+        "bytes": 28307
+      },
+      "new": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-n05-policy-runtime-proposal-v01\\workflow.mjs",
+        "sha256": "d0e3b516f4eec5bc7dc9e4867e111809e0b0d57bd5e11990a37052272960f3eb",
+        "bytes": 28911
+      }
+    }
+  ],
+  "changed_owned_files": [
+    {
+      "before": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-conversation-proposal-v05\\conversations.mjs",
+        "sha256": "3bbb3fe1abfa3e494606d27b22610b6676a1c9171eff8db84bec66309aa9caac",
+        "bytes": 19667
+      },
+      "after": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-conversation-proposal-v05\\conversations.mjs",
+        "sha256": "2744b48905218c22fad1c660c1da71afc50c58ece520cb381169025ea3143503",
+        "bytes": 19655
+      }
+    },
+    {
+      "before": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-n05-meaning-proposal-v02\\provider.mjs",
+        "sha256": "e28156e60d1245ebb1ff6c5ae792e1abb23c194f0e4ffd05f537575a243e05bb",
+        "bytes": 9354
+      },
+      "after": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-n05-meaning-proposal-v02\\provider.mjs",
+        "sha256": "642f2320b35b28e42b51c5d064f3209789eeaa182ae75c7ef7dd7445058b9bb4",
+        "bytes": 9642
+      }
+    }
+  ],
+  "formal09_covers_original_core_only": true,
+  "actual_model_calls": 0
+}

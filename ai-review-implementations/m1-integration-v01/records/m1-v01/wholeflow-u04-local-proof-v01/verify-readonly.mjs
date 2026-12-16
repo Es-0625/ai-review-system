@@ -1,0 +1,52 @@
+// Safe independent reinspection: read files only; no test/model/probe/runtime process is started.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {join, resolve, isAbsolute} from 'node:path';
+import {readArtifact, readPath} from '../general-m07-candidate-proposal-v02/candidate/src/artifacts.mjs';
+import {inspectFormalCore, inspectSourceManifest, inspectLocalChecks} from '../wholeflow-controller-proposal-v10/preflight.mjs';
+const here = import.meta.dirname, r = resolve(here, '..'), root = resolve(r, '../..'), roots = [resolve(root, '../..')];
+const read = path => JSON.parse(fs.readFileSync(path));
+const decoded = ref => JSON.parse(readArtifact(ref, {roots}));
+const descriptor = path => readPath(path, {roots}).descriptor;
+const summary = read(join(here, 'summary.json')), sourceManifestRef = read(join(r, 'wholeflow-u04-source-freeze-v01/descriptor.json'));
+assert.equal(summary.status, 'passed'); assert.deepEqual(summary.source_manifest, sourceManifestRef);
+const source = inspectSourceManifest(sourceManifestRef, roots), local = inspectLocalChecks(summary.proof, sourceManifestRef, roots);
+const proof = decoded(summary.proof), manifest = decoded(sourceManifestRef);
+const bases = {accounting: r, dispatch: root, dispatch_factory: r};
+let reusedSourceEntries = 0;
+for (const check of proof.checks) {
+  const plan = decoded(check.plan), bound = new Map();
+  for (const [key, digest] of Object.entries(plan.source_sha256)) {
+    assert.ok(isAbsolute(key) || bases[check.role]);
+    const path = isAbsolute(key) ? resolve(key) : resolve(bases[check.role], key), file = descriptor(path);
+    assert.equal(file.sha256, digest); bound.set(path, file);
+    if (bases[check.role]) reusedSourceEntries++;
+  }
+  for (const file of check.covered_sources) {
+    assert.deepEqual(bound.get(resolve(file.record_ref)), file);
+    assert.ok(manifest.files.some(item => item.record_ref === file.record_ref && item.sha256 === file.sha256 && item.bytes === file.bytes));
+  }
+}
+assert.equal(reusedSourceEntries, 15);
+assert.equal(proof.additional_boundary_checks.length, 1);
+const boundary = proof.additional_boundary_checks[0], boundaryPlan = decoded(boundary.plan), boundarySummary = decoded(boundary.summary);
+assert.equal(boundarySummary.status, 'passed'); assert.equal(boundarySummary.exit_code, 0); assert.equal(boundarySummary.source_unchanged, true);
+assert.equal(boundarySummary.complete_fixed_suite, true); assert.equal(boundaryPlan.expected_tests, 11);
+assert.equal(boundaryPlan.repetitions, 1); assert.equal(boundaryPlan.automatic_retry, false);
+assert.deepEqual(boundarySummary.counts, {tests: 11, suites: 0, pass: 11, fail: 0, cancelled: 0, skipped: 0, todo: 0});
+for (const [path, digest] of Object.entries(boundaryPlan.source_sha256)) {assert.ok(isAbsolute(path)); assert.equal(descriptor(path).sha256, digest);}
+assert.deepEqual(boundarySummary.artifacts['plan.json'], boundary.plan); assert.deepEqual(boundarySummary.artifacts['stdout.tap'], boundary.stdout);
+const raw = readArtifact(boundary.stdout, {roots}).toString('utf8').replaceAll('\r\n', '\n');
+assert.deepEqual([...raw.matchAll(/^(ok|not ok) (\d+) - (.+)$/gm)].map(match => match.slice(1)), boundaryPlan.fixed_test_names.map((name, index) => ['ok', String(index + 1), name]));
+assert.deepEqual([...raw.matchAll(/^1\.\.(\d+)\s*$/gm)].map(match => match[1]), ['11']);
+for (const [key, expected] of Object.entries(boundarySummary.counts))
+  assert.deepEqual([...raw.matchAll(new RegExp('^# ' + key + ' (\\d+)\\s*$', 'gm'))].map(match => Number(match[1])), [expected]);
+assert.ok(!/^Bail out!|^(?:ok|not ok)\b[^\n]*#[ \t]*(?:SKIP|TODO)\b/im.test(raw));
+for (const role of ['conversation', 'controller']) assert.deepEqual(proof.checks.find(check => check.role === role).additional_checks, [boundary]);
+for (const file of boundary.covered_sources) {
+  assert.equal(boundaryPlan.source_sha256[file.record_ref], file.sha256); assert.deepEqual(descriptor(file.record_ref), file);
+}
+const formal = inspectFormalCore({root, planDirectory: join(r, 'formal-plan-09'), runDirectory: join(r, 'formal-run-09')});
+console.log(JSON.stringify({status: 'passed_read_only_reinspection', source, local, boundary_tests: 11, reused_source_entries: reusedSourceEntries,
+  formal: {status: formal.status, candidate_sha256: formal.candidate_sha256, scope: 'unchanged_original_core_only'},
+  actual_model_calls: 0, actual_probe_calls: 0, tests_executed: 0, wholeflow_prepared: false, wholeflow_started: false}));
