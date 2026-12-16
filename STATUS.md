@@ -1,5 +1,13 @@
 # 현재 진행 상태
 
+**M1 미완료 · 새 전체 연결 로컬89개·별도 검토 통과**
+
+[새 전체 연결의 검증 결과와 재개 조건](ai-review-runs/m1-completion-v01/m1-completion-continuation-v07/baseline-wholeflow-local-result-v01.md)
+
+검토된 기준선 계약을 새 전체 경로에 연결하고 고정 로컬89개 및 별도 명세·품질 검토를 마쳤습니다. 읽기 전용 도구의 낡은 폴더 조건 실패도 보존했습니다. 원실험은17유효·1무효·138미실행·85호출로 그대로이며 새 실제 준비·환경·모델 실행은 하지 않았습니다. D02 한 필드의 사용자 확인이 남습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 · 기준선 계약 보완 로컬26개·별도 검토 통과**
 
 [기준선 계약 보완 결과와 남은 연결](ai-review-runs/m1-completion-v01/m1-completion-continuation-v07/baseline-contract-local-result-v01.md)
