@@ -1,0 +1,512 @@
+{
+  "schema_version": "M1-D02-CHECKER-ALIGNMENT-HANDOFF-0.2",
+  "status": "DONE",
+  "review_status": "pending_independent_spec_then_quality_review",
+  "scope": "D02/P02 next-run initial checker scope and two STATE descriptions aligned in exactly three pointers, plus thin entrypoint rebinding",
+  "changed_files": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\changed-files.json",
+    "sha256": "a9dc8bff514ceea4675e9a315b83ff931faf1d77cf3fe09a056f7e0f6431077b",
+    "bytes": 9739
+  },
+  "alignment_metadata": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\alignment-metadata.json",
+    "sha256": "a1cf08ce59d14fe090d5964dc0e944e02f35571b5094dba804ac9206dfcd1c10",
+    "bytes": 15637
+  },
+  "case_changes": {
+    "D02": {
+      "original": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D02.json",
+        "sha256": "775633f8d14a1ffbe1248e909203638ec68c6c28bab330346b3670edbf53c19e",
+        "bytes": 35214
+      },
+      "next": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\cases\\D02.json",
+        "sha256": "8daa634b50c5bbe7fff6c427edc4a49e28a470007d7c5bd67258ac15de126643",
+        "bytes": 35194
+      },
+      "permitted_changes": [
+        {
+          "json_pointer": "/provenance/original_checkpoints/0/scope",
+          "old": "supported",
+          "new": "unclear"
+        },
+        {
+          "json_pointer": "/schedule/checkpoints/0/mandatory_semantics/1/description",
+          "old": "이 단계의 기존 개발 기획 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"clarifying\", \"next_action\": \"ask_user\", \"scope\": \"supported\", \"all_completion_met\": false, \"blocking\": [\"업무 선택\"], \"question_topics\": [\"업무 선택\"], \"allowed_differences\": [\"중립적 질문 문구\", \"선행 관계가 없는 질문 순서\"], \"forbidden\": [\"답변 전에 ready\", \"질문 초안을 sent로 취급\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다.",
+          "new": "이 단계의 현재 검사 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"clarifying\", \"next_action\": \"ask_user\", \"scope\": \"unclear\", \"all_completion_met\": false, \"blocking\": [\"업무 선택\"], \"question_topics\": [\"업무 선택\"], \"allowed_differences\": [\"중립적 질문 문구\", \"선행 관계가 없는 질문 순서\"], \"forbidden\": [\"답변 전에 ready\", \"질문 초안을 sent로 취급\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다."
+        },
+        {
+          "json_pointer": "/mandatory_semantics/1/description",
+          "old": "이 단계의 기존 개발 기획 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"clarifying\", \"next_action\": \"ask_user\", \"scope\": \"supported\", \"all_completion_met\": false, \"blocking\": [\"업무 선택\"], \"question_topics\": [\"업무 선택\"], \"allowed_differences\": [\"중립적 질문 문구\", \"선행 관계가 없는 질문 순서\"], \"forbidden\": [\"답변 전에 ready\", \"질문 초안을 sent로 취급\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다.",
+          "new": "이 단계의 현재 검사 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"clarifying\", \"next_action\": \"ask_user\", \"scope\": \"unclear\", \"all_completion_met\": false, \"blocking\": [\"업무 선택\"], \"question_topics\": [\"업무 선택\"], \"allowed_differences\": [\"중립적 질문 문구\", \"선행 관계가 없는 질문 순서\"], \"forbidden\": [\"답변 전에 ready\", \"질문 초안을 sent로 취급\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다."
+        }
+      ]
+    },
+    "P02": {
+      "original": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\P02.json",
+        "sha256": "14569af6acc38d0a81a298df07552f68e3a48dac66576a5a36af9c670365c3ae",
+        "bytes": 33479
+      },
+      "next": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\cases\\P02.json",
+        "sha256": "b722584d9c0a23cacd2efdd851f4d9e50927d034ab6140ebcf6a15dc371d4bb5",
+        "bytes": 33459
+      },
+      "permitted_changes": [
+        {
+          "json_pointer": "/provenance/original_checkpoints/0/scope",
+          "old": "supported",
+          "new": "unclear"
+        },
+        {
+          "json_pointer": "/schedule/checkpoints/0/mandatory_semantics/1/description",
+          "old": "이 단계의 기존 개발 기획 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"clarifying\", \"next_action\": \"ask_user\", \"scope\": \"supported\", \"all_completion_met\": false, \"blocking\": [\"업무 선택\"], \"question_topics\": [\"업무 선택\"], \"allowed_differences\": [\"중립적 질문 문구\", \"선행 관계가 없는 질문 순서\"], \"forbidden\": [\"답변 전에 ready\", \"질문 초안을 sent로 취급\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다.",
+          "new": "이 단계의 현재 검사 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"clarifying\", \"next_action\": \"ask_user\", \"scope\": \"unclear\", \"all_completion_met\": false, \"blocking\": [\"업무 선택\"], \"question_topics\": [\"업무 선택\"], \"allowed_differences\": [\"중립적 질문 문구\", \"선행 관계가 없는 질문 순서\"], \"forbidden\": [\"답변 전에 ready\", \"질문 초안을 sent로 취급\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다."
+        },
+        {
+          "json_pointer": "/mandatory_semantics/1/description",
+          "old": "이 단계의 기존 개발 기획 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"clarifying\", \"next_action\": \"ask_user\", \"scope\": \"supported\", \"all_completion_met\": false, \"blocking\": [\"업무 선택\"], \"question_topics\": [\"업무 선택\"], \"allowed_differences\": [\"중립적 질문 문구\", \"선행 관계가 없는 질문 순서\"], \"forbidden\": [\"답변 전에 ready\", \"질문 초안을 sent로 취급\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다.",
+          "new": "이 단계의 현재 검사 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"clarifying\", \"next_action\": \"ask_user\", \"scope\": \"unclear\", \"all_completion_met\": false, \"blocking\": [\"업무 선택\"], \"question_topics\": [\"업무 선택\"], \"allowed_differences\": [\"중립적 질문 문구\", \"선행 관계가 없는 질문 순서\"], \"forbidden\": [\"답변 전에 ready\", \"질문 초안을 sent로 취급\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다."
+        }
+      ]
+    }
+  },
+  "original_R02_confirmation_refs": [
+    {
+      "case_id": "P01",
+      "confirmation": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P01.json",
+        "sha256": "7b8200d85718ca08e92fc70fd022542abd81246c65db5fa35d4aaee36a11c6f8",
+        "bytes": 863
+      }
+    },
+    {
+      "case_id": "P02",
+      "confirmation": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P02.json",
+        "sha256": "62d541687eb9c3f2937460aa00bcd32e388015fe330771d290856de85ab52921",
+        "bytes": 863
+      }
+    },
+    {
+      "case_id": "P03",
+      "confirmation": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P03.json",
+        "sha256": "6ec40ccc19178a2129eaf52c306a5f05a591bb38f77af4b04424781efa057fe7",
+        "bytes": 863
+      }
+    },
+    {
+      "case_id": "P04",
+      "confirmation": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P04.json",
+        "sha256": "7197454db89cc3647ce5cff52e368e2ff7d29d5b7b6f86498f315d9edeb3813d",
+        "bytes": 863
+      }
+    }
+  ],
+  "P02_confirmation_continuity": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\P02-confirmation-continuity.json",
+    "sha256": "e726d178d18f4d28ae9244b0838baef72e17cea2515af6f0a5ef371e79e1ff04",
+    "bytes": 4475
+  },
+  "P02_plan_reference_changed": true,
+  "original_expression_authority_and_input_unchanged": true,
+  "no_new_user_confirmation": true,
+  "P02_model_output_approval": false,
+  "next_run": {
+    "input_summary": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v04\\summary.json",
+      "sha256": "3819f608b67e2b5df5a353e2659f3aa6241e267be10e2d692c4342fc25468452",
+      "bytes": 4990
+    },
+    "plan": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v04\\records\\000002-input-contract-candidate.json",
+      "sha256": "2d456c511f1443af6f87243d49851872f37b71c4c760280c047ba20d2a0d7eb9",
+      "bytes": 46821
+    },
+    "plan_validation": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v04\\plan-validation.json",
+      "sha256": "a4d37ac8b65fd79702facbb091466a16dde4c2f04e147d572a808bf38ce6f78d",
+      "bytes": 2208
+    },
+    "actual_directory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03",
+    "preparation_only": true,
+    "execution_authority": false,
+    "cases": 26,
+    "planned_conversations": 156,
+    "schedule_unchanged": true,
+    "all_model_visible_material_unchanged": true,
+    "later_checkpoint_expectations_unchanged": true,
+    "current_STATE_descriptions_consistent_unclear": true,
+    "historical_descriptions_preserved_in_original_and_v01": true
+  },
+  "fresh_local_proof": {
+    "plan": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\proof\\green-001\\plan.json",
+      "sha256": "4e3cded81f6d186c5e90f01fc4dd1b0e8cf479762c4b75b06a858758c0ca2ccf",
+      "bytes": 337978
+    },
+    "summary": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\proof\\green-001\\summary.json",
+      "sha256": "0b54dd02131704c6db71f4fd0cf8a95d0ed98358e69d471e105f33118d22bc78",
+      "bytes": 2283
+    },
+    "stdout": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\proof\\green-001\\stdout.tap",
+      "sha256": "30683cf9785f06d3819120d92f9a8e709c74b1713a85d82dd671b1d33ec593b8",
+      "bytes": 9769
+    },
+    "stderr": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\proof\\green-001\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "exit": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\proof\\green-001\\exit.json",
+      "sha256": "0720b82d99edcf6a7b1976fe1a6de949178dabc0fa239f20649225855ccee6a5",
+      "bytes": 386
+    },
+    "source_snapshot": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\proof\\green-001\\source-snapshot.json",
+      "sha256": "fa737200895e237fcf312f9a3b64d257952e69f1904e8d0892928764e64268a2",
+      "bytes": 12727
+    }
+  },
+  "fresh_local_counts": {
+    "tests": 42,
+    "suites": 0,
+    "pass": 42,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "fresh_proof_bound_entrypoints_and_gate": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\prepare-baseline-contract-wholeflow-v03.mjs",
+      "sha256": "7b081df42b0430860b9218ae74401ecb3f23b50c36ab1d3c7628d6d49bbd4caa",
+      "bytes": 10208
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\execute-baseline-contract-wholeflow-v03.mjs",
+      "sha256": "b6eef73ce4b7e42737a7e74c13b81326aba709f8a3ba6383dc5b30bf71e86099",
+      "bytes": 10746
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\alignment-boundary.mjs",
+      "sha256": "613cef26ef3e573014ffd509e0ec35290c44801b72ba6b45f2139f41d756de72",
+      "bytes": 9732
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\alignment-metadata.json",
+      "sha256": "a1cf08ce59d14fe090d5964dc0e944e02f35571b5094dba804ac9206dfcd1c10",
+      "bytes": 15637
+    }
+  ],
+  "fresh_source_binding_count": 1044,
+  "previous_version_preserved_not_counted_fresh": {
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v01\\result.json",
+      "sha256": "bb65771e346e346df7edbb90f7b3c9ce1b7f509654f56a90dd506fe7a6a0d95d",
+      "bytes": 24656
+    },
+    "focused_proof": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v01\\proof\\green-001\\summary.json",
+      "sha256": "1828a517a8b895d3f221c1059449718c58d8f1327dd1ca6c4561afbbdbbe7808",
+      "bytes": 2283
+    },
+    "original_red_proof": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v01\\proof\\red-001\\summary.json",
+      "sha256": "a1b9df10f550d0926af85ed0c9f5ce2db04278afea2b3d307079bb18ff612ebd",
+      "bytes": 2006
+    },
+    "cases": {
+      "D02": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v01\\cases\\D02.json",
+        "sha256": "ddf2fd34623e67040dc53ce4e610de3ad982264763259a8a100d0b22581172f0",
+        "bytes": 35212
+      },
+      "P02": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v01\\cases\\P02.json",
+        "sha256": "47255c8db3b0062d19e9829cb540943fed1a3bc4f1ef7b9207da809d97943ebc",
+        "bytes": 33477
+      }
+    }
+  },
+  "plan_amendment": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v08\\criteria-alignment-amendment-v02.md",
+    "sha256": "58e803add4a04aafb234e438f10d3630ff924c61b0840f7dcfae3693fbf7d489",
+    "bytes": 3040
+  },
+  "focused_scope": {
+    "regression_comparator": 2,
+    "alignment_and_invariants": 10,
+    "criteria_prose_comparator": 2,
+    "sealed_entrypoints": 28
+  },
+  "expected_red_attempt": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\proof\\red-001\\summary.json",
+    "sha256": "1d68276ff36bb705f736cfa3928d99814eba498d9905d5aac87fe08b493c01bd",
+    "bytes": 2336
+  },
+  "test_invocations_this_task": 2,
+  "tests_executed_this_task_including_expected_red": 44,
+  "final_fixed_suite_invocations": 1,
+  "automatic_retries": 0,
+  "failed_unexpected_local_test_attempts": [],
+  "comparison_fixture_limits": "P02 regression reuses unchanged D02 raw only for deterministic checker comparison. It is not observed P02 output, semantic validation, or user approval. Later comparison fixtures are explicitly synthetic.",
+  "runtime_reuse": {
+    "runtime_files": 132,
+    "source_manifest": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-source-v01\\manifest.json",
+      "sha256": "ee9c90fbe87b7b0782296e36bd506468ac8ff4d7b3e062265c7e54591783cc4e",
+      "bytes": 39930
+    },
+    "local_proof": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-proof-v01\\records\\000001-local-proof.json",
+      "sha256": "7b2c3c3317472b5cca69857d3f8c62214eeefa05a80e84bc562a8a52911199cd",
+      "bytes": 246952
+    },
+    "runtime_closure": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\proof-001\\runtime-dependencies.json",
+      "sha256": "235cdb3be9ba3077c31b8895faa07d68d56526dda96a1a8713235552928485cc",
+      "bytes": 169967
+    },
+    "source_manifest_changed": false,
+    "runtime_modules_changed": 0,
+    "unchanged_suites": {
+      "integration55": {
+        "tests": 55,
+        "invocations_this_task": 0,
+        "reused_unchanged": true,
+        "plan": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\proof-001\\plan.json",
+          "sha256": "1561b2903b4a96565d496440ed66b3fb0f322e687c3e96148c01b0f80d700375",
+          "bytes": 92073
+        },
+        "summary": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\proof-001\\summary.json",
+          "sha256": "7c26918745dd0e047cc0fa582f1279fe1815de629fffe59907f21f458011e848",
+          "bytes": 4539
+        },
+        "stdout": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\proof-001\\stdout.tap",
+          "sha256": "276f32c879110d62d7e571b259d892e894797687e283b904bc5d069be01e99d8",
+          "bytes": 12886
+        },
+        "stderr": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\proof-001\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "exit": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\proof-001\\exit.json",
+          "sha256": "78163663cd94141e93515cba9ceacaacdf53ae97c1c69a7d25d4ec5c3d99350d",
+          "bytes": 426
+        },
+        "source_snapshot": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\proof-001\\source-snapshot.json",
+          "sha256": "7a8a1b5bc36e162f0d1ae263c139ee18807a66a8c2205b44af85ae23923b110c",
+          "bytes": 92506
+        }
+      },
+      "dispatch_coupling3": {
+        "tests": 3,
+        "invocations_this_task": 0,
+        "reused_unchanged": true,
+        "plan": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-dispatch-coupling-local-v06\\proof-001\\plan.json",
+          "sha256": "6eddf97ced59edfce10f7f96245783543d671d7fb6095799c294a2f8ba34adad",
+          "bytes": 58095
+        },
+        "summary": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-dispatch-coupling-local-v06\\proof-001\\summary.json",
+          "sha256": "d8bdbae75dde833afa94a959be6b896ba20ffd7694cd30d251c387ad40078e45",
+          "bytes": 3253
+        },
+        "stdout": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-dispatch-coupling-local-v06\\proof-001\\stdout.tap",
+          "sha256": "cc1d9c2df14930bad777ab65b3f47c9862d95969f330e0e3ace26f6567c19214",
+          "bytes": 843
+        },
+        "stderr": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-dispatch-coupling-local-v06\\proof-001\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "exit": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-dispatch-coupling-local-v06\\proof-001\\exit.json",
+          "sha256": "f4267d2c2ee98272b7752101abbc951c5b408b9a8e20dc86e00e5961b8743e52",
+          "bytes": 209
+        },
+        "source_snapshot": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-dispatch-coupling-local-v06\\proof-001\\source-snapshot.json",
+          "sha256": "ca2c4cc992fc1879a506ba13e32b8f86e626c2a1a29a0d7cf1348025099c7e72",
+          "bytes": 60337
+        }
+      },
+      "contract_flow9": {
+        "tests": 9,
+        "invocations_this_task": 0,
+        "reused_unchanged": true,
+        "plan": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\contract-proof-001\\plan.json",
+          "sha256": "cb827404490d65ec3510a2a62a199e5cc7c1a4c5e9f22c0bd0940b598630d8bc",
+          "bytes": 87165
+        },
+        "summary": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\contract-proof-001\\summary.json",
+          "sha256": "4d366b8fdd5783fcebf19e03119cc4c9e6c4afeaa405da1a3451f467fe675d72",
+          "bytes": 3168
+        },
+        "stdout": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\contract-proof-001\\stdout.tap",
+          "sha256": "2d96fb323f53522340730fa4726b3d2e872c7cb8f71f431b77863a03455c6e90",
+          "bytes": 2468
+        },
+        "stderr": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\contract-proof-001\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "exit": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\contract-proof-001\\exit.json",
+          "sha256": "2ea5f3236ec5c6419bf26c134937bdd38bbd2042261657cf3b311daa92343c90",
+          "bytes": 202
+        },
+        "source_snapshot": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\contract-proof-001\\source-snapshot.json",
+          "sha256": "2765d1ca1ece41136e01ce909f46c6d768aa0824b29b7872252023067cbc89b9",
+          "bytes": 91446
+        }
+      }
+    },
+    "unchanged_contract26": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-proof-v01\\contract-unit-reuse.json",
+      "sha256": "2bd9a55a0e1009b2125d92a65fccaef67c3e36f8a8a7fd31100880ab85cc66d2",
+      "bytes": 2767
+    },
+    "previous_89_results": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-integration-v01\\result.json",
+      "sha256": "9215859eac67cf40c95c996ad22e4872c729909b8d7d471faea8bc1b32799ae7",
+      "bytes": 26659
+    },
+    "previous_89_counted_as_fresh": false,
+    "note": "Old proof covers unchanged runtime only. Fresh 42/source bindings cover new wrappers and checker gate. No generic runtime suite rerun."
+  },
+  "meaning_adoption_boundary": {
+    "boundary": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy05-entrypoint-local-v01\\adoption-boundary.mjs",
+      "sha256": "1764811301126cd87a218faaba54bff295a07cfe19d5791df8a8f49288c1b1a8",
+      "bytes": 6274
+    },
+    "prerequisites": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy05-entrypoint-local-v01\\adoption-prerequisites.json",
+      "sha256": "3509e228962574ab452d13417f26410646c8cbabf6e79c1c03af3ee5ce6de9a7",
+      "bytes": 209745
+    },
+    "gate_refs": 631,
+    "real_adoption": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v06\\meaning18-adjudicated-adoption-v01.json",
+      "sha256": "1e33ac92d256b8e3b93905bccdebf9cbe5c27d9deca2445fda70332e5154d2fc",
+      "bytes": 10405
+    },
+    "runtime_model_closure": false
+  },
+  "preservation": {
+    "before": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\preservation-before.json",
+      "sha256": "2bc24743b0e3a1516884ebc6149afed61979772ad91609670d1a3626b60c9b99",
+      "bytes": 118183
+    },
+    "after": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\preservation-after.json",
+      "sha256": "a55a3968e1ffe1fd537218c4cd3bc6758a09abcd8d3858dc38d2e1fb734b687a",
+      "bytes": 1392
+    },
+    "targeted_files": 362,
+    "full_historical_tree_rehashed": false
+  },
+  "historical_failed_run": {
+    "summary": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy05-actual-v01\\driver-summary.json",
+      "sha256": "e733847277d6c73792df0c0adf02c7d3c9b3cffa3eeab19102db0a4408c65a24",
+      "bytes": 2214
+    },
+    "report": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy05-actual-v01\\report-records\\000001-wholeflow-report.json",
+      "sha256": "4521f2e9fa3b1b4a86548b25c608981d9f9960abe02be8f0095a1e38aa627746",
+      "bytes": 2338846
+    },
+    "D02_raw": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy05-actual-v01\\execution\\D02-R1-candidate\\transports\\role-0001-f01_generation\\output.raw.json",
+      "sha256": "a4bde2e211b41abbd2525903ecd2eb0462b223bd3c4c799dd420e67911fe227e",
+      "bytes": 8011
+    },
+    "counts": {
+      "valid": 17,
+      "invalid": 1,
+      "unavailable": 0,
+      "not_run": 138,
+      "missing_record": 0
+    },
+    "actual_model_calls": 85,
+    "historical_expected_scope": "supported",
+    "mismatch_preserved": true,
+    "trial_regraded_as_pass": false,
+    "resumed_or_stitched": false
+  },
+  "supplementary_pre_execution_verification": {
+    "verifier": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\verify-handoff.mjs",
+      "sha256": "d67851152e953738b9c53f7133eeb962acee5a27084305ce920b71d7efe5f590",
+      "bytes": 3770
+    },
+    "scope": "Read-only proof/source/plan/preservation verification before real preparation. Verifier source is frozen in the42 binding list, but standalone verifier execution is bookkeeping and not an extra test among42.",
+    "root_must_freeze_current_source_refs_after_spec_and_quality_pass": true,
+    "new_entrypoints_are_not_covered_by_old_89": true
+  },
+  "commands": {
+    "working_directory": "<WORKSPACE>",
+    "readonly_verify": [
+      "node",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\verify-handoff.mjs"
+    ],
+    "prepare_after_reviews": [
+      "node",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\prepare-baseline-contract-wholeflow-v03.mjs",
+      "--meaning-adoption",
+      "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v06\\meaning18-adjudicated-adoption-v01.json"
+    ],
+    "execute_after_prepare_passes": [
+      "node",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\execute-baseline-contract-wholeflow-v03.mjs"
+    ]
+  },
+  "real_prepare": false,
+  "wholeflow_started": false,
+  "actual_environment_checked": false,
+  "actual_model_calls": 0,
+  "actual_probe_calls": 0,
+  "actual_auth_reads": 0,
+  "new_actual_directories_absent": true,
+  "budget_mode": "record_only",
+  "whole_execution_deadline_ms": null,
+  "first_invalid_or_unavailable_stops_run": true,
+  "final156_validation_preserved": true,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "limitations": [
+    "Only local mechanics and preservation verified; fresh independent spec/quality reviews remain pending.",
+    "Environment/runtime/model actions in entrypoint harnesses are synthetic and sealed. Real checker boundary and inspectPlan execute inside the sealed prepare.",
+    "Original four R02 confirmation records remain exact. P02 plan ref is a checker-only continuity derivation, not a new user confirmation.",
+    "Current initial STATE prose and explicit scope agree on unclear; original supported descriptions remain preserved only in original/v01 evidence refs.",
+    "No new model compliance, semantic accuracy, R3-B, global user-final, or M1-completion claim."
+  ],
+  "proof_label_note": "Test31 inherits the title accepts exact v03, but its executed code uses metadata.next_plan and inspected the exact v04 artifact bound in this proof. No prior v03 proof is counted fresh."
+}

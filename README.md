@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — M1 미완료 · D02 지정 한 필드 확인 완료, 다음 검사 기준 정렬 중**
+**현재 상태 — M1 미완료 · D02 기대·설명 정렬42개 통과, 새 전체 평가 진행 중**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -27,6 +27,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 | 목적 | 문서 |
 |---|---|
+| M1 연속 진행의 최신 검증 | [D02 기대 정렬·검증 결과와 실제 실행 연결](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/d02-alignment-local-result-v02.md) |
 | M1 연속 진행의 최신 검증 | [D02 한 필드 확인과 다음 적용 범위](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/d02-confirmation-result-v01.md) |
 | M1 연속 진행의 최신 검증 | [새 전체 연결의 검증 결과와 재개 조건](ai-review-runs/m1-completion-v01/m1-completion-continuation-v07/baseline-wholeflow-local-result-v01.md) |
 | M1 연속 진행의 최신 검증 | [기준선 계약 보완 결과와 남은 연결](ai-review-runs/m1-completion-v01/m1-completion-continuation-v07/baseline-contract-local-result-v01.md) |

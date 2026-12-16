@@ -1,0 +1,58 @@
+{
+  "schema_version": "M1-CHECKER-ALIGNMENT-FOCUSED-SCOPE-0.2",
+  "scope": "Three representations of each D02/P02 initial checker scope and minimal versioned wrappers; SOURCE index0 unchanged",
+  "plan_amendment": "Exact STATE pointers use index1, verified by item_id; the previous verbal index0 typo is corrected. Preserve original expression authority; P02 continuity records exactly three checker-only pointer edits.",
+  "invariants": [
+    "all case content except the three declared initial checker fields",
+    "all 26 case identities and order",
+    "156 schedule positions",
+    "all original sources and confirmations",
+    "runtime132",
+    "source manifest and existing local proof",
+    "exact meaning-adoption boundary",
+    "record_only",
+    "null whole deadline",
+    "zero automatic retries",
+    "first-failure stop",
+    "final156 guards"
+  ],
+  "attempts": {
+    "red-001": {
+      "tests": [
+        "criteria-prose.test.mjs"
+      ],
+      "expected_tests": 2,
+      "expected_outcome": "failed: v01 explicit unclear retains active supported STATE descriptions",
+      "regression_source": "wholeflow-d02-expectation-alignment-v01"
+    },
+    "green-001": {
+      "tests": [
+        "expectation-regression.test.mjs",
+        "alignment.test.mjs",
+        "criteria-prose.test.mjs",
+        "../wholeflow-baseline-contract-entrypoint-v03/driver.test.mjs"
+      ],
+      "expected_tests": 42,
+      "expected_outcome": "passed",
+      "binding_index": "local-bindings.json"
+    }
+  },
+  "repetitions": 1,
+  "automatic_retry": false,
+  "real_prepare": false,
+  "actual_model_calls": 0,
+  "actual_probe_calls": 0,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "permitted_case_changes": [
+    "/provenance/original_checkpoints/0/scope",
+    "/schedule/checkpoints/0/mandatory_semantics/1/description",
+    "/mandatory_semantics/1/description"
+  ],
+  "previous_versions_not_counted_fresh": {
+    "focused_passes": 40,
+    "expected_red_failures": 2
+  }
+}

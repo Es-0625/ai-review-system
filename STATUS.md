@@ -1,5 +1,13 @@
 # 현재 진행 상태
 
+**M1 미완료 · D02 기대·설명 정렬42개 통과, 새 전체 평가 진행 중**
+
+[D02 기대 정렬·검증 결과와 실제 실행 연결](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/d02-alignment-local-result-v02.md)
+
+구조화 기대와 설명문을 함께 정렬한 새 적용본은 로컬42개·명세·품질 검토를 통과했습니다. 첫 적용본의 설명 불일치와 모든 원기록은 보존합니다. 실제 준비와 환경·전송 사전검사를 통과한 새156개 평가를1회 시작했으며 최종 결과는 아직 별도 확인이 필요합니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 · D02 지정 한 필드 확인 완료, 다음 검사 기준 정렬 중**
 
 [D02 한 필드 확인과 다음 적용 범위](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/d02-confirmation-result-v01.md)

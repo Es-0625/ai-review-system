@@ -472,3 +472,9 @@
 [D02 한 필드 확인과 다음 적용 범위](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/d02-confirmation-result-v01.md)
 
 사용자는 기존 D02 최초 후보의 scope=unclear 한 필드만 확인했습니다. 과거 expected=supported와 불일치·17유효/1무효/138미실행·85호출은 보존합니다. 다음 검사 기준 및 최소 실행 연결은 작업 중이며 새 로컬 통과나 실제 실행 결과로 표시하지 않습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## M1 연속 진행의 검증 기록
+
+[D02 기대 정렬·검증 결과와 실제 실행 연결](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/d02-alignment-local-result-v02.md)
+
+구조화 기대와 설명문을 함께 정렬한 새 적용본은 로컬42개·명세·품질 검토를 통과했습니다. 첫 적용본의 설명 불일치와 모든 원기록은 보존합니다. 실제 준비와 환경·전송 사전검사를 통과한 새156개 평가를1회 시작했으며 최종 결과는 아직 별도 확인이 필요합니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.

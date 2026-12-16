@@ -1,0 +1,108 @@
+{
+  "schema_version": "M1-WHOLEFLOW-INPUT-CONTRACT-CHECK-0.1",
+  "status": "passed",
+  "schema": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v02\\records\\000001-f01-output-schema.json",
+    "sha256": "0d68d9b5375bc7ee1c225ecdf5f6d2deaf8a6fb62079b7a400fc23882d71ffb8",
+    "bytes": 15413
+  },
+  "schema_source": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-proposal-v01\\contract.json",
+    "sha256": "277f38622a369b1c0d6fc658d72922a3ad1977ce79f11e93a1ba5d24f38adf8b",
+    "bytes": 96066
+  },
+  "definition_count": 4,
+  "samples": [
+    {
+      "event": "E001",
+      "output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-01-basis-mt03-live-v01\\execution\\slots\\MT03-R1\\events\\000008-raw-output.txt",
+        "sha256": "ea65a04d9c3a76850d25da13f1a7e7d3f21729446ee3619446eac35e56b94a4e",
+        "bytes": 5937
+      },
+      "valid_shape": true,
+      "missing_goal_rejected": true
+    },
+    {
+      "event": "E002",
+      "output": {
+        "record_ref": "<WORKSPACE>\\ai-review-evaluations\\2026-12-01-basis-mt03-live-v01\\execution\\slots\\MT03-R1\\events\\000037-raw-output.txt",
+        "sha256": "7568e2e7e21dd7ea8b2659852ba4f52b6d5fc2c814a0acc8fb3a5fe60e8e6ab6",
+        "bytes": 8567
+      },
+      "valid_shape": true,
+      "missing_goal_rejected": true
+    }
+  ],
+  "input_contract_candidate": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v04\\records\\000002-input-contract-candidate.json",
+    "sha256": "2d456c511f1443af6f87243d49851872f37b71c4c760280c047ba20d2a0d7eb9",
+    "bytes": 46821
+  },
+  "cases": 26,
+  "planned_conversations": 156,
+  "R02_confirmations": 4,
+  "preparation_only": true,
+  "execution_authority": false,
+  "actual_model_calls": 0,
+  "formal_core_proof_issued": false,
+  "M1_complete": false,
+  "user_final": "not_run",
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "derivation": {
+    "source_summary": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v02\\summary.json",
+      "sha256": "9589bc78b3a2c52cc5137eed9c46620897e06db5e01945807945fb6bb591a1c1",
+      "bytes": 2213
+    },
+    "source_plan": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v02\\records\\000002-input-contract-candidate.json",
+      "sha256": "d893bb1fe24a8d26a5d56c14d9fd295bd54836287e49ce1a65a96a3330e7c913",
+      "bytes": 46737
+    },
+    "validation": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v04\\plan-validation.json",
+      "sha256": "a4d37ac8b65fd79702facbb091466a16dde4c2f04e147d572a808bf38ce6f78d",
+      "bytes": 2208
+    },
+    "description": "Next-run checker revision only. Each D02/P02 initial scope and its two STATE descriptions are aligned in exactly three declared fields, plus P02 checker-only confirmation continuity binding. No new user confirmation or output approval.",
+    "original_confirmation_refs": [
+      {
+        "case_id": "P01",
+        "confirmation": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P01.json",
+          "sha256": "7b8200d85718ca08e92fc70fd022542abd81246c65db5fa35d4aaee36a11c6f8",
+          "bytes": 863
+        }
+      },
+      {
+        "case_id": "P02",
+        "confirmation": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P02.json",
+          "sha256": "62d541687eb9c3f2937460aa00bcd32e388015fe330771d290856de85ab52921",
+          "bytes": 863
+        }
+      },
+      {
+        "case_id": "P03",
+        "confirmation": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P03.json",
+          "sha256": "6ec40ccc19178a2129eaf52c306a5f05a591bb38f77af4b04424781efa057fe7",
+          "bytes": 863
+        }
+      },
+      {
+        "case_id": "P04",
+        "confirmation": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P04.json",
+          "sha256": "7197454db89cc3647ce5cff52e368e2ff7d29d5b7b6f86498f315d9edeb3813d",
+          "bytes": 863
+        }
+      }
+    ],
+    "no_new_user_confirmation": true,
+    "model_output_approval": false,
+    "historical_trial_regraded_as_pass": false
+  }
+}
