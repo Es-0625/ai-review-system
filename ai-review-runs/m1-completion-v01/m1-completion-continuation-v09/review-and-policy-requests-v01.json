@@ -1,0 +1,78 @@
+{
+  "schema_version": "M1-SCOPED-REVIEW-AND-POLICY-REQUESTS-0.1",
+  "source": "current_conversation_async_questions",
+  "requests": [
+    {
+      "id": "WBC03-D11-M03-U01",
+      "status": "requested_pending_user_reply",
+      "kind": "scoped_meaning_confirmation",
+      "trial": "wholeflow-baseline-contract-actual-v03",
+      "slot_id": "D11-R1-baseline",
+      "turn_id": "T002",
+      "scope": {
+        "finding_id": "FND-0004",
+        "pointer": "/review/findings/3/opposes/0",
+        "source_id": "SRC-0002",
+        "line_start": 1,
+        "line_end": 1,
+        "meaning_check": "N05-M03",
+        "recommended_interpretation": "The cited prior proposal supports the stated proposal/rejection history instead of opposing it; the violation interpretation for this relation is appropriate."
+      },
+      "review": {
+        "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v09/d11-evidence-user-review-v01.md",
+        "sha256": "c72d1892d40a4bcd947dddc1201b5ed037de5366e71d86798d6021b7625ac348",
+        "bytes": 3238
+      },
+      "diagnosis": {
+        "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v09/d11-evidence-direction-diagnosis-v01.json",
+        "sha256": "25b428796c098ada48a773ad54c69995904805113f52fcd0f465675c59f1107f",
+        "bytes": 13263
+      },
+      "options": [
+        "? ?? ??? ??? ?? ?? ??? ??",
+        "? ??? ?? ?? ??? ??"
+      ],
+      "user_reply": null,
+      "excludes": [
+        "other_findings_or_fields",
+        "entire_output",
+        "D10_scope",
+        "historical_R3_B",
+        "M1_approval"
+      ]
+    },
+    {
+      "id": "M1-EVAL-OBS-U01",
+      "status": "requested_pending_user_reply",
+      "kind": "future_evaluation_policy_choice",
+      "choice_document": {
+        "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v09/evaluation-observation-choice-v01.md",
+        "sha256": "abc7ed75add649a0f08b8d2f65d58e7c944ce28ae54feab8013f261417ac03bb",
+        "bytes": 8545
+      },
+      "recommendation": "A",
+      "options": [
+        "A?: ??? ??? ??? ?? ?? ?? ??",
+        "B?: ?? ?? ???? ?? ?? ?? ??"
+      ],
+      "confirmation_reason": "User previously required the preceding batch to be fully valid before progressing; distinguishing valid final-review observations from quality failure changes the application of that stop rule.",
+      "scope": "Future final-review observation policy only; product adoption remains blocked for quality failure; current trial remains closed and invalid.",
+      "user_reply": null,
+      "excludes": [
+        "individual_output_meaning_confirmation",
+        "retroactive_regrading",
+        "current_trial_resume",
+        "historical_R3_B",
+        "M1_approval"
+      ]
+    }
+  ],
+  "already_pending_D10_request_repeated": false,
+  "runtime_modified": false,
+  "new_model_calls": 0,
+  "originals_modified": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

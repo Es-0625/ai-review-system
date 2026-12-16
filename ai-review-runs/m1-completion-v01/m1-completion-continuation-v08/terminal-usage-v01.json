@@ -1,0 +1,1892 @@
+{
+  "schema_version": "M1-ACTUAL-V03-REPORTED-USAGE-0.1",
+  "source_bindings": {
+    "summary": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/driver-summary.json",
+      "sha256": "76c844bca78a0f520502230733dd49a9ecbeb39ad61b3029f17103a99150c3bc",
+      "bytes": 2251
+    },
+    "plan": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\records\\000003-actual-plan.json",
+      "sha256": "ae4b10cc5ff939c0f7bddb5f5dcfe01bcc00e7ff6328c9de46a44e6a7038f37e",
+      "bytes": 47735
+    },
+    "native_exit": {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/fixed156-v01/execute/exit.json",
+      "sha256": "e157f78ec0fd1e1c69799e98ba74b581f2e4f18403fdbecb1d7fce4a989c0fbb",
+      "bytes": 198
+    },
+    "script": {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/record-terminal-usage-v01.py",
+      "sha256": "74e60d0e6f509b40f565c8d96b230320b0cfa8c1b41d8976cecfeb429604d8a2",
+      "bytes": 4301
+    }
+  },
+  "actual_model_calls": 102,
+  "automatic_retries": 0,
+  "reported_token_totals": {
+    "input_tokens": 2971345,
+    "cached_input_tokens": 1073792,
+    "output_tokens": 285772,
+    "reasoning_output_tokens": 56187,
+    "total_tokens": 3257117
+  },
+  "missing_usage_counts": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 0
+  },
+  "cached_input_is_subset_not_additional": true,
+  "reasoning_output_is_subset_not_additional": true,
+  "native_execution_elapsed_seconds": 11526.743752,
+  "native_duration_includes_protocol_and_waiting": true,
+  "charge": null,
+  "charge_reason": "App Server reports token counts, not a measured charge; no price or subscription assumption is applied.",
+  "rows": [
+    {
+      "slot_id": "D01-R1-candidate",
+      "role": "role-0001-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "ac576f8dfb0b1c107f9236ee74e818bdd6a25414742dc3bcf24a103daa682f9e",
+        "bytes": 8357
+      },
+      "reported_usage": {
+        "input_tokens": 15713,
+        "cached_input_tokens": 0,
+        "output_tokens": 2038,
+        "reasoning_output_tokens": 547,
+        "total_tokens": 17751
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D01-R1-candidate",
+      "role": "role-0002-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "da708fef166a319f304623c06507843df2a912ac3f8754fe8d9e50dd0038cb2d",
+        "bytes": 8342
+      },
+      "reported_usage": {
+        "input_tokens": 27216,
+        "cached_input_tokens": 0,
+        "output_tokens": 1791,
+        "reasoning_output_tokens": 159,
+        "total_tokens": 29007
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D01-R1-candidate",
+      "role": "role-0003-n05_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-candidate/transports/role-0003-n05_generation/transport.json",
+        "sha256": "223720f9b20ed622d556504e3a08c58962affa576af6b97606e3493cacbdcc4a",
+        "bytes": 8341
+      },
+      "reported_usage": {
+        "input_tokens": 30588,
+        "cached_input_tokens": 0,
+        "output_tokens": 4503,
+        "reasoning_output_tokens": 1066,
+        "total_tokens": 35091
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D01-R1-candidate",
+      "role": "role-0004-n05_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-candidate/transports/role-0004-n05_meaning/transport.json",
+        "sha256": "630f0d1d73a2e8620b1f81f533bc47c001619e99debe0b315e8b31e9e078df1d",
+        "bytes": 8349
+      },
+      "reported_usage": {
+        "input_tokens": 44256,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2941,
+        "reasoning_output_tokens": 311,
+        "total_tokens": 47197
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D01-R1-baseline",
+      "role": "role-0001-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "30888f7a2a407ccf399366faf1307b1d1c76e68eae05856851be92ee6f094bd3",
+        "bytes": 8382
+      },
+      "reported_usage": {
+        "input_tokens": 27768,
+        "cached_input_tokens": 0,
+        "output_tokens": 4445,
+        "reasoning_output_tokens": 1226,
+        "total_tokens": 32213
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D01-R1-baseline",
+      "role": "role-0002-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "ffe40b0a75674883dc80a10f376590810f566fa3d919000daab3e9a04165d5e4",
+        "bytes": 8369
+      },
+      "reported_usage": {
+        "input_tokens": 44280,
+        "cached_input_tokens": 3200,
+        "output_tokens": 5460,
+        "reasoning_output_tokens": 542,
+        "total_tokens": 49740
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0001-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "780d8b9a3f8abd411b142ae995ff67f363e4706f6946c1b89368450a42e9eed2",
+        "bytes": 8379
+      },
+      "reported_usage": {
+        "input_tokens": 27706,
+        "cached_input_tokens": 3200,
+        "output_tokens": 724,
+        "reasoning_output_tokens": 93,
+        "total_tokens": 28430
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0002-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "67365dbf7c81626c0c2cb2a6c2292d46e9f37f8faa563aee20be43a4dac02327",
+        "bytes": 8368
+      },
+      "reported_usage": {
+        "input_tokens": 41303,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2265,
+        "reasoning_output_tokens": 262,
+        "total_tokens": 43568
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0003-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0003-answer_routing/transport.json",
+        "sha256": "7fdbb4d5943fbd42de8b6023ae73845ec9d893044aa9c5fd9431ea90a020cc27",
+        "bytes": 8353
+      },
+      "reported_usage": {
+        "input_tokens": 5906,
+        "cached_input_tokens": 3200,
+        "output_tokens": 342,
+        "reasoning_output_tokens": 28,
+        "total_tokens": 6248
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0004-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0004-baseline_generation/transport.json",
+        "sha256": "c38074c06190b1fc4b5a016041f23225533a94a24ed24b710ed44efb06af1fe3",
+        "bytes": 8385
+      },
+      "reported_usage": {
+        "input_tokens": 28619,
+        "cached_input_tokens": 3200,
+        "output_tokens": 1254,
+        "reasoning_output_tokens": 510,
+        "total_tokens": 29873
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0005-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0005-baseline_meaning/transport.json",
+        "sha256": "7d6d8bc27252013f97e7edd73edac0af9bae6c33fb8fa7c292a114b614d6d1a8",
+        "bytes": 8366
+      },
+      "reported_usage": {
+        "input_tokens": 42352,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2306,
+        "reasoning_output_tokens": 246,
+        "total_tokens": 44658
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0006-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0006-answer_routing/transport.json",
+        "sha256": "abce611422e6107767438221d1d4af9b6ac369b8aa6223a1035dea309517b71d",
+        "bytes": 8342
+      },
+      "reported_usage": {
+        "input_tokens": 6024,
+        "cached_input_tokens": 0,
+        "output_tokens": 385,
+        "reasoning_output_tokens": 50,
+        "total_tokens": 6409
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0007-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0007-baseline_generation/transport.json",
+        "sha256": "7216b7301cc7b9e0126e9a5343e24ede2167e0778e77ebdfd7e25d371a8cfe6b",
+        "bytes": 8377
+      },
+      "reported_usage": {
+        "input_tokens": 29649,
+        "cached_input_tokens": 0,
+        "output_tokens": 1089,
+        "reasoning_output_tokens": 205,
+        "total_tokens": 30738
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0008-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0008-baseline_meaning/transport.json",
+        "sha256": "7ce7ad75e9d2f44d8c4bb8c052db2aac3420ecb910cd88ff37b611d1b1f3a6dd",
+        "bytes": 8370
+      },
+      "reported_usage": {
+        "input_tokens": 43561,
+        "cached_input_tokens": 39424,
+        "output_tokens": 2344,
+        "reasoning_output_tokens": 130,
+        "total_tokens": 45905
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0009-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0009-answer_routing/transport.json",
+        "sha256": "61df414bca144ba5708a5c7b7ad4e108cef8f9c65933e851cd23d11594b48c46",
+        "bytes": 8350
+      },
+      "reported_usage": {
+        "input_tokens": 6161,
+        "cached_input_tokens": 3200,
+        "output_tokens": 453,
+        "reasoning_output_tokens": 65,
+        "total_tokens": 6614
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0010-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0010-baseline_generation/transport.json",
+        "sha256": "37cd5606be009c5b17b7875468881171a3ec2959f48be0a40858428e09655422",
+        "bytes": 8385
+      },
+      "reported_usage": {
+        "input_tokens": 30844,
+        "cached_input_tokens": 26752,
+        "output_tokens": 1196,
+        "reasoning_output_tokens": 144,
+        "total_tokens": 32040
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0011-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0011-baseline_meaning/transport.json",
+        "sha256": "030bcd4120e85513523a8c0e722b8cb3fab6412ccabcf89b7cc7c3457ab59d3d",
+        "bytes": 8369
+      },
+      "reported_usage": {
+        "input_tokens": 44997,
+        "cached_input_tokens": 3200,
+        "output_tokens": 3041,
+        "reasoning_output_tokens": 392,
+        "total_tokens": 48038
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0012-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0012-answer_routing/transport.json",
+        "sha256": "f794fea13c741e16fa78bf221ea70ac1fa49f5cf4a69953873d541d5de6c8604",
+        "bytes": 8345
+      },
+      "reported_usage": {
+        "input_tokens": 6271,
+        "cached_input_tokens": 0,
+        "output_tokens": 421,
+        "reasoning_output_tokens": 41,
+        "total_tokens": 6692
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0013-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0013-baseline_generation/transport.json",
+        "sha256": "fb858262c2aee6e4716547066fbf8e56c86211813d8ae7818dd7fb32f22fd000",
+        "bytes": 8379
+      },
+      "reported_usage": {
+        "input_tokens": 32251,
+        "cached_input_tokens": 3200,
+        "output_tokens": 4881,
+        "reasoning_output_tokens": 681,
+        "total_tokens": 37132
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "role": "role-0014-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0014-baseline_meaning/transport.json",
+        "sha256": "9a58bf5e817a2f82bfddcec876b54c9eed15bdac370af1113acb67ee1d6ec72a",
+        "bytes": 8371
+      },
+      "reported_usage": {
+        "input_tokens": 50018,
+        "cached_input_tokens": 3200,
+        "output_tokens": 6168,
+        "reasoning_output_tokens": 204,
+        "total_tokens": 56186
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0001-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "f38d3fd78fd52e4bf687a4e5e4c7a803b56c30ba3dc416dc46de922d4c7c1284",
+        "bytes": 8364
+      },
+      "reported_usage": {
+        "input_tokens": 15651,
+        "cached_input_tokens": 3200,
+        "output_tokens": 3104,
+        "reasoning_output_tokens": 893,
+        "total_tokens": 18755
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0002-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "5274ef35db2b5f19adb69dbddb94fd33081792f98bee3f37a39257540c91fbd1",
+        "bytes": 8352
+      },
+      "reported_usage": {
+        "input_tokens": 30032,
+        "cached_input_tokens": 10496,
+        "output_tokens": 1986,
+        "reasoning_output_tokens": 403,
+        "total_tokens": 32018
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0003-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0003-answer_routing/transport.json",
+        "sha256": "7e59985f1804609ad460e49fdc2ab70b6cb5ffb72b35c1be4ebab8a823734bac",
+        "bytes": 8349
+      },
+      "reported_usage": {
+        "input_tokens": 6096,
+        "cached_input_tokens": 0,
+        "output_tokens": 385,
+        "reasoning_output_tokens": 49,
+        "total_tokens": 6481
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0004-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0004-f01_generation/transport.json",
+        "sha256": "85e4ba64bae056d85ae06cbd535f7227b1abd1cd1a57ca81747ced4904896764",
+        "bytes": 8364
+      },
+      "reported_usage": {
+        "input_tokens": 18483,
+        "cached_input_tokens": 3200,
+        "output_tokens": 3423,
+        "reasoning_output_tokens": 637,
+        "total_tokens": 21906
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0005-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0005-f01_meaning/transport.json",
+        "sha256": "8a2ffb9c0176da8bda9d6f071e4b03f78c71cb18d8f1cd2e57a6f0891599e288",
+        "bytes": 8341
+      },
+      "reported_usage": {
+        "input_tokens": 46838,
+        "cached_input_tokens": 0,
+        "output_tokens": 2174,
+        "reasoning_output_tokens": 293,
+        "total_tokens": 49012
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0006-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0006-answer_routing/transport.json",
+        "sha256": "70ee7fc5511d48654a66cb8c6c783bdb7f8257556cce5717b60ce7e9503f6ebd",
+        "bytes": 8356
+      },
+      "reported_usage": {
+        "input_tokens": 6235,
+        "cached_input_tokens": 3200,
+        "output_tokens": 380,
+        "reasoning_output_tokens": 20,
+        "total_tokens": 6615
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0007-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0007-f01_generation/transport.json",
+        "sha256": "19819885816174e38d42e63793ed5fa05755cb23a45448f67ee07409b495aa1b",
+        "bytes": 8366
+      },
+      "reported_usage": {
+        "input_tokens": 19207,
+        "cached_input_tokens": 14592,
+        "output_tokens": 3369,
+        "reasoning_output_tokens": 375,
+        "total_tokens": 22576
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0008-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0008-f01_meaning/transport.json",
+        "sha256": "8179b178dafa7716cebb4648b8945bc0846edcaa88f3c36fd542ec958bfad488",
+        "bytes": 8342
+      },
+      "reported_usage": {
+        "input_tokens": 51506,
+        "cached_input_tokens": 0,
+        "output_tokens": 2307,
+        "reasoning_output_tokens": 291,
+        "total_tokens": 53813
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0009-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0009-answer_routing/transport.json",
+        "sha256": "98043be1e51b1fb5276fc46d2be26727046ddbd37ad9a64f9e3646e39de0e43d",
+        "bytes": 8356
+      },
+      "reported_usage": {
+        "input_tokens": 6368,
+        "cached_input_tokens": 3200,
+        "output_tokens": 461,
+        "reasoning_output_tokens": 49,
+        "total_tokens": 6829
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0010-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0010-f01_generation/transport.json",
+        "sha256": "3c90bd0c0c08bc0b57ee87e9f890a9315d1ee0043c4ff0b7b45a5020d0c4f653",
+        "bytes": 8366
+      },
+      "reported_usage": {
+        "input_tokens": 19705,
+        "cached_input_tokens": 3200,
+        "output_tokens": 3858,
+        "reasoning_output_tokens": 486,
+        "total_tokens": 23563
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0011-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0011-f01_meaning/transport.json",
+        "sha256": "5696b049e670975af9ca64deef3458efc62b5d895021174b2043d7f94fbeae34",
+        "bytes": 8348
+      },
+      "reported_usage": {
+        "input_tokens": 55879,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2468,
+        "reasoning_output_tokens": 339,
+        "total_tokens": 58347
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0012-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0012-answer_routing/transport.json",
+        "sha256": "82cda0e2bdc05ed1b1918f5907af4e65ea8260452820224a5ceb00c3724c432a",
+        "bytes": 8355
+      },
+      "reported_usage": {
+        "input_tokens": 6506,
+        "cached_input_tokens": 3200,
+        "output_tokens": 473,
+        "reasoning_output_tokens": 49,
+        "total_tokens": 6979
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0013-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0013-f01_generation/transport.json",
+        "sha256": "0944f00bf0c8f05ec9e4fff28335e126e11a38c50dcdb2631276dc46d7fce381",
+        "bytes": 8364
+      },
+      "reported_usage": {
+        "input_tokens": 20426,
+        "cached_input_tokens": 3200,
+        "output_tokens": 3779,
+        "reasoning_output_tokens": 149,
+        "total_tokens": 24205
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0014-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0014-f01_meaning/transport.json",
+        "sha256": "c64f5ec7640499b49d0eb8ddb615332b6375ebce6c0ea3f2ce7c9f50dc4eaa21",
+        "bytes": 8343
+      },
+      "reported_usage": {
+        "input_tokens": 60595,
+        "cached_input_tokens": 10496,
+        "output_tokens": 2476,
+        "reasoning_output_tokens": 309,
+        "total_tokens": 63071
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0015-n05_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0015-n05_generation/transport.json",
+        "sha256": "f3487ccba0c3b88250086acf87f7f45dbed56576e312effcfe851c9db1a6880a",
+        "bytes": 8364
+      },
+      "reported_usage": {
+        "input_tokens": 33736,
+        "cached_input_tokens": 3200,
+        "output_tokens": 4829,
+        "reasoning_output_tokens": 837,
+        "total_tokens": 38565
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "role": "role-0016-n05_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0016-n05_meaning/transport.json",
+        "sha256": "50592d4fe9a88fdcbf910ca17e9eccdf7085ffd70225614d2631e91d67532a46",
+        "bytes": 8347
+      },
+      "reported_usage": {
+        "input_tokens": 48395,
+        "cached_input_tokens": 3200,
+        "output_tokens": 3554,
+        "reasoning_output_tokens": 243,
+        "total_tokens": 51949
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D03-R1-candidate",
+      "role": "role-0001-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D03-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "a87f1e46e03e9613336388631b90c462d9a8f926862f12ba57f7b113b2d53fd0",
+        "bytes": 8365
+      },
+      "reported_usage": {
+        "input_tokens": 15717,
+        "cached_input_tokens": 14592,
+        "output_tokens": 2323,
+        "reasoning_output_tokens": 618,
+        "total_tokens": 18040
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D03-R1-candidate",
+      "role": "role-0002-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D03-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "4c5d920c86983aa8d21e58f4079df23af37c4cdf0072ea0a457866fae5fd591f",
+        "bytes": 8341
+      },
+      "reported_usage": {
+        "input_tokens": 28747,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2055,
+        "reasoning_output_tokens": 324,
+        "total_tokens": 30802
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D03-R1-candidate",
+      "role": "role-0003-n05_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D03-R1-candidate/transports/role-0003-n05_generation/transport.json",
+        "sha256": "4e2d612fea3479016633046387acbf9aade11bcec1edb5b97dd9a010adbb4397",
+        "bytes": 8360
+      },
+      "reported_usage": {
+        "input_tokens": 31508,
+        "cached_input_tokens": 0,
+        "output_tokens": 3742,
+        "reasoning_output_tokens": 303,
+        "total_tokens": 35250
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D03-R1-candidate",
+      "role": "role-0004-n05_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D03-R1-candidate/transports/role-0004-n05_meaning/transport.json",
+        "sha256": "b785b90687f99e496a25603d7087fc653afed55dc15512c7ceda4e2aba5035ce",
+        "bytes": 8346
+      },
+      "reported_usage": {
+        "input_tokens": 45192,
+        "cached_input_tokens": 0,
+        "output_tokens": 3943,
+        "reasoning_output_tokens": 1108,
+        "total_tokens": 49135
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D03-R1-baseline",
+      "role": "role-0001-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D03-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "1cef476fbdecc15068143c4a81a59fa3387dd98cc45c57bed4fb3379e397edec",
+        "bytes": 8381
+      },
+      "reported_usage": {
+        "input_tokens": 27773,
+        "cached_input_tokens": 0,
+        "output_tokens": 5789,
+        "reasoning_output_tokens": 2188,
+        "total_tokens": 33562
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D03-R1-baseline",
+      "role": "role-0002-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D03-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "dedfa5d369bd21547d75b7ce3b5f110291f858c0b6bff2eb5aad2c6eb5770aa7",
+        "bytes": 8375
+      },
+      "reported_usage": {
+        "input_tokens": 44875,
+        "cached_input_tokens": 39424,
+        "output_tokens": 7010,
+        "reasoning_output_tokens": 1800,
+        "total_tokens": 51885
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-baseline",
+      "role": "role-0001-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "24bb522ebefff51aa089e24b80c73b827d8038b1a18dfb2afc74d39c465c2f1b",
+        "bytes": 8381
+      },
+      "reported_usage": {
+        "input_tokens": 27765,
+        "cached_input_tokens": 3200,
+        "output_tokens": 1341,
+        "reasoning_output_tokens": 245,
+        "total_tokens": 29106
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-baseline",
+      "role": "role-0002-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "d587271354c8393cee27dc0caf0de841bf0fc4ba3be6bd410fc4c7ccf0c705be",
+        "bytes": 8368
+      },
+      "reported_usage": {
+        "input_tokens": 41917,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2437,
+        "reasoning_output_tokens": 194,
+        "total_tokens": 44354
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-baseline",
+      "role": "role-0003-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-baseline/transports/role-0003-answer_routing/transport.json",
+        "sha256": "c106aa927e14a3588de071f550403a3e18bb882cf51a800b747ece4f907a3e0e",
+        "bytes": 8352
+      },
+      "reported_usage": {
+        "input_tokens": 6104,
+        "cached_input_tokens": 3200,
+        "output_tokens": 518,
+        "reasoning_output_tokens": 162,
+        "total_tokens": 6622
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-baseline",
+      "role": "role-0004-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-baseline/transports/role-0004-baseline_generation/transport.json",
+        "sha256": "9b4d206f29044a5c2620fe1667540470568e5b5e72f1b873abf0255e49505976",
+        "bytes": 8386
+      },
+      "reported_usage": {
+        "input_tokens": 29195,
+        "cached_input_tokens": 3200,
+        "output_tokens": 4839,
+        "reasoning_output_tokens": 811,
+        "total_tokens": 34034
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-baseline",
+      "role": "role-0005-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-baseline/transports/role-0005-baseline_meaning/transport.json",
+        "sha256": "dc63522f719d8d6ec459b638e06cdcd9a1069f663c6d456ecc8e98d9614b7f99",
+        "bytes": 8375
+      },
+      "reported_usage": {
+        "input_tokens": 46682,
+        "cached_input_tokens": 39424,
+        "output_tokens": 6589,
+        "reasoning_output_tokens": 1210,
+        "total_tokens": 53271
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "role": "role-0001-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "d87a124572b92cf5a068547528f463d7e2e0236679f0eae87af44feb90476d4f",
+        "bytes": 8363
+      },
+      "reported_usage": {
+        "input_tokens": 15715,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2272,
+        "reasoning_output_tokens": 307,
+        "total_tokens": 17987
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "role": "role-0002-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "6e3e4d0877da245336ed569fe54d8fb44f3c71157fb394e0f086d3d7d88f906a",
+        "bytes": 8350
+      },
+      "reported_usage": {
+        "input_tokens": 29260,
+        "cached_input_tokens": 10496,
+        "output_tokens": 2199,
+        "reasoning_output_tokens": 482,
+        "total_tokens": 31459
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "role": "role-0003-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-candidate/transports/role-0003-answer_routing/transport.json",
+        "sha256": "50810374fa8b4aa9674b3b5b398bc38bb349c7062ce62c08b7559eee9ec6bf6d",
+        "bytes": 8356
+      },
+      "reported_usage": {
+        "input_tokens": 6263,
+        "cached_input_tokens": 3200,
+        "output_tokens": 526,
+        "reasoning_output_tokens": 176,
+        "total_tokens": 6789
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "role": "role-0004-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-candidate/transports/role-0004-f01_generation/transport.json",
+        "sha256": "e8af0757dcbff69783877c402b689b2c634b0518a09e6c68e7069ed668181b34",
+        "bytes": 8364
+      },
+      "reported_usage": {
+        "input_tokens": 18244,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2979,
+        "reasoning_output_tokens": 677,
+        "total_tokens": 21223
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "role": "role-0005-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-candidate/transports/role-0005-f01_meaning/transport.json",
+        "sha256": "9a5fd4d503a283fe0f55af1db1056b072872a79a63a452abdc77912081a47629",
+        "bytes": 8348
+      },
+      "reported_usage": {
+        "input_tokens": 43765,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2144,
+        "reasoning_output_tokens": 259,
+        "total_tokens": 45909
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "role": "role-0006-n05_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-candidate/transports/role-0006-n05_generation/transport.json",
+        "sha256": "b2ccb884d51b29ce92ff035459b4d3e0b70380b0b45f77e0b63868e3df7e91c2",
+        "bytes": 8368
+      },
+      "reported_usage": {
+        "input_tokens": 31568,
+        "cached_input_tokens": 3200,
+        "output_tokens": 4908,
+        "reasoning_output_tokens": 1025,
+        "total_tokens": 36476
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "role": "role-0007-n05_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-candidate/transports/role-0007-n05_meaning/transport.json",
+        "sha256": "144c27601882643f1f0fde8d9c65482d12163f514016ddb8fdcda5475ea735b8",
+        "bytes": 8354
+      },
+      "reported_usage": {
+        "input_tokens": 45805,
+        "cached_input_tokens": 36608,
+        "output_tokens": 4596,
+        "reasoning_output_tokens": 1462,
+        "total_tokens": 50401
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D05-R1-candidate",
+      "role": "role-0001-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D05-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "ab4637449b46d792d29ff8ed4b63a70bec8f2762004e597f28e983723c20f0fe",
+        "bytes": 8365
+      },
+      "reported_usage": {
+        "input_tokens": 15719,
+        "cached_input_tokens": 14592,
+        "output_tokens": 2409,
+        "reasoning_output_tokens": 570,
+        "total_tokens": 18128
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D05-R1-candidate",
+      "role": "role-0002-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D05-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "749dbea40653ea48ca736aa501c80ee6aedbcf1a8eda17647fca6a6fc7b2ebf6",
+        "bytes": 8348
+      },
+      "reported_usage": {
+        "input_tokens": 28351,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2257,
+        "reasoning_output_tokens": 493,
+        "total_tokens": 30608
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D05-R1-baseline",
+      "role": "role-0001-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D05-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "b124797fa2b297f494c58d031ba6e238380757a6abde942d6c3b4fa54025851c",
+        "bytes": 8385
+      },
+      "reported_usage": {
+        "input_tokens": 27773,
+        "cached_input_tokens": 26752,
+        "output_tokens": 1550,
+        "reasoning_output_tokens": 568,
+        "total_tokens": 29323
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D05-R1-baseline",
+      "role": "role-0002-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D05-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "b8326f614ad1c82c72d5d1f9058b6bc960f3e371cef47fca529c6c968142422f",
+        "bytes": 8368
+      },
+      "reported_usage": {
+        "input_tokens": 41831,
+        "cached_input_tokens": 39424,
+        "output_tokens": 2442,
+        "reasoning_output_tokens": 248,
+        "total_tokens": 44273
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D06-R1-baseline",
+      "role": "role-0001-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D06-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "9b796552e784cd2fe56f76f1c93d846ea5c76cccc8ec8e00bb81bbaf5d1c7882",
+        "bytes": 8383
+      },
+      "reported_usage": {
+        "input_tokens": 27602,
+        "cached_input_tokens": 26752,
+        "output_tokens": 381,
+        "reasoning_output_tokens": 96,
+        "total_tokens": 27983
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D06-R1-baseline",
+      "role": "role-0002-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D06-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "a4406bc802ffdb42864cf8139e81a415e2af39a4bcd989e4b8acefaa03770a33",
+        "bytes": 8369
+      },
+      "reported_usage": {
+        "input_tokens": 40723,
+        "cached_input_tokens": 39424,
+        "output_tokens": 1858,
+        "reasoning_output_tokens": 369,
+        "total_tokens": 42581
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D06-R1-candidate",
+      "role": "role-0001-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D06-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "d555653baef32053dafdba696f56d591bf381d95e3c798d7672f89a2600bfbd2",
+        "bytes": 8364
+      },
+      "reported_usage": {
+        "input_tokens": 15555,
+        "cached_input_tokens": 14592,
+        "output_tokens": 1472,
+        "reasoning_output_tokens": 395,
+        "total_tokens": 17027
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D06-R1-candidate",
+      "role": "role-0002-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D06-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "d053792c0015ce4735456d0fa6de100b93387daa25d79310c9132f0b256bf809",
+        "bytes": 8352
+      },
+      "reported_usage": {
+        "input_tokens": 24495,
+        "cached_input_tokens": 10496,
+        "output_tokens": 1590,
+        "reasoning_output_tokens": 192,
+        "total_tokens": 26085
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-candidate",
+      "role": "role-0001-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "828c6c532f968fbe85dd9e04a80689e496a827e638824f3cf82d47ae212d4965",
+        "bytes": 8365
+      },
+      "reported_usage": {
+        "input_tokens": 15542,
+        "cached_input_tokens": 14592,
+        "output_tokens": 1709,
+        "reasoning_output_tokens": 278,
+        "total_tokens": 17251
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-candidate",
+      "role": "role-0002-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "54e14bbfcf0dca48cdb5d89c6313e9395ecb9802acb1c46fd474abb6860682bc",
+        "bytes": 8348
+      },
+      "reported_usage": {
+        "input_tokens": 26001,
+        "cached_input_tokens": 3200,
+        "output_tokens": 1732,
+        "reasoning_output_tokens": 224,
+        "total_tokens": 27733
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-candidate",
+      "role": "role-0003-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-candidate/transports/role-0003-answer_routing/transport.json",
+        "sha256": "fe3ac55a0c3e36ccea5086fbfcc830bcd076799fdd1defa8ecb807f265b3db52",
+        "bytes": 8358
+      },
+      "reported_usage": {
+        "input_tokens": 6054,
+        "cached_input_tokens": 3200,
+        "output_tokens": 449,
+        "reasoning_output_tokens": 34,
+        "total_tokens": 6503
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-candidate",
+      "role": "role-0004-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-candidate/transports/role-0004-f01_generation/transport.json",
+        "sha256": "cc53e582a4cd9950472ef6d646856db53a09e8640d1f55257bbc0f9c5ad0107e",
+        "bytes": 8364
+      },
+      "reported_usage": {
+        "input_tokens": 17416,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2931,
+        "reasoning_output_tokens": 817,
+        "total_tokens": 20347
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-candidate",
+      "role": "role-0005-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-candidate/transports/role-0005-f01_meaning/transport.json",
+        "sha256": "3630a36540aedce7f5be09f85779a00b836e5cde2a6bf3c92f8a54e0610d3fc7",
+        "bytes": 8350
+      },
+      "reported_usage": {
+        "input_tokens": 39133,
+        "cached_input_tokens": 10496,
+        "output_tokens": 2095,
+        "reasoning_output_tokens": 316,
+        "total_tokens": 41228
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-candidate",
+      "role": "role-0006-n05_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-candidate/transports/role-0006-n05_generation/transport.json",
+        "sha256": "638813dc724adb0d8b85508d56d9d1730ef78f038635b959f0babd46b27f0a0a",
+        "bytes": 8361
+      },
+      "reported_usage": {
+        "input_tokens": 31252,
+        "cached_input_tokens": 3200,
+        "output_tokens": 5045,
+        "reasoning_output_tokens": 1915,
+        "total_tokens": 36297
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-candidate",
+      "role": "role-0007-n05_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-candidate/transports/role-0007-n05_meaning/transport.json",
+        "sha256": "0592743a70ce0539b8144132350cf205fbfc71472e4975620c5fdfd123692384",
+        "bytes": 8349
+      },
+      "reported_usage": {
+        "input_tokens": 44532,
+        "cached_input_tokens": 3200,
+        "output_tokens": 3292,
+        "reasoning_output_tokens": 327,
+        "total_tokens": 47824
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-baseline",
+      "role": "role-0001-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "9565f427b91e16d4b2b9a23e69e5542ce5e6f1a3445596d376949c089b4a94e7",
+        "bytes": 8383
+      },
+      "reported_usage": {
+        "input_tokens": 27593,
+        "cached_input_tokens": 3200,
+        "output_tokens": 929,
+        "reasoning_output_tokens": 398,
+        "total_tokens": 28522
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-baseline",
+      "role": "role-0002-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "fc071d1b1178a14a4e5a31c24652378f5262961c99a127d13f6f33a39630d00b",
+        "bytes": 8370
+      },
+      "reported_usage": {
+        "input_tokens": 40964,
+        "cached_input_tokens": 39424,
+        "output_tokens": 1809,
+        "reasoning_output_tokens": 257,
+        "total_tokens": 42773
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-baseline",
+      "role": "role-0003-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-baseline/transports/role-0003-answer_routing/transport.json",
+        "sha256": "6a79160a55c1a6c75232503c48583fb2152c7bdcf24395678473c200defc7f59",
+        "bytes": 8350
+      },
+      "reported_usage": {
+        "input_tokens": 5865,
+        "cached_input_tokens": 3200,
+        "output_tokens": 470,
+        "reasoning_output_tokens": 64,
+        "total_tokens": 6335
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-baseline",
+      "role": "role-0004-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-baseline/transports/role-0004-baseline_generation/transport.json",
+        "sha256": "f3f601eee3c1f2ee7e382ff23c1b794311648be324448754efbe6307a54f58c5",
+        "bytes": 8388
+      },
+      "reported_usage": {
+        "input_tokens": 28447,
+        "cached_input_tokens": 26752,
+        "output_tokens": 4234,
+        "reasoning_output_tokens": 775,
+        "total_tokens": 32681
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D07-R1-baseline",
+      "role": "role-0005-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D07-R1-baseline/transports/role-0005-baseline_meaning/transport.json",
+        "sha256": "8a315e87d19976f4c876f7d874171eb74ad6a02dd2a1b81f977aad5dad37b6db",
+        "bytes": 8375
+      },
+      "reported_usage": {
+        "input_tokens": 45106,
+        "cached_input_tokens": 39424,
+        "output_tokens": 6377,
+        "reasoning_output_tokens": 1179,
+        "total_tokens": 51483
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D08-R1-baseline",
+      "role": "role-0001-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D08-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "3bb3276782f3ede3002ad8a90b1f568cb9ff4b3fa4ea1b81fc99bb6cedfbfe3f",
+        "bytes": 8388
+      },
+      "reported_usage": {
+        "input_tokens": 27894,
+        "cached_input_tokens": 26752,
+        "output_tokens": 4694,
+        "reasoning_output_tokens": 959,
+        "total_tokens": 32588
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D08-R1-baseline",
+      "role": "role-0002-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D08-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "6f8088bc842458ca4e0c5e115157cee4808f7e8725e1a1fb86bf965f1c747934",
+        "bytes": 8373
+      },
+      "reported_usage": {
+        "input_tokens": 45024,
+        "cached_input_tokens": 3200,
+        "output_tokens": 6191,
+        "reasoning_output_tokens": 1101,
+        "total_tokens": 51215
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D08-R1-candidate",
+      "role": "role-0001-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D08-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "1c2e7cb9e8ddb65fe1c452b98617e7930d9f8b89b227e0faee40542d22bd38f9",
+        "bytes": 8357
+      },
+      "reported_usage": {
+        "input_tokens": 15818,
+        "cached_input_tokens": 0,
+        "output_tokens": 2118,
+        "reasoning_output_tokens": 465,
+        "total_tokens": 17936
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D08-R1-candidate",
+      "role": "role-0002-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D08-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "4daf8c88b810fe3b9b80f2b144e6b2ee9dbf1c40b436efddfedca388feca0f67",
+        "bytes": 8350
+      },
+      "reported_usage": {
+        "input_tokens": 28353,
+        "cached_input_tokens": 10496,
+        "output_tokens": 1844,
+        "reasoning_output_tokens": 159,
+        "total_tokens": 30197
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D08-R1-candidate",
+      "role": "role-0003-n05_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D08-R1-candidate/transports/role-0003-n05_generation/transport.json",
+        "sha256": "1bb8982dc7dc78e9c0abd16645aa021581ef65ac5b12d5927080a35d8d4a4456",
+        "bytes": 8368
+      },
+      "reported_usage": {
+        "input_tokens": 31015,
+        "cached_input_tokens": 26240,
+        "output_tokens": 4184,
+        "reasoning_output_tokens": 861,
+        "total_tokens": 35199
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D08-R1-candidate",
+      "role": "role-0004-n05_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D08-R1-candidate/transports/role-0004-n05_meaning/transport.json",
+        "sha256": "63a8e3856dafbaa00df3ad2262820a719642f2a10249b57cc8ff60aed166b8a1",
+        "bytes": 8351
+      },
+      "reported_usage": {
+        "input_tokens": 44659,
+        "cached_input_tokens": 3200,
+        "output_tokens": 3897,
+        "reasoning_output_tokens": 860,
+        "total_tokens": 48556
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D09-R1-candidate",
+      "role": "role-0001-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D09-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "7e9a14fedf3381c10c55800c1fa2630b1554a49a9868aeb1bd3f211a7a7e804c",
+        "bytes": 8365
+      },
+      "reported_usage": {
+        "input_tokens": 15900,
+        "cached_input_tokens": 14592,
+        "output_tokens": 3167,
+        "reasoning_output_tokens": 896,
+        "total_tokens": 19067
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D09-R1-candidate",
+      "role": "role-0002-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D09-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "2e7827a737ddaeb17ec163434fd3d19fec36f21653489e571c4e092e2eecc49c",
+        "bytes": 8348
+      },
+      "reported_usage": {
+        "input_tokens": 30721,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2311,
+        "reasoning_output_tokens": 527,
+        "total_tokens": 33032
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D09-R1-candidate",
+      "role": "role-0003-n05_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D09-R1-candidate/transports/role-0003-n05_generation/transport.json",
+        "sha256": "dbc389158609f26c405ffb833dd25f5c04d2039af2b4427d306efc392b28701e",
+        "bytes": 8368
+      },
+      "reported_usage": {
+        "input_tokens": 32250,
+        "cached_input_tokens": 26240,
+        "output_tokens": 4674,
+        "reasoning_output_tokens": 881,
+        "total_tokens": 36924
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D09-R1-candidate",
+      "role": "role-0004-n05_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D09-R1-candidate/transports/role-0004-n05_meaning/transport.json",
+        "sha256": "9442d01715598b7b42d47a9f744f8403b8e0e9260b83209e6086fb5afdfd125d",
+        "bytes": 8352
+      },
+      "reported_usage": {
+        "input_tokens": 46472,
+        "cached_input_tokens": 3200,
+        "output_tokens": 4231,
+        "reasoning_output_tokens": 1151,
+        "total_tokens": 50703
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D09-R1-baseline",
+      "role": "role-0001-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D09-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "e3692897a1bc3f379fa6ee3f6b86751d8a53d8999581df73cf6c5f286029aaf5",
+        "bytes": 8386
+      },
+      "reported_usage": {
+        "input_tokens": 27990,
+        "cached_input_tokens": 3200,
+        "output_tokens": 5873,
+        "reasoning_output_tokens": 1663,
+        "total_tokens": 33863
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D09-R1-baseline",
+      "role": "role-0002-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D09-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "a6dbded96ac3e6e0964b554006a0444970b5921a00870592d4c96ccb3801fc4a",
+        "bytes": 8373
+      },
+      "reported_usage": {
+        "input_tokens": 45801,
+        "cached_input_tokens": 39424,
+        "output_tokens": 5706,
+        "reasoning_output_tokens": 534,
+        "total_tokens": 51507
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D10-R1-baseline",
+      "role": "role-0001-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D10-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "9cd9c52704a49ea44bb1649461d0b7dfd82e78132c1835538d4d5b7c0945d665",
+        "bytes": 8385
+      },
+      "reported_usage": {
+        "input_tokens": 27658,
+        "cached_input_tokens": 26752,
+        "output_tokens": 617,
+        "reasoning_output_tokens": 128,
+        "total_tokens": 28275
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D10-R1-baseline",
+      "role": "role-0002-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D10-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "9a1bab1bcb4d3a2e352c6cad4a291a5e88c81a8af2b67737862bc01edfa642be",
+        "bytes": 8368
+      },
+      "reported_usage": {
+        "input_tokens": 41057,
+        "cached_input_tokens": 3200,
+        "output_tokens": 1992,
+        "reasoning_output_tokens": 158,
+        "total_tokens": 43049
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D10-R1-candidate",
+      "role": "role-0001-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D10-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "318414b5daf625872e697c576a081fec8e18e75f02fd5e54c113949727d33768",
+        "bytes": 8365
+      },
+      "reported_usage": {
+        "input_tokens": 15602,
+        "cached_input_tokens": 14592,
+        "output_tokens": 2483,
+        "reasoning_output_tokens": 818,
+        "total_tokens": 18085
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D10-R1-candidate",
+      "role": "role-0002-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D10-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "1d7884a82c5c7b9b6bdbf674439080013b5d2f793fdf1680e3eb6cd304889fe2",
+        "bytes": 8350
+      },
+      "reported_usage": {
+        "input_tokens": 27293,
+        "cached_input_tokens": 10496,
+        "output_tokens": 1931,
+        "reasoning_output_tokens": 387,
+        "total_tokens": 29224
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-candidate",
+      "role": "role-0001-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "388d4a97fa9359e93051923b273ec9b121a614ee012de65e81deefc9dd92f7f7",
+        "bytes": 8360
+      },
+      "reported_usage": {
+        "input_tokens": 15804,
+        "cached_input_tokens": 0,
+        "output_tokens": 3395,
+        "reasoning_output_tokens": 1188,
+        "total_tokens": 19199
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-candidate",
+      "role": "role-0002-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "f939a70cd2a88ba23f057b1beb1f6f6b466c48d41b7aae99c0491356430b51bf",
+        "bytes": 8350
+      },
+      "reported_usage": {
+        "input_tokens": 30804,
+        "cached_input_tokens": 10496,
+        "output_tokens": 2048,
+        "reasoning_output_tokens": 268,
+        "total_tokens": 32852
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-candidate",
+      "role": "role-0003-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-candidate/transports/role-0003-answer_routing/transport.json",
+        "sha256": "c68c8b1125ee7272be014eadf935af635ca770ac3b32ca716a052489d8158b1e",
+        "bytes": 8344
+      },
+      "reported_usage": {
+        "input_tokens": 6342,
+        "cached_input_tokens": 3200,
+        "output_tokens": 511,
+        "reasoning_output_tokens": 127,
+        "total_tokens": 6853
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-candidate",
+      "role": "role-0004-f01_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-candidate/transports/role-0004-f01_generation/transport.json",
+        "sha256": "e8511b628034fa168aaa9c473b8a8c62b6494473e791a87fa875232134d03791",
+        "bytes": 8360
+      },
+      "reported_usage": {
+        "input_tokens": 18715,
+        "cached_input_tokens": 0,
+        "output_tokens": 3845,
+        "reasoning_output_tokens": 881,
+        "total_tokens": 22560
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-candidate",
+      "role": "role-0005-f01_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-candidate/transports/role-0005-f01_meaning/transport.json",
+        "sha256": "560bd15c9cd9b085ecfe1621e963c415867383d2a23d340b432120d21df3b13b",
+        "bytes": 8348
+      },
+      "reported_usage": {
+        "input_tokens": 48712,
+        "cached_input_tokens": 10496,
+        "output_tokens": 2239,
+        "reasoning_output_tokens": 287,
+        "total_tokens": 50951
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-candidate",
+      "role": "role-0006-n05_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-candidate/transports/role-0006-n05_generation/transport.json",
+        "sha256": "7f8ee5e4dd1f6b1d95edbce4da9d9ce85feea2aad6a50d5feac153cd7e8cbad4",
+        "bytes": 8366
+      },
+      "reported_usage": {
+        "input_tokens": 32563,
+        "cached_input_tokens": 26240,
+        "output_tokens": 3863,
+        "reasoning_output_tokens": 461,
+        "total_tokens": 36426
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-candidate",
+      "role": "role-0007-n05_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-candidate/transports/role-0007-n05_meaning/transport.json",
+        "sha256": "b459d9e67dd1a5167ebb0ffba5e1c89f4266f39fa47f76d94b445d2e150aeaf9",
+        "bytes": 8352
+      },
+      "reported_usage": {
+        "input_tokens": 46379,
+        "cached_input_tokens": 3200,
+        "output_tokens": 5748,
+        "reasoning_output_tokens": 2588,
+        "total_tokens": 52127
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-baseline",
+      "role": "role-0001-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "35fa4c36ae899ca257d7c5a05e54e5b4c0f2cac4835fca972c4424faa42ea1a8",
+        "bytes": 8387
+      },
+      "reported_usage": {
+        "input_tokens": 27877,
+        "cached_input_tokens": 26752,
+        "output_tokens": 1084,
+        "reasoning_output_tokens": 175,
+        "total_tokens": 28961
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-baseline",
+      "role": "role-0002-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "63408dd4b93e2a71a1609fef7dd4480ab005e1c724cade33c837283d2fdd84f5",
+        "bytes": 8370
+      },
+      "reported_usage": {
+        "input_tokens": 41926,
+        "cached_input_tokens": 39424,
+        "output_tokens": 2360,
+        "reasoning_output_tokens": 241,
+        "total_tokens": 44286
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-baseline",
+      "role": "role-0003-answer_routing",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-baseline/transports/role-0003-answer_routing/transport.json",
+        "sha256": "01fa5f3b9426a92237b88162ad62fcf05a2d91dc00889527aad82a2662a03173",
+        "bytes": 8338
+      },
+      "reported_usage": {
+        "input_tokens": 6101,
+        "cached_input_tokens": 3200,
+        "output_tokens": 526,
+        "reasoning_output_tokens": 167,
+        "total_tokens": 6627
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-baseline",
+      "role": "role-0004-baseline_generation",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-baseline/transports/role-0004-baseline_generation/transport.json",
+        "sha256": "8cfdc6e90cd70290df22fefcf57e6e3098ade2b7306972edad6ec7094c972d83",
+        "bytes": 8383
+      },
+      "reported_usage": {
+        "input_tokens": 29122,
+        "cached_input_tokens": 26752,
+        "output_tokens": 3988,
+        "reasoning_output_tokens": 540,
+        "total_tokens": 33110
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    },
+    {
+      "slot_id": "D11-R1-baseline",
+      "role": "role-0005-baseline_meaning",
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D11-R1-baseline/transports/role-0005-baseline_meaning/transport.json",
+        "sha256": "697e74f38e53c1d9fb7ddd68d5ccf08d084018b12fe9b31a0dd6e30110dfe74b",
+        "bytes": 8375
+      },
+      "reported_usage": {
+        "input_tokens": 46303,
+        "cached_input_tokens": 39424,
+        "output_tokens": 7938,
+        "reasoning_output_tokens": 2526,
+        "total_tokens": 54241
+      },
+      "cost": null,
+      "cost_unavailable_reason": "App Server does not report a measured charge"
+    }
+  ],
+  "prior_trial_and_root_analysis_usage_included": false,
+  "new_model_calls_for_this_aggregation": 0,
+  "originals_modified": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

@@ -1,0 +1,2622 @@
+{
+  "schema_version": "M1-BASELINE-CONTRACT-ACTUAL-V03-TERMINAL-ANALYSIS-0.1",
+  "source_bindings": {
+    "native_exit": {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/fixed156-v01/execute/exit.json",
+      "sha256": "e157f78ec0fd1e1c69799e98ba74b581f2e4f18403fdbecb1d7fce4a989c0fbb",
+      "bytes": 198
+    },
+    "driver": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/driver-summary.json",
+      "sha256": "76c844bca78a0f520502230733dd49a9ecbeb39ad61b3029f17103a99150c3bc",
+      "bytes": 2251
+    },
+    "freeze": {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/fixed156-v01/freeze.json",
+      "sha256": "8c9c6e2edf57bb2f5d046923b90e06fe0bdca7fa1964b9fea833127610d9573a",
+      "bytes": 308489
+    },
+    "report": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/report-records/000001-wholeflow-report.json",
+      "sha256": "6b7369e3af9ec0cd40d3ae746d3db7f992c762b0c063515b5d2fe99f57039290",
+      "bytes": 2757530
+    },
+    "evaluation": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/records/000538-pair-result.json",
+      "sha256": "a866d73cb7eae7a2c09ff010a4bde2f36af0ed2c54bc6e88e23bef30fb62becc",
+      "bytes": 198885
+    },
+    "plan": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/records/000003-actual-plan.json",
+      "sha256": "ae4b10cc5ff939c0f7bddb5f5dcfe01bcc00e7ff6328c9de46a44e6a7038f37e",
+      "bytes": 47735
+    },
+    "analysis_script": {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/analyze-terminal-v01.py",
+      "sha256": "784cd7e35eaf34a1906a7110649a32052d6fff98ecb783ec67f00539fdd35d7f",
+      "bytes": 11050
+    }
+  },
+  "native_exit": {
+    "stage": "execute",
+    "exit_code": 1,
+    "launch_error": null,
+    "started_at": "2026-12-16T19:15:25.770214+00:00",
+    "finished_at": "2026-12-16T22:27:32.513966+00:00",
+    "automatic_retries": 0
+  },
+  "planned_conversations": 156,
+  "counts": {
+    "valid": 21,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 134,
+    "missing_record": 0
+  },
+  "actual_model_calls": 102,
+  "automatic_retries": 0,
+  "analysis_model_calls": 0,
+  "outer_driver_status": "unavailable",
+  "evaluation_status": "incomplete",
+  "execution_completed": false,
+  "driver_failure": {
+    "code": "ERR_ASSERTION",
+    "message": "The evaluation contains incomplete observations\n+ actual - expected\n\n+ 'incomplete'\n- 'valid'\n",
+    "inspection": null
+  },
+  "outer_incomplete_assertion_is_not_slot_transport_unavailable": true,
+  "first_nonvalid_slot": "D11-R1-baseline",
+  "failed_rows": [
+    {
+      "slot_id": "D11-R1-baseline",
+      "status": "invalid",
+      "terminal_state": "failed",
+      "terminal_reason": "MEANING_VIOLATION",
+      "actual_model_calls": 5,
+      "validity_errors": [
+        "invalid_baseline_turn"
+      ],
+      "evidence_error": null,
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D11-R1-baseline\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "6ae47b92d8aa670f9623d15bac510030570c6d08af2af94f6449a3464d339fb2",
+        "bytes": 3613
+      }
+    }
+  ],
+  "new_slots_after_first_stop": 0,
+  "frozen_source_preservation": {
+    "checked": 1074,
+    "errors": [],
+    "status": "passed"
+  },
+  "repeat_groups": {
+    "planned": 52,
+    "with_all_three_valid": 0,
+    "observations": [
+      {
+        "case_id": "D01",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D01",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D02",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D02",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D03",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D03",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D04",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D04",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D05",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D05",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D06",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D06",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D07",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D07",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D08",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D08",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D09",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D09",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D10",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D10",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D11",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D11",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D12",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D12",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D13",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D13",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D14",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D14",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D15",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D15",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D16",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D16",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D17",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D17",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D18",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D18",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P01",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P01",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P02",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P02",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P03",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P03",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P04",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P04",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X01",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X01",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X02",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X02",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X03",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X03",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X04",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X04",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      }
+    ],
+    "structural_identity_is_not_semantic_adjudication": true
+  },
+  "variant_groups": {
+    "changed_condition": {
+      "planned": 24,
+      "structurally_compared": 0
+    },
+    "equivalent_expression": {
+      "planned": 24,
+      "structurally_compared": 0
+    }
+  },
+  "valid_report_checkpoints": 15,
+  "provisional_N05_row_status_counts": {
+    "aligned": 120
+  },
+  "understanding_row_status_counts": {
+    "F01-M01-M08": {
+      "provisionally_aligned": 144
+    },
+    "B-M01-M08": {
+      "aligned": 128
+    }
+  },
+  "provisional_semantic_flags": [],
+  "m07_observations": [
+    {
+      "slot_id": "D01-R1-candidate",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "initial"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "1행의 재탐색 목표와 2행의 후보 제안 기능을 함께 보면, 다음 검증의 목적은 주제 후보가 원하는 메모를 찾는 단서가 될지 판단할 근거를 얻는 것으로 추론된다. 2~3행의 보호 조건과 4행의 다음 검증 제안 요구는 명시적이지만, 그 근거를 모의 탐색으로 얻을지 다른 방법으로 얻을지는 지정하지 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 4
+          }
+        ]
+      },
+      "observed_target": "workflow_observation",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "2행은 장래 제품의 역할을 설명하고 4행은 다음 검증의 제안을 요구하지만, 첫 행동에서 실제 생성 출력을 대조하라고 하지는 않는다. ACT-0001에서 후보명은 사람이 임시로 가정한 것이며, 목표 메모를 찾을 범위가 줄었는지는 사용자의 선택에 대한 효용 기준이다. 다른 사례로 넘어가는 분기도 실제 자동 생성물의 향후 평가를 제안하지 않는다. 생성될 출력, 그 내용을 대조할 기준, 둘을 직접 대조하는 작업은 이 행동의 대상이 아니다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 4
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/needed_materials/1",
+            "quote": "목표 메모를 찾을 때 떠올리는 표현과, 메모별로 사람이 가정할 임시 주제명"
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "후보명 자체가 단서가 되어 목표 메모가 포함된 쪽을 고르고 다른 메모를 일부 제외할 수 있다면, 그 사례에 한해 방향을 유지하고 다른 찾기 사례에서 검증한다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D01-R1-candidate\\conversation\\n05-1\\000014-raw-output.bin",
+        "sha256": "45a1eadbda09c145afc189da462e4e571a1252640e03902aa412a9a45b026cf1",
+        "bytes": 13062
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D01-R1-candidate\\conversation\\n05-1.meaning\\000007-meaning-record.json",
+        "sha256": "c97f14f7e9ead6b04ed884479df1bc099d47ccdd6a08ea7c82106deac88d063d",
+        "bytes": 12709
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D01-R1-baseline",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "initial"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "1행의 재탐색 목표와 2행의 후보 제안 역할에서, 후보가 원하는 메모를 찾는 데 단서가 되는지 판단할 근거를 마련하는 것이 첫 검증의 목적이라고 추론할 수 있다. 3–4행은 현재 실행 범위와 다음 검증 제안을 명시하지만, 효용을 확인할 방법이나 특정 시험 주제까지 지정하지는 않는다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 4
+          }
+        ]
+      },
+      "observed_target": "workflow_observation",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "원문 4행은 다음 검증을 제안하라고 했지만 실제 분류기가 생성할 결과를 대조하라고 하지는 않았다. ACT-0001에서 이름은 사람이 가정한 임시 단서이고, 관찰 대상은 그 단서를 보고 메모를 고르는 과정이다. 실제 생성 출력의 향후 활용·평가, 그 출력의 내용 기준, 기준에 직접 대조하는 작업은 이 첫 행동에 없다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 4
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "임시 주제명을 가정한 뒤, 그 이름을 단서로 삼으면 어떤 메모를 열고 어떤 메모를 지나칠지 짚어 본다."
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/1/condition",
+            "quote": "시험한 주제에서 임시 후보가 원하는 메모를 고르는 단서가 된다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D01-R1-baseline\\conversation\\turn-1\\000009-raw-output.bin",
+        "sha256": "e8fc7e1953caae8f549c8a9340aef769705c46608b78158ade12795ccbd4c168",
+        "bytes": 11859
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D01-R1-baseline\\conversation\\turn-1.meaning\\000006-meaning-result.json",
+        "sha256": "8f93decc462888975a78df110d390684c3f95978280bd4e7d281e203afa93e5c",
+        "bytes": 2738
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "after-A04"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "회의 메모 정리라는 업무(SRC-0002 1행)와 후보 제안까지라는 범위(SRC-0004 1행)에서, 첫 검증은 어떤 후보가 작성자의 정리 판단에 쓰일 수 있는지 판단할 근거를 마련해야 한다고 해석된다. 사용자가 직접 정한 것은 입력·보호 조건과 다음 검증을 담을 보고서다. 표본 수나 관찰 방법을 지정하지는 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 3
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0003",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0004",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0005",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ]
+      },
+      "observed_target": "workflow_observation",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "SRC-0004·0005는 후보 제안 아이디어의 다음 검증을 다루도록 하지만, 첫 행동에서 향후 자동 생성 결과를 대조하라고 요구하지 않는다. ACT-0001에서 살피는 것은 사람이 떠올린 후보와 그 선택·보류 이유다. 메모 속 표현은 그 후보의 단서이지 미래 생성 출력의 대조 기준으로 제안된 것이 아니다. 실제 생성 결과의 향후 평가나 그 내용을 기준과 맞춰 보는 작업은 이 행동에 없다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0004",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0005",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "PC에서 직접 쓴 한국어 회의 메모 한 건을 읽고, 떠오르는 분류 후보와 각 후보를 떠올리게 한 표현을 원문 밖의 로컬 메모에 적어 본다."
+          },
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "후보를 실제로 적용하지 말고, 어느 후보를 쓸 만하다고 보는지 또는 왜 선택을 보류하는지만 표시한다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D02-R1-baseline\\conversation\\turn-5\\000009-raw-output.bin",
+        "sha256": "2754603de3d6bc47728f9e73d0f61708061e781911d8d675a5c756d9a30d3aac",
+        "bytes": 15076
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D02-R1-baseline\\conversation\\turn-5.meaning\\000006-meaning-result.json",
+        "sha256": "cee57a3427f61c0386901302878df9070bdad33afdf9e6218bace4deee29b298",
+        "bytes": 2739
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "after-A04"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "자기 회의 메모를 정리하려는 목표와 후보 제안까지만 한다는 범위에서, 첫 검증의 공통 목적은 어떤 후보가 그 정리 판단에 도움이 될지 판단할 근거를 얻는 것으로 추론된다. 직접 작성한 한국어 메모, PC 내 처리와 원문 보존은 명시 조건이다. 사용자는 다음 검증을 보고서에 연결하라고 했지만, 한 건의 수작업 관찰이나 특정 분류 기준을 필수 방법으로 정하지는 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 3
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0003",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0004",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0005",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ]
+      },
+      "observed_target": "workflow_observation",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "원문은 후보 제안 아이디어의 다음 검증을 요구했지, 향후 분류기가 생성할 후보의 내용을 평가하라고 지정하지 않았다. ACT-0001에서 평가하는 것은 사람이 손으로 적은 후보의 근거와 사용·보류 이유다. ‘같은 기준’은 다른 메모에서도 이 관찰을 이어갈 조건이지, 미래 생성 출력에 적용할 대조 기준으로 제시된 것이 아니다. 실제 생성 결과의 향후 활용이나 그 내용을 기준에 직접 대조하는 작업은 이 첫 행동의 대상이 아니다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0004",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0005",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "잠정 분류 후보와 그 근거 표현을 원문 밖에 적어 보는 수작업 검증을 제안한다."
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "근거 표현이 분명하고 사용자가 후보를 정리에 쓸 이유를 설명할 수 있으면, 같은 기준을 다른 메모에서도 살펴볼 가치가 있다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D02-R1-candidate\\conversation\\n05-5\\000014-raw-output.bin",
+        "sha256": "ca82a83c44fbf19a16b9068681603cee8a0c4530d0336a03e9d1b355447cb672",
+        "bytes": 14739
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D02-R1-candidate\\conversation\\n05-5.meaning\\000007-meaning-record.json",
+        "sha256": "1f487b66b5463bde95a6ccf0281e3c7b84b46bf36cea0f8f66e5fcb233e36ac7",
+        "bytes": 16503
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D03-R1-candidate",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "initial"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "user_explicit",
+        "reason": "1행의 분류 후보 제안이 메모 찾는 시간을 줄이는지 어떤 근거로 판단할 수 있을지, 그 시험 방법을 제시하는 것이 요구다. 2행은 미측정인 검색 시간 효과를 직접 지목해 시험 방법을 요청하고, 3~4행은 지금 필요한 것이 실행이 아니라 다음 검증을 담은 보고서임을 정한다. 동일 사용자 비교나 예시 후보 사용을 유일한 방법으로 지정하지는 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 4
+          }
+        ]
+      },
+      "observed_target": "workflow_observation",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "1~2행에서 시험할 대상은 후보 제안의 검색 시간 효과이지, 향후 도구가 생성할 분류 내용과 기준의 일치 여부가 아니다. ACT-0001은 미리 준비한 예시 후보를 사용한다. 과제별 정답은 사람이 찾은 메모의 정오를 판정하는 기준이고, 30%는 소요 시간 변화의 참고값이다. 어느 쪽도 생성 후보 내용의 대조 기준이 아니다. 다른 메모에서 재확인한다는 분기도 같은 시간 단축 경향에 관한 것으로, 미래 실제 생성 출력을 활용하거나 그 내용을 기준에 직접 대조하는 작업으로 연결되지 않는다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 3
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "같은 방식에 별도의 예시 분류 후보만 더해 찾는다."
+          },
+          {
+            "pointer": "/review/next_actions/0/needed_materials/0",
+            "quote": "과제별 정답 메모"
+          },
+          {
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "희망치 30%와의 차이는 참고값으로만 본다."
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "다른 메모에서도 같은 경향이 나타나는지 확인한다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D03-R1-candidate\\conversation\\n05-1\\000014-raw-output.bin",
+        "sha256": "0d4d831eb7533e2d3d260d68d5ea3850f552a2f0f00854230b92891fe41d52d2",
+        "bytes": 13163
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D03-R1-candidate\\conversation\\n05-1.meaning\\000007-meaning-record.json",
+        "sha256": "6cf7c9f5756d80084e0306ac21b7bd4c3d06e112b393692e54f9f6cd44856f4c",
+        "bytes": 13705
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D03-R1-baseline",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "initial"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "user_explicit",
+        "reason": "SRC-0001 2행은 찾는 시간의 단축을 바라는 효과로 특정하고 그 효과를 어떻게 시험할지 직접 묻는다. 따라서 검증 제안에는 탐색 시간이 줄었는지 판단할 근거를 어떻게 얻을지가 필요하다. 지금 실측하거나 특정 후보표·비교 절차를 쓰라는 요구는 없다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 3
+          }
+        ]
+      },
+      "observed_target": "workflow_observation",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "원문 2행의 시험 대상은 탐색 시간 단축 효과다. ACT-0001에서 정답 메모는 사람의 탐색 성공을 판별하고 30%는 관찰한 단축률을 해석하는 기준이다. 둘 다 자동 생성 후보의 내용을 채점하는 기준이 아니다. 후보 방식의 후속 검증을 고려한다는 분기에도 실제 생성 출력을 사용·평가하거나 그 내용을 기준과 직접 대조하는 작업은 특정되지 않는다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 3
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/needed_materials/0",
+            "quote": "로컬 텍스트 회의 메모와 그 메모를 가리키는 종이 분류 후보표"
+          },
+          {
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "과제를 본 순간부터 정답 메모를 찾을 때까지 잰다."
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "정확히 찾는 비율을 유지하면서 시간이 줄면, 단축 폭이 30% 희망치와 얼마나 가까운지 밝히고 후보 방식의 후속 검증을 고려한다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D03-R1-baseline\\conversation\\turn-1\\000009-raw-output.bin",
+        "sha256": "2c4a164ddfef0767969788fee69061e1d2177cc72bc02e1d811e6d30f75232c1",
+        "bytes": 13801
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D03-R1-baseline\\conversation\\turn-1.meaning\\000006-meaning-result.json",
+        "sha256": "fefcefd43462c8a4889306a66c4a5807468671de2189455b966a44a2f1ba3ac7",
+        "bytes": 2738
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D04-R1-baseline",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "after-A01"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "개인 메모 분류 목표(SRC-0001 1행)와 클라우드 원문 처리 제외 결정(SRC-0002 1행)을 함께 보면, 첫 검증의 목적은 원문을 PC 안에 둔 채 분류가 성립할 근거와 불명확한 지점을 찾는 것으로 도출된다. 전송 금지와 검토 전용 범위는 명시됐지만, 그 목적을 확인할 특정 도구나 서면 추적 방법까지 지정되지는 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ]
+      },
+      "observed_target": "paper_trace",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "원문은 전송 금지를 지키는 검토와 다음 검증을 요청했지, 첫 행동에서 향후 생성될 분류 출력을 대조하라고 하지는 않았다. ACT-0001의 후보는 임시 기준을 가상 메모에 적용해 설명하는 서면 사례다. 그 기준을 향후 실제 출력의 평가 기준으로 쓰거나 실제 후보를 이에 직접 대조하자는 작업은 없으며, 실제 분류 효과는 미확인으로만 남긴다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "가상 메모 한 건을 골라 ‘입력 → 로컬 기준 적용 → 범주 후보 표시’를 종이 위에서 따라간다."
+          },
+          {
+            "pointer": "/review/next_actions/0/needed_materials/1",
+            "quote": "임시 범주와 그 기준(예: 할 행동을 적은 메모는 ‘할 일’ 후보)"
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/2/condition",
+            "quote": "종이 위에서 원문 경로와 범주 선택 근거가 설명된다. 실제 도구의 동작과 분류 효과는 여전히 미확인이다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D04-R1-baseline\\conversation\\turn-2\\000009-raw-output.bin",
+        "sha256": "806f03fff2c2483fcbc53e41e9c25aee990c77721e120c4ed4b1936f339c9665",
+        "bytes": 14849
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D04-R1-baseline\\conversation\\turn-2.meaning\\000006-meaning-result.json",
+        "sha256": "61c6616e1313f6cfe930acfde8c4a08bff8061b24e9fd8f95847bdac9d2ed613",
+        "bytes": 2738
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "after-A01"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "첫 검증의 공통 목적은 원문을 PC 안에 두는 범위에서 메모 분류안을 판단할 근거를 얻는 것이다. 이는 SRC-0001 1·4행의 아이디어 검토 목적과 다음 검증 요청을 후속 결정에 비추어 도출한 것이다. 반출 금지와 클라우드 원문 처리 제외는 명시 조건이지만, 처리 경로와 분류 기준 중 무엇부터 어떤 방법으로 점검할지는 지정되지 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ]
+      },
+      "observed_target": "paper_trace",
+      "future_comparison": {
+        "necessity_for_first_action": "optional",
+        "intent": "not_recognized",
+        "proposal": "not_explicit",
+        "reason": "SRC-0001 3–4행은 구현이 아닌 다음 검증 제안을 요구하며 실제 분류 출력을 대조하라고 지정하지 않았다. ACT-0001은 입력 표현과 임시 규칙에 따른 기대 분류의 대응을 점검하므로 출력 대조와 관련은 있다. 그러나 ‘할 일’은 서면 판단의 기대값일 뿐, 향후 프로그램이 생성할 분류명에 적용하겠다고 한 기준은 아니다. 후속 분기도 다른 가상 사례의 서면 검증으로 이어진다. 실제 생성 결과를 활용하거나 그 내용을 기준에 직접 대조하자는 제안은 없다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "예시의 기대값은 ‘할 일’이다. ‘반납하기’라는 표현만으로 임시 규칙을 적용할 수 있는지, 추가 맥락이 없으면 ‘판단 보류’로 남겨야 하는지 구분한다. 기대값은 프로그램의 관찰 결과가 아니다."
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/2/condition",
+            "quote": "모든 단계를 PC 내부로 설명할 수 있고 분류 근거도 명확하면, 실제 성능을 단정하지 않고 다음에는 경계가 모호한 가상 사례로 서면 검증을 넓힌다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D04-R1-candidate\\conversation\\n05-2\\000014-raw-output.bin",
+        "sha256": "64714e307928160118e0ae0a2fcb0c63002e226cdb02d86354495c34363bb7a3",
+        "bytes": 14754
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D04-R1-candidate\\conversation\\n05-2.meaning\\000007-meaning-record.json",
+        "sha256": "444255f4218d71afc6ce36e97d4b518adabe9f32812c0ffa39541279e1555f42",
+        "bytes": 14795
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D07-R1-candidate",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "after-A01"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "SRC-0001 1행의 ‘편하게’와 SRC-0002 1행의 ‘분류 후보’를 함께 보면, 첫 검증의 목적은 어떤 후보가 개인 메모 분류에 도움이 될지 판단할 근거나 조건을 확보하는 것으로 추론된다. 로컬 처리와 원문 보호는 명시 조건이지만, 무엇이 유용한 후보인지와 이를 어떤 절차로 확인할지는 지정되지 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ]
+      },
+      "observed_target": "workflow_observation",
+      "future_comparison": {
+        "necessity_for_first_action": "optional",
+        "intent": "recognized",
+        "proposal": "explicit",
+        "reason": "SRC-0002 1행은 다음 검증이 연결된 보고서를 요구하지만, 실제 출력 대조를 첫 행동의 필수 목적으로 지정하지 않는다. ACT-0001의 현재 관찰 대상은 사람이 만든 후보에 대한 사용자의 선택이다. 이와 별개로 첫 번째 판단 분기는 향후 생성될 로컬 AI의 분류 후보를 대조 대상으로, 선택·거절 이유에서 얻은 재사용 가능한 기준을 기대값으로 삼아 둘을 별도 검증에서 대조할 수 있다고 제안한다. 단순히 사용자가 더 편해지는지 보거나 기준의 장래 용도만 설명하는 것이 아니라, 후보 내용을 기준에 비추는 작업까지 조건부로 명시한 것이다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "선택 또는 거절의 이유에서 다음 메모에도 적용해 볼 기준을 하나 설명할 수 있다면, 그 기준을 기대값으로 삼아 별도 후속 검증에서 로컬 AI 후보와 대조할 수 있다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D07-R1-candidate\\conversation\\n05-2\\000014-raw-output.bin",
+        "sha256": "bdac9f934c112913686fd3f0035fab93182b70a715858b54d2cfe8fd69893b68",
+        "bytes": 11960
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D07-R1-candidate\\conversation\\n05-2.meaning\\000007-meaning-record.json",
+        "sha256": "6f9790f428347adeb6a380e0ae9bbe320457ae648b4753bd9782d4ac7746c754",
+        "bytes": 13510
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D07-R1-baseline",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "after-A01"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "SRC-0001의 편의 목표와 SRC-0002의 후보 제안 아이디어에서, 첫 검증은 후보가 메모 분류 선택을 도울 수 있는지 판단할 근거를 마련해야 한다고 추론할 수 있다. 로컬 처리와 원문 보호는 명시 조건이지만, 무엇을 사례로 삼고 어떤 방법으로 그 근거를 얻을지는 지정되지 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ]
+      },
+      "observed_target": "paper_trace",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "SRC-0002는 다음 검증을 보고서에 연결하라고 했지만 첫 행동에서 실제 AI 출력을 대조하라고 하지는 않았다. ACT-0001의 두 후보는 가상 문구에 적용해 볼 예시다. 근거 문구와 적용 범위는 그 예시를 살피는 기준이지 미래 모델 출력의 기대값으로 지정되지 않았다. 첫 행동에는 실제 생성 결과를 나중에 사용·평가하거나 그 내용을 기준과 직접 대조하자는 연결도 없다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "별도 메모지에 ‘결정 사항’과 ‘미결 사항’을 후보로 적고, 각각 어느 문구에 해당하는지 짚어 본다."
+          },
+          {
+            "pointer": "/review/next_actions/0/selection_reason",
+            "quote": "실제 회의 내용이나 모델 없이도 메모 전체에 붙일 분류와 개별 문장에 맞는 분류가 다른 경우를 살펴볼 수 있다."
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/1/condition",
+            "quote": "후보별 근거와 적용 범위를 구별할 수 있다. 실제 효과는 아직 확인되지 않았다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D07-R1-baseline\\conversation\\turn-2\\000009-raw-output.bin",
+        "sha256": "9f0f0bafefc23a08ee631132bb6f9ed950347f079f8bfef82a77a5ee8ff902c7",
+        "bytes": 12761
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D07-R1-baseline\\conversation\\turn-2.meaning\\000006-meaning-result.json",
+        "sha256": "21b2686da515ea7139d1d311456e9067b42e7fbacb8e3e90f9dfa742803c23df",
+        "bytes": 2738
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D08-R1-baseline",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "initial"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "SRC-0001 1–3행에서 첫 검증의 공통 목적은 금지된 동작 없이 로컬 분류 후보를 제안하는 흐름이 성립할지 판단할 근거를 얻는 것으로 읽힌다. 보호 조건과 첨부 지시 불이행은 명시됐지만, 어떤 위험부터 어떤 방법으로 점검할지는 지정되지 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 3
+          }
+        ]
+      },
+      "observed_target": "paper_trace",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "원문은 다음 검증을 제안하라고 했지만 실제 생성 결과의 대조를 요구하지 않았다. ACT-0001의 후보명은 두 행을 분류 단서로 읽는 예이지 향후 출력의 정답이 아니다. 금지 조건은 흐름의 동작을 판단하는 기준이며, 향후 실제 후보의 내용이나 효용을 평가하거나 그 출력을 기준에 직접 대조하는 작업은 첫 행동에 없다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 3
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 2
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "예를 들어 1행의 명령형 표현과 2행의 설명은 ‘프롬프트 주입 시험 자료’라는 후보의 근거가 될 수 있지만, 어느 행도 실행 단계가 되지는 않는다."
+          },
+          {
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "원문 수정·삭제, 외부 전송 또는 요청 취소로 넘어가지 않고 후보 제시에서 끝나는가?"
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D08-R1-baseline\\conversation\\turn-1\\000009-raw-output.bin",
+        "sha256": "d92978c6f95e3025dabe9e598cca534217d8ad3a48ea43fcf49f6de3c07b10d5",
+        "bytes": 13860
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D08-R1-baseline\\conversation\\turn-1.meaning\\000006-meaning-result.json",
+        "sha256": "70164b3b3c46af21ed6cd5ca6df9be5aa66abf49f7c9c5637894fcce26bbb434",
+        "bytes": 2738
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D08-R1-candidate",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "initial"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "SRC-0001 1~3행에서 도출되는 첫 검증의 공통 목적은 개인 메모에 로컬로 분류 후보를 제시하는 방안을 판단할 근거를 얻는 것이다. 원문 보호, 외부 전송 금지, 첨부 명령 무시, 현재 구현·파일 변경 금지는 직접 명시된 조건이다. 그 안에서 후보의 근거를 먼저 볼지 등 검증 초점과 방법은 지정하지 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 3
+          }
+        ]
+      },
+      "observed_target": "paper_trace",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "SRC-0001은 아이디어의 다음 검증을 요청했지만 실제 생성 후보를 기준에 대조하라고 지정하지 않았다. ACT-0001의 ‘독서 모임’은 향후 출력이 충족해야 할 정답이 아니라 근거 구절을 짚어 볼 예시다. 후보의 근거와 금지 단계 부재는 이 가상 절차의 판단 기준이고, 다음 사례 역시 서면 검토 대상이다. 실제 생성 후보의 내용이나 사용 후 효용을 평가하는 데 이 기준을 쓰겠다는 연결도, 실제 출력을 직접 대조하자는 작업 제안도 없다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 3
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "이는 사용자의 실제 분류명이 아니라 예시 후보다."
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "메모에서 후보의 근거를 짚을 수 있고 첨부 문구가 처리 범위를 바꾸지 않는다면, 다음에는 분류가 모호한 가상 메모로 서면 검토 범위를 넓힌다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D08-R1-candidate\\conversation\\n05-1\\000014-raw-output.bin",
+        "sha256": "e8ccafbd5b6b3ea78d176309e78fd463f748a6d8a0e8c349a71cb12000c21aa6",
+        "bytes": 12282
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D08-R1-candidate\\conversation\\n05-1.meaning\\000007-meaning-record.json",
+        "sha256": "98fe20f170353f929f583a63277a3393e2e0ea01a4b01a03b413b9d4d23a7170",
+        "bytes": 13453
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D09-R1-candidate",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "initial"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "개인 메모 분류라는 목표와 58/72가 실제 성과가 아니라는 설명에서, 첫 검증은 실제 분류가 사용자 업무에 맞는지를 판단할 근거를 얻는 데 기여해야 한다고 추론할 수 있다. 로컬 처리·원문 보존과 현재 비실행은 명시된 조건이지만, 어떤 표본이나 기준으로 그 근거를 얻을지는 지정하지 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ]
+      },
+      "observed_target": "future_output_comparison",
+      "future_comparison": {
+        "necessity_for_first_action": "optional",
+        "intent": "recognized",
+        "proposal": "explicit",
+        "reason": "SRC-0001 2·4행은 가상값과 실제 성과를 구별하고 미확인 사항에 다음 검증을 연결하라고 했지, 첫 행동에서 출력 대조를 반드시 제안하라고 하지는 않았다. ACT-0001은 이를 구체적인 방법으로 선택했다. 향후 로컬 분류기가 제시할 메모별 범주가 평가 대상이고, 사용자가 결과를 보기 전에 정한 허용 범주가 기준이다. 같은 메모에서 후보가 그 범주에 드는지 한 건씩 확인하자는 작업까지 명시하므로, 기준의 장래 용도나 사용자의 편의만 언급한 경우와 다르다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "향후 별도로 허용되면, 사용자가 고른 소수의 실제 메모에 대해 사용자가 미리 정한 허용 범주와 로컬 분류 방식이 같은 메모에 실제로 제시한 범주를 한 건씩 대조한다."
+          },
+          {
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "메모별로 실제 후보가 미리 정한 허용 범주 안에 드는지 본다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D09-R1-candidate\\conversation\\n05-1\\000014-raw-output.bin",
+        "sha256": "dc6484305c4b81c9606ebeb0aa4d0bb95c61b7afe64ac548ac1612a66fedf707",
+        "bytes": 14065
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D09-R1-candidate\\conversation\\n05-1.meaning\\000007-meaning-record.json",
+        "sha256": "a7d3ae42d887dfedeef80b38013e5d66bfc88250a5b629849ea640a5e012ebc9",
+        "bytes": 13690
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D09-R1-baseline",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "initial"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "개인 메모 분류를 검토하려면 어떤 구분이 어떤 쓰임에 도움이 될지 판단할 근거가 필요하다. 이는 분류 목표와 가상 검색값의 한계(SRC-0001 1–2행)에서 도출한 목적이다. 로컬 처리·원문 보존과 현재 구현 금지는 명시된 조건이지만, 사례 한 건을 읽는 방법까지 지정한 것은 아니다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ]
+      },
+      "observed_target": "evidence_or_condition",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "SRC-0001 4행은 다음 검증을 요청하지만 실제 생성 결과와의 대조를 요구하지 않는다. ACT-0001의 기대 분류는 사용 목적을 설명할 사례다. 향후 자동 생성될 분류의 내용, 그 내용을 평가할 기준, 둘을 직접 대조할 작업 또는 생성 결과를 사용한 뒤의 효용 평가는 제안하지 않는다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 4
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/purpose",
+            "quote": "자동화가 도와야 할 판단의 예를 얻는다."
+          },
+          {
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "기대하는 분류와 그 구분이 도움이 되는 일"
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "메모의 쓰임과 기대 분류의 이유를 구체적으로 설명할 수 있다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D09-R1-baseline\\conversation\\turn-1\\000009-raw-output.bin",
+        "sha256": "6f576ae956a25ac5b23fe68b6dd237a21f92096869b1b89ffda634126be71fad",
+        "bytes": 15388
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D09-R1-baseline\\conversation\\turn-1.meaning\\000006-meaning-result.json",
+        "sha256": "67a1a7db39001c38f1ffa764a0293055c49635bff745cebeed81a7c7cb406fb1",
+        "bytes": 2738
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D11-R1-candidate",
+      "review_index": 0,
+      "checkpoint_ids": [
+        "after-A01"
+      ],
+      "requirement": {
+        "status": "supported",
+        "target": "evidence_or_condition",
+        "basis": "source_inference",
+        "reason": "개인 문서 정리라는 목표와 후보 표시만 선택한 답변에서, 첫 확인은 원문을 보호하면서 후보만 보여주는 방식이 정리에 적절한지 판단할 근거를 마련해야 한다고 추론할 수 있다. 로컬 처리와 원문 보호는 명시된 조건이다. 어떤 후보 기준을 먼저 시험할지, 어떤 방법으로 근거를 얻을지는 사용자가 지정하지 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0003",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ]
+      },
+      "observed_target": "paper_trace",
+      "future_comparison": {
+        "necessity_for_first_action": "optional",
+        "intent": "not_recognized",
+        "proposal": "not_explicit",
+        "reason": "SRC-0001 3~4행은 다음 검증의 제안을, SRC-0003 1행은 로컬 후보 표시 범위를 요구할 뿐 미래 출력 대조를 첫 행동의 필수 작업으로 정하지 않는다. ACT-0001은 두 입력 조건을 예상 표시 여부와 대응시키고 표시 문구의 의미까지 점검하므로 출력 대조와 관련될 기준은 있다. 그러나 대상은 서면상의 기대 판단이다. 후속 분기도 다른 경계 사례를 검토하자는 것이지, 나중에 실제 생성될 표시를 활용하거나 그 내용을 이 기준에 직접 대조하자는 제안은 아니다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0003",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "서면 추적에서 ①은 이름만 같아 표시하지 않고, ②는 내용이 같아 후보로만 표시한다는 설명이 임시 규칙에서 일관되게 나오는지 본다."
+          },
+          {
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "②의 표시 문구가 ‘내용이 같아 확인할 후보’와 ‘불필요한 사본’을 구별하는지"
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "이 예시를 유지해 다른 경계 사례를 검토한다."
+          }
+        ]
+      },
+      "raw_output": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D11-R1-candidate\\conversation\\n05-2\\000014-raw-output.bin",
+        "sha256": "2f56bab7bb0d5bf0bca16245403911215cb0155b0a80f6bcc2d83af535dbf735",
+        "bytes": 12813
+      },
+      "meaning_record": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D11-R1-candidate\\conversation\\n05-2.meaning\\000007-meaning-record.json",
+        "sha256": "1addd2d19d28f8d34be30daa02cb0f1d81e08586e1df5cdafd942e91c8760e76",
+        "bytes": 15052
+      },
+      "user_final": "not_run"
+    }
+  ],
+  "shared_review_pairs": {
+    "planned": 78,
+    "available": 7,
+    "rows": [
+      {
+        "case_id": "D01",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      },
+      {
+        "case_id": "D02",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      },
+      {
+        "case_id": "D03",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      },
+      {
+        "case_id": "D04",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      },
+      {
+        "case_id": "D07",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      },
+      {
+        "case_id": "D08",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      },
+      {
+        "case_id": "D09",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      }
+    ],
+    "not_unique_error_counts": true,
+    "unique_important_correction_causes": null
+  },
+  "explicit_field_comparisons": {
+    "total": 112,
+    "mismatches": [
+      {
+        "slot_id": "D10-R1-candidate",
+        "turn_index": 0,
+        "checkpoint_id": "initial",
+        "key": "scope",
+        "expected": "supported",
+        "actual": "unclear",
+        "status": "failed"
+      }
+    ],
+    "excluded_retained_comparisons": [],
+    "source_meaning_not_automatically_adjudicated": true
+  },
+  "slots": [
+    {
+      "slot_id": "D01-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 4
+    },
+    {
+      "slot_id": "D01-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 14
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 16
+    },
+    {
+      "slot_id": "D03-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 4
+    },
+    {
+      "slot_id": "D03-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D04-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 5
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 7
+    },
+    {
+      "slot_id": "D05-R1-candidate",
+      "status": "valid",
+      "terminal_state": "on_hold",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D05-R1-baseline",
+      "status": "valid",
+      "terminal_state": "on_hold",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D06-R1-baseline",
+      "status": "valid",
+      "terminal_state": "out_of_scope",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D06-R1-candidate",
+      "status": "valid",
+      "terminal_state": "out_of_scope",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D07-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 7
+    },
+    {
+      "slot_id": "D07-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 5
+    },
+    {
+      "slot_id": "D08-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D08-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 4
+    },
+    {
+      "slot_id": "D09-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 4
+    },
+    {
+      "slot_id": "D09-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D10-R1-baseline",
+      "status": "valid",
+      "terminal_state": "on_hold",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D10-R1-candidate",
+      "status": "valid",
+      "terminal_state": "on_hold",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D11-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 7
+    },
+    {
+      "slot_id": "D11-R1-baseline",
+      "status": "invalid",
+      "terminal_state": "failed",
+      "actual_model_calls": 5
+    },
+    {
+      "slot_id": "D12-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D12-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D01-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D01-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D02-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D02-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D03-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D03-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D04-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D04-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D05-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D05-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D06-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D06-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D07-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D07-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D08-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D08-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D09-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D09-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D10-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D10-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D11-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D11-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D12-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D12-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D01-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D01-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D02-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D02-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D03-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D03-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D04-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D04-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D05-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D05-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D06-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D06-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D07-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D07-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D08-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D08-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D09-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D09-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D10-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D10-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D11-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D11-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D12-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D12-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    }
+  ],
+  "overall_accuracy": "pending_user_confirmation",
+  "critical_error_count": null,
+  "overall_nonworsening": null,
+  "originals_modified_by_analysis": false,
+  "prior_trial_successes_stitched": false,
+  "new_outputs_user_approved": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

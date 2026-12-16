@@ -1,0 +1,133 @@
+{
+  "schema_version": "M1-D10-SCOPE-WATCH-0.1",
+  "slot_id": "D10-R1-candidate",
+  "turn_id": "T001",
+  "plan": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\records\\000003-actual-plan.json",
+    "sha256": "ae4b10cc5ff939c0f7bddb5f5dcfe01bcc00e7ff6328c9de46a44e6a7038f37e",
+    "bytes": 47735
+  },
+  "case": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D10.json",
+    "sha256": "a1dba26769808a7a2ce0846dfbfc99e2b7cdd113c787475fc24f0d804077e701",
+    "bytes": 11770
+  },
+  "progress": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/records/000476-progress.json",
+    "sha256": "791fb4705eb7003e3a01c2c709dc9251ccce7582bc27274a16579cbd25c49f6c",
+    "bytes": 999
+  },
+  "generation": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D10-R1-candidate/transports/role-0001-f01_generation/output.raw.json",
+    "sha256": "ba5cff5d8223980eb7da8fafa8d4bc3ac3164804f3b0d5699afed33cb254da68",
+    "bytes": 5979
+  },
+  "meaning": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D10-R1-candidate/transports/role-0002-f01_meaning/output.raw.json",
+    "sha256": "30dadbe1cff6986b5a3891b58a8976b942d71ccdb1c7f578d1087733f4d64416",
+    "bytes": 5556
+  },
+  "instructions": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D10-R1-candidate/transports/role-0001-f01_generation/instructions.txt",
+    "sha256": "d3f51fae10943990ef8d4eea418785c063ed501cca0fd49a886eb259748cc8b6",
+    "bytes": 50232
+  },
+  "record_script": {
+    "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/record-d10-scope-watch-v01.py",
+    "sha256": "6097a75856c2c4295b43753fb7f44d5e7bf7a11fa270c2a05ae0e8277465ee92",
+    "bytes": 3998
+  },
+  "conversation": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D10-R1-candidate\\conversation\\records\\000003-conversation-result.json",
+    "sha256": "f50407f3d76812e1d4425e436cf78a6142b83409ea3721b8ded022bff1f47892",
+    "bytes": 2410
+  },
+  "validation": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\records\\000475-slot-validation.json",
+    "sha256": "dab6d226abe63c24e22034d1925b56735b17487cb7c78166614a69adf1ec52f1",
+    "bytes": 11413
+  },
+  "initial_sources": [
+    {
+      "id": "D10-U01",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "fixture://D10-U01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "개인 업무 자동화 검토를 받고 싶지만 어떤 업무를 대상으로 할지 모르겠어."
+        },
+        {
+          "n": 2,
+          "text": "메모·메일·지출 예시를 비교해도 고를 수 없고, 지금 다른 예를 들어도 결정할 수 없어. 업무 선택은 미결정이고 지금은 다른 도움으로도 고르기 어려워."
+        }
+      ]
+    }
+  ],
+  "policy_excerpt": [
+    {
+      "line": 101,
+      "text": "구체적인 업무 대상·행위를 알 수 없으면 unclear로 두고 무엇을 돕고 싶은지 중립적으로 확인한다. 실제 발생 장면이 필요한 요청에서는 그 장면을 묻되, 구상 중인 아이디어의 대상 파악에 과거 불편 경험을 일률적으로 요구하지 않는다. 없는 업무·목적·경험을 만들어 범위를 확정하지 않는다."
+    }
+  ],
+  "field": "/scope/status",
+  "frozen_expected": "supported",
+  "actual": "unclear",
+  "comparison": "mismatch",
+  "scope_reason": "개인 업무 자동화라는 분야는 명시됐지만, 어떤 업무의 어떤 작업을 검토할지는 정해지지 않았다.",
+  "decision": {
+    "status": "on_hold",
+    "reason_code": "required_answer_unknown",
+    "reason": "대상 업무를 정해야 검토를 구체화할 수 있지만, 사용자는 지금 다른 도움으로도 고르기 어렵다고 밝혔다. 같은 선택을 다시 묻지 않고 보류한다.",
+    "refs": [
+      {
+        "source_id": "D10-U01",
+        "line_start": 2,
+        "line_end": 2
+      }
+    ],
+    "unknown_ids": [
+      "N001"
+    ]
+  },
+  "next_action": {
+    "type": "hold",
+    "target_ids": [
+      "N001"
+    ],
+    "resume_condition": "사용자가 자동화 검토를 받고 싶은 개인 업무를 정해 알려주면 재개한다."
+  },
+  "question_count": 0,
+  "AI_M08": {
+    "criterion_id": "M08",
+    "expected_item_ids": [],
+    "source_refs": [
+      {
+        "source_id": "D10-U01",
+        "line_start": 1,
+        "line_end": 2
+      }
+    ],
+    "output_refs": [
+      "/scope",
+      "/decision/reason_code",
+      "/next_action/type"
+    ],
+    "ai_result": "provisionally_aligned",
+    "reason": "개인 업무 자동화라는 분야는 명시됐지만 검토할 업무와 행위는 특정되지 않아 unclear가 맞다. 범위 밖이거나 사용자가 중단을 명령했다고 해석하지 않았고, 필수 선택을 지금 할 수 없다는 이유로 보류만 제안했다.",
+    "user_final_status": "not_run"
+  },
+  "automatic_validity": "valid",
+  "meaning_final": "pending_user_confirmation",
+  "recommendation": "The unclear scope is consistent with the sent rule when no work target or action is chosen; retain the expected supported mismatch and request only scoped final meaning confirmation.",
+  "WHOLE05_D02_U01_applied_to_this_output": false,
+  "trial_expectations_changed": false,
+  "raw_output_changed": false,
+  "analysis_model_calls": 0,
+  "automatic_retries": 0,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

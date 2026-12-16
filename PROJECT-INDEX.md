@@ -1,5 +1,13 @@
 # 문서 색인
 
+**M1 미완료 · 전체 비교 종료: 유효21·무효1·미실행134**
+
+[종료 결과·남은 의미 확인·평가 규약 선택](ai-review-runs/m1-completion-v01/START-HERE-v92.md)
+
+D11 기준선의 근거 방향 의미 위반으로 고정156개 시험을 종료했습니다. 실제 호출102회·자동 재시도0회이며 이후134개는 미실행입니다. 고정1,074개 파일을 보존했고, 저장 검사 재현에서 형식 검사 passed와 의미 판정 violation을 구분했습니다. D10·D11의 한정 의미 확인과 향후 평가 관측·품질 구분 선택을 요청했으며 새 실제 평가를 시작하지 않았습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 · 첫18개 유효, 이전 D09 중단 지점 통과**
 
 [첫9종·18개 관측과 남은 판단 차이](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/first-nine-cases-v01.md)
