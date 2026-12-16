@@ -1,0 +1,84 @@
+{
+  "schema_version": "M1-D07-MEANING-ADOPTION-DECISION-0.3",
+  "status": "not_adopted",
+  "actual_run_directory": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v06/runs/actual18-001",
+  "counts": {
+    "valid_slots": 18,
+    "approved_positions": 9,
+    "matched_field_comparisons": 24,
+    "planned_field_comparisons": 27,
+    "stable_groups": 6,
+    "planned_groups": 6,
+    "U04_matched": 9,
+    "U04_planned": 9
+  },
+  "blockers": [
+    "three_historical_U03_proposal_field_mismatches",
+    "new_policy_R1_proposal_meaning_confirmation_pending"
+  ],
+  "interpretation": "The fixed trial did not satisfy its original 27/27 adoption criterion. The three mismatches may follow the newly confirmed A1 definition; they are not automatically classified as model errors. Any later scoped confirmation requires separate versioned expectation/adoption handling and must not rewrite this trial as passed.",
+  "mismatches": [
+    {
+      "slot_id": "MEANING-R1-D07-R1-candidate",
+      "original_slot_id": "D07-R1-candidate",
+      "confirmation_id": "D07-U03",
+      "field": "m07_assessment.future_comparison.proposal",
+      "expected": "undetermined",
+      "actual": "not_explicit",
+      "status": "mismatch"
+    },
+    {
+      "slot_id": "MEANING-R2-D07-R1-candidate",
+      "original_slot_id": "D07-R1-candidate",
+      "confirmation_id": "D07-U03",
+      "field": "m07_assessment.future_comparison.proposal",
+      "expected": "undetermined",
+      "actual": "not_explicit",
+      "status": "mismatch"
+    },
+    {
+      "slot_id": "MEANING-R3-D07-R1-candidate",
+      "original_slot_id": "D07-R1-candidate",
+      "confirmation_id": "D07-U03",
+      "field": "m07_assessment.future_comparison.proposal",
+      "expected": "undetermined",
+      "actual": "not_explicit",
+      "status": "mismatch"
+    }
+  ],
+  "refs": {
+    "comparison": {
+      "record_ref": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v05/meaning18-analysis-v01/evidence.json",
+      "sha256": "83dae39adb418749f4a7255f197d974cfa80ef0da6aebdf8bc13cb5e27cee1b7",
+      "bytes": 429514
+    },
+    "root_reason_review": {
+      "record_ref": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v05/meaning18-root-reason-review-v01.json",
+      "sha256": "e7435717d22a9fe8099d12907c4d8f806fe321ac369f41849f576b281507eb7f",
+      "bytes": 15153
+    },
+    "completion": {
+      "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v06/runs/actual18-001/execution/completion.json",
+      "sha256": "a5df4f487ec00643b63526ef3ac2fb68dcb125f5ee78d2b3ac363dbc3bc46482",
+      "bytes": 973
+    },
+    "pending_scoped_confirmation": {
+      "record_ref": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v05/r1-policy05-meaning-review-v01/pending-user-review.json",
+      "sha256": "ed4a596ee27800ae5b3e716aa76fba70233319727472497af96d52e0a7d53652",
+      "bytes": 9373
+    },
+    "pre_execution_risk": {
+      "record_ref": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v05/pre-evaluation-interpretation-risk-v01.md",
+      "sha256": "17e0bad9ea1ad61a80d9549619c0340134cdfdb281291698070a80bec346c50d",
+      "bytes": 1940
+    }
+  },
+  "full156_prepared": false,
+  "full156_started": false,
+  "required_adoption_file_created": false,
+  "raw_next_stage_ready_changed": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

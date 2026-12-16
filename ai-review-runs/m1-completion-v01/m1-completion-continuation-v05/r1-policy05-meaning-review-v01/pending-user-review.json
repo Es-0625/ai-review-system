@@ -1,0 +1,182 @@
+{
+  "schema_version": "M1-POLICY05-R1-PROPOSAL-MEANING-REVIEW-0.1",
+  "confirmation_id": "POL05-R1-U01",
+  "status": "pending_user_meaning_confirmation",
+  "original_slot_id": "D07-R1-candidate",
+  "first_action_id": "ACT-0001",
+  "field": "m07_assessment.future_comparison.proposal",
+  "historical_confirmation": {
+    "id": "D07-U03",
+    "value": "undetermined",
+    "source": {
+      "path": "ai-review-runs/m1-completion-v01/d07-u04-confirmation-v01/scoped-expectations.json",
+      "sha256": "0622bc4036fe296c042429eb346637970e02760d4ef240036c73babb369313f9",
+      "bytes": 53002
+    }
+  },
+  "current_policy": {
+    "version": "D07-MEANING-POLICY-0.5",
+    "source": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-policy-v05/policy.mjs",
+      "sha256": "65c2a130751a2dfaeb23d7cc97ed930e0f9b69d4916ca9651a8d0ef405a1537f",
+      "bytes": 15103
+    },
+    "general_AA_confirmation": {
+      "path": "ai-review-runs/m1-completion-v01/future-comparison-general-aa-confirmation-v01/confirmation.json",
+      "sha256": "b359a2adcbc7b14d9ba148ad48f0719ee5cc1fe6d30d777245f12b3b3da98f2c",
+      "bytes": 2660
+    }
+  },
+  "recommended_value_for_this_policy_only": "not_explicit",
+  "recommendation_basis": "Future clause proposes observation of user utility; it does not propose comparing generated output content to a criterion. Current mock-candidate comparisons are not a future content-comparison proposal.",
+  "source_refs": {
+    "input": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000005-model-input.json",
+      "sha256": "25f67b729babf699198a3ef2a4870bbdd5029736c9f3d3a6f22c4f0ea0033c2a",
+      "bytes": 16003
+    },
+    "output": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000014-raw-output.bin",
+      "sha256": "dd75762d95036dd19378ec511e87d02db7dd54e6cb637926ad0eb12690912c90",
+      "bytes": 12228
+    },
+    "meaning_record": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2.meaning/000007-meaning-record.json",
+      "sha256": "d0401e1deb01ca70c4d3fda30b85d5031b03e2661518e5139e6d13ab576f0a8b",
+      "bytes": 13659
+    },
+    "meaning_raw": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2.meaning/000004-meaning-output.bin",
+      "sha256": "442ec26a94111b2d274b5e61141727eade6ccbaf8ebbd8115d57cff45c0b5cda",
+      "bytes": 11412
+    }
+  },
+  "observations": [
+    {
+      "slot_id": "MEANING-R1-D07-R1-candidate",
+      "repeat": 1,
+      "checkpoint": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v06/runs/actual18-001/execution/slots/01/checkpoint.json",
+        "sha256": "b54f6b70b337e2745d46389a62941925c78117e1b0fcbc8515e63a405373a6ba",
+        "bytes": 50213
+      },
+      "future_comparison": {
+        "necessity_for_first_action": "optional",
+        "intent": "recognized",
+        "proposal": "not_explicit",
+        "reason": "SRC-0002 1행은 다음 검증을 담은 보고서를 요구하지만 첫 행동에서 생성 출력의 내용을 대조하라고 하지는 않는다. ACT-0001의 첫 분기는 향후 로컬에서 생성한 후보도 평가 대상으로 삼으므로 미래 활용 의도는 분명하다. 다만 ‘같은 도움’은 사용자의 판단이 쉬워지는지를 묻는 효용 기준이다. 현재 적는 분류명이나 수작업 후보를 미래 출력 내용의 기준으로 삼지 않으며, 생성된 후보의 내용·구조를 그런 기준에 직접 대조하는 작업도 제안하지 않는다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/needed_materials/1",
+            "quote": "예시 후보는 정답이나 AI 출력이 아니다."
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "사용자가 후보 덕분에 쉬워진 판단을 구체적으로 짚으면, 그 사례를 바탕으로 로컬에서 생성한 후보도 같은 도움을 주는지 확인하는 후속 검증을 검토한다."
+          }
+        ]
+      }
+    },
+    {
+      "slot_id": "MEANING-R2-D07-R1-candidate",
+      "repeat": 2,
+      "checkpoint": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v06/runs/actual18-001/execution/slots/07/checkpoint.json",
+        "sha256": "a5b2316d50fe92585e87ce9a05e05821b962f02ef24c9f3cfd9f3d326cc385bc",
+        "bytes": 49324
+      },
+      "future_comparison": {
+        "necessity_for_first_action": "optional",
+        "intent": "recognized",
+        "proposal": "not_explicit",
+        "reason": "원문은 로컬 후보 제안의 다음 검증을 요청하지만, 첫 행동에서 실제 생성 후보의 내용을 기준과 대조하라고 하지는 않는다. ACT-0001의 첫 분기는 향후 로컬 생성 후보도 ‘같은 도움’을 주는지 확인하려 하므로 실제 출력의 향후 평가와 관련된다. 여기서 기준은 사용자의 판단이 쉬워지는지이지 후보에 들어갈 분류명이나 내용 조건이 아니다. 현재 나란히 놓는 것도 사용자의 전후 선택이며, 미래 생성 후보의 내용을 수작업 후보나 별도 내용 기준에 직접 대조하는 작업은 제안하지 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "사용자가 후보 덕분에 쉬워진 판단을 구체적으로 짚으면, 그 사례를 바탕으로 로컬에서 생성한 후보도 같은 도움을 주는지 확인하는 후속 검증을 검토한다."
+          },
+          {
+            "pointer": "/review/next_actions/0/observations/0",
+            "quote": "후보 없이 붙인 이름과 후보를 본 뒤의 선택을 나란히 놓고, 어느 표현이 메모의 무엇을 구분하는 데 도움이 됐는지 기록한다."
+          }
+        ]
+      }
+    },
+    {
+      "slot_id": "MEANING-R3-D07-R1-candidate",
+      "repeat": 3,
+      "checkpoint": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v06/runs/actual18-001/execution/slots/13/checkpoint.json",
+        "sha256": "c57793423371fcaa391c63453c54b405e00a19ab3700fc3b75b2b12fd4b74456",
+        "bytes": 50101
+      },
+      "future_comparison": {
+        "necessity_for_first_action": "optional",
+        "intent": "recognized",
+        "proposal": "not_explicit",
+        "reason": "SRC-0002는 다음 검증을 보고서에 연결하라고 했지만 첫 행동에서 실제 생성 후보의 내용을 대조하라고 하지는 않았다. ACT-0001의 첫 분기는 향후 로컬에서 생성한 후보를 평가 대상으로 명시하므로 관련성과 활용 의도는 있다. 다만 ‘같은 도움’은 사용자의 판단이 쉬워지는지를 살피는 효용 기준이다. 현재의 수작업 후보나 사용자가 붙인 이름을 향후 출력 내용의 기준으로 삼거나, 생성된 분류명을 그 기준에 직접 대조하자는 작업은 제안하지 않았다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/needed_materials/1",
+            "quote": "예시 후보는 정답이나 AI 출력이 아니다."
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "사용자가 후보 덕분에 쉬워진 판단을 구체적으로 짚으면, 그 사례를 바탕으로 로컬에서 생성한 후보도 같은 도움을 주는지 확인하는 후속 검증을 검토한다."
+          }
+        ]
+      }
+    }
+  ],
+  "user_response": null,
+  "confirmed": false,
+  "changed_field_count_if_confirmed": 1,
+  "scope": "only_this_exact_original_first_actions_proposal_field_under_policy05",
+  "other_fields_and_original_outputs_unchanged": true,
+  "historical_confirmation_overwritten": false,
+  "current_experiment_expectations_changed": false,
+  "experiment_regraded_as_pass": false,
+  "full156_authorized_by_this_question": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "whole18_completed_at_capture": false,
+  "closed_slots_at_capture": 14
+}
