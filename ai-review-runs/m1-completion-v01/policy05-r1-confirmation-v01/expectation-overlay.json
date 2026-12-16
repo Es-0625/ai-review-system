@@ -1,0 +1,49 @@
+{
+  "schema_version": "M1-POLICY-SCOPED-EXPECTATION-OVERLAY-0.1",
+  "scope": "retrospective_scoped_user_adjudication_for_future_development_adoption_only",
+  "policy_version": "D07-MEANING-POLICY-0.5",
+  "policy_source": {
+    "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-policy-v05/policy.mjs",
+    "sha256": "65c2a130751a2dfaeb23d7cc97ed930e0f9b69d4916ca9651a8d0ef405a1537f",
+    "bytes": 15103
+  },
+  "confirmation": {
+    "record_ref": "ai-review-runs/m1-completion-v01/policy05-r1-confirmation-v01/confirmation.json",
+    "sha256": "7d4dc5f43bbfdae02f8af12feb83014538aa064b7d11c569530fa34a5f356247",
+    "bytes": 2902
+  },
+  "base_expectations": {
+    "record_ref": "ai-review-runs/m1-completion-v01/d07-u04-confirmation-v01/scoped-expectations.json",
+    "sha256": "0622bc4036fe296c042429eb346637970e02760d4ef240036c73babb369313f9",
+    "bytes": 53002
+  },
+  "entries": [
+    {
+      "original_slot_id": "D07-R1-candidate",
+      "first_action_id": "ACT-0001",
+      "input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000005-model-input.json",
+        "sha256": "25f67b729babf699198a3ef2a4870bbdd5029736c9f3d3a6f22c4f0ea0033c2a",
+        "bytes": 16003
+      },
+      "output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000014-raw-output.bin",
+        "sha256": "dd75762d95036dd19378ec511e87d02db7dd54e6cb637926ad0eb12690912c90",
+        "bytes": 12228
+      },
+      "field": "m07_assessment.future_comparison.proposal",
+      "historical_value": "undetermined",
+      "policy_specific_confirmed_value": "not_explicit",
+      "confirmation_id": "POL05-R1-U01"
+    }
+  ],
+  "entry_count": 1,
+  "pre_registered_for_existing_trial": false,
+  "existing_trial_expected_results_unchanged": true,
+  "existing_trial_passed": false,
+  "independent_accuracy_proof": false,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false
+}

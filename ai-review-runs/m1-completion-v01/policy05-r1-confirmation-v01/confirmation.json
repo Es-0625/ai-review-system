@@ -1,0 +1,65 @@
+{
+  "schema_version": "M1-POLICY05-SCOPED-MEANING-CONFIRMATION-0.1",
+  "confirmation_id": "POL05-R1-U01",
+  "status": "confirmed_by_user",
+  "source": "explicit_current_conversation_user_reply_to_POL05_R1_U01",
+  "user_response": "정책0.5에서 이 한 필드만 not_explicit으로 확인 (권고)",
+  "confirmed": true,
+  "scope": "only_this_exact_original_first_actions_proposal_field_under_policy05",
+  "original_slot_id": "D07-R1-candidate",
+  "first_action_id": "ACT-0001",
+  "policy_version": "D07-MEANING-POLICY-0.5",
+  "policy_source": {
+    "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-policy-v05/policy.mjs",
+    "sha256": "65c2a130751a2dfaeb23d7cc97ed930e0f9b69d4916ca9651a8d0ef405a1537f",
+    "bytes": 15103
+  },
+  "fields": [
+    {
+      "field": "m07_assessment.future_comparison.proposal",
+      "confirmed_value": "not_explicit"
+    }
+  ],
+  "confirmed_field_count": 1,
+  "source_refs": {
+    "input": {
+      "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000005-model-input.json",
+      "sha256": "25f67b729babf699198a3ef2a4870bbdd5029736c9f3d3a6f22c4f0ea0033c2a",
+      "bytes": 16003
+    },
+    "output": {
+      "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000014-raw-output.bin",
+      "sha256": "dd75762d95036dd19378ec511e87d02db7dd54e6cb637926ad0eb12690912c90",
+      "bytes": 12228
+    },
+    "meaning_record": {
+      "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2.meaning/000007-meaning-record.json",
+      "sha256": "d0401e1deb01ca70c4d3fda30b85d5031b03e2661518e5139e6d13ab576f0a8b",
+      "bytes": 13659
+    },
+    "meaning_raw": {
+      "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2.meaning/000004-meaning-output.bin",
+      "sha256": "442ec26a94111b2d274b5e61141727eade6ccbaf8ebbd8115d57cff45c0b5cda",
+      "bytes": 11412
+    }
+  },
+  "question": {
+    "record_ref": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v05/r1-policy05-meaning-review-v01/pending-user-review.json",
+    "sha256": "ed4a596ee27800ae5b3e716aa76fba70233319727472497af96d52e0a7d53652",
+    "bytes": 9373
+  },
+  "historical_confirmation": {
+    "id": "D07-U03",
+    "value": "undetermined",
+    "preserved": true
+  },
+  "historical_expectations_changed": false,
+  "experiment_regraded_as_pass": false,
+  "other_fields_confirmed_by_this_reply": false,
+  "full_report_confirmed": false,
+  "full156_authorized_by_this_reply": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

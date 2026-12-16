@@ -1,5 +1,13 @@
 # 현재 진행 상태
 
+**M1 미완료 — 정책0.5의 R1 한 필드 사용자 확인 완료, 별도 개발용 채택 검사 구현 중**
+
+[정책0.5 R1 한 필드 확인과 보존](ai-review-runs/m1-completion-v01/policy05-r1-confirmation-v01/README.md)
+
+사용자는 POL05-R1-U01의 proposal 한 필드만 not_explicit으로 확인했습니다. 과거 U03와 원실험24/27·불일치3개는 보존합니다. 사후 한정 판정과 원래 시험 통과를 구분하는 새 채택 검사 및 전체 연결을 진행 중이며, 전체156건은 아직 준비·실행하지 않았습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 — 정책0.5 실제18건 유효·6/6 반복 안정, 새 R1 한 필드 의미 확인 대기**
 
 [M1 연속 진행0.5 결과](ai-review-runs/m1-completion-v01/m1-completion-continuation-v05/result-v01.md)

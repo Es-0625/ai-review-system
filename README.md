@@ -2,7 +2,7 @@
 
 아이디어를 받아 목표와 핵심 조건을 파악하고, 대상에 맞는 기준으로 검토한 뒤 근거·문제점·미확인 사항·다음 행동을 보고서로 남기는 에이전트의 공개 개발 기록입니다.
 
-**현재 상태 — M1 미완료 — 정책0.5 실제18건 유효·6/6 반복 안정, 새 R1 한 필드 의미 확인 대기**
+**현재 상태 — M1 미완료 — 정책0.5의 R1 한 필드 사용자 확인 완료, 별도 개발용 채택 검사 구현 중**
 
 이 저장소에는 설계, 프롬프트, 버전별 소스, 결과 보고서를 공개합니다. 원시 실행 로그·중첩 실행 사본·인증 자료는 포함하지 않습니다. 로컬 원본은 별도로 보존하며, 공개 사본에서 경로·연락처·세션 식별자 일부와 비공개 자료 링크를 정리했습니다. 정확한 범위는 [공개 정책](PUBLICATION.md)을 확인하세요.
 
@@ -27,6 +27,7 @@ F01은 질문 개수만으로 종료하지 않고 목표·필수 조건·미해�
 
 | 목적 | 문서 |
 |---|---|
+| M1 연속 진행의 최신 검증 | [정책0.5 R1 한 필드 확인과 보존](ai-review-runs/m1-completion-v01/policy05-r1-confirmation-v01/README.md) |
 | M1 연속 진행의 최신 검증 | [M1 연속 진행0.5 결과](ai-review-runs/m1-completion-v01/m1-completion-continuation-v05/result-v01.md) |
 | M1 연속 진행의 최신 검증 | [M1 ?? ??0.4 ??](ai-review-runs/m1-completion-v01/m1-completion-continuation-v04/result-v01.md) |
 | M1 연속 진행의 최신 검증 | [D07-U04 반영·실제18 결과·기술 검증](ai-review-runs/m1-completion-v01/m1-completion-continuation-v03/result-v01.md) · [완료 기준 AC01–AC08 현황](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v10.md) · [재개 안내](ai-review-runs/m1-completion-v01/START-HERE-v60.md) |
