@@ -490,3 +490,9 @@
 [첫6종·12개 관측과 D04의 남은 대조](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/first-six-cases-v01.md)
 
 D01–D06 첫 반복의 후보·기준선12개가 유효했습니다. D04의 미래 비교 세 필드는 서로 다른 첫 행동에서 달랐으며, 오류나 정상 일관성으로 확정하지 않았습니다. 전체156개 실행은 계속 진행 중입니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## M1 연속 진행의 검증 기록
+
+[첫9종·18개 관측과 남은 판단 차이](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/first-nine-cases-v01.md)
+
+D01–D09 첫 반복의 후보·기준선18개가 유효했습니다. 이전 D09 기준선의 세 구조 오류는 이번 첫 출력에서 재발하지 않았습니다. D04 관련성과 D09 진행 판단 차이는 의미·반복 대조에 남겼으며 전체156개 실행은 계속 중입니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
