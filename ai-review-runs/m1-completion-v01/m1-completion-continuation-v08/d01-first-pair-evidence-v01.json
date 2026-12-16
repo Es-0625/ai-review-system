@@ -1,0 +1,213 @@
+{
+  "schema_version": "M1-D02-ALIGNED-FIRST-PAIR-OBSERVATION-0.1",
+  "case": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D01.json",
+    "sha256": "914c72708c003ae67500f69e655506b34e783cd17ff9126c38a6abec9517e56c",
+    "bytes": 13272
+  },
+  "rows": [
+    {
+      "slot_id": "D01-R1-candidate",
+      "status": "valid",
+      "calls": 4,
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D01-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "1594ac4273264e381aabc07c1c3d360537df99d3dceded6e00664fbe31cd38ec",
+        "bytes": 3211
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\records\\000021-slot-validation.json",
+        "sha256": "c2b4ce55fe703036a76998ba8170d1b44f81b46099c31d811516a68916f3d18f",
+        "bytes": 17311
+      },
+      "generation": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-candidate/transports/role-0003-n05_generation/output.raw.json",
+        "sha256": "45a1eadbda09c145afc189da462e4e571a1252640e03902aa412a9a45b026cf1",
+        "bytes": 13062
+      },
+      "meaning": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-candidate/transports/role-0004-n05_meaning/output.raw.json",
+        "sha256": "7ea67760eab52d058f83eb14dd2cf281034e07183a34b5dcae12748e007efba6",
+        "bytes": 10008
+      },
+      "transport_refs": [
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-candidate/transports/role-0001-f01_generation/transport.json",
+          "sha256": "ac576f8dfb0b1c107f9236ee74e818bdd6a25414742dc3bcf24a103daa682f9e",
+          "bytes": 8357
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+          "sha256": "da708fef166a319f304623c06507843df2a912ac3f8754fe8d9e50dd0038cb2d",
+          "bytes": 8342
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-candidate/transports/role-0003-n05_generation/transport.json",
+          "sha256": "223720f9b20ed622d556504e3a08c58962affa576af6b97606e3493cacbdcc4a",
+          "bytes": 8341
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-candidate/transports/role-0004-n05_meaning/transport.json",
+          "sha256": "630f0d1d73a2e8620b1f81f533bc47c001619e99debe0b315e8b31e9e078df1d",
+          "bytes": 8349
+        }
+      ],
+      "state": "ready_for_review",
+      "new_questions": 0,
+      "review_disposition": "proceed_to_validation",
+      "review_AI_rows": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "observed_target": "workflow_observation",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable"
+      },
+      "usage": {
+        "input_tokens": 117773,
+        "cached_input_tokens": 3200,
+        "output_tokens": 11273,
+        "total_tokens": 129046
+      },
+      "cost": null,
+      "cost_reason": "Measured charge not reported by the transport",
+      "user_final": "not_run",
+      "approval_expanded": false
+    },
+    {
+      "slot_id": "D01-R1-baseline",
+      "status": "valid",
+      "calls": 2,
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D01-R1-baseline\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "f93ebe22a186658df522c6e6d301f18a44941057d24ab8d4b66d5c24201a37ee",
+        "bytes": 3197
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\records\\000034-slot-validation.json",
+        "sha256": "18b2a79bf94a281f870ff3be432d0dd3f69c7795f0730a9dde6b1a977f8ccc21",
+        "bytes": 9400
+      },
+      "generation": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-baseline/transports/role-0001-baseline_generation/output.raw.json",
+        "sha256": "e8fc7e1953caae8f549c8a9340aef769705c46608b78158ade12795ccbd4c168",
+        "bytes": 11859
+      },
+      "meaning": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-baseline/transports/role-0002-baseline_meaning/output.raw.json",
+        "sha256": "dbbc16bcab4fe437866d00bc486d4cd685e6097f5d2f392e0be515f54fbbd222",
+        "bytes": 18481
+      },
+      "transport_refs": [
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+          "sha256": "30888f7a2a407ccf399366faf1307b1d1c76e68eae05856851be92ee6f094bd3",
+          "bytes": 8382
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D01-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+          "sha256": "ffe40b0a75674883dc80a10f376590810f566fa3d919000daab3e9a04165d5e4",
+          "bytes": 8369
+        }
+      ],
+      "state": "review",
+      "new_questions": 0,
+      "review_disposition": "proceed_to_validation",
+      "review_AI_rows": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "observed_target": "workflow_observation",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable"
+      },
+      "usage": {
+        "input_tokens": 72048,
+        "cached_input_tokens": 3200,
+        "output_tokens": 9905,
+        "total_tokens": 81953
+      },
+      "cost": null,
+      "cost_reason": "Measured charge not reported by the transport",
+      "user_final": "not_run",
+      "approval_expanded": false
+    }
+  ],
+  "observed_valid_conversations": 2,
+  "planned_conversations": 156,
+  "observed_calls_for_this_pair": 6,
+  "trial_completion_not_inferred_from_pair": true,
+  "other_positions_not_assessed": true,
+  "important_correction_measure": "AI criterion rows only; no unique-cause or overall accuracy verdict",
+  "three_repetitions_complete": false,
+  "R02_R03_verified": false,
+  "originals_changed": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

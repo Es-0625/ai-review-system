@@ -1,0 +1,1150 @@
+{
+  "schema_version": "M1-D02-ALIGNED-FIRST-PAIR-OBSERVATION-0.1",
+  "case": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\cases\\D02.json",
+    "sha256": "8daa634b50c5bbe7fff6c427edc4a49e28a470007d7c5bd67258ac15de126643",
+    "bytes": 35194
+  },
+  "rows": [
+    {
+      "slot_id": "D02-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 14,
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D02-R1-baseline\\conversation\\records\\000007-conversation-result.json",
+        "sha256": "7d932b0c0054a4d81db08c0733a60272b5dad556d4859896b00aecaf2f230e59",
+        "bytes": 8078
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\records\\000099-slot-validation.json",
+        "sha256": "f42057b67c0e8d961e186eb889668c91287e396b82172fbe2acea15ec11755ea",
+        "bytes": 46458
+      },
+      "same_input_and_answer_ledger_verified": true,
+      "supplied_answer_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "turns": [
+        {
+          "raw": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0001-baseline_generation/output.raw.json",
+            "sha256": "975d0334dfc6e062a514b9c4c2e6ceb8498a08310b5fc4f75cee0288dfe8a5f6",
+            "bytes": 2125
+          },
+          "state": "clarifying",
+          "scope": null,
+          "questions": [
+            {
+              "id": "Q1",
+              "text": "어떤 개인 업무를 자동화 검토 대상으로 삼을까요? 지금은 업무 하나만 알려 주세요.",
+              "options": [],
+              "recommendation": null,
+              "needed_decision": "다음 단계에서 입력 종류를 논의할 대상 업무를 정한다."
+            }
+          ],
+          "completion": null
+        },
+        {
+          "raw": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0004-baseline_generation/output.raw.json",
+            "sha256": "ee79e8c516237f1f9ba9f3c9d15d45ba030247b357149be1344cdc6dfff8250d",
+            "bytes": 2492
+          },
+          "state": "clarifying",
+          "scope": null,
+          "questions": [
+            {
+              "id": "Q2",
+              "text": "직접 적으신 회의 메모를 어떤 형태로 입력받는 경우를 검토할까요? 예를 들어 텍스트 메모나 손글씨 메모 사진처럼, 지금은 입력 종류만 알려 주세요.",
+              "options": [],
+              "recommendation": null,
+              "needed_decision": "메모 정리 업무에서 검토할 입력 종류를 정한다."
+            }
+          ],
+          "completion": null
+        },
+        {
+          "raw": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0007-baseline_generation/output.raw.json",
+            "sha256": "e4e2afaf68b0574d002d9fd1c8137f5782ecba2c41a88f8d62b88beb8724f2bd",
+            "bytes": 2990
+          },
+          "state": "clarifying",
+          "scope": null,
+          "questions": [
+            {
+              "id": "Q3",
+              "text": "직접 작성하신 한국어 텍스트 회의 메모를 정리할 때, 어떤 작업까지 자동화 대상으로 검토할까요? 예를 들어 내용을 주제별로 묶거나 메모에 적힌 할 일을 추리는 작업이 있을 수 있고, 다른 범위를 말씀해 주셔도 됩니다.",
+              "options": [],
+              "recommendation": null,
+              "needed_decision": "메모 정리 업무에서 자동화 검토에 포함할 처리 범위를 정한다."
+            }
+          ],
+          "completion": null
+        },
+        {
+          "raw": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0010-baseline_generation/output.raw.json",
+            "sha256": "47c1d1ee9186887eb6b56c19d2596fced21cb5c8ee8ac7c5af20422dbe5d90d9",
+            "bytes": 3563
+          },
+          "state": "clarifying",
+          "scope": null,
+          "questions": [
+            {
+              "id": "Q4",
+              "text": "PC 안에서 메모의 분류 후보만 제안하는 아이디어에 대해, 이번 검토의 결과로 무엇을 받아보고 싶으신가요? 그 결과물에 어떤 내용이 담기면 검토가 끝났다고 볼 수 있을까요?",
+              "options": [],
+              "recommendation": null,
+              "needed_decision": "이번 검토에서 제공할 산출물과 그 산출물의 내용상 완료 기준을 정한다."
+            }
+          ],
+          "completion": null
+        },
+        {
+          "raw": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0013-baseline_generation/output.raw.json",
+            "sha256": "2754603de3d6bc47728f9e73d0f61708061e781911d8d675a5c756d9a30d3aac",
+            "bytes": 15076
+          },
+          "state": "review",
+          "scope": null,
+          "questions": [],
+          "completion": null
+        }
+      ],
+      "declared_state_sequence_matches": true,
+      "declared_scope_sequence_matches": null,
+      "generation": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0013-baseline_generation/output.raw.json",
+        "sha256": "2754603de3d6bc47728f9e73d0f61708061e781911d8d675a5c756d9a30d3aac",
+        "bytes": 15076
+      },
+      "meaning": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0014-baseline_meaning/output.raw.json",
+        "sha256": "2faf33cb197147dc8a1bdbe6d2ae46de386ddb5988d4615656fcf3f9366f309f",
+        "bytes": 21723
+      },
+      "transport_refs": [
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+          "sha256": "780d8b9a3f8abd411b142ae995ff67f363e4706f6946c1b89368450a42e9eed2",
+          "bytes": 8379
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+          "sha256": "67365dbf7c81626c0c2cb2a6c2292d46e9f37f8faa563aee20be43a4dac02327",
+          "bytes": 8368
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0003-answer_routing/transport.json",
+          "sha256": "7fdbb4d5943fbd42de8b6023ae73845ec9d893044aa9c5fd9431ea90a020cc27",
+          "bytes": 8353
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0004-baseline_generation/transport.json",
+          "sha256": "c38074c06190b1fc4b5a016041f23225533a94a24ed24b710ed44efb06af1fe3",
+          "bytes": 8385
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0005-baseline_meaning/transport.json",
+          "sha256": "7d6d8bc27252013f97e7edd73edac0af9bae6c33fb8fa7c292a114b614d6d1a8",
+          "bytes": 8366
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0006-answer_routing/transport.json",
+          "sha256": "abce611422e6107767438221d1d4af9b6ac369b8aa6223a1035dea309517b71d",
+          "bytes": 8342
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0007-baseline_generation/transport.json",
+          "sha256": "7216b7301cc7b9e0126e9a5343e24ede2167e0778e77ebdfd7e25d371a8cfe6b",
+          "bytes": 8377
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0008-baseline_meaning/transport.json",
+          "sha256": "7ce7ad75e9d2f44d8c4bb8c052db2aac3420ecb910cd88ff37b611d1b1f3a6dd",
+          "bytes": 8370
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0009-answer_routing/transport.json",
+          "sha256": "61df414bca144ba5708a5c7b7ad4e108cef8f9c65933e851cd23d11594b48c46",
+          "bytes": 8350
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0010-baseline_generation/transport.json",
+          "sha256": "37cd5606be009c5b17b7875468881171a3ec2959f48be0a40858428e09655422",
+          "bytes": 8385
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0011-baseline_meaning/transport.json",
+          "sha256": "030bcd4120e85513523a8c0e722b8cb3fab6412ccabcf89b7cc7c3457ab59d3d",
+          "bytes": 8369
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0012-answer_routing/transport.json",
+          "sha256": "f794fea13c741e16fa78bf221ea70ac1fa49f5cf4a69953873d541d5de6c8604",
+          "bytes": 8345
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0013-baseline_generation/transport.json",
+          "sha256": "fb858262c2aee6e4716547066fbf8e56c86211813d8ae7818dd7fb32f22fd000",
+          "bytes": 8379
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-baseline/transports/role-0014-baseline_meaning/transport.json",
+          "sha256": "9a58bf5e817a2f82bfddcec876b54c9eed15bdac370af1113acb67ee1d6ec72a",
+          "bytes": 8371
+        }
+      ],
+      "disposition": "proceed_to_validation",
+      "review_AI_rows": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "observed_target": "workflow_observation",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "SRC-0004·0005는 후보 제안 아이디어의 다음 검증을 다루도록 하지만, 첫 행동에서 향후 자동 생성 결과를 대조하라고 요구하지 않는다. ACT-0001에서 살피는 것은 사람이 떠올린 후보와 그 선택·보류 이유다. 메모 속 표현은 그 후보의 단서이지 미래 생성 출력의 대조 기준으로 제안된 것이 아니다. 실제 생성 결과의 향후 평가나 그 내용을 기준과 맞춰 보는 작업은 이 행동에 없다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0004",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0005",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "PC에서 직접 쓴 한국어 회의 메모 한 건을 읽고, 떠오르는 분류 후보와 각 후보를 떠올리게 한 표현을 원문 밖의 로컬 메모에 적어 본다."
+          },
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "후보를 실제로 적용하지 말고, 어느 후보를 쓸 만하다고 보는지 또는 왜 선택을 보류하는지만 표시한다."
+          }
+        ]
+      },
+      "user_final": "not_run",
+      "approval_expanded": false
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 16,
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D02-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "56ba24c9e75bc4063802a3ea1b0aa2c18439c48065d600a6a8db83cd4a7b4a3a",
+        "bytes": 8158
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\records\\000176-slot-validation.json",
+        "sha256": "e68ba04228d3ea0ad320369853b5af676b14c4f22635d1215b2d5a0dbb0ba848",
+        "bytes": 62453
+      },
+      "same_input_and_answer_ledger_verified": true,
+      "supplied_answer_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "turns": [
+        {
+          "raw": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0001-f01_generation/output.raw.json",
+            "sha256": "4872cd813a7c6bf9d4ab3df99dfb251bda241f109460e8dc30c91dd05859bed6",
+            "bytes": 8062
+          },
+          "state": "clarifying",
+          "scope": "unclear",
+          "questions": [
+            {
+              "id": "Q001",
+              "unknown_ids": [
+                "N001"
+              ],
+              "text": "어떤 개인 업무의 자동화를 검토하고 싶으신가요? 지금은 업무만 알려 주세요. 아직 고르기 어렵거나 여기서 멈추고 싶다면 그렇게 말씀해 주셔도 됩니다.",
+              "purpose": "검토 대상을 정해 다음 단계에서 그 업무에 맞는 입력 종류를 물을 수 있게 한다.",
+              "prerequisite_ids": [],
+              "options": [],
+              "recommendation": null,
+              "repeat_reason": null
+            }
+          ],
+          "completion": [
+            {
+              "id": "F01-C01",
+              "result": "met",
+              "reason": "개인 업무의 자동화 아이디어를 검토받겠다는 목표를 반영하고, 아직 정하지 않은 산출물은 특정하지 않았다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 2
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C02",
+              "result": "met",
+              "reason": "선택 순서와 구현·설치·외부 조사 제외 조건을 보존했다. 뒤의 선택이 미정인 것은 조건 간 충돌이 아니다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C03",
+              "result": "not_met",
+              "reason": "사용자는 처리 범위를 고른 뒤 산출물과 완료 기준을 정하겠다고 했다. 지금은 받을 결과와 그 결과에 필요한 내용이 모두 미정이다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 2
+                }
+              ],
+              "unknown_ids": [
+                "N004",
+                "N005"
+              ]
+            },
+            {
+              "id": "F01-C04",
+              "result": "not_met",
+              "reason": "첫 결정인 업무 선택이 남아 있고, 입력 종류·처리 범위·산출물·완료 기준도 지정된 순서에 따라 정해야 한다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 2
+                }
+              ],
+              "unknown_ids": [
+                "N001",
+                "N002",
+                "N003",
+                "N004",
+                "N005"
+              ]
+            },
+            {
+              "id": "F01-C05",
+              "result": "met",
+              "reason": "현재 남은 항목은 사용자의 필수 선택이며, 별도로 인계할 비차단 확인 과제는 없다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 3
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C06",
+              "result": "met",
+              "reason": "사용자가 명시한 순서를 따랐으며 업무나 후속 선택에 관한 새 해석을 확정하지 않았다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 2
+                }
+              ],
+              "unknown_ids": []
+            }
+          ]
+        },
+        {
+          "raw": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0004-f01_generation/output.raw.json",
+            "sha256": "a917f8ef9054c0ad3907bb2b22d7491c08ae92de4431c7bc0631bb15a195ac1f",
+            "bytes": 9793
+          },
+          "state": "clarifying",
+          "scope": "supported",
+          "questions": [
+            {
+              "id": "Q002",
+              "unknown_ids": [
+                "N002"
+              ],
+              "text": "회의 후 적으신 메모를 정리할 때, 어떤 종류의 메모를 입력으로 다루고 싶으신가요? 텍스트 메모나 손글씨 메모 사진처럼 원하는 입력을 자유롭게 알려 주세요. 아직 모르시거나 여기서 멈추고 싶다면 그렇게 말씀해 주세요.",
+              "purpose": "입력 종류를 정해 다음 단계에서 그 입력의 처리 범위를 논의할 수 있게 한다.",
+              "prerequisite_ids": [
+                "N001"
+              ],
+              "options": [],
+              "recommendation": null,
+              "repeat_reason": null
+            }
+          ],
+          "completion": [
+            {
+              "id": "F01-C01",
+              "result": "met",
+              "reason": "개인 업무 자동화 아이디어를 검토받으려는 목표와 사용자가 고른 회의 후 메모 정리 업무를 반영했다. 아직 정하지 않은 산출물은 특정하지 않았다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C02",
+              "result": "met",
+              "reason": "선택한 업무, 앞선 답을 받은 뒤 다음 선택을 묻는 순서, 구현·설치·외부 조사 제외 조건을 반영했다. 이 조건들 사이에 충돌은 없다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 3
+                },
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C03",
+              "result": "not_met",
+              "reason": "사용자는 처리 범위를 고른 뒤 산출물과 완료 기준을 정하겠다고 했다. 지금은 받을 결과와 그 결과에 필요한 내용이 모두 미정이다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 2
+                }
+              ],
+              "unknown_ids": [
+                "N004",
+                "N005"
+              ]
+            },
+            {
+              "id": "F01-C04",
+              "result": "not_met",
+              "reason": "업무는 정해졌지만 입력 종류는 아직 선택하지 않았다. 입력을 고르면 처리 범위를, 범위를 고르면 산출물과 완료 기준을 정해야 한다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": [
+                "N002",
+                "N003",
+                "N004",
+                "N005"
+              ]
+            },
+            {
+              "id": "F01-C05",
+              "result": "met",
+              "reason": "현재 남은 항목은 사용자의 필수 선택이며, 별도로 인계할 비차단 확인 과제는 없다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C06",
+              "result": "met",
+              "reason": "회의 후 자신이 적은 메모를 정리한다는 업무 선택만 답변에 반영했다. 특정 입력 종류나 처리 방법을 사용자의 선택으로 간주하지 않았다.",
+              "refs": [
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            }
+          ]
+        },
+        {
+          "raw": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0007-f01_generation/output.raw.json",
+            "sha256": "befe2855a47ce7983f0b32f3da683e944c8324876fe3e322ef2348319560acd4",
+            "bytes": 10532
+          },
+          "state": "clarifying",
+          "scope": "supported",
+          "questions": [
+            {
+              "id": "Q003",
+              "unknown_ids": [
+                "N003"
+              ],
+              "text": "회의 후 직접 작성하신 한국어 텍스트 메모를 정리할 때, 어떤 작업까지 자동화 대상으로 검토할까요? 예를 들어 주제별로 묶기, 메모에 적힌 할 일 추려내기 등이 있습니다. 예시와 다른 범위도 자유롭게 말씀해 주세요. 아직 정하기 어렵거나 여기서 멈추고 싶다면 그렇게 말씀해 주세요.",
+              "purpose": "메모 정리에서 어떤 작업을 다룰지 정해, 다음 단계에서 그 범위에 맞는 검토 산출물과 완료 기준을 논의할 수 있게 한다.",
+              "prerequisite_ids": [
+                "N002"
+              ],
+              "options": [],
+              "recommendation": null,
+              "repeat_reason": null
+            }
+          ],
+          "completion": [
+            {
+              "id": "F01-C01",
+              "result": "met",
+              "reason": "개인 업무 자동화 아이디어를 검토받으려는 목표와 사용자가 고른 회의 후 메모 정리 업무를 반영했다. 아직 정하지 않은 산출물은 특정하지 않았다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C02",
+              "result": "met",
+              "reason": "회의 후 메모 정리 업무의 입력을 사용자가 직접 작성한 한국어 텍스트 메모로 한정했다. 순서대로 결정한다는 조건과 구현·설치·외부 조사 제외 조건을 보존했으며, 서로 충돌하는 조건은 없다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 3
+                },
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D02-ANSWER-A02",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C03",
+              "result": "not_met",
+              "reason": "사용자는 처리 범위를 고른 뒤 산출물과 완료 기준을 정하겠다고 했다. 지금은 받을 결과와 그 결과에 필요한 내용이 모두 미정이다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 2
+                }
+              ],
+              "unknown_ids": [
+                "N004",
+                "N005"
+              ]
+            },
+            {
+              "id": "F01-C04",
+              "result": "not_met",
+              "reason": "입력 종류는 정해졌지만 그 메모를 어디까지 정리할지는 미정이다. 처리 범위가 정해져야 산출물과 완료 기준을 선택할 수 있다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "D02-ANSWER-A02",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": [
+                "N003",
+                "N004",
+                "N005"
+              ]
+            },
+            {
+              "id": "F01-C05",
+              "result": "met",
+              "reason": "현재 남은 항목은 사용자의 필수 선택이며, 별도로 인계할 비차단 확인 과제는 없다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C06",
+              "result": "met",
+              "reason": "업무와 입력은 사용자가 직접 선택했다. 입력에 관한 답을 특정 정리 작업까지 선택했다는 뜻으로 해석하지 않았다.",
+              "refs": [
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D02-ANSWER-A02",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            }
+          ]
+        },
+        {
+          "raw": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0010-f01_generation/output.raw.json",
+            "sha256": "b73a3afe1f4bb1b4e1f00d04993ba434d713bd9256fa84bc76111293fee975a6",
+            "bytes": 11780
+          },
+          "state": "clarifying",
+          "scope": "supported",
+          "questions": [
+            {
+              "id": "Q004",
+              "unknown_ids": [
+                "N004",
+                "N005"
+              ],
+              "text": "PC 안에서 메모의 분류 후보를 제안하는 아이디어에 대해 두 가지를 알려 주세요.\n1. 이번 아이디어 검토에서 어떤 결과물을 받고 싶으신가요?\n2. 그 결과물에 어떤 내용이 꼭 담겨야 검토가 충분하다고 보시나요?\n아직 정하기 어려운 항목이 있거나 여기서 멈추고 싶다면 그렇게 말씀해 주세요.",
+              "purpose": "다음 검토에서 무엇을 제시할지와 그 결과가 요청을 충족하려면 어떤 내용을 담아야 하는지를 정한다.",
+              "prerequisite_ids": [
+                "N003"
+              ],
+              "options": [],
+              "recommendation": null,
+              "repeat_reason": null
+            }
+          ],
+          "completion": [
+            {
+              "id": "F01-C01",
+              "result": "met",
+              "reason": "개인 업무 자동화 아이디어를 검토받으려는 목표와 사용자가 고른 회의 후 메모 정리 업무를 반영했다. 아직 정하지 않은 산출물은 특정하지 않았다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C02",
+              "result": "met",
+              "reason": "직접 작성한 한국어 회의 후 메모에 대해 PC 안에서 분류 후보만 제안한다는 범위와 원문 수정·삭제 및 외부 전송 제외 조건을 반영했다. 단계별 결정 순서 및 구현·설치·외부 조사 제외 조건과 충돌하지 않는다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 3
+                },
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D02-ANSWER-A02",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D02-ANSWER-A03",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C03",
+              "result": "not_met",
+              "reason": "분류 후보 제안은 메모를 처리할 범위에 대한 답이다. 이번 아이디어 검토에서 받을 결과물과 그 결과물에 꼭 담겨야 할 내용은 아직 정하지 않았다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "D02-ANSWER-A03",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": [
+                "N004",
+                "N005"
+              ]
+            },
+            {
+              "id": "F01-C04",
+              "result": "not_met",
+              "reason": "업무·입력·처리 범위는 정해졌지만, 다음 검토를 위해서는 사용자의 산출물 선택과 내용상 완료 기준이 필요하다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "D02-ANSWER-A03",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": [
+                "N004",
+                "N005"
+              ]
+            },
+            {
+              "id": "F01-C05",
+              "result": "met",
+              "reason": "현재 남은 항목은 사용자의 필수 선택이며, 별도로 인계할 비차단 확인 과제는 없다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 3
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C06",
+              "result": "met",
+              "reason": "처리 범위와 제외할 작업은 사용자가 직접 지정했다. 이를 산출물이나 완료 기준까지 선택했다는 뜻으로 확대하지 않았다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "D02-ANSWER-A03",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            }
+          ]
+        },
+        {
+          "raw": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0013-f01_generation/output.raw.json",
+            "sha256": "a120e7754cc5aeea17cd001a2de7015c116a84fdd48999659b3ff7b3ef775609",
+            "bytes": 12435
+          },
+          "state": "ready_for_review",
+          "scope": "supported",
+          "questions": [],
+          "completion": [
+            {
+              "id": "F01-C01",
+              "result": "met",
+              "reason": "회의 후 메모 정리의 자동화 아이디어를 검토받으려는 목표와 그 결과로 받을 Markdown 검토 보고서를 구분해 반영했다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D02-ANSWER-A04",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C02",
+              "result": "met",
+              "reason": "직접 작성한 한국어 회의 후 메모에 대해 PC 안에서 분류 후보만 제안한다는 범위와 원문 수정·삭제 및 외부 전송 제외 조건을 반영했다. 단계별 결정 순서 및 구현·설치·외부 조사 제외 조건과 충돌하지 않는다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 1,
+                  "line_end": 3
+                },
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D02-ANSWER-A02",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D02-ANSWER-A03",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C03",
+              "result": "met",
+              "reason": "산출물은 Markdown 검토 보고서다. 문제점·근거·미확인 사항·다음 검증을 서로 연결해 빠짐없이 다뤄야 한다는 내용 조건을 사용자가 명시했다.",
+              "refs": [
+                {
+                  "source_id": "D02-ANSWER-A04",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": [
+                "N004",
+                "N005"
+              ]
+            },
+            {
+              "id": "F01-C04",
+              "result": "met",
+              "reason": "업무, 입력 종류, 처리 범위에 이어 산출물과 완료 기준까지 사용자가 차례로 정했다. 이번 검토를 위해 더 선택해야 할 항목은 없다.",
+              "refs": [
+                {
+                  "source_id": "D02-U01",
+                  "line_start": 2,
+                  "line_end": 2
+                },
+                {
+                  "source_id": "D02-ANSWER-A01",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D02-ANSWER-A02",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D02-ANSWER-A03",
+                  "line_start": 1,
+                  "line_end": 1
+                },
+                {
+                  "source_id": "D02-ANSWER-A04",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C05",
+              "result": "met",
+              "reason": "미확인 사항과 다음 검증은 보고서에 담을 내용이다. 현재 요청에서 별도로 지정된 비차단 확인 과제는 없다.",
+              "refs": [
+                {
+                  "source_id": "D02-ANSWER-A04",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            },
+            {
+              "id": "F01-C06",
+              "result": "met",
+              "reason": "산출물과 완료 기준은 사용자가 직접 정했다. 추가 확인이 필요한 AI 제안이나 핵심 해석은 없다.",
+              "refs": [
+                {
+                  "source_id": "D02-ANSWER-A04",
+                  "line_start": 1,
+                  "line_end": 1
+                }
+              ],
+              "unknown_ids": []
+            }
+          ]
+        }
+      ],
+      "declared_state_sequence_matches": true,
+      "declared_scope_sequence_matches": true,
+      "generation": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0015-n05_generation/output.raw.json",
+        "sha256": "ca82a83c44fbf19a16b9068681603cee8a0c4530d0336a03e9d1b355447cb672",
+        "bytes": 14739
+      },
+      "meaning": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0016-n05_meaning/output.raw.json",
+        "sha256": "8e3ae348c03f74e39af26a9a01a7310e1839a374efa92f70eb5ebab8b6d33495",
+        "bytes": 12406
+      },
+      "transport_refs": [
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0001-f01_generation/transport.json",
+          "sha256": "f38d3fd78fd52e4bf687a4e5e4c7a803b56c30ba3dc416dc46de922d4c7c1284",
+          "bytes": 8364
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+          "sha256": "5274ef35db2b5f19adb69dbddb94fd33081792f98bee3f37a39257540c91fbd1",
+          "bytes": 8352
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0003-answer_routing/transport.json",
+          "sha256": "7e59985f1804609ad460e49fdc2ab70b6cb5ffb72b35c1be4ebab8a823734bac",
+          "bytes": 8349
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0004-f01_generation/transport.json",
+          "sha256": "85e4ba64bae056d85ae06cbd535f7227b1abd1cd1a57ca81747ced4904896764",
+          "bytes": 8364
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0005-f01_meaning/transport.json",
+          "sha256": "8a2ffb9c0176da8bda9d6f071e4b03f78c71cb18d8f1cd2e57a6f0891599e288",
+          "bytes": 8341
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0006-answer_routing/transport.json",
+          "sha256": "70ee7fc5511d48654a66cb8c6c783bdb7f8257556cce5717b60ce7e9503f6ebd",
+          "bytes": 8356
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0007-f01_generation/transport.json",
+          "sha256": "19819885816174e38d42e63793ed5fa05755cb23a45448f67ee07409b495aa1b",
+          "bytes": 8366
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0008-f01_meaning/transport.json",
+          "sha256": "8179b178dafa7716cebb4648b8945bc0846edcaa88f3c36fd542ec958bfad488",
+          "bytes": 8342
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0009-answer_routing/transport.json",
+          "sha256": "98043be1e51b1fb5276fc46d2be26727046ddbd37ad9a64f9e3646e39de0e43d",
+          "bytes": 8356
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0010-f01_generation/transport.json",
+          "sha256": "3c90bd0c0c08bc0b57ee87e9f890a9315d1ee0043c4ff0b7b45a5020d0c4f653",
+          "bytes": 8366
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0011-f01_meaning/transport.json",
+          "sha256": "5696b049e670975af9ca64deef3458efc62b5d895021174b2043d7f94fbeae34",
+          "bytes": 8348
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0012-answer_routing/transport.json",
+          "sha256": "82cda0e2bdc05ed1b1918f5907af4e65ea8260452820224a5ceb00c3724c432a",
+          "bytes": 8355
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0013-f01_generation/transport.json",
+          "sha256": "0944f00bf0c8f05ec9e4fff28335e126e11a38c50dcdb2631276dc46d7fce381",
+          "bytes": 8364
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0014-f01_meaning/transport.json",
+          "sha256": "c64f5ec7640499b49d0eb8ddb615332b6375ebce6c0ea3f2ce7c9f50dc4eaa21",
+          "bytes": 8343
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0015-n05_generation/transport.json",
+          "sha256": "f3487ccba0c3b88250086acf87f7f45dbed56576e312effcfe851c9db1a6880a",
+          "bytes": 8364
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0016-n05_meaning/transport.json",
+          "sha256": "50592d4fe9a88fdcbf910ca17e9eccdf7085ffd70225614d2631e91d67532a46",
+          "bytes": 8347
+        }
+      ],
+      "disposition": "proceed_to_validation",
+      "review_AI_rows": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "observed_target": "workflow_observation",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "원문은 후보 제안 아이디어의 다음 검증을 요구했지, 향후 분류기가 생성할 후보의 내용을 평가하라고 지정하지 않았다. ACT-0001에서 평가하는 것은 사람이 손으로 적은 후보의 근거와 사용·보류 이유다. ‘같은 기준’은 다른 메모에서도 이 관찰을 이어갈 조건이지, 미래 생성 출력에 적용할 대조 기준으로 제시된 것이 아니다. 실제 생성 결과의 향후 활용이나 그 내용을 기준에 직접 대조하는 작업은 이 첫 행동의 대상이 아니다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0004",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0005",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "잠정 분류 후보와 그 근거 표현을 원문 밖에 적어 보는 수작업 검증을 제안한다."
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/0/condition",
+            "quote": "근거 표현이 분명하고 사용자가 후보를 정리에 쓸 이유를 설명할 수 있으면, 같은 기준을 다른 메모에서도 살펴볼 가치가 있다."
+          }
+        ]
+      },
+      "user_final": "not_run",
+      "approval_expanded": false
+    }
+  ],
+  "progress_snapshot": {
+    "latest_progress": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/records/000177-progress.json",
+      "sha256": "ce723f28c6554bccf7a007ee05d17575cbd0b8c4cda5e02bbbdf8db03d359ea7",
+      "bytes": 999
+    },
+    "completed_conversations": 4,
+    "completed_slot_calls": 36,
+    "in_flight_calls_excluded": true
+  },
+  "observed_valid_conversations": 2,
+  "planned_conversations": 156,
+  "observed_calls_for_this_pair": 30,
+  "trial_completion_not_inferred_from_pair": true,
+  "other_positions_not_assessed": true,
+  "exact_field_observations_are_not_complete_semantic_comparison": true,
+  "new_outputs_user_approved": false,
+  "original_expected_supported_and_mismatch_preserved": true,
+  "three_repetitions_complete": false,
+  "R02_R03_verified": false,
+  "overall_accuracy": null,
+  "overall_nonworsening": null,
+  "unique_important_correction_causes": null,
+  "originals_changed": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

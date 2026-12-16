@@ -1,0 +1,24 @@
+{
+  "schema_version": "M1-READONLY-ANALYSIS-HELPER-FAILURE-0.1",
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v08\\record-d01-pair-v01.py"
+  ],
+  "exit_code": 1,
+  "error_type": "KeyError",
+  "error_key": "status",
+  "location": "record-d01-pair-v01.py:26",
+  "cause": "slot-validation wraps its status under validity; helper incorrectly read the top-level status",
+  "script_sha256": "072e6beebb19c18efbea92992cb22b46145e61846621babc990ffc0d3714f425",
+  "result_written": false,
+  "actual_evaluation_affected": false,
+  "actual_evaluation_restarted": false,
+  "originals_modified": false,
+  "correction": "new v02 helper reads validity.status; v01 source and this failure remain preserved",
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "approval_expanded": false
+}

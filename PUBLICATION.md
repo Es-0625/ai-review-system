@@ -478,3 +478,9 @@
 [D02 기대 정렬·검증 결과와 실제 실행 연결](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/d02-alignment-local-result-v02.md)
 
 구조화 기대와 설명문을 함께 정렬한 새 적용본은 로컬42개·명세·품질 검토를 통과했습니다. 첫 적용본의 설명 불일치와 모든 원기록은 보존합니다. 실제 준비와 환경·전송 사전검사를 통과한 새156개 평가를1회 시작했으며 최종 결과는 아직 별도 확인이 필요합니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## M1 연속 진행의 검증 기록
+
+[D01·D02 첫 비교쌍 관측과 남은 검증](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/first-two-pairs-result-v01.md)
+
+새 실행의 D01·D02 첫 반복은 후보·기준선 모두 유효했습니다. D02 후보는 최초 unclear 이후 업무를 선택하면 supported로 바뀌었고, 네 답변 이후에 검토 준비로 전환했습니다. 이는 두 사례의 첫 반복 관측이며 전체156개 완료·의미 승인·우월성 판정이 아닙니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.

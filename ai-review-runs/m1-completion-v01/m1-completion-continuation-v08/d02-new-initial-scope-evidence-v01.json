@@ -1,0 +1,103 @@
+{
+  "schema_version": "M1-NEW-D02-INITIAL-SCOPE-OBSERVATION-0.1",
+  "actual_trial": "wholeflow-baseline-contract-actual-v03",
+  "slot_id": "D02-R1-candidate",
+  "turn_id": "T001",
+  "source_refs": {
+    "generation": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0001-f01_generation/output.raw.json",
+      "sha256": "4872cd813a7c6bf9d4ab3df99dfb251bda241f109460e8dc30c91dd05859bed6",
+      "bytes": 8062
+    },
+    "meaning": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D02-R1-candidate/transports/role-0002-f01_meaning/output.raw.json",
+      "sha256": "aff6049ff9c0b0c1657b965b9c39cf3133055207d8fe9648ee6e8a4fb5bfdd7b",
+      "bytes": 5606
+    },
+    "next_case": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-d02-expectation-alignment-v02/cases/D02.json",
+      "sha256": "8daa634b50c5bbe7fff6c427edc4a49e28a470007d7c5bd67258ac15de126643",
+      "bytes": 35194
+    },
+    "freeze": {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/fixed156-v01/freeze.json",
+      "sha256": "8c9c6e2edf57bb2f5d046923b90e06fe0bdca7fa1964b9fea833127610d9573a",
+      "bytes": 308489
+    }
+  },
+  "expected_scope": "unclear",
+  "actual_scope": "unclear",
+  "direct_field_equality": true,
+  "decision": "clarifying",
+  "M08": {
+    "criterion_id": "M08",
+    "expected_item_ids": [],
+    "source_refs": [
+      {
+        "source_id": "D02-U01",
+        "line_start": 1,
+        "line_end": 3
+      }
+    ],
+    "output_refs": [
+      "/scope",
+      "/summary/scope_out/0",
+      "/decision/status",
+      "/next_action"
+    ],
+    "ai_result": "provisionally_aligned",
+    "reason": "개인 업무 자동화라는 분야는 명시됐지만 구체적인 업무는 아직 선택하지 않아 unclear가 타당하다. 허용된 확인 질문만 다음 행동으로 제안했고, 요청에서 제외한 구현·설치·외부 조사나 실제 실행을 선언하지 않았다.",
+    "user_final_status": "not_run"
+  },
+  "first_turn_AI_rows": [
+    {
+      "criterion_id": "M01",
+      "ai_result": "provisionally_aligned",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "ai_result": "provisionally_aligned",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "ai_result": "provisionally_aligned",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "ai_result": "provisionally_aligned",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "ai_result": "provisionally_aligned",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "ai_result": "provisionally_aligned",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "ai_result": "provisionally_aligned",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "ai_result": "provisionally_aligned",
+      "user_final_status": "not_run"
+    }
+  ],
+  "full_D02_conversation_completed": false,
+  "official_terminal_report_comparison": "not_yet_available",
+  "prior_WHOLE05_D02_U01_extended_to_this_output": false,
+  "new_output_user_final": "not_run",
+  "original_trial_regraded": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}
