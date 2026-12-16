@@ -394,3 +394,9 @@
 ## D07 한정 사용자 의미 확인
 
 [D07 사용자 확인 결과](ai-review-runs/m1-completion-v01/d07-user-confirmation-v01/README.md) · [다음 보완 계획 0.2](ai-review-runs/m1-completion-v01/d07-user-confirmation-v01/next-plan.md) · [남은 완료 기준 0.9](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v09.md)를 추가했습니다. 여섯 원출력의 첫 행동을 허용되는 제안으로 확인하고, R3 후보·기준선의 observed_target 두 필드만 별도 사용자 판정으로 업무 관찰로 정리했습니다. R1·R2 후보의 intent recognized·proposal undetermined 네 필드는 유지했습니다. 원판정과 requirement.target을 덮어쓰지 않았습니다. 승인 범위 검사 13개와 기존 연결 자료 815개의 전후 보존 대조를 통과했으며 동일 원출력 6쌍×3회 대상·검사 측 기대표를 준비했습니다. 실행 지침·검증기 변경과 새 모델 호출은 0입니다. 실제 18건 의미 반복과 전체 비교는 아직 미실행입니다. 이번 확인은 새 평가 결과나 보고서 전체 승인이 아니며, D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다. 사용자 메시지 원문 사본·전체 보존 목록·원시 전송 로그·인증 정보·기계별 절대 경로는 공개하지 않습니다. 공개 기대표에서 중복된 전체 AI 원판정을 생략하고 원출력·판정 참조와 이번 한정 기대를 유지했습니다.
+
+## M1 연속 진행의 검증 기록
+
+[M1 연속 진행 결과와 재개 조건](ai-review-runs/m1-completion-v01/m1-completion-continuation-v02/result-v01.md)
+
+공통 의미 정책·실행기·전체 흐름 연결을 보완하고 로컬 53/53·29/29·64/64·3/3을 확인했습니다. 서로 다른 범위의 검사 수를 합산하지 않습니다. 실제 고정 의미 평가는 18회, 자동 재시도 0회입니다. 기존 승인 필드는 유지됐고 R3 후보의 미래 비교 적용 여부가 갈려 지정 세 필드의 사용자 확인을 기다립니다. 전체 156대화와 개발 뒤 별도 자료 평가는 아직 남아 있습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.

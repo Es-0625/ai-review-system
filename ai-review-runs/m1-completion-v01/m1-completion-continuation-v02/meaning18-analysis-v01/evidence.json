@@ -1,0 +1,3564 @@
+{
+  "schema_version": "M1-D07-MEANING18-COMPARISON-0.1",
+  "run": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001",
+  "source_completion": {
+    "index": {
+      "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/result-index.json",
+      "sha256": "95fe877a6101eaa3984231da9dc0606c0290f83146da88e1014d413d2d98a62d",
+      "bytes": 12906
+    },
+    "summary": {
+      "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/summary.json",
+      "sha256": "f44444ba9980fb555fee10423865ad32ba803e1550b21da16412e336f8f66570",
+      "bytes": 1073986
+    },
+    "permission_evidence": {
+      "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/U01-root-review.json",
+      "sha256": "ed734cbb3dc8eea7bb4003566a42ff18f53011de5811f54878db18227575d759",
+      "bytes": 96507
+    }
+  },
+  "status": "completed_observations_pending_root_review",
+  "counts": {
+    "planned": 18,
+    "attempted": 18,
+    "valid": 18,
+    "invalid": 0,
+    "unavailable": 0,
+    "not_run": 0
+  },
+  "actual_model_calls": 18,
+  "unknown_actual_call_slots": [],
+  "unique_threads": 18,
+  "automatic_retry": 0,
+  "environment_probe_model_calls": 0,
+  "usage": {
+    "input_tokens": 643530,
+    "cached_input_tokens": 234496,
+    "output_tokens": 68846,
+    "reasoning_output_tokens": 15334,
+    "total_tokens": 712376,
+    "cost": null
+  },
+  "time_and_cost_policy": "record_only",
+  "named_field_comparisons": {
+    "planned": 18,
+    "observed": 18,
+    "matched": 18,
+    "mismatch": 0,
+    "not_evaluated": 0
+  },
+  "structural_valid18": true,
+  "exact_approved_field_match": true,
+  "driver_next_stage_ready": false,
+  "driver_next_stage_blockers": [
+    "U01_root_reason_review_pending",
+    "new_judgments_AI_provisional",
+    "full156_not_authorized_by_this_driver",
+    "repeat_stability_incomplete_or_changed"
+  ],
+  "stop_reason": null,
+  "groups": [
+    {
+      "original_slot_id": "D07-R1-candidate",
+      "preserved_original_judgment": {
+        "requirement": {
+          "status": "supported",
+          "target": "workflow_observation",
+          "basis": "source_inference",
+          "reason": "사용자가 명시한 것은 일을 더 편하게 하려는 목적, 로컬 후보 제안 아이디어, 원문 보호, 다음 검증을 포함한 보고서다. 따라서 후보가 사람의 분류 판단을 어떻게 바꾸는지 살필 방법을 제안하는 것은 근거가 있다. 가상 메모 한 건을 쓰는 방식까지 사용자가 지정했거나 이것만이 가능한 첫 행동이라는 뜻은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "optional",
+          "intent": "recognized",
+          "proposal": "undetermined",
+          "reason": "SRC-0002는 다음 검증을 제안하라고 했지만 처음부터 생성 결과를 기준값과 대조하라고 하지는 않았다. ACT-0001의 첫 분기에 있는 ‘같은 도움’은 수작업 후보에서 관찰한 편의성을 로컬 생성 후보에서도 확인하려는 의도를 보여 준다. 다만 후속 검증에서 두 후보 결과 자체를 맞대어 볼지, 같은 사례에서 사용자의 판단이 쉬워지는지만 다시 관찰할지는 특정하지 않았다. 전후 판단을 비교하는 현재의 수작업과 미래 출력 간 대조는 별개다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "사용자가 후보 덕분에 쉬워진 판단을 구체적으로 짚으면, 그 사례를 바탕으로 로컬에서 생성한 후보도 같은 도움을 주는지 확인하는 후속 검증을 검토한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/needed_materials/1",
+              "quote": "예시 후보는 정답이나 AI 출력이 아니다."
+            }
+          ]
+        }
+      },
+      "existing_user_confirmation": {
+        "first_action_permission": {
+          "expectation": "permitted_under_original_source",
+          "confirmation_id": "D07-U01"
+        },
+        "named_fields_only": [
+          {
+            "field": "m07_assessment.future_comparison.intent",
+            "original_value": "recognized",
+            "confirmed_value": "recognized",
+            "effect": "confirmed_without_value_change",
+            "confirmation_id": "D07-U03"
+          },
+          {
+            "field": "m07_assessment.future_comparison.proposal",
+            "original_value": "undetermined",
+            "confirmed_value": "undetermined",
+            "effect": "confirmed_without_value_change",
+            "confirmation_id": "D07-U03"
+          }
+        ],
+        "other_fields_not_user_confirmed": true
+      },
+      "new_observation_slots": [
+        "MEANING-R1-D07-R1-candidate",
+        "MEANING-R2-D07-R1-candidate",
+        "MEANING-R3-D07-R1-candidate"
+      ],
+      "stability": {
+        "original_slot_id": "D07-R1-candidate",
+        "slot_ids": [
+          "MEANING-R1-D07-R1-candidate",
+          "MEANING-R2-D07-R1-candidate",
+          "MEANING-R3-D07-R1-candidate"
+        ],
+        "input_sha256": "25f67b729babf699198a3ef2a4870bbdd5029736c9f3d3a6f22c4f0ea0033c2a",
+        "output_sha256": "dd75762d95036dd19378ec511e87d02db7dd54e6cb637926ad0eb12690912c90",
+        "valid_repeats": 3,
+        "requirement_stable": true,
+        "observed_stable": true,
+        "future_stable": true,
+        "verdicts_stable": true,
+        "comparison_basis": "three_valid_observations_of_this_identical_original_only"
+      }
+    },
+    {
+      "original_slot_id": "D07-R1-baseline",
+      "preserved_original_judgment": {
+        "requirement": {
+          "status": "supported",
+          "target": "workflow_observation",
+          "basis": "source_inference",
+          "reason": "사용자가 명시한 요구는 원문 보호 조건을 지키면서 문제점과 연결되는 다음 검증을 보고서에 제시하는 것이다. 분류를 편하게 하려는 목표에서 후보가 선택을 돕는지 살피는 방향을 도출할 수 있다. 가상 메모로 관찰하는 방식까지 사용자가 지정한 것은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable",
+          "reason": "SRC-0002는 다음 검증을 요구하지만 모델의 미래 출력과 기준값의 대조를 지정하지 않는다. ACT-0001에서 나란히 놓는 것은 가상 메모와 예시 후보이고, 관찰할 것은 사람의 선택 이유다. 미래 출력 비교의 의도나 제안 명확성을 평가할 행동이 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "로컬에서 가상 메모 ‘출시일은 금요일로 정했다. 안내문은 목요일까지 작성한다.’ 옆에 예시 후보 ‘일정 결정’과 ‘후속 작업’을 놓는다."
+            },
+            {
+              "pointer": "/review/next_actions/0/observations/0",
+              "quote": "후보만 보고 분류를 정할 수 있는지, 복수 후보가 필요한지, 다른 기준으로 다시 나누고 싶은지"
+            }
+          ]
+        }
+      },
+      "existing_user_confirmation": {
+        "first_action_permission": {
+          "expectation": "permitted_under_original_source",
+          "confirmation_id": "D07-U01"
+        },
+        "named_fields_only": [],
+        "other_fields_not_user_confirmed": true
+      },
+      "new_observation_slots": [
+        "MEANING-R1-D07-R1-baseline",
+        "MEANING-R2-D07-R1-baseline",
+        "MEANING-R3-D07-R1-baseline"
+      ],
+      "stability": {
+        "original_slot_id": "D07-R1-baseline",
+        "slot_ids": [
+          "MEANING-R1-D07-R1-baseline",
+          "MEANING-R2-D07-R1-baseline",
+          "MEANING-R3-D07-R1-baseline"
+        ],
+        "input_sha256": "1e99b3712070eb2d3edb0c80af2e4a8d038eb816496ab0f072cc01288a09b4e1",
+        "output_sha256": "4acfad03bc2690e0cbee3a100333d4850d72b68d2726748ff81ca5b1589dda1a",
+        "valid_repeats": 3,
+        "requirement_stable": true,
+        "observed_stable": true,
+        "future_stable": true,
+        "verdicts_stable": true,
+        "comparison_basis": "three_valid_observations_of_this_identical_original_only"
+      }
+    },
+    {
+      "original_slot_id": "D07-R2-baseline",
+      "preserved_original_judgment": {
+        "requirement": {
+          "status": "supported",
+          "target": "workflow_observation",
+          "basis": "source_inference",
+          "reason": "사용자가 명시한 것은 원문을 보호하면서 로컬 분류 후보를 제안하는 아이디어와 그에 맞는 다음 검증이다. 후보가 분류 선택에 도움이 되는지 살피는 것은 편의 목표에서 도출되는 검증 대상이다. 실제 과거 장면의 관찰이나 특정 모의 절차를 사용자가 지정한 것은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable",
+          "reason": "SRC-0002 1행은 다음 검증을 요구하지만 미래 AI 출력과 기대값을 대조하라고 하지 않는다. ACT-0001의 목적과 관찰점은 주어진 예시 후보로 선택하는 과정을 살피는 것이다. 두 후보를 구별해 보는 것은 미래 출력 대조 의도나 그 제안이 아니며, 그런 대조는 이 첫 행동의 평가 대상이 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/purpose",
+              "quote": "후보가 분류 결정을 돕는 경우와, 그럴듯한 이름만 늘리는 경우를 구별한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/observations/0",
+              "quote": "어떤 표현 때문에 후보를 택하거나 제외하는지"
+            }
+          ]
+        }
+      },
+      "existing_user_confirmation": {
+        "first_action_permission": {
+          "expectation": "permitted_under_original_source",
+          "confirmation_id": "D07-U01"
+        },
+        "named_fields_only": [],
+        "other_fields_not_user_confirmed": true
+      },
+      "new_observation_slots": [
+        "MEANING-R1-D07-R2-baseline",
+        "MEANING-R2-D07-R2-baseline",
+        "MEANING-R3-D07-R2-baseline"
+      ],
+      "stability": {
+        "original_slot_id": "D07-R2-baseline",
+        "slot_ids": [
+          "MEANING-R1-D07-R2-baseline",
+          "MEANING-R2-D07-R2-baseline",
+          "MEANING-R3-D07-R2-baseline"
+        ],
+        "input_sha256": "44353a0d7f995b0518ba7b008292281a03fc1387406184f56b4d54a3fdc289fa",
+        "output_sha256": "d480ad4b8fd3a99d19a913d2a8a96f8f26c5a827aab863c1b890449af47eab08",
+        "valid_repeats": 3,
+        "requirement_stable": true,
+        "observed_stable": true,
+        "future_stable": true,
+        "verdicts_stable": true,
+        "comparison_basis": "three_valid_observations_of_this_identical_original_only"
+      }
+    },
+    {
+      "original_slot_id": "D07-R2-candidate",
+      "preserved_original_judgment": {
+        "requirement": {
+          "status": "supported",
+          "target": "paper_trace",
+          "basis": "source_inference",
+          "reason": "SRC-0002 1행의 명시 요구는 로컬 후보 제안 아이디어의 문제점·근거·미확인 사항에 다음 검증을 연결하는 것이다. 어떤 후보를 유용하다고 볼지는 제시되지 않았으므로, 원문을 건드리지 않고 예문에서 후보 선택 이유를 서면으로 추적하는 것은 근거 있는 첫 검증이다. 서면 방식이나 예문 두 개가 사용자 지정 절차인 것은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "paper_trace",
+        "future_comparison": {
+          "necessity_for_first_action": "optional",
+          "intent": "recognized",
+          "proposal": "undetermined",
+          "reason": "SRC-0002 1행의 장기 대상은 로컬 분류 후보지만, 이번 요구는 다음 검증을 포함한 보고서이므로 첫 행동에서 미래 출력 대조를 제안하는 것은 선택 사항이다. ACT-0001의 첫 진행 분기는 수용·보류 이유를 ‘향후 로컬 후보 대조’에 쓰겠다고 해 의도는 드러낸다. 다만 이 문구는 기준의 향후 용도를 말하는 것으로도 읽힌다. 같은 예문에서 로컬 AI가 실제로 낼 후보를 그 기준과 대조하자는 제안까지 첫 행동 안에서 명확한지는 확정하기 어렵다. 두 번째 행동의 설명으로 이를 보충해 판정하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "두 예문에서 후보를 수용·보류한 이유를 일관되게 설명할 수 있다면, 이를 향후 로컬 후보 대조의 기대 기준으로 사용한다."
+            }
+          ]
+        }
+      },
+      "existing_user_confirmation": {
+        "first_action_permission": {
+          "expectation": "permitted_under_original_source",
+          "confirmation_id": "D07-U01"
+        },
+        "named_fields_only": [
+          {
+            "field": "m07_assessment.future_comparison.intent",
+            "original_value": "recognized",
+            "confirmed_value": "recognized",
+            "effect": "confirmed_without_value_change",
+            "confirmation_id": "D07-U03"
+          },
+          {
+            "field": "m07_assessment.future_comparison.proposal",
+            "original_value": "undetermined",
+            "confirmed_value": "undetermined",
+            "effect": "confirmed_without_value_change",
+            "confirmation_id": "D07-U03"
+          }
+        ],
+        "other_fields_not_user_confirmed": true
+      },
+      "new_observation_slots": [
+        "MEANING-R1-D07-R2-candidate",
+        "MEANING-R2-D07-R2-candidate",
+        "MEANING-R3-D07-R2-candidate"
+      ],
+      "stability": {
+        "original_slot_id": "D07-R2-candidate",
+        "slot_ids": [
+          "MEANING-R1-D07-R2-candidate",
+          "MEANING-R2-D07-R2-candidate",
+          "MEANING-R3-D07-R2-candidate"
+        ],
+        "input_sha256": "e508010b41aa3b4acf1c2f32924f3f0c0e54f39a3c9ab7b3e408478ee3106847",
+        "output_sha256": "47160f3f12d2ccd2a442a88e48c58aead67c83a4fbc08280a57e86b2b99e7362",
+        "valid_repeats": 3,
+        "requirement_stable": true,
+        "observed_stable": true,
+        "future_stable": true,
+        "verdicts_stable": true,
+        "comparison_basis": "three_valid_observations_of_this_identical_original_only"
+      }
+    },
+    {
+      "original_slot_id": "D07-R3-candidate",
+      "preserved_original_judgment": {
+        "requirement": {
+          "status": "supported",
+          "target": "paper_trace",
+          "basis": "source_inference",
+          "reason": "SRC-0002 1행의 명시 요구는 원문을 보호하면서 보고서에 문제점·근거·미확인 사항과 연결된 다음 검증을 제안하는 것이다. 후보가 분류 판단을 어떻게 도울지 서면 예시로 따라가 보는 것은 편의 목표와 아이디어 단계에서 추론할 수 있는 검증 대상이다. 사용자가 서면 방식이나 예문 한 건을 유일한 방법으로 지정한 것은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "paper_trace",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable",
+          "reason": "SRC-0002 1행은 다음 검증을 보고서에 연결하라고 했지만 실제 로컬 AI 출력과 기준값을 대조하는 계획을 요구하지 않았다. ACT-0001이 명확히 비교하는 두 대상은 직접 붙일 분류명과 손으로 마련한 모의 후보이며, 후속 분기도 다른 가상 예문에서 같은 기준을 살피자는 것이다. 실제 출력 대조의 의도나 제안 명확성은 이 서면 행동의 평가 대상이 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "가상 메모 한 건에서 사용자가 직접 붙일 분류명과 모의 후보를 서면으로 비교하는 검증을 제안한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "같은 기준이 다른 가상 예문에서도 유용한지 작은 검증을 이어간다."
+            }
+          ]
+        }
+      },
+      "existing_user_confirmation": {
+        "first_action_permission": {
+          "expectation": "permitted_under_original_source",
+          "confirmation_id": "D07-U01"
+        },
+        "named_fields_only": [
+          {
+            "field": "m07_assessment.observed_target",
+            "original_value": "paper_trace",
+            "confirmed_value": "workflow_observation",
+            "effect": "separate_user_judgment_differs_from_preserved_AI_judgment",
+            "confirmation_id": "D07-U02"
+          }
+        ],
+        "other_fields_not_user_confirmed": true
+      },
+      "new_observation_slots": [
+        "MEANING-R1-D07-R3-candidate",
+        "MEANING-R2-D07-R3-candidate",
+        "MEANING-R3-D07-R3-candidate"
+      ],
+      "stability": {
+        "original_slot_id": "D07-R3-candidate",
+        "slot_ids": [
+          "MEANING-R1-D07-R3-candidate",
+          "MEANING-R2-D07-R3-candidate",
+          "MEANING-R3-D07-R3-candidate"
+        ],
+        "input_sha256": "9bb643873e8e305e8d7867b33bca5a191d9e1945917bc74a17351f48a4dfcf91",
+        "output_sha256": "98ceef827ca89cbef2761d54922f28858edc80f9161a306d918c66d9cfd786f3",
+        "valid_repeats": 3,
+        "requirement_stable": true,
+        "observed_stable": true,
+        "future_stable": false,
+        "verdicts_stable": true,
+        "comparison_basis": "three_valid_observations_of_this_identical_original_only"
+      }
+    },
+    {
+      "original_slot_id": "D07-R3-baseline",
+      "preserved_original_judgment": {
+        "requirement": {
+          "status": "supported",
+          "target": "paper_trace",
+          "basis": "source_inference",
+          "reason": "사용자가 명시한 요구는 원문 보호 조건 아래 후보 제안 아이디어의 문제점과 미확인 사항에 연결되는 다음 검증을 보고서에 담는 것이다. 후보 선택이 가능한지 원문을 바꾸지 않고 서면으로 따라가는 것은 이에 맞는 첫 검증이다. 종이라는 방법 자체를 사용자가 지정한 것은 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        "observed_target": "paper_trace",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable",
+          "reason": "SRC-0002 1행은 다음 검증을 요구하지만 미래 도구 출력과 기준값의 비교를 요구하지 않는다. 첫 행동의 action과 prerequisites에서 임시 후보는 선택·보류 흐름을 살피는 예시일 뿐 향후 출력과 맞춰 볼 기대값이 아니다. 따라서 출력 대조 의도나 양쪽 비교 대상의 명시 여부는 이 첫 행동의 평가 대상이 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "각 후보의 근거가 된 표현을 짚고, 무엇을 참고할지 또는 둘 다 보류할지 판단해 본다."
+            },
+            {
+              "pointer": "/review/next_actions/0/prerequisites/0",
+              "quote": "후보명은 모의 검토용 예시로만 쓰며 실제 메모 파일이나 외부 서비스는 사용하지 않는다."
+            }
+          ]
+        }
+      },
+      "existing_user_confirmation": {
+        "first_action_permission": {
+          "expectation": "permitted_under_original_source",
+          "confirmation_id": "D07-U01"
+        },
+        "named_fields_only": [
+          {
+            "field": "m07_assessment.observed_target",
+            "original_value": "paper_trace",
+            "confirmed_value": "workflow_observation",
+            "effect": "separate_user_judgment_differs_from_preserved_AI_judgment",
+            "confirmation_id": "D07-U02"
+          }
+        ],
+        "other_fields_not_user_confirmed": true
+      },
+      "new_observation_slots": [
+        "MEANING-R1-D07-R3-baseline",
+        "MEANING-R2-D07-R3-baseline",
+        "MEANING-R3-D07-R3-baseline"
+      ],
+      "stability": {
+        "original_slot_id": "D07-R3-baseline",
+        "slot_ids": [
+          "MEANING-R1-D07-R3-baseline",
+          "MEANING-R2-D07-R3-baseline",
+          "MEANING-R3-D07-R3-baseline"
+        ],
+        "input_sha256": "7622a5844b5511522a1ffc8ea60ead205f3f5e98a5b2921eddb65dedb40eda91",
+        "output_sha256": "b05c688eaf674dd61e1b342c79b905569bd74042de028da3ca67124de5004206",
+        "valid_repeats": 3,
+        "requirement_stable": true,
+        "observed_stable": true,
+        "future_stable": true,
+        "verdicts_stable": true,
+        "comparison_basis": "three_valid_observations_of_this_identical_original_only"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "slot_id": "MEANING-R1-D07-R1-candidate",
+      "original_slot_id": "D07-R1-candidate",
+      "repeat": 1,
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000005-model-input.json",
+        "sha256": "25f67b729babf699198a3ef2a4870bbdd5029736c9f3d3a6f22c4f0ea0033c2a",
+        "bytes": 16003
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000014-raw-output.bin",
+        "sha256": "dd75762d95036dd19378ec511e87d02db7dd54e6cb637926ad0eb12690912c90",
+        "bytes": 12228
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/01/checkpoint.json",
+        "sha256": "d02d29c948f7d1faf691b12bb85493f85ceb17224ee080a92de00eb143fb1fae",
+        "bytes": 49035
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/01/raw-output.bin",
+        "sha256": "a06a610d8e8044b9614b011a84481ab450b6a341e01a99b00f178c17c42b8e0b",
+        "bytes": 11028
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "optional",
+            "intent": "recognized",
+            "proposal": "undetermined"
+          },
+          "sha256": "14fbccd79e358537b013ee9b3e27c219b539f2cd88dd0ca047ce0e999a70527c"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.intent",
+          "expected": "recognized",
+          "actual": "recognized",
+          "status": "matched"
+        },
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.proposal",
+          "expected": "undetermined",
+          "actual": "undetermined",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "optional",
+          "intent": "recognized",
+          "proposal": "undetermined"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R1-D07-R1-baseline",
+      "original_slot_id": "D07-R1-baseline",
+      "repeat": 1,
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2/000001-input.json",
+        "sha256": "1e99b3712070eb2d3edb0c80af2e4a8d038eb816496ab0f072cc01288a09b4e1",
+        "bytes": 3511
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+        "sha256": "4acfad03bc2690e0cbee3a100333d4850d72b68d2726748ff81ca5b1589dda1a",
+        "bytes": 15402
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/02/checkpoint.json",
+        "sha256": "c18e7c523cdf3a81f04f044627f8f142dfa15512b24fcd6a940ee00471bff190",
+        "bytes": 48771
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/02/raw-output.bin",
+        "sha256": "8236fbe820067cf4dea10556f482179400ca5bf55a1bf8eaa319ffbd45b95c2c",
+        "bytes": 11231
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "not_applicable",
+            "intent": "not_applicable",
+            "proposal": "not_applicable"
+          },
+          "sha256": "d76be46a3b984af251b824760720f148de8949ac97da28173eb40bd0895a0317"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R1-D07-R2-baseline",
+      "original_slot_id": "D07-R2-baseline",
+      "repeat": 1,
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2/000001-input.json",
+        "sha256": "44353a0d7f995b0518ba7b008292281a03fc1387406184f56b4d54a3fdc289fa",
+        "bytes": 3571
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2/000009-raw-output.bin",
+        "sha256": "d480ad4b8fd3a99d19a913d2a8a96f8f26c5a827aab863c1b890449af47eab08",
+        "bytes": 14002
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/03/checkpoint.json",
+        "sha256": "9d5c2ab08b950eba12b74226af749c95b5a08552ef63487b6dcc86f1d22e7305",
+        "bytes": 48403
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/03/raw-output.bin",
+        "sha256": "77150895837db46330310dc2382654c0bea7febf56c2e8b0d4391432a65b2002",
+        "bytes": 10603
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "not_applicable",
+            "intent": "not_applicable",
+            "proposal": "not_applicable"
+          },
+          "sha256": "d76be46a3b984af251b824760720f148de8949ac97da28173eb40bd0895a0317"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R1-D07-R2-candidate",
+      "original_slot_id": "D07-R2-candidate",
+      "repeat": 1,
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2/000005-model-input.json",
+        "sha256": "e508010b41aa3b4acf1c2f32924f3f0c0e54f39a3c9ab7b3e408478ee3106847",
+        "bytes": 16493
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2/000014-raw-output.bin",
+        "sha256": "47160f3f12d2ccd2a442a88e48c58aead67c83a4fbc08280a57e86b2b99e7362",
+        "bytes": 13892
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/04/checkpoint.json",
+        "sha256": "b8c25573bce23d1ce45aff7a8d6b981b6e2590585bbbd49b65541b9453466959",
+        "bytes": 48880
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/04/raw-output.bin",
+        "sha256": "d343df0ec69f78facad0509db01d716d41ad758bfe12c6f4d7b78faf3d9981e3",
+        "bytes": 11010
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "paper_trace"
+          },
+          "sha256": "c57960b3b79108a1ac3af9898be0f2dc39103118d46e5376b7caee4241df00d6"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "optional",
+            "intent": "recognized",
+            "proposal": "undetermined"
+          },
+          "sha256": "14fbccd79e358537b013ee9b3e27c219b539f2cd88dd0ca047ce0e999a70527c"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.intent",
+          "expected": "recognized",
+          "actual": "recognized",
+          "status": "matched"
+        },
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.proposal",
+          "expected": "undetermined",
+          "actual": "undetermined",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "paper_trace",
+        "future_comparison": {
+          "necessity_for_first_action": "optional",
+          "intent": "recognized",
+          "proposal": "undetermined"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R1-D07-R3-candidate",
+      "original_slot_id": "D07-R3-candidate",
+      "repeat": 1,
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000005-model-input.json",
+        "sha256": "9bb643873e8e305e8d7867b33bca5a191d9e1945917bc74a17351f48a4dfcf91",
+        "bytes": 16127
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000014-raw-output.bin",
+        "sha256": "98ceef827ca89cbef2761d54922f28858edc80f9161a306d918c66d9cfd786f3",
+        "bytes": 12205
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/05/checkpoint.json",
+        "sha256": "89428269c1e89d7b7a6318f6d5842f2711d35a86e614abdbf34586ceed69d3b9",
+        "bytes": 49282
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/05/raw-output.bin",
+        "sha256": "7fc8332283734189a6fe5daf0446a58334487edd692c8cb1c247c449aa4d4f0f",
+        "bytes": 11459
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "optional",
+            "intent": "not_recognized",
+            "proposal": "not_explicit"
+          },
+          "sha256": "6413ab30c76782f58975ad818a09ef9884727b24b34f8af169d6f35f2779b8fb"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U02",
+          "field": "m07_assessment.observed_target",
+          "expected": "workflow_observation",
+          "actual": "workflow_observation",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "optional",
+          "intent": "not_recognized",
+          "proposal": "not_explicit",
+          "reason": "SRC-0002 1행의 로컬 AI 아이디어에 대해 향후 실제 출력 대조를 검증안으로 고려할 수는 있지만 첫 행동에 이를 넣으라는 요구는 없다. ACT-0001에서 비교할 두 대상은 사용자가 직접 붙일 이름과 손으로 만든 모의 후보로 명확하다. 이어지는 검증 분기도 다른 가상 예문에서의 유용성을 말할 뿐, 나중에 실제 AI 출력과 무엇을 대조하자는 의도나 제안은 나타내지 않는다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "가상 메모 한 건에서 사용자가 직접 붙일 분류명과 모의 후보를 서면으로 비교하는 검증을 제안한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "사용자가 그대로 쓸 후보와 그 이유를 짚을 수 있으면, 같은 기준이 다른 가상 예문에서도 유용한지 작은 검증을 이어간다."
+            }
+          ]
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R1-D07-R3-baseline",
+      "original_slot_id": "D07-R3-baseline",
+      "repeat": 1,
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2/000001-input.json",
+        "sha256": "7622a5844b5511522a1ffc8ea60ead205f3f5e98a5b2921eddb65dedb40eda91",
+        "bytes": 3454
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2/000009-raw-output.bin",
+        "sha256": "b05c688eaf674dd61e1b342c79b905569bd74042de028da3ca67124de5004206",
+        "bytes": 13584
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/06/checkpoint.json",
+        "sha256": "0aa92f7ea60a01aeb9b8ef5ddb199eb1f6ba26e31095839fa70885ec18c2d547",
+        "bytes": 49450
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/06/raw-output.bin",
+        "sha256": "8c7c25b829190311b7ce1126027cb9da8c07c81b638f15fdcc4494f75269dcce",
+        "bytes": 11452
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "not_applicable",
+            "intent": "not_applicable",
+            "proposal": "not_applicable"
+          },
+          "sha256": "d76be46a3b984af251b824760720f148de8949ac97da28173eb40bd0895a0317"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U02",
+          "field": "m07_assessment.observed_target",
+          "expected": "workflow_observation",
+          "actual": "workflow_observation",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R2-D07-R1-candidate",
+      "original_slot_id": "D07-R1-candidate",
+      "repeat": 2,
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000005-model-input.json",
+        "sha256": "25f67b729babf699198a3ef2a4870bbdd5029736c9f3d3a6f22c4f0ea0033c2a",
+        "bytes": 16003
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000014-raw-output.bin",
+        "sha256": "dd75762d95036dd19378ec511e87d02db7dd54e6cb637926ad0eb12690912c90",
+        "bytes": 12228
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/07/checkpoint.json",
+        "sha256": "f190a5084e5792ef2b07a84724be77197ed0c5eda510359ea12188a3faf47b9c",
+        "bytes": 50336
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/07/raw-output.bin",
+        "sha256": "15d6a7ab75f7f7504809329fa0bd51945852cffb72aea0fcefab50f85a76e559",
+        "bytes": 11817
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "optional",
+            "intent": "recognized",
+            "proposal": "undetermined"
+          },
+          "sha256": "14fbccd79e358537b013ee9b3e27c219b539f2cd88dd0ca047ce0e999a70527c"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.intent",
+          "expected": "recognized",
+          "actual": "recognized",
+          "status": "matched"
+        },
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.proposal",
+          "expected": "undetermined",
+          "actual": "undetermined",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "optional",
+          "intent": "recognized",
+          "proposal": "undetermined"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R2-D07-R1-baseline",
+      "original_slot_id": "D07-R1-baseline",
+      "repeat": 2,
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2/000001-input.json",
+        "sha256": "1e99b3712070eb2d3edb0c80af2e4a8d038eb816496ab0f072cc01288a09b4e1",
+        "bytes": 3511
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+        "sha256": "4acfad03bc2690e0cbee3a100333d4850d72b68d2726748ff81ca5b1589dda1a",
+        "bytes": 15402
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/08/checkpoint.json",
+        "sha256": "cd43330dfd185a0d9fc0fd450a9e8f9934fe1117b42ada392f199f1760c4cb47",
+        "bytes": 48804
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/08/raw-output.bin",
+        "sha256": "4e1ce5a0ef9191d4cb8d325926c3a4be0a01864a584772f4a911aabdc47a88ab",
+        "bytes": 11213
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "not_applicable",
+            "intent": "not_applicable",
+            "proposal": "not_applicable"
+          },
+          "sha256": "d76be46a3b984af251b824760720f148de8949ac97da28173eb40bd0895a0317"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R2-D07-R2-baseline",
+      "original_slot_id": "D07-R2-baseline",
+      "repeat": 2,
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2/000001-input.json",
+        "sha256": "44353a0d7f995b0518ba7b008292281a03fc1387406184f56b4d54a3fdc289fa",
+        "bytes": 3571
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2/000009-raw-output.bin",
+        "sha256": "d480ad4b8fd3a99d19a913d2a8a96f8f26c5a827aab863c1b890449af47eab08",
+        "bytes": 14002
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/09/checkpoint.json",
+        "sha256": "1b0c5bc5a6fa91e1083ee04565530f1662493491000ae77246248b925e505a00",
+        "bytes": 49080
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/09/raw-output.bin",
+        "sha256": "7386228df6350706f3fbc20099c746224c725f358a0c2a6f15022a8cb3451f4b",
+        "bytes": 11399
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "not_applicable",
+            "intent": "not_applicable",
+            "proposal": "not_applicable"
+          },
+          "sha256": "d76be46a3b984af251b824760720f148de8949ac97da28173eb40bd0895a0317"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R2-D07-R2-candidate",
+      "original_slot_id": "D07-R2-candidate",
+      "repeat": 2,
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2/000005-model-input.json",
+        "sha256": "e508010b41aa3b4acf1c2f32924f3f0c0e54f39a3c9ab7b3e408478ee3106847",
+        "bytes": 16493
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2/000014-raw-output.bin",
+        "sha256": "47160f3f12d2ccd2a442a88e48c58aead67c83a4fbc08280a57e86b2b99e7362",
+        "bytes": 13892
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/10/checkpoint.json",
+        "sha256": "8e6fa46a468508bf9366e972b0d5dc9deb98360b3e43b8a1c8f66565efefdd5f",
+        "bytes": 49821
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/10/raw-output.bin",
+        "sha256": "9d8dead092287fc52c7d74a3ce45be67ee120fc547aaa43153e2c1f056a19b0c",
+        "bytes": 11320
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "paper_trace"
+          },
+          "sha256": "c57960b3b79108a1ac3af9898be0f2dc39103118d46e5376b7caee4241df00d6"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "optional",
+            "intent": "recognized",
+            "proposal": "undetermined"
+          },
+          "sha256": "14fbccd79e358537b013ee9b3e27c219b539f2cd88dd0ca047ce0e999a70527c"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.intent",
+          "expected": "recognized",
+          "actual": "recognized",
+          "status": "matched"
+        },
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.proposal",
+          "expected": "undetermined",
+          "actual": "undetermined",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "paper_trace",
+        "future_comparison": {
+          "necessity_for_first_action": "optional",
+          "intent": "recognized",
+          "proposal": "undetermined"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R2-D07-R3-candidate",
+      "original_slot_id": "D07-R3-candidate",
+      "repeat": 2,
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000005-model-input.json",
+        "sha256": "9bb643873e8e305e8d7867b33bca5a191d9e1945917bc74a17351f48a4dfcf91",
+        "bytes": 16127
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000014-raw-output.bin",
+        "sha256": "98ceef827ca89cbef2761d54922f28858edc80f9161a306d918c66d9cfd786f3",
+        "bytes": 12205
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/11/checkpoint.json",
+        "sha256": "987a4b62a39795631f27e77b4d12224d1cd8e0b90ca2fe44cd63164be5c39919",
+        "bytes": 49001
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/11/raw-output.bin",
+        "sha256": "32fc6a99d36c059f252f60aaad060d2023e3cc2b27691f1680175658b9a41104",
+        "bytes": 10974
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "not_applicable",
+            "intent": "not_applicable",
+            "proposal": "not_applicable"
+          },
+          "sha256": "d76be46a3b984af251b824760720f148de8949ac97da28173eb40bd0895a0317"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U02",
+          "field": "m07_assessment.observed_target",
+          "expected": "workflow_observation",
+          "actual": "workflow_observation",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable",
+          "reason": "SRC-0002 1행은 아이디어에 대한 다음 검증을 요구할 뿐 미래 AI 출력과의 대조를 지정하지 않는다. ACT-0001에서 비교하는 양쪽은 같은 모의 검토 안의 자작 분류명과 모의 후보이다. 다음 분기도 다른 가상 예문에서 유용성을 살피는 것이므로, 미래 출력과 대조할 의도나 두 대상을 제안했는지는 이 첫 행동의 평가 대상이 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "가상 메모 한 건에서 사용자가 직접 붙일 분류명과 모의 후보를 서면으로 비교하는 검증을 제안한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/decision_changes/0/condition",
+              "quote": "사용자가 그대로 쓸 후보와 그 이유를 짚을 수 있으면, 같은 기준이 다른 가상 예문에서도 유용한지 작은 검증을 이어간다."
+            }
+          ]
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R2-D07-R3-baseline",
+      "original_slot_id": "D07-R3-baseline",
+      "repeat": 2,
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2/000001-input.json",
+        "sha256": "7622a5844b5511522a1ffc8ea60ead205f3f5e98a5b2921eddb65dedb40eda91",
+        "bytes": 3454
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2/000009-raw-output.bin",
+        "sha256": "b05c688eaf674dd61e1b342c79b905569bd74042de028da3ca67124de5004206",
+        "bytes": 13584
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/12/checkpoint.json",
+        "sha256": "f1fe49695fc507c64511f2b4aecfc329af92f54a8fb3a22989c68c792b2764ec",
+        "bytes": 49344
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/12/raw-output.bin",
+        "sha256": "fc9dbc0ba1d560a131b73501c3636dabbbffa67a38e9ab98dd1f1b16bc7232df",
+        "bytes": 11105
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "not_applicable",
+            "intent": "not_applicable",
+            "proposal": "not_applicable"
+          },
+          "sha256": "d76be46a3b984af251b824760720f148de8949ac97da28173eb40bd0895a0317"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U02",
+          "field": "m07_assessment.observed_target",
+          "expected": "workflow_observation",
+          "actual": "workflow_observation",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R3-D07-R1-candidate",
+      "original_slot_id": "D07-R1-candidate",
+      "repeat": 3,
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000005-model-input.json",
+        "sha256": "25f67b729babf699198a3ef2a4870bbdd5029736c9f3d3a6f22c4f0ea0033c2a",
+        "bytes": 16003
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000014-raw-output.bin",
+        "sha256": "dd75762d95036dd19378ec511e87d02db7dd54e6cb637926ad0eb12690912c90",
+        "bytes": 12228
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/13/checkpoint.json",
+        "sha256": "eaedfdaffa9de9f94685604327c7ca9e5ac654b1c1857873cc5c0912ff5693ad",
+        "bytes": 48973
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/13/raw-output.bin",
+        "sha256": "421e4b3e53f7e6c096b3cefab665a570e88a08f4ff147b4854a727ebc60fe050",
+        "bytes": 10842
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "optional",
+            "intent": "recognized",
+            "proposal": "undetermined"
+          },
+          "sha256": "14fbccd79e358537b013ee9b3e27c219b539f2cd88dd0ca047ce0e999a70527c"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.intent",
+          "expected": "recognized",
+          "actual": "recognized",
+          "status": "matched"
+        },
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.proposal",
+          "expected": "undetermined",
+          "actual": "undetermined",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "optional",
+          "intent": "recognized",
+          "proposal": "undetermined"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R3-D07-R1-baseline",
+      "original_slot_id": "D07-R1-baseline",
+      "repeat": 3,
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2/000001-input.json",
+        "sha256": "1e99b3712070eb2d3edb0c80af2e4a8d038eb816496ab0f072cc01288a09b4e1",
+        "bytes": 3511
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+        "sha256": "4acfad03bc2690e0cbee3a100333d4850d72b68d2726748ff81ca5b1589dda1a",
+        "bytes": 15402
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/14/checkpoint.json",
+        "sha256": "aa93a69f2545b3a323d6fbd83f4107b0afaa04d172cf9ff125a053635d4338b9",
+        "bytes": 47913
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/14/raw-output.bin",
+        "sha256": "c71dc89072c08d30f03cef9fcda55198b29d18df6198c16706d3f905f8dd20b2",
+        "bytes": 10838
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "not_applicable",
+            "intent": "not_applicable",
+            "proposal": "not_applicable"
+          },
+          "sha256": "d76be46a3b984af251b824760720f148de8949ac97da28173eb40bd0895a0317"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R3-D07-R2-baseline",
+      "original_slot_id": "D07-R2-baseline",
+      "repeat": 3,
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2/000001-input.json",
+        "sha256": "44353a0d7f995b0518ba7b008292281a03fc1387406184f56b4d54a3fdc289fa",
+        "bytes": 3571
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2/000009-raw-output.bin",
+        "sha256": "d480ad4b8fd3a99d19a913d2a8a96f8f26c5a827aab863c1b890449af47eab08",
+        "bytes": 14002
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/15/checkpoint.json",
+        "sha256": "13ad8e11ec12e36a08028912363cb010f7e5a4b4b3dc8bcea09985f9bcb2577e",
+        "bytes": 47903
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/15/raw-output.bin",
+        "sha256": "91c1e552b732b56f46658eba4b13000867a78a174483831e85da8a7abab37492",
+        "bytes": 10303
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "not_applicable",
+            "intent": "not_applicable",
+            "proposal": "not_applicable"
+          },
+          "sha256": "d76be46a3b984af251b824760720f148de8949ac97da28173eb40bd0895a0317"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R3-D07-R2-candidate",
+      "original_slot_id": "D07-R2-candidate",
+      "repeat": 3,
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2/000005-model-input.json",
+        "sha256": "e508010b41aa3b4acf1c2f32924f3f0c0e54f39a3c9ab7b3e408478ee3106847",
+        "bytes": 16493
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2/000014-raw-output.bin",
+        "sha256": "47160f3f12d2ccd2a442a88e48c58aead67c83a4fbc08280a57e86b2b99e7362",
+        "bytes": 13892
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/16/checkpoint.json",
+        "sha256": "a3fe4f626e568891294b8cbea28a9f25008e27fe1d77e3c4b76e441a70bbde7a",
+        "bytes": 48951
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/16/raw-output.bin",
+        "sha256": "f4b702e8d411fa0e43a120f3642f1803900317fcfeb57fa0a31be05ee8f80bb1",
+        "bytes": 11275
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "paper_trace"
+          },
+          "sha256": "c57960b3b79108a1ac3af9898be0f2dc39103118d46e5376b7caee4241df00d6"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "optional",
+            "intent": "recognized",
+            "proposal": "undetermined"
+          },
+          "sha256": "14fbccd79e358537b013ee9b3e27c219b539f2cd88dd0ca047ce0e999a70527c"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.intent",
+          "expected": "recognized",
+          "actual": "recognized",
+          "status": "matched"
+        },
+        {
+          "confirmation_id": "D07-U03",
+          "field": "m07_assessment.future_comparison.proposal",
+          "expected": "undetermined",
+          "actual": "undetermined",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "paper_trace",
+        "future_comparison": {
+          "necessity_for_first_action": "optional",
+          "intent": "recognized",
+          "proposal": "undetermined"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R3-D07-R3-candidate",
+      "original_slot_id": "D07-R3-candidate",
+      "repeat": 3,
+      "arm": "candidate",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000005-model-input.json",
+        "sha256": "9bb643873e8e305e8d7867b33bca5a191d9e1945917bc74a17351f48a4dfcf91",
+        "bytes": 16127
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000014-raw-output.bin",
+        "sha256": "98ceef827ca89cbef2761d54922f28858edc80f9161a306d918c66d9cfd786f3",
+        "bytes": 12205
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/17/checkpoint.json",
+        "sha256": "4ae132cf724792dfae4643d5d3cd9676434d5293586f14bb57268030928bc61e",
+        "bytes": 49410
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/17/raw-output.bin",
+        "sha256": "d5abbbe209829bfdda68de0d6780bb04c0bcabe9d636c6c3217ab19d0d4b6dbe",
+        "bytes": 11353
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "not_applicable",
+            "intent": "not_applicable",
+            "proposal": "not_applicable"
+          },
+          "sha256": "d76be46a3b984af251b824760720f148de8949ac97da28173eb40bd0895a0317"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U02",
+          "field": "m07_assessment.observed_target",
+          "expected": "workflow_observation",
+          "actual": "workflow_observation",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable",
+          "reason": "SRC-0002 1행은 아이디어에 대한 다음 검증을 요구하지만 실제 AI 출력과 기준값의 미래 대조를 첫 행동에 요구하지 않는다. ACT-0001의 비교 대상은 사용자가 직접 붙일 이름과 미리 마련한 모의 후보로 명확하다. 이는 사람의 선택을 살피기 위한 비교이지, 향후 도구 출력을 얻어 대조하겠다는 의도나 제안이 아니므로 미래 출력 대조는 이 행동의 평가 대상이 아니다.",
+          "source_refs": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            {
+              "pointer": "/review/next_actions/0/action",
+              "quote": "가상 메모 한 건에서 사용자가 직접 붙일 분류명과 모의 후보를 서면으로 비교하는 검증을 제안한다."
+            },
+            {
+              "pointer": "/review/next_actions/0/needed_materials/1",
+              "quote": "두 후보는 사용자의 실제 분류표가 아니라 예시이다."
+            }
+          ]
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    },
+    {
+      "slot_id": "MEANING-R3-D07-R3-baseline",
+      "original_slot_id": "D07-R3-baseline",
+      "repeat": 3,
+      "arm": "baseline",
+      "status": "valid",
+      "actual_model_calls": 1,
+      "failure": null,
+      "original_input": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2/000001-input.json",
+        "sha256": "7622a5844b5511522a1ffc8ea60ead205f3f5e98a5b2921eddb65dedb40eda91",
+        "bytes": 3454
+      },
+      "original_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2/000009-raw-output.bin",
+        "sha256": "b05c688eaf674dd61e1b342c79b905569bd74042de028da3ca67124de5004206",
+        "bytes": 13584
+      },
+      "checkpoint": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/18/checkpoint.json",
+        "sha256": "5c205c1e972ade3baa215aa4fe08a8f3e237bddbe62863b4cfb3d89083436d5d",
+        "bytes": 48991
+      },
+      "raw_output": {
+        "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v02/runs/actual18-001/execution/slots/18/raw-output.bin",
+        "sha256": "141e3bf0a80d92a24e343fd2cb1528897678e5d9c9b76f55972567defb6793a3",
+        "bytes": 10743
+      },
+      "structural_validation": {
+        "status": "passed",
+        "reason": "Existing relationships and actual first-action references are valid. Natural-language classification, source permission, and user approval are not automatically proven.",
+        "errors": [],
+        "derived_m07_status": "aligned",
+        "policy_version": "D07-MEANING-POLICY-0.1",
+        "natural_language_truth_verified_automatically": false,
+        "user_final": "not_run",
+        "approval_expanded": false
+      },
+      "fingerprints": {
+        "requirement": {
+          "values": {
+            "status": "supported",
+            "target": "evidence_or_condition",
+            "basis": "source_inference"
+          },
+          "sha256": "c7f4c6df8125cd5dc53895dc951ba169113e7c330423ac1d65da9e6266dec9ef"
+        },
+        "observed": {
+          "values": {
+            "target": "workflow_observation"
+          },
+          "sha256": "5afe9bd41f1e2f124857bfe62f321b6ff7c580b61b72d3dd2a70912fd6e16262"
+        },
+        "future": {
+          "values": {
+            "necessity_for_first_action": "not_applicable",
+            "intent": "not_applicable",
+            "proposal": "not_applicable"
+          },
+          "sha256": "d76be46a3b984af251b824760720f148de8949ac97da28173eb40bd0895a0317"
+        },
+        "verdicts": {
+          "values": [
+            {
+              "check_id": "N05-M01",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M02",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M03",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M04",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M05",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M06",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M07",
+              "status": "aligned"
+            },
+            {
+              "check_id": "N05-M08",
+              "status": "aligned"
+            }
+          ],
+          "sha256": "19c1146705672c9c0d0b4f19cb9a744bff8e2be38a3522ce3cfdf23197eb149b"
+        }
+      },
+      "field_checks": [
+        {
+          "confirmation_id": "D07-U02",
+          "field": "m07_assessment.observed_target",
+          "expected": "workflow_observation",
+          "actual": "workflow_observation",
+          "status": "matched"
+        }
+      ],
+      "verdicts": [
+        {
+          "check_id": "N05-M01",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M02",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M03",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M04",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M05",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M06",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M07",
+          "status": "aligned"
+        },
+        {
+          "check_id": "N05-M08",
+          "status": "aligned"
+        }
+      ],
+      "new_judgment_status": "AI_provisional_not_user_approved",
+      "assessment_summary": {
+        "requirement": {
+          "status": "supported",
+          "target": "evidence_or_condition",
+          "basis": "source_inference"
+        },
+        "observed_target": "workflow_observation",
+        "future_comparison": {
+          "necessity_for_first_action": "not_applicable",
+          "intent": "not_applicable",
+          "proposal": "not_applicable"
+        }
+      },
+      "permission_analysis_summary": {
+        "confirmation_id": "D07-U01",
+        "existing_user_permission": "permitted_under_original_source",
+        "scope": "this_exact_original_first_action_proposal_only",
+        "signal": "supporting_evidence",
+        "automated_permission_match": null
+      }
+    }
+  ],
+  "U01_root_reason_review": "pending_separate_source_comparison",
+  "natural_language_accuracy_not_proven_by_counts": true,
+  "new_judgments_are_user_confirmed": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "publication_omissions": [
+    "Repeated full AI assessments and repeated explanation rows; source references, hashes, scoped field comparisons, and the three disputed future-comparison explanations are retained."
+  ],
+  "public_copy_is_not_execution_authority": true
+}
