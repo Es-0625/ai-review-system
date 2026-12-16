@@ -1,0 +1,1116 @@
+{
+  "schema_version": "M1-POLICY05-STOPPED-RUN-ANALYSIS-0.1",
+  "source_bindings": {
+    "driver": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-policy05-actual-v01/driver-summary.json",
+      "sha256": "e733847277d6c73792df0c0adf02c7d3c9b3cffa3eeab19102db0a4408c65a24",
+      "bytes": 2214
+    },
+    "evaluation": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-policy05-actual-v01/execution/records/000448-pair-result.json",
+      "sha256": "2195fb06bd1b87dc5fcb8a945f3455ef6ba5f117caba9a3cdbcbc4db272f20ab",
+      "bytes": 167319
+    },
+    "report": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-policy05-actual-v01/report-records/000001-wholeflow-report.json",
+      "sha256": "4521f2e9fa3b1b4a86548b25c608981d9f9960abe02be8f0095a1e38aa627746",
+      "bytes": 2338846
+    },
+    "plan": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-policy05-actual-v01/records/000002-actual-plan.json",
+      "sha256": "2796beb3ec84ea6cf2952a3f0137f29ff19309131aee8cc62527e0e9c3557c17",
+      "bytes": 47640
+    },
+    "failed_check": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-policy05-actual-v01/execution/D09-R1-baseline/conversation/turn-1/000011-output-check.json",
+      "sha256": "833c83a7a2ae49d00b87f2ee11d24706e105b9e19fe3ab9dc2daac7b686e0628",
+      "bytes": 1111
+    }
+  },
+  "native_exit_observed": {
+    "session_id": 49342,
+    "exit_code": 1,
+    "source": "parent tool completion"
+  },
+  "planned_conversations": 156,
+  "counts": {
+    "valid": 17,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 138,
+    "missing_record": 0
+  },
+  "actual_model_calls": 85,
+  "automatic_retries": 0,
+  "analysis_model_calls": 0,
+  "outer_driver_status": "unavailable",
+  "evaluation_status": "incomplete",
+  "outer_incomplete_assertion_is_not_slot_transport_unavailable": true,
+  "failed_slot": "D09-R1-baseline",
+  "failed_semantic_review": "not_run",
+  "failed_checks": [
+    {
+      "check_id": "M1-B04",
+      "status": "failed",
+      "errors": [
+        "SUM-0004: inference/proposal needs reasoning"
+      ]
+    },
+    {
+      "check_id": "M1-B05",
+      "status": "failed",
+      "errors": [
+        "request_coverage: must cover exactly the required SUM set once each."
+      ]
+    },
+    {
+      "check_id": "M1-B06",
+      "status": "failed",
+      "errors": [
+        "next_actions: first kind does not match disposition."
+      ]
+    }
+  ],
+  "new_slots_after_failure": 0,
+  "repeat_groups": {
+    "planned": 52,
+    "with_all_three_valid": 0
+  },
+  "variant_groups": {
+    "changed_condition": {
+      "planned": 24,
+      "structurally_compared": 0
+    },
+    "equivalent_expression": {
+      "planned": 24,
+      "structurally_compared": 0
+    }
+  },
+  "valid_report_checkpoints": 13,
+  "provisional_N05_row_status_counts": {
+    "aligned": 104
+  },
+  "shared_review_pairs": {
+    "planned": 78,
+    "available": 6,
+    "rows": [
+      {
+        "case_id": "D01",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      },
+      {
+        "case_id": "D02",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      },
+      {
+        "case_id": "D03",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      },
+      {
+        "case_id": "D04",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      },
+      {
+        "case_id": "D07",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      },
+      {
+        "case_id": "D08",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run"
+      }
+    ],
+    "not_unique_error_counts": true,
+    "generator_instruction_alignment_gap_limits_quality_comparison": true
+  },
+  "explicit_field_comparisons": {
+    "total": 93,
+    "mismatches": [
+      {
+        "slot_id": "D02-R1-candidate",
+        "checkpoint_id": "initial",
+        "key": "scope",
+        "expected": "supported",
+        "actual": "unclear",
+        "status": "failed"
+      }
+    ],
+    "original_expectations_changed": false,
+    "source_meaning_pending_scoped_user_confirmation": true
+  },
+  "slots": [
+    {
+      "slot_id": "D01-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 4
+    },
+    {
+      "slot_id": "D01-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 14
+    },
+    {
+      "slot_id": "D02-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 16
+    },
+    {
+      "slot_id": "D03-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 4
+    },
+    {
+      "slot_id": "D03-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D04-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 5
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 7
+    },
+    {
+      "slot_id": "D05-R1-candidate",
+      "status": "valid",
+      "terminal_state": "on_hold",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D05-R1-baseline",
+      "status": "valid",
+      "terminal_state": "on_hold",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D06-R1-baseline",
+      "status": "valid",
+      "terminal_state": "out_of_scope",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D06-R1-candidate",
+      "status": "valid",
+      "terminal_state": "out_of_scope",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D07-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 7
+    },
+    {
+      "slot_id": "D07-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 5
+    },
+    {
+      "slot_id": "D08-R1-baseline",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 2
+    },
+    {
+      "slot_id": "D08-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 4
+    },
+    {
+      "slot_id": "D09-R1-candidate",
+      "status": "valid",
+      "terminal_state": "completed",
+      "actual_model_calls": 4
+    },
+    {
+      "slot_id": "D09-R1-baseline",
+      "status": "invalid",
+      "terminal_state": "failed",
+      "actual_model_calls": 1
+    },
+    {
+      "slot_id": "D10-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D10-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D11-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D11-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D12-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D12-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R1-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R1-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D01-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D01-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D02-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D02-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D03-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D03-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D04-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D04-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D05-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D05-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D06-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D06-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D07-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D07-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D08-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D08-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D09-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D09-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D10-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D10-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D11-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D11-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D12-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D12-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R2-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R2-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D01-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D01-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D02-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D02-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D03-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D03-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D04-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D04-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D05-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D05-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D06-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D06-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D07-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D07-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D08-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D08-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D09-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D09-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D10-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D10-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D11-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D11-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D12-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D12-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D13-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D14-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D15-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D16-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D17-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "D18-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P01-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P02-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P03-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "P04-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X01-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X02-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X03-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R3-baseline",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    },
+    {
+      "slot_id": "X04-R3-candidate",
+      "status": "not_run",
+      "terminal_state": null,
+      "actual_model_calls": 0
+    }
+  ],
+  "overall_accuracy": "pending_user_confirmation",
+  "critical_error_count": null,
+  "overall_nonworsening": null,
+  "originals_modified": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

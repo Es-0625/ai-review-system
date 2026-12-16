@@ -1,5 +1,13 @@
 # 문서 색인
 
+**M1 미완료 · 전체 평가 종료: 유효 17, 무효 1, 미실행 138**
+
+[전체 평가 종료 결과와 재개 조건](ai-review-runs/m1-completion-v01/m1-completion-continuation-v06/wholeflow-terminal-summary-v01.md)
+
+고정 156대화의 실제 실행은 D09 기준선의 세 관계 검사 실패로 종료됐습니다. 호출 85회·자동 재시도 0회이며 실패 뒤 138개는 미실행입니다. 반복 완료 그룹은 0/52로 전체 일관성·정확성 통과가 아닙니다. 기준선 지침에 기존 검사 규칙을 연결하는 별도 보완과 D02 scope 한 필드의 사용자 확인이 남습니다. 과거 실패·기대·한정 확인은 보존합니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 · 정책0.5 전체 평가, 첫 일곱 비교쌍 유효**
 
 [첫 일곱 비교쌍 관측과 남은 확인](ai-review-runs/m1-completion-v01/m1-completion-continuation-v06/wholeflow-progress-first-seven-pairs-v01.md)
