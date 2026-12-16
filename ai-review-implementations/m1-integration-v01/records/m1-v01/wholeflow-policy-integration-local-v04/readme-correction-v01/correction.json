@@ -1,0 +1,77 @@
+{
+  "schema_version": "M1-POLICY04-README-CORRECTION-0.1",
+  "status": "corrected_and_read_only_verified",
+  "review_issue": "P3: README wording could imply that the 17 historical POL3 failure artifacts are included in the 38,347 inventoried originals.",
+  "scope": "One README preservation paragraph only. Existing products, proofs, tests, handoff and original inventory unchanged.",
+  "before_text": "All 38347 inventoried originals remain unchanged, including old 50/55 and 54/55 failures, historical strictParse failures, raw TAP and source snapshots.",
+  "after_text": "The existing 38,347 inventoried originals and a separate set of 17 historical POL3 failure artifacts remain unchanged. The 38,347 originals include the old 50/55 and 54/55 failures, raw TAP and source snapshots; the separate 17 artifacts preserve the historical strictParse failures. The two preservation sets have no overlapping files.",
+  "previous_readme_descriptor": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v04\\README.md",
+    "sha256": "500a870b1ddbc98d023bb7235273fa4252f00b36e94e912a4f34cf9371d271f7",
+    "bytes": 4643
+  },
+  "preserved_original_bytes": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v04\\readme-correction-v01\\README.before.md",
+    "sha256": "500a870b1ddbc98d023bb7235273fa4252f00b36e94e912a4f34cf9371d271f7",
+    "bytes": 4643
+  },
+  "current_readme": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v04\\README.md",
+    "sha256": "818662b3b625ded7bb042fc83965acbfcb3d5608f04e1861ebd4eaa05bdcc293",
+    "bytes": 4827
+  },
+  "unchanged_handoff": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v04\\handoff.json",
+    "sha256": "8c97045e544fd8bab28ac8e561af1e65fb7ddc1f87cba134348c309ed2281381",
+    "bytes": 31136
+  },
+  "unchanged_previous_inventory": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v04\\artifact-inventory.json",
+    "sha256": "866ec38b308ef22f962d7ce2c391684e18072ec46d39e1a074f72205c28c667a",
+    "bytes": 9659
+  },
+  "current_inventory": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v04\\artifact-inventory-v02.json",
+    "sha256": "b65146157ec7a530875f5dbd45f59f501a0badee4bfc40ee1c681d81f0b5584e",
+    "bytes": 10635
+  },
+  "set_evidence": {
+    "originals": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy-integration-local-v04\\preservation-before.json",
+      "sha256": "f046f36d5ab9844d96287ae62347653744b6450018f3299ac839e21d59e1ce3d",
+      "bytes": 14572588
+    },
+    "historical_POL3_failures": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy04-local-proof-v01\\historical-policy-failure-preservation.json",
+      "sha256": "9393c6b2cb040c0742edfe79b4976e07f63c78770cd79772c88e72bd45099856",
+      "bytes": 4887
+    },
+    "original_files": 38347,
+    "separate_historical_files": 17,
+    "overlap_files": 0
+  },
+  "verification": {
+    "only_expected_byte_substitution": true,
+    "original_bytes_preserved": true,
+    "handoff_unchanged": true,
+    "product_sources_unchanged": 14,
+    "entrypoints_unchanged": 2,
+    "prior_suite_artifact_descriptors_unchanged": [
+      55,
+      11,
+      3,
+      10
+    ],
+    "current_inventory_descriptors_match": true,
+    "tests_rerun": []
+  },
+  "actual_model_calls": 0,
+  "actual_probe_calls": 0,
+  "actual_auth_reads": 0,
+  "wholeflow_prepared": false,
+  "wholeflow_started": false,
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "R3_B": "undetermined",
+  "M1_complete": false
+}

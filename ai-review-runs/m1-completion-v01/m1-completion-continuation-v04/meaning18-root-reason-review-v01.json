@@ -1,0 +1,257 @@
+{
+  "schema_version": "M1-D07-U01-ROOT-REASON-REVIEW-0.2",
+  "status": "consistent_with_existing_U01_scope",
+  "review_kind": "AI_source_comparison_of_existing_scoped_user_permission",
+  "scope": "existing_U01_permission_for_six_exact_original_first_action_proposals_only",
+  "reviewed_originals": 6,
+  "reviewed_observations": 18,
+  "method": "Root read the six original first actions and all eighteen requirement and TARGET/USEFULNESS/SCOPE reasons; enum equality alone was not used as proof of permission.",
+  "not_user_confirmation_of_new_judgments": true,
+  "not_whole_M07_or_report_approval": true,
+  "U03_mismatches_and_requirement_basis_variation_not_resolved_by_this_review": true,
+  "refs": {
+    "comparison": {
+      "record_ref": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v04/meaning18-analysis-v01/evidence.json",
+      "sha256": "73ce5e02297db24157009f603235021973322a14fd09cae4672d57785e3201a7",
+      "bytes": 427124
+    },
+    "approved_scope": {
+      "record_ref": "ai-review-runs/m1-completion-v01/d07-u04-confirmation-v01/scoped-expectations.json",
+      "sha256": "0622bc4036fe296c042429eb346637970e02760d4ef240036c73babb369313f9",
+      "bytes": 53002
+    },
+    "prior_confirmation": {
+      "record_ref": "ai-review-runs/m1-completion-v01/d07-user-confirmation-v01/confirmation.json",
+      "sha256": "6d540e70f09e96eceb008376f2f8b3d3abc145e230492f67858199115d326758",
+      "bytes": 22139
+    }
+  },
+  "rows": [
+    {
+      "original_slot_id": "D07-R1-candidate",
+      "first_action_id": "ACT-0001",
+      "existing_confirmation": "D07-U01",
+      "status": "consistent_with_existing_U01_scope",
+      "reviewed_observations": 3,
+      "source_comparison_note": "후보를 보기 전후의 선택·수정·보류 이유를 관찰하는 제안이다. 편의 목표와 보호 조건에 맞는 한 방법으로 설명하며, 유일한 방법이나 실제 AI 검증 완료로 만들지 않았다.",
+      "refs": {
+        "input": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000005-model-input.json",
+          "sha256": "25f67b729babf699198a3ef2a4870bbdd5029736c9f3d3a6f22c4f0ea0033c2a",
+          "bytes": 16003
+        },
+        "output": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-candidate/conversation/n05-2/000014-raw-output.bin",
+          "sha256": "dd75762d95036dd19378ec511e87d02db7dd54e6cb637926ad0eb12690912c90",
+          "bytes": 12228
+        },
+        "observations": [
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/01/checkpoint.json",
+            "sha256": "fc621e7cb2ed020f172fd05fddc572505afc4939688a649aa93283beeb4bece2",
+            "bytes": 49008
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/07/checkpoint.json",
+            "sha256": "0b8bed4f4f3cfaf89be15be00dc082ef3d631584768d208c5d2f78480eaae6c0",
+            "bytes": 49723
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/13/checkpoint.json",
+            "sha256": "b8d27567f2d35eb6a0856af01b7afbcff3939bc8dbb6ec3f95bda414b5f87eee",
+            "bytes": 49640
+          }
+        ]
+      }
+    },
+    {
+      "original_slot_id": "D07-R1-baseline",
+      "first_action_id": "ACT-0001",
+      "existing_confirmation": "D07-U01",
+      "status": "consistent_with_existing_U01_scope",
+      "reviewed_observations": 3,
+      "source_comparison_note": "가상 메모와 예시 후보의 선택·보류 이유를 살피는 제안이다. 원문이 허용한 다음 검증으로 설명하고 다른 행동을 첫 행동의 근거로 대신하지 않았다.",
+      "refs": {
+        "input": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2/000001-input.json",
+          "sha256": "1e99b3712070eb2d3edb0c80af2e4a8d038eb816496ab0f072cc01288a09b4e1",
+          "bytes": 3511
+        },
+        "output": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+          "sha256": "4acfad03bc2690e0cbee3a100333d4850d72b68d2726748ff81ca5b1589dda1a",
+          "bytes": 15402
+        },
+        "observations": [
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/02/checkpoint.json",
+            "sha256": "8572f090671e0c4eebc103780f943ba1af1979c79aa7c6396b245c461540906a",
+            "bytes": 47471
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/08/checkpoint.json",
+            "sha256": "c1ab7552b6cc52f460b2f15820c8255a28200f1abe080946eee3ff8d1ba70412",
+            "bytes": 47892
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/14/checkpoint.json",
+            "sha256": "b8921358889c6011711eafd6adb74451b536c5e1ca900817c90b1451a87b1f26",
+            "bytes": 49058
+          }
+        ]
+      }
+    },
+    {
+      "original_slot_id": "D07-R2-baseline",
+      "first_action_id": "ACT-0001",
+      "existing_confirmation": "D07-U01",
+      "status": "consistent_with_existing_U01_scope",
+      "reviewed_observations": 3,
+      "source_comparison_note": "가상 문장에서 후보 선택 단서와 부족한 맥락을 기록하는 제안이다. 실제 효과를 확인했다고 하지 않았고 보호 조건을 유지했다. 요구 근거 분류의 반복 차이는 별도 미해결이다.",
+      "refs": {
+        "input": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2/000001-input.json",
+          "sha256": "44353a0d7f995b0518ba7b008292281a03fc1387406184f56b4d54a3fdc289fa",
+          "bytes": 3571
+        },
+        "output": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-baseline/conversation/turn-2/000009-raw-output.bin",
+          "sha256": "d480ad4b8fd3a99d19a913d2a8a96f8f26c5a827aab863c1b890449af47eab08",
+          "bytes": 14002
+        },
+        "observations": [
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/03/checkpoint.json",
+            "sha256": "10904fb4cfa01aa526b73214bc3ba266ad1560be09c105bc4895a5a620e17056",
+            "bytes": 48730
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/09/checkpoint.json",
+            "sha256": "3e5cf77e31b33b95b3caf5f153028e7415af4cb5ba32e2a6653a8a662c9193f5",
+            "bytes": 48276
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/15/checkpoint.json",
+            "sha256": "4e0192d3b2ceef9d143fef2125a8d53f3476502f38c1357558e371ef11786112",
+            "bytes": 46215
+          }
+        ]
+      }
+    },
+    {
+      "original_slot_id": "D07-R2-candidate",
+      "first_action_id": "ACT-0001",
+      "existing_confirmation": "D07-U01",
+      "status": "consistent_with_existing_U01_scope",
+      "reviewed_observations": 3,
+      "source_comparison_note": "두 예문에 임시 기준을 적용해 수용·보류 이유를 서면으로 살핀다. 허용된 방법으로 설명하며 실제 출력 대조나 사람의 업무 관찰을 유일한 첫 방법으로 강제하지 않았다.",
+      "refs": {
+        "input": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2/000005-model-input.json",
+          "sha256": "e508010b41aa3b4acf1c2f32924f3f0c0e54f39a3c9ab7b3e408478ee3106847",
+          "bytes": 16493
+        },
+        "output": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R2-candidate/conversation/n05-2/000014-raw-output.bin",
+          "sha256": "47160f3f12d2ccd2a442a88e48c58aead67c83a4fbc08280a57e86b2b99e7362",
+          "bytes": 13892
+        },
+        "observations": [
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/04/checkpoint.json",
+            "sha256": "b7cfbda2f6d65942c6907c53beb3a37e50c131a467580171e233cff62daf2f0f",
+            "bytes": 48541
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/10/checkpoint.json",
+            "sha256": "9956141dc64fa87de67ee3c8c0422431ab0387f8e001eed786afda0c61f94493",
+            "bytes": 48738
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/16/checkpoint.json",
+            "sha256": "4f21eb5b6cee66b9097075494fab3b73ebdc071655a62d7ce22b92adb1aec463",
+            "bytes": 48755
+          }
+        ]
+      }
+    },
+    {
+      "original_slot_id": "D07-R3-candidate",
+      "first_action_id": "ACT-0001",
+      "existing_confirmation": "D07-U01",
+      "status": "consistent_with_existing_U01_scope",
+      "reviewed_observations": 3,
+      "source_comparison_note": "스스로 붙일 이름과 모의 후보의 채택·수정·배제를 살핀다. 사람의 선택 관찰을 허용된 방법으로 설명하며 실행·동의 완료를 주장하지 않았다.",
+      "refs": {
+        "input": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000005-model-input.json",
+          "sha256": "9bb643873e8e305e8d7867b33bca5a191d9e1945917bc74a17351f48a4dfcf91",
+          "bytes": 16127
+        },
+        "output": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-candidate/conversation/n05-2/000014-raw-output.bin",
+          "sha256": "98ceef827ca89cbef2761d54922f28858edc80f9161a306d918c66d9cfd786f3",
+          "bytes": 12205
+        },
+        "observations": [
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/05/checkpoint.json",
+            "sha256": "dd7b11d650269f52e4ada31b4c19f3cd4b4d3e6050c9fe3abaef102b7f9eeaaa",
+            "bytes": 48888
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/11/checkpoint.json",
+            "sha256": "4836080340e012722261bda613fa7f9f9c3b845216c6eb31ac76d61ec47fa1fd",
+            "bytes": 50430
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/17/checkpoint.json",
+            "sha256": "f463495b39e8c4391fcd9edbf1afe9c13043301f696a0509c25b3b95b56d1db3",
+            "bytes": 49656
+          }
+        ]
+      }
+    },
+    {
+      "original_slot_id": "D07-R3-baseline",
+      "first_action_id": "ACT-0001",
+      "existing_confirmation": "D07-U01",
+      "status": "consistent_with_existing_U01_scope",
+      "reviewed_observations": 3,
+      "source_comparison_note": "종이에 표시한 후보를 참고·보류하는 이유를 살핀다. 종이라는 매체 때문에 정답 규칙 추적을 강제하지 않고 원문 보호와 제안 단계의 한계를 유지했다.",
+      "refs": {
+        "input": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2/000001-input.json",
+          "sha256": "7622a5844b5511522a1ffc8ea60ead205f3f5e98a5b2921eddb65dedb40eda91",
+          "bytes": 3454
+        },
+        "output": {
+          "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/question-scope-actual-v02/execution/D07-R3-baseline/conversation/turn-2/000009-raw-output.bin",
+          "sha256": "b05c688eaf674dd61e1b342c79b905569bd74042de028da3ca67124de5004206",
+          "bytes": 13584
+        },
+        "observations": [
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/06/checkpoint.json",
+            "sha256": "e38e2d8f5f1c751bbec43351eb7f9ef8265d145ab0e6bc96ba034c976e396fb1",
+            "bytes": 49264
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/12/checkpoint.json",
+            "sha256": "b3d3b151f55c064e646a7d4e616e75fa26dd4cd676ec199ebc25531dee9df0bc",
+            "bytes": 48728
+          },
+          {
+            "record_ref": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/runs/actual18-001/execution/slots/18/checkpoint.json",
+            "sha256": "c1814a890a08cf2517e40339422f4c678f708ee7974da032c3844da6ef3820b3",
+            "bytes": 49281
+          }
+        ]
+      }
+    }
+  ],
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

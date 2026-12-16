@@ -1,0 +1,44 @@
+{
+  "schema_version": "M1-POLICY04-ENTRYPOINT-SCOPE-0.1",
+  "issue": "Reconnect reviewed v02 wrappers to POL4/DRV5; preserve fail-closed final report completion.",
+  "frozen_before_source_changes": true,
+  "new_product_files": [
+    "prepare-policy04-wholeflow-v01.mjs",
+    "execute-policy04-wholeflow-v01.mjs"
+  ],
+  "runtime_modules_added": 0,
+  "unchanged_product_files": 0,
+  "prior_suites_not_rerun": [
+    2108,
+    64,
+    12,
+    10,
+    6
+  ],
+  "expected_tests": 10,
+  "repetitions": 1,
+  "automatic_retry": false,
+  "test_method": "Evaluate the exact new execute driver bytes using vm.SourceTextModule with an allowlisted synthetic module linker, in-memory filesystem and fake process. All model, environment, report and meaning-collector imports are mocked; no real module in those namespaces is evaluated.",
+  "fixed_tests": [
+    "156 valid observations and a saved consistent report finish with exit zero",
+    "a report exception preserves completed observations but exits nonzero",
+    "a silently unavailable report row blocks success without changing its status",
+    "an invalid report row blocks success without promoting its status",
+    "a missing report blocks success and preserves the evaluation",
+    "a partial evaluation preserves not_run rows and exits nonzero",
+    "report status counts must equal the saved row counts",
+    "a missing report row cannot complete a 156 position run",
+    "a duplicate report slot cannot replace the missing scheduled slot",
+    "the saved report must match the returned report before success"
+  ],
+  "required_preservation": "All prior versions and failures retained; active DRV5 actual18 excluded from immutable inventory.",
+  "live_preparation_performed": false,
+  "live_execution_performed": false,
+  "actual_model_calls": 0,
+  "actual_probe_calls": 0,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "prepare_gate_execution": "Not executed. Static reviewed source only; the ten VM cases exercise execute driver report completion."
+}

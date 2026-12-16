@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict';
+import {readFileSync,mkdirSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
+import {ArtifactStore,readArtifact,sha256,jsonBytes} from '../general-m07-candidate-proposal-v02/candidate/src/artifacts.mjs';
+import {inspectFormalCore,inspectSourceManifest,inspectLocalChecks,inspectPlan,currentControl} from '../wholeflow-controller-proposal-v10/preflight.mjs';
+import {runCandidateConversation,runBaselineConversation} from '../wholeflow-conversation-proposal-v06/conversations.mjs';
+import {createWholeflowTransportFactory} from '../wholeflow-dispatch-connection-proposal-v01/factory.mjs';
+import {inspectEnvironmentEvidence} from '../wholeflow-environment-proposal-v02/evidence.mjs';
+import {inspectExecutionAsync} from './inspection-worker.mjs';
+import {auditConversation} from '../wholeflow-conversation-audit-proposal-v03/audit.mjs';
+import {createStageAuthorization} from '../wholeflow-controller-proposal-v10/stage-authorization.mjs';
+const clone=structuredClone,read=(ref,roots)=>JSON.parse(readArtifact(ref,{roots}));
+
+export function inspectConversationValidity(conversationRef,roots){
+ const c=read(conversationRef,roots),errors=[];assert.equal(c.schema_version,'M1-CONVERSATION-0.2');
+ if(c.protocol_error)errors.push('protocol_error');if(c.pending_scripted_events.length)errors.push('scripted_event_not_observed');
+ if(c.terminal_reason==='no_new_answer_in_fixed_ledger')errors.push('question_without_available_answer');
+ if(!c.turns.length)errors.push('no_observed_turn');
+ for(const entry of c.turns){
+  const t=read(entry.outcome_ref,roots);readArtifact(entry.monitor_ref,{roots});
+  if(c.arm==='candidate'){
+   if(t.kind!=='model_output'||t.report?.automatic?.status!=='passed'||t.report?.adoption?.accepted!==true||t.report?.review_status?.ai?.status!=='provisionally_aligned')errors.push('invalid_candidate_turn');
+  }else if(t.accepted!==true||t.semantic_review?.ai_status!=='provisionally_aligned')errors.push('invalid_baseline_turn');
+ }
+ for(const ref of c.routes){const r=read(ref,roots);if(r.status!=='passed'||r.can_connect!==true)errors.push('invalid_routing');}
+ if(c.arm==='candidate')for(const item of c.reviews){const link=read(item.artifact,roots);if(link.status!=='completed'||link.run?.result?.execution_status!=='completed')errors.push('invalid_review');}
+ const audit=auditConversation({conversationRef,roots});if(audit.result.status!=='passed')errors.push('unverifiable_role_accounting');
+ return {status:errors.length?'invalid':'valid',errors:[...new Set(errors)],audit:audit.result,natural_language_accuracy:'pending_user_confirmation',user_final:'not_run',approval_expanded:false};
+}
+
+export function inspectExecution(args,{environmentRequired=true}={}){
+ const {roots,executionMode}=args;assert.ok(['simulation','live'].includes(executionMode));
+ const plan=inspectPlan(args.planRef,roots),code=inspectSourceManifest(args.sourceManifestRef,roots);
+ assert.deepEqual(plan.source_manifest,args.sourceManifestRef);
+ const control=currentControl(args.controlFile,args);assert.equal(control.authorized,true);assert.equal(control.action,'none');
+ if(executionMode==='live'){
+  assert.equal(plan.preparation_only,false,'WHOLEFLOW_PLAN_PREPARATION_ONLY: live execution requires an explicitly finalized plan');
+  assert.equal(plan.execution_authority,true,'WHOLEFLOW_PLAN_EXECUTION_AUTHORITY: plan must explicitly permit execution, in addition to bound permission');
+  assert.equal(args.localRunnerFactory,undefined);assert.equal(args.simulationEvidenceRef,undefined);
+  inspectFormalCore(args.formalCore);inspectLocalChecks(args.localProofRef,args.sourceManifestRef,roots);
+  const p=read(args.permissionRef,roots);assert.equal(p.schema_version,'M1-WHOLEFLOW-LIVE-PERMISSION-0.1');assert.equal(p.live_evaluation,true);assert.equal(p.scope,'whole_conversation_evaluation');
+  assert.deepEqual(p.plan,args.planRef);assert.deepEqual(p.source_manifest,args.sourceManifestRef);assert.deepEqual(p.local_proof,args.localProofRef);
+  assert.equal(p.user_final,'not_run');assert.equal(p.approval_expanded,false);assert.equal(p.R3_B,'undetermined');
+  assert.ok(typeof p.authorization_quote==='string'&&p.authorization_quote.trim()&&readArtifact(p.user_message,{roots}).toString('utf8').includes(p.authorization_quote));
+  if(environmentRequired){
+   const e=read(args.environmentRef,roots);assert.equal(e.schema_version,'M1-WHOLEFLOW-ENVIRONMENT-0.1');assert.equal(e.status,'passed');assert.equal(e.actual_model_calls,0);
+   assert.deepEqual(e.plan,args.planRef);assert.deepEqual(e.source_manifest,args.sourceManifestRef);assert.deepEqual(e.local_proof,args.localProofRef);assert.deepEqual(e.permission,args.permissionRef);assert.deepEqual(e.runtime_selection,args.runtimeSelection);
+   const transport=read(e.transport,roots);assert.equal(transport.status,'completed');assert.equal(transport.probe_only,true);assert.equal(transport.spawn_count,1);assert.equal(transport.turn_start_dispatch_count,0);
+   assert.equal(transport.owned_process?.close_observed,true);assert.equal(transport.owned_process?.exit_observed,true);
+   const runtime=read(e.runtime_observation,roots);assert.equal(runtime.isolation?.cleanup_status,'passed');assert.equal(runtime.isolation?.source_auth_unchanged,true);assert.equal(runtime.probe_only,true);
+   assert.deepEqual(runtime.runtime,args.runtimeSelection);
+   inspectEnvironmentEvidence({transportRef:e.transport,runtimeRef:e.runtime_observation,runtimeSelection:args.runtimeSelection,roots});
+  }
+ }else{
+  const s=read(args.simulationEvidenceRef,roots);assert.equal(s.schema_version,'M1-AUTHORED-CONTROLLER-TEST-0.1');assert.equal(s.actual_execution_authority,false);assert.equal(s.actual_model_calls,0);
+  assert.equal(typeof args.localRunnerFactory,'function');
+ }
+ return {plan,code,status:'passed',control};
+}
+
+export async function runPairSchedule(original){
+ const args={...original,directory:resolve(original.directory)};
+ // No directory or process is created before the immutable prerequisites pass.
+ const initial=await inspectExecutionAsync(args);mkdirSync(dirname(args.directory),{recursive:true});mkdirSync(args.directory);
+ const store=new ArtifactStore(join(args.directory,'records')),roots=[...args.roots,args.directory],rows=[],aborter=new AbortController();
+ const inspectionRecords=[store.append('inspection',initial.inspection)];
+ const checked=async()=>{try{const result=await inspectExecutionAsync({...args,signal});inspectionRecords.push(store.append('inspection',result.inspection));return result;}catch(error){if(error.inspection)inspectionRecords.push(store.append('inspection',error.inspection));throw error;}};
+ const signals=[aborter.signal,...(args.signal?[args.signal]:[])],signal=AbortSignal.any(signals);let stopReason=null,monitorError=null;
+ const snapshot=()=>currentControl(args.controlFile,{...args,roots});
+ const monitor=setInterval(()=>{try{const c=snapshot();if(!c.authorized||c.action!=='none')aborter.abort(new Error('Current wholeflow execution control changed'));}catch(error){monitorError=error.message;aborter.abort(error);}},25);
+ try{
+  for(const slot of initial.plan.schedule){
+   if(stopReason||signal.aborted){rows.push({...slot,status:'not_run',reason:stopReason??'execution_control',actual_model_calls:0});continue;}
+   const slotDirectory=join(args.directory,slot.slot_id);mkdirSync(slotDirectory);
+   try{
+    await checked();const c=initial.plan.cases.find(c=>c.case_id===slot.case_id),data=read(c.data,roots);
+    assert.equal(data.case_id,c.case_id);assert.equal(data.synthetic,true);assert.deepEqual(data.ledger.initial_sources,data.initial_sources);
+    const requestId='M1-WF-'+c.case_id,turnId=n=>'T'+String(n).padStart(3,'0');
+    const permissions=new Map();
+    function runtime(){const current=snapshot();return {runtime:{control:'none',control_refs:[],authorization:{clarify:current.authorized&&current.action==='none',next_review:current.authorized&&current.action==='none',external_lookup:false,execute_changes:false,new_sessions:false},budget:{mode:'record_only',policy_id:null,status:'not_applicable'},input_status:'complete'},mandatory_limits:false,record_ref:args.permissionRef.record_ref,control_sources:[]};}
+    function reviewControl({request_identity}){
+     const current=snapshot(),revision=request_identity.accepted_revision;
+     if(!permissions.has(revision))permissions.set(revision,store.append('stage-authorization',createStageAuthorization({...args,requestIdentity:request_identity,roots})));
+     return {revision,control:current.action,pending_change:false,pending_block:false,next_review_authorized:current.authorized,authorization_ref:permissions.get(revision),observed_at:new Date().toISOString(),input_status:'complete',budget:{mode:'record_only',status:'not_applicable',policy_ref:null}};
+    }
+    const currentState=()=>{const current=snapshot();return {status:'passed',authorized:current.authorized,action:current.action,source_bindings:'passed',local_proof:'passed',environment:'passed'};};
+    const transport=createWholeflowTransportFactory({directory:join(slotDirectory,'transports'),workingDirectory:slotDirectory,executionMode:args.executionMode,roots,liveAuthorization:args.executionMode==='live'?args.permissionRef:null,runtimeSelection:args.runtimeSelection,
+     readCurrent:async()=>{await checked();return currentState();},readCurrentSync:currentState,
+     localRunnerFactory:args.executionMode==='simulation'?context=>args.localRunnerFactory({...context,slot:clone(slot),caseData:clone(data)}):undefined});
+    const sources=clone(data.initial_sources);
+    const initialInput=slot.arm==='candidate'?{contract_version:'F01-CONTRACT-0.3',request_id:requestId,turn_id:turnId(1),base_revision:0,event:{kind:'new_request',source_ids:sources.map(s=>s.id),reply_to:[]},sources,previous:null,question_log:[],runtime:runtime().runtime}:
+     {schema_version:'M1-BASELINE-INPUT-0.1',request_id:requestId,turn_id:turnId(1),sources,source_id_map:sources.map((s,i)=>({internal_source_id:'SRC-'+String(i+1).padStart(4,'0'),original_id:s.id})),prior_turns:[],operating_context:{scope:'personal_workflow_or_automation',stage:'review_only',budget_mode:'record_only'}};
+    const options={directory:join(slotDirectory,'conversation'),roots,executionMode:args.executionMode,ledger:data.ledger,initialInput,slotId:slot.slot_id,runId:'N05-'+slot.slot_id,turnId,
+     f01OutputSchema:initial.plan.f01_output_schema,mandatorySemantics:data.mandatory_semantics,schedule:data.schedule,
+     developmentExpectations:slot.arm==='candidate'?data.n05_expectations:data.baseline_expectations,planDirectory:initial.plan.n05_plan_directory,
+     transportFactory:transport.factory,controlProvider:async a=>reviewControl(a),finalControlProvider:reviewControl,runtimeProvider:async()=>runtime(),finalRuntimeProvider:runtime,signal,
+     f01DeliverySink:async a=>({status:'sent',kind:'synthetic_test_sink',record_ref:store.append('f01-delivery',{questions:a.questions,actual_user_delivery:false}).record_ref}),
+     baselineDeliverySink:async a=>store.append('baseline-delivery',{kind:'evaluation_question_delivery',status:'sent',...a,actual_user_delivery:false})};
+    const conversation=await (slot.arm==='candidate'?runCandidateConversation:runBaselineConversation)(options);
+    const wire=transport.finish(),validity=inspectConversationValidity(conversation.artifact,roots);await checked();
+    const record=store.append('slot-validation',{slot,conversation:conversation.artifact,transport_summary:wire,validity});
+    rows.push({...slot,status:validity.status,conversation:conversation.artifact,validation:record,actual_model_calls:validity.audit.actual_model_calls,simulated_model_calls:validity.audit.simulated_model_calls});
+    if(validity.status!=='valid')stopReason='prior_slot_invalid';
+   }catch(error){rows.push({...slot,status:'unavailable',error:{message:error.message,code:error.code??null},actual_model_calls:null});stopReason='slot_or_precondition_unavailable';}
+   store.append('progress',{completed_rows:rows.length,total:initial.plan.schedule.length,latest:rows.at(-1),stop_reason:stopReason});
+  }
+ }finally{clearInterval(monitor);}
+ const calls=rows.some(r=>r.actual_model_calls===null)?null:rows.reduce((n,r)=>n+r.actual_model_calls,0);
+ const result={schema_version:'M1-WHOLEFLOW-PAIR-RESULT-0.1',execution_mode:args.executionMode,plan:args.planRef,source_manifest:args.sourceManifestRef,status:rows.every(r=>r.status==='valid')?'valid':'incomplete',rows,stop_reason:stopReason,monitor_error:monitorError,inspection_records:inspectionRecords,actual_model_calls:calls,automatic_retries:0,whole_execution_deadline_ms:null,
+  natural_language_accuracy:'pending_user_confirmation',M1_complete:false,R3_B:'undetermined',user_final:'not_run',approval_expanded:false};
+ return {result,artifact:store.append('pair-result',result)};
+}

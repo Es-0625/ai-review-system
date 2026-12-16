@@ -1,0 +1,84 @@
+{
+  "schema_version": "D07-FUTURE-PROPOSAL-HANDOFF-0.1",
+  "status": "implementation_and_fixed_local_checks_complete",
+  "review_status": "pending_root_independent_spec_then_quality",
+  "component": "driver",
+  "implementation": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/implementation-manifest.json",
+    "sha256": "8f4f9efd21681b9b0fc783e49fd5dce76d497bf820e0dd3637a2aaba5ecf1a8e",
+    "bytes": 3085
+  },
+  "current_sources": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/current-source-hashes.json",
+    "sha256": "bc639485a1547815a90d4809dc86e0627b1a0c2d813e724510dfda5033008409",
+    "bytes": 3303
+  },
+  "current_source_aggregate_sha256": "d5932d00d7ae27938f596663faf487be3cbacb6c74ae79f993227024abe3651d",
+  "proof": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/proof-manifest.json",
+    "sha256": "8070ac014a7758d81118f1fdd0c488bb5800b113919322afbb6cefaf38107095",
+    "bytes": 9372
+  },
+  "inventory": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/artifact-inventory.json",
+    "sha256": "be1ae0149bed94cc8df56a52986205a680b8821ec1e75cdab2db3c5077e7e2fc",
+    "bytes": 712991
+  },
+  "fixed_plan": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/fixed-suite-plan.json",
+    "sha256": "1fd79a86057b158f6d9fa7b77348caa5191cc91e2e69e009fa953b67815fa600",
+    "bytes": 8626
+  },
+  "approval_scope": {
+    "path": "ai-review-runs/m1-completion-v01/d07-u04-confirmation-v01/scoped-expectations.json",
+    "sha256": "0622bc4036fe296c042429eb346637970e02760d4ef240036c73babb369313f9",
+    "bytes": 53002
+  },
+  "policy_proof": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-policy-v04/local-checks/proof-001/summary.json",
+    "sha256": "e5f6cf421baf5179b75ac98460bdf2de9182df072bfd31aa0d219fc106431a8d",
+    "bytes": 6866
+  },
+  "driver_proof": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/local-checks/proof-001/summary.json",
+    "sha256": "953d4df68e6cb8d2f50bff7cb00031c830d417f28066124fa71631b1226dc05b",
+    "bytes": 43591
+  },
+  "policy_source_dependencies": 62,
+  "driver_source_dependencies": 119,
+  "previous_files_preserved": 14286,
+  "previous_actual18_files_preserved": 408,
+  "planned_future_actual_slots": 18,
+  "approved_field_positions": 9,
+  "expected_field_comparisons": 27,
+  "simulation_success": "27/27 synthetic checks only",
+  "simulation_u04_negative": "24/27 synthetic checks only; three U04 mismatches without stopping scheduled observations",
+  "proof_field_interpretation": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-driver-v05/verification-interpretation.json",
+    "sha256": "59cd87b1eabbdfa94698ee12f78efb10d190e8d3298fe007cf363f46c5616473",
+    "bytes": 651
+  },
+  "read_only_commands": [
+    "node proof-tools.mjs verify",
+    "node --input-type=module -e \"import {inspectPolicyProof,inspectLocalProof} from './checks.mjs'; console.log(JSON.stringify({policy:inspectPolicyProof().summary.status,driver:inspectLocalProof('local-checks/proof-001').summary.status}));\""
+  ],
+  "remaining": [
+    "independent_spec_review",
+    "independent_quality_review",
+    "root_current_environment_and_transport_preflight",
+    "root_new_fixed18_actual_evaluation_and_U01_reason_review",
+    "post_adoption_separate_fullflow_rebinding",
+    "full156_and_other_M1_requirements"
+  ],
+  "actual_new_model_calls": 0,
+  "environment_probes": 0,
+  "authentication_access": false,
+  "actual18_run_prepared": false,
+  "actual18_executed": false,
+  "full156_prepared": false,
+  "full156_executed": false,
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "R3_B": "undetermined",
+  "M1_complete": false
+}

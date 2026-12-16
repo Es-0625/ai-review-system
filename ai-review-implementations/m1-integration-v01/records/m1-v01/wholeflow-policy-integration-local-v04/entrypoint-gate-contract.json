@@ -1,0 +1,44 @@
+{
+  "api": "prepare-policy04-wholeflow-v01.mjs --meaning-adoption <absolute JSON path>",
+  "schema_version": "M1-D07-MEANING-ADOPTION-0.1",
+  "required_status": "adopted_for_development_comparison",
+  "required_scope": "policy_for_next_fixed_development_comparison_not_user_final_or_M1",
+  "actual_run_directory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-driver-v05\\runs\\actual18-001",
+  "required_refs": [
+    "run_completion",
+    "run_summary",
+    "run_index",
+    "run_plan",
+    "run_freeze",
+    "approved_scope",
+    "comparison",
+    "root_reason_review",
+    "policy_implementation",
+    "driver_implementation"
+  ],
+  "declarations_required": {
+    "planned_slots": 18,
+    "valid_slots": 18,
+    "approved_positions": 9,
+    "planned_field_comparisons": 27,
+    "matched_field_comparisons": 27,
+    "stable_groups": 6,
+    "repetitions": 3,
+    "automatic_retry": 0
+  },
+  "root_reason_review_status": "consistent_with_existing_U01_scope",
+  "root_reason_review_kind": "AI_source_comparison_of_existing_scoped_user_permission",
+  "relative_record_ref_base": "<WORKSPACE>",
+  "absolute_record_refs": "Allowed only within the same workspace, including canonical path checks.",
+  "implementation_manifest_bases": {
+    "policy_implementation": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-policy-v04",
+    "driver_implementation": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-driver-v05"
+  },
+  "source_pins": "Both exact source-pins files and implementation sources must be in the original actual18 freeze.",
+  "required_reconstruction": "collectRun equals saved summary; 18 valid and zero invalid/unavailable/not_run; 27 matched over nine positions; six groups with three valid repeats and all four stable fingerprints.",
+  "raw_next_stage_ready": false,
+  "gate_status": "external_root_adoption_required_not_issued",
+  "actual18_result_verified_by_this_task": false,
+  "actual156_preparation_authorized_by_technical_pass": false,
+  "interpretation": "This is a gate contract, not an adoption record or a passing actual-run fixture."
+}
