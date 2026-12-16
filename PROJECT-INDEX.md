@@ -1,5 +1,13 @@
 # 문서 색인
 
+**M1 미완료 — 한 필드 사후 확인의 개발용 채택 완료, 정책0.5 전체 평가 연결 구현 중**
+
+[정책0.5 개발 비교용 채택 결과](ai-review-runs/m1-completion-v01/m1-completion-continuation-v06/adoption-result-v01.md)
+
+새 채택 검사27/27과 명세·품질 검토를 통과했고 실제 채택을 생성·재검증했습니다. 과거 실제18의24/27·3개 불일치는 보존하며 사용자 한 필드 확인으로 해소한3개 관측을 별도로 표시합니다. 원래 사전 시험의 성공이나 독립 정확성 증명이 아닙니다. 전체156대화는 아직 미준비·미실행입니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 — 정책0.5의 R1 한 필드 사용자 확인 완료, 별도 개발용 채택 검사 구현 중**
 
 [정책0.5 R1 한 필드 확인과 보존](ai-review-runs/m1-completion-v01/policy05-r1-confirmation-v01/README.md)

@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const home=path.resolve(import.meta.dirname,'..');
+const name=process.argv[2];
+if(!/^preproof-inspection-\d{3}$/.test(name??''))throw new Error('Explicit new inspection attempt name required');
+const dir=path.join(home,'proof',name);fs.mkdirSync(dir);
+const sourceNames=['adjudication.mjs','adoption.mjs','cli.mjs','evidence.mjs','source-manifest.json'];
+const sourceSnapshot=sourceNames.map(n=>{const b=fs.readFileSync(path.join(home,n));fs.writeFileSync(path.join(dir,n),b,{flag:'wx'});return {path:n,sha256:createHash('sha256').update(b).digest('hex'),bytes:b.length};});
+fs.writeFileSync(path.join(dir,'source-snapshot.json'),JSON.stringify(sourceSnapshot,null,2)+'\n',{flag:'wx'});
+const child=spawnSync(process.execPath,[path.join(home,'cli.mjs'),'inspect'],{encoding:'utf8',maxBuffer:10*1024*1024});
+fs.writeFileSync(path.join(dir,'stdout.json'),child.stdout,{flag:'wx'});fs.writeFileSync(path.join(dir,'stderr.txt'),child.stderr,{flag:'wx'});
+fs.writeFileSync(path.join(dir,'exit.json'),JSON.stringify({purpose:'readonly development inspection, not final fixed suite',exit_code:child.status,signal:child.signal,error:child.error?.message??null,actual_model_calls:0},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({exit_code:child.status,stderr:child.stderr,stdout_bytes:Buffer.byteLength(child.stdout)}));
