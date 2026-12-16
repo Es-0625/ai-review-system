@@ -1,0 +1,23 @@
+{
+  "schema_version": "M1-REQUEST-TEXT-ENCODING-SUPPLEMENT-0.1",
+  "affected_original": {
+    "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v09/review-and-policy-requests-v01.json",
+    "sha256": "98b0a16d8dc6b8db68bc35092c3c51aa718438a2742b886845d5488ec3527510",
+    "bytes": 2997
+  },
+  "observation": "Some original JSON options contain question marks in place of Korean text. Original Markdown and user-visible question wording were preserved.",
+  "original_modified": false,
+  "reply_source": "explicit_current_conversation_user_reply",
+  "corrected_option_text": {
+    "WBC03-D11-M03-U01": [
+      "이 근거 연결의 오류와 해당 위반 해석만 확인",
+      "이 항목의 최종 의미 판단은 보류"
+    ],
+    "M1-EVAL-OBS-U01": [
+      "A안: 관측과 품질을 분리해 다음 독립 사례 진행",
+      "B안: 모든 의미 위반에서 전체 평가 중단 유지"
+    ]
+  },
+  "prevention": "Write Unicode source with apply_patch, execute the UTF-8 file directly, and assert the recorded strings match before accepting the record.",
+  "approval_scope_changed": false
+}

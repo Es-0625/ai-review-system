@@ -1,0 +1,36 @@
+{
+  "source": "explicit_current_conversation_user_reply",
+  "historical_originals_preserved": true,
+  "historical_trial_regraded": false,
+  "future_outputs_confirmed": false,
+  "whole_report_confirmed": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "schema_version": "M1-EVALUATION-OBSERVATION-POLICY-CHOICE-0.1",
+  "decision_id": "M1-EVAL-OBS-U01",
+  "status": "approved_by_user",
+  "choice": "A",
+  "user_response": "A안: 관측과 품질을 분리해 다음 독립 사례 진행",
+  "choice_document": {
+    "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v09/evaluation-observation-choice-v01.md",
+    "sha256": "abc7ed75add649a0f08b8d2f65d58e7c944ce28ae54feab8013f261417ac03bb",
+    "bytes": 8545
+  },
+  "scope": "Future final-review observations with complete trustworthy output and checks; blocked product adoption remains blocked; permit only the next independent case.",
+  "requires_explicit_policy_binding": true,
+  "unchanged_stop_conditions": [
+    "transport_failure",
+    "format_failure",
+    "missing_checker_or_meaning_response",
+    "source_or_hash_failure",
+    "intermediate_question_or_handoff_failure",
+    "user_cancellation_or_permission_change",
+    "preservation_failure"
+  ],
+  "closed_trial_resume_authorized": false,
+  "quality_failure_may_be_counted_as_pass": false,
+  "individual_meaning_approval_created_by_policy_choice": false,
+  "requires_new_frozen_plan_before_actual_evaluation": true
+}
