@@ -1,5 +1,13 @@
 # 현재 진행 상태
 
+**M1 미완료 · D02 지정 한 필드 확인 완료, 다음 검사 기준 정렬 중**
+
+[D02 한 필드 확인과 다음 적용 범위](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/d02-confirmation-result-v01.md)
+
+사용자는 기존 D02 최초 후보의 scope=unclear 한 필드만 확인했습니다. 과거 expected=supported와 불일치·17유효/1무효/138미실행·85호출은 보존합니다. 다음 검사 기준 및 최소 실행 연결은 작업 중이며 새 로컬 통과나 실제 실행 결과로 표시하지 않습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 · 새 전체 연결 로컬89개·별도 검토 통과**
 
 [새 전체 연결의 검증 결과와 재개 조건](ai-review-runs/m1-completion-v01/m1-completion-continuation-v07/baseline-wholeflow-local-result-v01.md)
