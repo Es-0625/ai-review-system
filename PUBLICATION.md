@@ -436,3 +436,9 @@
 [전체 연결 검토와 실제 준비 결과](ai-review-runs/m1-completion-v01/m1-completion-continuation-v06/wholeflow-preparation-result-v01.md)
 
 새 로컬 검사55/11/3/19와 독립 명세·품질 검토가 통과했습니다. 기존64,336개 파일과 actual18의408개를 보존했습니다. 과거24/27과 한 필드의 사후 의미 확인은 분리하며, 전체156대화의 완료·의미 정확성·M1 완료를 뜻하지 않습니다. 실제 준비 상태와 후속 실행 범위는 연결 문서에 기록했습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## M1 연속 진행의 검증 기록
+
+[첫 세 비교쌍 관측과 남은 확인](ai-review-runs/m1-completion-v01/m1-completion-continuation-v06/wholeflow-progress-first-three-pairs-v01.md)
+
+고정156대화 중 최초6개의 유효 완료를 관측했습니다. 이 문서는 진행 중 평가의 스냅샷이며 전체 반복·의미 정확성 통과를 뜻하지 않습니다. 완료6개 호출 합계42회는 진행 중 호출을 제외한 부분 합계입니다. D03 기준선의 선택적 미래 제안 미확정도 보존했습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.

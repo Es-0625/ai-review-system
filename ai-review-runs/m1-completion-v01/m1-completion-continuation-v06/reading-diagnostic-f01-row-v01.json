@@ -1,0 +1,16 @@
+{
+  "kind": "root_read_only_extraction_error",
+  "subject": "D02-R1-candidate saved F01 meaning rows",
+  "observed_exit_code": 1,
+  "observed_error": "KeyError: 'status'",
+  "cause": "The first read-only extraction used the baseline/N05 status field on F01 ai_rows. F01 uses ai_result and user_final_status.",
+  "correction": "Read the existing row schema, then extract ai_result and user_final_status without changing source records.",
+  "product_source_changed": false,
+  "evaluation_interrupted": false,
+  "model_retry": false,
+  "new_model_calls": 0,
+  "is_product_test_failure": false,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "approval_expanded": false
+}
