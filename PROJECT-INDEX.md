@@ -1,5 +1,13 @@
 # 문서 색인
 
+**M1 미완료 · 첫12개 유효, D04 의미 차이는 추가 대조 중**
+
+[첫6종·12개 관측과 D04의 남은 대조](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/first-six-cases-v01.md)
+
+D01–D06 첫 반복의 후보·기준선12개가 유효했습니다. D04의 미래 비교 세 필드는 서로 다른 첫 행동에서 달랐으며, 오류나 정상 일관성으로 확정하지 않았습니다. 전체156개 실행은 계속 진행 중입니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 · D01·D02 첫 비교쌍4개 유효, 전체 평가 진행 중**
 
 [D01·D02 첫 비교쌍 관측과 남은 검증](ai-review-runs/m1-completion-v01/m1-completion-continuation-v08/first-two-pairs-result-v01.md)

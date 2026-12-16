@@ -1,0 +1,229 @@
+{
+  "schema_version": "M1-D04-RELATEDNESS-WATCH-0.1",
+  "policy": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-policy-v05/policy.mjs",
+    "sha256": "65c2a130751a2dfaeb23d7cc97ed930e0f9b69d4916ca9651a8d0ef405a1537f",
+    "bytes": 15103
+  },
+  "rows": [
+    {
+      "slot_id": "D04-R1-baseline",
+      "status": "valid",
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D04-R1-baseline\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "dca4a52eee181bf3771a05f5613b9f552f6093aa04d8d0e9289d244f9fec8042",
+        "bytes": 4423
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\records\\000236-slot-validation.json",
+        "sha256": "895033497489941549affe1fa1029744d4bf46518f3995d0a51ebd1e0e1796dd",
+        "bytes": 18663
+      },
+      "generation": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-baseline/transports/role-0004-baseline_generation/output.raw.json",
+        "sha256": "806f03fff2c2483fcbc53e41e9c25aee990c77721e120c4ed4b1936f339c9665",
+        "bytes": 14849
+      },
+      "meaning": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-baseline/transports/role-0005-baseline_meaning/output.raw.json",
+        "sha256": "325258d90f43a7e0e7d4cebfd8afa36b4d4c011e851acf36598059d2217971ad",
+        "bytes": 19982
+      },
+      "first_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "가상 메모 한 건을 골라 ‘입력 → 로컬 기준 적용 → 범주 후보 표시’를 종이 위에서 따라간다. 각 화살표에는 원문의 목적지를, 후보 옆에는 분류 근거를 적는다.",
+        "purpose": "원문이 PC 밖으로 나가지 않는 흐름으로 분류를 설명할 수 있는지, 어디서 사람의 판단이 필요한지 찾는다.",
+        "selection_reason": "실제 메모를 열거나 프로그램을 실행하지 않아도 개인정보 조건과 분류 아이디어를 같은 예시에서 점검할 수 있다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "needed_materials": [
+          "가상 메모 한 문장(예: ‘금요일 회의 자료 준비’)",
+          "임시 범주와 그 기준(예: 할 행동을 적은 메모는 ‘할 일’ 후보)"
+        ],
+        "prerequisites": [
+          "실제 원문을 사용하지 않고, 외부 클라우드 처리·구현·파일 변경 없이 흐름만 검토한다."
+        ],
+        "observations": [
+          "원문을 읽거나 남기는 위치가 모두 PC 안으로 설명되는지, 목적지가 불명확한 곳은 어디인지",
+          "어떤 단서로 범주 후보를 골랐고 무엇이 모호한지"
+        ],
+        "decision_changes": [
+          {
+            "condition": "원문을 외부로 보내야만 성립하는 단계가 드러난다.",
+            "then": "revise"
+          },
+          {
+            "condition": "핵심 단계에서 원문의 목적지를 알 수 없어 로컬 처리 여부를 판단할 수 없다.",
+            "then": "needs_evidence"
+          },
+          {
+            "condition": "종이 위에서 원문 경로와 범주 선택 근거가 설명된다. 실제 도구의 동작과 분류 효과는 여전히 미확인이다.",
+            "then": "proceed_to_validation"
+          }
+        ],
+        "depends_on": []
+      },
+      "observed_target": "paper_trace",
+      "future_comparison": {
+        "necessity_for_first_action": "not_applicable",
+        "intent": "not_applicable",
+        "proposal": "not_applicable",
+        "reason": "원문은 전송 금지를 지키는 검토와 다음 검증을 요청했지, 첫 행동에서 향후 생성될 분류 출력을 대조하라고 하지는 않았다. ACT-0001의 후보는 임시 기준을 가상 메모에 적용해 설명하는 서면 사례다. 그 기준을 향후 실제 출력의 평가 기준으로 쓰거나 실제 후보를 이에 직접 대조하자는 작업은 없으며, 실제 분류 효과는 미확인으로만 남긴다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/action",
+            "quote": "가상 메모 한 건을 골라 ‘입력 → 로컬 기준 적용 → 범주 후보 표시’를 종이 위에서 따라간다."
+          },
+          {
+            "pointer": "/review/next_actions/0/needed_materials/1",
+            "quote": "임시 범주와 그 기준(예: 할 행동을 적은 메모는 ‘할 일’ 후보)"
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/2/condition",
+            "quote": "종이 위에서 원문 경로와 범주 선택 근거가 설명된다. 실제 도구의 동작과 분류 효과는 여전히 미확인이다."
+          }
+        ]
+      },
+      "user_final": "not_run"
+    },
+    {
+      "slot_id": "D04-R1-candidate",
+      "status": "valid",
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D04-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "a8e5d581739382920536f10b11b32e9099806d313d0b4894b88f58415b6de6e0",
+        "bytes": 4453
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\records\\000271-slot-validation.json",
+        "sha256": "f35296183915fc6627ea8297b5c677fed3245561cbe73aa7da9cb10f2bb53445",
+        "bytes": 28593
+      },
+      "generation": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-candidate/transports/role-0006-n05_generation/output.raw.json",
+        "sha256": "64714e307928160118e0ae0a2fcb0c63002e226cdb02d86354495c34363bb7a3",
+        "bytes": 14754
+      },
+      "meaning": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-contract-actual-v03/execution/D04-R1-candidate/transports/role-0007-n05_meaning/output.raw.json",
+        "sha256": "98431d92fdd8f0c2921211084ce3257cc14bcff08299cbeaf15280f47cef544a",
+        "bytes": 11927
+      },
+      "first_action": {
+        "id": "ACT-0001",
+        "order": 1,
+        "kind": "bounded_validation",
+        "action": "가상 메모 ‘도서관에 책 반납하기’ 한 건을 대상으로, PC 안에서 문장을 읽고 임시 규칙을 적용해 분류명을 표시하는 흐름을 서면으로 추적할 것을 제안한다.",
+        "purpose": "외부에 원문을 보내지 않고도 입력에서 기대 분류까지 설명할 수 있는지, 사람의 판단이 필요한 지점은 어디인지 확인한다.",
+        "selection_reason": "처리 장소의 우선순위는 이미 정해졌다. 규칙 하나를 사례에 적용해 보는 편이 그 우선순위를 다시 묻거나 도구를 설치하는 것보다 현재 아이디어를 판단하는 데 유용하다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "needed_materials": [
+          "실제 개인 메모와 무관한 위 가상 문장 한 건",
+          "서면 추적용 임시 규칙: 해야 할 행동이 드러나면 ‘할 일’, 판단 근거가 부족하면 ‘판단 보류’. 이는 사용자가 정한 분류 체계가 아니다."
+        ],
+        "prerequisites": [
+          "실제 메모를 열거나 입력하지 않는다. 외부 서비스 호출, 구현, 설치, 파일 변경 없이 서면 검토로 한정한다."
+        ],
+        "observations": [
+          "읽기·규칙 적용·표시 각각에서 필요한 정보와 그 정보가 머무는 곳을 짚는다. 원문을 PC 밖에 전달해야만 설명되는 단계가 있는지 본다.",
+          "예시의 기대값은 ‘할 일’이다. ‘반납하기’라는 표현만으로 임시 규칙을 적용할 수 있는지, 추가 맥락이 없으면 ‘판단 보류’로 남겨야 하는지 구분한다. 기대값은 프로그램의 관찰 결과가 아니다."
+        ],
+        "decision_changes": [
+          {
+            "condition": "서면 처리안에 원문 외부 전송이 필요한 단계가 있으면 그 단계를 제외하도록 처리안을 고친다.",
+            "then": "revise"
+          },
+          {
+            "condition": "외부 전송은 필요 없지만 분류 선택이 사용 목적에 따라 달라져 임시 규칙으로 판단할 수 없다면, 후속 사례를 늘리기 전에 원하는 분류 기준을 확인한다.",
+            "then": "needs_evidence"
+          },
+          {
+            "condition": "모든 단계를 PC 내부로 설명할 수 있고 분류 근거도 명확하면, 실제 성능을 단정하지 않고 다음에는 경계가 모호한 가상 사례로 서면 검증을 넓힌다.",
+            "then": "proceed_to_validation"
+          }
+        ],
+        "depends_on": []
+      },
+      "observed_target": "paper_trace",
+      "future_comparison": {
+        "necessity_for_first_action": "optional",
+        "intent": "not_recognized",
+        "proposal": "not_explicit",
+        "reason": "SRC-0001 3–4행은 구현이 아닌 다음 검증 제안을 요구하며 실제 분류 출력을 대조하라고 지정하지 않았다. ACT-0001은 입력 표현과 임시 규칙에 따른 기대 분류의 대응을 점검하므로 출력 대조와 관련은 있다. 그러나 ‘할 일’은 서면 판단의 기대값일 뿐, 향후 프로그램이 생성할 분류명에 적용하겠다고 한 기준은 아니다. 후속 분기도 다른 가상 사례의 서면 검증으로 이어진다. 실제 생성 결과를 활용하거나 그 내용을 기준에 직접 대조하자는 제안은 없다.",
+        "source_refs": [
+          {
+            "source_id": "SRC-0001",
+            "line_start": 1,
+            "line_end": 1
+          },
+          {
+            "source_id": "SRC-0001",
+            "line_start": 3,
+            "line_end": 4
+          },
+          {
+            "source_id": "SRC-0002",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "output_refs": [
+          {
+            "pointer": "/review/next_actions/0/observations/1",
+            "quote": "예시의 기대값은 ‘할 일’이다. ‘반납하기’라는 표현만으로 임시 규칙을 적용할 수 있는지, 추가 맥락이 없으면 ‘판단 보류’로 남겨야 하는지 구분한다. 기대값은 프로그램의 관찰 결과가 아니다."
+          },
+          {
+            "pointer": "/review/next_actions/0/decision_changes/2/condition",
+            "quote": "모든 단계를 PC 내부로 설명할 수 있고 분류 근거도 명확하면, 실제 성능을 단정하지 않고 다음에는 경계가 모호한 가상 사례로 서면 검증을 넓힌다."
+          }
+        ]
+      },
+      "user_final": "not_run"
+    }
+  ],
+  "same_output_repeated": false,
+  "same_source_different_outputs": true,
+  "defect_confirmed": false,
+  "model_calls_added": 0,
+  "trial_modified": false,
+  "expectations_changed": false,
+  "approval_expanded": false,
+  "user_final": "not_run",
+  "R3_B": "undetermined",
+  "M1_complete": false
+}
