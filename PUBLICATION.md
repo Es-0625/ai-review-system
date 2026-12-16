@@ -454,3 +454,9 @@
 [전체 평가 종료 결과와 재개 조건](ai-review-runs/m1-completion-v01/m1-completion-continuation-v06/wholeflow-terminal-summary-v01.md)
 
 고정 156대화의 실제 실행은 D09 기준선의 세 관계 검사 실패로 종료됐습니다. 호출 85회·자동 재시도 0회이며 실패 뒤 138개는 미실행입니다. 반복 완료 그룹은 0/52로 전체 일관성·정확성 통과가 아닙니다. 기준선 지침에 기존 검사 규칙을 연결하는 별도 보완과 D02 scope 한 필드의 사용자 확인이 남습니다. 과거 실패·기대·한정 확인은 보존합니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## M1 연속 진행의 검증 기록
+
+[기준선 계약 보완 결과와 남은 연결](ai-review-runs/m1-completion-v01/m1-completion-continuation-v07/baseline-contract-local-result-v01.md)
+
+기존 검사 규칙을 생성 지침에 연결한 별도 보완은 로컬26개 및 별도 명세·품질 검토를 통과했습니다. 원래 전체 시험은 유효17·무효1·미실행138·호출85로 종료된 채 보존합니다. 새 전체 연결·실제 재평가는 미완료이며 D02 한 필드 확인은 대기입니다. 원본 세 오류와 중간 시험 실패를 성공으로 바꾸지 않았습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.

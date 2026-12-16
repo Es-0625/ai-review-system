@@ -1,0 +1,19 @@
+{
+  "schema_version": "M1-BASELINE-CONTRACT-WIRING-0.1",
+  "base_prompt_sha256": "b88c976b2f3c1b905250a584dc0f2b6dca3b27ba2c03e8b27f0920acb07cf024",
+  "material_sha256": "4be12337edab569a79fd4e44d87ce523d556ac31a7daaa226f0ff664f48acbe8",
+  "copied_unchanged": [
+    "reply.mjs",
+    "monitored-turn.mjs"
+  ],
+  "turn_change": {
+    "old": "const prompt=readFileSync(new URL('../wholeflow-baseline-proposal-v02/baseline-prompt.txt',import.meta.url),'utf8');",
+    "replacement": "import {instructions as prompt} from '../baseline-contract-alignment-v01/instructions.mjs';"
+  },
+  "target": "wholeflow-baseline-workflow-proposal-v11",
+  "schema_changed": false,
+  "validator_changed": false,
+  "meaning_policy_changed": false,
+  "active_controller_changed": false,
+  "actual_model_calls": 0
+}

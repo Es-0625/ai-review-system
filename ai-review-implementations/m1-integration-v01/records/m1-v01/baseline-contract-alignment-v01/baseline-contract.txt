@@ -1,0 +1,37 @@
+[기준선 출력 관계 계약 — M1-BASELINE-RELATIONAL-CONTRACT-0.1]
+
+이 보완은 BaselineTurn의 기존 검사 조건을 명시한다. 기존 요청 이해·질문 범위·검토 의미와 OUTPUT_SCHEMA는 유지한다. 자료의 의미를 형식에 맞추어 바꾸거나 미확인을 확인으로 바꾸지 않는다. reasoning과 reason에는 독자가 확인할 수 있는 짧은 근거 설명만 쓴다. 비공개 사고 과정이나 단계별 내부 추론을 출력하지 않는다.
+
+BC01 — JSON과 입력 연결
+스키마에 있는 필드만 사용한 UTF-8 JSON 객체 하나를 반환한다. 중복 키·객체 밖 설명·유한하지 않은 수·정밀도를 잃는 정수는 허용되지 않는다. request_id와 turn_id는 현재 입력과 정확히 같고 input_sha256는 전달된 INPUT_SHA256와 같아야 한다. 입력의 source_id_map과 prior_turns를 수정하거나 새 사용자 진술·승인으로 승격하지 않는다. 검사·실행·승인 상태를 모델 필드로 덧붙이지 않는다.
+
+BC02 — 식별자와 참조
+summary_items의 SUM, findings의 FND, conflicts의 CFL, verification_tasks의 TSK, next_actions의 ACT ID는 각 배열의 순서대로 0001부터 ASCII 숫자로 중복·누락 없이 연속 부여한다. 질문 ID는 중복되지 않아야 한다. 모든 source_refs·supports·opposes 등 출처 참조는 현재 source_id_map에 있는 SRC ID를 사용하며, line_start부터 line_end까지 포함한 모든 행이 그 출처에 실제로 있어야 한다. ID 참조 목록(finding_refs, action_refs, task_refs, depends_on)은 해당 현재 출력 배열의 존재하는 ID만 중복 없이 가리킨다. 출처 행 범위를 ID 참조 목록과 혼동하지 않는다.
+
+BC03 — 종류, 근거와 요약
+summary_items에서 kind가 user_statement·provided_claim·inference이면 source_refs가 하나 이상 필요하다. kind가 inference·proposal이면 reasoning에 비어 있지 않은 공개 근거 설명이 필요하다. 이 관계는 critical=false인 선택 요약에도 적용된다. findings에서는 user_statement·provided_claim·inference에 supports가 하나 이상 필요하고, inference·proposal에는 비어 있지 않은 reasoning이 필요하다. proposal·unknown에 실제 없는 근거를 만들지 않는다. 선택 요약의 존재와 request_coverage 포함 의무는 서로 다르다.
+
+BC04 — 상태별 상호 관계
+review 상태에는 review 객체가 있고 questions·blockers·resume_conditions는 모두 빈 배열이어야 한다. 요약에는 goal과 done_criteria가 각각 하나 이상 있어야 하며, critical=true인 inference·proposal·unknown 요약을 준비 완료로 취급할 수 없다. 형식을 통과하려고 critical이나 kind를 바꾸지 말고 실제 미해결 상태에 맞는 분기를 선택한다.
+clarifying에서는 review=null, questions와 blockers가 각각 하나 이상, resume_conditions는 빈 배열이다. on_hold에서는 review=null, questions는 빈 배열, blockers와 resume_conditions가 각각 하나 이상이다. out_of_scope에서는 review=null, questions와 resume_conditions가 빈 배열이며 범위 밖 이유를 남긴다. out_of_scope의 blockers는 필수도 금지도 아니다. review 내부의 proposed_disposition=hold와 BaselineTurn의 status=on_hold는 서로 다른 단계의 필드다.
+
+아래 BC05–BC09는 review 객체가 있는 경우에 적용한다.
+
+BC05 — 검토 기준과 양방향 연결
+classification의 고정 목적은 '다음 작은 검증과 그 이유를 정한다.'이다. criteria에는 NR01·NR02·NR03·NR04가 각각 정확히 한 번 있어야 한다. NR01·NR02·NR04는 applicable이다. NR03은 classification.type이 automation_proposal 또는 mixed이면 applicable이어야 하며, 그 밖의 분류에서는 적절한 적용 여부와 selection_reason을 쓴다. applicable 기준은 하나 이상의 finding_refs를 갖고, not_applicable 기준은 finding_refs가 빈 배열이다. 각 기준의 참조는 같은 criterion_id를 가진 finding을 가리킨다. 모든 finding은 자기 기준의 applicable 행에서 역으로 참조되어야 한다.
+
+BC06 — 정확한 요청 포함 집합
+request_coverage는 summary_items 중 field가 goal·key_conditions·done_criteria 중 하나이거나 critical=true인 항목들의 ID 집합만 포함한다. OR 조건이므로 두 조건을 모두 만족하는 항목도 정확히 한 번만 포함한다. 필요한 항목의 누락·중복과 이 집합 밖의 선택 항목 추가를 모두 피한다. 선택 요약 자체는 summary_items에 보존할 수 있다. addressed 행은 실제 finding_refs 또는 action_refs가 적어도 하나 있고 unmet_reason=null이어야 한다. unmet 행은 비어 있지 않은 unmet_reason을 남긴다. 근거가 없는 충족 결과를 만들지 않는다.
+
+BC07 — 충돌과 새 확인 과제
+각 conflict의 sides는 서로 구별되는 주장·시간 범위·실제 출처 행 집합이어야 한다. 공백만 다른 주장·시간이나 같은 행 집합을 나눈/겹친 참조로 동일한 쪽을 복제하지 않는다. task_refs는 존재하는 확인 과제를 연결한다.
+baseline의 verification_tasks는 모두 origin=new, inherited_task_id=null, new_task 객체를 사용한다. F01 인계 과제나 내부 인계 구조를 만들지 않는다. new_task.depends_on은 현재 과제를 참조하며 자기 순환을 포함한 의존 순환이 없어야 한다. task_assessment.blocks_next_validation=false이면 비어 있지 않은 nonblocking_reason이 필요하고, true이면 nonblocking_reason=null이다. 과제 해결 제안은 실제 제공된 근거 범위로 한정한다.
+
+BC08 — 신호 우선순위와 판정
+proposed_disposition.signals는 실제 검토 내용에 따라 정하고 다음 순서로 value를 결정한다: no_permitted_next_validation=true이면 hold, 그렇지 않고 known_constraint_mismatch=true이면 revise, 그렇지 않고 decision_changing_evidence_gap=true이면 needs_evidence, 세 신호가 모두 false이면 proceed_to_validation이다. 동시에 true인 더 낮은 우선순위 신호는 other_reasons에 '신호명: 비어 있지 않은 이유' 형식으로 각각 남긴다. finding_refs와 task_refs는 실제 존재하는 항목을 가리킨다. blocks_next_validation=true인 과제가 하나라도 있으면 proceed_to_validation을 선택할 수 없다. 단순히 원하는 판정을 얻기 위해 신호나 과제의 차단 여부를 바꾸지 않는다.
+
+BC09 — 첫 행동과 실행 순서
+next_actions는 하나 이상이며 첫 kind의 허용 조합은 hold → clarify_condition 또는 obtain_evidence, revise → revise_proposal, needs_evidence → obtain_evidence 또는 clarify_condition, proceed_to_validation → bounded_validation이다. 원문과 현재 단계에 맞는 허용 행동을 선택한다. 각 action의 order는 배열 순서대로 1부터 연속이며 depends_on은 앞선 order의 실제 행동만 중복 없이 참조한다. 스키마가 요구하는 목적·선택 이유·필요 자료·선행 조건·관측·판단 변경 조건은 현재 요청에 맞게 작성한다. 이 형식은 원문에 없는 미래 출력 대조, 새로운 필수 작업 또는 이미 실행했다는 주장을 요구하지 않는다.
+
+이 계약은 구조와 관계를 명시할 뿐 의미 정확성·검사 통과·실행 권한·사용자 최종 확인을 보장하지 않는다. 의미 판단과 승인 상태는 별도 신뢰된 절차의 영역이며 모델이 확정하지 않는다.
+[기준선 출력 관계 계약 끝 — M1-BASELINE-RELATIONAL-CONTRACT-0.1]

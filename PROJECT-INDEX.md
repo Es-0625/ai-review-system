@@ -1,5 +1,13 @@
 # 문서 색인
 
+**M1 미완료 · 기준선 계약 보완 로컬26개·별도 검토 통과**
+
+[기준선 계약 보완 결과와 남은 연결](ai-review-runs/m1-completion-v01/m1-completion-continuation-v07/baseline-contract-local-result-v01.md)
+
+기존 검사 규칙을 생성 지침에 연결한 별도 보완은 로컬26개 및 별도 명세·품질 검토를 통과했습니다. 원래 전체 시험은 유효17·무효1·미실행138·호출85로 종료된 채 보존합니다. 새 전체 연결·실제 재평가는 미완료이며 D02 한 필드 확인은 대기입니다. 원본 세 오류와 중간 시험 실패를 성공으로 바꾸지 않았습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 · 전체 평가 종료: 유효 17, 무효 1, 미실행 138**
 
 [전체 평가 종료 결과와 재개 조건](ai-review-runs/m1-completion-v01/m1-completion-continuation-v06/wholeflow-terminal-summary-v01.md)

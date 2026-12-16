@@ -1,0 +1,59 @@
+{
+  "schema_version": "M1-BASELINE-ORIGINAL-REPRODUCTION-0.1",
+  "validator_calls": 1,
+  "actual_model_calls": 0,
+  "unchanged_validator": "wholeflow-baseline-proposal-v02/baseline-validator.mjs",
+  "check": {
+    "schema_version": "M1-BASELINE-CHECK-0.1",
+    "status": "failed",
+    "rows": [
+      {
+        "check_id": "M1-B01",
+        "status": "passed",
+        "errors": []
+      },
+      {
+        "check_id": "M1-B02",
+        "status": "passed",
+        "errors": []
+      },
+      {
+        "check_id": "M1-B03",
+        "status": "passed",
+        "errors": []
+      },
+      {
+        "check_id": "M1-B04",
+        "status": "failed",
+        "errors": [
+          "SUM-0004: inference/proposal needs reasoning"
+        ]
+      },
+      {
+        "check_id": "M1-B05",
+        "status": "failed",
+        "errors": [
+          "request_coverage: must cover exactly the required SUM set once each."
+        ]
+      },
+      {
+        "check_id": "M1-B06",
+        "status": "failed",
+        "errors": [
+          "next_actions: first kind does not match disposition."
+        ]
+      }
+    ],
+    "output": null,
+    "input_sha256": "ceaa764b897aff434bac6f6eefc8372239b2f8991eafc9812045824b34f4a3a3",
+    "output_sha256": "0f28e184c8ea0f931ef7ebcf5cf71d841e0b6e862f9371703746ecabb3da07e7",
+    "semantic_accuracy": "not_evaluated",
+    "user_final": "not_run",
+    "f01_evidence_created": false
+  },
+  "original_trial_status": "failed",
+  "original_meaning": "not_run",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

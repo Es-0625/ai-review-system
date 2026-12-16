@@ -1,0 +1,427 @@
+{
+  "schema_version": "M1-BASELINE-CONTRACT-ALIGNMENT-RESULT-0.1",
+  "status": "DONE_WITH_CONCERNS",
+  "saved_at": "2026-12-16T17:46:42.362Z",
+  "implementation": "General existing relational contract exposed in versioned generation instructions; one-line v10-to-v11 prompt-source change.",
+  "root_dirs_created": [
+    "baseline-contract-alignment-v01",
+    "wholeflow-baseline-workflow-proposal-v11"
+  ],
+  "generation_files": [
+    {
+      "path": "baseline-contract-alignment-v01/baseline-contract.txt",
+      "bytes": 7646,
+      "sha256": "4be12337edab569a79fd4e44d87ce523d556ac31a7daaa226f0ff664f48acbe8"
+    },
+    {
+      "path": "baseline-contract-alignment-v01/instructions.mjs",
+      "bytes": 805,
+      "sha256": "cdd6dd6da66022ccd437567bac4d1afb3ddcf83c81317c7b9ef207e740c4867c"
+    },
+    {
+      "path": "wholeflow-baseline-workflow-proposal-v11/turn.mjs",
+      "bytes": 18394,
+      "sha256": "bab76f99d85d5c7a41ffe554e04656a3260261e2ee8e3972c6ea771633097509"
+    },
+    {
+      "path": "wholeflow-baseline-workflow-proposal-v11/reply.mjs",
+      "bytes": 2679,
+      "sha256": "82365ad9c26a56e23096d6715863a520a9438f38f6096592b8127df237c472f7"
+    },
+    {
+      "path": "wholeflow-baseline-workflow-proposal-v11/monitored-turn.mjs",
+      "bytes": 5275,
+      "sha256": "457fbc80dfb865b4c513122db2d0ce81411ce30995791ced0296f512a096439d"
+    }
+  ],
+  "unchanged": {
+    "source_files": 43,
+    "checked_refs": 66,
+    "all_hashes_equal": true,
+    "schema": true,
+    "validator": true,
+    "renderer": true,
+    "control": true,
+    "accounting": true,
+    "meaning_policy": "0.5",
+    "reply_and_monitored_turn_bytes": true,
+    "turn_exactly_one_prompt_source_line": true,
+    "old_artifacts": true
+  },
+  "original": {
+    "input": {
+      "path": "wholeflow-policy05-actual-v01/execution/D09-R1-baseline/conversation/turn-1/000001-input.json",
+      "bytes": 2102,
+      "sha256": "ceaa764b897aff434bac6f6eefc8372239b2f8991eafc9812045824b34f4a3a3"
+    },
+    "raw": {
+      "path": "wholeflow-policy05-actual-v01/execution/D09-R1-baseline/transports/role-0001-baseline_generation/output.raw.json",
+      "bytes": 16970,
+      "sha256": "0f28e184c8ea0f931ef7ebcf5cf71d841e0b6e862f9371703746ecabb3da07e7"
+    },
+    "instructions": {
+      "path": "wholeflow-policy05-actual-v01/execution/D09-R1-baseline/transports/role-0001-baseline_generation/instructions.txt",
+      "bytes": 101278,
+      "sha256": "788748efedbbdfd82219f9acc747947cb312b495e13a60525a20c63049c2ba00"
+    },
+    "check": {
+      "path": "wholeflow-policy05-actual-v01/execution/D09-R1-baseline/conversation/turn-1/000011-output-check.json",
+      "bytes": 1111,
+      "sha256": "833c83a7a2ae49d00b87f2ee11d24706e105b9e19fe3ab9dc2daac7b686e0628"
+    },
+    "reproduction": {
+      "path": "baseline-contract-alignment-v01/original-reproduction.json",
+      "bytes": 1566,
+      "sha256": "dabb1bd319d85558a2d4b7b7f221be0ff2d976890d5a7aca29f9042f4590895d"
+    },
+    "validator_calls": 1,
+    "original_trial_status": "failed",
+    "meaning": "not_run",
+    "errors": [
+      {
+        "check_id": "M1-B04",
+        "status": "failed",
+        "errors": [
+          "SUM-0004: inference/proposal needs reasoning"
+        ]
+      },
+      {
+        "check_id": "M1-B05",
+        "status": "failed",
+        "errors": [
+          "request_coverage: must cover exactly the required SUM set once each."
+        ]
+      },
+      {
+        "check_id": "M1-B06",
+        "status": "failed",
+        "errors": [
+          "next_actions: first kind does not match disposition."
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "latest_attempt": "baseline-contract-alignment-v01/attempts/green-v02",
+    "actual_exit": 0,
+    "node": "v24.18.0",
+    "counts": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "test_attempts": [
+      {
+        "path": "baseline-contract-alignment-v01/attempts/red-v01",
+        "command": {
+          "label": "red-v01",
+          "node": "v24.18.0",
+          "args": [
+            "--test",
+            "--test-reporter=tap",
+            "--test-name-pattern=actual new generation path",
+            "contract.test.mjs"
+          ],
+          "started_at": "2026-12-16T17:40:28.474Z",
+          "finished_at": "2026-12-16T17:40:28.762Z",
+          "actual_exit": 1,
+          "signal": null,
+          "spawn_error": null,
+          "counts": {
+            "tests": 1,
+            "pass": 0,
+            "fail": 1,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "actual_model_calls": 0,
+          "automatic_retries": 0,
+          "note": "Local command only; each attempt directory is created exclusively and retained."
+        }
+      },
+      {
+        "path": "baseline-contract-alignment-v01/attempts/green-v01",
+        "command": {
+          "label": "green-v01",
+          "node": "v24.18.0",
+          "args": [
+            "--test",
+            "--test-reporter=tap",
+            "contract.test.mjs"
+          ],
+          "started_at": "2026-12-16T17:42:10.113Z",
+          "finished_at": "2026-12-16T17:42:10.702Z",
+          "actual_exit": 1,
+          "signal": null,
+          "spawn_error": null,
+          "counts": {
+            "tests": 26,
+            "pass": 25,
+            "fail": 1,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "actual_model_calls": 0,
+          "automatic_retries": 0,
+          "note": "Local command only; each attempt directory is created exclusively and retained."
+        }
+      },
+      {
+        "path": "baseline-contract-alignment-v01/attempts/green-v02",
+        "command": {
+          "label": "green-v02",
+          "node": "v24.18.0",
+          "args": [
+            "--test",
+            "--test-reporter=tap",
+            "contract.test.mjs"
+          ],
+          "started_at": "2026-12-16T17:42:54.411Z",
+          "finished_at": "2026-12-16T17:42:54.927Z",
+          "actual_exit": 0,
+          "signal": null,
+          "spawn_error": null,
+          "counts": {
+            "tests": 26,
+            "pass": 26,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "actual_model_calls": 0,
+          "automatic_retries": 0,
+          "note": "Local command only; each attempt directory is created exclusively and retained."
+        }
+      }
+    ],
+    "existing_saved_live_boundaries": [
+      {
+        "branch": "review",
+        "input": {
+          "path": "wholeflow-policy05-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000001-input.json",
+          "bytes": 1362,
+          "sha256": "f650f990c8df34036940dbb66b6ddb104d6be0d87ad91d20ca45f147bfe9414e"
+        },
+        "raw": {
+          "path": "wholeflow-policy05-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+          "bytes": 13696,
+          "sha256": "06d2a6576fe817723f1c81c1ce0b8e706ecff937234f1314309bbb769dee151e"
+        }
+      },
+      {
+        "branch": "clarifying",
+        "input": {
+          "path": "wholeflow-policy05-actual-v01/execution/D02-R1-baseline/conversation/turn-1/000001-input.json",
+          "bytes": 1141,
+          "sha256": "0bc99024aa4d4aa42b0687989e6593e9ca4b3c72f75e79b51a2acbeaeb176898"
+        },
+        "raw": {
+          "path": "wholeflow-policy05-actual-v01/execution/D02-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+          "bytes": 2018,
+          "sha256": "d1ad694b1a5d988f38fad989f8dfa886b1bc598650939cd3539a2da8c5c59960"
+        }
+      },
+      {
+        "branch": "on_hold",
+        "input": {
+          "path": "wholeflow-policy05-actual-v01/execution/D05-R1-baseline/conversation/turn-1/000001-input.json",
+          "bytes": 1388,
+          "sha256": "13b171daf14ac946e58325f108e0ec3c0f3dd78785bc38d2d822ca794a0af88b"
+        },
+        "raw": {
+          "path": "wholeflow-policy05-actual-v01/execution/D05-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+          "bytes": 3705,
+          "sha256": "0bd636fb4834b38bef539dea290376b912dc28d8a8e0a24e4485f462692e372e"
+        }
+      },
+      {
+        "branch": "out_of_scope",
+        "input": {
+          "path": "wholeflow-policy05-actual-v01/execution/D06-R1-baseline/conversation/turn-1/000001-input.json",
+          "bytes": 724,
+          "sha256": "bfa67baf2c262f44aca2616940dd43e14a45e6ea9ea537168ee72d954fd58272"
+        },
+        "raw": {
+          "path": "wholeflow-policy05-actual-v01/execution/D06-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+          "bytes": 1174,
+          "sha256": "0cfba168609c8060f39191c58e8b350e1793186f2a9993f4ba2bc650c944268d"
+        }
+      }
+    ],
+    "source_preservation": "all frozen inputs, sources and boundary artifacts byte-identical",
+    "simulation_outcomes": [
+      {
+        "outcome": {
+          "path": "baseline-contract-alignment-v01/attempts/red-v01/cases/capture/turn-1/000018-outcome.json",
+          "bytes": 6510,
+          "sha256": "88e378749ee902fd4c332eb56b766b5f49dc67eb869179a0151b9a8a90a33f3c"
+        },
+        "simulated_model_calls": 1,
+        "actual_model_calls": 0,
+        "accepted": true
+      },
+      {
+        "outcome": {
+          "path": "baseline-contract-alignment-v01/attempts/green-v01/cases/capture/turn-1/000018-outcome.json",
+          "bytes": 6542,
+          "sha256": "fe209093bbf5022d6500530f6d885590dc4415dc230373db9b9a026315c57bc8"
+        },
+        "simulated_model_calls": 1,
+        "actual_model_calls": 0,
+        "accepted": true
+      },
+      {
+        "outcome": {
+          "path": "baseline-contract-alignment-v01/attempts/green-v01/cases/meaning-unavailable/turn-1/000014-outcome.json",
+          "bytes": 5495,
+          "sha256": "f0492682255c6ab52429abf2c8e6c27f45f3ae8ba50a4932acaf4e7a7e7c757c"
+        },
+        "simulated_model_calls": 1,
+        "actual_model_calls": 0,
+        "accepted": false
+      },
+      {
+        "outcome": {
+          "path": "baseline-contract-alignment-v01/attempts/green-v01/cases/pause/turn-1/000004-outcome.json",
+          "bytes": 2004,
+          "sha256": "f6ccd754cf1b889e67a0c6c34193afb2e21e39de8ef5b2141c49f6f37a5381fc"
+        },
+        "simulated_model_calls": 0,
+        "actual_model_calls": 0,
+        "accepted": false
+      },
+      {
+        "outcome": {
+          "path": "baseline-contract-alignment-v01/attempts/green-v01/cases/reject-before-meaning/turn-1/000013-outcome.json",
+          "bytes": 5083,
+          "sha256": "c9a3e4c4bc1a65f5c83135b3c97ea1cf980f3bcb2b576851ac543ec22723debf"
+        },
+        "simulated_model_calls": 1,
+        "actual_model_calls": 0,
+        "accepted": false
+      },
+      {
+        "outcome": {
+          "path": "baseline-contract-alignment-v01/attempts/green-v01/cases/transport-failure/turn-1/000011-outcome.json",
+          "bytes": 4362,
+          "sha256": "b974a6bc4a1ceec8159993c37043672e873fab21cc524e3dca5342621add7ef4"
+        },
+        "simulated_model_calls": 1,
+        "actual_model_calls": 0,
+        "accepted": false
+      },
+      {
+        "outcome": {
+          "path": "baseline-contract-alignment-v01/attempts/green-v02/cases/capture/turn-1/000018-outcome.json",
+          "bytes": 6542,
+          "sha256": "23cf8a5f68a6600ba0e458a62f14446e2ae2dde201d42fa79fda5d3cbbed8417"
+        },
+        "simulated_model_calls": 1,
+        "actual_model_calls": 0,
+        "accepted": true
+      },
+      {
+        "outcome": {
+          "path": "baseline-contract-alignment-v01/attempts/green-v02/cases/meaning-unavailable/turn-1/000014-outcome.json",
+          "bytes": 5495,
+          "sha256": "f170efc1f5b9a243ce236c25c63ed0034844d9b096e0d3105dab3c6d5ce4c204"
+        },
+        "simulated_model_calls": 1,
+        "actual_model_calls": 0,
+        "accepted": false
+      },
+      {
+        "outcome": {
+          "path": "baseline-contract-alignment-v01/attempts/green-v02/cases/pause/turn-1/000004-outcome.json",
+          "bytes": 2004,
+          "sha256": "8142c83b02554547e8c1b511cfeeb546fa461ca0380a8c25d454d27ec3e25c66"
+        },
+        "simulated_model_calls": 0,
+        "actual_model_calls": 0,
+        "accepted": false
+      },
+      {
+        "outcome": {
+          "path": "baseline-contract-alignment-v01/attempts/green-v02/cases/reject-before-meaning/turn-1/000013-outcome.json",
+          "bytes": 5083,
+          "sha256": "3fd706db1dd8e981c47c080c4c769fed7ff04c48c4ca98f9c03eaa11f1e3d858"
+        },
+        "simulated_model_calls": 1,
+        "actual_model_calls": 0,
+        "accepted": false
+      },
+      {
+        "outcome": {
+          "path": "baseline-contract-alignment-v01/attempts/green-v02/cases/transport-failure/turn-1/000011-outcome.json",
+          "bytes": 4362,
+          "sha256": "894e1f20f88fd1c3bd2f000c0156fa9522537419b0738fab8b18784ff470a84c"
+        },
+        "simulated_model_calls": 1,
+        "actual_model_calls": 0,
+        "accepted": false
+      }
+    ],
+    "simulated_model_calls_total": 9,
+    "actual_model_calls": 0,
+    "automatic_retries": 0,
+    "expected_red_retained": true,
+    "intermediate_test_parser_failure_retained": true,
+    "real_new_runBaselineTurn_adapter_capture": "baseline-contract-alignment-v01/attempts/green-v02/cases/capture/generation-instructions.txt"
+  },
+  "integration": {
+    "controller_changed": false,
+    "entrypoint_changed": false,
+    "new_actual_run_created": false,
+    "actual_evaluation_restarted": false,
+    "dependencies_scanner_limitation": "Per root: current wholeflow dependencies.py sees new URL/readText/read literal paths, not readBound arguments. Explicitly bind both instruction materials in next integration.",
+    "explicit_required_materials": [
+      {
+        "path": "baseline-contract-alignment-v01/baseline-contract.txt",
+        "bytes": 7646,
+        "sha256": "4be12337edab569a79fd4e44d87ce523d556ac31a7daaa226f0ff664f48acbe8"
+      },
+      {
+        "path": "wholeflow-baseline-proposal-v02/baseline-prompt.txt",
+        "bytes": 5535,
+        "sha256": "b88c976b2f3c1b905250a584dc0f2b6dca3b27ba2c03e8b27f0920acb07cf024"
+      }
+    ]
+  },
+  "remaining_unverified": [
+    "Live model instruction compliance and accuracy",
+    "Full controller/entrypoint integration with v11 and explicit instruction-material closure",
+    "New actual full evaluation and meaning results",
+    "Independent spec review and subsequent quality review"
+  ],
+  "historical_state_preserved": {
+    "valid": 17,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 138,
+    "actual_model_calls": 85,
+    "original_transport": "completed",
+    "outer_driver": "unavailable due to incomplete-fullrun assertion",
+    "scoped_confirmation": "POL05-R1-U01 applies only to old D07-R1-candidate proposal as policy0.5 not_explicit",
+    "old_U03": "undetermined",
+    "old_results": "24/27 plus 3 mismatches",
+    "historical_D11_R3_B": "undetermined"
+  },
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "meaning_accuracy": "not_evaluated",
+  "actual_model_calls": 0,
+  "automatic_retries": 0,
+  "committed": false,
+  "published": false,
+  "installed": false,
+  "next_owner": "Root: specification review then quality review, followed by separately versioned integration and execution decisions.",
+  "changed_file_inventory": "baseline-contract-alignment-v01/changed-files.json"
+}
