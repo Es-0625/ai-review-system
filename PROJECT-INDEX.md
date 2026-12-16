@@ -1,5 +1,13 @@
 # 문서 색인
 
+**M1 미완료 · D07 한정 의미 확인 3/3묶음 기록 완료 · 분류 2필드 별도 정정·미래 비교 4필드 유지.**
+
+[D07 사용자 확인 결과](ai-review-runs/m1-completion-v01/d07-user-confirmation-v01/README.md) · [다음 보완 계획 0.2](ai-review-runs/m1-completion-v01/d07-user-confirmation-v01/next-plan.md) · [남은 완료 기준 0.9](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v09.md)
+
+여섯 원출력의 첫 행동을 허용되는 제안으로 확인하고, R3 후보·기준선의 observed_target 두 필드만 별도 사용자 판정으로 업무 관찰로 정리했습니다. R1·R2 후보의 intent recognized·proposal undetermined 네 필드는 유지했습니다. 원판정과 requirement.target을 덮어쓰지 않았습니다. 승인 범위 검사 13개와 기존 연결 자료 815개의 전후 보존 대조를 통과했으며 동일 원출력 6쌍×3회 대상·검사 측 기대표를 준비했습니다. 실행 지침·검증기 변경과 새 모델 호출은 0입니다. 실제 18건 의미 반복과 전체 비교는 아직 미실행입니다. 이번 확인은 새 평가 결과나 보고서 전체 승인이 아니며, D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 · D07 이후 원출력 6건·로컬 진단 24개 대조 완료 · 한정 의미 확인 3묶음 대기.**
 
 [D07 의미 대조](ai-review-runs/m1-completion-v01/d07-m07-review-v01/review.md) · [사용자 확인 3묶음](ai-review-runs/m1-completion-v01/d07-m07-review-v01/user-review.md) · [다음 보완 계획](ai-review-runs/m1-completion-v01/d07-m07-review-v01/next-plan.md) · [남은 완료 기준](ai-review-runs/m1-completion-v01/m1-remaining-acceptance-v08.md)
