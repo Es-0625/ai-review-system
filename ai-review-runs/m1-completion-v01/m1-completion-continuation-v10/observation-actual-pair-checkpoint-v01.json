@@ -1,0 +1,63 @@
+{
+  "schema_version": "M1-OBSERVATION-FIRST-PAIR-CHECKPOINT-0.1",
+  "status": "interim_not_full_comparison",
+  "fixed_plan": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-fixed156-v01\\freeze.json",
+    "sha256": "95af4ac66c4cf32a18a8602ae774a7998cfef2dbf80a291fa51cc454aec860e1",
+    "bytes": 577830
+  },
+  "planned": 156,
+  "selected_completed_rows": 2,
+  "rows": [
+    {
+      "slot": "D01-R1-candidate",
+      "status": "valid",
+      "quality": "provisionally_aligned",
+      "actual_model_calls": 4,
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-actual-v01\\execution\\records\\000021-slot-validation.json",
+        "sha256": "695e3e2902b8774aef46bc310174837a70d364507cb39eaf461518963594af2b",
+        "bytes": 166702
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-actual-v01\\execution\\D01-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "5adeae01d8c4a2ea38969fdb559db5ffd66d9195a3b4946a81d6903afdea1050",
+        "bytes": 3175
+      },
+      "progress": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-actual-v01\\execution\\records\\000022-progress.json",
+        "sha256": "5d0a82c1810b1ef62660793096f4dc7420c3db2d7d9a0e9c068ae1526c09d1a0",
+        "bytes": 144501
+      }
+    },
+    {
+      "slot": "D01-R1-baseline",
+      "status": "valid",
+      "quality": "provisionally_aligned",
+      "actual_model_calls": 2,
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-actual-v01\\execution\\records\\000034-slot-validation.json",
+        "sha256": "743691f9f8f2d6c24048a98f60908af49249c1f75d567b26375ed657ffa6bcff",
+        "bytes": 149463
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-actual-v01\\execution\\D01-R1-baseline\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "9892019c485b93a5b41350d2314aec574147f8f6ad2b2a4e974692e5b7516f90",
+        "bytes": 3161
+      },
+      "progress": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-actual-v01\\execution\\records\\000035-progress.json",
+        "sha256": "8e9ea443fa73999b720bcb638a4d1f92a2f714064b1a425955db51d7ed2d4e72",
+        "bytes": 137062
+      }
+    }
+  ],
+  "selected_completed_model_calls": 6,
+  "total_live_calls_not_estimated": true,
+  "three_repetition_consistency": "not_assessed",
+  "candidate_superiority": "not_assessed",
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

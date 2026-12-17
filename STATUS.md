@@ -1,5 +1,13 @@
 # 현재 진행 상태
 
+**M1 미완료 · 새156개 비교 실행 중, 첫 D01 양 비교군2건 관측 완료**
+
+[실행 중 상태와 재개 안내](ai-review-runs/m1-completion-v01/START-HERE-v106.md)
+
+새 실행의 verify·prepare·환경/전송 사전검사를 통과했습니다. 첫 D01 후보·기준선은 관측 valid·AI 품질 provisionally_aligned이며 사용자 최종 의미 확인과 별개입니다. 이는2건의 고정 중간 스냅샷으로 이후 전체 진행·품질·일관성을 추정하지 않습니다. 원 실행과 실패를 보존하고 제어 근거 재사용 범위와 후속 완료 조건을 정리했습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## 이전 기록
+
 **M1 미완료 · 진입점 v02 로컬58/58·독립 검토 통과, 새156개 실행 계획 고정**
 
 [검토를 통과한 새 실행 경로](ai-review-runs/m1-completion-v01/START-HERE-v105.md)

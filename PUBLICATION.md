@@ -550,3 +550,9 @@ D10·D13·P03의 초기 scope 검사 기대만 현행 규칙에 맞췄습니다.
 [검토를 통과한 새 실행 경로](ai-review-runs/m1-completion-v01/START-HERE-v105.md)
 
 진입점 v02는 부분 실패 기록을 보존하는 회귀를 포함해 새 고정58/58, 명세 PASS, 품질 APPROVED를 확인했습니다. 기존 v01 실패를 보존하고 새26종×3회×2군156개 계획과2070개 참조를 고정했습니다. 실제 환경·모델 실행의 결과는 별도 후속 기록으로 판단합니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## M1 연속 진행의 검증 기록
+
+[실행 중 상태와 재개 안내](ai-review-runs/m1-completion-v01/START-HERE-v106.md)
+
+새 실행의 verify·prepare·환경/전송 사전검사를 통과했습니다. 첫 D01 후보·기준선은 관측 valid·AI 품질 provisionally_aligned이며 사용자 최종 의미 확인과 별개입니다. 이는2건의 고정 중간 스냅샷으로 이후 전체 진행·품질·일관성을 추정하지 않습니다. 원 실행과 실패를 보존하고 제어 근거 재사용 범위와 후속 완료 조건을 정리했습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
