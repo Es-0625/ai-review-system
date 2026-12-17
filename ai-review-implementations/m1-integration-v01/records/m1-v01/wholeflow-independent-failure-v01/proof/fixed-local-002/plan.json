@@ -1,0 +1,35 @@
+{
+  "scope": "local_only",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\controller.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\failure-evidence.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\report.test.mjs"
+  ],
+  "tests": [
+    "controller.test.mjs",
+    "failure-evidence.test.mjs",
+    "report.test.mjs"
+  ],
+  "source_sha256": {
+    "controller.test.mjs": "1030eef664d22f9f19147ced9c0ee15b50cea6b2c00e2b1b256b3b53cdd67b7f",
+    "failure-evidence.mjs": "4cb88300e8990a81d6dfa13fc2963c3f2e08ebb450205f4f66d42cdff55f8d7b",
+    "failure-evidence.test.mjs": "f66dd13f6b1f19d62142a3eda32eff2f74b9f70b74455424f2f4730b2ca4616f",
+    "fixture.mjs": "792cd64a983ed79fde74985d80803917faa4cfe5bf71f71d073a19cf411165f3",
+    "inspection-worker-entry.mjs": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+    "inspection-worker.mjs": "bce62cee6c5093259c5e007ff03b65e16a7842548310e4152637dfa9752d216f",
+    "policy.json": "aade24deefe9a213661975d6d6cb6c6f0fa1134153f6b8e03882abc0d0ff9084",
+    "policy.mjs": "54acfb2c997fdedda900088a387e3d4f8220c0de81f0139ff13f2c263e01a661",
+    "report-fixture.json": "b70e69134a3cd4f4ce299be04ac97ad042aec3ca1453c0ecb6843c09dd620c77",
+    "report.mjs": "95678b17e96123fbb49c88b90783dc2bfd417ec2e4218ec8442572854e231e28",
+    "report.test.mjs": "2c043e778e2f452d1bc7d6cc474244fa622865dfe9e6af4ba087df4d90cda000",
+    "run-checks.py": "78423b7e5999ca5d2e250affa251e13c7cb9c9656a62cd000411831c9583e921",
+    "runner.mjs": "733ba7ee3abd11ea69cfc175e210456d3b1b00b5c73912f8a7a8bdd2258c5263"
+  },
+  "automatic_retry": false,
+  "live_execution": false,
+  "expected_tests": 42
+}

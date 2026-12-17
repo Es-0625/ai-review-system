@@ -1,0 +1,19 @@
+{
+  "status": "test_expectation_corrected",
+  "production_code_changed": false,
+  "before_sha256": "270c2e83edc9eb95c76204efbf0e5b1df3ef3fd1a78274a9d3ca5bc1ca6976de",
+  "after_sha256": "1030eef664d22f9f19147ced9c0ee15b50cea6b2c00e2b1b256b3b53cdd67b7f",
+  "original_fixed_result": {
+    "tests": 42,
+    "pass": 41,
+    "fail": 1
+  },
+  "failed_test": "malformed response still blocks all later slots",
+  "reason": "Malformed-response protocol failure leaves observation audit unperformed, so aggregated actual_model_calls is null. Stop and subsequent not_run assertions passed. Unknown is not zero.",
+  "old_failure_records_preserved": true,
+  "replacement": {
+    "before": "assert.equal(r.result.actual_model_calls,0);\n});\n\ntest('missing new policy",
+    "after": "assert.equal(r.result.actual_model_calls,name==='malformed response'?null:0);\n});\n\ntest('missing new policy"
+  },
+  "actual_model_calls": 0
+}

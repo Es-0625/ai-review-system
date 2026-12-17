@@ -1,0 +1,458 @@
+{
+  "schema_version": "M1-INDEPENDENT-FAILURE-LOCAL-RESULT-0.1",
+  "status": "local_checks_passed",
+  "local_checks": {
+    "status": "passed",
+    "exit_code": 0,
+    "counts": {
+      "tests": 42,
+      "pass": 42,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "source_unchanged": true,
+    "stdout_sha256": "076ef56c8a67afd4757400c1c1643693965a5e7c6a57291c76d5d12c32dab045",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "actual_model_calls": 0,
+    "live_evaluation": "not_run",
+    "execution_kind": "explicit_local_simulation_and_read_only_inspection",
+    "automatic_retries": 0,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false
+  },
+  "verified_tests": [
+    "one capacity failure is preserved; next independent slot and remaining schedule execute without retry",
+    "second consecutive recoverable failure pauses; no failed slot is retried",
+    "healthy observations reset consecutive failures and all fresh slots remain independent",
+    "normal quality failures still continue under A; adoption remains blocked",
+    "unknown error still blocks all later slots",
+    "uncertain dispatch still blocks all later slots",
+    "partial output still blocks all later slots",
+    "user pause still blocks all later slots",
+    "user cancel still blocks all later slots",
+    "authorization revoked still blocks all later slots",
+    "mixed input bytes still blocks all later slots",
+    "receipt persistence failure still blocks all later slots",
+    "changed bound source still blocks all later slots",
+    "malformed response still blocks all later slots",
+    "intermediate semantic violation still blocks all later slots",
+    "missing new policy binding blocks before creating an execution directory",
+    "terminal overload record is classified without relabeling it as an observed answer",
+    "explicit timeout is recoverable only with the same complete terminal accounting",
+    "authored live-shape receipt requires closure and isolation without claiming a live execution",
+    "unknown transport error cannot authorize continuation",
+    "message only without provider code cannot authorize continuation",
+    "provider retry cannot authorize continuation",
+    "uncertain dispatch cannot authorize continuation",
+    "missing acknowledgement cannot authorize continuation",
+    "unknown call count cannot authorize continuation",
+    "partial output cannot authorize continuation",
+    "persistence error cannot authorize continuation",
+    "unpersisted source cannot authorize continuation",
+    "tool activity cannot authorize continuation",
+    "source error mismatch cannot authorize continuation",
+    "runner error mismatch cannot authorize continuation",
+    "process still open cannot authorize continuation",
+    "cleanup failed cannot authorize continuation",
+    "authentication changed cannot authorize continuation",
+    "changed bound receipt is rejected",
+    "policy pauses at the second consecutive failure and end-of-schedule never creates a retry",
+    "original closed D02 failure remains readable; classification does not resume or regrade it",
+    "report separates failed observation from verified historical scheduling decision",
+    "JSON and Markdown preserve failure exclusion and distinct scheduling labels",
+    "forged next slot cannot be accepted as a verified scheduling record",
+    "missing continuation receipt cannot silently justify later executed rows",
+    "failure promoted to valid is rejected rather than counted as success"
+  ],
+  "preservation": {
+    "status": "passed",
+    "files_checked": 2123,
+    "changed": 0,
+    "before": {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v11/preservation-before-v01.json",
+      "sha256": "1c805b9a03c6205acedb1dd7deec66670d3b2c9b358534f6ae58a8d8dcd1e2a9",
+      "bytes": 687142
+    },
+    "recursive_tree_scan": false,
+    "old_trial_regraded": false,
+    "old_actual_counts": {
+      "valid": 3,
+      "unavailable": 1,
+      "not_run": 152
+    },
+    "actual_model_calls": 0
+  },
+  "proofs": [
+    {
+      "name": "red-original-001",
+      "result": {
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-name-pattern=^one capacity failure",
+          "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\controller.test.mjs"
+        ],
+        "exit_code": 1,
+        "actual_model_calls": 0,
+        "mode": "explicit_local_simulation",
+        "automatic_retry": false
+      },
+      "refs": [
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/red-original-001/result.json",
+          "sha256": "83951a49d2a291d6c807128ef3591e6a3686bf155659c78a5528d5223e772a62",
+          "bytes": 417
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/red-original-001/stdout.tap",
+          "sha256": "19321f0fba06da7f1f411fac978c671ee44b0c3998ce03f7791b4d52f02376a4",
+          "bytes": 1136
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/red-original-001/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "green-candidate-001",
+      "result": {
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "--test-concurrency=1",
+          "--test-name-pattern=^one capacity failure",
+          "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\controller.test.mjs"
+        ],
+        "exit_code": 0,
+        "actual_model_calls": 0,
+        "mode": "explicit_local_simulation",
+        "automatic_retry": false
+      },
+      "refs": [
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/green-candidate-001/result.json",
+          "sha256": "0ab2607481b4866fa83c1e12556e0a15e47e4ca615fc20d0745f89056934aac8",
+          "bytes": 445
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/green-candidate-001/stdout.tap",
+          "sha256": "141eef8032df5b2db56896c0d41481fa737c7418a5b1d88ea09981d47724c55f",
+          "bytes": 394
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/green-candidate-001/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "red-report-001",
+      "result": {
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "--test-concurrency=1",
+          "--test-name-pattern=^report separates",
+          "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\report.test.mjs"
+        ],
+        "exit_code": 1,
+        "actual_model_calls": 0,
+        "mode": "read_only_local_report"
+      },
+      "refs": [
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/red-report-001/result.json",
+          "sha256": "da9bbbbcf2594909971a97cb3cf056968ef54a9205d8897afb8611ac27576f9f",
+          "bytes": 405
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/red-report-001/stdout.tap",
+          "sha256": "c098e55abe51910b03512fcec0da1b5303b2e3c3b4f77bff4c7796df4d304fcd",
+          "bytes": 1015
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/red-report-001/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "red-report-002",
+      "result": {
+        "exit_code": 1,
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "--test-concurrency=1",
+          "--test-name-pattern=^report separates",
+          "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\report.test.mjs"
+        ],
+        "actual_model_calls": 0
+      },
+      "refs": [
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/red-report-002/result.json",
+          "sha256": "efe655fd51372f48c574eb67bada334151c76025c6f596298cc6a652b33ed307",
+          "bytes": 368
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/red-report-002/stdout.tap",
+          "sha256": "a150267a4c06ff202bdc895388a66478c6a91a6b389094b07f8cfe4f70305823",
+          "bytes": 1046
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/red-report-002/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "focused-001",
+      "result": {
+        "exit_code": 0,
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "--test-concurrency=1",
+          "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\failure-evidence.test.mjs",
+          "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\report.test.mjs"
+        ],
+        "actual_model_calls": 0,
+        "mode": "local_inspection_and_report"
+      },
+      "refs": [
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/focused-001/result.json",
+          "sha256": "ee9075271012bc744993639eb847a4dfadbcd1c1f65ed5e81c85e403cda79099",
+          "bytes": 538
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/focused-001/stdout.tap",
+          "sha256": "f691ccebbcecf48357e29eb0ade8f87c24e15ff7e0f1e60610997db122e23e6b",
+          "bytes": 5084
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/focused-001/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "fixed-local-001",
+      "result": {
+        "status": "failed",
+        "exit_code": 1,
+        "counts": {
+          "tests": 42,
+          "pass": 41,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "source_unchanged": true,
+        "stdout_sha256": "0f19e122cb286dffc7b98cc481ab8ec3e7d444ce8746c9afc523aff08b1af77f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "actual_model_calls": 0,
+        "live_evaluation": "not_run",
+        "execution_kind": "explicit_local_simulation_and_read_only_inspection",
+        "automatic_retries": 0,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "M1_complete": false
+      },
+      "refs": [
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/fixed-local-001/result.json",
+          "sha256": "201b179c1187a3469ba85c048eb707bbf833ad16e63af0dc41b1dfb0f425a262",
+          "bytes": 651
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/fixed-local-001/stdout.tap",
+          "sha256": "0f19e122cb286dffc7b98cc481ab8ec3e7d444ce8746c9afc523aff08b1af77f",
+          "bytes": 8917
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/fixed-local-001/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "fixed-local-002",
+      "result": {
+        "status": "passed",
+        "exit_code": 0,
+        "counts": {
+          "tests": 42,
+          "pass": 42,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "source_unchanged": true,
+        "stdout_sha256": "076ef56c8a67afd4757400c1c1643693965a5e7c6a57291c76d5d12c32dab045",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "actual_model_calls": 0,
+        "live_evaluation": "not_run",
+        "execution_kind": "explicit_local_simulation_and_read_only_inspection",
+        "automatic_retries": 0,
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "M1_complete": false
+      },
+      "refs": [
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/fixed-local-002/result.json",
+          "sha256": "efe6ffa98ca76f43e43f61f1bb5c085e21d686863102e560023eb2e96ad2c0c2",
+          "bytes": 651
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/fixed-local-002/stdout.tap",
+          "sha256": "076ef56c8a67afd4757400c1c1643693965a5e7c6a57291c76d5d12c32dab045",
+          "bytes": 8102
+        },
+        {
+          "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/proof/fixed-local-002/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/controller.test.mjs",
+      "sha256": "1030eef664d22f9f19147ced9c0ee15b50cea6b2c00e2b1b256b3b53cdd67b7f",
+      "bytes": 5186
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/failure-evidence.mjs",
+      "sha256": "4cb88300e8990a81d6dfa13fc2963c3f2e08ebb450205f4f66d42cdff55f8d7b",
+      "bytes": 10023
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/failure-evidence.test.mjs",
+      "sha256": "f66dd13f6b1f19d62142a3eda32eff2f74b9f70b74455424f2f4730b2ca4616f",
+      "bytes": 6403
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/fixture.mjs",
+      "sha256": "792cd64a983ed79fde74985d80803917faa4cfe5bf71f71d073a19cf411165f3",
+      "bytes": 2493
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/inspection-worker-entry.mjs",
+      "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+      "bytes": 947
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/inspection-worker.mjs",
+      "sha256": "bce62cee6c5093259c5e007ff03b65e16a7842548310e4152637dfa9752d216f",
+      "bytes": 4403
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/policy.json",
+      "sha256": "aade24deefe9a213661975d6d6cb6c6f0fa1134153f6b8e03882abc0d0ff9084",
+      "bytes": 544
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/policy.mjs",
+      "sha256": "54acfb2c997fdedda900088a387e3d4f8220c0de81f0139ff13f2c263e01a661",
+      "bytes": 2942
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/report-fixture.json",
+      "sha256": "b70e69134a3cd4f4ce299be04ac97ad042aec3ca1453c0ecb6843c09dd620c77",
+      "bytes": 530
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/report.mjs",
+      "sha256": "95678b17e96123fbb49c88b90783dc2bfd417ec2e4218ec8442572854e231e28",
+      "bytes": 16997
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/report.test.mjs",
+      "sha256": "2c043e778e2f452d1bc7d6cc474244fa622865dfe9e6af4ba087df4d90cda000",
+      "bytes": 2881
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/run-checks.py",
+      "sha256": "78423b7e5999ca5d2e250affa251e13c7cb9c9656a62cd000411831c9583e921",
+      "bytes": 2646
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/runner.mjs",
+      "sha256": "733ba7ee3abd11ea69cfc175e210456d3b1b00b5c73912f8a7a8bdd2258c5263",
+      "bytes": 19278
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/API.md",
+      "sha256": "4af7b202790c9b80b4c4763cc962885d17577ca503b541c084deeb3e673b9015",
+      "bytes": 5678
+    }
+  ],
+  "previous_red_report_001": "Assertion improved after undefined-field TypeError; both first failure and corrected red assertion preserved.",
+  "test_expectation_correction": {
+    "status": "test_expectation_corrected",
+    "production_code_changed": false,
+    "before_sha256": "270c2e83edc9eb95c76204efbf0e5b1df3ef3fd1a78274a9d3ca5bc1ca6976de",
+    "after_sha256": "1030eef664d22f9f19147ced9c0ee15b50cea6b2c00e2b1b256b3b53cdd67b7f",
+    "original_fixed_result": {
+      "tests": 42,
+      "pass": 41,
+      "fail": 1
+    },
+    "failed_test": "malformed response still blocks all later slots",
+    "reason": "Malformed-response protocol failure leaves observation audit unperformed, so aggregated actual_model_calls is null. Stop and subsequent not_run assertions passed. Unknown is not zero.",
+    "old_failure_records_preserved": true,
+    "replacement": {
+      "before": "assert.equal(r.result.actual_model_calls,0);\n});\n\ntest('missing new policy",
+      "after": "assert.equal(r.result.actual_model_calls,name==='malformed response'?null:0);\n});\n\ntest('missing new policy"
+    },
+    "actual_model_calls": 0
+  },
+  "production_unchanged_after_first_full_test": true,
+  "policy": {
+    "max_consecutive_recoverable_failures": 2,
+    "allowed": [
+      "provider_capacity",
+      "transport_timeout"
+    ],
+    "same_failed_slot_retry": false,
+    "new_independent_slot_only": true,
+    "unknown_errors_block": true
+  },
+  "actual_evaluation": "not_run",
+  "environment_probe": "not_run",
+  "prior_closed_trial_resumed": false,
+  "old_entrypoint_replaced": false,
+  "independent_external_review": "not_run",
+  "fresh_clone_reproduction": "not_run",
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}
