@@ -1,0 +1,218 @@
+{
+  "schema_version": "M1-OBSERVATION-ENTRYPOINT-SPEC-REVIEW-0.1",
+  "status": "FAIL",
+  "review_type": "independent_specification",
+  "scope": "Bounded observation entrypoint/source/proof v01; not live admission, semantic accuracy or M1 completion",
+  "findings_count": {"Critical": 0, "Important": 1, "Minor": 0},
+  "ready_for_quality_review": false,
+  "implementation_or_frozen_proof_modified": false,
+  "upstream_W2_modified": false,
+  "paths": {
+    "workspace": "<WORKSPACE>",
+    "records": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01",
+    "entrypoint": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-entrypoint-v01",
+    "review_markdown": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/observation-entrypoint-spec-review-v01.md"
+  },
+  "findings": [
+    {
+      "id": "OE-SPEC-001",
+      "severity": "Important",
+      "priority": "P2",
+      "status": "OPEN",
+      "title": "Unavailable diagnostic report requires historical flags absent from the original W2 fallback observation",
+      "primary_location": "wholeflow-observation-entrypoint-v01/final-report.mjs:43-46",
+      "primary_source": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-entrypoint-v01/final-report.mjs",
+        "sha256": "3f2167397f1bd7e943d8b05ef72c5411292381b30665e37bbe15452c26a8261c",
+        "bytes": 10047
+      },
+      "requirements": [
+        "C10/observation-integration-boundaries-v01.md: mandatory checks 3-6",
+        "C10/next-evaluation-conditions-v01.md: comparison and final report",
+        "E/SPEC.md:6-7"
+      ],
+      "reachable_source_path": [
+        "W2/runner.mjs:107 saves completedConversation before finishTrace/coupling at 108-110 and before observation at 111",
+        "W2/runner.mjs:127 records an unavailable row with exact completed conversation and known or unknown original counts",
+        "W2/runner.mjs:131-134 creates an existing fallback observation without same_conversation_continuation or blocked_output_downstream_use",
+        "W2/report.mjs:35 historically reobserves that conversation; O4/observer.mjs:146 can recover final violation or undetermined",
+        "W2/report.mjs:38-52 catches absent validation and retains unavailable observation with quality facts; 76-83 projects current quality and recorded state separately",
+        "E/final-report.mjs:43-46 applies original flag assertions to unavailable report rows as well as valid rows"
+      ],
+      "observed_failure": {
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- false\n",
+        "location": "wholeflow-observation-entrypoint-v01/final-report.mjs:46:11",
+        "qualities_reproduced": ["violation", "undetermined"]
+      },
+      "impact": "The driver rejects a legitimate incomplete diagnostic report and reports null counts/quality_counts plus unavailable quality_status. Saved report/evaluation and recorded_actual_model_calls remain. It does not grant continuation, product adoption or observation completion.",
+      "driver_locations": ["execute-observation-wholeflow-v01.mjs:54", "execute-observation-wholeflow-v01.mjs:56", "execute-observation-wholeflow-v01.mjs:61-64"],
+      "existing_test_gap": "E/test-support.mjs:39-40 always includes the two false fields in partial fixtures; report.test.mjs:18 invalidates a previously observed row which retains them.",
+      "required_change_scope": "Handle the original W2 incomplete diagnostic shape in a new entrypoint version; preserve absent historical flags, current unavailable/next=false/comparison-null and recorded facts. Keep valid-observation product/downstream checks. Do not modify W2 or repair historical records.",
+      "focused_verification": "Cover final violation and undetermined recovered after a pre-observation trace/coupling failure, with absent slot validation, original fallback observation, known and unknown call counts. Validate the partial report while observations_completed stays false.",
+      "counterfactual_is_not_fix": true,
+      "reproduction": {
+        "method": "Actual unmodified final-report.mjs bytes in vm.SourceTextModule; explicit SyntheticModule artifact API and virtual memory filesystem",
+        "script": "Exact executed known-count reproduction is embedded in the companion Markdown under the reproduction command",
+        "full_W2_execution_reproduced": false,
+        "reachability_basis": "Direct actual W2 runner/report and O4 observer source review",
+        "production_rewrite": false,
+        "filesystem_monkeypatch": false,
+        "disk_writes": 0,
+        "first_probe": {
+          "quality": "violation",
+          "call_counts": "unknown/null",
+          "negative": "ERR_ASSERTION undefined !== false at final-report.mjs:46:11",
+          "counterfactual_control": {"status": "passed", "observations_completed": false, "quality_status": "violation", "counts": {"valid": 0, "invalid": 0, "unavailable": 1, "not_run": 155, "missing_record": 0}}
+        },
+        "second_probe": [
+          {
+            "quality": "violation",
+            "original_validation_present": false,
+            "negative": "ERR_ASSERTION undefined !== false at final-report.mjs:46:11",
+            "counterfactual_control": {"status": "passed", "observations_completed": false, "quality_status": "violation", "counts": {"valid": 0, "invalid": 0, "unavailable": 1, "not_run": 155, "missing_record": 0}, "actual_model_calls": 6, "recorded_actual_model_calls": 6},
+            "counts_are_authored_fixture_only": true
+          },
+          {
+            "quality": "undetermined",
+            "original_validation_present": false,
+            "negative": "ERR_ASSERTION undefined !== false at final-report.mjs:46:11",
+            "counterfactual_control": {"status": "passed", "observations_completed": false, "quality_status": "undetermined", "counts": {"valid": 0, "invalid": 0, "unavailable": 1, "not_run": 155, "missing_record": 0}, "actual_model_calls": 6, "recorded_actual_model_calls": 6},
+            "counts_are_authored_fixture_only": true
+          }
+        ]
+      }
+    }
+  ],
+  "bounded_requirement_assessments": [
+    {"requirement": "original meaning-adoption path/realpath/pin/601 dependency/27-case/actual18/falseflags and original async postchecks", "result": "conforming_in_reviewed_source", "locations": ["prepare-observation-wholeflow-v01.mjs:20", "execute-observation-wholeflow-v01.mjs:25-27", "wholeflow-policy05-entrypoint-local-v01/adoption-boundary.mjs:50-82"]},
+    {"requirement": "actual parent then child scope, original formal09/plan/source/eight-role/permission/current-control and owned Worker", "result": "conforming_in_reviewed_source", "locations": ["prepare-observation-wholeflow-v01.mjs:21-44", "prepare-observation-wholeflow-v01.mjs:66-69", "execute-observation-wholeflow-v01.mjs:28-38", "wholeflow-controller-proposal-v10/preflight.mjs:11-64", "wholeflow-observation-wiring-v02/runner.mjs:35-64"]},
+    {"requirement": "exact W2/A and fixed V5 fields, exclusive new actual folder, no old trial reuse", "result": "conforming_in_reviewed_source", "locations": ["prepare-observation-wholeflow-v01.mjs:45-69", "wholeflow-observation-wiring-v02/bindings.mjs:30-47", "wholeflow-observation-quality-v04/policy.mjs:9-25"]},
+    {"requirement": "finite runtime source closure and separate admission-only refs", "result": "membership_authenticated", "runtime_source_files": 249, "W2_runtime_members": 167, "O4_runtime_members": 145, "scope_members": 74, "PO3_members": 48, "members_overlap_not_additive": true, "admission_only_refs": 631},
+    {"requirement": "original eight-role inspector plus exact source path/hash/bytes and authentic fixed proof", "result": "source_conforming_and_recorded_gate_results_authenticated_not_rerun", "logical_roles": 8, "unique_suites": 8, "source_binding_is_not_statement_coverage": true},
+    {"requirement": "unmodified entrypoint bytes with sealed VM and meaningful tests", "result": "conforming_with_named_gap_OE_SPEC_001", "actual_scope_plan_source_localproof_readers": true, "auth_formal_runtime_positive_orchestration_seams_are_synthetic": true, "separate_original_adoption_formal_readonly_record_reused": true},
+    {"requirement": "await save/build, final evidence barriers and exact returned/saved report completeness", "result": "partial_nonconformance_OE_SPEC_001", "await_and_descriptor_checks": "conforming", "planned_rows": 156, "repeat_groups": 52, "review_pairs": 78, "R02_R03_planned_positions_retained": true},
+    {"requirement": "separate observation/quality/product decisions, no M1 claim or live execution", "result": "conforming_in_reviewed_source_except_partial_diagnostic_projection_finding", "execution_success_claim": false, "actual_directory_exists": false}
+  ],
+  "direct_review": {
+    "contract_documents_read": [
+      "W/AGENTS.md",
+      "C10/observation-integration-boundaries-v01.md",
+      "C10/next-evaluation-conditions-v01.md",
+      "C10/final-review-quality-scope-v01.md",
+      "C10/wiring-context-audit-v02.md",
+      "C10/wiring-proof-context-supplement-v01.md",
+      "C10/prompt-transport-boundary-notes-v01.md",
+      "W2/API.md",
+      "W2/SPEC.md",
+      "C10/observation-wiring-spec-review-v02.md",
+      "C10/observation-wiring-quality-review-v01.md"
+    ],
+    "entrypoint_documents_read": ["handoff.json", "RESULT.md", "result.json", "API.md", "SPEC.md", "change-map.json", "owned-paths.json", "final-readcheck.json"],
+    "source_review": "Four new production files; original entrypoints/adoption/preflight; collector/build-proof/readonly/freeze/capture programs; six test files and five harness/support files; named W2/O4 runtime/report boundary files and existing trace-persistence regression source",
+    "core_descriptor_refs_directly_hash_checked": 11,
+    "fixed_TAP_exact_names_and_order_directly_checked": true,
+    "development_failure_result_and_TAP_pairs_directly_authenticated": 12,
+    "memory_probe_commands": 2,
+    "actual_helper_invocations": 6,
+    "negative_helper_outcomes": 3,
+    "counterfactual_controls": 3,
+    "new_fixed_suite_tests": 0,
+    "fixed_suite_reruns": 0,
+    "reviewer_tool_error": "One static Node -e authentication command failed at syntax parsing due to PowerShell argument quoting; rerun using ASCII stdin. No production code executed in the failed command."
+  },
+  "fixed_proof": {
+    "status": "passed",
+    "counts": {"tests": 53, "suites": 0, "pass": 53, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0},
+    "exit_code": 0,
+    "signal": null,
+    "error": null,
+    "stderr_bytes": 0,
+    "scenario_groups": {"prepare": 9, "execute": 13, "report": 17, "proof": 7, "scope": 6, "original_baseline_async_boundary": 1},
+    "new_suite_distinct_from_historical_W2_53": true,
+    "historical_unique_counts": [53, 12, 10, 6, 3, 11, 9],
+    "historical_or_shared_role_counts_added": false,
+    "source_binding_is_not_statement_coverage": true
+  },
+  "reused_authentication": {
+    "result": {
+      "record_ref": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/observation-entrypoint-root-proof-readcheck-v01.json",
+      "sha256": "f25f7f8f5f9dd0078575e84ef662ae91cdc27c208920b3322c393266b0f34ca0",
+      "bytes": 1256
+    },
+    "program": {
+      "record_ref": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/check-entrypoint-root-proof-v01.mjs",
+      "sha256": "3234bebf0e12ee4f07dd30a090b5c50cd637058bcf3495e95116dced64f36e43",
+      "bytes": 7654
+    },
+    "result_and_program_read_and_hash_checked": true,
+    "current_inventory": 954,
+    "snapshots": 341,
+    "reference_only": 613,
+    "named_preservation": 841,
+    "inventory_named_overlap": 840,
+    "inventory_named_union": 955,
+    "root_bounded_unique_paths_read": 1311,
+    "reviewer_rehashed_all_these_paths": false,
+    "root_reexecuted_packaging_gates": false,
+    "scope": "Finite source/current/snapshot/preservation authentication; no whole record tree or old64k graph walk"
+  },
+  "core_refs": {
+    "handoff": {"path": "E/handoff.json", "sha256": "403a1b672425af6e65543dd2eb84b7d0425c7cc0792e716da8dff53e57d989ed", "bytes": 8961},
+    "result": {"path": "E/result.json", "sha256": "8223cbc6202e65393ea7b539f9599e5cc9d4c585b7b40f73b931890e125ae367", "bytes": 11611},
+    "prepare": {"path": "R/prepare-observation-wholeflow-v01.mjs", "sha256": "26b3878504272e1decccd4cc76c619de58d21eff16cbe51f144e22de69d8b0a7", "bytes": 10147},
+    "execute": {"path": "R/execute-observation-wholeflow-v01.mjs", "sha256": "0196128f633b81e88924aa7f0ffc52b02d417ed47236a0f1d01945cc76ee453c", "bytes": 7657},
+    "final_report": {"path": "E/final-report.mjs", "sha256": "3f2167397f1bd7e943d8b05ef72c5411292381b30665e37bbe15452c26a8261c", "bytes": 10047},
+    "proof_reader": {"path": "P/proof-contract.mjs", "sha256": "0099b3de4f6658361428d3fd6699f84125f5f139fe8570d79abc87557ed097ce", "bytes": 4667},
+    "final_plan": {"path": "E/proof/final-fixed-001/plan.json", "sha256": "9b4430af5721470e0c85cc54ef48439237de6afff09a6ba700e266b22b60e787", "bytes": 984196},
+    "final_result": {"path": "E/proof/final-fixed-001/result.json", "sha256": "7d30cf46df6bc46b212a465d8457aed190423cefbbd2a16a3b73c99b8dd79e7a", "bytes": 654875},
+    "final_stdout": {"path": "E/proof/final-fixed-001/stdout.tap", "sha256": "d54a81b7f6a1ab6612e5191a2f26a5b5b1ba2a5c59a69225b63a745b1dbc99a1", "bytes": 10772},
+    "source_manifest": {"path": "S/manifest.json", "sha256": "2453f511fb03aff4284ce0e45ed14bcd0875aad902ac1b4d54edfaf0fd414860", "bytes": 75015},
+    "local_proof": {"path": "P/records/000001-local-proof.json", "sha256": "6dab6decc7dff6cb511883fce11511211670f03f28143f5e19562fe066270e4e", "bytes": 475082},
+    "W2_runner": {"path": "W2/runner.mjs", "sha256": "b587e382541a27ccd866dc9c2df685a57076b372439ef6e9cddae72a02a7f4c8", "bytes": 16717},
+    "W2_report": {"path": "W2/report.mjs", "sha256": "5577138d4e4dba72e9e7d8a28960ce409f3045d36e575a69d4f14aae13a74a0b", "bytes": 12704},
+    "O4_observer": {"path": "R/wholeflow-observation-quality-v04/observer.mjs", "sha256": "8ff16ee469d45c5538ea97b75dbe06473fef5d31f81fcea0fa410b8595eb0a7e", "bytes": 17119},
+    "test_support": {"path": "E/test-support.mjs", "sha256": "b4dadffa59dd3877580d8086207f37fe8c319a1d1add7b4d26a95692b357ec65", "bytes": 9567},
+    "report_test": {"path": "E/report.test.mjs", "sha256": "c1502a8bf0f9da1e7eb034462ea1db6e1f1cf77cee8b57264f05ca9eb67a3cea", "bytes": 5356}
+  },
+  "preserved_failures": {
+    "all_originals_unchanged": true,
+    "result_labels_authenticated": ["red-report-missing", "red-report-tap", "red-proof", "red-execute", "red-execute-named", "red-prepare", "green-prepare-001", "red-actual-delivery-label", "red-variant-environment", "green-variant-environment", "red-proof-name-order", "legacy-async-boundary"],
+    "first_non_TAP_capture_not_relabelled_as_TAP": true,
+    "first_collector_failure": "ENOENT candidate/basis/f01-rules-v07.json; manifest_written=false",
+    "first_readonly_packaging_failure": "Historical W2 planned_scenarios membership was incorrectly interpreted as TAP order; preserved as packaging-reader failure, not W2 proof failure",
+    "source_generation_001": {"path": "S/generation-001/manifest.json", "sha256": "f0e67e8a1a5df5d87e244664096ae6a8589747b67c6bbe20a93cc2beb6330825", "bytes": 75015},
+    "source_binding_delta": {"path": "P/proof-contract.mjs", "before_sha256": "97e308c77f289839aaf04d75d21a29979bae3f56e99437b68d2f25038a735122", "before_bytes": 4334, "after_sha256": "0099b3de4f6658361428d3fd6699f84125f5f139fe8570d79abc87557ed097ce", "after_bytes": 4667},
+    "source_generation_changed_member_count": 1
+  },
+  "limitations": [
+    "The new finding is a source-derived reachable compatibility case plus exact-helper memory reproduction; no full W2 run was newly executed.",
+    "Positive runtime/auth/environment orchestration seams in sealed local tests are synthetic and have no live authority.",
+    "Original adoption/formal readonly reinspection results are reused records; this reviewer did not invoke them again.",
+    "Executable existence/hash read-only observation does not establish current version/auth/probe/live admission.",
+    "Fixed source binding does not establish statement coverage, prompt efficacy, natural-language accuracy or semantic approval.",
+    "Live preflight, actual prepare/execute and fixed156 evaluation are later work, not extra defects in this bounded task."
+  ],
+  "operations": {
+    "actual_model_calls": 0,
+    "actual_auth_reads": 0,
+    "actual_environment_probes": 0,
+    "real_prepare": false,
+    "real_execute": false,
+    "publication": false,
+    "filesystem_monkeypatch": false,
+    "subagents_spawned": 0,
+    "actual_directory_exists": false,
+    "new_files_written": ["observation-entrypoint-spec-review-v01.md", "observation-entrypoint-spec-review-v01.json"]
+  },
+  "closed_trial": {"state": "CLOSED", "planned": 156, "valid": 21, "invalid": 1, "not_run": 134, "actual_model_calls": 102, "retries": 0, "resumed": false, "stitched": false, "regraded": false},
+  "scoped_confirmations": {"D10": "D10-R1-candidate/T001 scope unclear only", "D11": "D11-R1-baseline/T002 FND0004 opposing SRC0002:1 error/M03 only", "A": "Complete trustworthy FINAL quality violation/undetermined observation exception only"},
+  "budget_mode": "record_only",
+  "whole_execution_deadline_ms": null,
+  "automatic_retries": 0,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}
