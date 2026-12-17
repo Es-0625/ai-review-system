@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+const root=resolve(import.meta.dirname,'..'),reviewRoot=resolve(root,'../../../../../ai-review-runs/m1-completion-v01/m1-completion-continuation-v10');
+const descriptor=name=>{const path=join(reviewRoot,name),bytes=readFileSync(path);return {record_ref:path,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length};};
+const supplemental=process.argv[2]==='supplemental';
+const names=supplemental?['prompt-overlay-quality-review-v01-utf8.md','prompt-overlay-quality-review-v01-utf8-correction.json']:['prompt-overlay-quality-review-v01.md','prompt-overlay-quality-review-v01.json'];
+const original=JSON.parse(readFileSync(join(reviewRoot,'prompt-overlay-quality-review-v01.json')));assert.equal(original.status,'CHANGES_REQUESTED');assert.ok(original.findings.some(f=>f.id==='PO-QUALITY-001'));
+const record={schema_version:'M1-PROMPT-OVERLAY-V03-QUALITY-PROVENANCE-0.1',finding:'PO-QUALITY-001',original_verdict:'CHANGES_REQUESTED',supplemental_document_only:supplemental,refs:names.map(descriptor),note:supplemental?'Human-readable UTF8 correction supplements the preserved review; no technical verdict or test changed.':'Original review MD contains literal question-mark corruption; original English JSON finding is intact. Neither file is modified.'};
+writeFileSync(join(root,'preservation',supplemental?'quality-review-supplement.json':'quality-review.json'),JSON.stringify(record,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(record,null,2));
