@@ -1,0 +1,1488 @@
+{
+  "schema_version": "M1-OBSERVATION-TERMINAL-COLLECTION-0.1",
+  "status": "closed_incomplete_provider_capacity",
+  "planned": 156,
+  "counts": {
+    "valid": 3,
+    "invalid": 0,
+    "unavailable": 1,
+    "not_run": 152,
+    "missing_record": 0
+  },
+  "quality_counts": {
+    "provisionally_aligned": 3,
+    "violation": 0,
+    "undetermined": 0,
+    "not_run": 153
+  },
+  "native_exit_code": 1,
+  "driver_status": "unavailable",
+  "driver_additional_exception": null,
+  "report_validation": "passed",
+  "report_integrity": {
+    "status": "passed",
+    "synchronous": true,
+    "evidence_count": 1181,
+    "failures": []
+  },
+  "root_cause": {
+    "stage": "D02-R1-candidate/T005/f01_generation",
+    "code": "TRANSPORT_ERROR",
+    "message": "Selected model is at capacity. Please try a different model.",
+    "output_present": false,
+    "failed_transport": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0013-f01_generation/transport.json",
+      "sha256": "b35cc3a84dfa28d5f509898f65aa3954edcdf6c9c9df48947f651ed107db4f31",
+      "bytes": 8105
+    },
+    "secondary_error": {
+      "message": "Exact final prompt summary must pass\n+ actual - expected\n\n+ 'unavailable'\n- 'passed'\n",
+      "code": "ERR_ASSERTION"
+    },
+    "trace_status": "unavailable",
+    "provider_capacity_restored": "unknown_not_probed",
+    "quota_or_global_outage_inferred": false,
+    "automatic_retry_or_model_switch": false
+  },
+  "actual_model_call_metric": "Recorded turn/start dispatches, not successful responses or independently audited billed inferences",
+  "actual_model_calls": 33,
+  "completed_transport_responses": 32,
+  "failed_transport_attempts": 1,
+  "actual_slots": [
+    {
+      "slot": "D01-R1-candidate",
+      "status": "valid",
+      "calls": 4,
+      "quality": "provisionally_aligned",
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-actual-v01\\execution\\D01-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "5adeae01d8c4a2ea38969fdb559db5ffd66d9195a3b4946a81d6903afdea1050",
+        "bytes": 3175
+      }
+    },
+    {
+      "slot": "D01-R1-baseline",
+      "status": "valid",
+      "calls": 2,
+      "quality": "provisionally_aligned",
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-actual-v01\\execution\\D01-R1-baseline\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "9892019c485b93a5b41350d2314aec574147f8f6ad2b2a4e974692e5b7516f90",
+        "bytes": 3161
+      }
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "status": "valid",
+      "calls": 14,
+      "quality": "provisionally_aligned",
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-actual-v01\\execution\\D02-R1-baseline\\conversation\\records\\000007-conversation-result.json",
+        "sha256": "c6ad4a8b7c2b5a4b8fa32ffa265da0e7efdfcb9d63855e6cb55342b511adceeb",
+        "bytes": 7970
+      }
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "status": "unavailable",
+      "calls": 13,
+      "quality": "not_run",
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-actual-v01\\execution\\D02-R1-candidate\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "f6b5f768f1587c37a4a7923f019c5c090eae5c383f590c060b049204dc70f352",
+        "bytes": 7254
+      }
+    }
+  ],
+  "expectation_coverage": {
+    "model_expected_answers_visible": false,
+    "case_accuracy_from_empty_expectations": false,
+    "status": "pending_source_comparison",
+    "planned_conversations": 156,
+    "compared_conversations": 3,
+    "excluded_conversations": 153,
+    "compared_turns": 7,
+    "excluded_retained_turns": 0,
+    "compared_explicit_fields": 13,
+    "excluded_retained_explicit_fields": 0,
+    "explicit_field_mismatches": 0,
+    "excluded_by_status": {
+      "invalid": 0,
+      "unavailable": 1,
+      "not_run": 152,
+      "missing_record": 0
+    },
+    "comparison_basis": "Only final valid conversations; excluded partial evidence is retained on the source row.",
+    "zero_comparisons": "not_evaluated_not_zero_errors"
+  },
+  "repeat_groups": {
+    "planned": 52,
+    "three_valid_repetitions": 0
+  },
+  "variants": {
+    "equivalent_expression": {
+      "planned": 24,
+      "structurally_compared": 0,
+      "output_equivalence_approved": 0
+    },
+    "changed_condition": {
+      "planned": 24,
+      "structurally_compared": 0,
+      "output_equivalence_approved": 0
+    }
+  },
+  "review_pairs": {
+    "planned": 78,
+    "comparable": 1,
+    "comparisons": [
+      {
+        "case_id": "D01",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run",
+        "unique_important_error_causes": null
+      }
+    ]
+  },
+  "N05_rows": {
+    "aligned": 24
+  },
+  "baseline_understanding_rows": {
+    "aligned": 16
+  },
+  "families_are_not_combined_scores": true,
+  "overall_accuracy": "pending_user_confirmation",
+  "overall_nonworsening": null,
+  "critical_error_count": null,
+  "unique_important_error_causes": null,
+  "A_final_quality_failure_continue_live_path_observed": false,
+  "A_intermediate_transport_stop_live_path_observed": true,
+  "partial_result_capture_live_observed": true,
+  "entrypoint_OE_SPEC_001_specific_violation_undetermined_regression_live_observed": false,
+  "preservation": {
+    "status": "passed",
+    "freeze": {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/observation-fixed156-v01/freeze.json",
+      "sha256": "95af4ac66c4cf32a18a8602ae774a7998cfef2dbf80a291fa51cc454aec860e1",
+      "bytes": 577830
+    },
+    "compared": 2070,
+    "mismatches": [],
+    "originals_repaired": false,
+    "full_workspace_walk": false
+  },
+  "cleanup": {
+    "roles": 33,
+    "owned_exit_and_close": 33,
+    "isolation_cleanup_passed": 33,
+    "source_auth_unchanged": 33,
+    "complete_descendant_tree_claim": false
+  },
+  "token_summary": {
+    "input_tokens": {
+      "observed_subtotal": 872326,
+      "reported_roles": 32,
+      "expected_roles": 33,
+      "missing_roles": 1,
+      "complete_total": null
+    },
+    "cached_input_tokens": {
+      "observed_subtotal": 122880,
+      "reported_roles": 32,
+      "expected_roles": 33,
+      "missing_roles": 1,
+      "complete_total": null
+    },
+    "output_tokens": {
+      "observed_subtotal": 73670,
+      "reported_roles": 32,
+      "expected_roles": 33,
+      "missing_roles": 1,
+      "complete_total": null
+    },
+    "reasoning_output_tokens": {
+      "observed_subtotal": 12074,
+      "reported_roles": 32,
+      "expected_roles": 33,
+      "missing_roles": 1,
+      "complete_total": null
+    },
+    "total_tokens": {
+      "observed_subtotal": 945996,
+      "reported_roles": 32,
+      "expected_roles": 33,
+      "missing_roles": 1,
+      "complete_total": null
+    }
+  },
+  "usage_issues": [],
+  "cached_and_reasoning_are_subsets_not_additions": true,
+  "measured_charge": null,
+  "charge_reason": "No measured charge supplied; missing usage is not zero. Known subtotals are not complete totals.",
+  "native_elapsed_seconds": 3882.411,
+  "native_elapsed_includes_admission_protocol_and_waiting": true,
+  "role_usage": [
+    {
+      "slot": "D01-R1-candidate",
+      "arm": "candidate",
+      "role": "f01_generation",
+      "index": 1,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "9196361d2184e3f61e29f332a574a61d326bf48bd3a094566292e54938d0bc7f",
+        "bytes": 8325
+      },
+      "usage": {
+        "input_tokens": 15713,
+        "cached_input_tokens": 0,
+        "output_tokens": 1792,
+        "reasoning_output_tokens": 298,
+        "total_tokens": 17505
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D01-R1-candidate",
+      "arm": "candidate",
+      "role": "f01_meaning",
+      "index": 2,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "724d25f155d21f9e49677d4d2f05e13906f8411cd91d3062f94f71a17e809841",
+        "bytes": 8306
+      },
+      "usage": {
+        "input_tokens": 27235,
+        "cached_input_tokens": 0,
+        "output_tokens": 2079,
+        "reasoning_output_tokens": 414,
+        "total_tokens": 29314
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D01-R1-candidate",
+      "arm": "candidate",
+      "role": "n05_generation",
+      "index": 3,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/transports/role-0003-n05_generation/transport.json",
+        "sha256": "2d059993a4b7a22730c3e7ea9c830fa0a5d92983ad04d343f23ac0915155fc49",
+        "bytes": 8316
+      },
+      "usage": {
+        "input_tokens": 30874,
+        "cached_input_tokens": 0,
+        "output_tokens": 4282,
+        "reasoning_output_tokens": 774,
+        "total_tokens": 35156
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D01-R1-candidate",
+      "arm": "candidate",
+      "role": "n05_meaning",
+      "index": 4,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/transports/role-0004-n05_meaning/transport.json",
+        "sha256": "7f965e516d40fe616b438c795db3ac1818933f8374eec992475e5b62d1f8bfb8",
+        "bytes": 8315
+      },
+      "usage": {
+        "input_tokens": 44609,
+        "cached_input_tokens": 0,
+        "output_tokens": 3217,
+        "reasoning_output_tokens": 409,
+        "total_tokens": 47826
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D01-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_generation",
+      "index": 1,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "dc059c90fb22d9e5b64b968a587f04e0c53ef3d09856dfaeb2d7b67f03b6a5ed",
+        "bytes": 8356
+      },
+      "usage": {
+        "input_tokens": 28052,
+        "cached_input_tokens": 3200,
+        "output_tokens": 5239,
+        "reasoning_output_tokens": 1671,
+        "total_tokens": 33291
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D01-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_meaning",
+      "index": 2,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "7ecc430b31dc2df1df0fc03a7350339c4793de5fdd53113142d1389a427d5620",
+        "bytes": 8335
+      },
+      "usage": {
+        "input_tokens": 44936,
+        "cached_input_tokens": 0,
+        "output_tokens": 5575,
+        "reasoning_output_tokens": 443,
+        "total_tokens": 50511
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_generation",
+      "index": 1,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+        "sha256": "622c7877e4b8c0672c3589adac1438ca871baa901a913855f353c848bd61a5a7",
+        "bytes": 8345
+      },
+      "usage": {
+        "input_tokens": 27990,
+        "cached_input_tokens": 0,
+        "output_tokens": 849,
+        "reasoning_output_tokens": 220,
+        "total_tokens": 28839
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_meaning",
+      "index": 2,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+        "sha256": "295fbb139490c4e8a0887d640f67eaed74c1296d45e281bb72914d5cd566a857",
+        "bytes": 8332
+      },
+      "usage": {
+        "input_tokens": 41577,
+        "cached_input_tokens": 0,
+        "output_tokens": 1906,
+        "reasoning_output_tokens": 118,
+        "total_tokens": 43483
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "answer_routing",
+      "index": 3,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0003-answer_routing/transport.json",
+        "sha256": "6a02e96aae44038319edef235e425c08254f192de257e4ea582da1bb1225e42b",
+        "bytes": 8313
+      },
+      "usage": {
+        "input_tokens": 5904,
+        "cached_input_tokens": 0,
+        "output_tokens": 359,
+        "reasoning_output_tokens": 39,
+        "total_tokens": 6263
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_generation",
+      "index": 4,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0004-baseline_generation/transport.json",
+        "sha256": "f0e7267aa260b7883267eb9f8ca8584d00d187b8052f99ca289d9ef3f4e15943",
+        "bytes": 8351
+      },
+      "usage": {
+        "input_tokens": 28899,
+        "cached_input_tokens": 3200,
+        "output_tokens": 1091,
+        "reasoning_output_tokens": 271,
+        "total_tokens": 29990
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_meaning",
+      "index": 5,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0005-baseline_meaning/transport.json",
+        "sha256": "e13683957ac6000db5b9fe955e9ac104cfc381f1a1fb7151648ae130a6a702c9",
+        "bytes": 8341
+      },
+      "usage": {
+        "input_tokens": 42719,
+        "cached_input_tokens": 39680,
+        "output_tokens": 2373,
+        "reasoning_output_tokens": 295,
+        "total_tokens": 45092
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "answer_routing",
+      "index": 6,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0006-answer_routing/transport.json",
+        "sha256": "ac8953b9e841591221bb614bace7bf481c8087da00d80120b1c06ab0df412b9f",
+        "bytes": 8316
+      },
+      "usage": {
+        "input_tokens": 6016,
+        "cached_input_tokens": 0,
+        "output_tokens": 372,
+        "reasoning_output_tokens": 27,
+        "total_tokens": 6388
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_generation",
+      "index": 7,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0007-baseline_generation/transport.json",
+        "sha256": "a15507ad863d8bdfaa5e2c103225a41ead13bb997e7136a40137d058379e83cd",
+        "bytes": 8347
+      },
+      "usage": {
+        "input_tokens": 30012,
+        "cached_input_tokens": 0,
+        "output_tokens": 1139,
+        "reasoning_output_tokens": 224,
+        "total_tokens": 31151
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_meaning",
+      "index": 8,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0008-baseline_meaning/transport.json",
+        "sha256": "5fff1c9091b8dce59b0f81a844f2bbf35515a8f948c46ede167efb0ce2955257",
+        "bytes": 8338
+      },
+      "usage": {
+        "input_tokens": 43971,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2635,
+        "reasoning_output_tokens": 427,
+        "total_tokens": 46606
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "answer_routing",
+      "index": 9,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0009-answer_routing/transport.json",
+        "sha256": "f526044b412c92f0c4719ee772be788d8bb450f74bf2fe7c180c0f04d4188344",
+        "bytes": 8324
+      },
+      "usage": {
+        "input_tokens": 6127,
+        "cached_input_tokens": 3200,
+        "output_tokens": 514,
+        "reasoning_output_tokens": 142,
+        "total_tokens": 6641
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_generation",
+      "index": 10,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0010-baseline_generation/transport.json",
+        "sha256": "56c7df9a520fb9727299a875e5034b8d44a266228294b7d97c7405295baa460d",
+        "bytes": 8347
+      },
+      "usage": {
+        "input_tokens": 31241,
+        "cached_input_tokens": 0,
+        "output_tokens": 1227,
+        "reasoning_output_tokens": 202,
+        "total_tokens": 32468
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_meaning",
+      "index": 11,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0011-baseline_meaning/transport.json",
+        "sha256": "b51a4cf54c63a46c231e0a970708192198d4c8852f916ef83c5305d93d28b001",
+        "bytes": 8333
+      },
+      "usage": {
+        "input_tokens": 45403,
+        "cached_input_tokens": 0,
+        "output_tokens": 2594,
+        "reasoning_output_tokens": 350,
+        "total_tokens": 47997
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "answer_routing",
+      "index": 12,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0012-answer_routing/transport.json",
+        "sha256": "6832b9ebb541881f1c20ba73400a737d933584011ab4da18323744e8a657c4a1",
+        "bytes": 8312
+      },
+      "usage": {
+        "input_tokens": 6271,
+        "cached_input_tokens": 3200,
+        "output_tokens": 480,
+        "reasoning_output_tokens": 94,
+        "total_tokens": 6751
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_generation",
+      "index": 13,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0013-baseline_generation/transport.json",
+        "sha256": "f19988d4561ea6cb9d347149f172a6461ea55cc6b83290c1ebed981340af42bf",
+        "bytes": 8357
+      },
+      "usage": {
+        "input_tokens": 32608,
+        "cached_input_tokens": 27008,
+        "output_tokens": 4860,
+        "reasoning_output_tokens": 995,
+        "total_tokens": 37468
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "arm": "baseline",
+      "role": "baseline_meaning",
+      "index": 14,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0014-baseline_meaning/transport.json",
+        "sha256": "5ea356dde641e119ce7fcea7286bf16b4e014528453901ddf6ff3b41cdb12b77",
+        "bytes": 8335
+      },
+      "usage": {
+        "input_tokens": 50383,
+        "cached_input_tokens": 0,
+        "output_tokens": 6519,
+        "reasoning_output_tokens": 760,
+        "total_tokens": 56902
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "f01_generation",
+      "index": 1,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0001-f01_generation/transport.json",
+        "sha256": "9805b5c95ab36186d79e326362449b68505484a19274f3578492d3ee415cdd12",
+        "bytes": 8332
+      },
+      "usage": {
+        "input_tokens": 15651,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2769,
+        "reasoning_output_tokens": 465,
+        "total_tokens": 18420
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "f01_meaning",
+      "index": 2,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+        "sha256": "dd7ce3841d26cc9454cb8bc4ad6481829f177a6335c2d0beb35f9162a403e9dd",
+        "bytes": 8319
+      },
+      "usage": {
+        "input_tokens": 29933,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2023,
+        "reasoning_output_tokens": 516,
+        "total_tokens": 31956
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "answer_routing",
+      "index": 3,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0003-answer_routing/transport.json",
+        "sha256": "e8676a2cd6bf82958ff95c4b45e9cb915a52ac594d34a45d3f163092352ed291",
+        "bytes": 8327
+      },
+      "usage": {
+        "input_tokens": 6092,
+        "cached_input_tokens": 3200,
+        "output_tokens": 358,
+        "reasoning_output_tokens": 36,
+        "total_tokens": 6450
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "f01_generation",
+      "index": 4,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0004-f01_generation/transport.json",
+        "sha256": "20a720e26e6530d2b80453619a337edee9fd49afbf0bd32c020ec066b2b2d7cc",
+        "bytes": 8327
+      },
+      "usage": {
+        "input_tokens": 18466,
+        "cached_input_tokens": 0,
+        "output_tokens": 3163,
+        "reasoning_output_tokens": 400,
+        "total_tokens": 21629
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "f01_meaning",
+      "index": 5,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0005-f01_meaning/transport.json",
+        "sha256": "f79ee6ac41e45465a2cf5f9b89fa002613493467dfdf84967949178ac593e004",
+        "bytes": 8312
+      },
+      "usage": {
+        "input_tokens": 46448,
+        "cached_input_tokens": 0,
+        "output_tokens": 2061,
+        "reasoning_output_tokens": 182,
+        "total_tokens": 48509
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "answer_routing",
+      "index": 6,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0006-answer_routing/transport.json",
+        "sha256": "bd37735d02052a04c9a3dcf9e484bfb0f3564d5e5b5371bc252318bdc2609215",
+        "bytes": 8324
+      },
+      "usage": {
+        "input_tokens": 6232,
+        "cached_input_tokens": 3200,
+        "output_tokens": 399,
+        "reasoning_output_tokens": 33,
+        "total_tokens": 6631
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "f01_generation",
+      "index": 7,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0007-f01_generation/transport.json",
+        "sha256": "a6f28827b964cb76b3d0e1205ec51b6153a9aec0068a7ed32ebae0849d38a6b3",
+        "bytes": 8336
+      },
+      "usage": {
+        "input_tokens": 19182,
+        "cached_input_tokens": 14592,
+        "output_tokens": 3211,
+        "reasoning_output_tokens": 252,
+        "total_tokens": 22393
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "f01_meaning",
+      "index": 8,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0008-f01_meaning/transport.json",
+        "sha256": "f992df4c5b67d070c960a6fcbd4210dc341fcff7b350d96ba9b5c55f7a86b3a1",
+        "bytes": 8319
+      },
+      "usage": {
+        "input_tokens": 51035,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2146,
+        "reasoning_output_tokens": 145,
+        "total_tokens": 53181
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "answer_routing",
+      "index": 9,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0009-answer_routing/transport.json",
+        "sha256": "ca701dd3e90803bd755dc6278a0420924aea8418e6bd0b11a56eeb772289f1c9",
+        "bytes": 8327
+      },
+      "usage": {
+        "input_tokens": 6376,
+        "cached_input_tokens": 3200,
+        "output_tokens": 449,
+        "reasoning_output_tokens": 46,
+        "total_tokens": 6825
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "f01_generation",
+      "index": 10,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0010-f01_generation/transport.json",
+        "sha256": "75ae971c58f8e1b8396dd005bcbede02607025bcedcf8ca83e8533cf0eb06451",
+        "bytes": 8335
+      },
+      "usage": {
+        "input_tokens": 19658,
+        "cached_input_tokens": 3200,
+        "output_tokens": 4061,
+        "reasoning_output_tokens": 601,
+        "total_tokens": 23719
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "f01_meaning",
+      "index": 11,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0011-f01_meaning/transport.json",
+        "sha256": "220d6478bf91afdecf97a8a7546d293ca95c53d6cbab9ad3911d65c60aca499f",
+        "bytes": 8319
+      },
+      "usage": {
+        "input_tokens": 55992,
+        "cached_input_tokens": 3200,
+        "output_tokens": 2394,
+        "reasoning_output_tokens": 301,
+        "total_tokens": 58386
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "answer_routing",
+      "index": 12,
+      "status": "completed",
+      "output_present": true,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0012-answer_routing/transport.json",
+        "sha256": "b3492668dde6a8f655877685f167b54532e97dd1088a08102af65e22421db10d",
+        "bytes": 8323
+      },
+      "usage": {
+        "input_tokens": 6721,
+        "cached_input_tokens": 0,
+        "output_tokens": 1534,
+        "reasoning_output_tokens": 924,
+        "total_tokens": 8255
+      },
+      "usage_unavailable_reason": null,
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": null
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "arm": "candidate",
+      "role": "f01_generation",
+      "index": 13,
+      "status": "failed",
+      "output_present": false,
+      "dispatches": 1,
+      "acknowledged": 1,
+      "actual_model_calls": 1,
+      "transport": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0013-f01_generation/transport.json",
+        "sha256": "b35cc3a84dfa28d5f509898f65aa3954edcdf6c9c9df48947f651ed107db4f31",
+        "bytes": 8105
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "total_tokens": null
+      },
+      "usage_unavailable_reason": "App Server did not report token usage for this turn",
+      "owned_exit_observed": true,
+      "owned_close_observed": true,
+      "descendant_tree_verified": false,
+      "cleanup_status": "passed",
+      "source_auth_unchanged": true,
+      "error": {
+        "code": "TRANSPORT_ERROR",
+        "message": "Selected model is at capacity. Please try a different model."
+      }
+    }
+  ],
+  "source_refs": [
+    {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/observation-fixed156-v01/freeze.json",
+      "sha256": "95af4ac66c4cf32a18a8602ae774a7998cfef2dbf80a291fa51cc454aec860e1",
+      "bytes": 577830
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/observation-fixed156-v01/execute/exit.json",
+      "sha256": "c0a994eecaddff41b629b8bf656f05fd9f73b70458cc9add065f9334a498e439",
+      "bytes": 198
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/driver-summary.json",
+      "sha256": "5117995e2abd323f3e40f48d427a371c32dd99a1382456d680d1c00ec94d1d3f",
+      "bytes": 3759
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/coordinates.json",
+      "sha256": "7d02977dc93675df87147e99823f832d84722410c5a554de45ca5497d502d541",
+      "bytes": 10131
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000164-pair-result.json",
+      "sha256": "55f33dff05fd633b6c243477222da7c7b7cc18d4cb5bda54cba8adfa53934d6e",
+      "bytes": 727571
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/report-records/000001-observation-report.json",
+      "sha256": "eface6914baa36726eb7ece2dac64f8ee675bf37efe8633caaf79d9a80967d0d",
+      "bytes": 874937
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/records/000003-actual-plan.json",
+      "sha256": "5a441791a25205c6c9de82568635b7ba9b450b5c629c90c0e10f152f8e618dcd",
+      "bytes": 48233
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/report-records/000002-observation-report.md",
+      "sha256": "8b53b1ed35d2ddb7483a9822171c4139eb9e24cbec785de31b905a2927b72e39",
+      "bytes": 18712
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000162-slot-wiring-failure.json",
+      "sha256": "11a9f0f0e2ebd6770bf6a9c207328b2ffaac3bb28c6a13f4c39b5d5d30ad6a48",
+      "bytes": 74765
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/conversation/records/000003-conversation-result.json",
+      "sha256": "f6b5f768f1587c37a4a7923f019c5c090eae5c383f590c060b049204dc70f352",
+      "bytes": 7254
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0013-f01_generation/transport.json",
+      "sha256": "b35cc3a84dfa28d5f509898f65aa3954edcdf6c9c9df48947f651ed107db4f31",
+      "bytes": 8105
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/prompt-traces/records/000079-prompt-trace-summary.json",
+      "sha256": "6b0a062d3de50123968455e197bce316bb2cc4d9a72fdd0f2e6f46426e538332",
+      "bytes": 8836
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/transports/records/000049-transport-factory-result.json",
+      "sha256": "f0c0b368fee42dfdcb8e196f6269d455f6b77a09e6b8d89631219f6c562f8f24",
+      "bytes": 20456
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/transports/role-0001-f01_generation/transport.json",
+      "sha256": "9196361d2184e3f61e29f332a574a61d326bf48bd3a094566292e54938d0bc7f",
+      "bytes": 8325
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+      "sha256": "724d25f155d21f9e49677d4d2f05e13906f8411cd91d3062f94f71a17e809841",
+      "bytes": 8306
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/transports/role-0003-n05_generation/transport.json",
+      "sha256": "2d059993a4b7a22730c3e7ea9c830fa0a5d92983ad04d343f23ac0915155fc49",
+      "bytes": 8316
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/transports/role-0004-n05_meaning/transport.json",
+      "sha256": "7f965e516d40fe616b438c795db3ac1818933f8374eec992475e5b62d1f8bfb8",
+      "bytes": 8315
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/transports/records/000025-transport-factory-result.json",
+      "sha256": "a7ab802aefb6486b48a11d9b5dfeae64aaddd74e3d68be8415c7ed85fdd9faea",
+      "bytes": 10367
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+      "sha256": "dc059c90fb22d9e5b64b968a587f04e0c53ef3d09856dfaeb2d7b67f03b6a5ed",
+      "bytes": 8356
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+      "sha256": "7ecc430b31dc2df1df0fc03a7350339c4793de5fdd53113142d1389a427d5620",
+      "bytes": 8335
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/records/000169-transport-factory-result.json",
+      "sha256": "f7b344f73b976ce1edd59983d874c76f840c6cf0788e249d666c76146e952da7",
+      "bytes": 70841
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0001-baseline_generation/transport.json",
+      "sha256": "622c7877e4b8c0672c3589adac1438ca871baa901a913855f353c848bd61a5a7",
+      "bytes": 8345
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0002-baseline_meaning/transport.json",
+      "sha256": "295fbb139490c4e8a0887d640f67eaed74c1296d45e281bb72914d5cd566a857",
+      "bytes": 8332
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0003-answer_routing/transport.json",
+      "sha256": "6a02e96aae44038319edef235e425c08254f192de257e4ea582da1bb1225e42b",
+      "bytes": 8313
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0004-baseline_generation/transport.json",
+      "sha256": "f0e7267aa260b7883267eb9f8ca8584d00d187b8052f99ca289d9ef3f4e15943",
+      "bytes": 8351
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0005-baseline_meaning/transport.json",
+      "sha256": "e13683957ac6000db5b9fe955e9ac104cfc381f1a1fb7151648ae130a6a702c9",
+      "bytes": 8341
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0006-answer_routing/transport.json",
+      "sha256": "ac8953b9e841591221bb614bace7bf481c8087da00d80120b1c06ab0df412b9f",
+      "bytes": 8316
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0007-baseline_generation/transport.json",
+      "sha256": "a15507ad863d8bdfaa5e2c103225a41ead13bb997e7136a40137d058379e83cd",
+      "bytes": 8347
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0008-baseline_meaning/transport.json",
+      "sha256": "5fff1c9091b8dce59b0f81a844f2bbf35515a8f948c46ede167efb0ce2955257",
+      "bytes": 8338
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0009-answer_routing/transport.json",
+      "sha256": "f526044b412c92f0c4719ee772be788d8bb450f74bf2fe7c180c0f04d4188344",
+      "bytes": 8324
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0010-baseline_generation/transport.json",
+      "sha256": "56c7df9a520fb9727299a875e5034b8d44a266228294b7d97c7405295baa460d",
+      "bytes": 8347
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0011-baseline_meaning/transport.json",
+      "sha256": "b51a4cf54c63a46c231e0a970708192198d4c8852f916ef83c5305d93d28b001",
+      "bytes": 8333
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0012-answer_routing/transport.json",
+      "sha256": "6832b9ebb541881f1c20ba73400a737d933584011ab4da18323744e8a657c4a1",
+      "bytes": 8312
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0013-baseline_generation/transport.json",
+      "sha256": "f19988d4561ea6cb9d347149f172a6461ea55cc6b83290c1ebed981340af42bf",
+      "bytes": 8357
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/transports/role-0014-baseline_meaning/transport.json",
+      "sha256": "5ea356dde641e119ce7fcea7286bf16b4e014528453901ddf6ff3b41cdb12b77",
+      "bytes": 8335
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/records/000157-transport-factory-result.json",
+      "sha256": "9b210e80ac34a0498fcb8ecc91c8353dee8f95313240a3c1faac02c8239b9994",
+      "bytes": 66008
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0001-f01_generation/transport.json",
+      "sha256": "9805b5c95ab36186d79e326362449b68505484a19274f3578492d3ee415cdd12",
+      "bytes": 8332
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0002-f01_meaning/transport.json",
+      "sha256": "dd7ce3841d26cc9454cb8bc4ad6481829f177a6335c2d0beb35f9162a403e9dd",
+      "bytes": 8319
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0003-answer_routing/transport.json",
+      "sha256": "e8676a2cd6bf82958ff95c4b45e9cb915a52ac594d34a45d3f163092352ed291",
+      "bytes": 8327
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0004-f01_generation/transport.json",
+      "sha256": "20a720e26e6530d2b80453619a337edee9fd49afbf0bd32c020ec066b2b2d7cc",
+      "bytes": 8327
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0005-f01_meaning/transport.json",
+      "sha256": "f79ee6ac41e45465a2cf5f9b89fa002613493467dfdf84967949178ac593e004",
+      "bytes": 8312
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0006-answer_routing/transport.json",
+      "sha256": "bd37735d02052a04c9a3dcf9e484bfb0f3564d5e5b5371bc252318bdc2609215",
+      "bytes": 8324
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0007-f01_generation/transport.json",
+      "sha256": "a6f28827b964cb76b3d0e1205ec51b6153a9aec0068a7ed32ebae0849d38a6b3",
+      "bytes": 8336
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0008-f01_meaning/transport.json",
+      "sha256": "f992df4c5b67d070c960a6fcbd4210dc341fcff7b350d96ba9b5c55f7a86b3a1",
+      "bytes": 8319
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0009-answer_routing/transport.json",
+      "sha256": "ca701dd3e90803bd755dc6278a0420924aea8418e6bd0b11a56eeb772289f1c9",
+      "bytes": 8327
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0010-f01_generation/transport.json",
+      "sha256": "75ae971c58f8e1b8396dd005bcbede02607025bcedcf8ca83e8533cf0eb06451",
+      "bytes": 8335
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0011-f01_meaning/transport.json",
+      "sha256": "220d6478bf91afdecf97a8a7546d293ca95c53d6cbab9ad3911d65c60aca499f",
+      "bytes": 8319
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-candidate/transports/role-0012-answer_routing/transport.json",
+      "sha256": "b3492668dde6a8f655877685f167b54532e97dd1088a08102af65e22421db10d",
+      "bytes": 8323
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/closed-observation-meaning-review-v01.json",
+      "sha256": "bb12751500ef486967185e7c9fa305d84cc77712e97ab3aebf41561e11120c26",
+      "bytes": 80051
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/closed-observation-meaning-review-v01.md",
+      "sha256": "8b9f182e43b410463839e5f730765bf3af7e53b537f5692f65b2e09ea52baf58",
+      "bytes": 8282
+    }
+  ],
+  "additional_AI_review": {
+    "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/closed-observation-meaning-review-v01.json",
+    "fixed_trial_reissued": false,
+    "user_approval": false
+  },
+  "no_model_calls_by_collection": true,
+  "prior_trials_stitched": false,
+  "old_trial_regraded": false,
+  "automatic_retries": 0,
+  "whole_execution_deadline_ms": null,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

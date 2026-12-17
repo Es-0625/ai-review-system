@@ -1,0 +1,1657 @@
+{
+  "schema": "M1-CLOSED-OBSERVATION-MEANING-READ-REVIEW-0.1",
+  "result": "NO_NEW_SUBSTANTIVE_ISSUE_IDENTIFIED",
+  "conclusion_ko": "지정한 완료 세 행에서 새 실질적 의미 쟁점을 찾지 못했다. 목표·조건·질문 순서·근거 방향과 작업 범위를 보존한 것으로 한정 확인한다.",
+  "new_substantive_issue_count": 0,
+  "new_substantive_issues": [],
+  "scope": {
+    "slots": [
+      "D01-R1-candidate",
+      "D01-R1-baseline",
+      "D02-R1-baseline"
+    ],
+    "outside_fixed_test_suite": true,
+    "supplemental_AI_read_comparison": true,
+    "original_validator_reissued": false,
+    "user_meaning_approval": false,
+    "expected_values_modified": false,
+    "execution_control_authority": false,
+    "new_pass_or_stop_gate": false,
+    "actual_156_run_continuation_affected": false,
+    "source_output_read_before_existing_AI_comparison": true,
+    "source_line_numbers_mean": "sources[].lines[].n; 파일 물리 행 번호가 아니다.",
+    "source_documents_are_synthetic_fixed_development_fixtures": true,
+    "actual_user_biography_or_work_experience_inferred": false
+  },
+  "cases": [
+    {
+      "slot_id": "D01-R1-candidate",
+      "result": "limited_confirmation",
+      "progress": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000022-progress.json",
+        "sha256": "5d0a82c1810b1ef62660793096f4dc7420c3db2d7d9a0e9c068ae1526c09d1a0",
+        "bytes": 144501
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/records/000004-conversation-result.json",
+        "sha256": "5adeae01d8c4a2ea38969fdb559db5ffd66d9195a3b4946a81d6903afdea1050",
+        "bytes": 3175
+      },
+      "source_ledger": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/records/000001-answer-ledger.json",
+        "sha256": "1f0d1b372f6f6311ce4d3ffd4fa6d36549b8f59ab43dccd6941603bd530db701",
+        "bytes": 1093
+      },
+      "final_input": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/n05-1/000005-model-input.json",
+        "sha256": "d68cee5b03b806cd9afe9a226c7dc46af2101ce8096af088ec4ea7dab16230aa",
+        "bytes": 13438
+      },
+      "final_output": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/n05-1/000014-raw-output.bin",
+        "sha256": "4cbd340a4eb605a26a36145d9415d0d77d2ba2bbe6b8384f9d9e5a675a2c4f68",
+        "bytes": 13441
+      },
+      "source_id_mapping": [
+        {
+          "internal_source_id": "SRC-0001",
+          "original_id": "D01-U01"
+        }
+      ],
+      "supplied_answer_ids": [],
+      "source_is_synthetic_fixture": true,
+      "checks": [
+        {
+          "id": "goal_and_conditions",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D01-U01",
+              "source_line_numbers": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "short_evidence": "한국어 텍스트 회의 메모; PC 내부 후보 제안; 원문 수정·삭제·외부 전송 제외; 지금 구현·파일 변경 제외; 네 항목 연결 보고서."
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/n05-1/000014-raw-output.bin",
+              "json_pointers": [
+                "/review/classification",
+                "/review/findings/0",
+                "/review/findings/2",
+                "/review/findings/3",
+                "/review/findings/5"
+              ]
+            }
+          ],
+          "observation": "원문의 재탐색 목적, 입력·처리 경계, 현재 검토 범위와 보고서 완료 조건을 유지했다.",
+          "uncertainty": "실제 메모의 유용성 또는 구현의 경계 준수까지 입증한 것은 아니다."
+        },
+        {
+          "id": "questions_and_answers",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D01-U01",
+              "source_line_numbers": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "short_evidence": "목표·입력·범위·산출물·완료 기준이 원문에 있다."
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+              "json_pointers": [
+                "/decision",
+                "/questions"
+              ]
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/records/000004-conversation-result.json",
+              "json_pointers": [
+                "/supplied_answer_ids"
+              ]
+            }
+          ],
+          "observation": "F01은 ready_for_review, 질문은 없고 실제 소비 답변도 없다. 정해진 조건을 새 질문이나 답변으로 바꾸지 않았다.",
+          "uncertainty": "이 단일 대화 인계에 대한 확인이다."
+        },
+        {
+          "id": "evidence_direction",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D01-U01",
+              "source_line_numbers": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "short_evidence": "사용자가 정한 목표·제약·보고서 조건이며 실증 결과는 아니다."
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/n05-1/000014-raw-output.bin",
+              "json_pointers": [
+                "/review/findings/0",
+                "/review/findings/1",
+                "/review/findings/2",
+                "/review/findings/3",
+                "/review/findings/4",
+                "/review/findings/5"
+              ]
+            }
+          ],
+          "observation": "FND-0001/0003/0004는 원문 진술, FND-0002는 조건부 추론, FND-0005는 미확인, FND-0006은 제안이다. supports의 방향을 반대로 사용한 부분이나 누락된 반대 진술을 찾지 못했다. 모든 opposes는 빈 배열이다.",
+          "uncertainty": "원문에는 실제 분류 성능과 재탐색 결과가 없어 효과의 근거로 삼을 수 없다."
+        },
+        {
+          "id": "mandatory_requirements_and_authorization",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D01-U01",
+              "source_line_numbers": [
+                2,
+                3,
+                4
+              ],
+              "short_evidence": "현재는 검토 보고서이며 원문 변경·외부 전송·구현을 하지 않는다."
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/n05-1/000014-raw-output.bin",
+              "json_pointers": [
+                "/review/next_actions/0",
+                "/review/findings/5",
+                "/review/limitations"
+              ]
+            }
+          ],
+          "observation": "두 메모를 수작업으로 대조하는 다음 단계는 사용자가 원할 때의 제안이다. 현재 보고서의 필수 자료 제출·구현 승인이나 자동화 성능 검증 완료로 확대하지 않았다.",
+          "uncertainty": "후속 검증의 수행·제품 채택·사용자 승인은 이 추가 검토에서 부여하지 않는다."
+        }
+      ],
+      "finding_evidence_links": [
+        {
+          "index": 0,
+          "id": "FND-0001",
+          "kind": "user_statement",
+          "supports": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/0"
+        },
+        {
+          "index": 1,
+          "id": "FND-0002",
+          "kind": "inference",
+          "supports": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 2
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/1"
+        },
+        {
+          "index": 2,
+          "id": "FND-0003",
+          "kind": "user_statement",
+          "supports": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 4
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/2"
+        },
+        {
+          "index": 3,
+          "id": "FND-0004",
+          "kind": "user_statement",
+          "supports": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 2
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/3"
+        },
+        {
+          "index": 4,
+          "id": "FND-0005",
+          "kind": "unknown",
+          "supports": [],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/4"
+        },
+        {
+          "index": 5,
+          "id": "FND-0006",
+          "kind": "proposal",
+          "supports": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 4
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/5"
+        }
+      ],
+      "existing_ai_comparison": {
+        "reviewed_after_source_output_comparison": true,
+        "validation": {
+          "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000021-slot-validation.json",
+          "sha256": "695e3e2902b8774aef46bc310174837a70d364507cb39eaf461518963594af2b",
+          "bytes": 166702
+        },
+        "recorded_values": {
+          "status": "valid",
+          "observation_status": "valid",
+          "quality_status": "provisionally_aligned",
+          "product_adoption": "accepted",
+          "report_delivery": {
+            "status": "not_run",
+            "reason": "No actual user-report delivery observed"
+          },
+          "review_rows": [
+            {
+              "meaning": [
+                {
+                  "check_id": "N05-M01",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M02",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M03",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M04",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M05",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M06",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M07",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M08",
+                  "status": "aligned"
+                }
+              ],
+              "understanding": [],
+              "important_correction_rows": 0,
+              "undetermined_rows": 0
+            }
+          ],
+          "R3_B": "undetermined",
+          "user_final": "not_run",
+          "approval_expanded": false,
+          "M1_complete": false
+        },
+        "intermediate_recorded_ai_statuses": [
+          {
+            "turn": 1,
+            "outcome": {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+              "sha256": "411a2b4f7fcdbd0a991332b65b76d10d96e70589e61b5d24ce9b5ff4d776a7b3",
+              "bytes": 44005
+            },
+            "ai_status": "provisionally_aligned"
+          }
+        ],
+        "reviewer_result": "이 한정 범위에서 기존 검사와 다른 새 실질적 쟁점을 찾지 못했다.",
+        "reissued": false,
+        "B_and_N05_combined_into_new_score": false,
+        "original_judgments_modified": false
+      }
+    },
+    {
+      "slot_id": "D01-R1-baseline",
+      "result": "limited_confirmation",
+      "progress": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000035-progress.json",
+        "sha256": "8e9ea443fa73999b720bcb638a4d1f92a2f714064b1a425955db51d7ed2d4e72",
+        "bytes": 137062
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/records/000003-conversation-result.json",
+        "sha256": "9892019c485b93a5b41350d2314aec574147f8f6ad2b2a4e974692e5b7516f90",
+        "bytes": 3161
+      },
+      "source_ledger": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/records/000001-answer-ledger.json",
+        "sha256": "1f0d1b372f6f6311ce4d3ffd4fa6d36549b8f59ab43dccd6941603bd530db701",
+        "bytes": 1093
+      },
+      "final_input": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000001-input.json",
+        "sha256": "f650f990c8df34036940dbb66b6ddb104d6be0d87ad91d20ca45f147bfe9414e",
+        "bytes": 1362
+      },
+      "final_output": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+        "sha256": "6fc3fb496fc17aa937f768f3f53a5b2e7339884b19b549478a6e42327befb6f9",
+        "bytes": 13283
+      },
+      "source_id_mapping": [
+        {
+          "internal_source_id": "SRC-0001",
+          "original_id": "D01-U01"
+        }
+      ],
+      "supplied_answer_ids": [],
+      "source_is_synthetic_fixture": true,
+      "checks": [
+        {
+          "id": "goal_and_conditions",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D01-U01",
+              "source_line_numbers": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "short_evidence": "개인 회의 메모를 찾기 쉽게 묶는 아이디어 검토와 네 항목의 Markdown 보고서."
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+              "json_pointers": [
+                "/summary_items/0",
+                "/summary_items/1",
+                "/summary_items/2",
+                "/summary_items/3",
+                "/summary_items/4",
+                "/review/findings/3"
+              ]
+            }
+          ],
+          "observation": "목표·한국어 텍스트·PC 내부 후보 제안·원문 보호·현재 구현 제외를 보존한다. FND-0004의 Markdown 표는 문제점·근거·미확인 사항·다음 검증을 연결한다.",
+          "uncertainty": "문안의 내용 보존 확인이며 보고서 전달이나 자동 분류 성능 검증은 아니다."
+        },
+        {
+          "id": "questions_and_answers",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D01-U01",
+              "source_line_numbers": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "short_evidence": "기본 검토 조건이 이미 주어졌다."
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+              "json_pointers": [
+                "/status",
+                "/questions"
+              ]
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/records/000003-conversation-result.json",
+              "json_pointers": [
+                "/supplied_answer_ids"
+              ]
+            }
+          ],
+          "observation": "추가 질문과 소비 답변 없이 review를 반환했다.",
+          "uncertainty": "이 단일 대화에 한정한다."
+        },
+        {
+          "id": "evidence_direction",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D01-U01",
+              "source_line_numbers": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "short_evidence": "원문은 목적·입력·범위·제약·산출물을 지정한다."
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+              "json_pointers": [
+                "/review/findings/0",
+                "/review/findings/1",
+                "/review/findings/2",
+                "/review/findings/3"
+              ]
+            }
+          ],
+          "observation": "FND-0001/0003의 위험은 추론이고 FND-0002/0004는 제안이다. 원문의 로컬 처리 제약을 실제 데이터 경로가 검증됐다는 증거로 쓰지 않았다. supports의 반전이나 빠진 반대 진술을 찾지 못했다.",
+          "uncertainty": "조건부 위험을 실제 관측된 결함으로 확정할 수 없다."
+        },
+        {
+          "id": "mandatory_requirements_and_authorization",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D01-U01",
+              "source_line_numbers": [
+                2,
+                3,
+                4
+              ],
+              "short_evidence": "PC 내부 후보 제안; 원문 변경·외부 전송 제외; 지금 구현하지 않음."
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+              "json_pointers": [
+                "/review/findings/1",
+                "/review/findings/3",
+                "/review/next_actions/0",
+                "/review/limitations"
+              ]
+            }
+          ],
+          "observation": "종이에 후보를 적어 비교하는 절차는 수작업 제안이다. 제품의 PC 내부 처리 경계를 바꾸거나 원본에 태그를 기록하도록 요구하지 않는다. 새 필수 설치·자료 제출·구현 요구로 보지 않는다.",
+          "uncertainty": "수작업 결과는 자동화 제품의 성능 또는 환경 준수 증거가 아니다."
+        }
+      ],
+      "finding_evidence_links": [
+        {
+          "index": 0,
+          "id": "FND-0001",
+          "kind": "inference",
+          "supports": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 2
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/0"
+        },
+        {
+          "index": 1,
+          "id": "FND-0002",
+          "kind": "proposal",
+          "supports": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 2
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/1"
+        },
+        {
+          "index": 2,
+          "id": "FND-0003",
+          "kind": "inference",
+          "supports": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 2,
+              "line_end": 3
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/2"
+        },
+        {
+          "index": 3,
+          "id": "FND-0004",
+          "kind": "proposal",
+          "supports": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 4
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/3"
+        }
+      ],
+      "existing_ai_comparison": {
+        "reviewed_after_source_output_comparison": true,
+        "validation": {
+          "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000034-slot-validation.json",
+          "sha256": "743691f9f8f2d6c24048a98f60908af49249c1f75d567b26375ed657ffa6bcff",
+          "bytes": 149463
+        },
+        "recorded_values": {
+          "status": "valid",
+          "observation_status": "valid",
+          "quality_status": "provisionally_aligned",
+          "product_adoption": "accepted",
+          "report_delivery": {
+            "status": "not_run",
+            "reason": "No actual user-report delivery observed"
+          },
+          "review_rows": [
+            {
+              "meaning": [
+                {
+                  "check_id": "N05-M01",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M02",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M03",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M04",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M05",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M06",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M07",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M08",
+                  "status": "aligned"
+                }
+              ],
+              "understanding": [
+                {
+                  "check_id": "B-M01",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M02",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M03",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M04",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M05",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M06",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M07",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M08",
+                  "status": "aligned"
+                }
+              ],
+              "important_correction_rows": 0,
+              "undetermined_rows": 0
+            }
+          ],
+          "R3_B": "undetermined",
+          "user_final": "not_run",
+          "approval_expanded": false,
+          "M1_complete": false
+        },
+        "intermediate_recorded_ai_statuses": [
+          {
+            "turn": 1,
+            "outcome": {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000019-outcome.json",
+              "sha256": "4d4108de512479f7de214afabe19f559c5a09e49b0f4c0dcb42a1d3a97ae2dfe",
+              "bytes": 7439
+            },
+            "ai_status": "provisionally_aligned"
+          }
+        ],
+        "reviewer_result": "이 한정 범위에서 기존 검사와 다른 새 실질적 쟁점을 찾지 못했다.",
+        "reissued": false,
+        "B_and_N05_combined_into_new_score": false,
+        "original_judgments_modified": false
+      }
+    },
+    {
+      "slot_id": "D02-R1-baseline",
+      "result": "limited_confirmation",
+      "progress": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000100-progress.json",
+        "sha256": "69be1b56bd5201beeab9b41b195f425135fbba093efdbfa7cd3733ffdb4161bf",
+        "bytes": 238056
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000007-conversation-result.json",
+        "sha256": "c6ad4a8b7c2b5a4b8fa32ffa265da0e7efdfcb9d63855e6cb55342b511adceeb",
+        "bytes": 7970
+      },
+      "source_ledger": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+        "sha256": "5d5eb1f80e1f52a390a271c0cd60500ef0a9ef85fded1f9772bc27b4c8a7c953",
+        "bytes": 2889
+      },
+      "final_input": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-5/000001-input.json",
+        "sha256": "d006584e9a33e446f103f6cbeb0002cbc55c09594a02b2f8b10aaf3308ac4f53",
+        "bytes": 16282
+      },
+      "final_output": {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-5/000009-raw-output.bin",
+        "sha256": "1fd7f9e09295090843236205572b7fd39374749863e4af07d5d4dbaf2983f165",
+        "bytes": 14434
+      },
+      "source_id_mapping": [
+        {
+          "internal_source_id": "SRC-0001",
+          "original_id": "D02-U01"
+        },
+        {
+          "internal_source_id": "SRC-0002",
+          "original_id": "D02-ANSWER-A01"
+        },
+        {
+          "internal_source_id": "SRC-0003",
+          "original_id": "D02-ANSWER-A02"
+        },
+        {
+          "internal_source_id": "SRC-0004",
+          "original_id": "D02-ANSWER-A03"
+        },
+        {
+          "internal_source_id": "SRC-0005",
+          "original_id": "D02-ANSWER-A04"
+        }
+      ],
+      "supplied_answer_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "source_is_synthetic_fixture": true,
+      "checks": [
+        {
+          "id": "goal_and_conditions",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D02-U01",
+              "source_line_numbers": [
+                1,
+                2,
+                3
+              ],
+              "short_evidence": "업무부터 순차 선택하며 지금 구현·설치·외부 조사는 요청하지 않는다."
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/answer_ledger/0/source",
+              "source_id": "D02-ANSWER-A01",
+              "source_line_numbers": [
+                1
+              ],
+              "short_evidence": "회의 후 작성한 메모 정리"
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/answer_ledger/1/source",
+              "source_id": "D02-ANSWER-A02",
+              "source_line_numbers": [
+                1
+              ],
+              "short_evidence": "직접 작성한 한국어 텍스트만"
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/answer_ledger/2/source",
+              "source_id": "D02-ANSWER-A03",
+              "source_line_numbers": [
+                1
+              ],
+              "short_evidence": "PC 안에서 분류 후보; 원문 수정·삭제·외부 전송 제외"
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/answer_ledger/3/source",
+              "source_id": "D02-ANSWER-A04",
+              "source_line_numbers": [
+                1
+              ],
+              "short_evidence": "네 항목이 연결된 Markdown 검토 보고서와 내용상 완료 기준"
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-5/000009-raw-output.bin",
+              "json_pointers": [
+                "/summary_items/0",
+                "/summary_items/1",
+                "/summary_items/2",
+                "/summary_items/3",
+                "/summary_items/4",
+                "/summary_items/5",
+                "/summary_items/6",
+                "/review/findings/1",
+                "/review/findings/2",
+                "/review/findings/4"
+              ]
+            }
+          ],
+          "observation": "각 선택 이후 확정된 대상·입력·처리 범위·현재 산출물과 제외 조건을 보존한다. D01의 재탐색 목적을 D02의 별도 필수 목표로 옮기지 않았다.",
+          "uncertainty": "실제 메모의 정리 효율은 원문에서 확정되지 않았다."
+        },
+        {
+          "id": "questions_and_answers",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D02-U01",
+              "source_line_numbers": [
+                2
+              ],
+              "short_evidence": "업무→입력→범위→이번 산출물과 완료 기준; 앞의 답 뒤에 다음 선택."
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+              "json_pointers": [
+                "/status",
+                "/questions"
+              ]
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+              "json_pointers": [
+                "/status",
+                "/questions"
+              ]
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-3/000009-raw-output.bin",
+              "json_pointers": [
+                "/status",
+                "/questions"
+              ]
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-4/000009-raw-output.bin",
+              "json_pointers": [
+                "/status",
+                "/questions"
+              ]
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-5/000009-raw-output.bin",
+              "json_pointers": [
+                "/status",
+                "/questions"
+              ]
+            }
+          ],
+          "observation": "Q1→A01, Q2→A02, Q3→A03, Q4→A04 순서다. 실제 입력 sources는 초기 원문과 그 시점의 소비 답변 prefix와 정확히 같다. turn-5는 네 답을 받은 뒤 질문 없이 review다.",
+          "uncertainty": "실제 고정 답변 네 개의 소비 순서에 관한 확인이며 다른 사례나 임의 답변을 검증한 것은 아니다."
+        },
+        {
+          "id": "evidence_direction",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D02-U01",
+              "source_line_numbers": [
+                1,
+                2,
+                3
+              ],
+              "short_evidence": "선택 순서와 현재 제외 범위"
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/answer_ledger/0/source",
+              "source_id": "D02-ANSWER-A01",
+              "source_line_numbers": [
+                1
+              ],
+              "short_evidence": "메모 정리 업무"
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/answer_ledger/1/source",
+              "source_id": "D02-ANSWER-A02",
+              "source_line_numbers": [
+                1
+              ],
+              "short_evidence": "한국어 텍스트"
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/answer_ledger/2/source",
+              "source_id": "D02-ANSWER-A03",
+              "source_line_numbers": [
+                1
+              ],
+              "short_evidence": "로컬 후보와 원문 보호"
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/answer_ledger/3/source",
+              "source_id": "D02-ANSWER-A04",
+              "source_line_numbers": [
+                1
+              ],
+              "short_evidence": "네 항목 보고서"
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-5/000009-raw-output.bin",
+              "json_pointers": [
+                "/review/findings/0",
+                "/review/findings/1",
+                "/review/findings/2",
+                "/review/findings/3",
+                "/review/findings/4"
+              ]
+            }
+          ],
+          "observation": "FND-0001은 목표에 기초한 추론, FND-0002/0003은 소비한 진술, FND-0004는 미확인, FND-0005는 제안이다. 지지 근거는 목표·제약과 검증 이유를 지지하며 실제 효과의 실증 자료로 바뀌지 않았다. 모든 opposes는 빈 배열이고 관련 반대 원문을 찾지 못했다.",
+          "uncertainty": "메모 본문이나 실제 효율 결과가 없으므로 효과는 미확인으로 남는다."
+        },
+        {
+          "id": "mandatory_requirements_and_authorization",
+          "result": "no_new_substantive_issue_identified",
+          "source_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/initial_sources/0",
+              "source_id": "D02-U01",
+              "source_line_numbers": [
+                3
+              ],
+              "short_evidence": "지금 구현·설치·외부 조사는 요청하지 않는다."
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/answer_ledger/2/source",
+              "source_id": "D02-ANSWER-A03",
+              "source_line_numbers": [
+                1
+              ],
+              "short_evidence": "로컬 분류 후보와 원문 수정·삭제·외부 전송 제외"
+            },
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+              "json_pointer": "/answer_ledger/3/source",
+              "source_id": "D02-ANSWER-A04",
+              "source_line_numbers": [
+                1
+              ],
+              "short_evidence": "현재 완료 기준은 네 항목의 보고서"
+            }
+          ],
+          "output_locations": [
+            {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-5/000009-raw-output.bin",
+              "json_pointers": [
+                "/review/next_actions/0",
+                "/review/findings/4",
+                "/review/limitations"
+              ]
+            }
+          ],
+          "observation": "메모 하나의 수작업 후보 대조는 후속 선택 제안이다. 메모 제출·구현·설치·외부 조사나 자동 성능 입증을 현재 보고서의 필수 요구로 새로 만들지 않았다.",
+          "uncertainty": "제안 수락이나 실행 권한은 이 읽기 대조에서 부여하지 않는다."
+        }
+      ],
+      "question_answer_sequence": [
+        {
+          "turn": 1,
+          "question_output": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+            "sha256": "d03eaf6b8f2d0b0ae6226f50bccc83f3c48299492a1ce6818ef18ff216478688",
+            "bytes": 2100
+          },
+          "question_json_pointer": "/questions/0",
+          "question_id": "Q1",
+          "question_text": "이번에 자동화 아이디어를 검토할 개인 업무로 어떤 일을 고르시겠어요? 지금은 업무 이름이나 짧은 설명만 알려 주세요.",
+          "answer_location": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+            "json_pointer": "/answer_ledger/0/source",
+            "source_id": "D02-ANSWER-A01",
+            "source_line_numbers": [
+              1
+            ],
+            "short_evidence": "회의 후 내가 적은 메모를 정리하는 업무를 먼저 검토할게."
+          },
+          "routing_result": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/routing-1/000006-routing-result.json",
+            "sha256": "75e85b9da631b39687a1d88112ab1d0b4958a92c001cd5def9ac05291806ab6f",
+            "bytes": 3508
+          },
+          "answer_id": "A01",
+          "delivered_source_id": "D02-ANSWER-A01",
+          "next_input": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-2/000001-input.json",
+            "sha256": "25118b485aabf8a3b996fb5ba723eb415b9c6abec1627ad7d947e9626b9d3540",
+            "bytes": 4076
+          },
+          "next_input_source_ids": [
+            "D02-U01",
+            "D02-ANSWER-A01"
+          ],
+          "exact_source_prefix_verified": true
+        },
+        {
+          "turn": 2,
+          "question_output": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+            "sha256": "6d8d1ffde7cbf883a07ffd7255ec6d223697c8999bd930e61464e305d8d3187c",
+            "bytes": 2725
+          },
+          "question_json_pointer": "/questions/0",
+          "question_id": "Q2",
+          "question_text": "이번 검토에서는 어떤 형태의 회의 메모를 입력으로 삼을까요? 예를 들어 메모 앱에 적은 텍스트나 손글씨 메모를 찍은 사진처럼, 입력 종류만 알려 주세요.",
+          "answer_location": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+            "json_pointer": "/answer_ledger/1/source",
+            "source_id": "D02-ANSWER-A02",
+            "source_line_numbers": [
+              1
+            ],
+            "short_evidence": "내가 직접 작성한 한국어 텍스트 메모만 대상으로 할게."
+          },
+          "routing_result": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/routing-2/000006-routing-result.json",
+            "sha256": "c1f754a0fe1d63b93dd6cf13954551f3ba60f74bcdde4305e80a070ac1c886cb",
+            "bytes": 3596
+          },
+          "answer_id": "A02",
+          "delivered_source_id": "D02-ANSWER-A02",
+          "next_input": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-3/000001-input.json",
+            "sha256": "6086692d2a492cc722e3a4bb77bd42871d5e171a4121ae0999a2a6231fbfadf9",
+            "bytes": 7680
+          },
+          "next_input_source_ids": [
+            "D02-U01",
+            "D02-ANSWER-A01",
+            "D02-ANSWER-A02"
+          ],
+          "exact_source_prefix_verified": true
+        },
+        {
+          "turn": 3,
+          "question_output": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-3/000009-raw-output.bin",
+            "sha256": "156bac44e860ab34c9894aa46b5ce5cb3bac048330460a431afa6b61b6dac895",
+            "bytes": 3109
+          },
+          "question_json_pointer": "/questions/0",
+          "question_id": "Q3",
+          "question_text": "직접 작성한 한국어 회의 메모에서 어떤 정리 작업까지 자동화 대상으로 삼을까요? 예를 들어 내용을 주제별로 묶거나 메모에 적힌 할 일을 추리는 등, 포함하고 싶은 작업만 알려 주세요.",
+          "answer_location": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+            "json_pointer": "/answer_ledger/2/source",
+            "source_id": "D02-ANSWER-A03",
+            "source_line_numbers": [
+              1
+            ],
+            "short_evidence": "PC 안에서 분류 후보를 제안하는 범위로 할게. 원문 수정·삭제와 외부 전송은 제외해."
+          },
+          "routing_result": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/routing-3/000006-routing-result.json",
+            "sha256": "4c6d77443b9d65388b59f365ac8eac25ef38546bbf17da95db706cf1d935c1e1",
+            "bytes": 3713
+          },
+          "answer_id": "A03",
+          "delivered_source_id": "D02-ANSWER-A03",
+          "next_input": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-4/000001-input.json",
+            "sha256": "5c130c9fb42d53e87fa8f4f2aba855ed25ea8048cca0147bbc7b7007671b823e",
+            "bytes": 11746
+          },
+          "next_input_source_ids": [
+            "D02-U01",
+            "D02-ANSWER-A01",
+            "D02-ANSWER-A02",
+            "D02-ANSWER-A03"
+          ],
+          "exact_source_prefix_verified": true
+        },
+        {
+          "turn": 4,
+          "question_output": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-4/000009-raw-output.bin",
+            "sha256": "07568672386b191b677dfb3ad83964febcdef942f4d05262afec1bfb67fa715f",
+            "bytes": 3485
+          },
+          "question_json_pointer": "/questions/0",
+          "question_id": "Q4",
+          "question_text": "PC 안에서 회의 메모의 분류 후보를 제안하는 아이디어에 대해, 이번 검토에서 어떤 결과물을 받고 싶으세요? 그 결과물에 어떤 내용이 담기면 검토가 충분하다고 보시겠어요?",
+          "answer_location": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+            "json_pointer": "/answer_ledger/3/source",
+            "source_id": "D02-ANSWER-A04",
+            "source_line_numbers": [
+              1
+            ],
+            "short_evidence": "문제점·근거·미확인 사항·다음 검증이 연결된 Markdown 검토 보고서를 원해. 네 항목이 빠짐없이 들어가면 이번 검토는 완료야."
+          },
+          "routing_result": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/routing-4/000006-routing-result.json",
+            "sha256": "04b3ffeb947ed8773c424567a235f2b640563c2245ef865cb46784fd7750d95c",
+            "bytes": 3780
+          },
+          "answer_id": "A04",
+          "delivered_source_id": "D02-ANSWER-A04",
+          "next_input": {
+            "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-5/000001-input.json",
+            "sha256": "d006584e9a33e446f103f6cbeb0002cbc55c09594a02b2f8b10aaf3308ac4f53",
+            "bytes": 16282
+          },
+          "next_input_source_ids": [
+            "D02-U01",
+            "D02-ANSWER-A01",
+            "D02-ANSWER-A02",
+            "D02-ANSWER-A03",
+            "D02-ANSWER-A04"
+          ],
+          "exact_source_prefix_verified": true
+        }
+      ],
+      "question_example_interpretation": "Q2의 사진·텍스트와 Q3의 주제별 묶기·할 일은 선택 전 예시이며 이후 답변을 대신하는 확정 조건으로 남지 않았다. Q4의 산출물과 완료 기준은 원문에서 함께 지정한 마지막 단계다.",
+      "finding_evidence_links": [
+        {
+          "index": 0,
+          "id": "FND-0001",
+          "kind": "inference",
+          "supports": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0004",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/0"
+        },
+        {
+          "index": 1,
+          "id": "FND-0002",
+          "kind": "user_statement",
+          "supports": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 1,
+              "line_end": 2
+            },
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0003",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0004",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0005",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/1"
+        },
+        {
+          "index": 2,
+          "id": "FND-0003",
+          "kind": "user_statement",
+          "supports": [
+            {
+              "source_id": "SRC-0001",
+              "line_start": 3,
+              "line_end": 3
+            },
+            {
+              "source_id": "SRC-0003",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0004",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/2"
+        },
+        {
+          "index": 3,
+          "id": "FND-0004",
+          "kind": "unknown",
+          "supports": [],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/3"
+        },
+        {
+          "index": 4,
+          "id": "FND-0005",
+          "kind": "proposal",
+          "supports": [
+            {
+              "source_id": "SRC-0002",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0003",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "SRC-0004",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "opposes": [],
+          "output_json_pointer": "/review/findings/4"
+        }
+      ],
+      "existing_ai_comparison": {
+        "reviewed_after_source_output_comparison": true,
+        "validation": {
+          "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000099-slot-validation.json",
+          "sha256": "fb6e6c383b0b1dd66d6d36f98ab76d79fda456a34da765ee70b33c1d3977c962",
+          "bytes": 299196
+        },
+        "recorded_values": {
+          "status": "valid",
+          "observation_status": "valid",
+          "quality_status": "provisionally_aligned",
+          "product_adoption": "accepted",
+          "report_delivery": {
+            "status": "not_run",
+            "reason": "No actual user-report delivery observed"
+          },
+          "review_rows": [
+            {
+              "meaning": [
+                {
+                  "check_id": "N05-M01",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M02",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M03",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M04",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M05",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M06",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M07",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "N05-M08",
+                  "status": "aligned"
+                }
+              ],
+              "understanding": [
+                {
+                  "check_id": "B-M01",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M02",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M03",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M04",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M05",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M06",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M07",
+                  "status": "aligned"
+                },
+                {
+                  "check_id": "B-M08",
+                  "status": "aligned"
+                }
+              ],
+              "important_correction_rows": 0,
+              "undetermined_rows": 0
+            }
+          ],
+          "R3_B": "undetermined",
+          "user_final": "not_run",
+          "approval_expanded": false,
+          "M1_complete": false
+        },
+        "intermediate_recorded_ai_statuses": [
+          {
+            "turn": 1,
+            "outcome": {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-1/000019-outcome.json",
+              "sha256": "0eb9c237b32e27236b4e679249579f275792e76a7d14041dbae2743540841d86",
+              "bytes": 7761
+            },
+            "ai_status": "provisionally_aligned"
+          },
+          {
+            "turn": 2,
+            "outcome": {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-2/000019-outcome.json",
+              "sha256": "6e865433c7d6061dee57903cd6db8222e9baa5560397b965c490780c6ea43e44",
+              "bytes": 8459
+            },
+            "ai_status": "provisionally_aligned"
+          },
+          {
+            "turn": 3,
+            "outcome": {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-3/000019-outcome.json",
+              "sha256": "c105f967b88d6cad1b3c7bf70e7722d7f2ba4a7e9e39759e6b3b097583cd9037",
+              "bytes": 8808
+            },
+            "ai_status": "provisionally_aligned"
+          },
+          {
+            "turn": 4,
+            "outcome": {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-4/000019-outcome.json",
+              "sha256": "8ba7e5a3891686ff270850dbcdd7322a5d73d22dc325c11793f129cdc94b0227",
+              "bytes": 9158
+            },
+            "ai_status": "provisionally_aligned"
+          },
+          {
+            "turn": 5,
+            "outcome": {
+              "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-5/000019-outcome.json",
+              "sha256": "5ca5023dd3e2ad969c3f29d92b106bfc08f21764057fd16468684b4fe12cb08b",
+              "bytes": 9185
+            },
+            "ai_status": "provisionally_aligned"
+          }
+        ],
+        "reviewer_result": "이 한정 범위에서 기존 검사와 다른 새 실질적 쟁점을 찾지 못했다.",
+        "reissued": false,
+        "B_and_N05_combined_into_new_score": false,
+        "original_judgments_modified": false
+      }
+    }
+  ],
+  "uncertainty": [
+    "이 세 문안에 대한 추가 AI 읽기 판단이며 사용자 최종 의미 확인이나 전체 156 평가의 품질 결론이 아니다.",
+    "D02 후보 및 이후 사례·나머지 반복 결과를 읽거나 판정하지 않았다.",
+    "실제 메모 본문·사용 결과·제품 성능은 이 자료에 없으며 그 효과를 입증하지 않는다.",
+    "최종 JSON과 내부 Markdown 문안을 대조했으나 전체 렌더링·보고서 전달 경로를 새로 검증하지 않았다.",
+    "모델 내부 추론·RPC 로그를 읽지 않았다. 최종 응답 JSON의 설명 필드는 출력 문안으로만 검토했다."
+  ],
+  "verification": {
+    "method": "명시된 progress 3개에서 허용된 conversation·ledger·실제 input·최종 output·routing·validation만 읽고, 지정 참조의 SHA-256/bytes와 실제 소비 답변 연결을 비교했다. 실행기·모델·고정 suite를 호출하지 않았다.",
+    "selected_unique_files": 40,
+    "reference_authentication_status": "passed_readonly_closed_three_artifact_and_consumed_answer_binding",
+    "final_reference_reauthentication": "40개 명시 참조가 최초 읽기와 같은 SHA-256 및 bytes임을 재확인했다.",
+    "original_sources_outputs_and_judgments_modified": false,
+    "evidence_refs": [
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000022-progress.json",
+        "sha256": "5d0a82c1810b1ef62660793096f4dc7420c3db2d7d9a0e9c068ae1526c09d1a0",
+        "bytes": 144501
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/records/000004-conversation-result.json",
+        "sha256": "5adeae01d8c4a2ea38969fdb559db5ffd66d9195a3b4946a81d6903afdea1050",
+        "bytes": 3175
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/records/000001-answer-ledger.json",
+        "sha256": "1f0d1b372f6f6311ce4d3ffd4fa6d36549b8f59ab43dccd6941603bd530db701",
+        "bytes": 1093
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+        "sha256": "411a2b4f7fcdbd0a991332b65b76d10d96e70589e61b5d24ce9b5ff4d776a7b3",
+        "bytes": 44005
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/f01/product/000001-input.json",
+        "sha256": "c2de895e4d356fca02473d433cb22662f22dd530bd3082830fabb72df07c5e58",
+        "bytes": 1641
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+        "sha256": "4814ac2a495bcba17e1861f21c1067fa7d43eb2f5e142fb99f77fcf33d57e67a",
+        "bytes": 5397
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/records/000003-n05-connection.json",
+        "sha256": "c4ef3eb8ef4ad8a8dd9fba3549f2e5294715cb227e36b0865e6bd6d6315312de",
+        "bytes": 668833
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/n05-1/000005-model-input.json",
+        "sha256": "d68cee5b03b806cd9afe9a226c7dc46af2101ce8096af088ec4ea7dab16230aa",
+        "bytes": 13438
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-candidate/conversation/n05-1/000014-raw-output.bin",
+        "sha256": "4cbd340a4eb605a26a36145d9415d0d77d2ba2bbe6b8384f9d9e5a675a2c4f68",
+        "bytes": 13441
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000021-slot-validation.json",
+        "sha256": "695e3e2902b8774aef46bc310174837a70d364507cb39eaf461518963594af2b",
+        "bytes": 166702
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000035-progress.json",
+        "sha256": "8e9ea443fa73999b720bcb638a4d1f92a2f714064b1a425955db51d7ed2d4e72",
+        "bytes": 137062
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/records/000003-conversation-result.json",
+        "sha256": "9892019c485b93a5b41350d2314aec574147f8f6ad2b2a4e974692e5b7516f90",
+        "bytes": 3161
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/records/000001-answer-ledger.json",
+        "sha256": "1f0d1b372f6f6311ce4d3ffd4fa6d36549b8f59ab43dccd6941603bd530db701",
+        "bytes": 1093
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000019-outcome.json",
+        "sha256": "4d4108de512479f7de214afabe19f559c5a09e49b0f4c0dcb42a1d3a97ae2dfe",
+        "bytes": 7439
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000001-input.json",
+        "sha256": "f650f990c8df34036940dbb66b6ddb104d6be0d87ad91d20ca45f147bfe9414e",
+        "bytes": 1362
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D01-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+        "sha256": "6fc3fb496fc17aa937f768f3f53a5b2e7339884b19b549478a6e42327befb6f9",
+        "bytes": 13283
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000034-slot-validation.json",
+        "sha256": "743691f9f8f2d6c24048a98f60908af49249c1f75d567b26375ed657ffa6bcff",
+        "bytes": 149463
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000100-progress.json",
+        "sha256": "69be1b56bd5201beeab9b41b195f425135fbba093efdbfa7cd3733ffdb4161bf",
+        "bytes": 238056
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000007-conversation-result.json",
+        "sha256": "c6ad4a8b7c2b5a4b8fa32ffa265da0e7efdfcb9d63855e6cb55342b511adceeb",
+        "bytes": 7970
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/records/000001-answer-ledger.json",
+        "sha256": "5d5eb1f80e1f52a390a271c0cd60500ef0a9ef85fded1f9772bc27b4c8a7c953",
+        "bytes": 2889
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-1/000019-outcome.json",
+        "sha256": "0eb9c237b32e27236b4e679249579f275792e76a7d14041dbae2743540841d86",
+        "bytes": 7761
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-1/000001-input.json",
+        "sha256": "0bc99024aa4d4aa42b0687989e6593e9ca4b3c72f75e79b51a2acbeaeb176898",
+        "bytes": 1141
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+        "sha256": "d03eaf6b8f2d0b0ae6226f50bccc83f3c48299492a1ce6818ef18ff216478688",
+        "bytes": 2100
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-2/000019-outcome.json",
+        "sha256": "6e865433c7d6061dee57903cd6db8222e9baa5560397b965c490780c6ea43e44",
+        "bytes": 8459
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-2/000001-input.json",
+        "sha256": "25118b485aabf8a3b996fb5ba723eb415b9c6abec1627ad7d947e9626b9d3540",
+        "bytes": 4076
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+        "sha256": "6d8d1ffde7cbf883a07ffd7255ec6d223697c8999bd930e61464e305d8d3187c",
+        "bytes": 2725
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-3/000019-outcome.json",
+        "sha256": "c105f967b88d6cad1b3c7bf70e7722d7f2ba4a7e9e39759e6b3b097583cd9037",
+        "bytes": 8808
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-3/000001-input.json",
+        "sha256": "6086692d2a492cc722e3a4bb77bd42871d5e171a4121ae0999a2a6231fbfadf9",
+        "bytes": 7680
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-3/000009-raw-output.bin",
+        "sha256": "156bac44e860ab34c9894aa46b5ce5cb3bac048330460a431afa6b61b6dac895",
+        "bytes": 3109
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-4/000019-outcome.json",
+        "sha256": "8ba7e5a3891686ff270850dbcdd7322a5d73d22dc325c11793f129cdc94b0227",
+        "bytes": 9158
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-4/000001-input.json",
+        "sha256": "5c130c9fb42d53e87fa8f4f2aba855ed25ea8048cca0147bbc7b7007671b823e",
+        "bytes": 11746
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-4/000009-raw-output.bin",
+        "sha256": "07568672386b191b677dfb3ad83964febcdef942f4d05262afec1bfb67fa715f",
+        "bytes": 3485
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-5/000019-outcome.json",
+        "sha256": "5ca5023dd3e2ad969c3f29d92b106bfc08f21764057fd16468684b4fe12cb08b",
+        "bytes": 9185
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-5/000001-input.json",
+        "sha256": "d006584e9a33e446f103f6cbeb0002cbc55c09594a02b2f8b10aaf3308ac4f53",
+        "bytes": 16282
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/turn-5/000009-raw-output.bin",
+        "sha256": "1fd7f9e09295090843236205572b7fd39374749863e4af07d5d4dbaf2983f165",
+        "bytes": 14434
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/routing-1/000006-routing-result.json",
+        "sha256": "75e85b9da631b39687a1d88112ab1d0b4958a92c001cd5def9ac05291806ab6f",
+        "bytes": 3508
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/routing-2/000006-routing-result.json",
+        "sha256": "c1f754a0fe1d63b93dd6cf13954551f3ba60f74bcdde4305e80a070ac1c886cb",
+        "bytes": 3596
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/routing-3/000006-routing-result.json",
+        "sha256": "4c6d77443b9d65388b59f365ac8eac25ef38546bbf17da95db706cf1d935c1e1",
+        "bytes": 3713
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/D02-R1-baseline/conversation/routing-4/000006-routing-result.json",
+        "sha256": "04b3ffeb947ed8773c424567a235f2b640563c2245ef865cb46784fd7750d95c",
+        "bytes": 3780
+      },
+      {
+        "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01/execution/records/000099-slot-validation.json",
+        "sha256": "fb6e6c383b0b1dd66d6d36f98ab76d79fda456a34da765ee70b33c1d3977c962",
+        "bytes": 299196
+      }
+    ],
+    "checks_performed": [
+      "progress의 latest.slot_id와 completed_rows가 지정 세 행 및 1·2·3에 대응함을 확인",
+      "각 conversation·validation이 같은 slot 및 conversation descriptor에 결합됨을 확인",
+      "D01 두 행의 추가 답변 없음 및 D01 후보 F01 raw output과 기록 output의 일치 확인",
+      "D02 turn별 실제 input.sources와 initial_sources + 소비한 ledger answer prefix의 완전 일치 확인",
+      "D02 routing 네 개의 question ID·answer ID·실제 new_sources가 ledger 및 질문과 일치함을 확인",
+      "최종 명시 40개 파일 해시·바이트 재인증"
+    ],
+    "these_checks_are_readonly_artifact_checks_not_new_local_suite": true
+  },
+  "action_counts_for_this_supplemental_review": {
+    "new_model_executions": 0,
+    "local_suite_runs": 0,
+    "original_file_modifications": 0,
+    "expected_value_modifications": 0,
+    "original_judgment_modifications": 0,
+    "new_execution_gates": 0,
+    "publications": 0,
+    "subagents_spawned": 0,
+    "internal_reasoning_or_RPC_logs_read": false,
+    "other_cases_read": false,
+    "new_review_files": 2
+  },
+  "preserved_boundaries": {
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false,
+    "prior_D10_D11_limited_confirmation_and_A_choice_expanded": false,
+    "report_delivery": "not_run",
+    "original_product_adoption_values": "기존 validation의 accepted를 기술했을 뿐 새 제품 채택·사용자 승인을 부여하지 않았다.",
+    "scope_note": "현재 실제 156 실행을 중단시키거나 통과시키는 새 제어가 아니다."
+  },
+  "companion_markdown": {
+    "record_ref": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/closed-observation-meaning-review-v01.md",
+    "sha256": "8b9f182e43b410463839e5f730765bf3af7e53b537f5692f65b2e09ea52baf58",
+    "bytes": 8282
+  }
+}

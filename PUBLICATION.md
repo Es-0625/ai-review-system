@@ -556,3 +556,9 @@ D10·D13·P03의 초기 scope 검사 기대만 현행 규칙에 맞췄습니다.
 [실행 중 상태와 재개 안내](ai-review-runs/m1-completion-v01/START-HERE-v106.md)
 
 새 실행의 verify·prepare·환경/전송 사전검사를 통과했습니다. 첫 D01 후보·기준선은 관측 valid·AI 품질 provisionally_aligned이며 사용자 최종 의미 확인과 별개입니다. 이는2건의 고정 중간 스냅샷으로 이후 전체 진행·품질·일관성을 추정하지 않습니다. 원 실행과 실패를 보존하고 제어 근거 재사용 범위와 후속 완료 조건을 정리했습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## M1 연속 진행의 검증 기록
+
+[종료 결과와 재개 조건](ai-review-runs/m1-completion-v01/START-HERE-v107.md)
+
+D02 후보 T005의 선택 모델 용량 오류로 중단했습니다. 호출 시도33(응답 완료32·오류1), 자동 재시도0, 부분 보고서 저장·검사 passed와 고정2070개 보존을 확인했습니다. 비교 가능한 쌍은1/78이며 반복·변형·전체 정확성·M1 완료는 미판정입니다. 모델 가용성 회복은 확인하지 않았고 원 시험은 종료해 보존했습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
