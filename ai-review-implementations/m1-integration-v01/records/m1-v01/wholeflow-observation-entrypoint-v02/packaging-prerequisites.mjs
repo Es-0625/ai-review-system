@@ -1,0 +1,23 @@
+// Current source/historical check binding inspection. Original adoption/formal
+// readonly execution evidence is authenticated and reused, never reissued here.
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+import {inspectSourceManifest} from '../wholeflow-controller-proposal-v10/preflight.mjs';
+import {inspectExactCheck} from '../wholeflow-observation-proof-v02/proof-contract.mjs';
+const E=import.meta.dirname,R=path.dirname(E),W=path.resolve(R,'../../../..'),roots=[W],E1=path.join(R,'wholeflow-observation-entrypoint-v01');
+const read=p=>JSON.parse(fs.readFileSync(p)),desc=p=>{const b=fs.readFileSync(p);return {record_ref:path.resolve(p),sha256:createHash('sha256').update(b).digest('hex'),bytes:b.length};};
+const sourceRef=read(path.join(R,'wholeflow-observation-source-v02/descriptor.json')),manifest=read(sourceRef.record_ref),source=inspectSourceManifest(sourceRef,roots);
+const previousRef=desc(path.join(E1,'readonly-prerequisites-v02.json')),previous=read(previousRef.record_ref);assert.equal(previous.status,'passed');
+const preserved=read(path.join(E,'preservation-before.json'));for(const ref of preserved.files)assert.deepEqual(desc(ref.record_ref),ref);
+const historical=previous.historical.map(check=>{
+ const plan=read(check.plan.record_ref),keys=new Set(Object.keys(plan.source_sha256).map(k=>path.isAbsolute(k)?path.resolve(k):path.resolve(check.relative_base,k)));
+ const current={...check,covered_sources:manifest.files.filter(f=>keys.has(f.record_ref))};assert.equal(inspectExactCheck(current,manifest.files,roots).tests,check.tests);return current;
+});
+const labels=['prepare-observation-wholeflow','execute-observation-wholeflow','wholeflow-observation-entrypoint','wholeflow-observation-source','wholeflow-observation-proof'],remap=text=>labels.reduce((v,n)=>v.replaceAll(n+'-v01',n+'-v02'),text);
+const production=[];for(const n of ['prepare-observation-wholeflow','execute-observation-wholeflow']){const old=path.join(R,n+'-v01.mjs'),next=path.join(R,n+'-v02.mjs');assert.equal(fs.readFileSync(next,'utf8'),remap(fs.readFileSync(old,'utf8')));production.push({original:desc(old),current:desc(next),delta:'Only component/driver path v01 to v02; first actual target remains actual-v01.'});}
+const proofOld=path.join(R,'wholeflow-observation-proof-v01/proof-contract.mjs'),proofNext=path.join(R,'wholeflow-observation-proof-v02/proof-contract.mjs');assert.ok(fs.readFileSync(proofOld).equals(fs.readFileSync(proofNext)));production.push({original:desc(proofOld),current:desc(proofNext),delta:'Byte-identical proof contract; only containing directory changes.'});
+const helperOld=path.join(E1,'final-report.mjs'),helperNext=path.join(E,'final-report.mjs');
+const oldLine='   assert.equal(original.observation.same_conversation_continuation,false);assert.equal(original.observation.blocked_output_downstream_use,false);';
+const newLines="   // Only a trustworthy valid observation carries these historical protections.\n   // A pre-observation W2 failure legitimately leaves them absent; retain that\n   // absence while the current diagnostic row remains unavailable/next=false.\n   if(row.status==='valid'){assert.equal(original.observation.same_conversation_continuation,false);assert.equal(original.observation.blocked_output_downstream_use,false);}";
+assert.equal(fs.readFileSync(helperNext,'utf8'),fs.readFileSync(helperOld,'utf8').replace(oldLine,newLines));production.push({original:desc(helperOld),current:desc(helperNext),delta:'OE-SPEC-001 only: require historical false flags for trustworthy current valid rows; unavailable diagnostics retain absent history.'});
+const result={status:'passed',source,historical,production,original_adoption_formal_readonly:{ref:previousRef,reused_unchanged:true,executed_anew:false,adoption:previous.adoption,formal:previous.formal,runtime_host_observation:previous.runtime},preserved_named_files:preserved.files.length,all_preserved_unchanged:true,component_version:'v02',first_actual_target:'wholeflow-observation-actual-v01',actual_directory_exists:fs.existsSync(path.join(R,'wholeflow-observation-actual-v01')),actual_model_calls:0,actual_auth_reads:0,actual_probe_calls:0,real_prepare:false,real_execute:false,R3_B:'undetermined',user_final:'not_run',approval_expanded:false,M1_complete:false};assert.equal(result.actual_directory_exists,false);
+fs.writeFileSync(path.join(E,'packaging-prerequisites.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({status:result.status,source_files:source.files,exact_historical_suites:historical.length,preserved:preserved.files.length,production:production.map(p=>p.current)}));

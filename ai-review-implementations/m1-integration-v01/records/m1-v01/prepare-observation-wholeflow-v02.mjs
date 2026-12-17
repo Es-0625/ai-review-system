@@ -1,0 +1,71 @@
+// Fresh fixed156 preparation; no authentication, environment probe or model call.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {join,resolve} from 'node:path';
+import {ArtifactStore,readArtifact,readPath} from './general-m07-candidate-proposal-v02/candidate/src/artifacts.mjs';
+import {inspectFormalCore,inspectSourceManifest,inspectLocalChecks,inspectPlan} from './wholeflow-controller-proposal-v10/preflight.mjs';
+import {inspectMeaningAdoption} from './wholeflow-policy05-entrypoint-local-v01/adoption-boundary.mjs';
+import {inspectScopeExpectationAlignment} from './wholeflow-scope-expectation-alignment-v01/alignment-boundary.mjs';
+import {inspectPromptBindings} from './wholeflow-prompt-overlay-v03/index.mjs';
+import {inspectExactProof,inspectExactCheck} from './wholeflow-observation-proof-v02/proof-contract.mjs';
+import {POLICY,CHECKPOINT,choiceRef,inspectObservationPolicy} from './wholeflow-observation-quality-v04/policy.mjs';
+import {wiringRef,inspectWiring} from './wholeflow-observation-wiring-v02/bindings.mjs';
+import {inspectExecutionAsync} from './wholeflow-observation-wiring-v02/inspection-worker.mjs';
+import {verifyRuntimeSelection} from './wholeflow-dispatch-proposal-v01/runtime.mjs';
+const r=import.meta.dirname,root=resolve(r,'../..'),workspace=resolve(root,'../..'),roots=[workspace];
+const parse=p=>JSON.parse(fs.readFileSync(p)),decoded=ref=>JSON.parse(readArtifact(ref,{roots})),descriptor=p=>readPath(p,{roots}).descriptor;
+const save=(p,v)=>fs.writeFileSync(p,JSON.stringify(v,null,2)+'\n',{flag:'wx'});
+const limits={R3_B:'undetermined',user_final:'not_run',approval_expanded:false,M1_complete:false};
+const cli=process.argv.slice(2);assert.equal(cli.length,2,'Usage: node prepare-observation-wholeflow-v02.mjs --meaning-adoption <absolute JSON path>');assert.equal(cli[0],'--meaning-adoption');
+const adoption=await inspectMeaningAdoption(cli[1]);
+const alignment=inspectScopeExpectationAlignment(),prompt=inspectPromptBindings();
+const formalCore={root,planDirectory:join(r,'formal-plan-09'),runDirectory:join(r,'formal-run-09')},formal=inspectFormalCore(formalCore);
+const input=parse(join(r,'wholeflow-input-contract-v05/summary.json'));assert.equal(input.status,'passed');assert.equal(input.planned_conversations,156);assert.equal(input.R02_confirmations,4);assert.deepEqual(input.input_contract_candidate,alignment.planRef);
+const planned=inspectPlan(alignment.planRef,roots);assert.equal(planned.preparation_only,true);assert.equal(planned.execution_authority,false);assert.equal(planned.cases.length,26);assert.equal(planned.schedule.length,156);assert.equal(planned.cases.filter(c=>c.kind==='equivalent_expression').length,4);
+const sourceManifestRef=parse(join(r,'wholeflow-observation-source-v02/descriptor.json')),sourceInspection=inspectSourceManifest(sourceManifestRef,roots);
+const localSummary=parse(join(r,'wholeflow-observation-proof-v02/summary.json'));assert.equal(localSummary.status,'passed');assert.deepEqual(localSummary.source_manifest,sourceManifestRef);assert.equal(localSummary.source_files,sourceInspection.files);
+const localProofRef=localSummary.proof;assert.equal(inspectLocalChecks(localProofRef,sourceManifestRef,roots).checks,8);inspectExactProof(localProofRef,sourceManifestRef,roots);
+const proof=decoded(localProofRef),manifest=decoded(sourceManifestRef);
+assert.deepEqual(localSummary.entrypoint_check,proof.checks.find(c=>c.role==='controller'));assert.deepEqual(localSummary.runtime_check,proof.additional_checks.find(c=>c.kind==='runtime_wiring'));
+const reporterFiles=['wholeflow-observation-wiring-v02/report.mjs','wholeflow-observation-quality-v04/report-base.mjs','wholeflow-report-proposal-v04/expectations.mjs','wholeflow-observation-entrypoint-v02/final-report.mjs'].map(f=>descriptor(join(r,f)));
+const reportChecks=[localSummary.entrypoint_check,localSummary.runtime_check];
+for(const check of reportChecks)inspectExactCheck(check,manifest.files,roots);
+for(const ref of reporterFiles){assert.deepEqual(manifest.files.find(f=>f.record_ref===ref.record_ref),ref);assert.ok(reportChecks.some(c=>c.covered_sources.some(f=>f.record_ref===ref.record_ref&&f.sha256===ref.sha256&&f.bytes===ref.bytes)),'Reporter lacks an executed source binding');}
+const reportContract={schema_version:'M1-WHOLEFLOW-OBSERVATION-REPORT-CONTRACT-0.1',files:reporterFiles,checks:reportChecks,
+ async_build:true,async_save:true,returned_saved_bytes_equal:true,expected_pair_schema:'M1-WHOLEFLOW-PAIR-RESULT-0.2',expected_report_schema:'M1-WHOLEFLOW-OBSERVATION-REPORT-0.1',wiring:wiringRef,
+ missing_outcomes_remain_in_denominator:true,correction_unit:'N05_criterion_rows_not_unique_errors',observation_is_quality_pass:false,...limits};
+const runtimeSelectionSource=descriptor(join(r,'d07-runtime-observation-v01/selection.json'));
+const runtimeSelection=await verifyRuntimeSelection(decoded(runtimeSelectionSource));assert.equal(runtimeSelection.executable,resolve(decoded(runtimeSelectionSource).executable));
+function recheck(){
+ assert.deepEqual(inspectScopeExpectationAlignment(),alignment);assert.deepEqual(inspectPromptBindings(),prompt);
+ inspectSourceManifest(sourceManifestRef,roots);inspectExactProof(localProofRef,sourceManifestRef,roots);
+ for(const ref of [adoption.adoptionRef,adoption.prerequisiteRef,adoption.boundaryRef,...Object.values(adoption.refs),runtimeSelectionSource])readArtifact(ref,{roots});
+}
+recheck();
+const directory=join(r,'wholeflow-observation-actual-v01');assert.equal(fs.existsSync(directory),false,'Never reuse a wholeflow actual directory');fs.mkdirSync(directory);
+const store=new ArtifactStore(join(directory,'records')),reporterRef=store.append('report-contract',reportContract),alignmentRef=store.append('checker-alignment',alignment);
+const requestPath=join(directory,'captured-execution-request.md');
+fs.writeFileSync(requestPath,'# Captured continuing execution authorization\n\n1차목표까지 진행하자\n\n기존 실행 권한의 새 고정 관측 평가 적용이다. 원 종료 시험을 재개·결합·재판정하지 않는다. D10·D11 한정 확인과 A안은 새 출력 의미나 M1 완료 승인으로 확대하지 않는다.\n',{flag:'wx'});
+const requestRef=descriptor(requestPath);
+const plan={...planned,source_manifest:sourceManifestRef,preparation_only:false,execution_authority:true,preparation_source:alignment.planRef,report_contract:reporterRef,
+ observation_policy:POLICY,wiring:wiringRef,wiring_mode:'fixed_live156',actual_execution_scope:'fixed_26_development_cases_both_arms_three_repetitions_156_conversations',
+ input_approval_scope:'Fixed v05 checker-only derivation; exact original inputs, order, answers and R02 confirmations; no output approval expansion'};
+assert.deepEqual(plan.cases,planned.cases);assert.deepEqual(plan.schedule,planned.schedule);
+const planRef=store.append('actual-plan',plan);inspectPlan(planRef,roots);
+const permissionRef=store.append('permission',{schema_version:'M1-WHOLEFLOW-LIVE-PERMISSION-0.1',live_evaluation:true,environment_probe:true,scope:'whole_conversation_evaluation',actual_execution_authority:true,
+ plan:planRef,source_manifest:sourceManifestRef,local_proof:localProofRef,user_message:requestRef,authorization_quote:'1차목표까지 진행하자',planned_conversations:156,repetitions:3,budget_mode:'record_only',whole_execution_deadline_ms:null,automatic_retries:0,observation_policy:POLICY,wiring:wiringRef,...limits});
+const policyRef=store.append('observation-policy',{schema_version:POLICY,choice:'A',checkpoint:CHECKPOINT,user_choice:choiceRef,plan:planRef,source_manifest:sourceManifestRef,permission:permissionRef,
+ final_review_only:true,same_conversation_continuation:false,blocked_output_downstream_use:false,closed_trial_resume:false,...limits});
+const controlFile=join(directory,'control.json');save(controlFile,{schema_version:'M1-WHOLEFLOW-CONTROL-0.1',action:'none',authorized:true,plan:planRef,permission:permissionRef,source_manifest:sourceManifestRef});
+const args={roots,executionMode:'live',planRef,sourceManifestRef,permissionRef,policyRef,wiringRef,controlFile,formalCore,localProofRef,runtimeSelection,environmentDirectory:join(directory,'environment'),directory:join(directory,'execution')};
+const provenance={formal_candidate_sha256:formal.candidate_sha256,formal_proof:descriptor(join(formalCore.runDirectory,'full-local-proof.json')),
+ meaning_adoption:adoption.adoptionRef,meaning_adoption_prerequisites:adoption.prerequisiteRef,meaning_adoption_boundary:adoption.boundaryRef,meaning_actual_summary:adoption.refs.summary,meaning_root_reason_review:adoption.refs.root_review,
+ checker_alignment_prerequisite:alignment.prerequisiteRef,checker_alignment_boundary:alignment.boundaryRef,checker_alignment_result:alignmentRef,prompt_bindings:prompt.bindingRef,prompt_source_lock:prompt.sourceLockRef,wiring:wiringRef,
+ report_contract:reporterRef,preparation_script:descriptor(import.meta.filename),execution_driver:descriptor(join(r,'execute-observation-wholeflow-v02.mjs')),runtime_selection_source:runtimeSelectionSource,
+ input_contract_summary:descriptor(join(r,'wholeflow-input-contract-v05/summary.json')),source_closure:descriptor(join(r,'wholeflow-observation-source-v02/manifest.json')),local_proof_summary:descriptor(join(r,'wholeflow-observation-proof-v02/summary.json'))};
+try{
+ inspectWiring(args);inspectObservationPolicy(args);
+ const inspection=await inspectExecutionAsync(args,{environmentRequired:false});recheck();inspectWiring(args);inspectObservationPolicy(args);
+ const preflight=store.append('preflight',inspection);save(join(directory,'coordinates.json'),{schema_version:'M1-WHOLEFLOW-ACTUAL-COORDINATES-0.1',args,provenance,preflight,planned_conversations:156,actual_model_calls:0,environment_checked:false,automatic_retries:0,...limits});
+ console.log(JSON.stringify({status:'prepared',planned_conversations:156,actual_model_calls:0,environment_checked:false,M1_complete:false}));
+}catch(error){store.append('preparation-failure',{status:'unavailable',error:{code:error.code??null,message:error.message},inspection:error.inspection??null,actual_model_calls:0,...limits});throw error;}

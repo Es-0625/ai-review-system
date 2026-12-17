@@ -544,3 +544,9 @@ D10·D13·P03의 초기 scope 검사 기대만 현행 규칙에 맞췄습니다.
 [진입점 검사 결과와 보완 범위](ai-review-runs/m1-completion-v01/START-HERE-v104.md)
 
 진입점 v01의 고정 로컬 53/53과 source249·8개 역할 증거 연결은 통과했습니다. 독립 명세는 부분 진단행에 없는 과거 상태 필드를 요구하는 OE-SPEC-001을 확인해 FAIL로 보존했습니다. v02에서 보완 중이며 실제 환경·모델 평가는 미착수입니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## M1 연속 진행의 검증 기록
+
+[검토를 통과한 새 실행 경로](ai-review-runs/m1-completion-v01/START-HERE-v105.md)
+
+진입점 v02는 부분 실패 기록을 보존하는 회귀를 포함해 새 고정58/58, 명세 PASS, 품질 APPROVED를 확인했습니다. 기존 v01 실패를 보존하고 새26종×3회×2군156개 계획과2070개 참조를 고정했습니다. 실제 환경·모델 실행의 결과는 별도 후속 기록으로 판단합니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.

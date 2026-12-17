@@ -1,0 +1,22 @@
+import test from 'node:test';import assert from 'node:assert/strict';import path from 'node:path';
+import {R,world,json} from './test-support.mjs';
+async function setup(change){const w=world(),source=w.record('source',{authored_fixture:true}),other=w.put(path.join(R,'sealed-artifacts/other-source.json'),w.read(source));
+ const files=[source],manifest=w.record('manifest',{schema_version:'M1-WHOLEFLOW-SOURCE-MANIFEST-0.1',files});
+ const tap=w.put(path.join(R,'sealed-artifacts/stdout.tap'),Buffer.from('TAP version 13\n# Subtest: authored check\nok 1 - authored check\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n'));
+ const p={expected_tests:1,repetitions:1,automatic_retry:false,source_sha256:{[source.record_ref]:source.sha256},source_bindings:[source]};
+ if(change==='path')p.source_sha256={[other.record_ref]:other.sha256};
+ if(change==='hash')p.source_sha256[source.record_ref]='0'.repeat(64);
+ if(change==='bytes')p.source_bindings[0]={...source,bytes:source.bytes+1};
+ const plan=w.record('plan',p),s={status:'passed',exit_code:0,source_unchanged:true,actual_model_calls:0,counts:{tests:1,suites:0,pass:1,fail:0,cancelled:0,skipped:0,todo:0},artifacts:{'plan.json':plan,'stdout.tap':tap}};
+ if(change==='missing-check')s.counts.tests=2;
+ if(change==='raw')w.put(tap.record_ref,Buffer.from('TAP version 13\n1..0\n'));
+ const summary=w.record('summary',s),check={role:'controller',plan,summary,stdout:tap,covered_sources:files};
+ const m=await w.load(path.join(R,'wholeflow-observation-proof-v02/proof-contract.mjs'),new Map([['../general-m07-candidate-proposal-v02/candidate/src/artifacts.mjs',w.artifacts]]));
+ return {w,check,files,run:()=>m.inspectExactCheck(check,files,[R])};}
+test('exact source path hash bytes and raw TAP form a check binding',async()=>{const f=await setup();assert.equal(f.run().tests,1);});
+test('same content at a different source path cannot satisfy executed coverage',async()=>{const f=await setup('path');assert.throws(f.run,/path|source/i);});
+test('executed check source hash mismatch blocks packaging',async()=>{const f=await setup('hash');assert.throws(f.run,/hash|source/i);});
+test('executed check source byte count mismatch blocks packaging',async()=>{const f=await setup('bytes');assert.throws(f.run,/byte|source/i);});
+test('missing executed check cannot be replaced by a passed label',async()=>{const f=await setup('missing-check');assert.throws(f.run);});
+test('changed raw TAP blocks a historically passed check',async()=>{const f=await setup('raw');assert.throws(f.run,/hash/);});
+test('reviewed multi-file proof names bind as a multiset while TAP numbering remains exact',async()=>{const f=await setup(),p=JSON.parse(f.w.read(f.check.plan)),s=JSON.parse(f.w.read(f.check.summary));p.expected_tests=2;p.planned_scenarios=[{name:'second'},{name:'first'}];f.check.plan=f.w.record('two-plan',p);f.check.stdout=f.w.put(path.join(R,'sealed-artifacts/two.tap'),Buffer.from('TAP version 13\nok 1 - first\nok 2 - second\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n'));s.counts.tests=s.counts.pass=2;s.artifacts['plan.json']=f.check.plan;s.artifacts['stdout.tap']=f.check.stdout;f.check.summary=f.w.record('two-summary',s);assert.equal(f.run().tests,2);});

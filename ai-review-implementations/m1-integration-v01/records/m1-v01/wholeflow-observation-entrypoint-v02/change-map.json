@@ -1,0 +1,87 @@
+{
+  "semantic_correction": "OE-SPEC-001 only",
+  "production": [
+    {
+      "original": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\prepare-observation-wholeflow-v01.mjs",
+        "sha256": "26b3878504272e1decccd4cc76c619de58d21eff16cbe51f144e22de69d8b0a7",
+        "bytes": 10147
+      },
+      "current": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\prepare-observation-wholeflow-v02.mjs",
+        "sha256": "758cbe0062bde62a65907db3876f8fe3f81a3463cca273bba0d69e5b55a80b55",
+        "bytes": 10147
+      },
+      "delta": "Only component/driver path v01 to v02; first actual target remains actual-v01."
+    },
+    {
+      "original": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\execute-observation-wholeflow-v01.mjs",
+        "sha256": "0196128f633b81e88924aa7f0ffc52b02d417ed47236a0f1d01945cc76ee453c",
+        "bytes": 7657
+      },
+      "current": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\execute-observation-wholeflow-v02.mjs",
+        "sha256": "3d62aa771957a2bd8d9e8b9d163824b42d3a484bfb03939dfd6c92b68079dd5c",
+        "bytes": 7657
+      },
+      "delta": "Only component/driver path v01 to v02; first actual target remains actual-v01."
+    },
+    {
+      "original": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-proof-v01\\proof-contract.mjs",
+        "sha256": "0099b3de4f6658361428d3fd6699f84125f5f139fe8570d79abc87557ed097ce",
+        "bytes": 4667
+      },
+      "current": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-proof-v02\\proof-contract.mjs",
+        "sha256": "0099b3de4f6658361428d3fd6699f84125f5f139fe8570d79abc87557ed097ce",
+        "bytes": 4667
+      },
+      "delta": "Byte-identical proof contract; only containing directory changes."
+    },
+    {
+      "original": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-entrypoint-v01\\final-report.mjs",
+        "sha256": "3f2167397f1bd7e943d8b05ef72c5411292381b30665e37bbe15452c26a8261c",
+        "bytes": 10047
+      },
+      "current": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-entrypoint-v02\\final-report.mjs",
+        "sha256": "f29cce16b52ce91f681db288116bafe8135722de80c1a9980606f2c5fd66c429",
+        "bytes": 10313
+      },
+      "delta": "OE-SPEC-001 only: require historical false flags for trustworthy current valid rows; unavailable diagnostics retain absent history."
+    }
+  ],
+  "component_version": "v02",
+  "actual_first_target": "wholeflow-observation-actual-v01",
+  "original_path_copy_stage": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-entrypoint-v02\\path-copy-map.json",
+    "sha256": "526aeec10ce2e0cc26eeaae655b923fe86ec18262ec79919863c60da6a6acc39",
+    "bytes": 13570
+  },
+  "upstream_unchanged": true,
+  "original_v01_review": {
+    "observation-entrypoint-spec-review-v01.md": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-entrypoint-spec-review-v01.md",
+      "sha256": "d2cd592268f23b6b01957292cde8a0a7bd84ed632ae3e3df44f365487da1dc66",
+      "bytes": 19606
+    },
+    "observation-entrypoint-spec-review-v01.json": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-entrypoint-spec-review-v01.json",
+      "sha256": "77cc6e5a71d9f107099b486a72260e0be51274079f82086e9316a239389e269f",
+      "bytes": 17831
+    },
+    "check-entrypoint-root-proof-v01.mjs": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\check-entrypoint-root-proof-v01.mjs",
+      "sha256": "3234bebf0e12ee4f07dd30a090b5c50cd637058bcf3495e95116dced64f36e43",
+      "bytes": 7654
+    },
+    "observation-entrypoint-root-proof-readcheck-v01.json": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-entrypoint-root-proof-readcheck-v01.json",
+      "sha256": "f25f7f8f5f9dd0078575e84ef662ae91cdc27c208920b3322c393266b0f34ca0",
+      "bytes": 1256
+    }
+  }
+}

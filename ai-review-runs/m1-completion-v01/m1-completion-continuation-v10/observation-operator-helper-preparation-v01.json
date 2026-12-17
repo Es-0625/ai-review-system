@@ -1,0 +1,25 @@
+{
+  "status": "prepared_not_executed",
+  "verification_script": {
+    "file": "verify-observation-entrypoint-v01.mjs",
+    "sha256": "0f1b564c8340c6de90a5616cf436f77b735f26eb26bad11c6b5e85df81b57b3b",
+    "basis": "check-entrypoint-root-proof-v02.mjs",
+    "basis_sha256": "900c2b0261b09ab07db0a903a4881f3be78d0e529dc7c6845535ca07734c95c3",
+    "delta": "Only remove the single checkpoint write; keep the original assertions and stdout summary."
+  },
+  "capture_wrapper": {
+    "file": "run-observation-fixed-stage-v01.py",
+    "sha256": "736b63b323b27c7212f6ab56269d6d6b7ea892ae70519bcb0ad273b969666ec2",
+    "basis": "m1-completion-continuation-v08/run-fixed-stage-v01.py",
+    "basis_sha256": "457e637a9a89bbfe2c462f11e67564df96864657f056a6e22200c8d0a6dd593d",
+    "delta": "Only the RUN subdirectory changes. Raw stdout/stderr/exit and exclusive no-retry stage behavior are unchanged."
+  },
+  "actual_directory_exists": false,
+  "freeze_created": false,
+  "commands_executed": false,
+  "actual_model_calls": 0,
+  "actual_auth_reads": 0,
+  "actual_probe_calls": 0,
+  "independent_quality_review_pending": true,
+  "M1_complete": false
+}

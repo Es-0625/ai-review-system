@@ -1,0 +1,64 @@
+{
+  "schema_version": "M1-OBSERVATION-FIXED156-FREEZE-0.1",
+  "status": "frozen_before_actual_preparation",
+  "freeze_sha256": "95af4ac66c4cf32a18a8602ae774a7998cfef2dbf80a291fa51cc454aec860e1",
+  "files": 2070,
+  "reviewed_verdicts": {
+    "spec": "PASS",
+    "quality": "APPROVED"
+  },
+  "planned_cases": 26,
+  "planned_conversations": 156,
+  "repetitions": 3,
+  "arms": [
+    "candidate",
+    "baseline"
+  ],
+  "budget_mode": "record_only",
+  "whole_execution_deadline_ms": null,
+  "automatic_retries": 0,
+  "stop_rule": "Stop on transport/shape/missing-check/intermediate/F01/current-control/preservation failures. Trustworthy complete FINAL quality violation or undetermined remains a failed/undetermined observation and permits the next independent case only; product adoption and delivery remain blocked.",
+  "actual_directory": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-actual-v01",
+  "command_files": {
+    "verify": {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/verify-observation-entrypoint-v01.mjs",
+      "sha256": "0f1b564c8340c6de90a5616cf436f77b735f26eb26bad11c6b5e85df81b57b3b",
+      "bytes": 7596
+    },
+    "prepare": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/prepare-observation-wholeflow-v02.mjs",
+      "sha256": "758cbe0062bde62a65907db3876f8fe3f81a3463cca273bba0d69e5b55a80b55",
+      "bytes": 10147
+    },
+    "execute": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/execute-observation-wholeflow-v02.mjs",
+      "sha256": "3d62aa771957a2bd8d9e8b9d163824b42d3a484bfb03939dfd6c92b68079dd5c",
+      "bytes": 7657
+    }
+  },
+  "capture_wrapper": {
+    "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/run-observation-fixed-stage-v01.py",
+    "sha256": "736b63b323b27c7212f6ab56269d6d6b7ea892ae70519bcb0ad273b969666ec2",
+    "bytes": 3587
+  },
+  "source_manifest": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-source-v02\\manifest.json",
+    "sha256": "3c09ef0d0a1d1a1d2821fe6b37b488aac6d0e47128c595f899c3a38defdbc250",
+    "bytes": 75015
+  },
+  "local_proof": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-proof-v02\\records\\000001-local-proof.json",
+    "sha256": "dfdeddbc04766188f278819734ab3c0473f18673b1a16055070a0529a3d3825e",
+    "bytes": 475082
+  },
+  "actual_model_calls": 0,
+  "actual_prepare_executed": false,
+  "actual_auth_reads": 0,
+  "actual_probe_calls": 0,
+  "prior_observations_stitched": false,
+  "old_trial_regraded": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}
