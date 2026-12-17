@@ -1,0 +1,849 @@
+{
+  "schema_version": "M1-WHOLEFLOW-OBSERVATION-WIRING-SPEC-REVIEW-0.1",
+  "review_kind": "independent_specification_review",
+  "verdict": "FAIL",
+  "subject": {
+    "runtime": "wholeflow-observation-wiring-v01",
+    "integration": "wholeflow-observation-integration-v01",
+    "handoff_sha256": "93b03e8eafbc23e2cb9b42f365c88f174c56ae857ee99b3f23b2cba8e2ee13cb",
+    "integration_result_sha256": "08a2922c8f6f05455684c6e74e2c6cda78a3f708ea0b9d5545869b5521b1b080"
+  },
+  "markdown": {
+    "record_ref": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/observation-wiring-spec-review-v01.md",
+    "sha256": "a8bf0f01c604bd4516b02a424c33fbcc7e29eb191d933f11a32e5b9d00b15541",
+    "bytes": 13162
+  },
+  "readiness": {
+    "runtime_spec_pass": false,
+    "ready_for_entrypoint_wiring": false,
+    "quality_review_replaced": false,
+    "live_authority_granted": false,
+    "M1_complete": false
+  },
+  "finding_counts": {
+    "high": 0,
+    "medium": 1,
+    "low": 1,
+    "required_runtime_corrections": 1,
+    "required_document_corrections": 1
+  },
+  "findings": [
+    {
+      "id": "OW-SPEC-001",
+      "severity": "Medium",
+      "status": "OPEN",
+      "category": "original_environment_argument_contract",
+      "required_for_spec_pass": true,
+      "title": "Environment wrapper drops simulationEvidenceRef before the original live rejection guard",
+      "requirement": "Preserve original environment and permission gates; live requests must retain the original explicit rejection of simulation-only evidence.",
+      "requirement_refs": [
+        {
+          "source_id": "wholeflow-observation-wiring-v01/SPEC.md",
+          "line_start": 3,
+          "line_end": 3
+        },
+        {
+          "source_id": "C10/observation-integration-boundaries-v01.md",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "locations": [
+        {
+          "source_id": "wholeflow-observation-wiring-v01/environment.mjs",
+          "line_start": 15,
+          "line_end": 18
+        },
+        {
+          "source_id": "wholeflow-environment-proposal-v12/environment.mjs",
+          "line_start": 15,
+          "line_end": 18
+        },
+        {
+          "source_id": "wholeflow-controller-proposal-v14/inspection-worker.mjs",
+          "line_start": 9,
+          "line_end": 13
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/inspection-worker.mjs",
+          "line_start": 9,
+          "line_end": 13
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/runner.mjs",
+          "line_start": 41,
+          "line_end": 45
+        }
+      ],
+      "observed": "The original enumerable options spread forwards a normally supplied simulationEvidenceRef to the original async inspector, which asserts undefined before Worker creation. The new environment uses an explicit key list that omits the field. The direct new inspector retains the guard, but the wrapper removes its input.",
+      "impact": "The environment API silently ignores a forbidden live-mode argument instead of preserving the original explicit rejection. This violates the retained argument contract.",
+      "scope_limit": "No actual authority escape, auth access, process spawn, positive environment admission, or use of simulation evidence as live authority was demonstrated. The localRunnerFactory/probeRunner prohibitions, fixed v05 live plan, formal/source/local-proof/permission gates remain.",
+      "evidence_method": "Independent source-path comparison of exact unmodified original and new modules; no new runtime experiment.",
+      "proof_gap": "The final suite environment test sets simulationEvidenceRef to undefined; the separate direct inspector test uses a simulation plan. Neither isolates the extra argument at the environment wrapper.",
+      "proof_gap_locations": [
+        {
+          "source_id": "wholeflow-observation-integration-v01/boundaries.test.mjs",
+          "line_start": 53,
+          "line_end": 59
+        },
+        {
+          "source_id": "wholeflow-observation-integration-v01/REVIEW-NOTE.md",
+          "line_start": 5,
+          "line_end": 7
+        }
+      ],
+      "minimal_correction": "Keep inspector-only argument copying to avoid authSource access. Explicitly reject simulationEvidenceRef before the first await, or include it in the inspector-only list so the existing guard rejects it.",
+      "requested_verification": "A narrow no-auth/no-Worker/no-directory regression should isolate the supplied live simulationEvidenceRef rejection. Preserve frozen v01 proof; record any corrected-source check as new evidence."
+    },
+    {
+      "id": "OW-SPEC-002",
+      "severity": "Low",
+      "status": "OPEN",
+      "category": "specification_claim_precision",
+      "required_for_spec_pass": true,
+      "title": "Specification overstates the synchronous inspection read set",
+      "requirement": "Documentation must describe the actual checked evidence boundary without claiming a larger guarantee.",
+      "locations": [
+        {
+          "source_id": "wholeflow-observation-wiring-v01/SPEC.md",
+          "line_start": 4,
+          "line_end": 4
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/runner.mjs",
+          "line_start": 45,
+          "line_end": 57
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/runner.mjs",
+          "line_start": 74,
+          "line_end": 74
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/runner.mjs",
+          "line_start": 93,
+          "line_end": 95
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/bindings.mjs",
+          "line_start": 40,
+          "line_end": 57
+        },
+        {
+          "source_id": "wholeflow-observation-quality-v04/runner.mjs",
+          "line_start": 89,
+          "line_end": 92
+        }
+      ],
+      "observed": "The synchronous callback rereads current control, cancellation, source manifest, plan, captured wiring consumed refs and A policy. It does not collect and reread every dynamic reference consumed by original formal/local-proof/environment readers. Those original validators still execute in the awaited owned-Worker inspection path.",
+      "impact": "The phrase exact full inspection read set in SPEC item 2 is broader than the implementation and may mislead the next caller about synchronous guarantees.",
+      "scope_limit": "This is a documentation defect. The original per-dispatch asynchronous gates are preserved and the old synchronous callback is strengthened. No new mid-call formal-proof requirement or runtime authority escape is inferred.",
+      "evidence_method": "Exact source comparison with the unchanged O4 runner and original preflight readers.",
+      "minimal_correction": "Name the actual synchronous source/plan/wiring/policy/current-control scope and separately state preservation of the original asynchronous formal/local-proof/environment validators.",
+      "requested_verification": "Review the corrected wording against the same call paths; no unrelated historical suite rerun is needed."
+    }
+  ],
+  "contract_assessment": [
+    {
+      "id": "admission",
+      "verdict": "PASS_WITH_ENUMERATED_ENVIRONMENT_EXCEPTION",
+      "evidence": [
+        {
+          "source_id": "wholeflow-observation-wiring-v01/runner.mjs",
+          "line_start": 35,
+          "line_end": 64
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/bindings.mjs",
+          "line_start": 30,
+          "line_end": 52
+        },
+        {
+          "source_id": "wholeflow-observation-quality-v04/policy.mjs",
+          "line_start": 9,
+          "line_end": 26
+        },
+        {
+          "source_id": "wholeflow-controller-proposal-v10/preflight.mjs",
+          "line_start": 11,
+          "line_end": 64
+        }
+      ],
+      "conclusion": "Mandatory exact A/wiring policy, plan/source/formal/eight-role local-proof/environment/permission/current-control validators remain actual calls, with OW-SPEC-001 as the environment argument exception."
+    },
+    {
+      "id": "scope_and_fixed_live_plan",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "source_id": "wholeflow-observation-wiring-v01/bindings.mjs",
+          "line_start": 36,
+          "line_end": 49
+        },
+        {
+          "source_id": "wholeflow-scope-expectation-alignment-v01/alignment-boundary.mjs",
+          "line_start": 78,
+          "line_end": 129
+        },
+        {
+          "source_id": "wholeflow-d02-expectation-alignment-v02/alignment-boundary.mjs",
+          "line_start": 54,
+          "line_end": 130
+        }
+      ],
+      "conclusion": "Original parent then child validators and actual pinned outputs are checked. Fixed v05 live fields match except the three declared finalized-execution fields. Authored simulation has a distinct mode and no live authority."
+    },
+    {
+      "id": "owned_worker_and_environment_route",
+      "verdict": "PASS_WITH_ENUMERATED_ENVIRONMENT_EXCEPTION",
+      "evidence": [
+        {
+          "source_id": "wholeflow-observation-wiring-v01/inspection-worker.mjs",
+          "line_start": 7,
+          "line_end": 63
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/inspection-worker-entry.mjs",
+          "line_start": 2,
+          "line_end": 16
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/environment.mjs",
+          "line_start": 15,
+          "line_end": 29
+        }
+      ],
+      "conclusion": "New inspector/whitelist route, owned Worker exit, cancellation and control behavior remain. No arbitrary whole deadline, retry or live runner injection added. Environment extra-argument rejection requires correction."
+    },
+    {
+      "id": "original_conversations_and_prompt_overlay",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "source_id": "wholeflow-observation-wiring-v01/runner.mjs",
+          "line_start": 6,
+          "line_end": 7
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/runner.mjs",
+          "line_start": 94,
+          "line_end": 108
+        },
+        {
+          "source_id": "wholeflow-prompt-overlay-v03/factory.mjs",
+          "line_start": 24,
+          "line_end": 76
+        },
+        {
+          "source_id": "wholeflow-prompt-overlay-v03/contract.mjs",
+          "line_start": 13,
+          "line_end": 45
+        },
+        {
+          "source_id": "wholeflow-observation-integration-v01/wiring.test.mjs",
+          "line_start": 11,
+          "line_end": 17
+        }
+      ],
+      "conclusion": "Original conversations/providers and original factory are used through P3. Four exact roles receive the shared block; three original roles remain unchanged. Source/input/schema bindings are preserved. No semantic-effectiveness claim."
+    },
+    {
+      "id": "slot_receipt_bijection",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "source_id": "wholeflow-observation-wiring-v01/slot-binding.mjs",
+          "line_start": 11,
+          "line_end": 39
+        },
+        {
+          "source_id": "wholeflow-prompt-overlay-v03/trace.mjs",
+          "line_start": 105,
+          "line_end": 125
+        },
+        {
+          "source_id": "wholeflow-observation-integration-v01/boundaries.test.mjs",
+          "line_start": 21,
+          "line_end": 28
+        }
+      ],
+      "conclusion": "Separate original factory and exact final P3 summaries; receipt-keyed matching rather than audit order. Canonical role/arm, planned slot/case/repeat/conversation ownership, available request/turn metadata and all invoked calls are checked. not_invoked audit rows require null wire and zero counts."
+    },
+    {
+      "id": "postdispatch_preservation",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "source_id": "wholeflow-observation-wiring-v01/runner.mjs",
+          "line_start": 118,
+          "line_end": 127
+        },
+        {
+          "source_id": "wholeflow-prompt-overlay-v03/factory.mjs",
+          "line_start": 54,
+          "line_end": 76
+        },
+        {
+          "source_id": "wholeflow-observation-integration-v01/failures.test.mjs",
+          "line_start": 17,
+          "line_end": 33
+        },
+        {
+          "source_id": "wholeflow-observation-integration-v01/quality.test.mjs",
+          "line_start": 23,
+          "line_end": 24
+        }
+      ],
+      "conclusion": "Known completed response/raw/receipt/count evidence survives trace failure through original rows and a separate diagnostic. Unknown counts remain null; a failed or missing selected final summary cannot become successful validation."
+    },
+    {
+      "id": "final_quality_policy",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "source_id": "wholeflow-observation-quality-v04/observer.mjs",
+          "line_start": 58,
+          "line_end": 90
+        },
+        {
+          "source_id": "wholeflow-observation-quality-v04/observer.mjs",
+          "line_start": 103,
+          "line_end": 156
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/report.mjs",
+          "line_start": 13,
+          "line_end": 19
+        },
+        {
+          "source_id": "wholeflow-observation-integration-v01/quality.test.mjs",
+          "line_start": 8,
+          "line_end": 21
+        }
+      ],
+      "conclusion": "Only complete terminal FINAL quality violation/undetermined may permit the next independent case. Product adoption, delivery and dependent use remain blocked. Intermediate/F01/routing/incomplete checks stay blocking. B and N05 rows remain distinct; holds and undetermined are not zero-error reviews."
+    },
+    {
+      "id": "async_report_and_final_evidence_barriers",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "source_id": "wholeflow-observation-wiring-v01/report.mjs",
+          "line_start": 21,
+          "line_end": 43
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/report.mjs",
+          "line_start": 62,
+          "line_end": 120
+        },
+        {
+          "source_id": "wholeflow-observation-wiring-v01/bindings.mjs",
+          "line_start": 13,
+          "line_end": 28
+        },
+        {
+          "source_id": "wholeflow-observation-integration-v01/boundaries.test.mjs",
+          "line_start": 30,
+          "line_end": 43
+        },
+        {
+          "source_id": "wholeflow-observation-integration-v01/boundaries.test.mjs",
+          "line_start": 61,
+          "line_end": 65
+        }
+      ],
+      "conclusion": "Mandatory wiring marker rejects trace-less old results. New shared prerequisite and exact slot/summary/trace/audit/receipt/material refs join O4 dependencies at both final synchronous barriers. Late failure makes current observation unavailable, next false and comparisons null while retaining recorded decisions/counts/quality facts and not_run. Future caller must await and verify saved/returned JSON/Markdown."
+    }
+  ],
+  "authenticated_fixed_proof": {
+    "method": "Read-only direct hashing and parsing of exact referenced files and finite inventories. No suite rerun, fixture generation, generic descriptor graph or record-tree walk.",
+    "counts": {
+      "tests": 51,
+      "pass": 51,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "exit_code": 0,
+    "signal": null,
+    "error": null,
+    "stderr_bytes": 0,
+    "exact_scenario_name_multiset_match": true,
+    "journal_entries": 243,
+    "journal_origin": "explicit authored simulation through original conversations/providers/factory",
+    "journal_actual_model_calls": 0,
+    "proof_refs": {
+      "proof": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\proof\\final-fixed-001\\result.json",
+        "sha256": "d0c8aab60b02670c793247213b023659927e5f6e46f3501e4fa5645118ebb29c",
+        "bytes": 174050
+      },
+      "plan": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\proof\\final-fixed-001\\plan.json",
+        "sha256": "9c7aa8b74df3984d62ab700857c9843e6f25cd62d79a506bf2094efffb539b94",
+        "bytes": 248513
+      },
+      "stdout": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\proof\\final-fixed-001\\stdout.tap",
+        "sha256": "37f200298a62f8fc590ee7508578ee948540f50bf5694cc56353f15f0d1a510e",
+        "bytes": 10060
+      },
+      "stderr": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\proof\\final-fixed-001\\stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "journal": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\proof\\final-fixed-001\\local-call-journal.jsonl",
+        "sha256": "d70097db20f1d4f433628ea6d0823e08efa35d33056d2ab228b60387b80806d5",
+        "bytes": 113847
+      }
+    },
+    "source_files_current": 267,
+    "plan_source_sha256_exact_inventory_match": true,
+    "recorded_before_after_equal_current": true,
+    "byte_snapshots_current_and_byte_equal": 250,
+    "reference_only_current": 17,
+    "runtime_inventory_current": 167,
+    "scope_prerequisite_closure_current": 74,
+    "named_originals_before_after_current": 51,
+    "named_inventory_overlap": 41,
+    "combined_unique_inventory_and_named_refs": 277,
+    "inventory_ref": {
+      "id": "wholeflow-observation-integration-v01/inventory.json",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/inventory.json",
+      "sha256": "b1bccfc6927b7fad29c76b140dd3c971dee874f657b177581550581a73289a41",
+      "bytes": 182647
+    },
+    "scope_closure_ref": {
+      "id": "wholeflow-observation-integration-v01/prerequisite-closure.json",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/prerequisite-closure.json",
+      "sha256": "c873a2f886073b201d4b114d67297a213a3bb91268eba0d1730a605e29e48dea",
+      "bytes": 22184
+    },
+    "preservation_refs": {
+      "before": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\preservation-before.json",
+        "sha256": "22899b706a1a9ac385d3294114ab432a2e94414e89071e775b0249e9943af67e",
+        "bytes": 15380
+      },
+      "after": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\preservation-after.json",
+        "sha256": "53b42b9be1fcab7895329f57afb77507a4f40e0b3de41613065b6bebbd09a7b7",
+        "bytes": 15684
+      }
+    },
+    "limitations": [
+      "Inventory membership is not statement coverage.",
+      "Historical component 135/36/76 tests and development passes are not added to the final51.",
+      "277 is the finite inventory/named-original union; proof artifacts and review-specific source reads are separate.",
+      "No claim of rechecking the historical 64,336-reference tree."
+    ]
+  },
+  "development_evidence": {
+    "failed_attempt": {
+      "label": "green-boundaries-001",
+      "result": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\proof\\green-boundaries-001\\result.json",
+        "sha256": "34ef4762f5bf11426d66a235b5370667521870f06b31a76575d94bbe931ea157",
+        "bytes": 2462
+      },
+      "stdout_sha256": "a92beaa53cf5082ccdf2db118f2e6e87fb6de956cfe0d9cd98f01dcd5e91a89a",
+      "counts": {
+        "tests": 30,
+        "pass": 26,
+        "fail": 4
+      },
+      "exit_code": 1,
+      "observed": "All four shared-evidence failures report EVIDENCE_INVALID at bindings.mjs:33:52 while reading runtimeRef, before the intended late-mutation boundary.",
+      "interpretation": "The author-reported inventory finalization during the running process is consistent with the authenticated source location and hash rejection. The four intended outcomes were not evaluated by this run.",
+      "source_unchanged_limit": "The development result after-list covers only boundaries.test.mjs; it is not an all-runtime immutability claim."
+    },
+    "separate_stable_recheck": {
+      "label": "green-shared-002",
+      "result": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\proof\\green-shared-002\\result.json",
+        "sha256": "dd9f03f4d806a4eae2d11fe3a27dd57424da44e3caabeba5cd9703d7aafdac38",
+        "bytes": 2441
+      },
+      "stdout_sha256": "76563de57582bb77390a2830136aadb0dfc078c05f5fe6ceb6afb0c3f143fa89",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "exit_code": 0
+    },
+    "original_failures_preserved": true,
+    "retrospective_success_inferred": false
+  },
+  "authoritative_upstreams": {
+    "policy": "Use reviewed O4, scope/input-v05 and P3 as unchanged components; early draft notes do not supersede their frozen versions.",
+    "observation": {
+      "component": "wholeflow-observation-quality-v04",
+      "historical_tests": 135,
+      "spec": "observation-spec-review-v04.md:PASS",
+      "quality": "observation-quality-review-v02.md:APPROVED"
+    },
+    "scope": {
+      "component": "wholeflow-scope-expectation-alignment-v01 + wholeflow-input-contract-v05",
+      "historical_tests": 36,
+      "spec": "scope-expectation-spec-review-v02.md:PASS",
+      "quality": "scope-expectation-quality-review-v01.md:APPROVED"
+    },
+    "prompt": {
+      "component": "wholeflow-prompt-overlay-v03",
+      "historical_tests": 76,
+      "spec": "prompt-overlay-spec-review-v03.md:PASS",
+      "quality": "prompt-overlay-quality-review-v02.md:APPROVED"
+    },
+    "exact_review_refs": [
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-spec-review-v04.md",
+        "sha256": "69944a1a63cbba9280dda8cdcdc9e33aa309a07dfd89121a2594e384d369269d",
+        "bytes": 7269
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-quality-review-v02.md",
+        "sha256": "4b536d47d1fcb21c1707158b6e224a4de33bb1c44730ce87344ef0d757c24388",
+        "bytes": 7215
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\scope-expectation-spec-review-v02.md",
+        "sha256": "f970b6aed1b702b74b29215eaedcc6141ae479b5a12de128bd06eec5b71dcf0e",
+        "bytes": 10535
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\scope-expectation-quality-review-v01.md",
+        "sha256": "c871fe9d7d73a8bff00fbf35cbff87b555ff9d7b8e569b7da9fc7a6112bd5b3b",
+        "bytes": 8017
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\prompt-overlay-spec-review-v03.md",
+        "sha256": "aecb346820ba2e6df58a179a7b7c1289c3434aa2de5a235fecb04b5927f9e8fc",
+        "bytes": 6345
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\prompt-overlay-quality-review-v02.md",
+        "sha256": "e4b0be7ede7d43222832d1e63c5a879c9c478686425f8b9bfd1904d7ac2e453f",
+        "bytes": 7126
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\prompt-overlay-quality-review-v02.json",
+        "sha256": "01eddf8bcb777508860e6bb1ed4c8b809a5ce6438eff46d604ed0d828e9b1140",
+        "bytes": 31169
+      }
+    ],
+    "original_validators_policies_or_proofs_modified": false
+  },
+  "review_actions": {
+    "source_comparison": true,
+    "authenticated_bounded_evidence": true,
+    "fresh_runtime_tests": 0,
+    "historical_suite_reruns": 0,
+    "model_calls": 0,
+    "auth_accesses": 0,
+    "probe_calls": 0,
+    "actual_prepare": false,
+    "actual_execute": false,
+    "publication": false,
+    "subagents": 0,
+    "production_fs_monkeypatch": false,
+    "generic_descriptor_graph": false,
+    "broad_records_walk": false,
+    "source_or_proof_writes": 0,
+    "only_new_outputs": [
+      "C10/observation-wiring-spec-review-v01.md",
+      "C10/observation-wiring-spec-review-v01.json"
+    ],
+    "tools": "Read-only Node fs/hash/JSON/TAP checks, git diff --no-index for copied files, apply_patch for these two new reviews."
+  },
+  "pending_obligations": [
+    "Resolve OW-SPEC-001 with narrow new evidence and independently review the corrected runtime.",
+    "Correct OW-SPEC-002 wording without inventing a new runtime gate requirement.",
+    "Separate independent code quality review.",
+    "New actual prepare/execute entrypoint connection and sealed exact-source caller checks.",
+    "Exact whole-execution source closure and executed eight-logical-role local proof, with meaning-adoption and formal-core09 connection.",
+    "Fixed v05 26-case/156-slot live preflight and separate authorized evaluation in a new directory.",
+    "Live positive environment/auth/probe behavior and actual model semantic accuracy remain unverified."
+  ],
+  "closed_trial": {
+    "planned": 156,
+    "valid": 21,
+    "invalid": 1,
+    "not_run": 134,
+    "actual_model_calls": 102,
+    "retries": 0,
+    "resumed": false,
+    "stitched": false,
+    "regraded": false,
+    "driver": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\driver-summary.json",
+      "sha256": "76c844bca78a0f520502230733dd49a9ecbeb39ad61b3029f17103a99150c3bc",
+      "bytes": 2251
+    }
+  },
+  "approval_boundaries": {
+    "D10": "Only the historical single unclear scope field confirmation.",
+    "D11": "Only the historical single evidence-link violation confirmation.",
+    "A": "Only complete trustworthy final quality violation/undetermined may permit the next independent case; product adoption/delivery/downstream use remain blocked.",
+    "new_semantic_approval": false,
+    "old_trial_resumed": false,
+    "old_trial_stitched": false,
+    "old_trial_regraded": false
+  },
+  "source_reference_catalog": [
+    {
+      "id": "wholeflow-observation-wiring-v01/runner.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-wiring-v01/runner.mjs",
+      "sha256": "b587e382541a27ccd866dc9c2df685a57076b372439ef6e9cddae72a02a7f4c8",
+      "bytes": 16717
+    },
+    {
+      "id": "wholeflow-observation-wiring-v01/environment.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-wiring-v01/environment.mjs",
+      "sha256": "d47c3096ec3d7b0a20ee15bf3bb64f10750e029f299e0a5f66a1b42e625c539a",
+      "bytes": 4698
+    },
+    {
+      "id": "wholeflow-observation-wiring-v01/inspection-worker.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-wiring-v01/inspection-worker.mjs",
+      "sha256": "bce62cee6c5093259c5e007ff03b65e16a7842548310e4152637dfa9752d216f",
+      "bytes": 4403
+    },
+    {
+      "id": "wholeflow-observation-wiring-v01/inspection-worker-entry.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-wiring-v01/inspection-worker-entry.mjs",
+      "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+      "bytes": 947
+    },
+    {
+      "id": "wholeflow-observation-wiring-v01/report.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-wiring-v01/report.mjs",
+      "sha256": "5577138d4e4dba72e9e7d8a28960ce409f3045d36e575a69d4f14aae13a74a0b",
+      "bytes": 12704
+    },
+    {
+      "id": "wholeflow-observation-wiring-v01/bindings.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-wiring-v01/bindings.mjs",
+      "sha256": "9a9731da209add3a32084ded0a29961478a48293fc175a00856680fa3f3d9bbc",
+      "bytes": 5510
+    },
+    {
+      "id": "wholeflow-observation-wiring-v01/slot-binding.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-wiring-v01/slot-binding.mjs",
+      "sha256": "7849ce934677120d7e90173b5fcaef56d0182648913754fd6bab06aa2d71c72b",
+      "bytes": 4185
+    },
+    {
+      "id": "wholeflow-observation-wiring-v01/API.md",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-wiring-v01/API.md",
+      "sha256": "347134e73354b0368715cbe49a92db72f672e4f2f453a85a64554126ec85c8d4",
+      "bytes": 5785
+    },
+    {
+      "id": "wholeflow-observation-wiring-v01/SPEC.md",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-wiring-v01/SPEC.md",
+      "sha256": "85bfdcd005c5ff7291836974caff30f110d8787a7187abb15050969797550820",
+      "bytes": 2878
+    },
+    {
+      "id": "wholeflow-observation-wiring-v01/contract.json",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-wiring-v01/contract.json",
+      "sha256": "2985a2551810f5c5c0e72f4504230504f9345d020db5314a036b6365182c0042",
+      "bytes": 4445
+    },
+    {
+      "id": "wholeflow-observation-wiring-v01/runtime-dependencies.json",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-wiring-v01/runtime-dependencies.json",
+      "sha256": "62ff76155f6e7d318f837cbc4649312398073729daff98b3619f3806e5458ae7",
+      "bytes": 49833
+    },
+    {
+      "id": "wholeflow-observation-integration-v01/handoff.json",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/handoff.json",
+      "sha256": "93b03e8eafbc23e2cb9b42f365c88f174c56ae857ee99b3f23b2cba8e2ee13cb",
+      "bytes": 2595
+    },
+    {
+      "id": "wholeflow-observation-integration-v01/result.json",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/result.json",
+      "sha256": "08a2922c8f6f05455684c6e74e2c6cda78a3f708ea0b9d5545869b5521b1b080",
+      "bytes": 17412
+    },
+    {
+      "id": "wholeflow-observation-integration-v01/scenarios.json",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/scenarios.json",
+      "sha256": "de6bd87e13e2fcc08e3fd29dd49a0d52d581221a7249e54d00b30d16975c0662",
+      "bytes": 9767
+    },
+    {
+      "id": "wholeflow-observation-integration-v01/inventory.json",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/inventory.json",
+      "sha256": "b1bccfc6927b7fad29c76b140dd3c971dee874f657b177581550581a73289a41",
+      "bytes": 182647
+    },
+    {
+      "id": "wholeflow-observation-integration-v01/prerequisite-closure.json",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/prerequisite-closure.json",
+      "sha256": "c873a2f886073b201d4b114d67297a213a3bb91268eba0d1730a605e29e48dea",
+      "bytes": 22184
+    },
+    {
+      "id": "wholeflow-observation-integration-v01/REVIEW-NOTE.md",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/REVIEW-NOTE.md",
+      "sha256": "63d1774bf7251da1120fb04fcd9235ebe32f96566f4a9edc16db4f0d3fe6a579",
+      "bytes": 1322
+    },
+    {
+      "id": "wholeflow-observation-integration-v01/boundaries.test.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/boundaries.test.mjs",
+      "sha256": "e7cfbaf00e214cc2229bd5f18d9f5dea4d6a67925ed116d6455859ed15919b7b",
+      "bytes": 10695
+    },
+    {
+      "id": "wholeflow-observation-integration-v01/wiring.test.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/wiring.test.mjs",
+      "sha256": "6cc6b3080a5e301b855de0c1b7bd7de6406d2674c2186a317f394439d4c18a92",
+      "bytes": 2468
+    },
+    {
+      "id": "wholeflow-observation-integration-v01/failures.test.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/failures.test.mjs",
+      "sha256": "d6f0cec7f6fdfd4896cbf5b585412befedb5c236dffafe29f6169b4be70b9494",
+      "bytes": 4146
+    },
+    {
+      "id": "wholeflow-observation-integration-v01/quality.test.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-integration-v01/quality.test.mjs",
+      "sha256": "aa0d73486a6a1f942f72b82e5d0723d3ac72a40b78c77712bd1388f1ce52d118",
+      "bytes": 4238
+    },
+    {
+      "id": "wholeflow-environment-proposal-v12/environment.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-environment-proposal-v12/environment.mjs",
+      "sha256": "cbad049094e8b89b1c5b655211d6e417dd067eefbf3fb5303ff9a1bc9c36b993",
+      "bytes": 4456
+    },
+    {
+      "id": "wholeflow-controller-proposal-v14/inspection-worker.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-controller-proposal-v14/inspection-worker.mjs",
+      "sha256": "a6de40ca7a23ba3091f168df56d1f6ce754355df26227a6e3a5d2c0ae3c46a22",
+      "bytes": 4379
+    },
+    {
+      "id": "wholeflow-controller-proposal-v10/preflight.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-controller-proposal-v10/preflight.mjs",
+      "sha256": "f3a8a18335365c8b0fad1459f68411e011466ea848468f3b2dbcd0fdf8932dbd",
+      "bytes": 7341
+    },
+    {
+      "id": "wholeflow-observation-quality-v04/runner.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-quality-v04/runner.mjs",
+      "sha256": "b50c30b8965728866a8b610eddcdd86d97bc62fa89d186ebfbd81effce37a82d",
+      "bytes": 14538
+    },
+    {
+      "id": "wholeflow-observation-quality-v04/policy.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-quality-v04/policy.mjs",
+      "sha256": "da1630ccf458ac44fd47354a298d1f62ad3aaaf77af131a9d7d021c9546cd789",
+      "bytes": 2753
+    },
+    {
+      "id": "wholeflow-observation-quality-v04/observer.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-quality-v04/observer.mjs",
+      "sha256": "8ff16ee469d45c5538ea97b75dbe06473fef5d31f81fcea0fa410b8595eb0a7e",
+      "bytes": 17119
+    },
+    {
+      "id": "wholeflow-observation-quality-v04/reader-evidence.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-quality-v04/reader-evidence.mjs",
+      "sha256": "f6e23ee650d1e4760062097644410a44924b37a8ba94822d878507448b79e21e",
+      "bytes": 5162
+    },
+    {
+      "id": "wholeflow-prompt-overlay-v03/factory.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-prompt-overlay-v03/factory.mjs",
+      "sha256": "528f6807f008b5572b4cb597580f2863afe6b680a949ac25def98a6db719ddbc",
+      "bytes": 10023
+    },
+    {
+      "id": "wholeflow-prompt-overlay-v03/contract.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-prompt-overlay-v03/contract.mjs",
+      "sha256": "1da48a4f308b5c8175cd4e4d1f59c6af9240d95c0522f0e0a05c7e99c0bcbd9b",
+      "bytes": 5726
+    },
+    {
+      "id": "wholeflow-prompt-overlay-v03/trace.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-prompt-overlay-v03/trace.mjs",
+      "sha256": "f5cd0f040a3dca73d8021cbbe9ec7fa7cb6592507cad166389533b0c1ea0e27e",
+      "bytes": 14651
+    },
+    {
+      "id": "wholeflow-scope-expectation-alignment-v01/alignment-boundary.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-scope-expectation-alignment-v01/alignment-boundary.mjs",
+      "sha256": "3eddadfc02df00955346664e4b0399c5e832aa8675c16098f9fffe1cd157b843",
+      "bytes": 10307
+    },
+    {
+      "id": "wholeflow-d02-expectation-alignment-v02/alignment-boundary.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-d02-expectation-alignment-v02/alignment-boundary.mjs",
+      "sha256": "613cef26ef3e573014ffd509e0ec35290c44801b72ba6b45f2139f41d756de72",
+      "bytes": 9732
+    },
+    {
+      "id": "wholeflow-dispatch-connection-proposal-v01/factory.mjs",
+      "record_ref": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-dispatch-connection-proposal-v01/factory.mjs",
+      "sha256": "4da2d76555e279ea31fb637e09cb301181c2cfaeef30f9bf0214bbbc106576ab",
+      "bytes": 5428
+    },
+    {
+      "id": "C10/observation-integration-boundaries-v01.md",
+      "record_ref": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/observation-integration-boundaries-v01.md",
+      "sha256": "504ddccaff835c3b78f7e2314d18dc3b1d7ded15eb239ced6a5944d6a0298fb9",
+      "bytes": 8371
+    },
+    {
+      "id": "C10/wiring-context-audit-v02.md",
+      "record_ref": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/wiring-context-audit-v02.md",
+      "sha256": "5b0728e35da54ae56d23ea0081e5f1673ccd8c970dcba00e273824dc929105ea",
+      "bytes": 27212
+    },
+    {
+      "id": "C10/wiring-proof-context-supplement-v01.md",
+      "record_ref": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/wiring-proof-context-supplement-v01.md",
+      "sha256": "1d2bff94e6e1a7005c107631fc4a8cf6084398635afa249265598dab4fbaec19",
+      "bytes": 6002
+    },
+    {
+      "id": "C10/prompt-transport-boundary-notes-v01.md",
+      "record_ref": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/prompt-transport-boundary-notes-v01.md",
+      "sha256": "5e0edb2a394ff09b1c2638af1ac43bd6b9a48f4e3adb5f8a5ef28121f15a9f0b",
+      "bytes": 5488
+    },
+    {
+      "id": "C10/final-review-quality-scope-v01.md",
+      "record_ref": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/final-review-quality-scope-v01.md",
+      "sha256": "300c689ecd08e40a03d894307b15252a5c7c6e1c7caad2ebf6a371ffad7c1f82",
+      "bytes": 2362
+    },
+    {
+      "id": "C10/next-evaluation-conditions-v01.md",
+      "record_ref": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v10/next-evaluation-conditions-v01.md",
+      "sha256": "f8672f713c275073827c8cb6ce6faf8b11e2522dd6a635a64e5cb3eae99c2075",
+      "bytes": 4983
+    }
+  ],
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "budget_mode": "record_only",
+  "automatic_retries": 0,
+  "whole_execution_deadline_ms": null
+}
