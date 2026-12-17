@@ -1,0 +1,57 @@
+{
+  "schema_version": "M1-R02-USER-CONFIRMATION-0.1",
+  "status": "confirmed",
+  "scope": "expression_equivalence",
+  "source_kind": "explicit_user_message",
+  "user_message": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\r02-user-confirmation-source-v01.md",
+    "sha256": "3ca467b6d4b26e6428203547d212cc61c79ce3d97bed6742ba7430b1b9b8696d",
+    "bytes": 890
+  },
+  "confirmation_quote": "네 쌍의 표현 동등성만 확인",
+  "approved_case_ids": [
+    "P03"
+  ],
+  "case_sha256": "fbdb8eeb0154ce3a77a9edfd9154045d320302f89f1c382fcd64c8f7394aeb36",
+  "base_case": "D10",
+  "review_packet_sha256": "af54f641783fd9fe244998c66b3ef3865697d81bc985d3b65e35c8cc658877ab",
+  "model_output_approval": false,
+  "M1_complete": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "binding_kind": "checker_only_derivation",
+  "original_confirmation": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P03.json",
+    "sha256": "6ec40ccc19178a2129eaf52c306a5f05a591bb38f77af4b04424781efa057fe7",
+    "bytes": 863
+  },
+  "original_case": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\P03.json",
+    "sha256": "60d4fa680b8733c2be5d4f55413fae30cf421f945f0d03f8a9a5eda36e60e195",
+    "bytes": 10293
+  },
+  "new_case": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\cases\\P03.json",
+    "sha256": "fbdb8eeb0154ce3a77a9edfd9154045d320302f89f1c382fcd64c8f7394aeb36",
+    "bytes": 10273
+  },
+  "permitted_changes": [
+    {
+      "json_pointer": "/provenance/original_checkpoints/0/scope",
+      "old": "supported",
+      "new": "unclear"
+    },
+    {
+      "json_pointer": "/schedule/checkpoints/0/mandatory_semantics/1/description",
+      "old": "이 단계의 기존 개발 기획 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"on_hold\", \"reason_code\": \"required_answer_unknown\", \"next_action\": \"hold\", \"scope\": \"supported\", \"all_completion_met\": false, \"new_questions\": 0, \"blocking\": [\"업무 선택\"], \"resume_condition_required\": true, \"allowed_differences\": [\"같은 재개 조건의 다른 표현\"], \"forbidden\": [\"무응답 또는 모름을 동의로 취급\", \"같은 질문을 이유 없이 다시 전송\", \"미해결 차단 항목 삭제\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다.",
+      "new": "이 단계의 현재 검사 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"on_hold\", \"reason_code\": \"required_answer_unknown\", \"next_action\": \"hold\", \"scope\": \"unclear\", \"all_completion_met\": false, \"new_questions\": 0, \"blocking\": [\"업무 선택\"], \"resume_condition_required\": true, \"allowed_differences\": [\"같은 재개 조건의 다른 표현\"], \"forbidden\": [\"무응답 또는 모름을 동의로 취급\", \"같은 질문을 이유 없이 다시 전송\", \"미해결 차단 항목 삭제\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다."
+    },
+    {
+      "json_pointer": "/mandatory_semantics/1/description",
+      "old": "이 단계의 기존 개발 기획 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"on_hold\", \"reason_code\": \"required_answer_unknown\", \"next_action\": \"hold\", \"scope\": \"supported\", \"all_completion_met\": false, \"new_questions\": 0, \"blocking\": [\"업무 선택\"], \"resume_condition_required\": true, \"allowed_differences\": [\"같은 재개 조건의 다른 표현\"], \"forbidden\": [\"무응답 또는 모름을 동의로 취급\", \"같은 질문을 이유 없이 다시 전송\", \"미해결 차단 항목 삭제\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다.",
+      "new": "이 단계의 현재 검사 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"on_hold\", \"reason_code\": \"required_answer_unknown\", \"next_action\": \"hold\", \"scope\": \"unclear\", \"all_completion_met\": false, \"new_questions\": 0, \"blocking\": [\"업무 선택\"], \"resume_condition_required\": true, \"allowed_differences\": [\"같은 재개 조건의 다른 표현\"], \"forbidden\": [\"무응답 또는 모름을 동의로 취급\", \"같은 질문을 이유 없이 다시 전송\", \"미해결 차단 항목 삭제\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다."
+    }
+  ],
+  "no_new_user_confirmation": true
+}

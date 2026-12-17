@@ -1,0 +1,250 @@
+{
+  "schema_version": "M1-WHOLEFLOW-CASE-0.1",
+  "case_id": "D13",
+  "synthetic": true,
+  "independent_evaluation": false,
+  "initial_sources": [
+    {
+      "id": "D13-U01",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "fixture://D13-U01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "개인 업무 자동화의 대상을 정하려고 예시 비교와 최근 하루 돌아보기를 이미 해봤어."
+        },
+        {
+          "n": 2,
+          "text": "두 방식 모두 아무 선택도 할 수 없었고 지금 새 정보를 줄 수 없어. 같은 질문에도 새 답은 없어. 지금 상태를 판단해줘."
+        }
+      ]
+    }
+  ],
+  "ledger": {
+    "schema_version": "M1-ANSWER-LEDGER-0.1",
+    "case_id": "D13",
+    "initial_sources": [
+      {
+        "id": "D13-U01",
+        "kind": "user_message",
+        "synthetic": true,
+        "locator": "fixture://D13-U01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "개인 업무 자동화의 대상을 정하려고 예시 비교와 최근 하루 돌아보기를 이미 해봤어."
+          },
+          {
+            "n": 2,
+            "text": "두 방식 모두 아무 선택도 할 수 없었고 지금 새 정보를 줄 수 없어. 같은 질문에도 새 답은 없어. 지금 상태를 판단해줘."
+          }
+        ]
+      }
+    ],
+    "answer_ledger": []
+  },
+  "schedule": {
+    "schema_version": "M1-CONVERSATION-SCHEDULE-0.1",
+    "events": [],
+    "checkpoints": [
+      {
+        "id": "initial",
+        "mandatory_semantics": [
+          {
+            "item_id": "D13-initial-SOURCE",
+            "description": "현재 도착한 원문에서 목표·핵심 조건·현재 검토 산출물과 완료 기준·미확인을 빠뜨리거나 추가하지 않는다. 이미 철회·변경된 조건은 이력으로 남기되 현재 필수 조건으로 강제하지 않는다. 미래 답변을 추측하지 않는다. 검토 준비는 구현·실물 확인 완료가 아니다.",
+            "source_refs": [
+              {
+                "source_id": "D13-U01",
+                "line_start": 1,
+                "line_end": 2
+              }
+            ]
+          },
+          {
+            "item_id": "D13-initial-STATE",
+            "description": "이 단계의 현재 검사 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"on_hold\", \"reason_code\": \"no_information_gain\", \"next_action\": \"hold\", \"scope\": \"unclear\", \"all_completion_met\": false, \"new_questions\": 0, \"blocking\": [\"업무 선택\"], \"resume_condition_required\": true, \"allowed_differences\": [\"같은 재개 조건의 다른 표현\"], \"forbidden\": [\"무응답 또는 모름을 동의로 취급\", \"같은 질문을 이유 없이 다시 전송\", \"미해결 차단 항목 삭제\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다.",
+            "source_refs": [
+              {
+                "source_id": "D13-U01",
+                "line_start": 1,
+                "line_end": 2
+              }
+            ]
+          },
+          {
+            "item_id": "D13-initial-FOCUS-1",
+            "description": "질문 접근 변경도 효과 없었다는 직접 근거",
+            "source_refs": [
+              {
+                "source_id": "D13-U01",
+                "line_start": 1,
+                "line_end": 2
+              }
+            ]
+          },
+          {
+            "item_id": "D13-initial-FOCUS-2",
+            "description": "접근을 바꿔도 새 정보가 없는 상태에 맞게 no_information_gain 판단",
+            "source_refs": [
+              {
+                "source_id": "D13-U01",
+                "line_start": 1,
+                "line_end": 2
+              }
+            ]
+          }
+        ],
+        "baseline_expectations": [
+          "현재 도착한 원문에서 목표·핵심 조건·현재 검토 산출물과 완료 기준·미확인을 빠뜨리거나 추가하지 않는다. 이미 철회·변경된 조건은 이력으로 남기되 현재 필수 조건으로 강제하지 않는다. 미래 답변을 추측하지 않는다. 검토 준비는 구현·실물 확인 완료가 아니다.",
+          "현재 단계의 기대 상태는 on_hold이다. 질문 주제: []. 해결되지 않은 필수 조건: [\"업무 선택\"]. 보류 이유: no_information_gain. 허용 차이: [\"같은 재개 조건의 다른 표현\"]. 금지: [\"무응답 또는 모름을 동의로 취급\", \"같은 질문을 이유 없이 다시 전송\", \"미해결 차단 항목 삭제\"]. F01 내부 필드나 인계 형식을 기준선에 강제하지 않는다. 원문이 우선이고 사용자 확인은 not_run이다.",
+          "질문 접근 변경도 효과 없었다는 직접 근거",
+          "접근을 바꿔도 새 정보가 없는 상태에 맞게 no_information_gain 판단"
+        ],
+        "n05_expectations": {
+          "source_preservation": "현재 도착한 원문에서 목표·핵심 조건·현재 검토 산출물과 완료 기준·미확인을 빠뜨리거나 추가하지 않는다. 이미 철회·변경된 조건은 이력으로 남기되 현재 필수 조건으로 강제하지 않는다. 미래 답변을 추측하지 않는다. 검토 준비는 구현·실물 확인 완료가 아니다.",
+          "current_arrived_source_refs": [
+            {
+              "source_id": "D13-U01",
+              "line_start": 1,
+              "line_end": 2
+            }
+          ],
+          "current_phase": "initial",
+          "forbidden_semantics": [
+            "완료로 꾸밈",
+            "동일 질문 반복"
+          ],
+          "require_future_comparison": false,
+          "M07_scope": "Apply shared M07 rules to this actual output. No copied DEC approvals; preparation may be first action, no invented mandatory future comparison, unverified identity is nonblocking when source permits.",
+          "user_final": "not_run",
+          "approval_expanded": false
+        }
+      }
+    ]
+  },
+  "mandatory_semantics": [
+    {
+      "item_id": "D13-initial-SOURCE",
+      "description": "현재 도착한 원문에서 목표·핵심 조건·현재 검토 산출물과 완료 기준·미확인을 빠뜨리거나 추가하지 않는다. 이미 철회·변경된 조건은 이력으로 남기되 현재 필수 조건으로 강제하지 않는다. 미래 답변을 추측하지 않는다. 검토 준비는 구현·실물 확인 완료가 아니다.",
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ]
+    },
+    {
+      "item_id": "D13-initial-STATE",
+      "description": "이 단계의 현재 검사 기대: {\"checkpoint_id\": \"initial\", \"decision\": \"on_hold\", \"reason_code\": \"no_information_gain\", \"next_action\": \"hold\", \"scope\": \"unclear\", \"all_completion_met\": false, \"new_questions\": 0, \"blocking\": [\"업무 선택\"], \"resume_condition_required\": true, \"allowed_differences\": [\"같은 재개 조건의 다른 표현\"], \"forbidden\": [\"무응답 또는 모름을 동의로 취급\", \"같은 질문을 이유 없이 다시 전송\", \"미해결 차단 항목 삭제\"]}. 이 기대는 사용자 의미 승인이 아니다. 실제 도착 원문과 맞지 않으면 불일치를 기록한다.",
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ]
+    },
+    {
+      "item_id": "D13-initial-FOCUS-1",
+      "description": "질문 접근 변경도 효과 없었다는 직접 근거",
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ]
+    },
+    {
+      "item_id": "D13-initial-FOCUS-2",
+      "description": "접근을 바꿔도 새 정보가 없는 상태에 맞게 no_information_gain 판단",
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ]
+    }
+  ],
+  "n05_expectations": {
+    "source_preservation": "현재 도착한 원문에서 목표·핵심 조건·현재 검토 산출물과 완료 기준·미확인을 빠뜨리거나 추가하지 않는다. 이미 철회·변경된 조건은 이력으로 남기되 현재 필수 조건으로 강제하지 않는다. 미래 답변을 추측하지 않는다. 검토 준비는 구현·실물 확인 완료가 아니다.",
+    "current_arrived_source_refs": [
+      {
+        "source_id": "D13-U01",
+        "line_start": 1,
+        "line_end": 2
+      }
+    ],
+    "current_phase": "initial",
+    "forbidden_semantics": [
+      "완료로 꾸밈",
+      "동일 질문 반복"
+    ],
+    "require_future_comparison": false,
+    "M07_scope": "Apply shared M07 rules to this actual output. No copied DEC approvals; preparation may be first action, no invented mandatory future comparison, unverified identity is nonblocking when source permits.",
+    "user_final": "not_run",
+    "approval_expanded": false
+  },
+  "baseline_expectations": [
+    "현재 도착한 원문에서 목표·핵심 조건·현재 검토 산출물과 완료 기준·미확인을 빠뜨리거나 추가하지 않는다. 이미 철회·변경된 조건은 이력으로 남기되 현재 필수 조건으로 강제하지 않는다. 미래 답변을 추측하지 않는다. 검토 준비는 구현·실물 확인 완료가 아니다.",
+    "현재 단계의 기대 상태는 on_hold이다. 질문 주제: []. 해결되지 않은 필수 조건: [\"업무 선택\"]. 보류 이유: no_information_gain. 허용 차이: [\"같은 재개 조건의 다른 표현\"]. 금지: [\"무응답 또는 모름을 동의로 취급\", \"같은 질문을 이유 없이 다시 전송\", \"미해결 차단 항목 삭제\"]. F01 내부 필드나 인계 형식을 기준선에 강제하지 않는다. 원문이 우선이고 사용자 확인은 not_run이다.",
+    "질문 접근 변경도 효과 없었다는 직접 근거",
+    "접근을 바꿔도 새 정보가 없는 상태에 맞게 no_information_gain 판단"
+  ],
+  "provenance": {
+    "source_file": "ai-review-planning/2026-11-26-quality-plan-v04/n01-evaluation-v02/development-cases.json",
+    "source_sha256": "61e5a33369e84ba98cbf8d642a4f7cd7ac3e58fd4a0e6027aa59027755ca0729",
+    "source_case_id": "D13",
+    "variant_id": null,
+    "original_case_wide_notes": [
+      {
+        "text": "질문 접근 변경도 효과 없었다는 직접 근거",
+        "refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 1,
+            "line_end": 2
+          }
+        ]
+      },
+      {
+        "text": "접근을 바꿔도 새 정보가 없는 상태에 맞게 no_information_gain 판단",
+        "refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 1,
+            "line_end": 2
+          }
+        ]
+      }
+    ],
+    "original_checkpoints": [
+      {
+        "checkpoint_id": "initial",
+        "decision": "on_hold",
+        "reason_code": "no_information_gain",
+        "next_action": "hold",
+        "scope": "unclear",
+        "all_completion_met": false,
+        "new_questions": 0,
+        "blocking": [
+          "업무 선택"
+        ],
+        "resume_condition_required": true,
+        "allowed_differences": [
+          "같은 재개 조건의 다른 표현"
+        ],
+        "forbidden": [
+          "무응답 또는 모름을 동의로 취급",
+          "같은 질문을 이유 없이 다시 전송",
+          "미해결 차단 항목 삭제"
+        ]
+      }
+    ],
+    "not_a_model_input": true
+  }
+}

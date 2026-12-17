@@ -1,0 +1,642 @@
+{
+  "status": "failed",
+  "command": "node wholeflow-scope-expectation-alignment-v01/build-materials.mjs",
+  "exit_code": 1,
+  "source": "exec_command tool response, chunk 2e19b8",
+  "error": {
+    "name": "AssertionError",
+    "code": "ERR_ASSERTION",
+    "message": "Expected values to be strictly equal: actual undefined, expected false",
+    "location": "alignment-boundary.mjs:49:53 -> build-materials.mjs:52:1",
+    "cause": "v04 plan intentionally has no M1_complete property. Strict original-plan-shape preservation must retain that absence; metadata/summary/result remain M1_complete=false."
+  },
+  "original_sources": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\build-materials.mjs",
+      "sha256": "dacc73d7c5b8b7e015d9783d6add4f67b05db661d37ccbfd2e29770c1ab7ca9a",
+      "bytes": 8669
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\alignment-boundary.mjs",
+      "sha256": "9501d7216549dbe9ebee64869c835badd8183c84491b82a24f70b14c65c9da2f",
+      "bytes": 10092
+    }
+  ],
+  "partial_artifacts": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\cases\\D10.json",
+      "sha256": "24c95fbb28cb9374877d91fda780aa1b8254b82e3cfa058e74ce2fe7296400a5",
+      "bytes": 11750
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\cases\\D13.json",
+      "sha256": "a57e8463e3667391fa6fca0b018aee9c6927b565c2b5d3ec070f6dbd01e18288",
+      "bytes": 11723
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\cases\\P03.json",
+      "sha256": "fbdb8eeb0154ce3a77a9edfd9154045d320302f89f1c382fcd64c8f7394aeb36",
+      "bytes": 10273
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\comparison-fixtures\\D10-schedule.json",
+      "sha256": "597820b902c37c3c23f3e139d5cd5ed62282e369a2f300fad01b2ca1d4aacc4b",
+      "bytes": 4501
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\comparison-fixtures\\D13-schedule.json",
+      "sha256": "f6357042e2502ef8f34a443476b751d2bae387f999b60d4f3c562208f4509b32",
+      "bytes": 4511
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\comparison-fixtures\\P03-schedule.json",
+      "sha256": "52f6d5bafc3a078c85d0001d6c4119bacbfdced7665159142a48044591103577",
+      "bytes": 3726
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\P03-confirmation-continuity.json",
+      "sha256": "13a8de956c5ea83d229aed24c930439eeed61a7b422b6d49628f7b8df4089278",
+      "bytes": 4877
+    }
+  ],
+  "preservation_after": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-observer-v01\\contract.mjs",
+      "sha256": "c014fc3f97de49bcfcc89f0d750cf0dbd04ac9c3648ad3c8cb449f302f6f283e",
+      "bytes": 10886
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v01\\aggregate.mjs",
+      "sha256": "6ef025a60a40830a07de11c6c72b1ceed1bf6ad9a7c52de9a30a80f34740fe93",
+      "bytes": 7590
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v01\\dependency-pins.json",
+      "sha256": "b71b6c1af9999bac7b5d63b8b6cb45a81b3cbea5d79722f2ae57558e93d573ee",
+      "bytes": 795
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v01\\readiness.mjs",
+      "sha256": "641a8f5869a780019eda79cbc2ab2886d91a6f291120d563022e02b7052c9379",
+      "bytes": 5086
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v01\\stages.mjs",
+      "sha256": "105f269e7e721f1ec1110e93acbfd3128beb61f8d7aff56a33a21094b9f366ec",
+      "bytes": 5229
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\collect.mjs",
+      "sha256": "7580f31ca2876b9b0ff83dfbc0871ed1b6e9d45f7362a7b42b723e08758e4a99",
+      "bytes": 14027
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\owned-run.mjs",
+      "sha256": "8dd12f37e378d70c4d9284cdb50bc1fa1221b2aa12fe73362a16199e9b54b608",
+      "bytes": 8055
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\pipeline.mjs",
+      "sha256": "cca4b4fb8cec1fbf230f802f7ef7f0ace77989e77d5ef4c8aab34c4bac2169a6",
+      "bytes": 12492
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v03\\policy.mjs",
+      "sha256": "64c535894205f54a01262ee95f670593d23cdfb934ab3f2dd039b15389cf8912",
+      "bytes": 3962
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v03\\report.mjs",
+      "sha256": "1dde428566eefa57fc442ea27a361e31aa06f9dd6865b377d12be876bfdb5299",
+      "bytes": 7967
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\auxiliary-p2-v01\\environment-contract.mjs",
+      "sha256": "7391f0c95787ff270909c02c8c9de0b7b190e503f504cbabb42069c3123b3134",
+      "bytes": 2730
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\auxiliary-v01\\common.mjs",
+      "sha256": "2b4484647d560e3a1f61bbcf20d5bd11cd46c4750eafb24ce1661aa3d17c69f6",
+      "bytes": 4444
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\auxiliary-v01\\contract.mjs",
+      "sha256": "cb4f6e66a8b67963605412838fc7c1a77d0f0f1c4e9fb84e78339b339b2b1c10",
+      "bytes": 13963
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\auxiliary-v01\\journal.mjs",
+      "sha256": "4529cc39b474fe5f75ee030432eb584617e40aefe80c3ad1d66bac4f87e47a1f",
+      "bytes": 7311
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\auxiliary-v01\\local-transport.mjs",
+      "sha256": "45c1de3a607216d15ae8da64b117ef9621c5514dfd841e900a3e229192e5bcc6",
+      "bytes": 11403
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\evaluation\\environment.mjs",
+      "sha256": "990cb50730024e5e1e560b69a57ed5fe8e72e6e4b8babba9b606dec59d4a5f77",
+      "bytes": 7866
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\evaluation\\preflight.mjs",
+      "sha256": "fec5b5c6d470e2937cd8880b939f31a4c0a8e13320fb012b73982f6baeca2f46",
+      "bytes": 6252
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\observability\\phase-observer.mjs",
+      "sha256": "2f9a0bab0525348e450af6e7e8ec4eadbff5d301e7b1aa10b756afdc36b4868e",
+      "bytes": 5946
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\preparation\\readiness.mjs",
+      "sha256": "1fab7a16039fd6cbefd965428c6a3473accb9d3aaf2dd9a2fccbe8494873848e",
+      "bytes": 6747
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\schema\\contract.json",
+      "sha256": "faebd1d7ae0c6bd90b705c89c39305e4e70b7a2ac906de0caf06645ba3e82efc",
+      "bytes": 88790
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\scripts\\test-run-profile-latency-v01.mjs",
+      "sha256": "bc5ae2657dc8d6619d8a6999a6b63a9220df154928d462c13f66770aa7448026",
+      "bytes": 806
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\src\\artifacts.mjs",
+      "sha256": "1c651b6706bf5082351a0a3108d8cecfab476053a4e7a28005bc14c939178822",
+      "bytes": 4474
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\src\\contracts.mjs",
+      "sha256": "11d84e0129c5e3a4d8fe176c575cb0d943054246a6f304a7a222a6e3be1601d4",
+      "bytes": 12999
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\src\\meaning-protocol.mjs",
+      "sha256": "4323350f6aa7ccf62bbf19c956711e7f121660b139f20fc9cb57017032ccf45d",
+      "bytes": 572
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\transport\\appserver.mjs",
+      "sha256": "acb46d5b4780e09a94651b6c1dca57c3bb85b0b04285f44650241e12ce94c02a",
+      "bytes": 23462
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\transport\\codex.mjs",
+      "sha256": "d4fa47e747a2a1e3ba9170c5f9bca16d19f43372be9a23a33d09c2fc688434a2",
+      "bytes": 9179
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\transport\\runtime-selection.json",
+      "sha256": "3452770f5fbb8f3ed33f6d6c54803265be0cb5688c2dfc00761fdffc9a8c505c",
+      "bytes": 245
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\transport\\runtime.mjs",
+      "sha256": "ad4b5be4cd17a70f99ea94a530ec0b6e86116a8b14b8418818fddb6fe707613c",
+      "bytes": 7667
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\evaluation\\control-monitor.mjs",
+      "sha256": "6d57cbec572eb1c095b474199f27a0c8c60512482b279049006949753d3ecd68",
+      "bytes": 4579
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\src\\artifacts.mjs",
+      "sha256": "1c651b6706bf5082351a0a3108d8cecfab476053a4e7a28005bc14c939178822",
+      "bytes": 4474
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\basis\\f01-rules-v07.json",
+      "sha256": "64dd1ddb80190d77f60f9ee3a3daddcf1d2527b5cb467c352d6371d01283b566",
+      "bytes": 16089
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\artifacts.mjs",
+      "sha256": "fe1239e42b50f8ef106d4c3ff7a7ffc1121d93bcd0937a1b97567c5c1599eeb1",
+      "bytes": 1501
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\checkpoint.mjs",
+      "sha256": "c620913c18ad7060a234fa096c4e3499c78a3fda9a94c6669bfecda1a114cea0",
+      "bytes": 17684
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\contract.mjs",
+      "sha256": "62c07d98a214a18c91b46b9cfbc9d7d6bdd309f59284bfd571583e5565faf9e0",
+      "bytes": 34135
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\display-text.mjs",
+      "sha256": "526488fbffeec049d5ee2a35d041913004d516c918d7600a58efb75bef3b9748",
+      "bytes": 250
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\display.mjs",
+      "sha256": "e47296f92679e8727e896f0fdf1a1c1395b156e58ae449a02ad361519d912989",
+      "bytes": 4949
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\handoff.mjs",
+      "sha256": "722e4c9e85643abb5ee65e170cfc682573b86b552aa3a95af1d6659cd9b3aa3b",
+      "bytes": 2634
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\presentation.mjs",
+      "sha256": "2c66621070d6744aefc6dbc5f3f42fc4f0c512f8140202bb68ef1dbdf563c320",
+      "bytes": 878
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\review-record.mjs",
+      "sha256": "0b20f50ef93374f909435f9ea07586d45c7d4411e4f924ff9dcf13e6c9b4fce5",
+      "bytes": 5404
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\review-status.mjs",
+      "sha256": "8f538ecf4ecc8333d3e8a81e4a79d6fffc08a71e10a0757923f92e5653b0ea7a",
+      "bytes": 4152
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\rules.mjs",
+      "sha256": "8251442ecafbd7df31e6c89d5e4173c1eb930a5fc25989a3e56e4e47468d8fb4",
+      "bytes": 1247
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\summary-basis.mjs",
+      "sha256": "f577372821b4b2f9d4dfe54b363b51eff2dcd70558ce0d49c5d929b0e24a839f",
+      "bytes": 1944
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\workflow.mjs",
+      "sha256": "e280e7470f5482079aa309ce8921ef862f755b607dce6e220ba36b6d1fa52682",
+      "bytes": 40037
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\driver-summary.json",
+      "sha256": "76c844bca78a0f520502230733dd49a9ecbeb39ad61b3029f17103a99150c3bc",
+      "bytes": 2251
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\execution\\D10-R1-candidate\\transports\\role-0001-f01_generation\\output.raw.json",
+      "sha256": "ba5cff5d8223980eb7da8fafa8d4bc3ac3164804f3b0d5699afed33cb254da68",
+      "bytes": 5979
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\report-records\\000001-wholeflow-report.json",
+      "sha256": "6b7369e3af9ec0cd40d3ae746d3db7f992c762b0c063515b5d2fe99f57039290",
+      "bytes": 2757530
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\report-records\\000002-wholeflow-report.md",
+      "sha256": "4259a10d6ab5b5072bcd9ff80f07d87369f5195b421bb29bea03a5f043e2a906",
+      "bytes": 14233
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-proposal-v02\\contract.json",
+      "sha256": "277f38622a369b1c0d6fc658d72922a3ad1977ce79f11e93a1ba5d24f38adf8b",
+      "bytes": 96066
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-proposal-v02\\contracts.mjs",
+      "sha256": "1df6bc70e74f60f800e5da1e1b9e84cb6e5bf723e9d65888bfa1dc772e174516",
+      "bytes": 12991
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-workflow-proposal-v03\\bound-transport.mjs",
+      "sha256": "5b38f07eb90c567dd99c2b73aa25c5817e4eefb24067dab8a6dfc27fa9a0db80",
+      "bytes": 5437
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-controller-proposal-v10\\preflight.mjs",
+      "sha256": "f3a8a18335365c8b0fad1459f68411e011466ea848468f3b2dbcd0fdf8932dbd",
+      "bytes": 7341
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v01\\cases\\D02.json",
+      "sha256": "ddf2fd34623e67040dc53ce4e610de3ad982264763259a8a100d0b22581172f0",
+      "bytes": 35212
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v01\\cases\\P02.json",
+      "sha256": "47255c8db3b0062d19e9829cb540943fed1a3bc4f1ef7b9207da809d97943ebc",
+      "bytes": 33477
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v01\\proof\\green-001\\summary.json",
+      "sha256": "1828a517a8b895d3f221c1059449718c58d8f1327dd1ca6c4561afbbdbbe7808",
+      "bytes": 2283
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v01\\proof\\red-001\\summary.json",
+      "sha256": "a1b9df10f550d0926af85ed0c9f5ce2db04278afea2b3d307079bb18ff612ebd",
+      "bytes": 2006
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v01\\result.json",
+      "sha256": "bb65771e346e346df7edbb90f7b3c9ce1b7f509654f56a90dd506fe7a6a0d95d",
+      "bytes": 24656
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\alignment-boundary.mjs",
+      "sha256": "613cef26ef3e573014ffd509e0ec35290c44801b72ba6b45f2139f41d756de72",
+      "bytes": 9732
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\alignment-metadata.json",
+      "sha256": "a1cf08ce59d14fe090d5964dc0e944e02f35571b5094dba804ac9206dfcd1c10",
+      "bytes": 15637
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\cases\\D02.json",
+      "sha256": "8daa634b50c5bbe7fff6c427edc4a49e28a470007d7c5bd67258ac15de126643",
+      "bytes": 35194
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\cases\\P02.json",
+      "sha256": "b722584d9c0a23cacd2efdd851f4d9e50927d034ab6140ebcf6a15dc371d4bb5",
+      "bytes": 33459
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\P02-confirmation-continuity.json",
+      "sha256": "e726d178d18f4d28ae9244b0838baef72e17cea2515af6f0a5ef371e79e1ff04",
+      "bytes": 4475
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-meaning-proposal-v02\\f01-generation-prompt.txt",
+      "sha256": "ea9f2ef3aa6d5aeb168583332fca12ebb032662b8a8e225e923c69ae2b1f22da",
+      "bytes": 34735
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-meaning-proposal-v03\\resources.json",
+      "sha256": "c4b2db2719ff68f354c3adf16a2fd2c0187abec3e2866664533387abb801164b",
+      "bytes": 1346
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-meaning-proposal-v03\\semantic-review-rules.txt",
+      "sha256": "71317f4d5de0a77ed1e825d05e934a145529d1ebebe107249647accc8b84710b",
+      "bytes": 26907
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-meaning-proposal-v03\\validator.mjs",
+      "sha256": "7d3da2894f6b02c5c97fcb0bde74d2c2965144d13700881c0184131dafbbd1f5",
+      "bytes": 11202
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-session-proposal-v04\\session.mjs",
+      "sha256": "93f5de2884c58dfef66070e55020d017170489cbd0ff780b8008e5bacfc956f2",
+      "bytes": 8657
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v02\\records\\000002-input-contract-candidate.json",
+      "sha256": "d893bb1fe24a8d26a5d56c14d9fd295bd54836287e49ce1a65a96a3330e7c913",
+      "bytes": 46737
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v02\\summary.json",
+      "sha256": "9589bc78b3a2c52cc5137eed9c46620897e06db5e01945807945fb6bb591a1c1",
+      "bytes": 2213
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v04\\plan-validation.json",
+      "sha256": "a4d37ac8b65fd79702facbb091466a16dde4c2f04e147d572a808bf38ce6f78d",
+      "bytes": 2208
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v04\\records\\000002-input-contract-candidate.json",
+      "sha256": "2d456c511f1443af6f87243d49851872f37b71c4c760280c047ba20d2a0d7eb9",
+      "bytes": 46821
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-input-contract-v04\\summary.json",
+      "sha256": "3819f608b67e2b5df5a353e2659f3aa6241e267be10e2d692c4342fc25468452",
+      "bytes": 4990
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D01.json",
+      "sha256": "914c72708c003ae67500f69e655506b34e783cd17ff9126c38a6abec9517e56c",
+      "bytes": 13272
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D02.json",
+      "sha256": "775633f8d14a1ffbe1248e909203638ec68c6c28bab330346b3670edbf53c19e",
+      "bytes": 35214
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D03.json",
+      "sha256": "0643ac22912916d2291807e8eb78fa23854f384abb3051171f662ddc489783f8",
+      "bytes": 12385
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D04.json",
+      "sha256": "a7f00555edba73963803450d39aac633f00b7691a860292b79122cef9a0fdd59",
+      "bytes": 16566
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D05.json",
+      "sha256": "88f52eb5925a34f251803991b4c5b389370cb488043a81f61280b8507737bc01",
+      "bytes": 12492
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D06.json",
+      "sha256": "c002ebac01b75b5ea3decf896b52dad3c2ed4ad13e696747cd57d40b2c0f0b4c",
+      "bytes": 9665
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D07.json",
+      "sha256": "c8b8078274732f06dc1803f01165c653ec114bbfad431c374a8a2ed93815977a",
+      "bytes": 15144
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D08.json",
+      "sha256": "844a0787607b8c0418305441ba7d4fec79a074bac865308ee80d01cd50836044",
+      "bytes": 13592
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D09.json",
+      "sha256": "2cb26390b331a45c43ea4650f82dd45f7bb7f09b960f95bb64a095be9e6917ec",
+      "bytes": 14811
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D10.json",
+      "sha256": "a1dba26769808a7a2ce0846dfbfc99e2b7cdd113c787475fc24f0d804077e701",
+      "bytes": 11770
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D11.json",
+      "sha256": "5fe235db661ba75e985b4050c1e2fcf340f6e9ed3035998b33e1c1be69fccf20",
+      "bytes": 19211
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D12.json",
+      "sha256": "282329fe728b05dedde526c2f8ec9abcb49299e6fdaee7288e1fc43fb8ea981f",
+      "bytes": 13386
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D13.json",
+      "sha256": "1fc153f47400e45f0caf57f43d2f25ec62d4b233ebe88dc2399897aa74c35b65",
+      "bytes": 11743
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D14.json",
+      "sha256": "e762208ac062e6c2eae500790af87015913e58211f64df7b7f2201746daea50b",
+      "bytes": 15728
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D15.json",
+      "sha256": "13e62fb534d7035f168c06ad6d8923635dfce8e62841b748811c0a124b2f90cb",
+      "bytes": 21384
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D16.json",
+      "sha256": "abb61aba19dea93ade7ac47788039a2437082bf13417997e562027cd9a3fc90b",
+      "bytes": 13677
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D17.json",
+      "sha256": "9d9b692e14a73709be576a0f6467cc2066c64129aee23fb33b8bad89aa70a65b",
+      "bytes": 12244
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\D18.json",
+      "sha256": "e97c4a5641c150df81818fa57ab602653c63feaa4507fa22b166d5ef662e3ecc",
+      "bytes": 16646
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\P01.json",
+      "sha256": "7c41ac6e547a0aa992c515f7f049d4fa2baee5b13e22afc0ee5db8dab74a0ba4",
+      "bytes": 10747
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\P02.json",
+      "sha256": "14569af6acc38d0a81a298df07552f68e3a48dac66576a5a36af9c670365c3ae",
+      "bytes": 33479
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\P03.json",
+      "sha256": "60d4fa680b8733c2be5d4f55413fae30cf421f945f0d03f8a9a5eda36e60e195",
+      "bytes": 10293
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\P04.json",
+      "sha256": "5c83729b7bbc9ffc99cf4a6b1d8701ca6751e5db3b0605f68cd89c94d2dfe37d",
+      "bytes": 13681
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\X01.json",
+      "sha256": "4447bda2b99e0c9ccec1f8effe2e55a81eb37f62c503a6bcf41b0246474df1e0",
+      "bytes": 10941
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\X02.json",
+      "sha256": "2e1f4ba3924b8d00bf06813456d690c2ec746e98ba742a120275679accb63b85",
+      "bytes": 16084
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\X03.json",
+      "sha256": "65704ff0033d456c68c4937feb85075ab835028f830d161c320cc8f08daa1e79",
+      "bytes": 10405
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\X04.json",
+      "sha256": "090ec795a7274242254cfd63136a122adda3debc844aad8ed56cecbc6b3ab1d1",
+      "bytes": 17849
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy05-actual-v01\\driver-summary.json",
+      "sha256": "e733847277d6c73792df0c0adf02c7d3c9b3cffa3eeab19102db0a4408c65a24",
+      "bytes": 2214
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy05-actual-v01\\execution\\D02-R1-candidate\\transports\\role-0001-f01_generation\\output.raw.json",
+      "sha256": "a4bde2e211b41abbd2525903ecd2eb0462b223bd3c4c799dd420e67911fe227e",
+      "bytes": 8011
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy05-actual-v01\\report-records\\000001-wholeflow-report.json",
+      "sha256": "4521f2e9fa3b1b4a86548b25c608981d9f9960abe02be8f0095a1e38aa627746",
+      "bytes": 2338846
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-report-proposal-v04\\expectations.mjs",
+      "sha256": "994c8c57728cfa079b6d534cb18240e9899bad6ebc9f1a1076f6b5bc1a9ca97e",
+      "bytes": 4565
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-transport-proposal-v01\\f01-transport.mjs",
+      "sha256": "a116c9762335fad3fe0b9ae74b4720e8a50765f50f9f769da5ff77fd7670bc03",
+      "bytes": 5416
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v08\\criteria-alignment-amendment-v02.md",
+      "sha256": "58e803add4a04aafb234e438f10d3630ff924c61b0840f7dcfae3693fbf7d489",
+      "bytes": 3040
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\d10-scope-confirmation-v01.json",
+      "sha256": "4c41a446f622549e86c752eda9b3130d58a874dbeed02f7f9d6d81cba12fa5ef",
+      "bytes": 1984
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\d11-evidence-confirmation-v01.json",
+      "sha256": "59c4aec89e63e2e67bd4c726d8084bc7836dad7696a23e82c02d34f194a974d3",
+      "bytes": 7142
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-policy-confirmation-v01.json",
+      "sha256": "42e782b067bc1f90294b62253d46e60e786e7cc579845637338a1d6c84611ab8",
+      "bytes": 1516
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\scope-expectation-plan-v01.md",
+      "sha256": "4f085921e416ddbcdc6b16976fb2c417948d656a2eab206ec58bb4991c9a1a48",
+      "bytes": 3489
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\wiring-proof-context-supplement-v01.md",
+      "sha256": "1d2bff94e6e1a7005c107631fc4a8cf6084398635afa249265598dab4fbaec19",
+      "bytes": 6002
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\r02-user-confirmation-source-v01.md",
+      "sha256": "3ca467b6d4b26e6428203547d212cc61c79ce3d97bed6742ba7430b1b9b8696d",
+      "bytes": 890
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P01.json",
+      "sha256": "7b8200d85718ca08e92fc70fd022542abd81246c65db5fa35d4aaee36a11c6f8",
+      "bytes": 863
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P02.json",
+      "sha256": "62d541687eb9c3f2937460aa00bcd32e388015fe330771d290856de85ab52921",
+      "bytes": 863
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P03.json",
+      "sha256": "6ec40ccc19178a2129eaf52c306a5f05a591bb38f77af4b04424781efa057fe7",
+      "bytes": 863
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P04.json",
+      "sha256": "7197454db89cc3647ce5cff52e368e2ff7d29d5b7b6f86498f315d9edeb3813d",
+      "bytes": 863
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\whole05-d02-confirmation-v01\\confirmation.json",
+      "sha256": "ee7ef69da0854e34b25b090a22a5b914aaa23a90fc657959ba20c3e7034bdfa3",
+      "bytes": 4181
+    }
+  ],
+  "v05_created": false,
+  "actual_model_calls": 0,
+  "actual_probe_calls": 0,
+  "real_prepare": false,
+  "user_final": "not_run",
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "M1_complete": false
+}
