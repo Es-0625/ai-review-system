@@ -1,0 +1,391 @@
+{
+  "schema_version": "M1-WHOLEFLOW-OBSERVATION-WIRING-CORRECTION-0.1",
+  "status": "LOCAL_VERIFIED_PENDING_INDEPENDENT_REVIEWS",
+  "scope": "OW-SPEC-001 and OW-SPEC-002 only; new coherent v02 runtime paths and fresh bounded local proof",
+  "corrections": [
+    {
+      "id": "OW-SPEC-001",
+      "prior_severity": "Medium",
+      "local_status": "addressed",
+      "change": "environment.mjs rejects original.simulationEvidenceRef before await, auth access, Worker creation, environment-directory allocation or dispatch.",
+      "evidence": "Actual unchanged v01 named-rejection regression fails; v02 focused and final scenarios pass. No positive live authority claim."
+    },
+    {
+      "id": "OW-SPEC-002",
+      "prior_severity": "Low",
+      "local_status": "addressed",
+      "change": "SPEC/API distinguish synchronous current-control/cancellation/source/plan/finite-wiring/A-policy checks from original async formal-core/eight-role-local-proof/environment gates through checked()/readCurrent.",
+      "evidence": "Documentation corrected; no new mid-call full-proof barrier and no validator change."
+    }
+  ],
+  "prior_review": {
+    "verdict": "FAIL",
+    "md": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-wiring-spec-review-v01.md",
+      "sha256": "a8bf0f01c604bd4516b02a424c33fbcc7e29eb191d933f11a32e5b9d00b15541",
+      "bytes": 13162
+    },
+    "json": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-wiring-spec-review-v01.json",
+      "sha256": "17a2cf8fdcb3443b0301dfe0f5f9af49ea240eb529f3273ce5725336a3a38fcd",
+      "bytes": 41464
+    },
+    "preserved": true,
+    "superseded": false
+  },
+  "independent_spec_review": "pending_v02_recheck",
+  "independent_quality_review": "pending",
+  "production_delta": {
+    "changed_module": "environment.mjs",
+    "added_statement": "assert.equal(original.simulationEvidenceRef,undefined,'Live simulationEvidenceRef forbidden');",
+    "byte_identical_modules": [
+      "runner.mjs",
+      "inspection-worker.mjs",
+      "inspection-worker-entry.mjs",
+      "report.mjs",
+      "bindings.mjs",
+      "slot-binding.mjs"
+    ],
+    "contract_bytes_unchanged": true,
+    "runtime_markers_and_schemas_unchanged": true,
+    "path_descriptor_changes": "New W2 paths for all owned executing files and contract/runtime inventory. Relative imports consistently resolve within v02.",
+    "original_O4_S_P3_providers_and_policies": "unchanged",
+    "map": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\change-map.json",
+      "sha256": "f5aace193e9a9c65bd2a0acb30fd4f51585c4d66add52990227942aa39143899",
+      "bytes": 8650
+    }
+  },
+  "completed": {
+    "early_named_rejection": true,
+    "no_option_reaches_real_Worker_and_original_inspectPlan": true,
+    "synchronous_async_scope_wording_corrected": true,
+    "fresh_retained_51_plus_new_2_once_against_v02": true,
+    "source_snapshot_and_named_preservation_validated": true
+  },
+  "final_local_suite": {
+    "tests": 53,
+    "pass": 53,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "exit_code": 0,
+    "signal": null,
+    "error": null,
+    "status": "passed",
+    "started_at": "2026-12-17T04:07:56.335Z",
+    "finished_at": "2026-12-17T04:25:39.827Z",
+    "source_unchanged": true,
+    "scenario_names_match": true,
+    "repetitions": 1,
+    "automatic_retry": false,
+    "stderr_bytes": 0,
+    "local_runner_invocations": 243,
+    "actual_model_calls": 0,
+    "proof": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\final-fixed-001\\result.json",
+      "sha256": "6151068102a04357552391b634232aad3db14390d79334e02bbd7ed3663b375b",
+      "bytes": 174735
+    },
+    "plan": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\final-fixed-001\\plan.json",
+      "sha256": "d6d76ab092bbdf51c7f029e11fd23b2c5a2efe3465d8594adb33200fb90df468",
+      "bytes": 250135
+    },
+    "stdout": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\final-fixed-001\\stdout.tap",
+      "sha256": "a9310daefd420e566758bf9118e535e0ae880a84fb3fb9280faa7bfa3d333446",
+      "bytes": 10612
+    },
+    "stderr": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\final-fixed-001\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "journal": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\final-fixed-001\\local-call-journal.jsonl",
+      "sha256": "d9d96d0464b08d5819e02b549ffd7865b3064818e36fc48e1399f59263a2471e",
+      "bytes": 113847
+    },
+    "extra_argument_observation": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\final-fixed-001\\extra-simulation-observation.json",
+      "sha256": "599ece771bb10278dc1c2d9e227bccb892da517d806f07eea3d593e1e9acaba0",
+      "bytes": 628
+    }
+  },
+  "fixed_inventory": {
+    "runtime_source_material_files": 167,
+    "full_source_test_material_files": 268,
+    "byte_snapshots": 251,
+    "reference_only": 17,
+    "inventory": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\inventory.json",
+      "sha256": "61d468cb97930f781cbcd85bb826872f4e92d3967600c260239ddab4ad9d905d",
+      "bytes": 183363
+    },
+    "scenarios": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\scenarios.json",
+      "sha256": "621f6b64427c2a6211a3fbe0ba4c68eef97004739adc82dd24e93e92051b1d07",
+      "bytes": 10252
+    },
+    "scope_prerequisite_closure": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\prerequisite-closure.json",
+      "sha256": "c873a2f886073b201d4b114d67297a213a3bb91268eba0d1730a605e29e48dea",
+      "bytes": 22184
+    },
+    "scope_prerequisite_refs": 74,
+    "reference_only_note": "17 historical raw/proof/report/old-checker/static-input/context refs remain reference-only. Source/test/material snapshots are 251 distinct files. No old generated raw/proof/fixture tree was copied."
+  },
+  "preservation": {
+    "named_before_after": 600,
+    "historical_source_snapshot_bindings": 259,
+    "named_inventory_overlap": 244,
+    "combined_unique_verified": 624,
+    "unchanged": true,
+    "before": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\preservation-before.json",
+      "sha256": "bf35fcb9426905f88281aec1b58f4585d8468038999340d277b7258b30124a10",
+      "bytes": 373640
+    },
+    "review_refs": {
+      "md": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-wiring-spec-review-v01.md",
+        "sha256": "a8bf0f01c604bd4516b02a424c33fbcc7e29eb191d933f11a32e5b9d00b15541",
+        "bytes": 13162
+      },
+      "json": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-wiring-spec-review-v01.json",
+        "sha256": "17a2cf8fdcb3443b0301dfe0f5f9af49ea240eb529f3273ce5725336a3a38fcd",
+        "bytes": 41464
+      }
+    },
+    "after": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\preservation-after.json",
+      "sha256": "33eb99a226d53e6b4e59e49a3c3f9ebb4400b20aa101e1e05bddd988a0d2713f",
+      "bytes": 374088
+    },
+    "limits": "600 explicitly named current refs, 259 historical source/snapshot links, and the 268-file final static source/test/material inventory only. Overlap244; union624. No recursive record tree or old64k preservation scan."
+  },
+  "api_handoff": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\API.md",
+    "sha256": "1a6a3d67bee249d7aa4de5e0c966823c1f7edbef90e577fc4e6e31de20bc242e",
+    "bytes": 6372
+  },
+  "spec": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\SPEC.md",
+    "sha256": "18acc27c47fad1274df2bb1e711d70c8724deebc7fd32651761a36af2045cd20",
+    "bytes": 3493
+  },
+  "source_test_map": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\README.md",
+    "sha256": "105dfd78590e40c0b9011e90d0150e54d4b64043d267218dd0a31373eceb6cd0",
+    "bytes": 4424
+  },
+  "final_readcheck": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\final-readcheck.json",
+    "sha256": "6afb28099a855aa145050eafb75a231037637445164c78aebfc18adb6323cdaa",
+    "bytes": 6300
+  },
+  "production": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\runner.mjs",
+      "sha256": "b587e382541a27ccd866dc9c2df685a57076b372439ef6e9cddae72a02a7f4c8",
+      "bytes": 16717
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\inspection-worker.mjs",
+      "sha256": "bce62cee6c5093259c5e007ff03b65e16a7842548310e4152637dfa9752d216f",
+      "bytes": 4403
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\inspection-worker-entry.mjs",
+      "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+      "bytes": 947
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\environment.mjs",
+      "sha256": "304031307be352f08ece98b4a2112e13da9bcdc60b0240e19f58215f9caaf91a",
+      "bytes": 4794
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\report.mjs",
+      "sha256": "5577138d4e4dba72e9e7d8a28960ce409f3045d36e575a69d4f14aae13a74a0b",
+      "bytes": 12704
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\bindings.mjs",
+      "sha256": "9a9731da209add3a32084ded0a29961478a48293fc175a00856680fa3f3d9bbc",
+      "bytes": 5510
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\slot-binding.mjs",
+      "sha256": "7849ce934677120d7e90173b5fcaef56d0182648913754fd6bab06aa2d71c72b",
+      "bytes": 4185
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\contract.json",
+      "sha256": "2985a2551810f5c5c0e72f4504230504f9345d020db5314a036b6365182c0042",
+      "bytes": 4445
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\runtime-dependencies.json",
+      "sha256": "8143bb5830911677a09577f8b5e39e7c5645f6dc73a721fc29ca5b378b35e5bc",
+      "bytes": 49833
+    }
+  ],
+  "correction_proofs": {
+    "red": {
+      "label": "red-v01-extra-simulation",
+      "status": "failed",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "exit_code": 1,
+      "signal": null,
+      "started_at": "2026-12-17T04:04:23.781Z",
+      "finished_at": "2026-12-17T04:04:24.306Z",
+      "result": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\red-v01-extra-simulation\\result.json",
+        "sha256": "57ed8ee2bf243459bfa90d97cb6f441ddf52c8fe2578b6c1943d8540a0a34d26",
+        "bytes": 2572
+      },
+      "plan": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\red-v01-extra-simulation\\plan.json",
+        "sha256": "daaf9558e1740dd2d4a4ee11ba59cf14dd780005720db39f47532b75ed921a30",
+        "bytes": 1690
+      },
+      "stdout": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\red-v01-extra-simulation\\stdout.tap",
+        "sha256": "d1768b6e54a4e54a38aad65c3073209adf383609eb49bc89dbde2b0b9c481d3d",
+        "bytes": 1387
+      },
+      "stderr": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\red-v01-extra-simulation\\stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "observation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\red-v01-extra-simulation\\extra-simulation-observation.json",
+        "sha256": "407bcb995e698f052627c9f50e7547dbad1fea83b2b6488c9f0b82f2878f2994",
+        "bytes": 293
+      }
+    },
+    "focused_green": {
+      "label": "green-environment-correction",
+      "status": "passed",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "exit_code": 0,
+      "signal": null,
+      "started_at": "2026-12-17T04:06:10.965Z",
+      "finished_at": "2026-12-17T04:06:11.317Z",
+      "result": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\green-environment-correction\\result.json",
+        "sha256": "51d6bd4ffd756da788acaf5a001d855c60d32847a7f8befa673baaffd3836d5b",
+        "bytes": 2591
+      },
+      "plan": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\green-environment-correction\\plan.json",
+        "sha256": "2588f6c5df8f370efdeae9bfc283496645e51006d2ffe0f30b4829d1f24aa74d",
+        "bytes": 2404
+      },
+      "stdout": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\green-environment-correction\\stdout.tap",
+        "sha256": "f82702dd3225ee8f0ee5b957fe73b112903996a45f0f387d00f4bcbbaa6cd062",
+        "bytes": 666
+      },
+      "stderr": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\green-environment-correction\\stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "observation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v02\\proof\\green-environment-correction\\extra-simulation-observation.json",
+        "sha256": "43963d98fdc92fe55989d6cfebd3fbd6885f2746168e85f512ccb0b40db5662e",
+        "bytes": 641
+      }
+    },
+    "interpretation": "Red proves the named rejection contract was missing in actual v01: one real owned Worker reached a different fixed_live156 gate; auth/directory/dispatch remained zero. Focused green checks early rejection and absent-option original gate. Their small plans pin only the test source, not the complete runtime inventory; the final53 supplies that complete frozen binding.",
+    "test_revision": "The exercised named-rejection test body is unchanged between red and green. Before green, the separate no-option scenario was strengthened from an explicit undefined property to actual deletion. It was not selected by the red name pattern."
+  },
+  "historical_evidence": {
+    "v01_result": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\result.json",
+      "sha256": "08a2922c8f6f05455684c6e74e2c6cda78a3f708ea0b9d5545869b5521b1b080",
+      "bytes": 17412
+    },
+    "v01_handoff": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\handoff.json",
+      "sha256": "93b03e8eafbc23e2cb9b42f365c88f174c56ae857ee99b3f23b2cba8e2ee13cb",
+      "bytes": 2595
+    },
+    "v01_final_proof": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-integration-v01\\proof\\final-fixed-001\\result.json",
+      "sha256": "d0c8aab60b02670c793247213b023659927e5f6e46f3501e4fa5645118ebb29c",
+      "bytes": 174050
+    },
+    "v01_tests": 51,
+    "underlying_component_counts": [
+      135,
+      36,
+      76
+    ],
+    "added_to_v02_total": false,
+    "v01_preparation_failure": "boundaries-001 retained 26/30 with four preparation-order failures before intended test bodies. Its source_unchanged:true was only its small test-only plan, not proof of runtime-inventory immutability.",
+    "v02_preservation_setup": "An initial read-only collector rejected historical development hashes against final same-path source before writing any before record. Historical identities are now verified against their exact immutable snapshots."
+  },
+  "entrypoint_source_eight_role_proof_packaging": "not_started",
+  "actual_evaluation": "not_run",
+  "actual_model_calls": 0,
+  "actual_auth_accesses": 0,
+  "actual_probe_calls": 0,
+  "real_prepare": false,
+  "real_execute": false,
+  "publication": false,
+  "closed_trial": {
+    "planned": 156,
+    "valid": 21,
+    "invalid": 1,
+    "not_run": 134,
+    "actual_model_calls": 102,
+    "retries": 0,
+    "resumed": false,
+    "stitched": false,
+    "regraded": false,
+    "driver": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-contract-actual-v03\\driver-summary.json",
+      "sha256": "76c844bca78a0f520502230733dd49a9ecbeb39ad61b3029f17103a99150c3bc",
+      "bytes": 2251
+    }
+  },
+  "known_gaps": [
+    "Fresh independent v02 specification recheck followed by quality review remains required.",
+    "Positive live authentication, environment probe/admission and fixed156 execution are unverified.",
+    "Later entrypoint/source/eight-logical-role proof packaging, meaning-adoption/formal-core09 connection, actual prepare/execute and156 preflight have not started.",
+    "Local authored simulations and sealed test doubles remain explicitly without live authority; counts/inventory are not statement coverage or semantic accuracy.",
+    "The fixed local inventory does not substitute for a published whole-execution source manifest or live execution evidence."
+  ],
+  "priority": [
+    "consistency",
+    "accuracy",
+    "cost_record_only"
+  ],
+  "automatic_retries": 0,
+  "whole_execution_deadline_ms": null,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

@@ -532,3 +532,9 @@ D10·D13·P03의 초기 scope 검사 기대만 현행 규칙에 맞췄습니다.
 [실행 연결 결과와 명세 보완](ai-review-runs/m1-completion-v01/START-HERE-v102.md)
 
 실행 연결 v01의 고정 로컬 51/51과 원본 보존을 확인했습니다. 독립 명세 검토는 금지 가상시험 옵션의 명시적 거절 누락과 동기 검사 범위 문구를 지적해 FAIL로 남겼습니다. v01을 보존하고 v02에서 보완 중이며 실제 모델 평가는 아직 시작하지 않았습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.
+
+## M1 연속 진행의 검증 기록
+
+[실행 연결 검토 결과와 남은 작업](ai-review-runs/m1-completion-v01/START-HERE-v103.md)
+
+실행 연결 v02의 고정 로컬 53/53과 명세 PASS·품질 APPROVED를 확인했습니다. 원 v01의 FAIL·실패·원본을 보존하고 준비·실행 진입점과 전체 소스·검사 증거 연결을 새 버전에서 시작합니다. 실제 모델 평가는 아직 시작하지 않았습니다. 실제 원출력·실패·확인 범위는 로컬 원기록에 보존합니다. 공개 사본은 실행 권한이나 새 사용자 의미 승인이 아닙니다. 원시 전송 로그·인증 정보·중복 실행 사본·개인 경로는 제외합니다. D11 R3-B undetermined, 전체 user_final not_run, approval_expanded false, M1_complete false를 유지합니다.

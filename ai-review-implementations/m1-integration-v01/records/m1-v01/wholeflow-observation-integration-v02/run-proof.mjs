@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import {join,resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {here,W,descriptor,json} from './preserve.mjs';
+const label=process.argv[2],names=process.argv.slice(3);if(!/^[a-z0-9-]+$/.test(label)||!names.length)throw new Error('Unique proof label and test paths required');
+const dir=join(here,'proof',label);fs.mkdirSync(dir,{recursive:true});if(fs.existsSync(join(dir,'plan.json')))throw new Error('Proof label already used');
+const inventory=fs.existsSync(join(here,'inventory.json'))?JSON.parse(fs.readFileSync(join(here,'inventory.json'))):null;
+const inv=inventory?.files??names.map(n=>descriptor(join(here,n))),snapshotPaths=new Set(inventory?.entries.filter(e=>e.snapshot).map(e=>e.ref.record_ref)??inv.map(r=>r.record_ref));
+for(const ref of inv)if(JSON.stringify(descriptor(ref.record_ref))!==JSON.stringify(ref))throw new Error('Source changed before launch: '+ref.record_ref);
+fs.mkdirSync(join(dir,'snapshots'));const snapshots=inv.filter(ref=>snapshotPaths.has(ref.record_ref)).map((ref,i)=>{const copy=join(dir,'snapshots',String(i).padStart(4,'0')+'.bytes');fs.writeFileSync(copy,fs.readFileSync(ref.record_ref),{flag:'wx'});return {source:ref,snapshot:descriptor(copy)};});
+const command=[process.execPath,'--test','--test-reporter=tap','--test-concurrency=1',...(process.env.M1_TEST_PATTERN?['--test-name-pattern='+process.env.M1_TEST_PATTERN]:[]),...names.map(n=>join(here,n))];
+const scenarios=fs.existsSync(join(here,'scenarios.json'))?JSON.parse(fs.readFileSync(join(here,'scenarios.json'))):null;
+const selected=scenarios?.scenarios.filter(s=>names.includes(s.file)&&(!process.env.M1_TEST_PATTERN||new RegExp(process.env.M1_TEST_PATTERN).test(s.name)));
+json(join(dir,'plan.json'),{label,command,expected_tests:selected?.length??null,planned_scenarios:selected??null,source_sha256:Object.fromEntries(inv.map(r=>[r.record_ref,r.sha256])),scenario_plan:scenarios?descriptor(join(here,'scenarios.json')):null,source_inventory:inventory?descriptor(join(here,'inventory.json')):null,snapshots,reference_only:inv.filter(r=>!snapshotPaths.has(r.record_ref)),repetitions:1,automatic_retry:false,actual_execution_authority:false,actual_model_calls:0});
+const started_at=new Date().toISOString();const result=spawnSync(command[0],command.slice(1),{cwd:W,encoding:null,maxBuffer:64*1024*1024,env:{...process.env,M1_OBSERVATION_PROOF:dir,M1_WIRING_JOURNAL:join(dir,'local-call-journal.jsonl')}});
+fs.writeFileSync(join(dir,'stdout.tap'),result.stdout??Buffer.alloc(0),{flag:'wx'});fs.writeFileSync(join(dir,'stderr.txt'),result.stderr??Buffer.alloc(0),{flag:'wx'});
+if(!fs.existsSync(join(dir,'local-call-journal.jsonl')))fs.writeFileSync(join(dir,'local-call-journal.jsonl'),'');
+const counts={};for(const k of ['tests','pass','fail','cancelled','skipped','todo']){const m=[...(result.stdout?.toString()??'').matchAll(new RegExp('^# '+k+' (\\d+)\\s*$','gm'))];counts[k]=m.length===1?Number(m[0][1]):null;}
+const after=inv.map(ref=>({before:ref,after:descriptor(ref.record_ref)}));
+const source_unchanged=after.every(x=>JSON.stringify(x.before)===JSON.stringify(x.after));
+const status=result.status===0&&result.signal===null&&!result.error&&source_unchanged&&selected?.length===counts.tests&&counts.pass===counts.tests&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0)?'passed':'failed';
+json(join(dir,'result.json'),{label,status,started_at,finished_at:new Date().toISOString(),exit_code:result.status,signal:result.signal,error:result.error?.message??null,counts,actual_model_calls:0,local_runner_invocations:fs.readFileSync(join(dir,'local-call-journal.jsonl'),'utf8').trim().split('\n').filter(Boolean).length,source_unchanged,snapshot_count:snapshots.length,reference_only_count:inv.length-snapshots.length,after,artifacts:Object.fromEntries(['plan.json','stdout.tap','stderr.txt','local-call-journal.jsonl'].map(n=>[n,descriptor(join(dir,n))]))});
+console.log(JSON.stringify({label,exit_code:result.status,counts,proof:dir}));process.exitCode=result.status??1;
