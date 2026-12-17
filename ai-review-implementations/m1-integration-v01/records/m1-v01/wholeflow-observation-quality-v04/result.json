@@ -1,0 +1,323 @@
+{
+  "schema_version": "M1-OBSERVATION-IMPLEMENTATION-RESULT-0.1",
+  "status": "DONE_WITH_CONCERNS",
+  "scope": "Isolated minimal v04 correction of OBS-QUALITY-02-PLAN-READSET; original117 unchanged plus18 new boundary tests; successor spec then quality review pending",
+  "prior_version": {
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v03\\result.json",
+      "sha256": "6725e07b7d58d9876bc268036c099bc7104f5c1b3a9e67529a58e543e767ae4c",
+      "bytes": 19089
+    },
+    "final_summary": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v03\\proof\\verify-001\\summary.json",
+      "sha256": "914c918be3901d6e89d78a29d7e18b853c74a259144f22b51427cbf5f42663ec",
+      "bytes": 412
+    },
+    "authentic_117pass": true,
+    "subsequent_spec_review": "FAIL: OBS-QUALITY-02-PLAN-READSET",
+    "explanation": "The old117 local tests remain authentic. The independent follow-up found one conditional read-set omission. Prior fixes remain and no old proof/review is retroactively relabeled.",
+    "spec_review": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-spec-review-v03.md",
+      "sha256": "2d5b42259d833beb5eb989da8eea8a8297b1667a7422949d23cc86f18df3589c",
+      "bytes": 9277
+    },
+    "spec_review_result": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v10\\observation-spec-review-v03.json",
+      "sha256": "c0368c49bc56f1de38eaa57db959d45943d44824f9a03d8b350e50d41c5aa568",
+      "bytes": 59836
+    },
+    "remaining_required_findings": 1
+  },
+  "corrections": [
+    {
+      "id": "OBS-QUALITY-02-PLAN-READSET",
+      "files": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\reader-evidence.mjs",
+          "sha256": "f6e23ee650d1e4760062097644410a44924b37a8ba94822d878507448b79e21e",
+          "bytes": 5162
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\report.mjs",
+          "sha256": "a71f1f65d361ce79d38e4f980750098991f410628f693cf3c7dd9e0504964042",
+          "bytes": 11775
+        }
+      ],
+      "change": "Finite original inspectPlan adapter captures plan, every case.data and conditional equivalent_expression confirmation/user_message; all are shared report dependencies, including not_run cases. Both existing final barriers remain. Original base inspection is unchanged; earlier failures still throw fail-closed."
+    }
+  ],
+  "observer": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\observer.mjs",
+    "sha256": "8ff16ee469d45c5538ea97b75dbe06473fef5d31f81fcea0fa410b8595eb0a7e",
+    "bytes": 17119
+  },
+  "report_base": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\report-base.mjs",
+    "sha256": "e5f67a276e9678dae1e49790c5cd6d86d5da2c2de9dd46bdee3ed58aad355ce6",
+    "bytes": 19822
+  },
+  "boundary_tests": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\tests\\plan-readset.test.mjs",
+    "sha256": "baae0778d012e9abe84aaa5fd5ece2429cd86b0a85b5598823ac70fb7c500abe",
+    "bytes": 10097
+  },
+  "spec": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\SPEC.md",
+    "sha256": "2a770a49b353ac1dbbd251370c11add49dd8190c1f0bda1a5fea54b8b547f914",
+    "bytes": 1933
+  },
+  "readme": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\README.md",
+    "sha256": "354b4df4e96b916ae75808314ae45da2a8782ad76a6434c1d807d5339cda425e",
+    "bytes": 4729
+  },
+  "fixed_suite": {
+    "exit_code": 0,
+    "error": null,
+    "counts": {
+      "tests": 135,
+      "pass": 135,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "source_unchanged": true,
+    "actual_model_calls": 0,
+    "automatic_retries": 0,
+    "proof": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\verify-001"
+  },
+  "proof": {
+    "plan.json": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\verify-001\\plan.json",
+      "sha256": "b70cf4d0572fd55b2beeb5af06be3def948ec7ef8577fb3f848daeb67aff715d",
+      "bytes": 467157
+    },
+    "summary.json": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\verify-001\\summary.json",
+      "sha256": "dfdf4dd50e75f2102e444236aacbee96186275b9fa9eacd60bd0dff5def67899",
+      "bytes": 412
+    },
+    "source-after.json": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\verify-001\\source-after.json",
+      "sha256": "7d4f682ee8aee65b25a8328089b3c03c6a5b1a4e21b60dd928176932066722d3",
+      "bytes": 462494
+    },
+    "stdout.tap": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\verify-001\\stdout.tap",
+      "sha256": "d3073ffa78e385800a760eaafb64708eba00818772c2c46ef654b0e0bc19dd1c",
+      "bytes": 29582
+    },
+    "stderr.txt": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\verify-001\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "dependencies": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\dependency-manifest.json",
+    "sha256": "d15deee90ec81afdb68bcdceea593de2581481593228c98265885d7393651a2c",
+    "bytes": 360747
+  },
+  "preservation": {
+    "status": "passed",
+    "runtime_files": 145,
+    "test_dependencies": 27,
+    "named_test_data": 778,
+    "preserved_originals": 336,
+    "preserved_v01_records": 1033,
+    "preserved_v02_records": 1416,
+    "preserved_v03_records": 1490,
+    "conditional_plan_inputs": 11,
+    "count_scope": "Separate overlapping sets; do not sum as unique files",
+    "original117_test_sources_unchanged": true,
+    "unrelated_runtime_sources_unchanged": true,
+    "frozen_v01_final_proof": {
+      "source_unchanged": true,
+      "exit_code": 0,
+      "counts": {
+        "tests": 47,
+        "pass": 47,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "spec_compliance": false
+    },
+    "frozen_v02_final_proof": {
+      "source_unchanged": true,
+      "exit_code": 0,
+      "counts": {
+        "tests": 81,
+        "pass": 81,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "bounded_spec_review": "PASS",
+      "later_quality_findings": 2
+    },
+    "frozen_v03_final_proof": {
+      "source_unchanged": true,
+      "exit_code": 0,
+      "counts": {
+        "tests": 117,
+        "pass": 117,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "subsequent_spec_review": "FAIL: one conditional plan read-set gap"
+    },
+    "dependency_manifest": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\dependency-manifest.json",
+      "sha256": "d15deee90ec81afdb68bcdceea593de2581481593228c98265885d7393651a2c",
+      "bytes": 360747
+    },
+    "originals_modified": false,
+    "v01_modified": false,
+    "v02_modified": false,
+    "v03_modified": false,
+    "actual_model_calls": 0,
+    "actual_auth_reads": 0,
+    "actual_probe_calls": 0,
+    "automatic_retries": 0
+  },
+  "diagnostics": {
+    "baseline": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\diagnostics\\000001-d11-baseline-observation.json",
+      "sha256": "7b7f1d5a20ff4595943561a09bf34c9a43e574d7937f427b76bab10bffe7e635",
+      "bytes": 71945
+    },
+    "candidate": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\diagnostics\\000002-d11-candidate-observation.json",
+      "sha256": "494685ca0dbf4fc1b7228e6194cb760f7cc18077b292873e39bfe68fc82b998d",
+      "bytes": 80896
+    }
+  },
+  "proof_history": [
+    {
+      "label": "green-001",
+      "summary": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\green-001\\summary.json",
+        "sha256": "bab8912d644581b7f6b59d6ff315542e07e264d71168f8c29dd8ac098d7bbfb9",
+        "bytes": 409
+      },
+      "result": {
+        "exit_code": 0,
+        "error": null,
+        "counts": {
+          "tests": 18,
+          "pass": 18,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "automatic_retries": 0,
+        "proof": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\green-001"
+      },
+      "termination": null
+    },
+    {
+      "label": "red-001",
+      "summary": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\red-001\\summary.json",
+        "sha256": "fcb22345b0e02598c031643817417764b7944ce3fb36ecd1b9a31267116977c2",
+        "bytes": 406
+      },
+      "result": {
+        "exit_code": 1,
+        "error": null,
+        "counts": {
+          "tests": 18,
+          "pass": 9,
+          "fail": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "automatic_retries": 0,
+        "proof": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\red-001"
+      },
+      "termination": null
+    },
+    {
+      "label": "verify-001",
+      "summary": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\verify-001\\summary.json",
+        "sha256": "dfdf4dd50e75f2102e444236aacbee96186275b9fa9eacd60bd0dff5def67899",
+        "bytes": 412
+      },
+      "result": {
+        "exit_code": 0,
+        "error": null,
+        "counts": {
+          "tests": 135,
+          "pass": 135,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "source_unchanged": true,
+        "actual_model_calls": 0,
+        "automatic_retries": 0,
+        "proof": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\proof\\verify-001"
+      },
+      "termination": null
+    }
+  ],
+  "final_snapshot_files": 1541,
+  "original_regression_tests": 117,
+  "new_boundary_tests": 18,
+  "report_schema_and_public_api_changed": false,
+  "additive_observer_diagnostics": [],
+  "additive_report_diagnostics": [],
+  "runtime_files_changed_from_v03": [
+    "reader-evidence.mjs",
+    "report.mjs"
+  ],
+  "closed_trial": {
+    "planned": 156,
+    "valid": 21,
+    "invalid": 1,
+    "not_run": 134,
+    "actual_model_calls": 102,
+    "automatic_retries": 0,
+    "regraded": false,
+    "resumed": false
+  },
+  "actual_model_calls": 0,
+  "actual_transport_calls": 0,
+  "actual_auth_reads": 0,
+  "actual_probe_calls": 0,
+  "actual_prepare": false,
+  "actual_execute": false,
+  "publication": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "automatic_retries": 0,
+  "proof_notes": {
+    "red-001": "Frozen v03:18 completed,9pass/9 expected failures, ordinary exit1/source unchanged. Normal P01/P02/P03 and six early-reader fail-closed cases pass; seven save-boundary and two after-original-reader build variants fail. These are one read-set issue, not nine unique causes.",
+    "green-001": "All18 new conditional-plan cases pass after the two-file correction, ordinary exit0/source unchanged. Existing v03 interrupted/red/green history remains in its frozen original location."
+  },
+  "limitations": [
+    "Independent successor spec and quality review pending.",
+    "No real-driver/prepare/execute wiring or live model compliance verified.",
+    "Original product modules are unchanged; this inspects immutable returned conversation/raw checkpoint, not an in-product adoption hook.",
+    "Finite read-set adapters are bound to the exact original reader versions; changing readers requires dependency review and fresh tests.",
+    "N05 row comparisons are not unique important error causes; B family remains separate.",
+    "User policy choice does not approve report meaning or R3-B.",
+    "Synthetic transports and permission fixtures carry no actual execution authority."
+  ]
+}
