@@ -1,0 +1,535 @@
+{
+  "schema_version": "M1-INDEPENDENT-ENTRYPOINT-LOCAL-RESULT-0.1",
+  "status": "local_connection_verified",
+  "checks": {
+    "status": "passed",
+    "exit_code": 0,
+    "counts": {
+      "tests": 64,
+      "suites": 0,
+      "pass": 64,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "source_unchanged": true,
+    "scenario_names_match": true,
+    "actual_model_calls": 0,
+    "actual_auth_reads": 0,
+    "actual_probe_calls": 0,
+    "actual_evaluation": "not_run",
+    "source_binding_is_not_statement_coverage": true,
+    "artifacts": {
+      "plan.json": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\final-local-001\\plan.json",
+        "sha256": "92c5efb6c08c135307800222d5f2f6da67a5fdb4628396beabaff222240f4a08",
+        "bytes": 153480
+      },
+      "stdout.tap": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\final-local-001\\stdout.tap",
+        "sha256": "9dfe79fa2b79a54f6481755e50f5b6693d45032cf73f4ec195d2c6bdee5580ae",
+        "bytes": 13029
+      },
+      "stderr.txt": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\final-local-001\\stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false
+  },
+  "proof_package": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v12\\package-readcheck-v01.json",
+    "sha256": "df5fe7ce41f310e2275fef9c86ea8d53ae33d88440709344f5061f80b80229f0",
+    "bytes": 159245
+  },
+  "source_files": 261,
+  "preservation": {
+    "status": "passed",
+    "before": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v12\\preservation-before-v01.json",
+      "sha256": "f59c2e50d6151015a1017a7daf6bc2fc5cd44ae03b188e6957a2727ef7055124",
+      "bytes": 694976
+    },
+    "files_checked": 2151,
+    "changed": 0,
+    "previous_local_failure_proof_refs_checked": 21,
+    "previous_proof_refs": [
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\red-original-001\\result.json",
+        "sha256": "83951a49d2a291d6c807128ef3591e6a3686bf155659c78a5528d5223e772a62",
+        "bytes": 417
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\red-original-001\\stdout.tap",
+        "sha256": "19321f0fba06da7f1f411fac978c671ee44b0c3998ce03f7791b4d52f02376a4",
+        "bytes": 1136
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\red-original-001\\stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\green-candidate-001\\result.json",
+        "sha256": "0ab2607481b4866fa83c1e12556e0a15e47e4ca615fc20d0745f89056934aac8",
+        "bytes": 445
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\green-candidate-001\\stdout.tap",
+        "sha256": "141eef8032df5b2db56896c0d41481fa737c7418a5b1d88ea09981d47724c55f",
+        "bytes": 394
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\green-candidate-001\\stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\red-report-001\\result.json",
+        "sha256": "da9bbbbcf2594909971a97cb3cf056968ef54a9205d8897afb8611ac27576f9f",
+        "bytes": 405
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\red-report-001\\stdout.tap",
+        "sha256": "c098e55abe51910b03512fcec0da1b5303b2e3c3b4f77bff4c7796df4d304fcd",
+        "bytes": 1015
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\red-report-001\\stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\red-report-002\\result.json",
+        "sha256": "efe655fd51372f48c574eb67bada334151c76025c6f596298cc6a652b33ed307",
+        "bytes": 368
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\red-report-002\\stdout.tap",
+        "sha256": "a150267a4c06ff202bdc895388a66478c6a91a6b389094b07f8cfe4f70305823",
+        "bytes": 1046
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\red-report-002\\stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\focused-001\\result.json",
+        "sha256": "ee9075271012bc744993639eb847a4dfadbcd1c1f65ed5e81c85e403cda79099",
+        "bytes": 538
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\focused-001\\stdout.tap",
+        "sha256": "f691ccebbcecf48357e29eb0ade8f87c24e15ff7e0f1e60610997db122e23e6b",
+        "bytes": 5084
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\focused-001\\stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\fixed-local-001\\result.json",
+        "sha256": "201b179c1187a3469ba85c048eb707bbf833ad16e63af0dc41b1dfb0f425a262",
+        "bytes": 651
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\fixed-local-001\\stdout.tap",
+        "sha256": "0f19e122cb286dffc7b98cc481ab8ec3e7d444ce8746c9afc523aff08b1af77f",
+        "bytes": 8917
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\fixed-local-001\\stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\fixed-local-002\\result.json",
+        "sha256": "efe6ffa98ca76f43e43f61f1bb5c085e21d686863102e560023eb2e96ad2c0c2",
+        "bytes": 651
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\fixed-local-002\\stdout.tap",
+        "sha256": "076ef56c8a67afd4757400c1c1643693965a5e7c6a57291c76d5d12c32dab045",
+        "bytes": 8102
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\proof\\fixed-local-002\\stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    ],
+    "old_trial": {
+      "valid": 3,
+      "unavailable": 1,
+      "not_run": 152
+    },
+    "resumed": false,
+    "regraded": false
+  },
+  "records": [
+    {
+      "tag": "red-old-001",
+      "result": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\red-old-001\\result.json",
+        "sha256": "0a96daabe5a1a64a1e9bac361e2de7300611bf535272ee900d3560dc5d4d5e20",
+        "bytes": 762
+      },
+      "observed": {
+        "exit_code": 1,
+        "expected_failure": "Actual preparation lacks the independent-failure policy binding",
+        "actual_model_calls": 0,
+        "stdout": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\red-old-001\\stdout.tap",
+          "sha256": "7bd34e39592214e319aac86b967d0872a08832f353eb772a5204285d2cda6ef8",
+          "bytes": 1011
+        },
+        "stderr": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\red-old-001\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "tag": "development-001",
+      "result": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-001\\result.json",
+        "sha256": "f33d8d2de59430bb9b241bf45ab48d63a437fefdb452eb6ad2c7b01effe3a3eb",
+        "bytes": 1527
+      },
+      "observed": {
+        "status": "failed",
+        "exit_code": 1,
+        "counts": {
+          "tests": 54,
+          "suites": 0,
+          "pass": 40,
+          "fail": 14,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "source_unchanged": true,
+        "scenario_names_match": true,
+        "actual_model_calls": 0,
+        "actual_auth_reads": 0,
+        "actual_probe_calls": 0,
+        "actual_evaluation": "not_run",
+        "source_binding_is_not_statement_coverage": true,
+        "artifacts": {
+          "plan.json": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-001\\plan.json",
+            "sha256": "e2c252851de62b53a8f8b08a942c0a5dbce7a008962714eda944d55c87e07223",
+            "bytes": 15551
+          },
+          "stdout.tap": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-001\\stdout.tap",
+            "sha256": "e85d85ad443a68213eb4a4f97418b8c867979784a41ba29deb25c904371dbfb8",
+            "bytes": 28800
+          },
+          "stderr.txt": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-001\\stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "M1_complete": false
+      }
+    },
+    {
+      "tag": "development-002",
+      "result": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-002\\result.json",
+        "sha256": "26d1bca59e3a8bca97099e315fcd92bb9a2e037577092105e03937e321291a21",
+        "bytes": 1526
+      },
+      "observed": {
+        "status": "passed",
+        "exit_code": 0,
+        "counts": {
+          "tests": 54,
+          "suites": 0,
+          "pass": 54,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "source_unchanged": true,
+        "scenario_names_match": true,
+        "actual_model_calls": 0,
+        "actual_auth_reads": 0,
+        "actual_probe_calls": 0,
+        "actual_evaluation": "not_run",
+        "source_binding_is_not_statement_coverage": true,
+        "artifacts": {
+          "plan.json": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-002\\plan.json",
+            "sha256": "ace292999110933570def2021adc9c81dcfed29cb542c7531a7b9a0bfce7c48c",
+            "bytes": 15551
+          },
+          "stdout.tap": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-002\\stdout.tap",
+            "sha256": "5f674526c3500f19df8a9d289f2cb1c95fa3f965514fe0adc175302df850b9be",
+            "bytes": 10917
+          },
+          "stderr.txt": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-002\\stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "M1_complete": false
+      }
+    },
+    {
+      "tag": "development-003",
+      "result": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-003\\result.json",
+        "sha256": "39791d7df8bfd4f056e7bfbc76f8c040b30e7c018f7717101125e21787990e0a",
+        "bytes": 1526
+      },
+      "observed": {
+        "status": "passed",
+        "exit_code": 0,
+        "counts": {
+          "tests": 60,
+          "suites": 0,
+          "pass": 60,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "source_unchanged": true,
+        "scenario_names_match": true,
+        "actual_model_calls": 0,
+        "actual_auth_reads": 0,
+        "actual_probe_calls": 0,
+        "actual_evaluation": "not_run",
+        "source_binding_is_not_statement_coverage": true,
+        "artifacts": {
+          "plan.json": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-003\\plan.json",
+            "sha256": "f2f11aaf37db9cfa045a18887d9d5cfe9fa8a1047003e6b90be50f2ca63c3d2b",
+            "bytes": 16872
+          },
+          "stdout.tap": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-003\\stdout.tap",
+            "sha256": "d27e54649140ca6c49d6ca8aa4c21c832e436a7ac3e08611f2e80c3fc05212c0",
+            "bytes": 12148
+          },
+          "stderr.txt": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\development-003\\stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "M1_complete": false
+      }
+    },
+    {
+      "tag": "final-local-001",
+      "result": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\final-local-001\\result.json",
+        "sha256": "5bc16e024e584a746031fc103903036736a32fa8956823451bb4111d8ef498b2",
+        "bytes": 1527
+      },
+      "observed": {
+        "status": "passed",
+        "exit_code": 0,
+        "counts": {
+          "tests": 64,
+          "suites": 0,
+          "pass": 64,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "source_unchanged": true,
+        "scenario_names_match": true,
+        "actual_model_calls": 0,
+        "actual_auth_reads": 0,
+        "actual_probe_calls": 0,
+        "actual_evaluation": "not_run",
+        "source_binding_is_not_statement_coverage": true,
+        "artifacts": {
+          "plan.json": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\final-local-001\\plan.json",
+            "sha256": "92c5efb6c08c135307800222d5f2f6da67a5fdb4628396beabaff222240f4a08",
+            "bytes": 153480
+          },
+          "stdout.tap": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\final-local-001\\stdout.tap",
+            "sha256": "9dfe79fa2b79a54f6481755e50f5b6693d45032cf73f4ec195d2c6bdee5580ae",
+            "bytes": 13029
+          },
+          "stderr.txt": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\proof\\final-local-001\\stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "R3_B": "undetermined",
+        "user_final": "not_run",
+        "approval_expanded": false,
+        "M1_complete": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\authorization.mjs",
+      "sha256": "5ee181ac733304439120b9603177b73b193e2f6822504ce7e8daba05032a60de",
+      "bytes": 1840
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\authorization.test.mjs",
+      "sha256": "b62b1d04d618310cc34f72f417937619eba40f09c4a9c8aaa02a3f59d565a2af",
+      "bytes": 2127
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\connection.test.mjs",
+      "sha256": "2ca3135bf929fd40ba9a616f21cf019f7ee2f5c83df8e548ac679d207e99f268",
+      "bytes": 3214
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\diagnostic-fixture.mjs",
+      "sha256": "c910784e08d2b3051fef4b71773fc811734f92b74fce755ec6df70129273e7cf",
+      "bytes": 2017
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\environment.mjs",
+      "sha256": "d6b969a24b1d106aedc75f36cd4e40eefd666e16f460f3d2f7d2198613ea9a5a",
+      "bytes": 4829
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\execute.test.mjs",
+      "sha256": "ed1f0d33b9088c6346c6a69fa665e5b5d32e8d8bae9a6048dd7c713aa1cd3ddc",
+      "bytes": 3744
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\final-report.mjs",
+      "sha256": "1712269765aad85bdadee99763009013f34f7227471043ec8b313ce12f1a5c26",
+      "bytes": 13724
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\orchestration-harness.mjs",
+      "sha256": "d9bb8d6f981ed67a69aaf4833168f28a3443096cf6ecdc340fe1f3d4f4fddbda",
+      "bytes": 8398
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\prepare-harness.mjs",
+      "sha256": "892043d63a722ae6531fbd6455125240a8f9c31822d709ebfa833d5cf51047ca",
+      "bytes": 9277
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\prepare.test.mjs",
+      "sha256": "e198d1717634187d48fc0c0213b6697702478de25404f739f9116f714f2919b3",
+      "bytes": 2757
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\red.test.mjs",
+      "sha256": "c6ee76128c5b09ec9570b567ec408850eed419d9dc0b7cdbe1950eeee5f8661a",
+      "bytes": 432
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\report.test.mjs",
+      "sha256": "231a991a63ba8c1848bb7205655b7e5630efac1d20aaf6095451c53d9307e8b2",
+      "bytes": 5415
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\run-checks.py",
+      "sha256": "c65ae3387bd0981dbe4330d26184040d7222456e5c2661d7cba07845e47e5b34",
+      "bytes": 3619
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\runtime-binding.test.mjs",
+      "sha256": "f3462008fbf5f3d0d31a950e9a356272c034fd86336148b1f77e03d7666423bd",
+      "bytes": 2605
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\scheduling.test.mjs",
+      "sha256": "e82b644512af9b528342b0da5a46caae34c180fff7c46562df4af7a402a528de",
+      "bytes": 5645
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\scope-harness.mjs",
+      "sha256": "c40e8be61de8f3a2076a00216fb37fc089dd0468dd4ed0a201e9e73dfe2d3843",
+      "bytes": 2229
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\test-support.mjs",
+      "sha256": "8abb76d2979d3510a33f6f06071869ba48f48630bfc94ba05f8fd1caed0fb5d6",
+      "bytes": 10317
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\prepare-independent-wholeflow-v01.mjs",
+      "sha256": "3758e34b96b9487e326c3d8bb89c708293344dd6702e2d1992a13eba1b4f419f",
+      "bytes": 10883
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\execute-independent-wholeflow-v01.mjs",
+      "sha256": "cd978cf7f4ccc601225597cb95493c0aa44717f18e1277b76b9841c1a548a34d",
+      "bytes": 8735
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\API.md",
+      "sha256": "809523dfa42a079ee83128d02cea74120ddc6075b718c3a74e541c9fc34efad6",
+      "bytes": 4719
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\authorization-template.json",
+      "sha256": "3496a455db6c16c5f40f5b16a6985f1060df48fe35426804ac7e7e95a92f4453",
+      "bytes": 1230
+    }
+  ],
+  "development_failures": {
+    "first_new_suite": {
+      "tests": 54,
+      "pass": 40,
+      "fail": 14
+    },
+    "causes": [
+      "Authored execute fixture omitted new authorization links in plan and permission",
+      "Two test files reused same immutable fixture capture filename",
+      "Expected prepare call order omitted read-only scope check before authorization",
+      "Authored unavailable report row retained obsolete verification display"
+    ],
+    "fix_scope": "Test harnesses/fixture and expectation only; production bytes unchanged between development001 and development002"
+  },
+  "operator_helper_error": "A PowerShell/Python inline quoting error performed no edits; corrected with a dedicated UTF-8 script.",
+  "retained_failure_controller_tests": 42,
+  "retained_failure_controller_new_run": false,
+  "actual_model_calls": 0,
+  "actual_auth_reads": 0,
+  "actual_probe_calls": 0,
+  "actual_evaluation": "not_run",
+  "new_actual_directory_exists": false,
+  "real_prepare": false,
+  "real_execute": false,
+  "independent_external_review": "not_run",
+  "fresh_clone_reproduction": "not_run",
+  "runtime_capacity_recovery": "unverified",
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

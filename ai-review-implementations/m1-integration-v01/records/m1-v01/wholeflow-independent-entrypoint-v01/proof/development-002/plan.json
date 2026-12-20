@@ -1,0 +1,297 @@
+{
+  "scope": "sealed_local_only",
+  "command": [
+    "node",
+    "--experimental-vm-modules",
+    "--no-warnings",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\authorization.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\connection.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\execute.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\prepare.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\report.test.mjs"
+  ],
+  "fixed_test_files": [
+    "authorization.test.mjs",
+    "connection.test.mjs",
+    "execute.test.mjs",
+    "prepare.test.mjs",
+    "report.test.mjs"
+  ],
+  "expected_tests": 54,
+  "repetitions": 1,
+  "automatic_retry": false,
+  "planned_scenarios": [
+    {
+      "name": "authored explicit live scope authorization is source bound and read-only"
+    },
+    {
+      "name": "authorization rejects different frozen source"
+    },
+    {
+      "name": "authorization rejects changed preserved user message"
+    },
+    {
+      "name": "authorization cannot expand R3-B or M1 approval"
+    },
+    {
+      "name": "new preparation binds failure policy to both plan and permission and fresh target"
+    },
+    {
+      "name": "local-only authorization cannot prepare live execution"
+    },
+    {
+      "name": "failure policy refusal prevents actual prepare coordinates"
+    },
+    {
+      "name": "failure policy refusal precedes environment and dispatch"
+    },
+    {
+      "name": "future authorization is reread by execute before environment"
+    },
+    {
+      "name": "final helper rejects missing independent policy in a complete old report"
+    },
+    {
+      "name": "final helper rejects historical scheduling presented as current authority"
+    },
+    {
+      "name": "environment stage imports new inspection worker and keeps probe-only runtime boundary"
+    },
+    {
+      "name": "exact execute awaits async save before validating all156 and exits observation completion zero"
+    },
+    {
+      "name": "execute reports final quality violation separately from completed observations"
+    },
+    {
+      "name": "execute preserves partial unknown counts and exits incomplete nonzero"
+    },
+    {
+      "name": "execute async save rejection preserves actual evaluation calls"
+    },
+    {
+      "name": "execute returned versus saved divergence is unavailable"
+    },
+    {
+      "name": "changed provenance before adoption blocks auth runtime and new driver writes"
+    },
+    {
+      "name": "changed provenance through adoption await blocks environment"
+    },
+    {
+      "name": "fresh adoption refusal blocks auth runtime and output creation"
+    },
+    {
+      "name": "current control refusal blocks environment and driver allocation"
+    },
+    {
+      "name": "new wiring refusal cannot silently use historical runtime"
+    },
+    {
+      "name": "original async preflight refusal blocks environment and driver allocation"
+    },
+    {
+      "name": "report contract drift through save await is detected before completion"
+    },
+    {
+      "name": "unavailable environment preserves observed zero calls without entering the runner"
+    },
+    {
+      "name": "exact prepare preserves original156 plan and binds new A wiring report proof permission"
+    },
+    {
+      "name": "prepare adoption refusal precedes runtime and output creation"
+    },
+    {
+      "name": "prepare original scope reader refuses missing continuity before runtime and writes"
+    },
+    {
+      "name": "prepare requires passed local proof before runtime and writes"
+    },
+    {
+      "name": "prepare requires unchanged four R02 confirmations"
+    },
+    {
+      "name": "prepare rejects scope drift during runtime await before writes"
+    },
+    {
+      "name": "prepare rejects prompt drift during runtime await before writes"
+    },
+    {
+      "name": "prepare rejects source drift during runtime await before writes"
+    },
+    {
+      "name": "prepare refuses an existing actual directory without overwriting it"
+    },
+    {
+      "name": "complete exact156 observations have separate provisional quality and completion results"
+    },
+    {
+      "name": "complete final violations remain observations with product delivery blocked"
+    },
+    {
+      "name": "undetermined final quality remains unknown and excluded from paired comparison"
+    },
+    {
+      "name": "normal holds have no final review and are never zero error quality passes"
+    },
+    {
+      "name": "partial unknown calls and not_run rows remain incomplete without zero filling"
+    },
+    {
+      "name": "returned JSON must equal the saved descriptor bytes"
+    },
+    {
+      "name": "Markdown descriptor tampering is detected after save"
+    },
+    {
+      "name": "missing row cannot satisfy exact156 completeness"
+    },
+    {
+      "name": "duplicate slot cannot substitute a fixed scheduled identity"
+    },
+    {
+      "name": "correct count but permuted actual rows fails fixed order"
+    },
+    {
+      "name": "report status counts must match every current row"
+    },
+    {
+      "name": "recorded validation and continuation must match original executed facts"
+    },
+    {
+      "name": "unavailable current evidence preserves recorded calls and blocks completion"
+    },
+    {
+      "name": "undetermined paired counts cannot be fabricated as zero"
+    },
+    {
+      "name": "final quality failure cannot become product acceptance"
+    },
+    {
+      "name": "valid observation without next independent permission is incomplete"
+    },
+    {
+      "name": "R02 R03 variant comparisons retain every planned position and confirmation"
+    },
+    {
+      "name": "authorization rejects false actual_execution_authority"
+    },
+    {
+      "name": "authorization rejects false live_evaluation"
+    },
+    {
+      "name": "authorization rejects false environment_probe"
+    }
+  ],
+  "source_sha256": {
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\authorization.mjs": "5ee181ac733304439120b9603177b73b193e2f6822504ce7e8daba05032a60de",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\authorization.test.mjs": "b62b1d04d618310cc34f72f417937619eba40f09c4a9c8aaa02a3f59d565a2af",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\connection.test.mjs": "2ca3135bf929fd40ba9a616f21cf019f7ee2f5c83df8e548ac679d207e99f268",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\diagnostic-fixture.mjs": "c910784e08d2b3051fef4b71773fc811734f92b74fce755ec6df70129273e7cf",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\environment.mjs": "d6b969a24b1d106aedc75f36cd4e40eefd666e16f460f3d2f7d2198613ea9a5a",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\execute.test.mjs": "ed1f0d33b9088c6346c6a69fa665e5b5d32e8d8bae9a6048dd7c713aa1cd3ddc",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\final-report.mjs": "1712269765aad85bdadee99763009013f34f7227471043ec8b313ce12f1a5c26",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\orchestration-harness.mjs": "d9bb8d6f981ed67a69aaf4833168f28a3443096cf6ecdc340fe1f3d4f4fddbda",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\prepare-harness.mjs": "892043d63a722ae6531fbd6455125240a8f9c31822d709ebfa833d5cf51047ca",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\prepare.test.mjs": "e198d1717634187d48fc0c0213b6697702478de25404f739f9116f714f2919b3",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\red.test.mjs": "c6ee76128c5b09ec9570b567ec408850eed419d9dc0b7cdbe1950eeee5f8661a",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\report.test.mjs": "231a991a63ba8c1848bb7205655b7e5630efac1d20aaf6095451c53d9307e8b2",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\run-checks.py": "9f690ec6682f4d92e73cb596fa65596262a5f70079b356815cd583caeaeacacb",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\scope-harness.mjs": "c40e8be61de8f3a2076a00216fb37fc089dd0468dd4ed0a201e9e73dfe2d3843",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\test-support.mjs": "8abb76d2979d3510a33f6f06071869ba48f48630bfc94ba05f8fd1caed0fb5d6",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\prepare-independent-wholeflow-v01.mjs": "3758e34b96b9487e326c3d8bb89c708293344dd6702e2d1992a13eba1b4f419f",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\execute-independent-wholeflow-v01.mjs": "cd978cf7f4ccc601225597cb95493c0aa44717f18e1277b76b9841c1a548a34d"
+  },
+  "source_bindings": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\authorization.mjs",
+      "sha256": "5ee181ac733304439120b9603177b73b193e2f6822504ce7e8daba05032a60de",
+      "bytes": 1840
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\authorization.test.mjs",
+      "sha256": "b62b1d04d618310cc34f72f417937619eba40f09c4a9c8aaa02a3f59d565a2af",
+      "bytes": 2127
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\connection.test.mjs",
+      "sha256": "2ca3135bf929fd40ba9a616f21cf019f7ee2f5c83df8e548ac679d207e99f268",
+      "bytes": 3214
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\diagnostic-fixture.mjs",
+      "sha256": "c910784e08d2b3051fef4b71773fc811734f92b74fce755ec6df70129273e7cf",
+      "bytes": 2017
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\environment.mjs",
+      "sha256": "d6b969a24b1d106aedc75f36cd4e40eefd666e16f460f3d2f7d2198613ea9a5a",
+      "bytes": 4829
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\execute.test.mjs",
+      "sha256": "ed1f0d33b9088c6346c6a69fa665e5b5d32e8d8bae9a6048dd7c713aa1cd3ddc",
+      "bytes": 3744
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\final-report.mjs",
+      "sha256": "1712269765aad85bdadee99763009013f34f7227471043ec8b313ce12f1a5c26",
+      "bytes": 13724
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\orchestration-harness.mjs",
+      "sha256": "d9bb8d6f981ed67a69aaf4833168f28a3443096cf6ecdc340fe1f3d4f4fddbda",
+      "bytes": 8398
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\prepare-harness.mjs",
+      "sha256": "892043d63a722ae6531fbd6455125240a8f9c31822d709ebfa833d5cf51047ca",
+      "bytes": 9277
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\prepare.test.mjs",
+      "sha256": "e198d1717634187d48fc0c0213b6697702478de25404f739f9116f714f2919b3",
+      "bytes": 2757
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\red.test.mjs",
+      "sha256": "c6ee76128c5b09ec9570b567ec408850eed419d9dc0b7cdbe1950eeee5f8661a",
+      "bytes": 432
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\report.test.mjs",
+      "sha256": "231a991a63ba8c1848bb7205655b7e5630efac1d20aaf6095451c53d9307e8b2",
+      "bytes": 5415
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\run-checks.py",
+      "sha256": "9f690ec6682f4d92e73cb596fa65596262a5f70079b356815cd583caeaeacacb",
+      "bytes": 3279
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\scope-harness.mjs",
+      "sha256": "c40e8be61de8f3a2076a00216fb37fc089dd0468dd4ed0a201e9e73dfe2d3843",
+      "bytes": 2229
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-entrypoint-v01\\test-support.mjs",
+      "sha256": "8abb76d2979d3510a33f6f06071869ba48f48630bfc94ba05f8fd1caed0fb5d6",
+      "bytes": 10317
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\prepare-independent-wholeflow-v01.mjs",
+      "sha256": "3758e34b96b9487e326c3d8bb89c708293344dd6702e2d1992a13eba1b4f419f",
+      "bytes": 10883
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\execute-independent-wholeflow-v01.mjs",
+      "sha256": "cd978cf7f4ccc601225597cb95493c0aa44717f18e1277b76b9841c1a548a34d",
+      "bytes": 8735
+    }
+  ],
+  "actual_model_calls": 0
+}
