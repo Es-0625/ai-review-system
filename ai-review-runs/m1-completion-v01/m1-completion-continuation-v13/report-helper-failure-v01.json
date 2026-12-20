@@ -1,0 +1,29 @@
+{
+  "schema_version": "M1-REPORT-HELPER-FAILURE-0.1",
+  "status": "failed_then_corrected_in_separate_version",
+  "failed_script": {
+    "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v13/write-terminal-analysis-v01.py",
+    "sha256": "2ecb7330c7baade8e57ae67a200706cfc9ba2004bc5c5920af183986274b1833",
+    "bytes": 14245
+  },
+  "exit_code": 1,
+  "error_type": "AssertionError",
+  "failed_assertion": "b['turns'][-1]['model_status']=='clarify'",
+  "actual_recorded_value": "clarifying",
+  "failure_cause": "Report helper assumed the wrong spelling of the baseline model status.",
+  "evidence": {
+    "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v13/d15-routing-evidence-v01.json",
+    "sha256": "e4b5ce09d739be658cfeb90fb9bdc5e1f98e5e7ff26e59043f99e10d1c8675a4",
+    "bytes": 32013
+  },
+  "documents_written_before_failure": [],
+  "corrected_script": "write-terminal-analysis-v02.py",
+  "original_trial_outputs_modified": false,
+  "original_failed_helper_preserved": true,
+  "additional_model_calls": 0,
+  "experiment_result_regraded": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

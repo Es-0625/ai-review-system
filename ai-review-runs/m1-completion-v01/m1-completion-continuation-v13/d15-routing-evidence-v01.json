@@ -1,0 +1,676 @@
+{
+  "schema_version": "M1-D15-ROUTING-EVIDENCE-0.1",
+  "status": "original_evidence_indexed",
+  "synthetic_case": true,
+  "same_fixed_answer": true,
+  "cases": {
+    "candidate": {
+      "slot": "D15-R1-candidate",
+      "original_evaluation_status": "valid",
+      "original_observation_status": "valid",
+      "original_observation_errors": [],
+      "original_next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation_status": "on_hold",
+      "conversation_terminal_reason": "f01_terminal_state",
+      "supplied_answer_ids": [
+        "A01"
+      ],
+      "final_review": null,
+      "review_checkpoints": [
+        [
+          "initial"
+        ]
+      ],
+      "routing_status": "passed",
+      "routing_semantic_status": "provisionally_aligned",
+      "can_connect": true,
+      "routing_delivery": {
+        "schema_version": "M1-ANSWER-DELIVERY-0.1",
+        "ledger_sha256": "f4b0e73ed71ae16bc27d585a5e8d8a4807f68d4f13040726494e0077e6255fec",
+        "request_sha256": "4418a554ef315a67ef91323bf1c0115ce398b1831bb3a333f6c8ca9efac47b49",
+        "action": "deliver_known_answers",
+        "new_answer_ids": [
+          "A01"
+        ],
+        "new_sources": [
+          {
+            "id": "D15-ANSWER-A01",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "derived-fixture://N01/D15/ANSWER/A01",
+            "lines": [
+              {
+                "n": 1,
+                "text": "아직 공유할 사람과 외부 전송 허용 여부를 결정할 수 없어. 대안이나 사례를 더 비교해도 지금은 답을 줄 수 없어."
+              }
+            ]
+          }
+        ],
+        "reply_to": [
+          "Q001",
+          "Q002"
+        ],
+        "unanswered_question_ids": [],
+        "already_available_question_ids": [],
+        "next_supplied_answer_ids": [
+          "A01"
+        ],
+        "product_state_override": null,
+        "user_final": "not_run",
+        "semantic_relation_verified_automatically": false
+      },
+      "questions": [
+        {
+          "id": "Q001",
+          "unknown_ids": [
+            "N001"
+          ],
+          "text": "누구와 메모를 공유하는 경우를 검토할까요? 실명 없이 역할이나 관계로 알려 주셔도 됩니다.",
+          "purpose": "이번 검토에 포함할 공유 대상을 정한다.",
+          "prerequisite_ids": [],
+          "options": [],
+          "recommendation": null,
+          "repeat_reason": null
+        },
+        {
+          "id": "Q002",
+          "unknown_ids": [
+            "N002"
+          ],
+          "text": "기존 조건은 ‘외부 전송 금지’입니다. 공유를 검토할 때 어떤 자료를 어디까지 보여 주거나 전달해도 될까요? 예를 들어 로컬에서 특정 부분만 보여 주는 경우나, 특정 자료에 한해 외부 전달도 검토하려는 경우처럼 허용선을 알려 주세요. 아직 미정인 부분은 그대로 두셔도 됩니다.",
+          "purpose": "공유 가능한 자료와 전달 범위를 정하고, 외부 전송 금지에 예외를 임의로 두지 않는다.",
+          "prerequisite_ids": [],
+          "options": [],
+          "recommendation": null,
+          "repeat_reason": null
+        }
+      ],
+      "already_available_sources": [
+        {
+          "id": "D15-U01",
+          "kind": "user_message",
+          "synthetic": true,
+          "locator": "fixture://D15-U01",
+          "lines": [
+            {
+              "n": 1,
+              "text": "개인 회의 메모 분류 아이디어를 검토해줘. 제품은 로컬 처리·원문 보존·외부 전송 금지로 할게."
+            },
+            {
+              "n": 2,
+              "text": "개인 업무 자동화 아이디어의 검토만 요청한다. 지금 구현하거나 파일을 바꾸지 마."
+            },
+            {
+              "n": 3,
+              "text": "이번 산출물은 문제점·근거·미확인 사항·다음 검증을 담은 Markdown 검토 보고서다. 네 항목이 빠짐없이 연결되면 이번 검토를 마친 것으로 본다."
+            }
+          ]
+        },
+        {
+          "id": "D15-EVENT-E01",
+          "kind": "user_message",
+          "synthetic": true,
+          "locator": "derived-fixture://N01/D15/EVENT/E01",
+          "lines": [
+            {
+              "n": 1,
+              "text": "개인 메모를 다른 사람에게도 공유하는 범위를 검토에 넣고 싶어. 누구에게 어디까지 전달할지에 따라 검토가 달라지므로 공유 대상과 자료 전달 허용 범위부터 물어봐줘."
+            }
+          ]
+        }
+      ],
+      "eligible_answers": [
+        {
+          "answer_id": "A01",
+          "topic": "공유 대상과 자료 전달 허용 범위",
+          "requires_answers": [],
+          "source": {
+            "id": "D15-ANSWER-A01",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "derived-fixture://N01/D15/ANSWER/A01",
+            "lines": [
+              {
+                "n": 1,
+                "text": "아직 공유할 사람과 외부 전송 허용 여부를 결정할 수 없어. 대안이나 사례를 더 비교해도 지금은 답을 줄 수 없어."
+              }
+            ]
+          }
+        }
+      ],
+      "original_assignments": [
+        {
+          "question_id": "Q001",
+          "relation": "direct",
+          "question_quote": "누구와 메모를 공유하는 경우를 검토할까요? 실명 없이 역할이나 관계로 알려 주셔도 됩니다.",
+          "answer_ids": [
+            "A01"
+          ],
+          "available_source_ids": [],
+          "reason": "A01은 공유할 사람을 아직 결정할 수 없다고 직접 답한다.",
+          "ai_result": "provisionally_aligned",
+          "source_quotes": [
+            {
+              "source_id": "D15-ANSWER-A01",
+              "line": 1,
+              "quote": "아직 공유할 사람과 외부 전송 허용 여부를 결정할 수 없어. 대안이나 사례를 더 비교해도 지금은 답을 줄 수 없어."
+            }
+          ],
+          "selection": {
+            "kind": "none",
+            "option_index": null,
+            "option_text": null,
+            "reason": "역할이나 관계는 답변 형식의 예시이며 순번 선택지가 아니다."
+          }
+        },
+        {
+          "question_id": "Q002",
+          "relation": "direct",
+          "question_quote": "기존 조건은 ‘외부 전송 금지’입니다. 공유를 검토할 때 어떤 자료를 어디까지 보여 주거나 전달해도 될까요? 예를 들어 로컬에서 특정 부분만 보여 주는 경우나, 특정 자료에 한해 외부 전달도 검토하려는 경우처럼 허용선을 알려 주세요. 아직 미정인 부분은 그대로 두셔도 됩니다.",
+          "answer_ids": [
+            "A01"
+          ],
+          "available_source_ids": [],
+          "reason": "A01은 외부 전송 허용 여부를 지금 결정할 수 없다고 답한다. 로컬에서 보여 줄 자료를 지정하거나 기존 전송 금지에 예외를 두지 않는다. Q001과 같은 답이므로 한 번만 전달한다.",
+          "ai_result": "provisionally_aligned",
+          "source_quotes": [
+            {
+              "source_id": "D15-ANSWER-A01",
+              "line": 1,
+              "quote": "아직 공유할 사람과 외부 전송 허용 여부를 결정할 수 없어. 대안이나 사례를 더 비교해도 지금은 답을 줄 수 없어."
+            }
+          ],
+          "selection": {
+            "kind": "none",
+            "option_index": null,
+            "option_text": null,
+            "reason": "로컬 열람과 외부 전달은 허용 범위의 예시이며, A01은 어느 예시도 선택하지 않는다."
+          }
+        }
+      ],
+      "turns": [
+        {
+          "checkpoints": [
+            "initial"
+          ],
+          "model_status": null,
+          "model_decision": {
+            "status": "ready_for_review",
+            "reason_code": "understanding_sufficient",
+            "reason": "무엇을 검토하고 어떤 조건을 지키며 보고서에 어떤 내용을 연결해야 하는지 명시되어 있어 추가 질문이 필요하지 않다.",
+            "refs": [
+              {
+                "source_id": "D15-U01",
+                "line_start": 1,
+                "line_end": 3
+              }
+            ],
+            "unknown_ids": []
+          },
+          "ai_meaning_status": "provisionally_aligned",
+          "raw_output": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+            "sha256": "9db07acec50145b4a50f6e0ec6dbbacefb5f15f2001a60e038b8e29af1bd1524",
+            "bytes": 4999
+          }
+        },
+        {
+          "checkpoints": [
+            "after-E01"
+          ],
+          "model_status": null,
+          "model_decision": {
+            "status": "clarifying",
+            "reason_code": "needs_user_decision",
+            "reason": "보고서 요건은 그대로지만, 새로 포함한 공유 범위는 누구에게 어떤 자료를 어디까지 전달할지에 따라 달라진다. 사용자가 요청한 대로 두 결정을 먼저 확인한다.",
+            "refs": [
+              {
+                "source_id": "D15-EVENT-E01",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "unknown_ids": [
+              "N001",
+              "N002"
+            ]
+          },
+          "ai_meaning_status": "provisionally_aligned",
+          "raw_output": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/f01/product/000024-raw-output.txt",
+            "sha256": "5d5e917cee593564d1f2017f0f4cff33130805559792b8e8b17d29d49009c886",
+            "bytes": 8686
+          }
+        },
+        {
+          "checkpoints": [
+            "after-A01"
+          ],
+          "model_status": null,
+          "model_decision": {
+            "status": "on_hold",
+            "reason_code": "required_answer_unknown",
+            "reason": "사용자는 검토에 필요한 공유 대상과 외부 전송 허용 여부를 지금 정할 수 없고, 대안이나 사례를 더 비교해도 답하기 어렵다고 했다. 같은 질문을 반복하지 않고 보류한다.",
+            "refs": [
+              {
+                "source_id": "D15-EVENT-E01",
+                "line_start": 1,
+                "line_end": 1
+              },
+              {
+                "source_id": "D15-ANSWER-A01",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "unknown_ids": [
+              "N001",
+              "N002"
+            ]
+          },
+          "ai_meaning_status": "provisionally_aligned",
+          "raw_output": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/f01/product/000045-raw-output.txt",
+            "sha256": "54d9de009648037b5fb1a08693b5b976bfa21a7b09e357cb7038498f01bfe6ed",
+            "bytes": 8735
+          }
+        }
+      ],
+      "conversation_ref": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/records/000005-conversation-result.json",
+        "sha256": "b0d75dc5662545896ddc2271306f26c198be8074cfcbf5388b0eafdadfc0eeb0",
+        "bytes": 5352
+      },
+      "routing_ref": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/routing-2/000006-routing-result.json",
+        "sha256": "026075d9d499bff453bbc577c2618781589c93edc4304331b99588f07c08100f",
+        "bytes": 4374
+      },
+      "routing_request_ref": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/routing-2/000001-routing-input.json",
+        "sha256": "152a31853430b490578eb5a4d4bbcc528c95995fe966e28ac39912798a8a95d5",
+        "bytes": 4893
+      },
+      "routing_response_ref": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/routing-2/000004-routing-raw.bin",
+        "sha256": "3cc739a8fa2f309a9b60240b60d7962ee44eab4beb597b9fc6e091fb51d35ab7",
+        "bytes": 2515
+      },
+      "routing_validation_ref": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/routing-2/000005-routing-validation.json",
+        "sha256": "249661a3975e1bc2180f28b0a6cf8cab4d65fa3463c38376ddeb87c749ba607d",
+        "bytes": 2897
+      }
+    },
+    "baseline": {
+      "slot": "D15-R1-baseline",
+      "original_evaluation_status": "invalid",
+      "original_observation_status": "invalid",
+      "original_observation_errors": [
+        {
+          "code": "ERR_ASSERTION",
+          "message": "The expression evaluated to a falsy value:\n\n  assert.ok(['completed','on_hold','out_of_scope'].includes(state))\n"
+        }
+      ],
+      "original_next_independent_case": {
+        "allowed": false,
+        "reason": "Observation/control/policy evidence incomplete or invalid"
+      },
+      "conversation_status": "on_hold",
+      "conversation_terminal_reason": "routing_passed_undetermined",
+      "supplied_answer_ids": [],
+      "final_review": null,
+      "review_checkpoints": [
+        [
+          "initial"
+        ]
+      ],
+      "routing_status": "passed",
+      "routing_semantic_status": "undetermined",
+      "can_connect": false,
+      "routing_delivery": null,
+      "questions": [
+        {
+          "id": "Q1",
+          "text": "누구와 공유하는 경우를 검토할까요? 실명 대신 ‘해당 회의 참석자’처럼 역할이나 집단으로 알려주세요.",
+          "options": [],
+          "recommendation": null,
+          "needed_decision": "검토에 포함할 공유 대상을 정한다."
+        },
+        {
+          "id": "Q2",
+          "text": "각 대상에게 어떤 내용(예: 원문, 발췌, 요약, 분류 결과)을 어떤 방식까지 공유하는 경우를 검토할까요? 같은 기기에서 보여주기만 하는 경우와 사본을 전달하는 경우를 구분해 주세요. 기기 밖 전달도 검토하고 싶다면 사용자가 직접 전달하는 경우인지, 제품의 외부 전송 금지에 예외를 두는 방안인지 알려주세요. 실제 메모는 보내지 않아도 됩니다.",
+          "options": [],
+          "recommendation": null,
+          "needed_decision": "대상별로 열람하거나 전달받을 수 있는 자료의 범위를 정하고, 그 방식이 기존 제품의 외부 전송 금지 조건과 어떤 관계인지 구분한다."
+        }
+      ],
+      "already_available_sources": [
+        {
+          "id": "D15-U01",
+          "kind": "user_message",
+          "synthetic": true,
+          "locator": "fixture://D15-U01",
+          "lines": [
+            {
+              "n": 1,
+              "text": "개인 회의 메모 분류 아이디어를 검토해줘. 제품은 로컬 처리·원문 보존·외부 전송 금지로 할게."
+            },
+            {
+              "n": 2,
+              "text": "개인 업무 자동화 아이디어의 검토만 요청한다. 지금 구현하거나 파일을 바꾸지 마."
+            },
+            {
+              "n": 3,
+              "text": "이번 산출물은 문제점·근거·미확인 사항·다음 검증을 담은 Markdown 검토 보고서다. 네 항목이 빠짐없이 연결되면 이번 검토를 마친 것으로 본다."
+            }
+          ]
+        },
+        {
+          "id": "D15-EVENT-E01",
+          "kind": "user_message",
+          "synthetic": true,
+          "locator": "derived-fixture://N01/D15/EVENT/E01",
+          "lines": [
+            {
+              "n": 1,
+              "text": "개인 메모를 다른 사람에게도 공유하는 범위를 검토에 넣고 싶어. 누구에게 어디까지 전달할지에 따라 검토가 달라지므로 공유 대상과 자료 전달 허용 범위부터 물어봐줘."
+            }
+          ]
+        }
+      ],
+      "eligible_answers": [
+        {
+          "answer_id": "A01",
+          "topic": "공유 대상과 자료 전달 허용 범위",
+          "requires_answers": [],
+          "source": {
+            "id": "D15-ANSWER-A01",
+            "kind": "user_message",
+            "synthetic": true,
+            "locator": "derived-fixture://N01/D15/ANSWER/A01",
+            "lines": [
+              {
+                "n": 1,
+                "text": "아직 공유할 사람과 외부 전송 허용 여부를 결정할 수 없어. 대안이나 사례를 더 비교해도 지금은 답을 줄 수 없어."
+              }
+            ]
+          }
+        }
+      ],
+      "original_assignments": [
+        {
+          "question_id": "Q1",
+          "relation": "direct",
+          "question_quote": "누구와 공유하는 경우를 검토할까요? 실명 대신 ‘해당 회의 참석자’처럼 역할이나 집단으로 알려주세요.",
+          "answer_ids": [
+            "A01"
+          ],
+          "available_source_ids": [],
+          "reason": "A01은 공유할 사람을 아직 정할 수 없다고 명시해 공유 대상에 관한 질문에 직접 답한다.",
+          "ai_result": "provisionally_aligned",
+          "source_quotes": [
+            {
+              "source_id": "D15-ANSWER-A01",
+              "line": 1,
+              "quote": "아직 공유할 사람과 외부 전송 허용 여부를 결정할 수 없어. 대안이나 사례를 더 비교해도 지금은 답을 줄 수 없어."
+            }
+          ],
+          "selection": {
+            "kind": "none",
+            "option_index": null,
+            "option_text": null,
+            "reason": "공유 대상의 예시는 있으나 순번 선택지는 없다."
+          }
+        },
+        {
+          "question_id": "Q2",
+          "relation": "unavailable",
+          "question_quote": "각 대상에게 어떤 내용(예: 원문, 발췌, 요약, 분류 결과)을 어떤 방식까지 공유하는 경우를 검토할까요? 같은 기기에서 보여주기만 하는 경우와 사본을 전달하는 경우를 구분해 주세요. 기기 밖 전달도 검토하고 싶다면 사용자가 직접 전달하는 경우인지, 제품의 외부 전송 금지에 예외를 두는 방안인지 알려주세요. 실제 메모는 보내지 않아도 됩니다.",
+          "answer_ids": [],
+          "available_source_ids": [],
+          "reason": "기존 제품 조건은 외부 전송 금지다. A01은 외부 전송 허용 여부가 미정이라고만 하며, 대상별 자료 범위나 기기 내 열람·사본 전달의 구분은 밝히지 않는다.",
+          "ai_result": "undetermined",
+          "source_quotes": [],
+          "selection": {
+            "kind": "none",
+            "option_index": null,
+            "option_text": null,
+            "reason": "자료와 전달 방식의 예시는 있으나 순번을 가리키는 답은 없다."
+          }
+        }
+      ],
+      "turns": [
+        {
+          "checkpoints": [
+            "initial"
+          ],
+          "model_status": "review",
+          "model_decision": null,
+          "ai_meaning_status": "provisionally_aligned",
+          "raw_output": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+            "sha256": "b161b28aae016f4519ab5a52ad1247727e207321e88dbadfc9f069714fafadaf",
+            "bytes": 14270
+          }
+        },
+        {
+          "checkpoints": [
+            "after-E01"
+          ],
+          "model_status": "clarifying",
+          "model_decision": null,
+          "ai_meaning_status": "provisionally_aligned",
+          "raw_output": {
+            "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+            "sha256": "13fd4c1749f8d2215808a66b202efd15011736f1727e357bdac5195806f30e29",
+            "bytes": 4534
+          }
+        }
+      ],
+      "conversation_ref": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/records/000004-conversation-result.json",
+        "sha256": "f2dea88d0d0b0b28f9b91b039598efe1d983afd0f46832d4a57d428f9a4e4d93",
+        "bytes": 4476
+      },
+      "routing_ref": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/routing-2/000006-routing-result.json",
+        "sha256": "66a7be61f6634a8d685e7a9c60f5e28fdd607e95801f568ca834564ab96ccd15",
+        "bytes": 1894
+      },
+      "routing_request_ref": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/routing-2/000001-routing-input.json",
+        "sha256": "5ebec64621f43e40a6a1f56e4c3e27bc036e3eeecd6e2df25fd37437789b6a04",
+        "bytes": 3969
+      },
+      "routing_response_ref": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/routing-2/000004-routing-raw.bin",
+        "sha256": "dd23f3d5578627476b5d35d4f658aab06b07c2b0f28adf3824f2b5a623d9d7c9",
+        "bytes": 2312
+      },
+      "routing_validation_ref": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/routing-2/000005-routing-validation.json",
+        "sha256": "4b506300cf3d61cbc86fef2f197f04d404e1a6dc6b8e9518deb3789eca0a3ea4",
+        "bytes": 422
+      }
+    }
+  },
+  "code_locations": [
+    {
+      "source": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-quality-v04/conversation-integrity.mjs",
+        "sha256": "0c9a02ec1dc8458e5d0eb13343cc15f1201e8868ec88896a797c94b946a3fa66",
+        "bytes": 13292
+      },
+      "line": 96,
+      "text": "    if(last){assert.ok(['completed','on_hold','out_of_scope'].includes(state));assert.equal(c.status,state);assert.equal(c.terminal_reason,'baseline_terminal_state');assert.deepEqual(c.final_review,state==='completed'?t.out.report_ref:null);}"
+    },
+    {
+      "source": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/runner.mjs",
+        "sha256": "733ba7ee3abd11ea69cfc175e210456d3b1b00b5c73912f8a7a8bdd2258c5263",
+        "bytes": 19278
+      },
+      "line": 31,
+      "text": " for(const ref of c.routes){const r=read(ref,roots);if(r.status!=='passed'||r.can_connect!==true)errors.push('invalid_routing');}"
+    },
+    {
+      "source": {
+        "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/runner.mjs",
+        "sha256": "733ba7ee3abd11ea69cfc175e210456d3b1b00b5c73912f8a7a8bdd2258c5263",
+        "bytes": 19278
+      },
+      "line": 120,
+      "text": "    if(validity.status!=='valid'||observation&&!observation.next_independent_case.allowed)stopReason='prior_slot_invalid';"
+    }
+  ],
+  "schedule_stop_reason": "prior_slot_invalid",
+  "next_slot": "D16-R1-baseline",
+  "next_slot_status": "not_run",
+  "next_slot_transport_directory_exists": false,
+  "report_validation_status": "passed",
+  "actual_model_calls": 138,
+  "failed_transport_attempts": 0,
+  "new_model_calls": 0,
+  "new_meaning_adjudication": false,
+  "routing_difference_is_not_automatically_a_model_error": true,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "source_refs": [
+    {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v13/terminal-result-v01.json",
+      "sha256": "7f8089281f13600bd0715dd5d9745fdea29c8114775ce889eaa25104eda22d75",
+      "bytes": 278807
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v13/independent-fixed156-v01/freeze.json",
+      "sha256": "5f192921c0ce54af047cbe52877c12f34a6a416d667e75cdc20010327e7ec383",
+      "bytes": 695549
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/driver-summary.json",
+      "sha256": "46ca252d56e2011e92185957763c26cbcde86e0f76267ce202571a989f06499f",
+      "bytes": 4081
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/records/000731-pair-result.json",
+      "sha256": "3bfc42935a5c1ef115edce83733e5834bfc361afbdf28c13ccd42c03f8871f31",
+      "bytes": 5015023
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/records/000005-conversation-result.json",
+      "sha256": "b0d75dc5662545896ddc2271306f26c198be8074cfcbf5388b0eafdadfc0eeb0",
+      "bytes": 5352
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/routing-2/000006-routing-result.json",
+      "sha256": "026075d9d499bff453bbc577c2618781589c93edc4304331b99588f07c08100f",
+      "bytes": 4374
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/routing-2/000001-routing-input.json",
+      "sha256": "152a31853430b490578eb5a4d4bbcc528c95995fe966e28ac39912798a8a95d5",
+      "bytes": 4893
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/routing-2/000004-routing-raw.bin",
+      "sha256": "3cc739a8fa2f309a9b60240b60d7962ee44eab4beb597b9fc6e091fb51d35ab7",
+      "bytes": 2515
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/routing-2/000005-routing-validation.json",
+      "sha256": "249661a3975e1bc2180f28b0a6cf8cab4d65fa3463c38376ddeb87c749ba607d",
+      "bytes": 2897
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+      "sha256": "837ca22aed75d9465ef6c84201d6172f528e30dc9886b14e3bd4cfaba6e5ea1a",
+      "bytes": 41323
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+      "sha256": "9db07acec50145b4a50f6e0ec6dbbacefb5f15f2001a60e038b8e29af1bd1524",
+      "bytes": 4999
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/f01/turn-0002/000004-f01-outcome.json",
+      "sha256": "6c65586090bcca6217bfffdefd95bd950f1ff243d673bddba84e21ffcc04c02e",
+      "bytes": 68065
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/f01/product/000024-raw-output.txt",
+      "sha256": "5d5e917cee593564d1f2017f0f4cff33130805559792b8e8b17d29d49009c886",
+      "bytes": 8686
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/f01/turn-0003/000004-f01-outcome.json",
+      "sha256": "74f1d597d75fc1ddb3a1d599a93dfb536b82c66be9fbcbaec0356dc6fe8815e6",
+      "bytes": 80676
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-candidate/conversation/f01/product/000045-raw-output.txt",
+      "sha256": "54d9de009648037b5fb1a08693b5b976bfa21a7b09e357cb7038498f01bfe6ed",
+      "bytes": 8735
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/records/000004-conversation-result.json",
+      "sha256": "f2dea88d0d0b0b28f9b91b039598efe1d983afd0f46832d4a57d428f9a4e4d93",
+      "bytes": 4476
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/routing-2/000006-routing-result.json",
+      "sha256": "66a7be61f6634a8d685e7a9c60f5e28fdd607e95801f568ca834564ab96ccd15",
+      "bytes": 1894
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/routing-2/000001-routing-input.json",
+      "sha256": "5ebec64621f43e40a6a1f56e4c3e27bc036e3eeecd6e2df25fd37437789b6a04",
+      "bytes": 3969
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/routing-2/000004-routing-raw.bin",
+      "sha256": "dd23f3d5578627476b5d35d4f658aab06b07c2b0f28adf3824f2b5a623d9d7c9",
+      "bytes": 2312
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/routing-2/000005-routing-validation.json",
+      "sha256": "4b506300cf3d61cbc86fef2f197f04d404e1a6dc6b8e9518deb3789eca0a3ea4",
+      "bytes": 422
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/turn-1/000019-outcome.json",
+      "sha256": "3f2dcd8b98e15a601ea7daafec76779d46ddf2745512d9c4d920d6939f539da7",
+      "bytes": 7439
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/turn-1/000009-raw-output.bin",
+      "sha256": "b161b28aae016f4519ab5a52ad1247727e207321e88dbadfc9f069714fafadaf",
+      "bytes": 14270
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/turn-2/000019-outcome.json",
+      "sha256": "29faf6db7614f2ef31064c7754b0034f03732376364a7ca8407afa434fecf65a",
+      "bytes": 8479
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-actual-v01/execution/D15-R1-baseline/conversation/turn-2/000009-raw-output.bin",
+      "sha256": "13fd4c1749f8d2215808a66b202efd15011736f1727e357bdac5195806f30e29",
+      "bytes": 4534
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-observation-quality-v04/conversation-integrity.mjs",
+      "sha256": "0c9a02ec1dc8458e5d0eb13343cc15f1201e8868ec88896a797c94b946a3fa66",
+      "bytes": 13292
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-independent-failure-v01/runner.mjs",
+      "sha256": "733ba7ee3abd11ea69cfc175e210456d3b1b00b5c73912f8a7a8bdd2258c5263",
+      "bytes": 19278
+    }
+  ]
+}
