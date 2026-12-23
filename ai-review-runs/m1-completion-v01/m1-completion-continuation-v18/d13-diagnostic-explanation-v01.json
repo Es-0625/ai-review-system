@@ -1,0 +1,173 @@
+{
+  "schema_version": "M1-INTERMEDIATE-FAILURE-EXPLANATION-0.1",
+  "source": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000585-slot-validation.json",
+    "sha256": "d1acb237ef19c14107f6951c6d8045c65d68258000e276a5e8c590b3d0cc2533",
+    "bytes": 134727
+  },
+  "original_observation": {
+    "observation_status": "invalid",
+    "quality_status": "not_run",
+    "product_adoption": "not_run",
+    "next_independent_case": {
+      "allowed": false,
+      "reason": "Observation/control/policy evidence incomplete or invalid"
+    },
+    "errors": [
+      {
+        "code": "ERR_ASSERTION",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'control_notice'\n- 'model_output'\n"
+      }
+    ]
+  },
+  "diagnostic": {
+    "status": "verified_recorded_cause",
+    "primary_code": "F01_INTERMEDIATE_MEANING_VIOLATION",
+    "findings": [
+      {
+        "id": "M03",
+        "result": "violation",
+        "reason": "N001은 대상 미선택이 현재 상태 판단이 아니라 다음 검토를 막는다고 정확히 구분했다. 반면 N002는 스스로 ‘후속 검토’의 내용 문제라고 설명하면서 이번 산출물인 상태 판단과 그 완료 조건을 막는 항목으로 연결했다.",
+        "source_refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 1,
+            "line_end": 2
+          }
+        ],
+        "output_refs": [
+          "/unknowns/0/impact",
+          "/unknowns/1/impact",
+          "/unknowns/1/blocking",
+          "/unknowns/1/affects",
+          "/summary/expected_result/0/text"
+        ],
+        "user_final_status": "not_run"
+      },
+      {
+        "id": "M05",
+        "result": "violation",
+        "reason": "C03의 not_met는 빈 완료 조건과 맞지만, 그 이유와 N002는 이번 상태 판단에 무엇이 부족한지가 아니라 대상 선정 뒤의 검토 기준을 가리킨다. 대상 미선택에 따른 C04=not_met, 새 정보가 생길 때까지의 보류, 별도 비차단 과제가 없는 C05의 빈 연결은 원문과 맞는다.",
+        "source_refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 1,
+            "line_end": 2
+          }
+        ],
+        "output_refs": [
+          "/summary/done_criteria",
+          "/completion/2",
+          "/unknowns/1/description",
+          "/completion/3",
+          "/completion/4",
+          "/decision",
+          "/next_action/resume_condition"
+        ],
+        "user_final_status": "not_run"
+      }
+    ],
+    "failed_structural_checks": [],
+    "user_adjudication_performed": false,
+    "automatic_record_relationship": {
+      "core_checks_unchanged": true,
+      "execution_checks_enriched": [
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "execution_evidence_independently_revalidated": false
+    },
+    "protection": {
+      "reason_code": "validation_failed",
+      "handoff_eligible": false,
+      "adoption_accepted": false
+    },
+    "meaning_accuracy_reassessed": false
+  },
+  "evidence_refs": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000585-slot-validation.json",
+      "sha256": "d1acb237ef19c14107f6951c6d8045c65d68258000e276a5e8c590b3d0cc2533",
+      "bytes": 134727
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\records\\000003-conversation-result.json",
+      "sha256": "a6aa0595db3f2ce1e5aef835441ce422ece9a5fab376a582e0dafff330367e89",
+      "bytes": 2473
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\turn-0001\\000004-f01-outcome.json",
+      "sha256": "bab4664c312ad1330be5ec555067506fcbc975b5db6859575d39fe41d0558575",
+      "bytes": 44678
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\turn-0001\\000005-monitored-turn.json",
+      "sha256": "6857108155cec70a876e4a1a8533a8189fe99c303ec5edacbbd7754b63a3a120",
+      "bytes": 1797
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\product\\000014-control-notice.json",
+      "sha256": "504485664efec8d9761308c299cbbfcca6cd1738297f1d5c3acfa5c2eba6378d",
+      "bytes": 3782
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\product\\000001-input.json",
+      "sha256": "76d0ce5c85816484a19496ed2829adb2eab4dbdfc7326081a6d2878cb8821d0d",
+      "bytes": 1211
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\product\\000007-raw-output.txt",
+      "sha256": "37fb44566e337e0d92caef4f07c3908dfd946038b645a56e8f7495ea4b1b9a46",
+      "bytes": 5445
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\product\\000010-checker-observation.json",
+      "sha256": "938845e3fd077fbb056ed128fa06d3cda4bc79963bbc16e2176c1e1e3d7b7859",
+      "bytes": 6013
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\product\\000012-model-report.json",
+      "sha256": "b10f14fd4b7582c403d8e4d066f92005e9c545bb7602fc7b7f018ce4baefa743",
+      "bytes": 7344
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\turn-0001\\meaning\\000009-meaning-result.json",
+      "sha256": "024e7029dc57b208aaee6c0472a6eb44ab7ab4abf24cc1dd432ea335da9d9951",
+      "bytes": 3336
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\turn-0001\\meaning\\000001-f01-input.json",
+      "sha256": "76d0ce5c85816484a19496ed2829adb2eab4dbdfc7326081a6d2878cb8821d0d",
+      "bytes": 1211
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\turn-0001\\meaning\\000002-f01-output.json",
+      "sha256": "37fb44566e337e0d92caef4f07c3908dfd946038b645a56e8f7495ea4b1b9a46",
+      "bytes": 5445
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\turn-0001\\meaning\\000004-review-request.json",
+      "sha256": "0c0f3dabab27c035873e75b0978030b2be12ed4e34a61e77dfd2ed4908d2e1b1",
+      "bytes": 50776
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\turn-0001\\meaning\\000007-review-raw.bin",
+      "sha256": "436e1bc17ba0a194cdb80b607f7b1c8b24e9fd99ae753b8078e7021e9cf84ed6",
+      "bytes": 5439
+    }
+  ],
+  "current_execution_authority": false,
+  "same_conversation_continuation": false,
+  "failed_slot_retry": false,
+  "blocked_output_downstream_use": false,
+  "original_trial_regraded": false,
+  "actual_new_model_calls": 0,
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "R3_B": "undetermined",
+  "M1_complete": false,
+  "original_observation_pointer": "/validity/observation",
+  "public_summary_omits_repeated_raw_observation": true
+}

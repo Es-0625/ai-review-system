@@ -1,0 +1,57 @@
+{
+  "schema_version": "M1-D13-SCOPED-USER-CONFIRMATION-0.1",
+  "status": "confirmed_scoped_only",
+  "source": "explicit_current_conversation_user_reply",
+  "user_reply_record": {
+    "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v18/USER-CONFIRMATION-v01.md",
+    "sha256": "00316077813d4678a5913fe28b80a81d34565f46c475c0d51810621616cef557",
+    "bytes": 1559
+  },
+  "subject_input": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-boundary-preparation-v03/actual-v01/execution/D13-R1-candidate/conversation/f01/product/000001-input.json",
+    "sha256": "76d0ce5c85816484a19496ed2829adb2eab4dbdfc7326081a6d2878cb8821d0d",
+    "bytes": 1211
+  },
+  "subject_output": {
+    "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-boundary-preparation-v03/actual-v01/execution/D13-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+    "sha256": "37fb44566e337e0d92caef4f07c3908dfd946038b645a56e8f7495ea4b1b9a46",
+    "bytes": 5445
+  },
+  "items": [
+    {
+      "id": "D13-U01",
+      "user_response": "이 원출력의 보류·질문 없음만 적절하다고 확인",
+      "status": "confirmed",
+      "scope": [
+        "/decision/status",
+        "/decision/reason_code",
+        "/questions"
+      ],
+      "approved_values": [
+        "on_hold",
+        "no_information_gain",
+        []
+      ]
+    },
+    {
+      "id": "D13-U02",
+      "user_response": "이 연결을 단계별로 구분하는 보완 권고에 동의",
+      "status": "confirmed_relation_repair_only",
+      "scope": [
+        "N002 affects/impact link to current expected_result/done_criteria",
+        "F01-C03 reason using that future condition"
+      ],
+      "C03_value_change_approved": false,
+      "delete_future_unknown_approved": false
+    }
+  ],
+  "historical_trial_regraded": false,
+  "future_outputs_confirmed": false,
+  "whole_report_confirmed": false,
+  "execution_authority": false,
+  "stop_policy_changed": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

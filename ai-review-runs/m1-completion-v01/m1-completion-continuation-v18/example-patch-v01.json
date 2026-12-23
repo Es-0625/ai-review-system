@@ -1,0 +1,36 @@
+{
+  "source_output": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\f01\\product\\000007-raw-output.txt",
+    "sha256": "37fb44566e337e0d92caef4f07c3908dfd946038b645a56e8f7495ea4b1b9a46",
+    "bytes": 5445
+  },
+  "synthetic_development_variant": true,
+  "changes": [
+    {
+      "path": "/unknowns/1/affects",
+      "before": [
+        "expected_result",
+        "done_criteria"
+      ],
+      "after": []
+    },
+    {
+      "path": "/unknowns/1/impact",
+      "before": "현재 상태 판단과 달리, 후속 검토가 무엇에 답해야 충분한지는 아직 정할 수 없다.",
+      "after": "대상 선정 뒤의 검토 준비에는 미확인으로 남는다. 현재 상태 판단의 산출물이나 완료 조건에 직접 연결하지 않는다."
+    },
+    {
+      "path": "/completion/2/reason",
+      "before": "현재 요청한 결과는 상태 판단이다. 이후 아이디어 검토 결과가 어떤 내용에 답해야 하는지는 제시되지 않았다.",
+      "after": "원문은 현재 상태 판단을 요청했지만 그 판단에 포함되어야 할 별도의 내용상 완료 조건은 제시하지 않았다. 후속 검토 기준의 미정과 구분한다."
+    },
+    {
+      "path": "/completion/2/unknown_ids",
+      "before": [
+        "N002"
+      ],
+      "after": []
+    }
+  ],
+  "not_frozen_gold": true
+}
