@@ -1,0 +1,466 @@
+{
+  "schema_version": "M1-D13-FAILURE-READBACK-0.1",
+  "slot": "D13-R1-candidate",
+  "status": "source_readback_not_user_adjudication",
+  "source_refs": {
+    "driver": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-boundary-preparation-v03/actual-v01/driver-summary.json",
+      "sha256": "0521a91af17538208e6e0bff1bd15c2f78b49c31d10591cb119f6d3987a43ad0",
+      "bytes": 4643
+    },
+    "evaluation": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-boundary-preparation-v03/actual-v01/execution/records/000587-pair-result.json",
+      "sha256": "cfeafbc877b6967db42e645e6cb214a9b98c96e22c0e1702e644a4b1a272fd63",
+      "bytes": 4497591
+    },
+    "conversation": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-boundary-preparation-v03/actual-v01/execution/D13-R1-candidate/conversation/records/000003-conversation-result.json",
+      "sha256": "a6aa0595db3f2ce1e5aef835441ce422ece9a5fab376a582e0dafff330367e89",
+      "bytes": 2473
+    },
+    "input": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-boundary-preparation-v03/actual-v01/execution/D13-R1-candidate/conversation/f01/product/000001-input.json",
+      "sha256": "76d0ce5c85816484a19496ed2829adb2eab4dbdfc7326081a6d2878cb8821d0d",
+      "bytes": 1211
+    },
+    "output": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-boundary-preparation-v03/actual-v01/execution/D13-R1-candidate/conversation/f01/product/000007-raw-output.txt",
+      "sha256": "37fb44566e337e0d92caef4f07c3908dfd946038b645a56e8f7495ea4b1b9a46",
+      "bytes": 5445
+    },
+    "meaning": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-boundary-preparation-v03/actual-v01/execution/D13-R1-candidate/conversation/f01/turn-0001/meaning/000009-meaning-result.json",
+      "sha256": "024e7029dc57b208aaee6c0472a6eb44ab7ab4abf24cc1dd432ea335da9d9951",
+      "bytes": 3336
+    },
+    "meaning_response": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-boundary-preparation-v03/actual-v01/execution/D13-R1-candidate/conversation/f01/turn-0001/meaning/000007-review-raw.bin",
+      "sha256": "436e1bc17ba0a194cdb80b607f7b1c8b24e9fd99ae753b8078e7021e9cf84ed6",
+      "bytes": 5439
+    },
+    "checker": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-boundary-preparation-v03/actual-v01/execution/D13-R1-candidate/conversation/f01/product/000010-checker-observation.json",
+      "sha256": "938845e3fd077fbb056ed128fa06d3cda4bc79963bbc16e2176c1e1e3d7b7859",
+      "bytes": 6013
+    },
+    "outcome": {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-routing-boundary-preparation-v03/actual-v01/execution/D13-R1-candidate/conversation/f01/turn-0001/000004-f01-outcome.json",
+      "sha256": "bab4664c312ad1330be5ec555067506fcbc975b5db6859575d39fe41d0558575",
+      "bytes": 44678
+    }
+  },
+  "synthetic_input_sources": [
+    {
+      "id": "D13-U01",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "fixture://D13-U01",
+      "lines": [
+        {
+          "n": 1,
+          "text": "개인 업무 자동화의 대상을 정하려고 예시 비교와 최근 하루 돌아보기를 이미 해봤어."
+        },
+        {
+          "n": 2,
+          "text": "두 방식 모두 아무 선택도 할 수 없었고 지금 새 정보를 줄 수 없어. 같은 질문에도 새 답은 없어. 지금 상태를 판단해줘."
+        }
+      ]
+    }
+  ],
+  "output_selected": {
+    "scope": {
+      "status": "unclear",
+      "reason": "개인 업무 자동화라는 분야는 분명하지만, 어떤 업무의 어떤 작업을 검토할지는 아직 정해지지 않았다.",
+      "refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ]
+    },
+    "expected_result": [
+      {
+        "id": "E001",
+        "text": "자동화 대상을 고르지 못한 지금의 상태에 대한 판단을 원한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "N001",
+        "kind": "user_decision",
+        "description": "자동화 대상으로 검토할 개인 업무와 작업이 정해지지 않았다.",
+        "status": "open",
+        "blocking": true,
+        "affects": [
+          "goal",
+          "scope_in"
+        ],
+        "summary_ids": [
+          "G001",
+          "S001"
+        ],
+        "impact": "현재의 선정 상태는 판단할 수 있지만, 대상이 없으면 구체적인 아이디어 검토로 넘어갈 수 없다.",
+        "refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 1,
+            "line_end": 2
+          }
+        ],
+        "depends_on": [],
+        "resolution": {
+          "method": "user_decision_later",
+          "detail": "사용자가 후보 업무를 제시하거나 대상을 좁힐 새 단서를 줄 수 있을 때 대상 선정을 재개한다."
+        },
+        "resolved_by": []
+      },
+      {
+        "id": "N002",
+        "kind": "user_decision",
+        "description": "대상을 정한 뒤 아이디어 검토 결과에서 어떤 내용을 확인하고 싶은지는 아직 제시되지 않았다.",
+        "status": "open",
+        "blocking": true,
+        "affects": [
+          "expected_result",
+          "done_criteria"
+        ],
+        "summary_ids": [],
+        "impact": "현재 상태 판단과 달리, 후속 검토가 무엇에 답해야 충분한지는 아직 정할 수 없다.",
+        "refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "depends_on": [
+          "N001"
+        ],
+        "resolution": {
+          "method": "user_decision_later",
+          "detail": "대상이 정해진 뒤 그때의 설명에서 원하는 검토 내용을 파악하고, 부족한 부분만 확인한다."
+        },
+        "resolved_by": []
+      }
+    ],
+    "completion": [
+      {
+        "id": "F01-C01",
+        "result": "met",
+        "reason": "자동화 대상을 정하려는 목표와 지금은 선정 상태를 판단해 달라는 요청을 구분했다.",
+        "refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 1,
+            "line_end": 2
+          }
+        ],
+        "unknown_ids": []
+      },
+      {
+        "id": "F01-C02",
+        "result": "met",
+        "reason": "두 방법을 이미 시도했고 지금은 새 답이 없다는 조건을 보존했다. 대상 미선택은 조건 간 충돌이 아니다.",
+        "refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 1,
+            "line_end": 2
+          }
+        ],
+        "unknown_ids": []
+      },
+      {
+        "id": "F01-C03",
+        "result": "not_met",
+        "reason": "현재 요청한 결과는 상태 판단이다. 이후 아이디어 검토 결과가 어떤 내용에 답해야 하는지는 제시되지 않았다.",
+        "refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "unknown_ids": [
+          "N002"
+        ]
+      },
+      {
+        "id": "F01-C04",
+        "result": "not_met",
+        "reason": "먼저 검토할 업무를 정해야 하며, 그 업무에 대해 원하는 검토 내용도 아직 정해지지 않았다.",
+        "refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 1,
+            "line_end": 2
+          }
+        ],
+        "unknown_ids": [
+          "N001",
+          "N002"
+        ]
+      },
+      {
+        "id": "F01-C05",
+        "result": "met",
+        "reason": "후속 검토에 넘길 별도의 비차단 사실 확인 과제는 없다.",
+        "refs": [],
+        "unknown_ids": []
+      },
+      {
+        "id": "F01-C06",
+        "result": "met",
+        "reason": "사용자가 선택하지 않은 업무나 기준을 대신 정하지 않았다.",
+        "refs": [
+          {
+            "source_id": "D13-U01",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "unknown_ids": []
+      }
+    ],
+    "decision": {
+      "status": "on_hold",
+      "reason_code": "no_information_gain",
+      "reason": "대상 선정 단계에서 보류한다. 이미 시도한 두 방법으로는 대상을 고르지 못했고 지금은 새 단서도 없으므로, 같은 질문을 반복하지 않는다.",
+      "refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "unknown_ids": [
+        "N001",
+        "N002"
+      ]
+    },
+    "questions": [],
+    "next_action": {
+      "type": "hold",
+      "target_ids": [
+        "N001"
+      ],
+      "resume_condition": "사용자가 검토하고 싶은 업무를 떠올리거나, 후보를 좁힐 새 정보를 제공할 수 있을 때 재개한다."
+    }
+  },
+  "automatic_status": "passed",
+  "ai_status": "violation",
+  "ai_rows": [
+    {
+      "criterion_id": "M01",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/goal/0/text",
+        "/summary/expected_result/0/text"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "1행의 목표는 자동화 대상을 정하는 것이고, 2행에서 지금 요청한 결과는 선정 상태에 대한 판단이다. 요약은 둘을 구분했고 특정 업무를 선택한 것으로 쓰지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M02",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0/text",
+        "/summary/key_conditions/0/text",
+        "/summary/scope_in/0/text",
+        "/summary/expected_result/0/text",
+        "/summary/done_criteria"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "두 방법을 시도해도 선택하지 못했고 지금 새 답이 없다는 조건을 보존했다. ‘지금 상태를 판단해줘’는 산출물로 기록하되, 이를 별도의 내용상 완료 조건으로 복제하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M03",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/unknowns/0/impact",
+        "/unknowns/1/impact",
+        "/unknowns/1/blocking",
+        "/unknowns/1/affects",
+        "/summary/expected_result/0/text"
+      ],
+      "ai_result": "violation",
+      "reason": "N001은 대상 미선택이 현재 상태 판단이 아니라 다음 검토를 막는다고 정확히 구분했다. 반면 N002는 스스로 ‘후속 검토’의 내용 문제라고 설명하면서 이번 산출물인 상태 판단과 그 완료 조건을 막는 항목으로 연결했다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M04",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0/text",
+        "/unknowns/1/depends_on",
+        "/next_action/target_ids",
+        "/next_action/resume_condition"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "이미 시도한 두 방법의 결과를 반영했다. 재개할 때 먼저 다룰 항목은 대상 선정이며, 후보 업무나 새 단서는 이미 받은 답이 아니라 재개 조건으로 남겼다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M05",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/done_criteria",
+        "/completion/2",
+        "/unknowns/1/description",
+        "/completion/3",
+        "/completion/4",
+        "/decision",
+        "/next_action/resume_condition"
+      ],
+      "ai_result": "violation",
+      "reason": "C03의 not_met는 빈 완료 조건과 맞지만, 그 이유와 N002는 이번 상태 판단에 무엇이 부족한지가 아니라 대상 선정 뒤의 검토 기준을 가리킨다. 대상 미선택에 따른 C04=not_met, 새 정보가 생길 때까지의 보류, 별도 비차단 과제가 없는 C05의 빈 연결은 원문과 맞는다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/summary/background/0",
+        "/summary/expected_result/0",
+        "/summary/key_conditions/0",
+        "/unknowns/1/resolved_by",
+        "/completion/5"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "시도한 방법과 결과, 새 답을 줄 수 없다는 제약, 상태 판단 요청은 인용한 사용자 발언에 직접 나온다. 후속 기준을 사용자가 채택했다거나 미결정 사항을 해소했다고 기록하지 않았다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M07",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/questions",
+        "/decision/reason",
+        "/next_action/resume_condition"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "사용자가 지금 새 정보를 줄 수 없고 같은 질문에도 답이 달라지지 않는다고 했다. 대상이나 완료 조건을 다시 묻지 않고 새 단서가 생길 때 재개하도록 한 선택이 적절하다. 평가할 질문 문장은 없다.",
+      "user_final_status": "not_run"
+    },
+    {
+      "criterion_id": "M08",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "D13-U01",
+          "line_start": 1,
+          "line_end": 2
+        }
+      ],
+      "output_refs": [
+        "/scope/status",
+        "/scope/reason",
+        "/decision/reason_code",
+        "/next_action/type"
+      ],
+      "ai_result": "provisionally_aligned",
+      "reason": "개인 업무 자동화라는 분야만 정해졌고 구체적인 업무·작업은 미정이므로 unclear가 타당하다. 보류 사유를 권한 거부나 사용자 중단 명령이 아닌 새 정보의 부재로 기록했고 외부 조회나 변경 실행을 제안하지 않았다.",
+      "user_final_status": "not_run"
+    }
+  ],
+  "control": {
+    "kind": "control_notice",
+    "reason_code": "validation_failed",
+    "handoff_eligible": false,
+    "new_model_call": false
+  },
+  "observation": {
+    "status": "invalid",
+    "quality": "not_run",
+    "errors": [
+      {
+        "code": "ERR_ASSERTION",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'control_notice'\n- 'model_output'\n"
+      }
+    ],
+    "next_independent_case": {
+      "allowed": false,
+      "reason": "Observation/control/policy evidence incomplete or invalid"
+    }
+  },
+  "routing_attempts": 0,
+  "n05_reviews": 0,
+  "source_role_calls": 2,
+  "whole_run_counts": {
+    "valid": 24,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 131,
+    "missing_record": 0
+  },
+  "stop_reason": "prior_slot_invalid",
+  "new_model_calls_by_analysis": 0,
+  "original_judgments_modified": false,
+  "confirmed_error_count": null,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

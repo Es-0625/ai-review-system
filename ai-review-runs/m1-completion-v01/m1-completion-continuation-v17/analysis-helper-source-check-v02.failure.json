@@ -1,0 +1,15 @@
+{
+  "status": "failed",
+  "exit_code": 1,
+  "scope": "In-memory document rendering check against a prior closed-run record",
+  "source": "check-analysis-sources-v02.py",
+  "error": "KeyError: routing_holds",
+  "location": "write-terminal-documents-v04.py:79",
+  "diagnosis": "The earlier record predates the routing_holds field. The current collector always emits it; the historical fixture needs an explicit empty value for this in-memory rendering check.",
+  "historical_source_modified": false,
+  "actual_evaluation_changed": false,
+  "post_run_stage_executed": false,
+  "new_model_calls": 0,
+  "failure_preserved": true,
+  "M1_complete": false
+}

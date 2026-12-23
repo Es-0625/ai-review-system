@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "exit_code": 1,
+  "scope": "Static source syntax and damaged-text scan of newly drafted post-run helpers",
+  "first_checked_source": "write-terminal-documents-v04.py",
+  "error": "AssertionError: write-terminal-documents-v04.py",
+  "condition": "assert '\\ufffd' not in text and '???' not in text",
+  "diagnosis": "The source contains a deliberate output guard with the literal ???. Scanning the complete source without excluding that guard produced a false positive.",
+  "actual_evaluation_changed": false,
+  "post_run_stage_executed": false,
+  "new_model_calls": 0,
+  "failure_preserved": true,
+  "M1_complete": false
+}

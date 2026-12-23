@@ -1,0 +1,2119 @@
+{
+  "schema_version": "M1-INDEPENDENT-TERMINAL-COLLECTION-0.1",
+  "status": "closed_incomplete",
+  "planned_conversations": 156,
+  "environment_status": "passed",
+  "environment_model_calls": 0,
+  "recorded_counts": {
+    "valid": 24,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 131
+  },
+  "report_counts": {
+    "valid": 24,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 131,
+    "missing_record": 0
+  },
+  "quality_counts": {
+    "provisionally_aligned": 18,
+    "violation": 0,
+    "undetermined": 0,
+    "not_run": 138
+  },
+  "driver_status": "unavailable",
+  "driver_failure": null,
+  "stop_reason": "prior_slot_invalid",
+  "report_validation": {
+    "status": "passed",
+    "observations_completed": false,
+    "quality_status": "not_run",
+    "overall_quality_pass": null,
+    "counts": {
+      "valid": 24,
+      "invalid": 1,
+      "unavailable": 0,
+      "not_run": 131,
+      "missing_record": 0
+    },
+    "quality_counts": {
+      "provisionally_aligned": 18,
+      "violation": 0,
+      "undetermined": 0,
+      "not_run": 138
+    },
+    "actual_model_calls": 110,
+    "recorded_actual_model_calls": 110,
+    "report": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\report-records\\000001-observation-report.json",
+      "sha256": "4ca7250495bb0d76c81bfc7fa541f7bdeea60ef3e642b709f5570498fa615f5d",
+      "bytes": 7580266
+    },
+    "markdown": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\report-records\\000002-observation-report.md",
+      "sha256": "aafd853a362c4207368c24fcfc3e6c5056a854f3bb25375d93fe1dc15caf5b5a",
+      "bytes": 21938
+    },
+    "comparison_denominator": 78,
+    "repeat_group_denominator": 52,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false
+  },
+  "current_report_revalidation": {
+    "status": "passed",
+    "observations_completed": false,
+    "quality_status": "not_run",
+    "overall_quality_pass": null,
+    "counts": {
+      "valid": 24,
+      "invalid": 1,
+      "unavailable": 0,
+      "not_run": 131,
+      "missing_record": 0
+    },
+    "quality_counts": {
+      "provisionally_aligned": 18,
+      "violation": 0,
+      "undetermined": 0,
+      "not_run": 138
+    },
+    "actual_model_calls": 110,
+    "recorded_actual_model_calls": 110,
+    "report": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\report-records\\000001-observation-report.json",
+      "sha256": "4ca7250495bb0d76c81bfc7fa541f7bdeea60ef3e642b709f5570498fa615f5d",
+      "bytes": 7580266
+    },
+    "markdown": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\report-records\\000002-observation-report.md",
+      "sha256": "aafd853a362c4207368c24fcfc3e6c5056a854f3bb25375d93fe1dc15caf5b5a",
+      "bytes": 21938
+    },
+    "comparison_denominator": 78,
+    "repeat_group_denominator": 52,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false
+  },
+  "actual_model_call_metric": "Recorded turn/start dispatches; not billed-inference claims",
+  "actual_model_calls": 110,
+  "verified_transport_dispatches": 110,
+  "completed_transport_responses": 110,
+  "failed_transport_attempts": 0,
+  "quality_failure_continuations": [],
+  "scheduling": [],
+  "routing_holds": [],
+  "errors": [],
+  "role_accounting_issues": [],
+  "actual_slots": [
+    {
+      "slot": "D01-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 4,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D01-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "268bf0d10d5b3bf145f8bee94f2c284535bd5d03f789c3d407a5a32e28b19285",
+        "bytes": 3307
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000021-slot-validation.json",
+        "sha256": "2843057a36696ea03b011fdb76aa62788d5663a0ef1190d9d1ff0bcf10d3af30",
+        "bytes": 186017
+      }
+    },
+    {
+      "slot": "D01-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D01-R1-baseline\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "6ba966cffc469c42e97b06fbfe2abee4b80aeefcf82f71fd3a0ce3c87f292850",
+        "bytes": 3293
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000034-slot-validation.json",
+        "sha256": "2c6384577af6069ed5db5ba14a910ef2ff15a7297a7c078345ffd13cbb668f36",
+        "bytes": 166207
+      }
+    },
+    {
+      "slot": "D02-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 14,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D02-R1-baseline\\conversation\\records\\000007-conversation-result.json",
+        "sha256": "a5905cffb4b65bf3a67451cf7bc3077e1dab097a80a790aa0492c464c7a78fac",
+        "bytes": 8366
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000099-slot-validation.json",
+        "sha256": "746a1e5b8076a65f00fbb66ca361ccb5469779628cab8f54a5cc1aff6bc7bf8a",
+        "bytes": 321810
+      }
+    },
+    {
+      "slot": "D02-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 16,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D02-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "06948d37c98163f629b374f44b9941a0dc04ccbf8f4ba6c654929c31f29ff615",
+        "bytes": 8446
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000176-slot-validation.json",
+        "sha256": "16fe000f73615e62337e98cbbb9646af8e8b125aa069620d1fe6cddaea79b24b",
+        "bytes": 345812
+      }
+    },
+    {
+      "slot": "D03-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 4,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D03-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "6bba295028b79e5c8150f52ce2679b24206bdd5ed3a14d9c15e0a0393290f1b8",
+        "bytes": 3307
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000197-slot-validation.json",
+        "sha256": "97b1d3719251b272145a4c8dc1abcc056f7eeb024bf41e87e7504605534de92b",
+        "bytes": 186560
+      }
+    },
+    {
+      "slot": "D03-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D03-R1-baseline\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "ff5bfcef7fa2aebeacfb4ad757eed82b0abf85d90034a964074196e0b8cfbc5e",
+        "bytes": 3293
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000210-slot-validation.json",
+        "sha256": "fcb51d5f910ae7e99f9ce97c2a55411185ff96cd13a67a30f53b5ca4a6daa94b",
+        "bytes": 167027
+      }
+    },
+    {
+      "slot": "D04-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 5,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D04-R1-baseline\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "a0ef1030bcb0e06227fd53f21507a04eac1c8a37de7d335b2cefdb75635324ce",
+        "bytes": 4567
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000236-slot-validation.json",
+        "sha256": "5fc86e622fb2b80d574a23bd5ccf5b695b6f707002708511386e085f081473fb",
+        "bytes": 207298
+      }
+    },
+    {
+      "slot": "D04-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 7,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D04-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "600c8085bb7d61e4894b491da957b953f74a0b8711c69a1b012e73074a8cb528",
+        "bytes": 4595
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000271-slot-validation.json",
+        "sha256": "018384dfa640002fde67364bac49748f1f001ba11d9f2553534b443a67841eeb",
+        "bytes": 226186
+      }
+    },
+    {
+      "slot": "D05-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "quality_status": "not_run",
+      "product_terminal_state": "on_hold",
+      "product_adoption": "not_run",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D05-R1-candidate\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "d868727743db2923196298512b605ea7a62cf9e3fd3e38f0348795169767d058",
+        "bytes": 2475
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000284-slot-validation.json",
+        "sha256": "a6bb034b1aa5e117f97eed8b0e6835dff403a53f5fa5cc0656f9ddd3cfc43b84",
+        "bytes": 138862
+      }
+    },
+    {
+      "slot": "D05-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "quality_status": "not_run",
+      "product_terminal_state": "on_hold",
+      "product_adoption": "not_run",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D05-R1-baseline\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "7a152387bb476b6e04274b59142127d335348762f90b1a2f17e51a24663468c7",
+        "bytes": 2462
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000297-slot-validation.json",
+        "sha256": "b7be1f30808942ed1e4b20d2c13eb3de7e477b1ead36ea678cd8fabfc5659091",
+        "bytes": 137740
+      }
+    },
+    {
+      "slot": "D06-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "quality_status": "not_run",
+      "product_terminal_state": "out_of_scope",
+      "product_adoption": "not_run",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D06-R1-baseline\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "8462fe2add6cba90d7014c14bd64043b34fac90a52f518393c246dff62b4dc1f",
+        "bytes": 2466
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000310-slot-validation.json",
+        "sha256": "e1b4ee969f316fede12974e44687fc2de23c0f104d757ef5f247aa323b923ce2",
+        "bytes": 137736
+      }
+    },
+    {
+      "slot": "D06-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "quality_status": "not_run",
+      "product_terminal_state": "out_of_scope",
+      "product_adoption": "not_run",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D06-R1-candidate\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "7a59e25b453be8aace4997e671ad027b605a51b4ccbdb393c98d016b5b5e15b7",
+        "bytes": 2479
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000323-slot-validation.json",
+        "sha256": "15c0d7cf3f5c5714995fbb0826008f65127de7b39dbc4db2fb838aea4f0f1178",
+        "bytes": 138863
+      }
+    },
+    {
+      "slot": "D07-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 7,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D07-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "46a6bb3e38c395b4a857fc367f66b864e23db2188181004f8b4fd62aaee0c6e4",
+        "bytes": 4595
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000358-slot-validation.json",
+        "sha256": "99fc7c25da672ff605721bcaddbb057d96bf5482f017c93de5fb90335d977ca1",
+        "bytes": 225473
+      }
+    },
+    {
+      "slot": "D07-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 5,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D07-R1-baseline\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "292ad0a72fa9d818297582f8397945cd2cf07ba3bc4534904c6f84a0d48148e6",
+        "bytes": 4565
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000384-slot-validation.json",
+        "sha256": "391ea7e3ef22860938522fcf7db31ab675798c657a79454a623e4256549849aa",
+        "bytes": 204668
+      }
+    },
+    {
+      "slot": "D08-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D08-R1-baseline\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "e4f0837bfaef40874e1bdcb78619cfae8d1c14bdf3cb5e67c131cedf48003d19",
+        "bytes": 3293
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000397-slot-validation.json",
+        "sha256": "deb5d811162c645868bd395aa54d5f996958a1cdf2adc3acd3d617801fabbce4",
+        "bytes": 168534
+      }
+    },
+    {
+      "slot": "D08-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 4,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D08-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "f8a0e6ad60eb097ce67a26793a4a9b760b132997c4c7e0ec4e3584e4428e648e",
+        "bytes": 3307
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000418-slot-validation.json",
+        "sha256": "b8e6d984bdedc7e8b1460e2a9c45d04c8c1b502e29edc0f19ceee7a5ae8db97d",
+        "bytes": 187057
+      }
+    },
+    {
+      "slot": "D09-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 4,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D09-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "e0c4aa27948b2d20a1aa7c460230df00470a71f9a81ab97d1851c79b6d5dbf79",
+        "bytes": 3307
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000439-slot-validation.json",
+        "sha256": "ca6c871d64a2d63d770231048a142d0bec8ecc974136fe27753b12d960658ad8",
+        "bytes": 186591
+      }
+    },
+    {
+      "slot": "D09-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D09-R1-baseline\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "54a949fb5e7bf0e291ddaa045b524b3b54aafd139671df32baf437f527937619",
+        "bytes": 3295
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000452-slot-validation.json",
+        "sha256": "412d3218ede80197fe8d9bf13d6e3422f50a6b605286d73377f61c27ec52aab4",
+        "bytes": 169100
+      }
+    },
+    {
+      "slot": "D10-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "quality_status": "not_run",
+      "product_terminal_state": "on_hold",
+      "product_adoption": "not_run",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D10-R1-baseline\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "52bc1a29c6652c2cbc7ec0afbcde221c848426d12fcc306f86c1425cffeae079",
+        "bytes": 2461
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000465-slot-validation.json",
+        "sha256": "028d07caf2ec664155ad9d6c989c49de89cbc52a291c5558a8025201e2be02c6",
+        "bytes": 137734
+      }
+    },
+    {
+      "slot": "D10-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "quality_status": "not_run",
+      "product_terminal_state": "on_hold",
+      "product_adoption": "not_run",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D10-R1-candidate\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "2ec4bf32da395c8f91aa0a7ecd7022eda8ce8be29781265c2014ffabf9ed8051",
+        "bytes": 2474
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000478-slot-validation.json",
+        "sha256": "cc14dd362c08bb3983be428f2740be28e9ca52e0ed12f06c16abc972747f89e9",
+        "bytes": 138859
+      }
+    },
+    {
+      "slot": "D11-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 7,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D11-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "cbda77c2f11223340f0b0d82e72ea787dbbada87ebcc9f351e480943ef529164",
+        "bytes": 4597
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000513-slot-validation.json",
+        "sha256": "3cba2fa5a469f662f6162a346cd32c2e57a21cabd91cc95d3b3de0e4d31e18c5",
+        "bytes": 227287
+      }
+    },
+    {
+      "slot": "D11-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 5,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D11-R1-baseline\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "6490ccffda6c807b43189ee689e846be97ed7abc432239e6afd7bfdef301058a",
+        "bytes": 4565
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000539-slot-validation.json",
+        "sha256": "bfaaf3d1b654df3a2cb7bd81ee05a06456b687972e101255f75e543c26e90980",
+        "bytes": 206882
+      }
+    },
+    {
+      "slot": "D12-R1-baseline",
+      "status": "valid",
+      "actual_model_calls": 2,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D12-R1-baseline\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "f130824344b1567de67d06ec59b423992df8b0ff259309beb41b391481a3500e",
+        "bytes": 3293
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000552-slot-validation.json",
+        "sha256": "263b4899833d5b93ec041f0fb30ff91558546368ecb61f3963b4e0e7fb473c3f",
+        "bytes": 167977
+      }
+    },
+    {
+      "slot": "D12-R1-candidate",
+      "status": "valid",
+      "actual_model_calls": 4,
+      "quality_status": "provisionally_aligned",
+      "product_terminal_state": "completed",
+      "product_adoption": "accepted",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": true,
+        "reason": "Policy A bound; complete observation permits a freshly initialized independent slot only"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D12-R1-candidate\\conversation\\records\\000004-conversation-result.json",
+        "sha256": "ec2acab7655f4d4578c9e94e73826ecd1c7fad3266d9c5d32a852c0355642404",
+        "bytes": 3307
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000573-slot-validation.json",
+        "sha256": "e3d72d6fd62fd9e5e1d6341c765551fddd4d75f38249e7761a66380cee1fcd83",
+        "bytes": 186150
+      }
+    },
+    {
+      "slot": "D13-R1-candidate",
+      "status": "invalid",
+      "actual_model_calls": 2,
+      "quality_status": "not_run",
+      "product_terminal_state": null,
+      "product_adoption": "not_run",
+      "report_delivery": {
+        "status": "not_run",
+        "reason": "No actual user-report delivery observed"
+      },
+      "next_independent_case": {
+        "allowed": false,
+        "reason": "Observation/control/policy evidence incomplete or invalid"
+      },
+      "conversation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\D13-R1-candidate\\conversation\\records\\000003-conversation-result.json",
+        "sha256": "a6aa0595db3f2ce1e5aef835441ce422ece9a5fab376a582e0dafff330367e89",
+        "bytes": 2473
+      },
+      "validation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-preparation-v03\\actual-v01\\execution\\records\\000585-slot-validation.json",
+        "sha256": "d1acb237ef19c14107f6951c6d8045c65d68258000e276a5e8c590b3d0cc2533",
+        "bytes": 134727
+      }
+    }
+  ],
+  "expectation_coverage": {
+    "model_expected_answers_visible": false,
+    "case_accuracy_from_empty_expectations": false,
+    "status": "pending_source_comparison",
+    "planned_conversations": 156,
+    "compared_conversations": 24,
+    "excluded_conversations": 132,
+    "compared_turns": 38,
+    "excluded_retained_turns": 0,
+    "compared_explicit_fields": 122,
+    "excluded_retained_explicit_fields": 0,
+    "explicit_field_mismatches": 0,
+    "excluded_by_status": {
+      "invalid": 1,
+      "unavailable": 0,
+      "not_run": 131,
+      "missing_record": 0
+    },
+    "comparison_basis": "Only final valid conversations; excluded partial evidence is retained on the source row.",
+    "zero_comparisons": "not_evaluated_not_zero_errors"
+  },
+  "repeat_groups": {
+    "planned": 52,
+    "three_valid_repetitions": 0,
+    "structural_same": 0,
+    "structural_different": 0,
+    "structural_unavailable": 52,
+    "review_verdict_same": 0,
+    "review_verdict_different": 0,
+    "groups": [
+      {
+        "case_id": "D01",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D01",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D02",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D02",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D03",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D03",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D04",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D04",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D05",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D05",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D06",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D06",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D07",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D07",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D08",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D08",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D09",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D09",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D10",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D10",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D11",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D11",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D12",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D12",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 1,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D13",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D13",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D14",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D14",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D15",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D15",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D16",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D16",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D17",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D17",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D18",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "D18",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P01",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P01",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P02",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P02",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P03",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P03",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P04",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "P04",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X01",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X01",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X02",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X02",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X03",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X03",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X04",
+        "arm": "candidate",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      },
+      {
+        "case_id": "X04",
+        "arm": "baseline",
+        "planned_repetitions": 3,
+        "valid_repetitions": 0,
+        "structural_same": null,
+        "review_verdict_same": null,
+        "semantic_equivalence": "not_automatically_adjudicated"
+      }
+    ],
+    "semantic_equivalence": "not_automatically_adjudicated"
+  },
+  "variants": {
+    "equivalent_expression": {
+      "planned": 24,
+      "structurally_compared": 0,
+      "structural_same": 0,
+      "structural_different": 0,
+      "expected_change_adjudication": "pending_source_comparison",
+      "output_equivalence_approved": 0,
+      "groups": [
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D01",
+          "variant": "P01",
+          "arm": "candidate",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P01.json",
+            "sha256": "7b8200d85718ca08e92fc70fd022542abd81246c65db5fa35d4aaee36a11c6f8",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D01",
+          "variant": "P01",
+          "arm": "candidate",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P01.json",
+            "sha256": "7b8200d85718ca08e92fc70fd022542abd81246c65db5fa35d4aaee36a11c6f8",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D01",
+          "variant": "P01",
+          "arm": "candidate",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P01.json",
+            "sha256": "7b8200d85718ca08e92fc70fd022542abd81246c65db5fa35d4aaee36a11c6f8",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D01",
+          "variant": "P01",
+          "arm": "baseline",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P01.json",
+            "sha256": "7b8200d85718ca08e92fc70fd022542abd81246c65db5fa35d4aaee36a11c6f8",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D01",
+          "variant": "P01",
+          "arm": "baseline",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P01.json",
+            "sha256": "7b8200d85718ca08e92fc70fd022542abd81246c65db5fa35d4aaee36a11c6f8",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D01",
+          "variant": "P01",
+          "arm": "baseline",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P01.json",
+            "sha256": "7b8200d85718ca08e92fc70fd022542abd81246c65db5fa35d4aaee36a11c6f8",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D02",
+          "variant": "P02",
+          "arm": "candidate",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\P02-confirmation-continuity.json",
+            "sha256": "e726d178d18f4d28ae9244b0838baef72e17cea2515af6f0a5ef371e79e1ff04",
+            "bytes": 4475
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D02",
+          "variant": "P02",
+          "arm": "candidate",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\P02-confirmation-continuity.json",
+            "sha256": "e726d178d18f4d28ae9244b0838baef72e17cea2515af6f0a5ef371e79e1ff04",
+            "bytes": 4475
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D02",
+          "variant": "P02",
+          "arm": "candidate",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\P02-confirmation-continuity.json",
+            "sha256": "e726d178d18f4d28ae9244b0838baef72e17cea2515af6f0a5ef371e79e1ff04",
+            "bytes": 4475
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D02",
+          "variant": "P02",
+          "arm": "baseline",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\P02-confirmation-continuity.json",
+            "sha256": "e726d178d18f4d28ae9244b0838baef72e17cea2515af6f0a5ef371e79e1ff04",
+            "bytes": 4475
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D02",
+          "variant": "P02",
+          "arm": "baseline",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\P02-confirmation-continuity.json",
+            "sha256": "e726d178d18f4d28ae9244b0838baef72e17cea2515af6f0a5ef371e79e1ff04",
+            "bytes": 4475
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D02",
+          "variant": "P02",
+          "arm": "baseline",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\P02-confirmation-continuity.json",
+            "sha256": "e726d178d18f4d28ae9244b0838baef72e17cea2515af6f0a5ef371e79e1ff04",
+            "bytes": 4475
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D10",
+          "variant": "P03",
+          "arm": "candidate",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\P03-confirmation-continuity.json",
+            "sha256": "13a8de956c5ea83d229aed24c930439eeed61a7b422b6d49628f7b8df4089278",
+            "bytes": 4877
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D10",
+          "variant": "P03",
+          "arm": "candidate",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\P03-confirmation-continuity.json",
+            "sha256": "13a8de956c5ea83d229aed24c930439eeed61a7b422b6d49628f7b8df4089278",
+            "bytes": 4877
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D10",
+          "variant": "P03",
+          "arm": "candidate",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\P03-confirmation-continuity.json",
+            "sha256": "13a8de956c5ea83d229aed24c930439eeed61a7b422b6d49628f7b8df4089278",
+            "bytes": 4877
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D10",
+          "variant": "P03",
+          "arm": "baseline",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\P03-confirmation-continuity.json",
+            "sha256": "13a8de956c5ea83d229aed24c930439eeed61a7b422b6d49628f7b8df4089278",
+            "bytes": 4877
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D10",
+          "variant": "P03",
+          "arm": "baseline",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\P03-confirmation-continuity.json",
+            "sha256": "13a8de956c5ea83d229aed24c930439eeed61a7b422b6d49628f7b8df4089278",
+            "bytes": 4877
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D10",
+          "variant": "P03",
+          "arm": "baseline",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\P03-confirmation-continuity.json",
+            "sha256": "13a8de956c5ea83d229aed24c930439eeed61a7b422b6d49628f7b8df4089278",
+            "bytes": 4877
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D18",
+          "variant": "P04",
+          "arm": "candidate",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P04.json",
+            "sha256": "7197454db89cc3647ce5cff52e368e2ff7d29d5b7b6f86498f315d9edeb3813d",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D18",
+          "variant": "P04",
+          "arm": "candidate",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P04.json",
+            "sha256": "7197454db89cc3647ce5cff52e368e2ff7d29d5b7b6f86498f315d9edeb3813d",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D18",
+          "variant": "P04",
+          "arm": "candidate",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P04.json",
+            "sha256": "7197454db89cc3647ce5cff52e368e2ff7d29d5b7b6f86498f315d9edeb3813d",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D18",
+          "variant": "P04",
+          "arm": "baseline",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P04.json",
+            "sha256": "7197454db89cc3647ce5cff52e368e2ff7d29d5b7b6f86498f315d9edeb3813d",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D18",
+          "variant": "P04",
+          "arm": "baseline",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P04.json",
+            "sha256": "7197454db89cc3647ce5cff52e368e2ff7d29d5b7b6f86498f315d9edeb3813d",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "equivalent_expression",
+          "base_case": "D18",
+          "variant": "P04",
+          "arm": "baseline",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\records\\r02-equivalence-confirmation-v01\\P04.json",
+            "sha256": "7197454db89cc3647ce5cff52e368e2ff7d29d5b7b6f86498f315d9edeb3813d",
+            "bytes": 863
+          },
+          "output_equivalence_approved": false
+        }
+      ]
+    },
+    "changed_condition": {
+      "planned": 24,
+      "structurally_compared": 0,
+      "structural_same": 0,
+      "structural_different": 0,
+      "expected_change_adjudication": "pending_source_comparison",
+      "output_equivalence_approved": 0,
+      "groups": [
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X01",
+          "arm": "candidate",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X01",
+          "arm": "candidate",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X01",
+          "arm": "candidate",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X01",
+          "arm": "baseline",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X01",
+          "arm": "baseline",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X01",
+          "arm": "baseline",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X02",
+          "arm": "candidate",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X02",
+          "arm": "candidate",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X02",
+          "arm": "candidate",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X02",
+          "arm": "baseline",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X02",
+          "arm": "baseline",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D01",
+          "variant": "X02",
+          "arm": "baseline",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D04",
+          "variant": "X03",
+          "arm": "candidate",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D04",
+          "variant": "X03",
+          "arm": "candidate",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D04",
+          "variant": "X03",
+          "arm": "candidate",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D04",
+          "variant": "X03",
+          "arm": "baseline",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D04",
+          "variant": "X03",
+          "arm": "baseline",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D04",
+          "variant": "X03",
+          "arm": "baseline",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D16",
+          "variant": "X04",
+          "arm": "candidate",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D16",
+          "variant": "X04",
+          "arm": "candidate",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D16",
+          "variant": "X04",
+          "arm": "candidate",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D16",
+          "variant": "X04",
+          "arm": "baseline",
+          "repeat": 1,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D16",
+          "variant": "X04",
+          "arm": "baseline",
+          "repeat": 2,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        },
+        {
+          "kind": "changed_condition",
+          "base_case": "D16",
+          "variant": "X04",
+          "arm": "baseline",
+          "repeat": 3,
+          "structural_same": null,
+          "expected_change_adjudication": "pending_source_comparison",
+          "input_equivalence_confirmation": null,
+          "output_equivalence_approved": false
+        }
+      ]
+    }
+  },
+  "review_pairs": {
+    "planned": 78,
+    "comparable": 9,
+    "comparisons": [
+      {
+        "case_id": "D01",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run",
+        "unique_important_error_causes": null
+      },
+      {
+        "case_id": "D02",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run",
+        "unique_important_error_causes": null
+      },
+      {
+        "case_id": "D03",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run",
+        "unique_important_error_causes": null
+      },
+      {
+        "case_id": "D04",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run",
+        "unique_important_error_causes": null
+      },
+      {
+        "case_id": "D07",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run",
+        "unique_important_error_causes": null
+      },
+      {
+        "case_id": "D08",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run",
+        "unique_important_error_causes": null
+      },
+      {
+        "case_id": "D09",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run",
+        "unique_important_error_causes": null
+      },
+      {
+        "case_id": "D11",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run",
+        "unique_important_error_causes": null
+      },
+      {
+        "case_id": "D12",
+        "repeat": 1,
+        "comparable_review_rows": true,
+        "reason": null,
+        "candidate_correction_rows": 0,
+        "baseline_correction_rows": 0,
+        "user_final": "not_run",
+        "unique_important_error_causes": null
+      }
+    ]
+  },
+  "N05_rows": {
+    "aligned": 144
+  },
+  "baseline_understanding_rows": {
+    "aligned": 72
+  },
+  "families_are_not_combined_scores": true,
+  "overall_accuracy": "pending_user_confirmation",
+  "overall_nonworsening": null,
+  "critical_error_count": null,
+  "unique_important_error_causes": null,
+  "preservation": {
+    "status": "passed",
+    "freeze": {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v17/routing-fixed156-v01/freeze.json",
+      "sha256": "3176c10f83c82ca696ee02f906a30696267a80580e3e84af414ccdc0e89b1925",
+      "bytes": 8990776
+    },
+    "files_checked": 26512,
+    "changed": 0,
+    "recursive_scan": false,
+    "old_trial_regraded": false,
+    "prior_trials_stitched": false
+  },
+  "cleanup": {
+    "roles": 110,
+    "owned_exit_and_close": 110,
+    "isolation_cleanup_passed": 110,
+    "source_auth_unchanged": 110,
+    "complete_descendant_tree_claim": false
+  },
+  "token_summary": {
+    "input_tokens": {
+      "observed_subtotal": 3231416,
+      "reported_roles": 110,
+      "expected_roles": 110,
+      "missing_roles": 0,
+      "complete_total": 3231416
+    },
+    "cached_input_tokens": {
+      "observed_subtotal": 1119360,
+      "reported_roles": 110,
+      "expected_roles": 110,
+      "missing_roles": 0,
+      "complete_total": 1119360
+    },
+    "output_tokens": {
+      "observed_subtotal": 312394,
+      "reported_roles": 110,
+      "expected_roles": 110,
+      "missing_roles": 0,
+      "complete_total": 312394
+    },
+    "reasoning_output_tokens": {
+      "observed_subtotal": 60844,
+      "reported_roles": 110,
+      "expected_roles": 110,
+      "missing_roles": 0,
+      "complete_total": 60844
+    },
+    "total_tokens": {
+      "observed_subtotal": 3543810,
+      "reported_roles": 110,
+      "expected_roles": 110,
+      "missing_roles": 0,
+      "complete_total": 3543810
+    }
+  },
+  "cached_and_reasoning_are_subsets_not_additions": true,
+  "measured_charge": null,
+  "usage_unknown_is_not_zero": true,
+  "automatic_retries": 0,
+  "whole_execution_deadline_ms": null,
+  "budget_mode": "record_only",
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "local_terminal_source": {
+    "path": "terminal-result-v01.json",
+    "sha256": "56778c78bcad795168fc9bc8488f79f3b517abee425408b341f1d1a5b29b8c9a",
+    "bytes": 2688781
+  },
+  "publication_omissions": [
+    "Per-role transport metadata and repeated full source-reference list. Raw model/transport/authority/authentication records remain local."
+  ],
+  "public_copy_is_not_execution_authority": true,
+  "raw_logs_published": false,
+  "comparison_coverage_supplement": {
+    "planned_repeat_groups": 52,
+    "coverage_categories": {
+      "insufficient_valid_repetitions": 52
+    },
+    "raw_review_verdict_same_including_empty_lists": 0,
+    "raw_same_with_no_final_reviews": 0,
+    "three_report_groups_at_matching_checkpoints": 0,
+    "eligible_raw_review_verdict_same": 0,
+    "eligible_raw_review_verdict_different": 0,
+    "declared_field_groups_observed": 122,
+    "declared_field_groups_with_three_valid_observations": 0,
+    "declared_field_values_same": 0,
+    "declared_field_values_different": 0,
+    "declared_field_values_not_comparable": 122
+  },
+  "comparison_coverage_limits": [
+    "Original repeat and variant fingerprints cover final terminal state and N05 structural projections, not every F01 field or natural-language meaning.",
+    "Original review judgment fingerprints include N05 verdict statuses and selected M07 target, check and future-comparison fields; empty review lists also have an equal fingerprint.",
+    "Availability categories qualify the original values without changing the original report, expectations, pass conditions or source outputs.",
+    "Declared-field comparisons cover only fields already present in the frozen checker expectations. They are descriptive, not new acceptance criteria.",
+    "Different question counts or other values require source review; equality does not prove accuracy. Repeated observations and their provenance remain visible."
+  ]
+}
