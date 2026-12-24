@@ -1,0 +1,107 @@
+{
+  "schema_version": "M1-ACTUAL-PREFLIGHT-OBSERVATION-0.1",
+  "status": "passed",
+  "scope": "environment_transport_preflight_only",
+  "actual_probe_calls": 1,
+  "actual_model_calls": 0,
+  "automatic_retries": 0,
+  "elapsed_ms": 55532,
+  "evidence": {
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\run-v01\\environment\\records\\000003-preflight-result.json",
+      "sha256": "f4d12805f4fdbea8b8d83b450e60e2727357442e3b03f9bc55b51f9e1d35c16f",
+      "bytes": 1423
+    },
+    "proof": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\run-v01\\environment\\records\\000002-probe-proof.json",
+      "sha256": "dea93af5a0a5f3eacf2f8368de2cf8c939cbc063140ec59069536c0546806c94",
+      "bytes": 2542
+    },
+    "transport": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\run-v01\\environment\\app-server\\transport.json",
+      "sha256": "4189920472bc7846f0f244b25e7c010a5667506552ffb28deb738a5bb059f650",
+      "bytes": 3295
+    },
+    "runtime_observation": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\run-v01\\environment\\app-server\\runtime-observation.json",
+      "sha256": "a8a13611248325cb00c80a819442606c9fdf20537d4dcadefc5561e54dbe6f5e",
+      "bytes": 987
+    },
+    "launch": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v23\\probe-launch.json",
+      "sha256": "1ac5ad343f507c9bcc857f1a239640e0656bcb63db87f731437a82e3676db06c",
+      "bytes": 796
+    },
+    "exit": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v23\\probe-exit.json",
+      "sha256": "3e3fa4100e6d740cdf8f7687dd297b7904cd74538f2b8458844c8314f50a20de",
+      "bytes": 202
+    }
+  },
+  "runtime": {
+    "version": "codex-cli 0.178.0-alpha.5",
+    "sha256": "99abe8e68b162c0fea1b4ebd536bd71d15bfb573f5fd884bc1782c8b2cbc1a44",
+    "pinned_selection_verified": true
+  },
+  "transport": {
+    "status": "completed",
+    "probe_only": true,
+    "spawn_count": 1,
+    "turn_start_dispatch_count": 0,
+    "turn_start_acknowledged_count": 0,
+    "automatic_retries": 0,
+    "owned_process": {
+      "spawn_observed": true,
+      "exit_observed": true,
+      "close_observed": true,
+      "exit_code": null,
+      "exit_signal": "SIGTERM",
+      "descendant_tree_verified": false
+    },
+    "effective": {
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "service_tier": "default",
+      "provider": "n02_openai"
+    },
+    "matching_requested_model_and_effort": true,
+    "instruction_sources": [],
+    "external_mcp_servers": 0,
+    "metadata_warning": false
+  },
+  "isolation": {
+    "cleanup_status": "passed",
+    "temporary_home_exists_after_probe": false,
+    "source_auth_unchanged": true,
+    "refresh_credential_copied": false,
+    "config_copied": false,
+    "access_expiry_checked": true,
+    "permissions_status": "passed",
+    "account_present": true,
+    "refresh_requested": false
+  },
+  "model_evaluation_status": "not_run",
+  "model_evaluation_authorized": false,
+  "semantic_accuracy_checked": false,
+  "current_control": {
+    "action": "pause",
+    "authorized": false
+  },
+  "closed_counts": {
+    "valid": 24,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 131
+  },
+  "limits": [
+    "A zero-turn connection probe does not verify generation, report quality, semantic accuracy, consistency or completion of 156 cases.",
+    "Owned child exit and close were observed; the full descendant process tree was not independently verified.",
+    "One observation is not a reliability or performance benchmark; elapsed time includes prerequisite validation.",
+    "The prepared coordinates are an immutable preparation snapshot; actual results are stored separately."
+  ],
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}
