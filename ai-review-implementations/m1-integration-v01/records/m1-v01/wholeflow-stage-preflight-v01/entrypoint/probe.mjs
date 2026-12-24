@@ -1,0 +1,2 @@
+import {pathToFileURL} from 'node:url';import path from 'node:path';import assert from 'node:assert/strict';import {runPreparedPreflight} from '../probe.mjs';
+if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){assert.equal(process.argv.length,2,'Fixed probe accepts no override');const abort=new AbortController();process.once('SIGINT',()=>abort.abort(new Error('Operator stopped preflight')));const r=await runPreparedPreflight({signal:abort.signal});console.log(JSON.stringify(r));process.exitCode=r.result.status==='passed'?0:1;}

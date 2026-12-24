@@ -1,0 +1,153 @@
+{
+  "schema_version": "M1-STAGE-PREFLIGHT-COORDINATES-0.1",
+  "executable": false,
+  "preparation_only": true,
+  "environment_checked": false,
+  "plan": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\run-v01\\records\\000001-prepared-plan.json",
+    "sha256": "7cbf673c64addd1f96cfa483b0bd465a6dca2e5a394fbda3cec7be593cabd2b6",
+    "bytes": 58613
+  },
+  "source_manifest": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\source-manifest.json",
+    "sha256": "566eda51157d446b5066ebe96d607dcb1ef8148fcb5258058e5f17bc01dfb228",
+    "bytes": 117472
+  },
+  "local_proof": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\local-proof\\records\\000001-local-proof.json",
+    "sha256": "b81beea2f9f826870428ea41fd527bea11e69e1e73cb49892e3c3db3708fddfa",
+    "bytes": 723910
+  },
+  "authorization_template": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\run-v01\\records\\000003-authorization-template.json",
+    "sha256": "0283daf66101ce00d9f34091a6b2c4da9d8305eb55a5ab4d6346dbbc59468ec9",
+    "bytes": 1593
+  },
+  "initial_control": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\run-v01\\records\\000002-initial-control.json",
+    "sha256": "0a06db873fc9d5f825fc8a850d78cf4ae33393628f1248a3fa6fadee649c98f7",
+    "bytes": 947
+  },
+  "paths": {
+    "roots": [
+      "<WORKSPACE>"
+    ],
+    "environmentDirectory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\run-v01\\environment",
+    "modelDirectory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\run-v01\\evaluation",
+    "controlFile": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\run-v01\\control.json",
+    "authorizationFile": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\run-v01\\authorization.json",
+    "formalCore": {
+      "root": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01",
+      "planDirectory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\formal-plan-09",
+      "runDirectory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\formal-run-09"
+    }
+  },
+  "runtime": {
+    "scope": "offline_selection_only",
+    "source": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-runtime-observation-v01\\selection.json",
+      "sha256": "384e900a52168e57bc24ffcbe343460bb4b5bfc4c8f7433ecbcd4258ce8dad0d",
+      "bytes": 250
+    },
+    "runtime": {
+      "executable": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+      "version": "codex-cli 0.178.0-alpha.5",
+      "sha256": "99abe8e68b162c0fea1b4ebd536bd71d15bfb573f5fd884bc1782c8b2cbc1a44"
+    },
+    "executable_verified_now": false
+  },
+  "bindings": {
+    "model_pipeline": [
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\controller\\runner.mjs",
+        "sha256": "39e3b9dcff4089b32274098c801cef7635e3fd1fbd2f915f6316ea74c305b80f",
+        "bytes": 24227
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\controller\\inspection-worker.mjs",
+        "sha256": "3c676bbb9713530661ea76be9b158ffdcc27738257792d6a6c6837ba1c88b656",
+        "bytes": 4884
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\entrypoint\\evaluate.mjs",
+        "sha256": "9a3e480bcb1c3093bf01cb0eb690676444f1d445fffc9d6342dacd0e64c3f190",
+        "bytes": 817
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\controller\\report.mjs",
+        "sha256": "57fcad5edda7edc527dd7863b13d4408c7d9270745d53d6272b198b080ae9d2c",
+        "bytes": 24403
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\entrypoint\\final-report.mjs",
+        "sha256": "6c156bf81b6c6e401407d69367f1cc37bcd165ced990335585474c4bbf1449e8",
+        "bytes": 21370
+      }
+    ],
+    "preflight": [
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\preparation.mjs",
+        "sha256": "877c7492cee7f56445975a6f99840254df3d913c7bd759ab2fc7eb2120d616a1",
+        "bytes": 8750
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\authorization.mjs",
+        "sha256": "e883533a4530a6642ad4e2be7be8701c4d0d0e43281c88f506c63e0ab30aee32",
+        "bytes": 2425
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\probe.mjs",
+        "sha256": "71dd91b7718e21f4cecf1011f56df54ccf942a6cd63bf5bc9a46790ccfb2329e",
+        "bytes": 4614
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\entrypoint\\prepare.mjs",
+        "sha256": "ea71d7f1017b924efcec74965dc53b29b6c0066f06331a8338645355ced3e858",
+        "bytes": 537
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-preflight-v01\\entrypoint\\probe.mjs",
+        "sha256": "0f30086be24f624c52880d285967b89192095dfe9df48da4285f43743befeedb",
+        "bytes": 571
+      }
+    ]
+  },
+  "meaning_adoption": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v06\\meaning18-adjudicated-adoption-v01.json",
+    "sha256": "1e33ac92d256b8e3b93905bccdebf9cbe5c27d9deca2445fda70332e5154d2fc",
+    "bytes": 10405
+  },
+  "stage_preparation": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\prepared-plan.json",
+    "sha256": "0fd89dc7e15c467ee2720e67cb50dbec4bf36c1baea03504586c0f5867aeed0c",
+    "bytes": 60880
+  },
+  "stage_local_verification": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v21\\verification-summary-v01.json",
+    "sha256": "e3ecf7768e2acfb254b879e01583b4b8b5e618be53094bc615e808386e31d500",
+    "bytes": 524
+  },
+  "closed_trial": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v17\\terminal-result-v01.json",
+    "sha256": "56778c78bcad795168fc9bc8488f79f3b517abee425408b341f1d1a5b29b8c9a",
+    "bytes": 2688781
+  },
+  "closed_counts": {
+    "valid": 24,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 131
+  },
+  "planned_conversations": 156,
+  "planned_probe_model_turns": 0,
+  "actual_model_calls": 0,
+  "actual_probe_calls": 0,
+  "actual_auth_reads": 0,
+  "environment_status": "not_run",
+  "model_evaluation_status": "not_run",
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}
