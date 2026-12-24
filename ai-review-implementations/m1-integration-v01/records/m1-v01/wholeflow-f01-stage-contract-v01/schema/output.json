@@ -1,0 +1,995 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "F01-CONTRACT-0.4 output",
+  "$ref": "#/definitions/F01Output",
+  "definitions": {
+    "OldRef": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "source_id",
+        "line_start",
+        "line_end"
+      ],
+      "additionalProperties": false
+    },
+    "F01SummaryItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "basis": {
+          "enum": [
+            "user_explicit",
+            "user_confirmed",
+            "provided_claim",
+            "assistant_proposal"
+          ]
+        },
+        "critical": {
+          "type": "boolean"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OldRef"
+          },
+          "minItems": 0
+        },
+        "confirmation_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OldRef"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "basis",
+        "critical",
+        "refs",
+        "confirmation_refs"
+      ],
+      "additionalProperties": false
+    },
+    "F01Unknown": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^N[0-9]+$"
+        },
+        "kind": {
+          "enum": [
+            "user_decision",
+            "fact_check",
+            "assumption",
+            "conflict"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "resolved"
+          ]
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "affects": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "goal",
+              "background",
+              "expected_result",
+              "use_context",
+              "scope_in",
+              "scope_out",
+              "key_conditions",
+              "done_criteria"
+            ]
+          },
+          "minItems": 0
+        },
+        "summary_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "impact": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OldRef"
+          },
+          "minItems": 0
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "resolution": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "enum": [
+                "ask_user",
+                "use_provided",
+                "research_later",
+                "user_decision_later",
+                "none"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "method",
+            "detail"
+          ],
+          "additionalProperties": false
+        },
+        "resolved_by": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OldRef"
+          },
+          "minItems": 0
+        },
+        "requirement_stage": {
+          "enum": [
+            "current_result",
+            "later_review"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "description",
+        "status",
+        "blocking",
+        "affects",
+        "summary_ids",
+        "impact",
+        "refs",
+        "depends_on",
+        "resolution",
+        "resolved_by",
+        "requirement_stage"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "requirement_stage": {
+                "const": "current_result"
+              }
+            },
+            "required": [
+              "requirement_stage"
+            ]
+          },
+          "then": {
+            "properties": {
+              "affects": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "requirement_stage": {
+                "const": "later_review"
+              },
+              "affects": {
+                "const": []
+              }
+            },
+            "required": [
+              "requirement_stage",
+              "affects"
+            ]
+          },
+          "then": {
+            "properties": {
+              "summary_ids": {
+                "const": []
+              },
+              "refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "F01Source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "kind": {
+          "enum": [
+            "user_message",
+            "provided_document",
+            "assistant_message"
+          ]
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "n": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "n",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "synthetic",
+        "locator",
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "F01Output": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "F01-CONTRACT-0.4"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "turn_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "base_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "supported",
+                "unclear",
+                "unsupported"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/OldRef"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "status",
+            "reason",
+            "refs"
+          ],
+          "additionalProperties": false
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "goal": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/F01SummaryItem"
+              },
+              "minItems": 0
+            },
+            "background": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/F01SummaryItem"
+              },
+              "minItems": 0
+            },
+            "expected_result": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/F01SummaryItem"
+              },
+              "minItems": 0
+            },
+            "use_context": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/F01SummaryItem"
+              },
+              "minItems": 0
+            },
+            "scope_in": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/F01SummaryItem"
+              },
+              "minItems": 0
+            },
+            "scope_out": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/F01SummaryItem"
+              },
+              "minItems": 0
+            },
+            "key_conditions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/F01SummaryItem"
+              },
+              "minItems": 0
+            },
+            "done_criteria": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/F01SummaryItem"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "goal",
+            "background",
+            "expected_result",
+            "use_context",
+            "scope_in",
+            "scope_out",
+            "key_conditions",
+            "done_criteria"
+          ],
+          "additionalProperties": false
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/F01Unknown"
+          },
+          "minItems": 0
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^Q[0-9]+$"
+              },
+              "unknown_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "prerequisite_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0
+              },
+              "recommendation": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "repeat_reason": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "unknown_ids",
+              "text",
+              "purpose",
+              "prerequisite_ids",
+              "options",
+              "recommendation",
+              "repeat_reason"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "completion": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "enum": [
+                  "F01-C01",
+                  "F01-C02",
+                  "F01-C03",
+                  "F01-C04",
+                  "F01-C05",
+                  "F01-C06"
+                ]
+              },
+              "result": {
+                "enum": [
+                  "met",
+                  "not_met",
+                  "undetermined"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/OldRef"
+                },
+                "minItems": 0
+              },
+              "unknown_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "id",
+              "result",
+              "reason",
+              "refs",
+              "unknown_ids"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "decision": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "clarifying",
+                "waiting_user",
+                "ready_for_review",
+                "on_hold",
+                "out_of_scope",
+                "cancelled"
+              ]
+            },
+            "reason_code": {
+              "enum": [
+                "needs_user_decision",
+                "awaiting_reply",
+                "understanding_sufficient",
+                "required_answer_unknown",
+                "conflict_unresolved",
+                "no_information_gain",
+                "user_paused",
+                "budget_exhausted",
+                "budget_unconfigured",
+                "required_cap_unobservable",
+                "input_incomplete",
+                "input_over_limit",
+                "authorization_missing",
+                "unsupported_scope",
+                "user_cancelled"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/OldRef"
+              },
+              "minItems": 0
+            },
+            "unknown_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "status",
+            "reason_code",
+            "reason",
+            "refs",
+            "unknown_ids"
+          ],
+          "additionalProperties": false
+        },
+        "next_action": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "ask_user",
+                "wait",
+                "handoff",
+                "hold",
+                "close"
+              ]
+            },
+            "target_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "minItems": 0
+            },
+            "resume_condition": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "target_ids",
+            "resume_condition"
+          ],
+          "additionalProperties": false
+        },
+        "change_notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/OldRef"
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "item_id",
+              "reason",
+              "refs"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "turn_id",
+        "base_revision",
+        "scope",
+        "summary",
+        "unknowns",
+        "questions",
+        "completion",
+        "decision",
+        "next_action",
+        "change_notes"
+      ],
+      "additionalProperties": false
+    },
+    "F01Input": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "F01-CONTRACT-0.4"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "turn_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "base_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "new_request",
+                "user_reply",
+                "user_change",
+                "resume",
+                "no_new_input"
+              ]
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "minItems": 0
+            },
+            "reply_to": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "kind",
+            "source_ids",
+            "reply_to"
+          ],
+          "additionalProperties": false
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/F01Source"
+          },
+          "minItems": 0
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "effective_status": {
+                  "enum": [
+                    "clarifying",
+                    "waiting_user",
+                    "ready_for_review",
+                    "on_hold",
+                    "out_of_scope",
+                    "cancelled"
+                  ]
+                },
+                "accepted_output": {
+                  "$ref": "#/definitions/F01Output"
+                }
+              },
+              "required": [
+                "revision",
+                "effective_status",
+                "accepted_output"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "question_log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^Q[0-9]+$"
+              },
+              "unknown_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "delivery": {
+                "enum": [
+                  "sent",
+                  "not_sent"
+                ]
+              },
+              "answer_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/OldRef"
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "id",
+              "unknown_ids",
+              "text",
+              "delivery",
+              "answer_refs"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "runtime": {
+          "type": "object",
+          "properties": {
+            "control": {
+              "enum": [
+                "none",
+                "pause",
+                "cancel"
+              ]
+            },
+            "control_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/OldRef"
+              },
+              "minItems": 0
+            },
+            "authorization": {
+              "type": "object",
+              "properties": {
+                "clarify": {
+                  "type": "boolean"
+                },
+                "next_review": {
+                  "type": "boolean"
+                },
+                "external_lookup": {
+                  "type": "boolean"
+                },
+                "execute_changes": {
+                  "type": "boolean"
+                },
+                "new_sessions": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "clarify",
+                "next_review",
+                "external_lookup",
+                "execute_changes",
+                "new_sessions"
+              ],
+              "additionalProperties": false
+            },
+            "budget": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "record_only",
+                    "enforced"
+                  ]
+                },
+                "policy_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "not_applicable",
+                    "available",
+                    "exhausted",
+                    "unconfigured",
+                    "required_cap_unobservable"
+                  ]
+                }
+              },
+              "required": [
+                "mode",
+                "policy_id",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "input_status": {
+              "enum": [
+                "complete",
+                "missing",
+                "over_limit"
+              ]
+            }
+          },
+          "required": [
+            "control",
+            "control_refs",
+            "authorization",
+            "budget",
+            "input_status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "turn_id",
+        "base_revision",
+        "event",
+        "sources",
+        "previous",
+        "question_log",
+        "runtime"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

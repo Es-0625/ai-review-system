@@ -1,0 +1,44 @@
+{
+  "schema_version": "F01-STAGE-LOCAL-EXPECTATIONS-0.1",
+  "model_visible": false,
+  "scope": "Local development and wiring only; not frozen live evaluation gold",
+  "cases": [
+    {
+      "id": "D13-DEVELOPMENT-04",
+      "origin": "Read-only original D13 plus explicitly authored development changes",
+      "expected": {
+        "contract_version": "F01-CONTRACT-0.4",
+        "N001_requirement_stage": "current_result",
+        "N002_requirement_stage": "later_review",
+        "N002_affects": [],
+        "N002_summary_ids": [],
+        "N002_status": "open",
+        "N002_blocking": true,
+        "N002_depends_on": ["N001"],
+        "C03": "not_met",
+        "C03_unknown_ids": [],
+        "C04": "not_met",
+        "decision": "on_hold",
+        "reason_code": "no_information_gain",
+        "questions": [],
+        "automatic": "passed",
+        "semantic": "not_run"
+      },
+      "N001_stage_is_development_assumption": true,
+      "whole_example_user_confirmed": false,
+      "approval_scope_reference": "../m1-completion-continuation-v18/confirmation-v01.json"
+    },
+    {"id":"CURRENT-EMPTY","expected_automatic":"failed","expected_check":"V02"},
+    {"id":"LATER-C03-DIRECT","expected_automatic":"failed","expected_check":"V06"},
+    {"id":"LATER-BLOCKING-READY","expected_automatic":"failed","expected_checks":["V06","V07"]},
+    {"id":"READY-LATER-NONBLOCKING","origin":"Authored synthetic local fixture","expected_automatic":"passed","expected_handoff_schema":"F01-HANDOFF-0.2","expected_task_stage":"later_review","actual_downstream_execution":false},
+    {"id":"STAGE-MEANING-VIOLATION","origin":"Authored synthetic meaning response","expected_adoption":false,"expected_handoff":false},
+    {"id":"STAGE-MEANING-UNAVAILABLE","origin":"Missing synthetic response evidence","expected_adoption":false,"expected_handoff":false},
+    {"id":"USER-PAUSE","origin":"Authored local runtime control","expected_fixture_generation_calls":0,"expected_handoff":false}
+  ],
+  "actual_model_calls": 0,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

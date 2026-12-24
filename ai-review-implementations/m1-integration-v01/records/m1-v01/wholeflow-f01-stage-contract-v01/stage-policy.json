@@ -1,0 +1,26 @@
+{
+  "policy_id": "F01-REQUIREMENT-STAGE-0.1",
+  "contract_version": "F01-CONTRACT-0.4",
+  "stages": {
+    "current_result": {"label": "현재 결과 조건", "definition": "현재 사용자가 요청한 산출물·목표에 영향을 주는 조건"},
+    "later_review": {"label": "후속 검토 준비 조건", "definition": "이후 구체적인 검토의 준비에 영향을 주는 조건"}
+  },
+  "current_requires_affects": true,
+  "detached_later_requires_empty_summary_ids": true,
+  "detached_later_requires_refs": true,
+  "forbid_later_direct_c03": true,
+  "stage_change_requires_new_evidence": true,
+  "blocking_retains_c04_and_ready_gate": true,
+  "rules": [
+    "unknowns의 모든 항목에 requirement_stage를 명시한다. 단계는 조건의 대상이며 해결 여부나 승인이 아니다.",
+    "current_result의 affects는 비어 있을 수 없다. later_review의 affects가 비어 있으면 summary_ids도 비어 있어야 하고, impact와 유효한 제공 근거 refs가 있어야 한다.",
+    "summary_ids는 affects로 선언한 실제 요약 필드의 항목만 가리킨다. 무관한 목표나 배경으로 옮겨 형식 검사만 통과시키지 않는다.",
+    "later_review는 현재 C03의 직접 unknown_ids 근거로 사용하지 않는다. C03의 결과와 이유는 구분하며 단계 정리만으로 not_met를 met로 바꾸지 않는다.",
+    "미해결 blocking은 단계와 무관하게 C04=met, ready_for_review와 후속 인계를 차단한다. 뒤의 조건이라는 이유로 blocking을 false로 바꾸지 않는다.",
+    "requirement_stage 재분류에는 다른 재분류와 동일하게 change_notes와 이전 항목에 없던 실제 근거가 필요하다. 기존 open unknown을 삭제하거나 자동 해결하지 않는다.",
+    "정보 부재에 따른 빈 refs의 기존 허용은 현재 연결이 있는 항목에 유지한다. 후속 조건의 연결을 비우는 예외에 필요한 근거를 만들지 않는다.",
+    "원문에 새 답이 없으면 다른 근거 없이 같은 질문을 반복하지 않는다. 목표·범위·준비 조건·시간 규칙·선택 이유 규칙은 유지한다.",
+    "단계 분류와 자연어 impact의 충분함은 M03, C03 이유와 연결은 M05로 원문과 대조한다. 형식 검사는 자연어 의미 정확성을 확정하지 않는다.",
+    "AI 대조는 잠정 판단이며 user_final_status=not_run을 유지한다. D13 한정 확인·R3-B 미확정을 전체 출력·새 사례·M1 승인으로 확대하지 않는다."
+  ]
+}

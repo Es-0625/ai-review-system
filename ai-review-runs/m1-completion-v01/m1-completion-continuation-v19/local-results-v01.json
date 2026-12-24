@@ -1,0 +1,92 @@
+{
+  "status": "local_implemented_and_checked_not_live_connected",
+  "contract_version": "F01-CONTRACT-0.4",
+  "handoff_version": "F01-HANDOFF-0.2",
+  "checks": [
+    {
+      "name": "red-v01",
+      "exit_code": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "actual_model_calls": 0,
+      "source_snapshot": "local-checks/red-v01/sources"
+    },
+    {
+      "name": "green-v01",
+      "exit_code": 0,
+      "tests": 54,
+      "passed": 54,
+      "failed": 0,
+      "actual_model_calls": 0,
+      "source_snapshot": "local-checks/green-v01/sources"
+    },
+    {
+      "name": "red-alignment-v01",
+      "exit_code": 1,
+      "tests": 56,
+      "passed": 54,
+      "failed": 2,
+      "actual_model_calls": 0,
+      "source_snapshot": "local-checks/red-alignment-v01/sources"
+    },
+    {
+      "name": "green-v02",
+      "exit_code": 0,
+      "tests": 56,
+      "passed": 56,
+      "failed": 0,
+      "actual_model_calls": 0,
+      "source_snapshot": "local-checks/green-v02/sources"
+    }
+  ],
+  "local_fixture_conversations": 9,
+  "local_fixture_adapter_invocations": 8,
+  "actual_model_calls": 0,
+  "actual_semantic_accuracy_evaluation": "not_run",
+  "original_trial_regraded": false,
+  "prior_trial_counts": {
+    "valid": 24,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 131
+  },
+  "old_original_automatic_status": "passed",
+  "old_original_meaning_failure": "preserved_M03_M05_not_regraded",
+  "development_observation": {
+    "contract_version": "F01-CONTRACT-0.4",
+    "N001_requirement_stage": "current_result",
+    "N002_requirement_stage": "later_review",
+    "N002_affects": [],
+    "N002_summary_ids": [],
+    "N002_status": "open",
+    "N002_blocking": true,
+    "N002_depends_on": [
+      "N001"
+    ],
+    "C03": "not_met",
+    "C03_unknown_ids": [],
+    "C04": "not_met",
+    "decision": "on_hold",
+    "reason_code": "no_information_gain",
+    "questions": [],
+    "automatic": "passed",
+    "semantic": "not_run"
+  },
+  "development_output_sha256": "4ad9b767817f36b36f6be29debd9b0683dbe885d685f56c24475f8f780616e61",
+  "development_input_sha256": "d62c4f7ba5253b2248f0b63aa10a742ba6054afa61ecd1577a851dc48379afaf",
+  "synthetic_ready_automatic_status": "passed",
+  "source_bundle_manifest": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\source-lock.json",
+    "sha256": "e7d64d631bcd1846cd95e0db76fdf6cba3603be2af2d7bb03954a0829c8056f9",
+    "bytes": 6560
+  },
+  "N001_stage_user_final": "not_run",
+  "whole_development_example_user_final": "not_run",
+  "live_controller_connected": false,
+  "N05_live_intake_updated": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}
