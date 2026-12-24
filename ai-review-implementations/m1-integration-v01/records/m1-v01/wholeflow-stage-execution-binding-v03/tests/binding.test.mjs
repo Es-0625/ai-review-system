@@ -1,0 +1,26 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
+import {api,grantFixture,file,attempts,B,limits} from './support.mjs';
+test('actual zero-turn probe is accepted with exact original chain',async()=>{const a=await api(),p=a.inspectProbeEvidence();assert.equal(p.result.status,'passed');assert.equal(p.result.actual_model_calls,0);assert.equal(p.checked.status,'passed');});
+test('missing probe result is rejected',async()=>{const a=await api();assert.throws(()=>a.inspectProbeEvidence({record_ref:path.join(B,'missing.json'),sha256:'0'.repeat(64),bytes:1}));});
+test('different result bytes are rejected even with a passed label',async()=>{const a=await api(),p=a.inspectProbeEvidence();assert.throws(()=>a.inspectProbeEvidence(a.desc(file('copied-probe.json',{...p.result,actual_model_calls:1}))));});
+test('failed or unavailable probe cannot be upgraded by an adapter',async()=>{const a=await api(),p=a.inspectProbeEvidence();for(const status of ['failed','unavailable'])assert.throws(()=>a.inspectProbeEvidence(a.desc(file(status+'.json',{...p.result,status}))));});
+test('prepared plan stays inactive and fixed 156 order is retained',async()=>{const a=await api(),i=a.currentInputs(),p=a.buildPlan(i.sourceManifestRef);assert.equal(p.preparation_only,true);assert.equal(p.execution_authority,false);assert.deepEqual(p.schedule,i.fixed.schedule);assert.deepEqual(p.cases,i.fixed.cases);assert.equal(p.schedule.length,156);});
+test('future plan projection changes only explicit execution fields',async()=>{const a=await api(),i=a.currentInputs(),p=a.buildPlan(i.sourceManifestRef,{live:true});a.inspectPlanValue(p,i.sourceManifestRef,{live:true});for(const k of Object.keys(i.fixed).filter(k=>!['source_manifest','preparation_only','execution_authority','live_evaluation','execution_authorization'].includes(k)))assert.deepEqual(p[k],i.fixed[k]);p.schedule[0].case_id='changed';assert.notDeepEqual(p.schedule,i.fixed.schedule);});
+test('changed case order or expectation binding is rejected',async()=>{const a=await api(),i=a.currentInputs();for(const key of ['schedule','cases']){const p=a.buildPlan(i.sourceManifestRef,{live:true});p[key].reverse();assert.throws(()=>a.inspectPlanValue(p,i.sourceManifestRef,{live:true}));}});
+test('new grant binds current coordinates plan sources proof and probe',async()=>{const f=await grantFixture('normal');assert.equal(f.a.inspectGrant(f.ref(),f.binding).status,'APPROVED_FOR_FIXED156');});
+for(const [name,change]of [
+ ['probe-only permission',g=>{g.scope='environment_transport_preflight_only';g.live_evaluation=false;}],
+ ['inactive template',g=>{g.status='TEMPLATE_NOT_AUTHORIZED';g.actual_execution_authority=false;}],
+ ['wrong coordinates',g=>{g.preparation_coordinates={...g.preparation_coordinates,sha256:'0'.repeat(64)};}],
+ ['wrong source manifest',g=>{g.source_manifest={...g.source_manifest,sha256:'0'.repeat(64)};}],
+ ['wrong local proof',g=>{g.local_proof={...g.local_proof,sha256:'0'.repeat(64)};}],
+ ['wrong probe identity',g=>{g.probe_result={...g.probe_result,sha256:'0'.repeat(64)};}],
+ ['changed count and retries',g=>{g.planned_conversations=72;g.automatic_retries=1;}],
+ ['unmatched user quote',g=>{g.authorization_quote='not in message';}],
+ ['expanded semantic approval',g=>{g.R3_B='confirmed';g.approval_expanded=true;}]
+])test('grant rejects '+name,async()=>{const f=await grantFixture(name.replaceAll(' ','-'));change(f.grant);assert.throws(()=>f.a.inspectGrant(f.ref(),f.binding));});
+test('historical environment record keeps origin and adds exact execution bindings',async()=>{const f=await grantFixture('environment'),permission=f.ref(),b={plan:f.plan,source_manifest:f.i.sourceManifestRef,local_proof:f.binding.local_proof,permission,runtime_selection:f.i.probe.coordinates.runtime.runtime};const e=f.a.environmentRecord(b);assert.equal(e.schema_version,'M1-WHOLEFLOW-ENVIRONMENT-0.1');assert.equal(e.evidence_origin,'rebound_existing_zero_turn_probe');assert.deepEqual(e.probe_result,f.i.pins.probe_result);for(const k of Object.keys(b))assert.deepEqual(e[k],b[k]);assert.equal(e.new_probe_calls,0);});
+test('different runtime selection is rejected before environment binding',async()=>{const f=await grantFixture('runtime');assert.throws(()=>f.a.environmentRecord({plan:f.plan,source_manifest:f.i.sourceManifestRef,local_proof:f.binding.local_proof,permission:f.ref(),runtime_selection:{...f.i.probe.coordinates.runtime.runtime,version:'different'}}));});
+test('fixed evaluation output cannot target old trial or broader roots',async()=>{const a=await api(),p=a.fixedPaths();for(const changed of [{...p,directory:path.dirname(p.directory)},{...p,roots:['C:\\']},{...p,reportDirectory:p.directory}])assert.throws(()=>a.inspectPaths(changed));});
+test('unprepared or inactive entrypoint blocks before any dispatch',async()=>{const a=await api();await assert.rejects(()=>a.evaluatePrepared());assert.deepEqual(attempts,[]);assert.equal(fs.existsSync(a.fixedPaths().directory),false);});
+test('offline checks made no child process network or auth reads',async()=>{await api();assert.deepEqual(attempts,[]);for(const [k,v]of Object.entries(limits))assert.notEqual(v,undefined);});

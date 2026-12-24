@@ -1,0 +1,23 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
+import {api,file,attempts,run,limits} from './support.mjs';
+async function fixture(name){
+ const a=await api(),p=a.inspectPrepared(),c=p.coordinates,quote='LOCAL SYNTHETIC AUTHORIZATION FOR INSPECTION ONLY';
+ const grant={...a.authorizationTemplate(a.authorizationBindings(p.coordinates_ref,c)),schema_version:'M1-STAGE-EVALUATION-AUTHORIZATION-0.1',status:'APPROVED_FOR_FIXED156',live_evaluation:true,actual_execution_authority:true,source_kind:'explicit_user_message',user_message:a.desc(file(name+'-message.txt',quote)),authorization_quote:quote};
+ const grantRef=a.desc(file(name+'-grant.json',grant));a.inspectGrant(grantRef,a.authorizationBindings(p.coordinates_ref,c));
+ const plan=a.desc(file(name+'-plan.json',a.buildPlan(c.source_manifest,{live:true,grantRef})));
+ const permission=a.desc(file(name+'-permission.json',a.permissionRecord({grantRef,plan,coordinatesRef:p.coordinates_ref,coordinates:c})));
+ const bound={plan,source_manifest:c.source_manifest,local_proof:c.local_proof,permission,runtime_selection:c.runtime_selection};
+ const environment=a.desc(file(name+'-environment.json',a.environmentRecord(bound))),policy=a.desc(file(name+'-policy.json',a.policyRecord({plan,source_manifest:c.source_manifest,permission})));
+ const control={schema_version:'M1-WHOLEFLOW-CONTROL-0.1',action:'none',authorized:true,plan,permission,source_manifest:c.source_manifest},controlFile=file(name+'-control.json',control);
+ const args={executionMode:'live',roots:c.paths.roots,planRef:plan,sourceManifestRef:c.source_manifest,localProofRef:c.local_proof,permissionRef:permission,environmentRef:environment,runtimeSelection:c.runtime_selection,policyRef:policy,wiringRef:a.read(plan).wiring,formalCore:c.paths.formalCore,controlFile,directory:path.join(run,'never-execute-'+name)};
+ return {a,p,c,args,control,controlFile,save:()=>fs.writeFileSync(controlFile,JSON.stringify(control)),grantRef};
+}
+test('prepared coordinates retain fixed 156 cases and no live authority',async()=>{const a=await api(),p=a.inspectPrepared(),c=p.coordinates;assert.equal(c.planned_conversations,156);assert.equal(c.executable,false);assert.equal(c.live_evaluation_authorized,false);assert.equal(a.read(c.plan_template).execution_authority,false);for(const [k,v]of Object.entries(limits))assert.equal(c[k],v);});
+test('actual probe chain and fresh local proof bind to prepared coordinates',async()=>{const a=await api(),p=a.inspectPrepared(),c=p.coordinates;assert.deepEqual(c.probe_result,a.currentInputs().pins.probe_result);assert.equal(a.read(c.local_proof).checks.find(x=>x.role==='controller').new_run,true);});
+test('complete live controller inspection accepts projected records without dispatch',async()=>{const f=await fixture('valid'),{inspectExecution}=await import('../controller/runner.mjs');const checked=inspectExecution(f.args);assert.equal(checked.status,'passed');assert.equal(checked.plan.schedule.length,156);assert.equal(fs.existsSync(f.args.directory),false);assert.deepEqual(attempts,[]);});
+for(const [name,mutate]of [['pause',c=>{c.action='pause';}],['cancel',c=>{c.action='cancel';}],['withdrawal',c=>{c.authorized=false;}],['wrong plan',c=>{c.plan.sha256='0'.repeat(64);} ]])test('current execution guard blocks '+name,async()=>{const f=await fixture(name.replaceAll(' ','-'));mutate(f.control);f.save();assert.throws(()=>f.a.checkCurrent(f.args));assert.equal(fs.existsSync(f.args.directory),false);});
+test('binding step rejects missing actual grant without writing bound records',async()=>{const a=await api();assert.throws(()=>a.bindPrepared());assert.equal(fs.existsSync(a.fixedPaths().boundDirectory),false);});
+test('evaluation entrypoint rejects inactive prepared control before runtime',async()=>{const a=await api();await assert.rejects(()=>a.evaluatePrepared());assert.equal(fs.existsSync(a.fixedPaths().directory),false);assert.deepEqual(attempts,[]);});
+test('prepared folder cannot be overwritten',async()=>{const a=await api(),p=a.inspectPrepared();assert.throws(()=>a.prepareRun({localProofRef:p.coordinates.local_proof}));});
+test('initial control and authorization template remain inactive',async()=>{const a=await api(),p=a.inspectPrepared(),c=p.coordinates;assert.equal(a.read(c.initial_control).authorized,false);assert.equal(a.read(c.authorization_template).actual_execution_authority,false);assert.equal(fs.existsSync(c.paths.authorizationFile),false);assert.equal(a.parse(c.paths.controlFile).action,'pause');});
+test('all prepared inspections preserve zero runtime side effects',async()=>{await api();assert.deepEqual(attempts,[]);});
