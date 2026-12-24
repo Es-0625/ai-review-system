@@ -1,0 +1,22 @@
+## 3. V — 모델 출력 검사
+
+| ID | 자동으로 검사할 범위 | 자동으로 보장하지 못하는 의미 |
+|---|---|---|
+| N05-V01 | UTF-8/JSON 단일 객체, 중복 키·추가 키·형식·enum·공백 Text·mode별 null 관계 | 자연어 주장 자체의 진실 |
+| N05-V02 | request_identity 전부와 input_sha256이 해당 전송 입력과 일치; 원출력 해시는 별도 계산 | 같은 ID라는 이유로 내용이 적절하다고 보지 않음 |
+| N05-V03 | 내부 ID의 ASCII 형식·1부터 연속 발급·중복 없음, 실제 source/summary/task/finding/action 참조, 모든 행 존재 및 start≤end | 인용이 주장을 뒷받침하는지 |
+| N05-V04 | 고정 목적 문구, 분류 enum, mode=review/f01_recheck_required의 배타적 구조 | 대상/단계가 원문과 일치하는지 |
+| N05-V05 | NR01–04 정확히 1행, NR01/02/04 적용, automation_proposal/mixed이면 NR03 적용; applied↔finding 상호 연결, 제외는 refs=[]; selection_reason 필수 | personal_workflow에 기술 조건이 있는데 NR03을 부당 제외했는지 |
+| N05-V06 | user_statement/provided_claim의 supports≥1, inference의 supports≥1과 reasoning, proposal의 reasoning 필수; 모든 인용 실재 | 사실·진술·제안·추론 구분, 부정 범위·수치·시점의 정확성 |
+| N05-V07 | 각 conflict의 양쪽 이상 주장·Ref·time_scope와 실제 task 연결, 중복 측면만 복제한 구조 거부 | 충돌 누락, 양립 가능한 주장을 충돌로 꾸몄는지 |
+| N05-V08 | goal/key_conditions/done_criteria 전체와 기타 critical=true의 SUM 집합을 정확히 1회 coverage; addressed/unmet 관계, 참조 실재 | “다뤘다”는 연결이 실제 완료 내용을 충족하는지 |
+| N05-V09 | 인계 TSK 전부 1회 연결, 원본 깊은 동일성 유지, inherited/new 분기·새 번호·의존성 실재/비순환, blocking 평가 이유와 해소 제안 Ref | 근거 없이 해소된 것처럼 설명하거나 차단 필요성을 잘못 판단했는지 |
+| N05-V10 | 세 신호의 우선순위와 disposition 일치, 나머지 참인 신호별 이유 누락 방지, finding/task 연결; 차단 TSK가 있으면 proceed 불가 | 신호 자체의 의미가 맞는지, 세부 미확인과 핵심 부족 구별 |
+| N05-V11 | ACT 순서 1부터 연속·첫 행동 1개, 뒤 행동은 앞 행동에만 의존, 필수 목적/선택 이유/자료/조건/관찰/판단 변경 값; disposition별 첫 kind 관계 | 행동이 유용한지, 자료 조건에 맞는지, 무단 실행을 권하는지 |
+| N05-V12 | recheck는 영향 SUM·실제 충돌 Ref·재개 조건, review=null; review는 recheck=null. 모델의 실행 상태·검사·승인 키 금지 | 재확인이 필요한 정도인지, 불필요한 질문인지 |
+| N05-V13 | 현재 원출력에 연결된 의미 기록·행위자·해시·rubric 확인, 상태 집계, known violation/undetermined/unavailable/rejected 차단 | AI 판정의 정답 여부. 미실시를 “잠정 일치”로 만들지 않음 |
+
+V10의 “나머지 신호별 이유”는 기계적으로 각각 식별할 수 있어야 한다. other_reasons의 문자열은 참인 하위 신호 이름으로 시작한다. 예: `known_constraint_mismatch: 원본 삭제 제안이 보존 조건을 위반함`. 자유 설명만으로 어느 신호를 설명하는지 추정하지 않는다. 더 낮은 신호가 false이면 관련 문자열은 선택이다. V 검사 성공은 선택한 신호의 내부 일치이고 의미 정답은 M06에서 대조한다.
+
+V09의 inherited 원본은 모델 출력으로 다시 받아 비교하는 방식이 아니다. 입력 원형은 그대로 저장하고 렌더링 시 그 원형을 연결한다. 모델의 N05 평가는 별도이며, 인계 task 전체 집합 누락을 자동 검출한다. F01 depends_on의 원형 연결과 새 N05 의존성을 혼동하지 않는다.
+
