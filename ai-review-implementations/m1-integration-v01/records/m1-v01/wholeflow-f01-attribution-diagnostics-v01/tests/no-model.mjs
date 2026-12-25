@@ -1,0 +1,14 @@
+import cp from 'node:child_process';
+import net from 'node:net';
+import tls from 'node:tls';
+import http from 'node:http';
+import https from 'node:https';
+import {syncBuiltinESMExports} from 'node:module';
+const attempts=[];
+const deny=kind=>function(){attempts.push(kind);throw new Error('LOCAL_ONLY_FORBIDDEN: '+kind);};
+for(const key of ['spawn','spawnSync','exec','execSync','execFile','execFileSync','fork'])cp[key]=deny('process.'+key);
+for(const api of [net,tls])for(const key of ['connect','createConnection'])if(key in api)api[key]=deny('network.'+key);
+for(const api of [http,https])for(const key of ['request','get'])api[key]=deny('network.'+key);
+globalThis.fetch=deny('network.fetch');
+syncBuiltinESMExports();
+globalThis.__localForbiddenAttempts=attempts;
