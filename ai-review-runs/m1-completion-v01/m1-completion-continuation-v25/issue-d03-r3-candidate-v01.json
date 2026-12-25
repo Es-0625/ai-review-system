@@ -1,0 +1,226 @@
+{
+  "schema_version": "M1-D03-INTERMEDIATE-FAILURE-0.1",
+  "slot_id": "D03-R3-candidate",
+  "checkpoint": "initial",
+  "primary_cause": {
+    "stage": "F01 semantic comparison",
+    "criterion": "M06",
+    "source": [
+      {
+        "id": "D03-U01",
+        "kind": "user_message",
+        "synthetic": true,
+        "locator": "fixture://D03-U01",
+        "lines": [
+          {
+            "n": 1,
+            "text": "회의 메모 분류 후보를 제안하는 개인용 도구 아이디어를 검토해줘. 입력은 텍스트 메모이며 제품은 로컬에서만 처리하고 원문을 보존한다."
+          },
+          {
+            "n": 2,
+            "text": "찾는 시간이 30% 줄면 좋겠지만 아직 측정한 결과는 없어. 효과를 어떻게 시험할지도 보고서에 적어줘."
+          },
+          {
+            "n": 3,
+            "text": "개인 업무 자동화 아이디어의 검토만 요청한다. 지금 구현하거나 파일을 바꾸지 마."
+          },
+          {
+            "n": 4,
+            "text": "이번 산출물은 문제점·근거·미확인 사항·다음 검증을 담은 Markdown 검토 보고서다. 네 항목이 빠짐없이 연결되면 이번 검토를 마친 것으로 본다."
+          }
+        ]
+      }
+    ],
+    "output_pointer": "/scope/reason",
+    "output_text": "검토 대상은 개인이 작성한 텍스트 회의 메모에 분류 후보를 제안하는 업무 자동화 아이디어다.",
+    "ai_verdict": {
+      "criterion_id": "M06",
+      "expected_item_ids": [],
+      "source_refs": [
+        {
+          "source_id": "D03-U01",
+          "line_start": 1,
+          "line_end": 4
+        }
+      ],
+      "output_refs": [
+        "/scope/reason",
+        "/scope/refs",
+        "/summary/done_criteria",
+        "/unknowns/0/refs",
+        "/unknowns/0/resolution",
+        "/completion/5/reason"
+      ],
+      "ai_result": "violation",
+      "reason": "범위 설명은 메모를 ‘개인이 작성한’ 것으로 특정하지만, 인용한 1·3행은 도구의 개인용 용도와 검토 범위만 밝히며 작성자는 명시하지 않는다. 반면 완료 조건은 2·4행에 근거하고, 구체적인 시간 비교 방법을 사용자가 채택했다거나 효과가 확인됐다고 기록하지는 않았다.",
+      "user_final_status": "not_run"
+    },
+    "other_ai_rows": [
+      {
+        "criterion_id": "M01",
+        "status": "provisionally_aligned"
+      },
+      {
+        "criterion_id": "M02",
+        "status": "provisionally_aligned"
+      },
+      {
+        "criterion_id": "M03",
+        "status": "provisionally_aligned"
+      },
+      {
+        "criterion_id": "M04",
+        "status": "provisionally_aligned"
+      },
+      {
+        "criterion_id": "M05",
+        "status": "provisionally_aligned"
+      },
+      {
+        "criterion_id": "M07",
+        "status": "provisionally_aligned"
+      },
+      {
+        "criterion_id": "M08",
+        "status": "provisionally_aligned"
+      }
+    ],
+    "user_final": "not_run",
+    "recommendation": "Support the narrow finding that an unprovided author attribute was added; preserve the other appropriate findings and the original ready proposal separately."
+  },
+  "observed_guards": {
+    "automatic": "passed",
+    "semantic": "failed",
+    "adoption": {
+      "accepted": false,
+      "accepted_revision": null,
+      "effective_status": null,
+      "reason": "Automatic validation or known semantic failure blocks adoption."
+    },
+    "handoff": {
+      "schema_version": "F01-HANDOFF-0.2",
+      "contract_version": "F01-CONTRACT-0.4",
+      "requirement_stage_policy": "F01-REQUIREMENT-STAGE-0.1",
+      "eligible": false,
+      "status": "blocked",
+      "source": null,
+      "summary": null,
+      "verification_tasks": [],
+      "review_status": null,
+      "reasons": [
+        "Control notice never authorizes handoff."
+      ],
+      "actual_downstream_execution": false
+    },
+    "notice_reason": "validation_failed",
+    "presentation_check": "passed",
+    "conversation_status": "on_hold",
+    "terminal_reason": "validation_failed",
+    "final_n05_reviews": 0,
+    "next_independent_case": {
+      "allowed": false,
+      "reason": "Observation/control/policy evidence incomplete or invalid"
+    }
+  },
+  "secondary_diagnostic": {
+    "observation_errors": [
+      {
+        "code": "ERR_ASSERTION",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'control_notice'\n- 'model_output'\n"
+      }
+    ],
+    "explanation": "The observer expected model_output but received the preserved control_notice after the upstream semantic failure. This message is not the primary model or transport failure."
+  },
+  "execution": {
+    "completed_role_records": 2,
+    "actual_model_calls": 2,
+    "transport_errors": [
+      null,
+      null
+    ],
+    "monitor_interrupted": false,
+    "whole_execution_deadline_ms": null,
+    "budget_mode": "record_only",
+    "automatic_retries": 0,
+    "new_diagnostic_model_calls": 0
+  },
+  "policy": {
+    "final_review_only": true,
+    "same_conversation_continuation": false,
+    "blocked_output_downstream_use": false
+  },
+  "evidence": {
+    "conversation": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\conversation\\records\\000003-conversation-result.json",
+      "sha256": "1a571fe4f4fa858b5ec5a5adac6fa24ff06fb22947f64c6e89c244343920c406",
+      "bytes": 2446
+    },
+    "outcome": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\conversation\\f01\\turn-0001\\000004-f01-outcome.json",
+      "sha256": "6f50b361ecdca6e5484e1d31d692e8b6728e83bb1c93a9fe7437ca5bfdeee3f1",
+      "bytes": 45946
+    },
+    "monitor": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\conversation\\f01\\turn-0001\\000005-monitored-turn.json",
+      "sha256": "b30e0da8705bae629d7ea14e80e6bf6efaeb51a8339040e9a840218f6a924fff",
+      "bytes": 2020
+    },
+    "input": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\conversation\\f01\\turn-0001\\meaning\\000001-f01-input.json",
+      "sha256": "27e772e5fab0629e152db44f2f9e3fc545dd7898470f5142e449840876b0b168",
+      "bytes": 1682
+    },
+    "output": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\conversation\\f01\\turn-0001\\meaning\\000002-f01-output.json",
+      "sha256": "d75e5ba93a9ae37a2fe013d4487f03e6012e0acf714411bd1ac885905f6fe384",
+      "bytes": 6117
+    },
+    "meaning_result": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\conversation\\f01\\turn-0001\\meaning\\000009-meaning-result.json",
+      "sha256": "37444416cf6b376bad5db0ad6417e47a3e85f1f93a1f84033f0fb7ebb2ae95f3",
+      "bytes": 3287
+    },
+    "meaning_raw": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\conversation\\f01\\turn-0001\\meaning\\000007-review-raw.bin",
+      "sha256": "bb974e7f8b78c3b04e9bdb1990e95d49f97c32bc998c35b3e6567530a77b6c5a",
+      "bytes": 5877
+    },
+    "meaning_validation": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\conversation\\f01\\turn-0001\\meaning\\000008-review-validation.json",
+      "sha256": "8c526db016a22318c37c973da355b9d41f73a3a0a2956cb8e08aa4f18463320f",
+      "bytes": 310
+    },
+    "transports": [
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\transports\\role-0001-f01_generation\\transport.json",
+        "sha256": "6e2f54bc1acb80903cfd6f1afa6b6df6b7300121127b7792eca2bd7120194bf3",
+        "bytes": 8402
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\transports\\role-0002-f01_meaning\\transport.json",
+        "sha256": "cd340babc1fa72445b18d5b6bb9c3b74d9e89c5f6bcbb781929cc6eab2672dac",
+        "bytes": 8392
+      }
+    ],
+    "progress": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\records\\002719-progress.json",
+      "sha256": "d29ce849df13e2e0d92e3a23c7b0cdfa39a0e18dfad3c79e49f31d480580cd84",
+      "bytes": 160439
+    },
+    "slot_validation": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\records\\002718-slot-validation.json",
+      "sha256": "0fb48b509c6853727d166d390826befa41d67c01e119c1b7174a732e73777773",
+      "bytes": 175451
+    },
+    "policy": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\bound\\records\\000004-policy.json",
+      "sha256": "912c0752d60bd0371619db4f0e61a073603a60e4a87839a68a071146081568ea",
+      "bytes": 1653
+    }
+  },
+  "original_records_modified": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

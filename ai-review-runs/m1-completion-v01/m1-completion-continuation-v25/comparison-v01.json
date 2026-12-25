@@ -1,0 +1,92 @@
+{
+  "planned_cases": 26,
+  "planned_conversations": 156,
+  "planned_pairs": 78,
+  "planned_repeat_groups": 52,
+  "by_arm": {
+    "candidate": {
+      "planned": 78,
+      "states": {
+        "valid": 54,
+        "invalid": 1,
+        "unavailable": 0,
+        "not_run": 23,
+        "missing_record": 0
+      },
+      "quality": {
+        "provisionally_aligned": 44,
+        "violation": 0,
+        "undetermined": 0,
+        "not_run": 34
+      },
+      "adoption": {
+        "accepted": 44,
+        "blocked": 0,
+        "not_run": 34
+      },
+      "actual_model_calls": 306
+    },
+    "baseline": {
+      "planned": 78,
+      "states": {
+        "valid": 54,
+        "invalid": 0,
+        "unavailable": 0,
+        "not_run": 24,
+        "missing_record": 0
+      },
+      "quality": {
+        "provisionally_aligned": 43,
+        "violation": 1,
+        "undetermined": 0,
+        "not_run": 34
+      },
+      "adoption": {
+        "accepted": 43,
+        "blocked": 1,
+        "not_run": 34
+      },
+      "actual_model_calls": 212
+    }
+  },
+  "repeat_structure": {
+    "same": 4,
+    "different": 0,
+    "unavailable": 48
+  },
+  "repeat_judgment": {
+    "same": 3,
+    "different": 1,
+    "unavailable": 48
+  },
+  "comparable_pairs": 44,
+  "expectation_coverage": {
+    "model_expected_answers_visible": false,
+    "case_accuracy_from_empty_expectations": false,
+    "status": "pending_source_comparison",
+    "planned_conversations": 156,
+    "compared_conversations": 108,
+    "excluded_conversations": 48,
+    "compared_turns": 180,
+    "excluded_retained_turns": 0,
+    "compared_explicit_fields": 578,
+    "excluded_retained_explicit_fields": 0,
+    "explicit_field_mismatches": 1,
+    "excluded_by_status": {
+      "invalid": 1,
+      "unavailable": 0,
+      "not_run": 47,
+      "missing_record": 0
+    },
+    "comparison_basis": "Only final valid conversations; excluded partial evidence is retained on the source row.",
+    "zero_comparisons": "not_evaluated_not_zero_errors"
+  },
+  "consistency_is_semantic_equivalence": false,
+  "independent_accuracy_proof": false,
+  "overall_accuracy": "pending_user_confirmation",
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}
