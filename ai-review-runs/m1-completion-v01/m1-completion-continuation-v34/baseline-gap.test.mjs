@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {loadMaterials,plannedRows} from '../../../ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v01/materials.mjs';
+import {bindingFor,checkAssessment} from '../../../ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v01/assessment.mjs';
+import {generated,meaning,assessment,bytes,hash} from '../../../ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v01/tests/old-fixtures.mjs';
+import {HOST_INSTRUCTIONS} from '../../../ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v01/host-assessment.mjs';
+const m=await loadMaterials(),row=plannedRows().find(r=>r.case_id==='AG01'),expected=m.expectations.generation.find(r=>r.case_id==='AG01'),ib=m.readBytes(expected.input.path),ob=generated('AG01'),q={slot_id:'AG01',turn_id:'local-baseline',event_number:1,input_sha256:hash(ib),output_sha256:hash(ob)},mr=meaning(bytes(q)),args={binding:bindingFor(row,ib,ob,bytes(q),bytes(mr)),input:JSON.parse(ib),output:JSON.parse(ob),meaningResponse:mr,expected};
+test('baseline correct normalized states remain acceptable',()=>assert.equal(checkAssessment(assessment(args),args).status,'supported'));
+test('baseline retained invalid states need explicit field diagnostics',()=>{const a=assessment(args);for(const k of ['ownership','use_permission','source'])a.observed_attributes[k]='unspecified';assert.throws(()=>checkAssessment(a,args),e=>e.code==='ATTRIBUTION_STATE_INVALID'&&e.attribution_details?.fields.length===3);});
+test('baseline host needs field-specific ownership state instruction',()=>assert.ok(HOST_INSTRUCTIONS.includes('ownership: not_established')));
+test.after(()=>assert.deepEqual(globalThis.localForbiddenAttempts,[]));

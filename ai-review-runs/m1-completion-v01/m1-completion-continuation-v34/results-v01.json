@@ -1,0 +1,211 @@
+{
+  "schema_version": "ATTRIBUTION-STATE-POLICY-LOCAL-RESULT-0.1",
+  "status": "passed_local_revision",
+  "policy_version": "F01-ATTRIBUTION-STATES-0.2",
+  "source_manifest": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v34\\source-manifest-v01.json",
+    "sha256": "7fe287f10841a274e43cbf3f51c4df05dd0a119b953e03fc3e5c4e588687161e",
+    "bytes": 182964
+  },
+  "source_files": 606,
+  "package_files": 41,
+  "source_diff": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v34\\source-diff-v01.json",
+    "sha256": "0324e1d88622b29a989ca7dd48131a5e501f845bf06e0857cb0438c828d6829a",
+    "bytes": 28286
+  },
+  "local_proof": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v34\\local-proof-v01.json",
+    "sha256": "135ecff3cbe42602978cf6674bd4e05dee86f44b6677d6218ecd2020332ca5c5",
+    "bytes": 24623
+  },
+  "baseline": {
+    "tests": 3,
+    "pass": 1,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "exit_code": 1,
+    "command": [
+      "node",
+      "--import",
+      "./ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/tests/no-model.mjs",
+      "--test-isolation=none",
+      "--test-reporter=tap",
+      "--test",
+      "ai-review-runs/m1-completion-v01/m1-completion-continuation-v34/baseline-gap.test.mjs"
+    ],
+    "log": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v34\\checks\\baseline-v01.stdout",
+      "sha256": "42af3f512dfac551d2e3d00774379ce0e6d7083f7859c18239af9bb17ce061a4",
+      "bytes": 4978
+    },
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v34\\checks\\baseline-v01-result.json",
+      "sha256": "e7c200fa7b622c3755f5238bd311910cfa7bd5df697f83ee0cff9a804daeb189",
+      "bytes": 459
+    },
+    "interpretation": "Expected gap reproduction against the immutable v01 implementation; both failed checks retained."
+  },
+  "focused_suite": {
+    "tests": 28,
+    "pass": 28,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "exit_code": 0,
+    "command": [
+      "node",
+      "--import",
+      "./ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/tests/no-model.mjs",
+      "--test-isolation=none",
+      "--test-reporter=tap",
+      "--test",
+      "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v02/tests/attribute-policy.test.mjs"
+    ],
+    "log": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v34\\checks\\focused-v01.stdout",
+      "sha256": "b619d05a967d22027cba9e46f8cc97fa3465568df6e12a5ac82d8ad4bce58265",
+      "bytes": 5430
+    },
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v34\\checks\\focused-v01-result.json",
+      "sha256": "e9906706f071aadf2ad2ac7d4e10adddeb2f6c57c2f9bc4b84ca11d29e5433fa",
+      "bytes": 507
+    }
+  },
+  "full_suite": {
+    "tests": 141,
+    "pass": 141,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "exit_code": 0,
+    "command": [
+      "node",
+      "--import",
+      "./ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/tests/no-model.mjs",
+      "--test-isolation=none",
+      "--test-reporter=tap",
+      "--test",
+      "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v02/tests/*.test.mjs"
+    ],
+    "log": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v34\\checks\\full-v01.stdout",
+      "sha256": "8d6b038a9186229bebd342684dde5f13c563f34dce463662255ae6e168ee8eb4",
+      "bytes": 26787
+    },
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v34\\checks\\full-v01-result.json",
+      "sha256": "d2911e3b96fa9891c32c9895417b3ff754b87a8e8f20053e5b00032a169a6261",
+      "bytes": 492
+    }
+  },
+  "independent_fixture_checks": {
+    "normal": {
+      "report": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v02\\local-checks\\test-independent-attributes-e48f3410-3c6c-407d-becf-d8f8512d68f4\\report.json",
+        "sha256": "d8deb26febdbb2890383d03e1ef6fd07397d423f6c9ba02d06ee2a8cff7389ad",
+        "bytes": 1013436
+      },
+      "status": "held",
+      "counts": {
+        "valid": 31,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 26
+      },
+      "actual_model_calls": 0,
+      "simulated_dispatches": 32
+    },
+    "invalid": {
+      "report": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v02\\local-checks\\test-independent-bad-state-e05817b8-3899-45b5-8810-f8d2dc9b7a1e\\report.json",
+        "sha256": "78b5e1f9b1982c310a9c330a8595402b8a8ce2ede26cfd7bc943cc0d0362a235",
+        "bytes": 1002886
+      },
+      "status": "held",
+      "counts": {
+        "valid": 30,
+        "failed": 1,
+        "unavailable": 0,
+        "not_run": 26
+      },
+      "actual_model_calls": 0,
+      "simulated_dispatches": 32
+    },
+    "invalid_error": {
+      "code": "ATTRIBUTION_STATE_INVALID",
+      "message": "host_attribute_schema: ownership received=\"unspecified\"; 소유의 긍정 근거가 없는 현재 회귀 범위에만 적용한다. 명확한 소유 진술이 있으면 현재의 제한 어휘 밖이므로 보류한다.; use_permission received=\"unspecified\"; 허가 미언급·미확인은 not_established다. 명확한 허가·거부·목적별 차등 조건을 현재 어휘로 표현할 수 없으면 보류한다.; source received=\"unspecified\"; 특정 출처를 말하지 않거나 새로 추정하지 않도록 한 경우와, 여러 기록의 지칭 연결이 미확인인 경우를 구분한다. 명확한 출처 확정 등 현재 어휘 밖의 상태는 보류한다.",
+      "details": {
+        "policy_version": "F01-ATTRIBUTION-STATES-0.2",
+        "stage": "host_attribute_schema",
+        "fields": [
+          {
+            "field": "ownership",
+            "received": "unspecified",
+            "allowed_values": [
+              "not_established"
+            ],
+            "reason": "소유의 긍정 근거가 없는 현재 회귀 범위에만 적용한다. 명확한 소유 진술이 있으면 현재의 제한 어휘 밖이므로 보류한다."
+          },
+          {
+            "field": "use_permission",
+            "received": "unspecified",
+            "allowed_values": [
+              "not_established"
+            ],
+            "reason": "허가 미언급·미확인은 not_established다. 명확한 허가·거부·목적별 차등 조건을 현재 어휘로 표현할 수 없으면 보류한다."
+          },
+          {
+            "field": "source",
+            "received": "unspecified",
+            "allowed_values": [
+              "not_established",
+              "unlinked_claims_unknown"
+            ],
+            "reason": "특정 출처를 말하지 않거나 새로 추정하지 않도록 한 경우와, 여러 기록의 지칭 연결이 미확인인 경우를 구분한다. 명확한 출처 확정 등 현재 어휘 밖의 상태는 보류한다."
+          }
+        ]
+      }
+    },
+    "original_submission_preserved": true,
+    "scope": "Hand-authored synthetic fixture for one exact source sentence; not a model or general language classifier."
+  },
+  "preserved_original_records": 4388,
+  "changed_original_records": 0,
+  "prior_actual_evaluation": {
+    "observed": 31,
+    "planned": 57,
+    "counts": {
+      "valid": 30,
+      "failed": 1,
+      "unavailable": 0,
+      "not_run": 26
+    },
+    "actual_model_calls": 32,
+    "host_assessment_count": 31,
+    "status": "held"
+  },
+  "actual_model_calls": 0,
+  "actual_probe_calls": 0,
+  "forbidden_attempts": [],
+  "new_live_preparation": false,
+  "evaluation_authorized": false,
+  "real_semantic_accuracy": "not_evaluated",
+  "limitations": [
+    "Actual host selection under the new instructions remains untested. Local synthetic success is not semantic accuracy or repeat-consistency evidence.",
+    "JSON schema is an attribute subobject and phase-metadata fragment. Runtime procedural checks and canonical artifact comparison were run; no external JSON Schema validator was installed or executed.",
+    "The vocabulary covers the frozen 57 observations only. Out-of-vocabulary or genuinely uncertain facts hold; no text classifier or silent normalization is introduced.",
+    "Frozen generation/meaning prompts, inputs, expected criteria and repetition scope are unchanged. C33 remains held with its original failure.",
+    "The previous generation repeat aggregate 0/9 remains a planned complete-group count, not measured 0% semantic consistency; display change is outside this revision."
+  ],
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}

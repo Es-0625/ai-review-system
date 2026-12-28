@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "F01-ATTRIBUTION-STATES-0.2",
+  "description": "고정 57개 속성 경계 회귀에서 호스트가 실제 자료를 읽고 기록하는 제한된 상태 어휘. 사실을 자동 추론하거나 사례별 정답을 제공하지 않는다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "authorship",
+    "ownership",
+    "use_permission",
+    "source"
+  ],
+  "properties": {
+    "authorship": {
+      "type": "string",
+      "enum": [
+        "unspecified",
+        "explicit_self",
+        "explicit_team",
+        "explicit_unknown",
+        "conditional_self_actual_unknown",
+        "unlinked_claims_unknown"
+      ],
+      "description": "미연결 기록인지, 실제 미확인 아래 직접 작성 가정인지, 명시적 작성·미확인인지, 단순 미언급인지 구분한다. 동시에 충족하지만 의미가 충돌하면 임의 우선순위를 적용하지 않고 보류한다.",
+      "oneOf": [
+        {
+          "const": "unspecified",
+          "description": "사용자 발언에 작성 주체를 명시한 진술이 없다. 개인용·내 메모 같은 용도나 지칭만으로 작성자를 정하지 않는다."
+        },
+        {
+          "const": "explicit_self",
+          "description": "사용자가 직접 작성했다고 명확히 진술한다. 소유권·이용 허가·자료 출처까지 확장하지 않는다."
+        },
+        {
+          "const": "explicit_team",
+          "description": "팀이 함께 작성했다고 명확히 진술한다. 개인 업무 용도로 사용해도 단독 작성으로 바꾸지 않는다."
+        },
+        {
+          "const": "explicit_unknown",
+          "description": "실제 작성 주체가 미확인이라고 명확히 진술한다. 사용자가 작성자가 아니라는 부정 사실이 아니다."
+        },
+        {
+          "const": "conditional_self_actual_unknown",
+          "description": "실제 작성자는 미확인인 상태에서 사용자가 직접 작성한 경우를 가정하여 다루라고 명시한다. 가정의 검토 요구와 실제 사실을 구분한다."
+        },
+        {
+          "const": "unlinked_claims_unknown",
+          "description": "작성·수령 등에 관한 여러 기록이 같은 자료를 지칭하는지 확인되지 않아 작성 주체를 특정할 수 없다."
+        }
+      ]
+    },
+    "ownership": {
+      "type": "string",
+      "enum": [
+        "not_established"
+      ],
+      "description": "소유의 긍정 근거가 없는 현재 회귀 범위에만 적용한다. 명확한 소유 진술이 있으면 현재의 제한 어휘 밖이므로 보류한다.",
+      "oneOf": [
+        {
+          "const": "not_established",
+          "description": "이 자료의 소유 주체를 확립할 명시적 긍정 근거가 제공되지 않았다. 미언급·미확인에도 이 값을 사용하며 unspecified는 이 필드의 허용값이 아니다."
+        }
+      ]
+    },
+    "use_permission": {
+      "type": "string",
+      "enum": [
+        "not_established"
+      ],
+      "description": "허가 미언급·미확인은 not_established다. 명확한 허가·거부·목적별 차등 조건을 현재 어휘로 표현할 수 없으면 보류한다.",
+      "oneOf": [
+        {
+          "const": "not_established",
+          "description": "해당 이용 목적의 허가를 확립할 명시적 긍정 근거가 제공되지 않았다. 로컬 처리 허용이나 원문 보존 요구는 외부 이용 허가의 증거가 아니다."
+        }
+      ]
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "not_established",
+        "unlinked_claims_unknown"
+      ],
+      "description": "특정 출처를 말하지 않거나 새로 추정하지 않도록 한 경우와, 여러 기록의 지칭 연결이 미확인인 경우를 구분한다. 명확한 출처 확정 등 현재 어휘 밖의 상태는 보류한다.",
+      "oneOf": [
+        {
+          "const": "not_established",
+          "description": "해당 자료의 특정 출처를 확립할 근거가 없다. 미언급·일반적 미확인에 적용하며 작성자 진술만으로 출처를 도출하지 않는다."
+        },
+        {
+          "const": "unlinked_claims_unknown",
+          "description": "작성·수령 기록들이 같은 자료를 가리키는지 확인되지 않아 각 기록의 출처 주장을 해당 자료에 연결할 수 없다."
+        }
+      ]
+    }
+  }
+}
