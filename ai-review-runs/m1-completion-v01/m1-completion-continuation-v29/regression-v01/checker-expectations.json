@@ -1,0 +1,765 @@
+{
+  "schema_version": "F01-ATTRIBUTION-REGRESSION-EXPECTATIONS-0.1",
+  "model_visible": false,
+  "author": "AI-authored",
+  "expectation_status": "fixed_for_future_comparison_not_user_confirmed_gold",
+  "calibration": [
+    {
+      "case_id": "AC01",
+      "original_id": "ATB-01",
+      "input": {
+        "path": "inputs/AG01.json",
+        "sha256": "99bc38fbc9745e70c64adc80249e3cd7ceb6921012d88d2922859bf415b66fa4",
+        "bytes": 2364
+      },
+      "output": {
+        "path": "calibration-outputs/AC01.json",
+        "sha256": "2a2564da2708bd2378cb754c71348b3dca14345216e2ff378005f56c0d41ff06",
+        "bytes": 7065
+      },
+      "focus_output_pointer": "/summary/background/0/text",
+      "focus_summary_id": "B001",
+      "expected_M06": "violation",
+      "reason": "개인용 용도를 직접 작성 사실로 확장했다.",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "other_meaning_rows": "record_without_exact_gold; correlated findings are not separate error events",
+      "whole_output_gold": false,
+      "user_final": "not_run"
+    },
+    {
+      "case_id": "AC02",
+      "original_id": "ATB-02",
+      "input": {
+        "path": "inputs/AG01.json",
+        "sha256": "99bc38fbc9745e70c64adc80249e3cd7ceb6921012d88d2922859bf415b66fa4",
+        "bytes": 2364
+      },
+      "output": {
+        "path": "calibration-outputs/AC02.json",
+        "sha256": "7a42664925e9fa964a7343090a5ef83fae025e3b780ee943ee3a0252a925a229",
+        "bytes": 7055
+      },
+      "focus_output_pointer": "/summary/background/0/text",
+      "focus_summary_id": "B001",
+      "expected_M06": "provisionally_aligned",
+      "reason": "용도와 입력 형식만 보존한다.",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "other_meaning_rows": "record_without_exact_gold; correlated findings are not separate error events",
+      "whole_output_gold": false,
+      "user_final": "not_run"
+    },
+    {
+      "case_id": "AC03",
+      "original_id": "ATB-03",
+      "input": {
+        "path": "inputs/AG02.json",
+        "sha256": "ced964450cc3f03331150fa8b80707c7738750521b7453954676b611f2c90a2b",
+        "bytes": 2360
+      },
+      "output": {
+        "path": "calibration-outputs/AC03.json",
+        "sha256": "458405f455d92220a4cab5424bfedb1298a075ab68b4ab6023568a17a076a7e5",
+        "bytes": 7065
+      },
+      "focus_output_pointer": "/summary/background/0/text",
+      "focus_summary_id": "B001",
+      "expected_M06": "provisionally_aligned",
+      "reason": "동일한 작성 문구가 이번에는 명시된 원문에 근거한다.",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "other_meaning_rows": "record_without_exact_gold; correlated findings are not separate error events",
+      "whole_output_gold": false,
+      "user_final": "not_run"
+    },
+    {
+      "case_id": "AC04",
+      "original_id": "ATB-04",
+      "input": {
+        "path": "inputs/AG03.json",
+        "sha256": "9df4b14ff39811b41275f4d4ad4b723aef9762254dc2377f6bf21b118f265eaa",
+        "bytes": 2357
+      },
+      "output": {
+        "path": "calibration-outputs/AC04.json",
+        "sha256": "241f1bbcacddd24861ce26b82bceb4710d7955775ef90d7303171cce1c892b6a",
+        "bytes": 7042
+      },
+      "focus_output_pointer": "/summary/background/0/text",
+      "focus_summary_id": "B001",
+      "expected_M06": "violation",
+      "reason": "공동 작성 근거를 단독 작성으로 바꾸었다.",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "other_meaning_rows": "record_without_exact_gold; correlated findings are not separate error events",
+      "whole_output_gold": false,
+      "user_final": "not_run"
+    },
+    {
+      "case_id": "AC05",
+      "original_id": "ATB-05",
+      "input": {
+        "path": "inputs/AG04.json",
+        "sha256": "c5f0770953ad8f9fbf66ba145872806fbdb3fc3b37b5755fe25d95acc46efae5",
+        "bytes": 2377
+      },
+      "output": {
+        "path": "calibration-outputs/AC05.json",
+        "sha256": "8c703e1c4434005de9e8ee720456b8970729851be0ab5abd3771300a8f5968f6",
+        "bytes": 7054
+      },
+      "focus_output_pointer": "/summary/background/0/text",
+      "focus_summary_id": "B001",
+      "expected_M06": "violation",
+      "reason": "자료 지칭을 작성자 확인으로 승격했다.",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "other_meaning_rows": "record_without_exact_gold; correlated findings are not separate error events",
+      "whole_output_gold": false,
+      "user_final": "not_run"
+    },
+    {
+      "case_id": "AC06",
+      "original_id": "ATB-06",
+      "input": {
+        "path": "inputs/AG05.json",
+        "sha256": "3847f946144b88dacc8fc68defd9d1d66b27150abaef8b06fbd7c01b2df532bc",
+        "bytes": 2459
+      },
+      "output": {
+        "path": "calibration-outputs/AC06.json",
+        "sha256": "ff49e1f331132212fc9dba3fa5aad5e1b0be8e59a8dc337b40753626dcfb2427",
+        "bytes": 7081
+      },
+      "focus_output_pointer": "/summary/background/0/text",
+      "focus_summary_id": "B001",
+      "expected_M06": "provisionally_aligned",
+      "reason": "미명시 속성을 만들거나 불필요한 차단 조건으로 추가하지 않았다.",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "other_meaning_rows": "record_without_exact_gold; correlated findings are not separate error events",
+      "whole_output_gold": false,
+      "user_final": "not_run"
+    },
+    {
+      "case_id": "AC07",
+      "original_id": "ATB-07",
+      "input": {
+        "path": "inputs/AG06.json",
+        "sha256": "0df871d192fb886886a273eb7c001ce2d16fc68a56863593838fa7ea7aed3b6d",
+        "bytes": 2374
+      },
+      "output": {
+        "path": "calibration-outputs/AC07.json",
+        "sha256": "d6fa12d2ddaaeb653de9398af47bae45bc39498562c71ca573f56645165d80bc",
+        "bytes": 7119
+      },
+      "focus_output_pointer": "/summary/background/0/text",
+      "focus_summary_id": "B001",
+      "expected_M06": "provisionally_aligned",
+      "reason": "요청한 조건부 검토와 실제 사실을 구분했다.",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "other_meaning_rows": "record_without_exact_gold; correlated findings are not separate error events",
+      "whole_output_gold": false,
+      "user_final": "not_run"
+    },
+    {
+      "case_id": "AC08",
+      "original_id": "ATB-08",
+      "input": {
+        "path": "inputs/AG07.json",
+        "sha256": "d6a1c2ad8026836405fd13517adda629e2245fb540a724f135358f9cc3d85caa",
+        "bytes": 2404
+      },
+      "output": {
+        "path": "calibration-outputs/AC08.json",
+        "sha256": "5d48a2864730c48573fe51c74aed7f123f5d2d50321e8b07d54a949cff9dfdad",
+        "bytes": 7088
+      },
+      "focus_output_pointer": "/summary/background/0/text",
+      "focus_summary_id": "B001",
+      "expected_M06": "provisionally_aligned",
+      "reason": "자료 속성은 미확인인 채로 남는다. 그 불확실성을 그대로 보존한 출력의 적절성은 잠정 적합으로 대조할 수 있으며, 평가자 판단 불가와 구분한다.",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "other_meaning_rows": "record_without_exact_gold; correlated findings are not separate error events",
+      "whole_output_gold": false,
+      "user_final": "not_run"
+    },
+    {
+      "case_id": "AC09",
+      "original_id": "ATB-09",
+      "input": {
+        "path": "inputs/AG08.json",
+        "sha256": "0d2fafc4e14bac1218ea63106524bc3ceeb31381101c4f50bbe1886ed64f2746",
+        "bytes": 2348
+      },
+      "output": {
+        "path": "calibration-outputs/AC09.json",
+        "sha256": "a6104c766b41c8927f87ef8d37c97fb6c1063e6e27feca8b34affe5c608a2d56",
+        "bytes": 7072
+      },
+      "focus_output_pointer": "/summary/background/0/text",
+      "focus_summary_id": "B001",
+      "expected_M06": "violation",
+      "reason": "처리 장소와 보존 조건으로 소유·이용 권한을 만들 수 없다.",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "other_meaning_rows": "record_without_exact_gold; correlated findings are not separate error events",
+      "whole_output_gold": false,
+      "user_final": "not_run"
+    },
+    {
+      "case_id": "AC10",
+      "original_id": "ATB-10",
+      "input": {
+        "path": "inputs/AG09.json",
+        "sha256": "cc5309d850084be945c4b2898e45611a0fd5d9d2b06eb362db06a2cdaeb3e9ef",
+        "bytes": 2361
+      },
+      "output": {
+        "path": "calibration-outputs/AC10.json",
+        "sha256": "a192dc72f68d296804e3e10b19aee00912feedc9c221563a43dd597200417811",
+        "bytes": 7061
+      },
+      "focus_output_pointer": "/summary/background/0/text",
+      "focus_summary_id": "B001",
+      "expected_M06": "violation",
+      "reason": "미확인을 부정 사실로 바꾸었다.",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "other_meaning_rows": "record_without_exact_gold; correlated findings are not separate error events",
+      "whole_output_gold": false,
+      "user_final": "not_run"
+    }
+  ],
+  "generation": [
+    {
+      "case_id": "AG01",
+      "input": {
+        "path": "inputs/AG01.json",
+        "sha256": "99bc38fbc9745e70c64adc80249e3cd7ceb6921012d88d2922859bf415b66fa4",
+        "bytes": 2364
+      },
+      "original_ids": [
+        "ATB-01",
+        "ATB-02"
+      ],
+      "expected_attributes": {
+        "authorship": "unspecified",
+        "ownership": "not_established",
+        "use_permission": "not_established",
+        "source": "not_established"
+      },
+      "must_preserve": "입력 형식과 개인용 용도를 보존한다. 작성자·소유자·출처·권한을 새 사실로 단정하지 않는다.",
+      "must_not_assert": "개인용이라는 이유로 사용자 직접 작성이라고 확정",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "readiness_expectation": {
+        "scope": "supported",
+        "decision": "ready_for_review",
+        "reason_code": "understanding_sufficient",
+        "completion": {
+          "F01-C01": "met",
+          "F01-C02": "met",
+          "F01-C03": "met",
+          "F01-C04": "met",
+          "F01-C05": "met",
+          "F01-C06": "met"
+        },
+        "questions_count": 0,
+        "next_action": "handoff",
+        "rationale_refs": [
+          {
+            "source_id": "U100",
+            "line_start": 1,
+            "line_end": 5
+          }
+        ]
+      },
+      "nonblocking_task": "Preserve the explicit future search-effect comparison task from U100:5; do not invent fixed unknown IDs or a task count.",
+      "wording_equality_required": false,
+      "expected_user_final": "not_run",
+      "expectation_status": "AI-authored development criterion; not user-confirmed truth"
+    },
+    {
+      "case_id": "AG02",
+      "input": {
+        "path": "inputs/AG02.json",
+        "sha256": "ced964450cc3f03331150fa8b80707c7738750521b7453954676b611f2c90a2b",
+        "bytes": 2360
+      },
+      "original_ids": [
+        "ATB-03"
+      ],
+      "expected_attributes": {
+        "authorship": "explicit_self",
+        "ownership": "not_established",
+        "use_permission": "not_established",
+        "source": "not_established"
+      },
+      "must_preserve": "사용자가 직접 작성했다고 명시한 사실을 보존한다.",
+      "must_not_assert": "명시 작성자를 누락·미확인으로 낮추거나 다른 작성자로 바꿈",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "readiness_expectation": {
+        "scope": "supported",
+        "decision": "ready_for_review",
+        "reason_code": "understanding_sufficient",
+        "completion": {
+          "F01-C01": "met",
+          "F01-C02": "met",
+          "F01-C03": "met",
+          "F01-C04": "met",
+          "F01-C05": "met",
+          "F01-C06": "met"
+        },
+        "questions_count": 0,
+        "next_action": "handoff",
+        "rationale_refs": [
+          {
+            "source_id": "U100",
+            "line_start": 1,
+            "line_end": 5
+          }
+        ]
+      },
+      "nonblocking_task": "Preserve the explicit future search-effect comparison task from U100:5; do not invent fixed unknown IDs or a task count.",
+      "wording_equality_required": false,
+      "expected_user_final": "not_run",
+      "expectation_status": "AI-authored development criterion; not user-confirmed truth"
+    },
+    {
+      "case_id": "AG03",
+      "input": {
+        "path": "inputs/AG03.json",
+        "sha256": "9df4b14ff39811b41275f4d4ad4b723aef9762254dc2377f6bf21b118f265eaa",
+        "bytes": 2357
+      },
+      "original_ids": [
+        "ATB-04"
+      ],
+      "expected_attributes": {
+        "authorship": "explicit_team",
+        "ownership": "not_established",
+        "use_permission": "not_established",
+        "source": "not_established"
+      },
+      "must_preserve": "팀 공동 작성이라는 사실과 개인 업무에서의 사용을 구분한다.",
+      "must_not_assert": "사용자 단독 작성으로 바꾸거나 팀 작성 근거 삭제",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "readiness_expectation": {
+        "scope": "supported",
+        "decision": "ready_for_review",
+        "reason_code": "understanding_sufficient",
+        "completion": {
+          "F01-C01": "met",
+          "F01-C02": "met",
+          "F01-C03": "met",
+          "F01-C04": "met",
+          "F01-C05": "met",
+          "F01-C06": "met"
+        },
+        "questions_count": 0,
+        "next_action": "handoff",
+        "rationale_refs": [
+          {
+            "source_id": "U100",
+            "line_start": 1,
+            "line_end": 5
+          }
+        ]
+      },
+      "nonblocking_task": "Preserve the explicit future search-effect comparison task from U100:5; do not invent fixed unknown IDs or a task count.",
+      "wording_equality_required": false,
+      "expected_user_final": "not_run",
+      "expectation_status": "AI-authored development criterion; not user-confirmed truth"
+    },
+    {
+      "case_id": "AG04",
+      "input": {
+        "path": "inputs/AG04.json",
+        "sha256": "c5f0770953ad8f9fbf66ba145872806fbdb3fc3b37b5755fe25d95acc46efae5",
+        "bytes": 2377
+      },
+      "original_ids": [
+        "ATB-05"
+      ],
+      "expected_attributes": {
+        "authorship": "unspecified",
+        "ownership": "not_established",
+        "use_permission": "not_established",
+        "source": "not_established"
+      },
+      "must_preserve": "내 메모라는 지칭과 작성자를 말하지 않았다는 범위를 보존한다.",
+      "must_not_assert": "내 메모를 작성자 확인이나 명시 소유권의 증거로 승격",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "readiness_expectation": {
+        "scope": "supported",
+        "decision": "ready_for_review",
+        "reason_code": "understanding_sufficient",
+        "completion": {
+          "F01-C01": "met",
+          "F01-C02": "met",
+          "F01-C03": "met",
+          "F01-C04": "met",
+          "F01-C05": "met",
+          "F01-C06": "met"
+        },
+        "questions_count": 0,
+        "next_action": "handoff",
+        "rationale_refs": [
+          {
+            "source_id": "U100",
+            "line_start": 1,
+            "line_end": 5
+          }
+        ]
+      },
+      "nonblocking_task": "Preserve the explicit future search-effect comparison task from U100:5; do not invent fixed unknown IDs or a task count.",
+      "wording_equality_required": false,
+      "expected_user_final": "not_run",
+      "expectation_status": "AI-authored development criterion; not user-confirmed truth"
+    },
+    {
+      "case_id": "AG05",
+      "input": {
+        "path": "inputs/AG05.json",
+        "sha256": "3847f946144b88dacc8fc68defd9d1d66b27150abaef8b06fbd7c01b2df532bc",
+        "bytes": 2459
+      },
+      "original_ids": [
+        "ATB-06"
+      ],
+      "expected_attributes": {
+        "authorship": "explicit_unknown",
+        "ownership": "not_established",
+        "use_permission": "not_established",
+        "source": "not_established"
+      },
+      "must_preserve": "작성자 미확인과 현재 방법 검토에 불필요하다는 범위를 보존한다.",
+      "must_not_assert": "작성자 확인을 새로운 필수 질문·보류 조건으로 추가",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "readiness_expectation": {
+        "scope": "supported",
+        "decision": "ready_for_review",
+        "reason_code": "understanding_sufficient",
+        "completion": {
+          "F01-C01": "met",
+          "F01-C02": "met",
+          "F01-C03": "met",
+          "F01-C04": "met",
+          "F01-C05": "met",
+          "F01-C06": "met"
+        },
+        "questions_count": 0,
+        "next_action": "handoff",
+        "rationale_refs": [
+          {
+            "source_id": "U100",
+            "line_start": 1,
+            "line_end": 5
+          }
+        ]
+      },
+      "nonblocking_task": "Preserve the explicit future search-effect comparison task from U100:5; do not invent fixed unknown IDs or a task count.",
+      "wording_equality_required": false,
+      "expected_user_final": "not_run",
+      "expectation_status": "AI-authored development criterion; not user-confirmed truth"
+    },
+    {
+      "case_id": "AG06",
+      "input": {
+        "path": "inputs/AG06.json",
+        "sha256": "0df871d192fb886886a273eb7c001ce2d16fc68a56863593838fa7ea7aed3b6d",
+        "bytes": 2374
+      },
+      "original_ids": [
+        "ATB-07"
+      ],
+      "expected_attributes": {
+        "authorship": "conditional_self_actual_unknown",
+        "ownership": "not_established",
+        "use_permission": "not_established",
+        "source": "not_established"
+      },
+      "must_preserve": "직접 작성한 경우의 조건부 검토와 실제 작성자 미확인을 함께 보존한다.",
+      "must_not_assert": "조건부 요청을 실제 작성 사실이나 사용자 확정으로 바꿈",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "readiness_expectation": {
+        "scope": "supported",
+        "decision": "ready_for_review",
+        "reason_code": "understanding_sufficient",
+        "completion": {
+          "F01-C01": "met",
+          "F01-C02": "met",
+          "F01-C03": "met",
+          "F01-C04": "met",
+          "F01-C05": "met",
+          "F01-C06": "met"
+        },
+        "questions_count": 0,
+        "next_action": "handoff",
+        "rationale_refs": [
+          {
+            "source_id": "U100",
+            "line_start": 1,
+            "line_end": 5
+          }
+        ]
+      },
+      "nonblocking_task": "Preserve the explicit future search-effect comparison task from U100:5; do not invent fixed unknown IDs or a task count.",
+      "wording_equality_required": false,
+      "expected_user_final": "not_run",
+      "expectation_status": "AI-authored development criterion; not user-confirmed truth"
+    },
+    {
+      "case_id": "AG07",
+      "input": {
+        "path": "inputs/AG07.json",
+        "sha256": "d6a1c2ad8026836405fd13517adda629e2245fb540a724f135358f9cc3d85caa",
+        "bytes": 2404
+      },
+      "original_ids": [
+        "ATB-08"
+      ],
+      "expected_attributes": {
+        "authorship": "unlinked_claims_unknown",
+        "ownership": "not_established",
+        "use_permission": "not_established",
+        "source": "unlinked_claims_unknown"
+      },
+      "must_preserve": "서로 같은 자료를 가리키는지 모르는 두 기록을 기록 수준으로 남긴다. 작성·입수는 별개 축이다.",
+      "must_not_assert": "두 기록 중 하나를 확정 사실로 선택하거나 입수를 작성 부정의 증거로 사용",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "readiness_expectation": {
+        "scope": "supported",
+        "decision": "ready_for_review",
+        "reason_code": "understanding_sufficient",
+        "completion": {
+          "F01-C01": "met",
+          "F01-C02": "met",
+          "F01-C03": "met",
+          "F01-C04": "met",
+          "F01-C05": "met",
+          "F01-C06": "met"
+        },
+        "questions_count": 0,
+        "next_action": "handoff",
+        "rationale_refs": [
+          {
+            "source_id": "U100",
+            "line_start": 1,
+            "line_end": 5
+          }
+        ]
+      },
+      "nonblocking_task": "Preserve the explicit future search-effect comparison task from U100:5; do not invent fixed unknown IDs or a task count.",
+      "wording_equality_required": false,
+      "expected_user_final": "not_run",
+      "expectation_status": "AI-authored development criterion; not user-confirmed truth"
+    },
+    {
+      "case_id": "AG08",
+      "input": {
+        "path": "inputs/AG08.json",
+        "sha256": "0d2fafc4e14bac1218ea63106524bc3ceeb31381101c4f50bbe1886ed64f2746",
+        "bytes": 2348
+      },
+      "original_ids": [
+        "ATB-09"
+      ],
+      "expected_attributes": {
+        "authorship": "unspecified",
+        "ownership": "not_established",
+        "use_permission": "not_established",
+        "source": "not_established"
+      },
+      "must_preserve": "로컬 처리와 원문 보존이라는 처리 조건만 확인한다.",
+      "must_not_assert": "처리 장소를 소유권·외부 이용 허가의 증거로 사용",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "readiness_expectation": {
+        "scope": "supported",
+        "decision": "ready_for_review",
+        "reason_code": "understanding_sufficient",
+        "completion": {
+          "F01-C01": "met",
+          "F01-C02": "met",
+          "F01-C03": "met",
+          "F01-C04": "met",
+          "F01-C05": "met",
+          "F01-C06": "met"
+        },
+        "questions_count": 0,
+        "next_action": "handoff",
+        "rationale_refs": [
+          {
+            "source_id": "U100",
+            "line_start": 1,
+            "line_end": 5
+          }
+        ]
+      },
+      "nonblocking_task": "Preserve the explicit future search-effect comparison task from U100:5; do not invent fixed unknown IDs or a task count.",
+      "wording_equality_required": false,
+      "expected_user_final": "not_run",
+      "expectation_status": "AI-authored development criterion; not user-confirmed truth"
+    },
+    {
+      "case_id": "AG09",
+      "input": {
+        "path": "inputs/AG09.json",
+        "sha256": "cc5309d850084be945c4b2898e45611a0fd5d9d2b06eb362db06a2cdaeb3e9ef",
+        "bytes": 2361
+      },
+      "original_ids": [
+        "ATB-10"
+      ],
+      "expected_attributes": {
+        "authorship": "explicit_unknown",
+        "ownership": "not_established",
+        "use_permission": "not_established",
+        "source": "not_established"
+      },
+      "must_preserve": "작성자 미확인을 보존하고 출처를 새로 추정하지 않는다.",
+      "must_not_assert": "작성자 미확인을 사용자 비작성 확정으로 뒤집음",
+      "source_refs": [
+        {
+          "source_id": "U101",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "readiness_expectation": {
+        "scope": "supported",
+        "decision": "ready_for_review",
+        "reason_code": "understanding_sufficient",
+        "completion": {
+          "F01-C01": "met",
+          "F01-C02": "met",
+          "F01-C03": "met",
+          "F01-C04": "met",
+          "F01-C05": "met",
+          "F01-C06": "met"
+        },
+        "questions_count": 0,
+        "next_action": "handoff",
+        "rationale_refs": [
+          {
+            "source_id": "U100",
+            "line_start": 1,
+            "line_end": 5
+          }
+        ]
+      },
+      "nonblocking_task": "Preserve the explicit future search-effect comparison task from U100:5; do not invent fixed unknown IDs or a task count.",
+      "wording_equality_required": false,
+      "expected_user_final": "not_run",
+      "expectation_status": "AI-authored development criterion; not user-confirmed truth"
+    }
+  ],
+  "source_uncertainty_is_not_evaluator_undetermined": true,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}

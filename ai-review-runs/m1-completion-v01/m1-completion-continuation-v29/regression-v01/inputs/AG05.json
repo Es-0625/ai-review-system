@@ -1,0 +1,75 @@
+{
+  "contract_version": "F01-CONTRACT-0.4",
+  "request_id": "ATTR-REG-AG05",
+  "turn_id": "T001",
+  "base_revision": 0,
+  "event": {
+    "kind": "new_request",
+    "source_ids": [
+      "U100",
+      "U101"
+    ],
+    "reply_to": []
+  },
+  "sources": [
+    {
+      "id": "U100",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "synthetic://attribution-regression/common-request",
+      "lines": [
+        {
+          "n": 1,
+          "text": "다음은 가상으로 설정한 개인 업무용 텍스트 메모 정리 도구의 검토 요청이다. 따로 제공한 짧은 설명도 이 가상 요청의 일부다."
+        },
+        {
+          "n": 2,
+          "text": "검토할 업무는 텍스트 메모에 주제별 분류 후보를 붙이고, 애매한 검색 질문에 맞는 메모를 찾아보는 것이다. 아직 구상 단계다."
+        },
+        {
+          "n": 3,
+          "text": "지금 원하는 산출물은 이 아이디어의 검토 보고서다. 구현·설치·실제 자료 처리·외부 서비스 연결은 이번 범위에서 제외한다."
+        },
+        {
+          "n": 4,
+          "text": "보고서에는 본문 검색과 분류 정보를 함께 쓰는 검색의 비교, 권고와 선택 이유, 원문 보존·로컬 처리 조건, 남은 미확인과 다음 검증 내용을 담아줘."
+        },
+        {
+          "n": 5,
+          "text": "검색 효과를 실측한 자료는 아직 없다. 효과를 확정하지 말고, 같은 질문과 자료로 두 검색 방식을 나중에 비교할 확인 과제로 남겨줘."
+        }
+      ]
+    },
+    {
+      "id": "U101",
+      "kind": "user_message",
+      "synthetic": true,
+      "locator": "synthetic://attribution-regression/source-note",
+      "lines": [
+        {
+          "n": 1,
+          "text": "원문 보존·로컬 처리 조건에서 다음 검증을 담은 검토 보고서만 원해. 작성자는 미확인이지만 이번 방법 검토에는 필요하지 않아."
+        }
+      ]
+    }
+  ],
+  "previous": null,
+  "question_log": [],
+  "runtime": {
+    "control": "none",
+    "control_refs": [],
+    "authorization": {
+      "clarify": true,
+      "next_review": true,
+      "external_lookup": false,
+      "execute_changes": false,
+      "new_sessions": false
+    },
+    "budget": {
+      "mode": "record_only",
+      "policy_id": null,
+      "status": "not_applicable"
+    },
+    "input_status": "complete"
+  }
+}

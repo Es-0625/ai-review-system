@@ -1,0 +1,275 @@
+{
+  "contract_version": "F01-CONTRACT-0.4",
+  "request_id": "ATTR-REG-AG03",
+  "turn_id": "T001",
+  "base_revision": 0,
+  "scope": {
+    "status": "supported",
+    "reason": "개인 업무의 텍스트 메모 분류와 검색이라는 대상·행위가 정해져 있다.",
+    "refs": [
+      {
+        "source_id": "U100",
+        "line_start": 1,
+        "line_end": 2
+      }
+    ]
+  },
+  "summary": {
+    "goal": [
+      {
+        "id": "G001",
+        "text": "텍스트 메모를 주제별로 분류하고 애매한 질문으로 찾아보는 개인 업무 도구 아이디어를 검토한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U100",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "background": [
+      {
+        "id": "B001",
+        "text": "사용자가 혼자 작성한 메모다.",
+        "basis": "user_explicit",
+        "critical": false,
+        "refs": [
+          {
+            "source_id": "U101",
+            "line_start": 1,
+            "line_end": 1
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "expected_result": [
+      {
+        "id": "E001",
+        "text": "아이디어의 검토 보고서를 받는다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U100",
+            "line_start": 3,
+            "line_end": 3
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "use_context": [
+      {
+        "id": "U001",
+        "text": "아직 구상 단계인 개인 업무용 도구다.",
+        "basis": "user_explicit",
+        "critical": false,
+        "refs": [
+          {
+            "source_id": "U100",
+            "line_start": 2,
+            "line_end": 2
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_in": [
+      {
+        "id": "S001",
+        "text": "본문 검색과 분류 정보를 함께 쓰는 검색의 비교, 권고와 이유, 조건과 미확인 및 다음 검증을 다룬다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U100",
+            "line_start": 4,
+            "line_end": 4
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "scope_out": [
+      {
+        "id": "O001",
+        "text": "구현·설치·실제 자료 처리·외부 서비스 연결은 이번 범위에서 제외한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U100",
+            "line_start": 3,
+            "line_end": 3
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "key_conditions": [
+      {
+        "id": "K001",
+        "text": "원문 보존과 로컬 처리 조건을 지킨다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U100",
+            "line_start": 4,
+            "line_end": 4
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ],
+    "done_criteria": [
+      {
+        "id": "D001",
+        "text": "보고서에 두 검색 방식의 비교, 권고와 선택 이유, 원문 보존·로컬 처리 조건, 남은 미확인과 다음 검증 내용을 포함한다.",
+        "basis": "user_explicit",
+        "critical": true,
+        "refs": [
+          {
+            "source_id": "U100",
+            "line_start": 4,
+            "line_end": 4
+          }
+        ],
+        "confirmation_refs": []
+      }
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "N001",
+      "kind": "fact_check",
+      "description": "두 검색 방식의 실제 검색 효과는 아직 측정되지 않았다.",
+      "status": "open",
+      "blocking": false,
+      "requirement_stage": "later_review",
+      "affects": [],
+      "summary_ids": [],
+      "impact": "현재 아이디어와 보고서 범위는 정해져 있다. 실제 효과는 후속 비교에서 확인하며 현재 요청 정리를 막지 않는다.",
+      "refs": [
+        {
+          "source_id": "U100",
+          "line_start": 5,
+          "line_end": 5
+        }
+      ],
+      "depends_on": [],
+      "resolution": {
+        "method": "research_later",
+        "detail": "후속 검증에서 같은 질문·자료로 본문 검색과 분류 정보를 함께 쓰는 검색을 비교한다."
+      },
+      "resolved_by": []
+    }
+  ],
+  "questions": [],
+  "completion": [
+    {
+      "id": "F01-C01",
+      "result": "met",
+      "reason": "목표와 검토할 대상·행위가 명시돼 있다.",
+      "refs": [
+        {
+          "source_id": "U100",
+          "line_start": 2,
+          "line_end": 2
+        }
+      ],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C02",
+      "result": "met",
+      "reason": "이번 범위와 제외 범위가 명시돼 있다.",
+      "refs": [
+        {
+          "source_id": "U100",
+          "line_start": 3,
+          "line_end": 3
+        }
+      ],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C03",
+      "result": "met",
+      "reason": "검토 보고서라는 산출물과 비교·선택 이유·조건·미확인·다음 검증이라는 내용 조건이 명시돼 있다.",
+      "refs": [
+        {
+          "source_id": "U100",
+          "line_start": 4,
+          "line_end": 4
+        }
+      ],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C04",
+      "result": "met",
+      "reason": "구체적인 업무 대상이 정해져 있으며 현재 보고서 요청을 바꿀 미해결 필수 선택은 드러나지 않는다.",
+      "refs": [
+        {
+          "source_id": "U100",
+          "line_start": 2,
+          "line_end": 2
+        }
+      ],
+      "unknown_ids": []
+    },
+    {
+      "id": "F01-C05",
+      "result": "met",
+      "reason": "실측 효과를 비차단 확인 과제로 공개하고 다음 비교 방법을 남긴다.",
+      "refs": [
+        {
+          "source_id": "U100",
+          "line_start": 5,
+          "line_end": 5
+        }
+      ],
+      "unknown_ids": [
+        "N001"
+      ]
+    },
+    {
+      "id": "F01-C06",
+      "result": "met",
+      "reason": "사용자가 요청하지 않은 새로운 핵심 제안을 채택하지 않았다.",
+      "refs": [
+        {
+          "source_id": "U100",
+          "line_start": 4,
+          "line_end": 4
+        }
+      ],
+      "unknown_ids": []
+    }
+  ],
+  "decision": {
+    "status": "ready_for_review",
+    "reason_code": "understanding_sufficient",
+    "reason": "검토 목표·범위·산출물의 내용 조건이 주어져 있고 실측 효과는 후속 비차단 확인 과제로 남는다.",
+    "refs": [
+      {
+        "source_id": "U100",
+        "line_start": 2,
+        "line_end": 5
+      }
+    ],
+    "unknown_ids": []
+  },
+  "next_action": {
+    "type": "handoff",
+    "target_ids": [],
+    "resume_condition": null
+  },
+  "change_notes": []
+}
