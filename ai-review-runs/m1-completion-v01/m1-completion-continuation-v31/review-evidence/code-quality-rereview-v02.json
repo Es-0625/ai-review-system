@@ -1,0 +1,77 @@
+{
+  "schema_version": "C31-INDEPENDENT-CODE-QUALITY-REREVIEW-0.2",
+  "reviewed_at": "2026-12-28T11:33:08Z",
+  "status": "READY",
+  "ready": true,
+  "scope": "Independent narrow quality re-review of QUALITY-01 after its repair. Local source inspection, host-boundary tests and read-only audit of retained implementation integration evidence only. Parent final full-suite proof remains required.",
+  "prior_review": "code-quality-v01.json",
+  "prior_review_and_failure_evidence_preserved": true,
+  "blocking_findings": [],
+  "new_findings": [],
+  "severity_counts": {"critical": 0, "important": 0, "minor": 0},
+  "reviewed_source": {
+    "root": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v01",
+    "source_closure_entries": 599,
+    "source_closure_sha256": "f124e6dc8e940fbdba4ec5a3885736ee56d5dec071f939b934524c005042a6a5",
+    "source_closure_unchanged_during_narrow_run": true,
+    "implementation_local_checks_inventory_unchanged": true,
+    "files": [
+      {"file": "host-assessment.mjs", "sha256": "595dc656e1eac8f11a6fc2d5a88597d8bdb630cc0284606859b61886ba0e50f5", "bytes": 11022},
+      {"file": "index.mjs", "sha256": "1a748a7a59748e9ed56a5b20baae9c61d1e6efc9f67c93a26ab9a767d2a7e9fa", "bytes": 17700},
+      {"file": "HOST-ASSESSMENT.md", "sha256": "b77ee7a4ccb50f1a3946ac46ac216d74cd443b4d0dbbcb8f360ff435ddff4cd8", "bytes": 5840},
+      {"file": "LOCAL-VALIDATION-HANDOFF-v03.md", "sha256": "542445e2ffed57795ef6594fba197929094a71609b618a9514159c3cac28bf36", "bytes": 5106},
+      {"file": "test-catalogue.json", "sha256": "e10261ac977c38c06c8548a95fd05df386aa60391ea15b9da5e3427ef1e5e332", "bytes": 10629}
+    ]
+  },
+  "resolved_findings": [
+    {
+      "id": "QUALITY-01",
+      "resolution": "PASS",
+      "locations": ["host-assessment.mjs:35", "host-assessment.mjs:43", "host-assessment.mjs:49", "host-assessment.mjs:70", "index.mjs:119", "index.mjs:125", "index.mjs:131"],
+      "verified": "The host boundary reuses the unchanged C30 checkAssessment pending branch to validate issue shape, exact binding and actual references. A valid pending concern permits structural publication of disputed host rows but cannot satisfy the waiter: it raises EXPECTATION_ISSUE_PENDING with the original concern, exact binding, checker-only frozen expectation, assessment snapshot and submission descriptor. All eight host-row identities and references remain validated. The controller catches that error, retains the structured issue and assessment references/count, and remains held without adoption or a next dispatch.",
+      "independent_route_checks": "A focal disagreement and undetermined both preserve the separate channel. Each of the eight B rows also preserves it when disputed. Missing/null/malformed/invalid-reference concerns, wrong assessment binding, and malformed row sets remain rejected without a valid expectationIssue. Ordinary focal A and all eight B disagreements still block.",
+      "related_accuracy_check": "Evidence agreement is now assigned only after all required assessment, undetermined, fixed M06 and B-label success gates. Retained mismatch integration evidence confirms that a failed fixed model-label comparison leaves evidence_agreement null.",
+      "evidence": ["quality-local-v01/quality-rereview-v02.tap", "quality-local-v01/rereview-artifacts-32c6fe90-b935-40b0-a21e-e288f518ee81/observations.json"]
+    }
+  ],
+  "additional_checks": [
+    "All 32 pre-quality source/doc/test/catalogue snapshot files match their preserved hashes and byte lengths. Among those existing files, only host-assessment.mjs, index.mjs, HOST-ASSESSMENT.md and test-catalogue.json changed. The shared assessment checker, authority, transport, materials, report, core, original handoffs and prior tests stayed unchanged.",
+    "Independent actual-registration derivation exactly matched the source-pinned catalogue: 13 test files and 113 identities. Implementation test bodies and hooks were suppressed; their local-check inventory and source closure did not change.",
+    "The original independent failure log, test source, observations and code-quality-v01.json remain unchanged. The implementer's original failing first-observation report remains held with ERR_ASSERTION and zero structured issues.",
+    "Read-only audit of the implementer's corrected first-observation run confirms one held issue, one host assessment, one synthetic dispatch, zero actual model calls, exact raw-submission retention, preserved fixed expectation and original model label, no output adoption, and no next role.",
+    "The fixed expected table remains checker-only; neither the published assessment nor its request receives fixed_expected or checker_expectations. Structural publication of a pending concern is never semantic success.",
+    "The prior nonblocking live-control diagnostic distinction is unchanged and remains documented in code-quality-v01.json. No live invocation was used to inspect it, and it is not treated as a model-quality failure or permission bypass."
+  ],
+  "independent_test_run": {
+    "test_file": "quality-local-v01/quality-rereview-v02.test.mjs",
+    "original_log": "quality-local-v01/quality-rereview-v02.tap",
+    "command": "node --import ../../../../../ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/tests/no-model.mjs --test-isolation=none --test-reporter=tap --test ./quality-rereview-v02.test.mjs",
+    "working_directory": "C31/review-evidence/quality-local-v01",
+    "exit_code": 0,
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "forbidden_operations": [],
+    "actual_model_calls": 0,
+    "actual_environment_probe": "not_run",
+    "actual_runtime_or_authentication_access": "not_run",
+    "reviewer_controller_or_synthetic_runner_invocations": 0,
+    "full_57_observation_replay": "not_run_by_reviewer",
+    "integrated_controller_evidence_basis": "The reviewer independently exercised the writer/validator/waiter and audited retained first-observation controller artifacts. The controller integration itself was executed by the implementer and was not independently rerun here."
+  },
+  "limits_and_next_step": "READY for the parent to freeze this unchanged source, run the complete 113-case no-model suite, produce the actual source-bound full local proof, and prepare inactive coordinates. This narrow re-review log and the implementer's targeted log are not release proof. Actual runtime/provider availability, real transport cleanup behavior, host semantic accuracy and user-final decisions remain intentionally unverified.",
+  "preserved_invariants": {
+    "new_implementation_or_original_files_edited_by_reviewer": false,
+    "reviewer_writes_confined_to_assigned_review_paths": true,
+    "actual_evaluation_calls": 0,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false,
+    "closed_trial_resume": false,
+    "prior_actual156": {"valid": 108, "invalid": 1, "unavailable": 0, "not_run": 47, "executed_here": false}
+  }
+}

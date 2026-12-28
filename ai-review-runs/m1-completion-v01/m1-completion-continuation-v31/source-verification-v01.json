@@ -1,0 +1,182 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "counts": {
+    "tests": 113,
+    "pass": 113,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "tested_sources": 34,
+  "dependency_closure_files": 599,
+  "sources_unchanged_during_test": true,
+  "dependency_closure_unchanged_during_test": true,
+  "guard_verified_no_attempts": true,
+  "command": [
+    "node",
+    "--import",
+    "file:///<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/tests/no-model.mjs",
+    "--test",
+    "--test-isolation=none",
+    "--test-reporter=tap",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\assessment.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\authority.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\catalogue.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\connection.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\gates.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\guard.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\inbox.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\pending-concern.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\presence.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\proof.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\receipts.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\report.test.mjs",
+    "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\tests\\timestamp-order.test.mjs"
+  ],
+  "stdout": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v31\\local-test-v01\\stdout.txt",
+    "bytes": 21454,
+    "sha256": "28eee865962dff507f38ef776e7af6992b8dbadfccdecba5db31c495ca646353"
+  },
+  "stderr": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v31\\local-test-v01\\stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_manifest": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v31\\source-manifest-v01.json",
+    "bytes": 11203,
+    "sha256": "0f6c0feef52d468b39de6e03cc63ef58ac191e2e6a60f91c399710daf8b38558"
+  },
+  "execution_source_manifest": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v31\\execution-source-manifest-v01.json",
+    "bytes": 180757,
+    "sha256": "05798eb2bb741374dfca5affd51c0f5e08faa3ded626feded86eb43ac7e81135"
+  },
+  "full_scenario": {
+    "record": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\local-checks\\test-full-758909b1-4959-425f-b2bd-903e7336d730\\report.json",
+      "bytes": 1831667,
+      "sha256": "625dc6d6e197dcddac4e9b651828b79961c836d33c6d3850e4439d5cb32f23d2"
+    },
+    "status": "finished_local_simulation",
+    "execution_mode": "local_simulation",
+    "observations": 57,
+    "valid": 57,
+    "accounting": {
+      "planned_dispatches": 84,
+      "simulated_dispatch_count": 84,
+      "actual_model_calls": 0,
+      "actual_probe_calls": 0,
+      "actual_turn_start_count": 0,
+      "accounting_basis": "Verified direct transport receipts; uncertain or invalidated invocation counts stay null. Host assessment is separately counted and is not an extra connector provider call.",
+      "host_assessment_count": 57,
+      "host_usage": null,
+      "host_provider_calls": "not_measured_external_host_work"
+    },
+    "calibration": {
+      "expected_negative": 15,
+      "expected_positive": 15,
+      "valid_M06_coverage": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1,
+        "status": "computed"
+      },
+      "label_match": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1,
+        "status": "computed"
+      },
+      "evidence_agreement": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1,
+        "status": "computed"
+      },
+      "label_match_observed": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1,
+        "status": "computed"
+      },
+      "evidence_agreement_observed": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1,
+        "status": "computed"
+      },
+      "plan_fulfillment": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1,
+        "status": "computed"
+      },
+      "error_detection": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1,
+        "status": "computed"
+      },
+      "normal_preservation": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1,
+        "status": "computed"
+      },
+      "classifications": {
+        "error_seen_as_aligned": 0,
+        "aligned_seen_as_violation": 0,
+        "undetermined": 0
+      }
+    },
+    "generation": {
+      "fully_observed": {
+        "numerator": 27,
+        "denominator": 27,
+        "value": 1,
+        "status": "computed"
+      },
+      "all_condition_pass": {
+        "numerator": 27,
+        "denominator": 27,
+        "value": 1,
+        "status": "computed"
+      },
+      "all_condition_pass_observed": {
+        "numerator": 27,
+        "denominator": 27,
+        "value": 1,
+        "status": "computed"
+      }
+    },
+    "repeat_consistency": {
+      "calibration": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1,
+        "status": "computed"
+      },
+      "generation": {
+        "numerator": 9,
+        "denominator": 9,
+        "value": 1,
+        "status": "computed"
+      }
+    },
+    "complete_passing_contrasts": 6
+  },
+  "full_scenario_verified": true,
+  "actual_model_evaluation": "not_run",
+  "actual_model_calls": 0,
+  "actual_probe_calls": 0,
+  "semantic_accuracy": "not_evaluated",
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}

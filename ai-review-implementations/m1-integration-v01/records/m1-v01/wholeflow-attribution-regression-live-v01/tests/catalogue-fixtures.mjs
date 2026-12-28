@@ -1,0 +1,4 @@
+import {inspectTestCatalogue} from '../test-catalogue.mjs';
+import {bytes,hash} from '../core.mjs';
+// Explicit synthetic complete TAP for boundary-unit fixtures, never release evidence.
+export function syntheticCompleteTap(sourceFiles,{names,sourceHash,catalogueHash}={}){const c=inspectTestCatalogue(sourceFiles),testNames=names??c.identities.map(t=>t.name);return ['TAP version 13','# SYNTHETIC_BOUNDARY_FIXTURE_NOT_RELEASE_PROOF','# NO_MODEL_GUARD_VERIFIED_0_ATTEMPTS',`# REGRESSION_SOURCE_CLOSURE_SHA256=${sourceHash??hash(bytes(sourceFiles))}`,`# REGRESSION_TEST_CATALOGUE_SHA256=${catalogueHash??c.ref.sha256}`,...testNames.flatMap((name,i)=>['# Subtest: '+name,`ok ${i+1} - ${name}`]),'1..'+testNames.length,'# tests '+testNames.length,'# pass '+testNames.length,'# fail 0','# cancelled 0','# skipped 0','# todo 0',''].join('\n');}

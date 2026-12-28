@@ -1,0 +1,98 @@
+{
+  "schema_version": "C31-INDEPENDENT-CODE-QUALITY-REVIEW-0.1",
+  "reviewed_at": "2026-12-28T11:21:39Z",
+  "status": "CHANGES_REQUIRED",
+  "ready": false,
+  "scope": "Final implementation quality review after specification re-review; local read-only source inspection and eight narrow synthetic integration checks. This is neither the final full-suite proof nor actual evaluation evidence.",
+  "severity_counts": {"critical": 0, "important": 1, "minor": 0},
+  "reviewed_source": {
+    "root": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v01",
+    "source_closure_entries": 597,
+    "source_closure_sha256": "5c502298b3a8a172ccd0cbac5e215532e99d6aa02ed525d4af807acbc1689751",
+    "source_closure_unchanged_during_narrow_run": true,
+    "files": [
+      {"file": "index.mjs", "sha256": "8169c722ac96d9032415b77001307a3c05c522664d44bcf9f98a2e5830bd9a2f", "bytes": 17443},
+      {"file": "host-assessment.mjs", "sha256": "c40b07543131e22c45abe2e5b74d9c81ddd9887b820434d4254077f399e13a39", "bytes": 9931},
+      {"file": "assessment.mjs", "sha256": "3a79589427c2012bbd51c073b93c82ef16b2f50e2d1005b3c8142ecb9f191744", "bytes": 5990},
+      {"file": "authority.mjs", "sha256": "736c848e63fc25618b1d133473052f30ef95a9affcde7c207f876f1a2eed129d", "bytes": 16632},
+      {"file": "transport.mjs", "sha256": "92dfea76f2a48eaa8a3aa1ca2fd4e347e64c898763559dabdadec0f2e14f4ba6", "bytes": 5694},
+      {"file": "test-catalogue.json", "sha256": "6f7ce043c5272a32667d6417d43ec532e34129292d205864d114ab161e587bce", "bytes": 9517}
+    ],
+    "read_only_comparison": "wholeflow-attribution-regression-local-v01/assessment.mjs and index.mjs",
+    "documents_read": ["README.md", "HOST-ASSESSMENT.md", "LOCAL-VALIDATION-HANDOFF-v02.md"]
+  },
+  "findings": [
+    {
+      "id": "QUALITY-01",
+      "severity": "important",
+      "blocking": true,
+      "title": "Host supported-row gate suppresses a correctly bound pending expectation concern",
+      "locations": ["host-assessment.mjs:35", "host-assessment.mjs:41", "index.mjs:119", "index.mjs:122", "index.mjs:130", "report.mjs:19"],
+      "trigger": "A structurally valid, exactly bound host submission contains a valid assessment.expectation_issue_pending and reports disagreement or undetermined on M06 in calibration, or any row in generation.",
+      "observed_behavior": "validateSubmission calls validateMeaningRows before returning the assessment. The supported-status assertion throws ERR_ASSERTION without expectationIssue. The controller never reaches checkAssessment, so its catch cannot populate row.expectation_issue_pending and summarize cannot include the concern in report.expectation_issues.",
+      "functional_consequence": "The run safely holds and retains the original submission, but a declared concern about the fixed development criterion is misrouted as an ordinary failed host-row assertion. It loses the separate structured issue record required by the retained C30 behavior and documented host contract.",
+      "comparison_evidence": "The exact same pending assessment raises EXPECTATION_ISSUE_PENDING with an expectationIssue payload when passed directly to both the read-only C30 checkAssessment and the new checkAssessment. Passing it through the new actual submission writer and waiter instead yields ERR_ASSERTION and no expectationIssue payload.",
+      "retention_checked": "The completed host-submission.json and submitted-host-original.bin remain byte-identical and contain the original pending concern. This finding is not evidence deletion or unsafe continuation.",
+      "reproduction": "quality-local-v01/quality-narrow-v01.test.mjs:93",
+      "original_log": "quality-local-v01/quality-narrow-v02.tap",
+      "machine_readable_observations": "quality-local-v01/artifacts-ade999bd-0cef-44e8-82df-353f8df9df0a/observations.json",
+      "recommended_scope": "Preserve the separate pending-issue channel after exact request/producer/artifact and issue-structure validation, before enforcing supported-row success. Keep the run held, retain original bytes, and continue rejecting malformed or mismatched concerns. Cover integrated row/report propagation and ordinary disagreement rejection without a pending issue."
+    }
+  ],
+  "positive_checks": [
+    "The independent run read the same 597-entry source closure as the specification re-review and verified it unchanged afterward.",
+    "The direct generic adapter, in explicit synthetic mode only, used the real writer/parser and preserved exact input/output bytes. Its accepted receipt reported zero actual model calls and registered 12 artifact descriptors.",
+    "An already aborted signal prevented even the local synthetic runner from being invoked.",
+    "Cancellation after a synthetic response retained the exact raw response and receipts while leaving wire completeness false and counts null.",
+    "The host writer published a complete record through the exclusive hard-link path, left no pending file, and refused a second publication without modifying producer or submission bytes.",
+    "An incomplete pending host file remained unconsumed until a local cancellation gate held the waiter; no timeout or missing record produced a pass.",
+    "Malformed completed host bytes were copied before parsing failed and the original inbox bytes were preserved."
+  ],
+  "static_review_conclusions": [
+    "Live entrypoints reject injected execution and assessment callbacks. The direct adapter delegates lifecycle closure and isolated-home cleanup to the existing runtime, then checks owned-process and exact source/runtime receipts.",
+    "The fixed A-then-B controller, exact prompt/input/schema/response bindings, fresh context/thread checks, external artifact registration, final invalidation audit, and unknown-count handling are present. No other blocking implementation issue was identified in this review.",
+    "The host request does not pass the fixed expected table into a provider request. Trusted host assertions remain provisional; they do not authenticate identity or establish semantic truth."
+  ],
+  "control_reporting_review": {
+    "basis": "Static code comparison; no live invocation performed.",
+    "locations": ["authority.mjs:66", "index.mjs:43", "index.mjs:130", "index.mjs:133", "index.mjs:144"],
+    "observation": "The live control callback delegates to inspectLiveAuthority, so a paused, cancelled or revoked live control throws and is reported as CONTROL_INVALID, whereas explicit replay control states produce CONTROL_HOLD. Both stop future calls. The final actual_execution_authority flag is assigned from live mode and is not a fresh statement that control remains authorized.",
+    "assessment": "This diagnostic distinction is not an execution-permission bypass or a separate release blocker. Intentional control holds must not be described as model-quality failures merely from the generic code. Active transport abort behavior is checked synthetically through AbortSignal; actual process cleanup remains unexecuted."
+  },
+  "independent_test_run": {
+    "working_directory": "C31/review-evidence/quality-local-v01",
+    "command": "node --import ../../../../../ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/tests/no-model.mjs --test-isolation=none --test-reporter=tap --test ./quality-narrow-v01.test.mjs",
+    "original_log": "quality-local-v01/quality-narrow-v02.tap",
+    "exit_code": 1,
+    "tests": 8,
+    "passed": 7,
+    "failed": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "expected_requirement_failure": "QUALITY-01",
+    "forbidden_operations": [],
+    "synthetic_runner_invocations": 2,
+    "actual_model_evaluation": "not_run",
+    "actual_environment_probe": "not_run",
+    "actual_runtime_or_authentication_access": "not_run",
+    "full_57_observation_replay": "not_run_by_reviewer",
+    "prior_invocation_diagnostic": {
+      "original_log": "quality-local-v01/quality-narrow-v01.tap",
+      "exit_code": 7,
+      "cause": "The first command used a Windows absolute drive path for --import; Node rejected the URL scheme before loading the preload or target tests. The preserved second invocation used the required relative preload path."
+    }
+  },
+  "limits_and_next_step": "Repair QUALITY-01 within the new package and independently re-review the pending-issue path. Then freeze the resulting source and catalogue, run the parent full no-model suite, create the actual source-bound local proof, and prepare inactive evidence. This narrow synthetic log must not be promoted to release proof. Actual runtime/provider availability and host semantic accuracy remain intentionally unverified.",
+  "preserved_invariants": {
+    "new_implementation_or_original_files_edited_by_reviewer": false,
+    "reviewer_writes_confined_to_assigned_review_paths": true,
+    "actual_evaluation_calls": 0,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false,
+    "closed_trial_resume": false,
+    "prior_actual156": {"valid": 108, "invalid": 1, "unavailable": 0, "not_run": 47, "executed_here": false}
+  }
+}

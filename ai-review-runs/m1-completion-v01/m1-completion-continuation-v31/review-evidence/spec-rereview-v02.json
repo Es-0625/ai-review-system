@@ -1,0 +1,67 @@
+{
+  "schema_version": "C31-INDEPENDENT-SPEC-REREVIEW-0.2",
+  "status": "PASS",
+  "reviewed_at": "2026-12-28T11:14:25Z",
+  "scope": "Specification re-review after SPEC-01 and SPEC-02 fixes; local file inspection and narrow no-model tests only. This is not the final full-suite release proof or actual evaluation evidence.",
+  "prior_review": "spec-review-v01.json",
+  "prior_review_and_reproduction_evidence_preserved": true,
+  "blocking_findings": [],
+  "reviewed_source": {
+    "root": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v01",
+    "source_closure_entries": 597,
+    "source_closure_sha256": "5c502298b3a8a172ccd0cbac5e215532e99d6aa02ed525d4af807acbc1689751",
+    "authority_sha256": "736c848e63fc25618b1d133473052f30ef95a9affcde7c207f876f1a2eed129d",
+    "catalogue_validator_sha256": "fbc0e081638c783c3acdbffb6fee30e9d8c56b37be74b4f632de666189933f42",
+    "catalogue_sha256": "6f7ce043c5272a32667d6417d43ec532e34129292d205864d114ab161e587bce",
+    "readme_sha256": "4d584a213958478f5a304c8fd0dca2556ed1ff3333c852c87a52125ed0767997",
+    "handoff_v02_sha256": "a05d8c6578148af3460cd780c377d6841286adcacd32ac5d5b9ca0c9d0725adc"
+  },
+  "resolved_findings": [
+    {
+      "id": "SPEC-01",
+      "resolution": "PASS",
+      "locations": ["authority.mjs:64", "authority.mjs:69"],
+      "verified": "The verifier now requires preparation <= probe grant issuance <= probe start <= probe end <= environment completion <= evaluation grant issuance. Both original independent bad-order fixtures reject. Ordered records with null expiry accept, and the existing preserved instruction can bind the evaluation record without a duplicate user permission request. No arbitrary age TTL was added.",
+      "evidence": "spec-local-v01/spec-rereview-v02.tap, tests 3-5"
+    },
+    {
+      "id": "SPEC-02",
+      "resolution": "PASS",
+      "locations": ["authority.mjs:33", "authority.mjs:39", "authority.mjs:43", "test-catalogue.mjs:22", "test-catalogue.mjs:31", "tests/guard.test.mjs:2"],
+      "verified": "Schema 0.2 requires all frozen completed test identities exactly once, their per-file hashes, aggregate counts, result numbering, TAP headers and one completion plan, plus exact source-closure and catalogue markers. The actual retained 61-case TAP rejects despite the claimed wildcard command. Missing, duplicate, unexpected and stale evidence reject. Complete current 103-identity fixture proofs remain usable in UTF8 and original UTF16 form.",
+      "evidence": "spec-local-v01/spec-rereview-v02.tap, tests 6-12"
+    }
+  ],
+  "additional_checks": [
+    "Independent actual-registration derivation exactly matched the frozen catalogue: 12 test files and 103 unique identities. NEW test bodies/hooks were suppressed; NEW local-checks inventory did not change and forbidden operation attempts remained empty.",
+    "Every one of the 25 pre-fix snapshot copies matched its preserved hash and byte length. Controller, transport, host inbox, materials, assessment, report, core, original handoff and host contract remained byte-identical to the reviewed version.",
+    "The 597-entry source closure pins the new catalogue and its generator/validator, all designated test files, fixed C29 sources, dynamic dependencies/runtime selection, no-model preload, and the exact old 61-test TAP used as the negative input.",
+    "README distinguishes existing user authorization from separate bound records and recommends graceful cancellation. It no longer promises completed cleanup after abrupt termination.",
+    "Proof fixtures are explicitly labeled synthetic record-boundary evidence. The implementation documents trusted local assertion limits and makes no claim of authenticated execution or semantic truth."
+  ],
+  "independent_test_run": {
+    "test_file": "spec-local-v01/spec-rereview-v02.test.mjs",
+    "original_log": "spec-local-v01/spec-rereview-v02.tap",
+    "command": "node --import ../../../../../ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/tests/no-model.mjs --test-isolation=none --test-reporter=tap --test spec-rereview-v02.test.mjs",
+    "exit_code": 0,
+    "tests": 13,
+    "passed": 13,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "forbidden_operations": [],
+    "full_57_observation_replay": "not_run_by_reviewer",
+    "actual_model_evaluation": "not_run",
+    "actual_environment_probe": "not_run"
+  },
+  "limits_and_next_step": "Parent must freeze unchanged final source, run the actual complete 103-case no-model suite, produce its real local proof, and prepare inactive coordinates before publication. The synthetic complete-proof fixtures used here are not release validation and must not be promoted to it. Actual transport availability and semantic accuracy remain unverified.",
+  "preserved_invariants": {
+    "new_implementation_or_original_files_edited_by_reviewer": false,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false,
+    "closed_trial_resume": false
+  }
+}
