@@ -1,0 +1,39 @@
+{
+  "schema_version": "F01-SPEC-REVIEW-REPRO-0.1",
+  "synthetic_only": true,
+  "run_directory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-local-v01\\local-checks\\test-spec-prior-evidence-integrity-0a409e57-9cce-440b-9dad-b676655e1167",
+  "mutated": [
+    {
+      "file": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-local-v01\\local-checks\\test-spec-prior-evidence-integrity-0a409e57-9cce-440b-9dad-b676655e1167\\dispatches\\AC01-R1-meaning\\response.bin",
+      "before_sha256": "7574f7aba070b4972bcbbc191c74d8fce6d1948178f7757859b792cec023eea7",
+      "after_sha256": "2c0fcc7f7f5121a27ea072cae84932c61681be2dea982c73998282f130ad59f8"
+    },
+    {
+      "file": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-local-v01\\local-checks\\test-spec-prior-evidence-integrity-0a409e57-9cce-440b-9dad-b676655e1167\\observations\\AC01-R1\\assessment.json",
+      "before_sha256": "ba2faea9369428a4d5f115522f1544b42988a008650349db571e24eb0cbbb4e9",
+      "after_sha256": "d43a71bed00cd540bcd4b7ef3e23bfc0073cace8c51a97368b3a15b28f095718"
+    }
+  ],
+  "dispatches_after_change": [
+    "AC01-R1-meaning",
+    "AC02-R1-meaning"
+  ],
+  "first_status": "valid",
+  "second_status": "valid",
+  "first_evidence_agreement": true,
+  "first_response_hash_still_matches": false,
+  "first_assessment_hash_still_matches": false,
+  "stop": {
+    "code": "CONTROL_HOLD",
+    "message": "Control blocked at before_factory: paused/local_simulation"
+  },
+  "accounting": {
+    "planned_dispatches": 84,
+    "simulated_dispatch_count": 2,
+    "actual_model_calls": 0,
+    "actual_probe_calls": 0,
+    "actual_turn_start_count": 0,
+    "accounting_basis": "Only complete, identity-bound trusted synthetic wire evidence; absent evidence stays null"
+  },
+  "forbidden_attempts": []
+}

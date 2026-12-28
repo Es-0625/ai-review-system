@@ -1,0 +1,91 @@
+{
+  "schema_version": "F01-SPEC-REREVIEW-0.2",
+  "verdict": "PASS",
+  "scope": "Local synthetic connector; original accepted-evidence integrity finding",
+  "synthetic_only": true,
+  "full_suite_run": false,
+  "run_directory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-local-v01\\local-checks\\test-spec-prior-evidence-integrity-v02-b0908fbd-e19e-4044-b837-e00372c1e613",
+  "source_snapshot": {
+    "core.mjs": "2b0e3114e7d4331bc74531eb39d2d281bc3fcb234961072c3b5dff55e38490e8",
+    "index.mjs": "5060f5c911ec2d7b1d101fd39fa631b2f61b2a7785875dd4476cc461400d2d64",
+    "report.mjs": "0821a26e09636c1f17c11ff69bb6aaf0a5ce5e52df460e0a7516978302063343",
+    "tests/artifact-integrity.test.mjs": "18ff9b45cef61a3309f52504dd4677e83b4501ca46e8942ffc165ff8e2f58f8e"
+  },
+  "mutated": [
+    {
+      "file": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-local-v01\\local-checks\\test-spec-prior-evidence-integrity-v02-b0908fbd-e19e-4044-b837-e00372c1e613\\dispatches\\AC01-R1-meaning\\response.bin",
+      "before_sha256": "7574f7aba070b4972bcbbc191c74d8fce6d1948178f7757859b792cec023eea7",
+      "after_sha256": "2c0fcc7f7f5121a27ea072cae84932c61681be2dea982c73998282f130ad59f8"
+    },
+    {
+      "file": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-local-v01\\local-checks\\test-spec-prior-evidence-integrity-v02-b0908fbd-e19e-4044-b837-e00372c1e613\\observations\\AC01-R1\\assessment.json",
+      "before_sha256": "ba2faea9369428a4d5f115522f1544b42988a008650349db571e24eb0cbbb4e9",
+      "after_sha256": "d43a71bed00cd540bcd4b7ef3e23bfc0073cace8c51a97368b3a15b28f095718"
+    }
+  ],
+  "invoked_dispatches": [
+    "AC01-R1-meaning"
+  ],
+  "factory_count": 1,
+  "first_status": "failed",
+  "second_status": "not_run",
+  "first_meaning_valid": false,
+  "first_comparison": {
+    "expected_M06": "violation",
+    "label_match": null,
+    "evidence_agreement": null,
+    "readiness_match": null,
+    "attributes_match": null
+  },
+  "prior_acceptance_preserved": true,
+  "invalidation": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-local-v01\\local-checks\\test-spec-prior-evidence-integrity-v02-b0908fbd-e19e-4044-b837-e00372c1e613\\events\\00007-artifact-invalidation.json",
+    "sha256": "e4f63e1455d48b381d9b548a876d6171d2ef89998f455b6b6098a46f1955fe7a",
+    "bytes": 24341
+  },
+  "prior_acceptance_in_invalidation": "valid",
+  "prior_evidence_agreement_in_invalidation": true,
+  "changed_artifact_count": 2,
+  "plan_fulfillment": {
+    "numerator": 0,
+    "denominator": 30,
+    "value": 0,
+    "status": "computed"
+  },
+  "valid_M06_coverage": {
+    "numerator": 0,
+    "denominator": 30,
+    "value": 0,
+    "status": "computed"
+  },
+  "artifact_integrity": {
+    "status": "failed",
+    "checked_at": "before_final_report",
+    "registered_artifacts": 31,
+    "invalidations": [
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-local-v01\\local-checks\\test-spec-prior-evidence-integrity-v02-b0908fbd-e19e-4044-b837-e00372c1e613\\events\\00007-artifact-invalidation.json",
+        "sha256": "e4f63e1455d48b381d9b548a876d6171d2ef89998f455b6b6098a46f1955fe7a",
+        "bytes": 24341
+      }
+    ]
+  },
+  "stop": {
+    "code": "ARTIFACT_INTEGRITY_CHANGED",
+    "message": "Previously registered run evidence changed or became unavailable"
+  },
+  "accounting": {
+    "planned_dispatches": 84,
+    "simulated_dispatch_count": 1,
+    "actual_model_calls": null,
+    "actual_probe_calls": null,
+    "actual_turn_start_count": null,
+    "accounting_basis": "Only complete, identity-bound trusted synthetic wire evidence; absent evidence stays null"
+  },
+  "final_boundary_inspection": {
+    "code": "index.mjs:124 invokes auditArtifacts before summarize or final row/report writes; no transport or assessor callback follows the audit",
+    "negative_test": "tests/artifact-integrity.test.mjs:19-22 mutates AC01 evidence at AG09-R3 after_assessment and asserts final hold/row invalidation/null accounting",
+    "independently_executed": false
+  },
+  "forbidden_attempts": []
+}
