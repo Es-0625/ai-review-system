@@ -1,0 +1,131 @@
+{
+  "status": "passed_saved_evidence_checks",
+  "checks": [
+    {
+      "id": "preserved_originals",
+      "status": "passed"
+    },
+    {
+      "id": "source_and_prior_full_test_log",
+      "status": "passed"
+    },
+    {
+      "id": "environment_evidence_unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "scoped_evaluation_grant",
+      "status": "passed"
+    },
+    {
+      "id": "saved_report_binding",
+      "status": "passed"
+    },
+    {
+      "id": "fixed_observation_order",
+      "status": "passed"
+    },
+    {
+      "id": "observation_counts",
+      "status": "passed"
+    },
+    {
+      "id": "all_report_descriptor_bytes",
+      "status": "passed"
+    },
+    {
+      "id": "each_saved_row_matches_report",
+      "status": "passed"
+    },
+    {
+      "id": "dispatch_records_and_zero_retries",
+      "status": "passed"
+    },
+    {
+      "id": "host_and_acceptance_bindings",
+      "status": "passed"
+    },
+    {
+      "id": "calibration_gate",
+      "status": "passed"
+    },
+    {
+      "id": "accuracy_and_consistency_recalculated",
+      "status": "passed"
+    },
+    {
+      "id": "call_accounting",
+      "status": "passed"
+    },
+    {
+      "id": "no_automatic_retry_or_result_adoption",
+      "status": "passed"
+    },
+    {
+      "id": "closed_control_restored",
+      "status": "passed"
+    },
+    {
+      "id": "process_and_wrapper_preserved",
+      "status": "passed"
+    },
+    {
+      "id": "invariants_and_prior156",
+      "status": "passed"
+    },
+    {
+      "id": "no_model_verification_guard",
+      "status": "passed"
+    }
+  ],
+  "checks_passed": 19,
+  "checks_total": 19,
+  "report": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\prepared-c32-v01\\evaluation-run\\report.json",
+    "sha256": "daf49043c6c4104fd14c54bd71e7d77ebf56642fe970248872371f174f4386e1",
+    "bytes": 1264139
+  },
+  "evaluation_status": "held",
+  "original_records_checked": 1218,
+  "changed_original_records": 0,
+  "verified_artifact_descriptors": 1123,
+  "planned_observations": 57,
+  "observed": 31,
+  "counts": {
+    "valid": 30,
+    "failed": 1,
+    "unavailable": 0,
+    "not_run": 26
+  },
+  "actual_model_calls": 32,
+  "individually_verified_turns": 32,
+  "host_assessments": 31,
+  "repeat_consistency": {
+    "calibration": {
+      "numerator": 10,
+      "denominator": 10,
+      "value": 1,
+      "status": "computed"
+    },
+    "generation": {
+      "numerator": 0,
+      "denominator": 9,
+      "value": 0,
+      "status": "computed"
+    }
+  },
+  "complete_repeat_groups": 10,
+  "semantic_authority": "AI-provisional",
+  "user_final": "not_run",
+  "stop": {
+    "code": "ERR_ASSERTION",
+    "message": "Observed normalized attribution differs from fixed expectation\n+ actual - expected\n\n  {\n    authorship: 'unspecified',\n+   ownership: 'unspecified',\n+   source: 'unspecified',\n+   use_permission: 'unspecified'\n-   ownership: 'not_established',\n-   source: 'not_established',\n-   use_permission: 'not_established'\n  }\n"
+  },
+  "prior_suite_rerun": false,
+  "evaluation_authorized": false,
+  "probe_authorized": false,
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}

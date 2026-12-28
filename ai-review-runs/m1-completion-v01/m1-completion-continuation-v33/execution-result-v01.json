@@ -1,0 +1,39 @@
+{
+  "status": "held",
+  "error": null,
+  "report": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v01\\prepared-c32-v01\\evaluation-run\\report.json",
+    "sha256": "daf49043c6c4104fd14c54bd71e7d77ebf56642fe970248872371f174f4386e1",
+    "bytes": 1264139
+  },
+  "completed_at": "2026-12-28T13:33:13.934Z",
+  "planned_observations": 57,
+  "observed": 31,
+  "valid": 30,
+  "failed": 1,
+  "unavailable": 0,
+  "not_run": 26,
+  "stop": {
+    "code": "ERR_ASSERTION",
+    "message": "Observed normalized attribution differs from fixed expectation\n+ actual - expected\n\n  {\n    authorship: 'unspecified',\n+   ownership: 'unspecified',\n+   source: 'unspecified',\n+   use_permission: 'unspecified'\n-   ownership: 'not_established',\n-   source: 'not_established',\n-   use_permission: 'not_established'\n  }\n"
+  },
+  "accounting": {
+    "planned_dispatches": 84,
+    "simulated_dispatch_count": 0,
+    "actual_model_calls": 32,
+    "actual_probe_calls": 0,
+    "actual_turn_start_count": 32,
+    "accounting_basis": "Verified direct transport receipts; uncertain or invalidated invocation counts stay null. Host assessment is separately counted and is not an extra connector provider call.",
+    "host_assessment_count": 31,
+    "host_usage": null,
+    "host_provider_calls": "not_measured_external_host_work"
+  },
+  "evaluation_authorized": false,
+  "evaluation_control_restored": true,
+  "automatic_retries": 0,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}
