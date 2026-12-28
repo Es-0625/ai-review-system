@@ -1,0 +1,108 @@
+{
+  "status": "completed_preflight_scope",
+  "new_package": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-preflight-v01",
+  "local_suites": [
+    {
+      "suite": "preparation",
+      "phase": "green-preparation-v02",
+      "tests": 20,
+      "pass": 20,
+      "actual_model_calls": 0,
+      "summary": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v28\\checks\\green-preparation-v02\\summary.json",
+        "sha256": "6c4578b61144e623cf187bede42025147b4c6cf47a9386830cf5411a38557928",
+        "bytes": 1228
+      }
+    },
+    {
+      "suite": "integration",
+      "phase": "green-integration-v01",
+      "tests": 3,
+      "pass": 3,
+      "actual_model_calls": 0,
+      "summary": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v28\\checks\\green-integration-v01\\summary.json",
+        "sha256": "bba9bf03a94fddab9f512a4b7c0ffd294e4e63dc867bdd77f9d83757be4c54c8",
+        "bytes": 1227
+      }
+    },
+    {
+      "suite": "prepared",
+      "phase": "green-prepared-v01",
+      "tests": 3,
+      "pass": 3,
+      "actual_model_calls": 0,
+      "summary": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v28\\checks\\green-prepared-v01\\summary.json",
+        "sha256": "d72f3e94f9428e4ec84b99865aa742c33221779a141d4976dcccaba366f94765",
+        "bytes": 1216
+      }
+    }
+  ],
+  "total_local_checks": 26,
+  "source_files": 491,
+  "historical_role_checks_rerun": false,
+  "source_binding_is_not_statement_coverage": true,
+  "preflight": {
+    "status": "passed",
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-preflight-v01\\run-v01\\environment\\records\\000004-preflight-result.json",
+      "sha256": "2a99aacdcba271423b968abe12db2f57f4f8274fed6b6aecd5ddfd6dcfa97c03",
+      "bytes": 1447
+    },
+    "actual_model_calls": 0,
+    "probe_launch_attempts": 1,
+    "app_server_spawn_count": 1,
+    "turn_start_dispatch_count": 0,
+    "automatic_retries": 0,
+    "error": null,
+    "runtime": {
+      "executable": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1218.6710.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+      "version": "codex-cli 0.180.0-alpha.5.1",
+      "sha256": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb"
+    },
+    "isolation": {
+      "source_auth_unchanged": true,
+      "cleanup_status": "passed",
+      "access_expiry_checked": true,
+      "refresh_credential_copied": false,
+      "config_copied": false
+    },
+    "owned_process": {
+      "exit_observed": true,
+      "close_observed": true
+    },
+    "model_evaluation_authorized": false,
+    "model_evaluation_status": "not_run",
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false,
+    "closed_trial_resume": false
+  },
+  "actual_model_calls": 0,
+  "actual_model_accuracy": "not_evaluated",
+  "actual_model_consistency": "not_evaluated",
+  "live_evaluation_authorized": false,
+  "old_counts": {
+    "valid": 108,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 47
+  },
+  "closed_probe_control": {
+    "action": "pause",
+    "authorized": false
+  },
+  "evaluation_control": {
+    "action": "pause",
+    "authorized": false
+  },
+  "user_semantic_items_pending": 5,
+  "narrow_regression_live_plan": "not_yet_fixed",
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}

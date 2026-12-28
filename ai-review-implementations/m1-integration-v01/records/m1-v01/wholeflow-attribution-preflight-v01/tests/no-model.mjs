@@ -1,0 +1,10 @@
+import child from 'node:child_process';
+import net from 'node:net';import tls from 'node:tls';import http from 'node:http';import https from 'node:https';
+import fs from 'node:fs';import fsp from 'node:fs/promises';import {syncBuiltinESMExports} from 'node:module';
+const attempts=[];globalThis.localForbiddenAttempts=attempts;
+const deny=name=>(...args)=>{attempts.push(name);throw new Error('Forbidden local operation: '+name);};
+for(const k of ['spawn','spawnSync','exec','execSync','execFile','execFileSync','fork'])child[k]=deny('process.'+k);
+net.connect=deny('network');net.createConnection=deny('network');tls.connect=deny('network');
+for(const m of [http,https])for(const k of ['get','request'])m[k]=deny('network');globalThis.fetch=deny('network');
+const sync=fs.readFileSync,asyncRead=fsp.readFile,check=p=>{if(/(?:^|[\\/])auth\.json$/i.test(String(p)))deny('auth_read')();};
+fs.readFileSync=function(p,...a){check(p);return sync.call(this,p,...a);};fsp.readFile=async function(p,...a){check(p);return asyncRead.call(this,p,...a);};syncBuiltinESMExports();

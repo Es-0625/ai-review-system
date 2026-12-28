@@ -1,0 +1,9 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
+import {inspectPrepared,ROOT,read,parse,save,limits,evaluatePrepared,fixedPaths,desc} from '../../../ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/preparation.mjs';
+import {inspectProbeResult} from '../../../ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/evaluation-binding.mjs';
+const prepared=inspectPrepared(),ref=parse(path.join(ROOT,'probe-result-ref.json')),result=read(ref);for(const [k,v] of Object.entries(limits))assert.deepEqual(result[k],v);
+let environment='unavailable';if(result.status==='passed'){const checked=inspectProbeResult(ref);assert.equal(checked.checked.actual_model_calls,0);environment='passed';}else{assert.equal(result.status,'unavailable');assert.ok(result.error);assert.equal(result.proof,null);}
+for(const f of [fixedPaths().controlFile,fixedPaths().evaluationControlFile]){const c=parse(f);assert.equal(c.authorized,false);assert.equal(c.action,'pause');}
+assert.equal(fs.existsSync(fixedPaths().evaluationAuthorizationFile),false);assert.equal(fs.existsSync(fixedPaths().modelDirectory),false);assert.equal(fs.existsSync(fixedPaths().boundDirectory),false);
+await assert.rejects(()=>evaluatePrepared(),/not authorized/);
+const x={status:'passed',preparation:prepared.coordinates_ref,probe_result:ref,probe_observed_status:environment,probe_model_calls:result.actual_model_calls,evaluation_still_blocked:true,probe_control_closed:true,old_trial_resumed:false,...limits};save(path.join(import.meta.dirname,'final-evidence-verification-v01.json'),x);console.log(JSON.stringify({status:x.status,probe:environment,model_calls:result.actual_model_calls,evaluation_still_blocked:true}));
