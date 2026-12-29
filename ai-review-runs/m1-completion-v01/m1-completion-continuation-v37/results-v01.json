@@ -1,0 +1,233 @@
+{
+  "schema_version": "MEANING-JUDGMENT-SCOPE-LOCAL-RESULT-0.1",
+  "status": "passed_local_revision",
+  "policy_version": "F01-MEANING-JUDGMENT-SCOPE-0.1",
+  "policy_sha256": "4b0afdf3e62436bf3433957840556c2c2a60ef977c8b6781a95dc7312cc322a8",
+  "source_manifest": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\source-manifest-v01.json",
+    "sha256": "4a4a1dd232d0b7420f8fea6bed822ebc4dfe57c98a32eacd586b84c3338b4339",
+    "bytes": 185847
+  },
+  "source_files": 615,
+  "package_files": 47,
+  "source_diff": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\source-diff-v01.json",
+    "sha256": "986136603c8a8498da355a2058473fd6ab07a101846af3c54f05f2c48f21390f",
+    "bytes": 33169
+  },
+  "local_proof": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\local-proof-v01.json",
+    "sha256": "776e390351a9ee462da66cf2ca27e2b10b658ca06d437bf7a733ec17486cdb0a",
+    "bytes": 27637
+  },
+  "baseline": {
+    "tests": 3,
+    "pass": 1,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "exit_code": 1,
+    "command": [
+      "node",
+      "--import",
+      "./ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/tests/no-model.mjs",
+      "--test",
+      "--test-isolation=none",
+      "--test-reporter=tap",
+      "ai-review-runs/m1-completion-v01/m1-completion-continuation-v37/baseline-gap.test.mjs"
+    ],
+    "log": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\checks\\baseline-v01.stdout",
+      "sha256": "e77b80a50d7b025bf8640b514365b85578df9939ef071efb855e7d7008f3ecb9",
+      "bytes": 2665
+    },
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\checks\\baseline-v01-result.json",
+      "sha256": "1dec35d483fd91a7a27eb0ef2712056664d6569a49038b0e04b1df9a8e581d1a",
+      "bytes": 459
+    },
+    "interpretation": "Expected explicit-policy wiring gaps against immutable v02; not a model evaluation."
+  },
+  "focused_suite": {
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "exit_code": 0,
+    "command": [
+      "node",
+      "--import",
+      "./ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/tests/no-model.mjs",
+      "--test",
+      "--test-isolation=none",
+      "--test-reporter=tap",
+      "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v03/tests/meaning-judgment-policy.test.mjs"
+    ],
+    "log": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\checks\\focused-v01.stdout",
+      "sha256": "147232dddf29adbfe02b8d2213dab5846c8ecc17a4d77bfa9a34905f7b47f09b",
+      "bytes": 3775
+    },
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\checks\\focused-v01-result.json",
+      "sha256": "78a6f3ff2f4aeb2c69c1006b9c02483ca868c959f0962d41d37f07fb339579c7",
+      "bytes": 514
+    }
+  },
+  "full_suite": {
+    "tests": 158,
+    "pass": 158,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "exit_code": 0,
+    "command": [
+      "node",
+      "--import",
+      "./ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/tests/no-model.mjs",
+      "--test",
+      "--test-isolation=none",
+      "--test-reporter=tap",
+      "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v03/tests/*.test.mjs"
+    ],
+    "log": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\checks\\full-v01.stdout",
+      "sha256": "f9a3b5c4bf50c7d1709dc3e2a7a31f18553d514288eb3c86aea523bd062f0b9a",
+      "bytes": 30465
+    },
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\checks\\full-v01-result.json",
+      "sha256": "f2d3c149e026a822c9500d50be8f596a97cece7851def3c5d7cf570d70f5fef0",
+      "bytes": 492
+    }
+  },
+  "local_boundary_checks": {
+    "unknown_preserved": {
+      "report": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v03\\local-checks\\test-judgment-unknown-preserved-cbe87a99-2308-41e0-8547-a92fbdb36721\\report.json",
+        "sha256": "3cafe112c9c49800df2c159529ae1a30a652e5d478563817a3f700098fe2ca6e",
+        "bytes": 469296
+      },
+      "status": "held",
+      "counts": {
+        "valid": 8,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 49
+      },
+      "actual_model_calls": 0,
+      "simulated_dispatches": 8
+    },
+    "evaluator_undetermined": {
+      "report": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v03\\local-checks\\test-judgment-undetermined-c2900d7d-02c9-4972-9b85-9632bbc1281e\\report.json",
+        "sha256": "a2b725519049c68a678e59c56019e5db5a0844f9e0d15fd4eeb5c845582b3499",
+        "bytes": 287513
+      },
+      "status": "held",
+      "counts": {
+        "valid": 0,
+        "failed": 1,
+        "unavailable": 0,
+        "not_run": 56
+      },
+      "actual_model_calls": 0,
+      "simulated_dispatches": 1
+    },
+    "host_disagreement": {
+      "report": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v03\\local-checks\\test-judgment-host-disagreement-bb65960b-659e-4086-a89c-b844d4656782\\report.json",
+        "sha256": "1c8163eae15ed687c5984ead1ddc0d783f93d53fc2e3aff1575c2b020395b270",
+        "bytes": 286830
+      },
+      "status": "held",
+      "counts": {
+        "valid": 0,
+        "failed": 1,
+        "unavailable": 0,
+        "not_run": 56
+      },
+      "actual_model_calls": 0,
+      "simulated_dispatches": 1
+    },
+    "original_failure_replay": {
+      "report": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v03\\local-checks\\test-judgment-real-failure-replay-2933db45-a384-4016-9e4f-055c105a3e1c\\report.json",
+        "sha256": "8c3008322542079816f9712f2db35cd8f32f6a463653128e9883c64b295d4479",
+        "bytes": 693815
+      },
+      "status": "held",
+      "counts": {
+        "valid": 17,
+        "failed": 1,
+        "unavailable": 0,
+        "not_run": 39
+      },
+      "actual_model_calls": 0,
+      "simulated_dispatches": 18
+    },
+    "original_failure_response_unchanged": true,
+    "semantic_authority": "Synthetic test labels and AI-written policy; not user-final truth or actual model improvement"
+  },
+  "preserved_original_records": 15201,
+  "changed_original_records": 0,
+  "prior_actual_evaluation": {
+    "observed": 18,
+    "planned": 57,
+    "counts": {
+      "valid": 17,
+      "failed": 1,
+      "unavailable": 0,
+      "not_run": 39
+    },
+    "status": "held",
+    "actual_model_calls": 18
+  },
+  "actual_model_calls": 0,
+  "actual_probe_calls": 0,
+  "forbidden_attempts": [],
+  "new_live_preparation": false,
+  "evaluation_authorized": false,
+  "real_semantic_accuracy": "not_evaluated",
+  "real_repeat_consistency": "not_evaluated",
+  "user_review_item": {
+    "id": "C36-AC08-U01",
+    "status": "pending",
+    "scope": "M06 field of original AC08 output only; no approval inferred from rule implementation request"
+  },
+  "unchanged": [
+    "fixed 57 source inputs and calibration outputs",
+    "checker expectations and repetition schedule",
+    "generation prompt and schema",
+    "meaning response 8-row schema and statuses",
+    "attribute policy 0.2",
+    "A focal hold and B entry gates",
+    "original actual outputs and failed judgments"
+  ],
+  "changed": [
+    "meaning system shared supplement",
+    "meaning request policy envelope",
+    "host request 0.3 with same policy envelope",
+    "policy-binding validation and local tests"
+  ],
+  "setup_observation": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\setup-observation-v01.json",
+    "sha256": "013c880bcb8a97833ff4fdb70ac47e6ab27a6425a4196dbf6f6e13da9bb9b6d6",
+    "bytes": 583
+  },
+  "limitations": [
+    "Local tests check policy delivery, identity and control behavior, not natural-language truth.",
+    "The saved failing model response remains undetermined and held; it was not corrected or replaced.",
+    "B real observations and real three-repeat consistency remain untested; current source/proof needs new execution evidence before a later live run.",
+    "Independent A observation continuation, report denominator changes and AC07 content preservation are outside this change."
+  ],
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}
