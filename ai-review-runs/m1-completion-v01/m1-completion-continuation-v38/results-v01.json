@@ -1,0 +1,128 @@
+{
+  "schema_version": "MEANING-SCOPE-PREFLIGHT-RESULT-0.1",
+  "status": "passed_preflight_only",
+  "run_id": "C38-meaning-scope-preflight-v01",
+  "attribute_policy_version": "F01-ATTRIBUTION-STATES-0.2",
+  "meaning_policy_version": "F01-MEANING-JUDGMENT-SCOPE-0.1",
+  "meaning_policy_source": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v03\\meaning-judgment-policy.json",
+    "sha256": "4b0afdf3e62436bf3433957840556c2c2a60ef977c8b6781a95dc7312cc322a8",
+    "bytes": 3856
+  },
+  "meaning_policy_module": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v03\\meaning-judgment-policy.mjs",
+    "sha256": "48b879a393c35de2a9a3ca9c1a173d090b898181e0db1fb8b2e63c5cda20597e",
+    "bytes": 2102
+  },
+  "meaning_policy_document": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v03\\MEANING-JUDGMENT.md",
+    "sha256": "d9b34c6516f0e94803cd9e9dafc5937b1bfa308ddd1b033cf921ebfeb5e38d15",
+    "bytes": 4112
+  },
+  "host_instruction_source": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v03\\host-assessment.mjs",
+    "sha256": "1b032f6a96ea654c34a8139011661a2b96d3a473d2167541ab37cd5133ba0d14",
+    "bytes": 11903
+  },
+  "probe_attempts": 1,
+  "completed_probe_calls": 1,
+  "automatic_retries": 0,
+  "actual_model_calls": 0,
+  "actual_evaluation": "not_run",
+  "verification_checks": {
+    "passed": 25,
+    "total": 25
+  },
+  "original_records_checked": 25121,
+  "changed_original_records": 0,
+  "source_closure_files": 615,
+  "prior_local_tests": 158,
+  "prior_suite_rerun": false,
+  "source_and_full_log_revalidated": true,
+  "preparation": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v03\\prepared-c38-v01\\coordinates.json",
+    "sha256": "4ee0cd76e3ea3d9a3481a198e9248a16cfa8714a2319d6b836cbcc615dbd6122",
+    "bytes": 2836
+  },
+  "source_manifest": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\source-manifest-v01.json",
+    "sha256": "4a4a1dd232d0b7420f8fea6bed822ebc4dfe57c98a32eacd586b84c3338b4339",
+    "bytes": 185847
+  },
+  "local_proof": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v37\\local-proof-v01.json",
+    "sha256": "776e390351a9ee462da66cf2ca27e2b10b658ca06d437bf7a733ec17486cdb0a",
+    "bytes": 27637
+  },
+  "runtime_selection": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v38\\runtime-selection-v01.json",
+    "sha256": "ab5a2645b7fb7c266744fff07d317ecf3fb68a57cabe026549fcb710c454b1bc",
+    "bytes": 252
+  },
+  "environment": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v03\\prepared-c38-v01\\environment-run\\environment.json",
+    "sha256": "1c025cbc13e78bb607f287a8cde074d1cfcd3f07fec55c17b7bd63d15d3cc00b",
+    "bytes": 6240
+  },
+  "evaluation_authorized": false,
+  "probe_authorized": false,
+  "evaluation_action": "pause",
+  "probe_action": "pause",
+  "evaluation_directory_created": false,
+  "source_auth_unchanged": true,
+  "isolated_home_removed": true,
+  "semantic_accuracy": "not_evaluated",
+  "repeat_consistency": "not_evaluated",
+  "environment_checks": {
+    "runtime_verified": true,
+    "authentication_present": true,
+    "refresh_requested": false,
+    "effective": {
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "service_tier": "default",
+      "provider": "n02_openai"
+    },
+    "instruction_source_count": 0,
+    "metadata_warning": false,
+    "mcp_server_count": 0,
+    "process_spawn": true,
+    "process_exit": true,
+    "process_close": true,
+    "source_auth_unchanged": true,
+    "cleanup_status": "passed"
+  },
+  "request_method_counts": {
+    "initialize": 1,
+    "initialized": 1,
+    "config/read": 1,
+    "account/read": 1,
+    "model/list": 1,
+    "thread/start": 1,
+    "mcpServerStatus/list": 1,
+    "thread/unsubscribe": 1
+  },
+  "prior_actual_observations": 18,
+  "prior_actual_counts": {
+    "valid": 17,
+    "failed": 1,
+    "unavailable": 0,
+    "not_run": 39
+  },
+  "old_counts": {
+    "valid": 108,
+    "invalid": 1,
+    "unavailable": 0,
+    "not_run": 47
+  },
+  "user_review_item": {
+    "id": "C36-AC08-U01",
+    "status": "pending",
+    "scope": "M06 field of original AC08 output only; no approval inferred from rule implementation request"
+  },
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}
