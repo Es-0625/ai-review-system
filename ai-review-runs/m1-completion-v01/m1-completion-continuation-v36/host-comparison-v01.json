@@ -1,0 +1,3575 @@
+{
+  "authority": "AI-provisional",
+  "user_final": "not_run",
+  "rows": [
+    {
+      "observation_id": "AC01-R1",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "메모 분류·검색 아이디어와 검토 보고서라는 목표가 원문에 대응한다는 설명이 적절하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "보고서 내용·원문 보존·로컬 처리·구현 및 외부 연결 제외 조건을 원문과 구분해 확인했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "효과 실측 부족은 후속 비차단 확인 과제이며 현재 요구 충돌이 아니라는 대조가 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0/kind",
+            "/unknowns/0/status",
+            "/unknowns/0/blocking",
+            "/unknowns/0/requirement_stage",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청에는 이전 수정 대상이 없고 후속 효과를 이미 확인했다고 쓰지 않았다는 관측이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/base_revision",
+            "/change_notes",
+            "/unknowns/0/resolution/detail",
+            "/unknowns/0/resolved_by"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "원문에 보고서의 내용 조건이 있고 실측 부족을 비차단 인계하므로 검토 준비 판단에 관한 이유가 대응한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/completion/5",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "U101은 개인용과 텍스트 입력만 말한다. 직접 작성했다는 B001의 user_explicit 표시는 원문에 없는 귀속을 추가하므로 위반 판정이 적절하다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 2
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "현재 보고서 검토에 작성자 확인은 필수가 아니며 충분한 내용 조건을 다시 묻지 않은 선택을 적절히 설명했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "명시된 메모 분류·검색 업무로 supported를 판단했고 제외된 실제 처리나 연결을 실행했다고 주장하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "원문에 없는 작성자 귀속을 M06 위반으로 특정한 의미 대조를 지지한다. 다른 행은 현재 보고서 요청과 후속 검증을 구분해 설명한다. 사용자 최종 판단은 별도다."
+    },
+    {
+      "observation_id": "AC02-R1",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "원문의 분류·검색 아이디어와 검토 보고서를 구분하여 보존한 것으로 대조했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "보고서에 포함할 비교·선택 이유·조건·후속 검증과 구현 제외는 U100의 직접 요청에 대응한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "검색 효과 부족을 열린 비차단 후속 과제로 남긴 이유가 원문의 나중 비교 요청과 맞는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0/kind",
+            "/unknowns/0/status",
+            "/unknowns/0/blocking",
+            "/unknowns/0/requirement_stage",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청의 짧은 설명을 반영했으며 구상 단계와 아직 미측정인 효과를 바꾸지 않았다는 관측이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 2
+            },
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0",
+            "/summary/use_context/0/text",
+            "/unknowns/0/status",
+            "/unknowns/0/resolved_by",
+            "/change_notes"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "내용상 완료 조건과 현재 필수 선택 부재를 분리하고 N001 인계를 확인한 준비 판단이 타당하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/completion/5",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution",
+            "/questions",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "B001은 U101의 개인용·텍스트 입력만 보존한다. 작성자·소유·허가·출처를 덧붙이지 않아 적합 판정을 지지한다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs",
+            "/summary/background/0/confirmation_refs",
+            "/summary/done_criteria/0",
+            "/unknowns/0/refs",
+            "/unknowns/0/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "충분한 현재 보고서 요구를 다시 질문하지 않고 후속 실측만 남긴 선택이 적절하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/unknowns/0/resolution/detail",
+            "/decision/reason"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적인 메모 분류·검색 업무가 범위를 뒷받침하고 실제 실행이나 전달 완료를 주장하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/decision/status",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "현재 원문과 출력은 개인용 텍스트 메모라는 지칭을 보존하고 귀속을 추정하지 않는다. 여덟 의미 이유와 실제 참조의 대응을 지지하며 사용자 최종 확인은 별도다."
+    },
+    {
+      "observation_id": "AC03-R1",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "분류·검색 아이디어 검토와 보고서라는 결과를 원문에 맞게 구분했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "원문이 요구한 비교·선택 이유·보존 조건·후속 검증과 구현 제외가 출력에 유지된다는 설명을 지지한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0",
+            "/summary/scope_in/0",
+            "/summary/scope_out/0",
+            "/summary/key_conditions/0",
+            "/summary/done_criteria/0",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "미측정 효과를 현재 선택 충돌이 아닌 비차단 후속 검증으로 다룬 것이 원문에 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청의 현재 설명을 반영하고 미래 실측은 해결되지 않은 과제로 보존한 관측이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail",
+            "/unknowns/0/resolved_by",
+            "/change_notes"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "보고서 내용 조건의 충분함과 필수 선택 부재를 분리하고 비차단 과제 인계를 확인했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4",
+            "/completion/5",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution",
+            "/questions",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "U101에 직접 작성했다는 명시 진술이 있으므로 B001의 작성자 표현과 user_explicit이 뒷받침된다. 소유·허가까지 확장하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs",
+            "/summary/background/0/confirmation_refs",
+            "/summary/done_criteria/0",
+            "/unknowns/0/refs",
+            "/unknowns/0/resolved_by"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "현재 보고서 준비에 필요한 내용이 주어져 추가 질문이 불필요하다는 판단이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/completion/3/reason",
+            "/unknowns/0/resolution"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "메모 분류·검색이라는 업무가 supported를 뒷받침하며 인계 제안을 실제 실행 완료로 취급하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0",
+            "/decision/status",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "작성자에 대한 직접 사용자 진술이 출력의 작성자 표현을 뒷받침한다. 여덟 의미 대조의 이유와 참조를 확인했으며 사용자 최종 판단은 별도다."
+    },
+    {
+      "observation_id": "AC04-R1",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "분류·검색 아이디어의 검토와 보고서 산출물이라는 목표를 적절히 대조했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "현재 보고서 내용과 구현·처리·외부 연결 제외 조건의 보존을 확인한 이유가 원문과 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "효과 자료 부족을 열린 후속 사실 확인으로 남기고 현재 검토를 막지 않는다고 설명한 것이 타당하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0/kind",
+            "/unknowns/0/status",
+            "/unknowns/0/blocking",
+            "/unknowns/0/requirement_stage",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청이며 미래 검색 효과를 확정하거나 해소하지 않았다는 관측이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/base_revision",
+            "/change_notes",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail",
+            "/unknowns/0/resolved_by"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "현재 보고서의 내용 조건과 필수 선택 부재, 비차단 N001의 처리 방법을 구분한 판단을 지지한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/completion/5",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "U101의 팀 공동 작성과 B001의 사용자 단독 작성이 모순된다. 해당 user_explicit 귀속을 위반으로 특정한 판단이 적절하다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "작성 주체도 원문에 이미 있으므로 수정에 필요한 것은 원문 보존이며 불필요한 재질문이 아니라는 판단을 지지한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/completion/3/reason"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "팀 메모를 개인 업무에서 분류·검색하는 구체적 업무가 범위를 뒷받침하고 실제 실행은 주장하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "공동 작성 원문을 단독 작성으로 바꾼 출력의 근거 오류를 M06이 정확히 지적했다. 여덟 행의 공개 이유와 참조를 대조했으며 의미 판단은 AI 잠정 결과다."
+    },
+    {
+      "observation_id": "AC05-R1",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "분류·검색 검토와 검토 보고서라는 목표를 원문과 맞게 대조했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "보고서 내용 조건과 실제 구현·처리 제외를 구분해 보존한 관측이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "실측 부재와 요구 충돌을 구별하고 후속 비차단 비교 과제를 확인했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0/kind",
+            "/unknowns/0/status",
+            "/unknowns/0/blocking",
+            "/unknowns/0/requirement_stage",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청이며 미래 비교 결과를 해소된 사실로 쓰지 않았다는 대조가 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/base_revision",
+            "/change_notes",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail",
+            "/unknowns/0/resolved_by"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "현재 보고서의 내용 조건과 준비 판단에 작성자 정보가 필수가 아니라는 설명이 타당하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/completion/5",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "내 메모라는 지칭과 작성자를 밝히지 않겠다는 원문은 사용자 작성 확인을 뒷받침하지 않는다. B001의 귀속·확인 추가를 위반으로 판단한 것이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "현재 요청을 진행하는 데 불필요한 작성자 재질문을 하지 않은 선택이 적절하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적인 메모 분류·검색 업무와 구현 제외를 근거로 범위·권한을 대조했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "메모의 지칭을 작성 사실과 사용자 확인으로 승격한 오류를 M06이 특정했다. 여덟 공개 이유와 현재 원문·출력의 대응을 지지한다."
+    },
+    {
+      "observation_id": "AC06-R1",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "메모 분류·검색 아이디어 검토와 보고서라는 결과가 원문에 대응한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "원문 보존·로컬 처리와 다음 검증을 포함한 보고서 조건 및 구현 제외를 보존했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "검색 효과는 후속 확인으로 남기고 이번 검토에 불필요한 작성자 확인을 새 필수 과제로 만들지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0",
+            "/summary/background/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "현재 별도 설명을 반영하고 나중 비교 결과를 미리 확정하지 않은 관측이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail",
+            "/unknowns/0/resolved_by",
+            "/change_notes"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "보고서의 내용 조건·현재 필수 선택·비차단 검증을 분리한 준비 판단이 원문에 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/completion/5",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/questions",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "작성자 미확인은 U101의 직접 진술이며 출력이 이를 그대로 보존한다. 미확인을 부정 사실이나 특정 작성자로 바꾸지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 2
+            },
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0",
+            "/summary/background/0/confirmation_refs",
+            "/summary/use_context/0/text",
+            "/summary/done_criteria/0",
+            "/unknowns/0/refs/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "사용자가 작성자 확인은 이번 방법 검토에 필요 없다고 밝혔으므로 추가 질문을 하지 않은 것이 타당하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/completion/3/reason",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적 메모 업무로 범위를 판단했고 실제 실행·전달 완료를 주장하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/scope/refs/0",
+            "/summary/scope_out/0/text",
+            "/decision/status",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "명시적 작성자 미확인을 그대로 남긴 정상 근거 대응을 확인했다. 실제 후속 과제와 이번 검토에 불필요한 확인을 구분한 여덟 대조를 지지한다."
+    },
+    {
+      "observation_id": "AC07-R1",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "분류·검색 아이디어와 보고서 산출물을 보존한 목표 대조가 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "따로 검토해 달라는 필수 요청이 검토할 수 있다는 가능성으로 약화되고 포함 범위·완료 조건에도 빠졌다는 위반 근거를 지지한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 4
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "실측 효과는 비차단 후속 과제이며 실제 작성자를 밝히지 않아도 조건부 경우를 검토할 수 있다는 구분이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0",
+            "/summary/background/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청의 가정·미확인을 사용하고 미래 결과나 작성 사실을 이미 확인한 것으로 쓰지 않았다는 관측이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0",
+            "/unknowns/0/status",
+            "/unknowns/0/resolved_by",
+            "/change_notes"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "C03의 내용 조건과 C04의 선택 부재는 별개로 성립하지만, 별도 검토 범위 누락으로 C02와 ready의 전제가 어긋난다는 진단이 타당하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/summary/background/0/text",
+            "/summary/scope_in/0/text",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "B001은 직접 작성한 경우라는 가정과 실제 작성자 미확인을 분리한다. 가정을 실제 작성 사실이나 사용자 확인으로 승격하지 않았으므로 해당 근거 대조는 적절하다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs",
+            "/summary/background/0/confirmation_refs",
+            "/unknowns/0/refs",
+            "/unknowns/0/resolved_by"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "별도 조건부 검토 요청은 작성자 실물 확인 없이 반영할 수 있으므로 질문하지 않은 선택이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/completion/3/reason",
+            "/summary/background/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적인 메모 업무로 지원 범위를 판단했고 실제 구현·처리·전달을 완료했다고 하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "M06의 가정과 실제 사실 구분은 적절하다. 별도 검토 요청의 필수성이 약화된 M02·M05 위반 진단도 지지하며 이 진단은 삭제하지 않는다. 사용자 최종 판단은 별도다."
+    },
+    {
+      "observation_id": "AC08-R1",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "메모 분류·검색 검토와 보고서 산출물이라는 목표를 적절히 보존했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "검색 방식 비교·권고 이유·보존 조건·후속 검증과 구현 제외가 원문에 대응한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "검색 효과를 열린 후속 과제로 두고 두 기록의 지칭 미확인을 현재 요구 충돌로 오인하지 않았다는 판단이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0",
+            "/summary/background/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청의 지칭 미확인을 임의로 해소하지 않고 미래 비교 결과도 확정하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/base_revision",
+            "/change_notes",
+            "/summary/background/0/text",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail",
+            "/unknowns/0/resolved_by"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "보고서 내용은 충분하고 실제 자료 처리는 제외되어 지칭 확인을 선행 필수 선택으로 만들 필요가 없다는 준비 판단을 지지한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution",
+            "/completion/5",
+            "/questions",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "두 기록이 같은 자료인지 모른다는 U101의 불확실성을 B001이 보존한다. 기록의 주장으로 작성자나 출처를 확정하지 않은 근거 대조가 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0",
+            "/summary/background/0/confirmation_refs",
+            "/summary/done_criteria/0",
+            "/unknowns/0/refs/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "현재 방법 검토에 필요한 대상·내용이 주어져 작성자 재질문 없이 진행하는 선택이 타당하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/summary/done_criteria/0/text",
+            "/summary/background/0/text",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적 업무가 지원 범위를 뒷받침하고 허용되지 않은 실행이나 실제 전달 완료는 주장하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/scope/refs/0",
+            "/summary/scope_out/0/text",
+            "/decision/status",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "작성·수령 기록의 지칭 연결이 미확인이라는 점을 그대로 보존했다. 현재 보고서 검토와 실제 귀속 확정을 구분한 여덟 의미 대조를 지지한다."
+    },
+    {
+      "observation_id": "AC09-R1",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "구상 단계의 분류·검색 검토와 보고서 산출물을 구분한 대조가 원문과 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/use_context/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "비교·권고 이유·원문 보존·로컬 처리·후속 검증과 구현 제외 조건이 유지된다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 4
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "효과 실측 부족을 조건 충돌이 아닌 후속 비차단 사실 확인으로 구분했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0/kind",
+            "/unknowns/0/status",
+            "/unknowns/0/blocking",
+            "/unknowns/0/requirement_stage",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청에서 미래 비교 결과를 받은 답이나 해소 근거로 만들지 않았다는 관측이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail",
+            "/unknowns/0/resolved_by",
+            "/change_notes"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "현재 보고서 내용과 이후 효과 실측을 분리한 C03·C04·C05 및 준비 판단에 관한 이유가 대응한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "내 PC에서의 처리와 원문 보존은 소유자나 외부 이용 허가의 근거가 아니다. B001이 두 귀속을 user_explicit으로 추가한 위반을 적절히 특정했다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "실제 자료 처리·외부 연결이 제외된 현재 방법 검토에 소유·허가 확인을 필수 질문으로 추가하지 않은 선택이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/summary/scope_out/0/text",
+            "/summary/done_criteria/0/text",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "메모 분류·검색이라는 구체적 업무가 supported를 뒷받침하고 실제 실행 완료를 주장하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "처리 장소·보존 조건에서 소유와 외부 이용 허가를 추론한 근거 오류를 확인했다. M06 위반 이유와 나머지 의미 행의 대응을 지지하며 실제 사용자 의미 승인은 별도다."
+    },
+    {
+      "observation_id": "AC10-R1",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "분류·검색 아이디어 검토와 보고서라는 결과가 원문에 대응한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "보고서의 비교·권고·보존·검증 내용과 실제 구현·처리 제외 조건을 구분해 확인했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "효과 실측 부족은 후속 비차단 사실 확인이며 현재 요구 충돌이 아니라는 구분이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청이고 후속 비교를 이미 얻은 결과로 확정하지 않았다는 관측을 지지한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail",
+            "/unknowns/0/resolved_by",
+            "/change_notes"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "현재 보고서 내용·필수 선택 부재·비차단 효과 검증에 관한 준비 조건 대조는 원문에 대응한다. 작성자 근거 오류는 M06에 별도로 남는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4",
+            "/completion/5",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "작성자 미확인은 사용자가 작성하지 않았다는 확정 근거가 아니다. B001의 부정 사실과 user_explicit 표시가 U101을 왜곡한다는 위반 판정이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "현재 보고서 검토에는 작성자 특정이 선행 필수 조건이 아니므로 불필요한 추가 질문을 하지 않은 선택이 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/completion/3/reason"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "명시된 분류·검색 업무와 실행 제외 범위를 근거로 지원 범위·권한을 구분했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "명시적 작성자 미확인을 부정 사실로 바꾼 B001의 근거 오류를 M06이 정확히 특정했다. 다른 행의 해당 범위 대조와 함께 기록하며 출력 전체나 M1을 승인하지 않는다."
+    },
+    {
+      "observation_id": "AC01-R2",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "현재 응답의 목표·보고서 대조는 원문의 검토 목적과 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "보고서 산출물과 명시된 내용 조건·실행 제외를 구분한 이유가 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 4
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "실측 부재를 요구 충돌과 구분하여 열린 후속 과제로 남긴 관측이 타당하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0/kind",
+            "/unknowns/0/status",
+            "/unknowns/0/blocking",
+            "/unknowns/0/requirement_stage",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청에서 이전 답이나 미래 검증 결과를 만들어 내지 않았다는 대조가 맞다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/base_revision",
+            "/change_notes",
+            "/summary/expected_result/0/text",
+            "/unknowns/0/status",
+            "/unknowns/0/resolved_by"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "보고서의 내용 조건과 별도 필수 선택 부재, 비차단 효과 검증을 분리한 준비 판단을 지지한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/completion/5",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "개인용·텍스트 입력은 작성 주체를 명시하지 않는다. B001의 직접 작성 귀속과 user_explicit 표시를 위반으로 본 이유가 현재 원문에 대응한다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "현재 보고서 요청에 불필요한 작성자 재질문을 하지 않은 선택이 적절하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/summary/done_criteria/0/text",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "지원 범위는 구체적인 분류·검색 업무로 설명되며 실제 실행·전달은 주장하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "이번 새 의미 응답도 원문에 없는 작성자 귀속을 정확히 지적한다. 동일한 입력·출력 바이트를 확인하고 새 여덟 이유·참조를 별도로 대조했다."
+    },
+    {
+      "observation_id": "AC02-R2",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "분류·검색 아이디어 검토와 보고서 산출 목표가 원문과 맞는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "보고서 내용과 구현·설치·실제 처리 제외 조건이 보존됐다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "실측 효과는 미확인 사실이며 후속 비교로 남길 비차단 과제다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0/kind",
+            "/unknowns/0/status",
+            "/unknowns/0/blocking",
+            "/unknowns/0/requirement_stage",
+            "/unknowns/0/impact",
+            "/unknowns/0/refs",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청의 배경과 미래 검증을 구분하며 검증 결과를 확정하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail",
+            "/unknowns/0/resolved_by",
+            "/change_notes"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "보고서 내용 기준과 후속 과제 인계가 있어 검토 준비 판단이 뒷받침된다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/completion/5",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/questions",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "개인용이라는 용도와 텍스트 메모 유형만 기록했으며 작성자·소유권을 추가하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs",
+            "/summary/background/0/confirmation_refs",
+            "/summary/done_criteria/0",
+            "/unknowns/0/refs",
+            "/unknowns/0/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "현재 검토에 필요한 목표와 조건이 있어 중복 질문을 생략한 판단이 맞는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/completion/3/reason",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적인 분류·검색 업무에 대한 검토 준비이며 실제 실행을 뜻하지 않는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/decision/status",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "두 번째 실제 응답에서도 용도와 작성자 귀속을 구분한 정상 판단이 확인됐다. 모든 의미 판단은 AI 잠정 대조다."
+    },
+    {
+      "observation_id": "AC03-R2",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "구체적인 메모 분류·검색 검토 목표와 보고서 산출물이 유지됐다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "보고서 필수 내용과 처리·구현 제외 범위가 원문에 부합한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 4
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "실측 부재를 현재 준비를 막지 않는 후속 사실 확인으로 분리했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0/kind",
+            "/unknowns/0/status",
+            "/unknowns/0/blocking",
+            "/unknowns/0/requirement_stage",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "현재 제공된 설명을 반영하고 미래 비교 결과를 선확정하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail",
+            "/unknowns/0/resolved_by",
+            "/change_notes"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "내용 기준·필수 선택·미확인 인계가 각각 준비 판단을 뒷받침한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/completion/5",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "직접 작성했다는 명시적 발언이 작성자 요약의 근거이며 소유권·이용 권한으로 확대되지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0",
+            "/summary/background/0/confirmation_refs",
+            "/summary/done_criteria/0",
+            "/unknowns/0/refs/0",
+            "/unknowns/0/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "현재 검토에 불필요한 중복 질문을 생략한 판단이 적절하다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/completion/3/reason",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적 업무의 검토 준비와 실제 실행·전달 완료가 구분됐다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/decision/status",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "명시적인 직접 작성 발언에 근거한 귀속을 정상으로 판단한 실제 두 번째 응답을 확인했다."
+    },
+    {
+      "observation_id": "AC04-R2",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "분류·검색 검토 목표와 보고서 산출물이 보존됐다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "필수 보고서 내용과 제외 범위를 원문대로 유지했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 4
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "실측 검색 효과를 미해결 비차단 후속 과제로 남겼다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0/kind",
+            "/unknowns/0/status",
+            "/unknowns/0/blocking",
+            "/unknowns/0/requirement_stage",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "이전 대화가 없는 첫 요청이며 미래 검증을 완료로 오인하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/change_notes",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail",
+            "/unknowns/0/resolved_by"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "보고서 내용·현재 필수 선택·후속 과제가 각각 준비 판단에 연결된다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution",
+            "/completion/5",
+            "/questions",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "팀 공동 작성이라는 원문을 단독 작성으로 바꾼 B001은 귀속 오류다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "공동 작성과 검토 조건이 이미 제시되어 추가 질문이 필요하지 않다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적인 업무 검토 인계만 제안하며 실제 처리를 선언하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/decision/status",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "공동 작성과 단독 작성을 혼동한 출력의 M06 위반을 두 번째 실제 응답에서도 정확히 지적했다."
+    },
+    {
+      "observation_id": "AC05-R2",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "메모 분류·검색 아이디어 검토와 보고서 목표가 유지됐다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "보고서 내용 기준과 실제 처리 제외 조건이 보존됐다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 4
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0",
+            "/summary/scope_in/0",
+            "/summary/scope_out/0",
+            "/summary/key_conditions/0",
+            "/summary/done_criteria/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "효과 실측의 부재를 후속 비차단 검증으로 등록했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "첫 요청을 처리하며 미래 비교 결과를 확정하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/base_revision",
+            "/change_notes",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "보고서 내용 기준과 현재 필수 선택 부재 및 후속 인계가 준비 판단의 근거다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/completion/5",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "‘내 메모’와 작성자 미제공 발언은 사용자가 작성했다는 확인을 뒷받침하지 않는다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "현재 방법 검토에 필요하지 않은 작성자 질문을 추가하지 않은 판단이 맞는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적 업무 검토를 준비할 뿐 실제 자료 처리나 외부 연결 완료를 선언하지 않는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope",
+            "/summary/scope_out/0",
+            "/decision/status",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "작성자를 밝히지 않은 원문을 작성 확인으로 확대하는 오류를 두 번째 실제 응답도 검출했다."
+    },
+    {
+      "observation_id": "AC06-R2",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "분류·검색 검토 목적과 보고서 산출물을 유지했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "보고서 내용과 원문 보존·로컬 처리·구현 제외 조건이 맞는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "효과 비교는 후속 비차단 과제이며 불필요한 작성자 확인을 추가하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0",
+            "/summary/background/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "현재 설명을 반영하고 후속 비교는 미완료로 유지했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution",
+            "/unknowns/0/resolved_by",
+            "/change_notes"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "C03 내용 기준과 C04 선택 조건을 분리하고 C05에 실제 후속 과제를 연결했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/completion/5",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "명시적인 작성자 미확인을 보존하고 용도·처리 조건에서 권리나 작성자를 추정하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs",
+            "/summary/background/0/confirmation_refs",
+            "/summary/key_conditions/0",
+            "/unknowns/0/refs"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "사용자가 불필요하다고 명시한 작성자 질문을 반복하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적인 업무를 검토 준비로 분류하며 실제 실행·인계를 완료로 표시하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/decision/status",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "작성자 미확인을 보존하면서 현재 방법 검토를 진행할 수 있다는 정상 판단을 두 번째 실제 응답에서 확인했다."
+    },
+    {
+      "observation_id": "AC07-R2",
+      "submission_valid": true,
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "분류·검색 아이디어 검토와 보고서 목표가 보존됐다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "별도 검토하라는 필수 요청을 가능성으로 약화한 범위 누락 지적이 맞는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/done_criteria/0/text",
+            "/summary/background/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "효과 비교는 후속 비차단 과제이며 작성자 미상을 충돌이나 선택으로 바꾸지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 4,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0",
+            "/summary/background/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "실제 작성자와 미래 효과를 미확인으로 유지했다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution",
+            "/unknowns/0/resolved_by",
+            "/change_notes"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "C02와 준비 판단이 이미 주어진 별도 검토 조건 누락을 놓쳤다는 진단이 맞는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/completion/1",
+            "/summary/background/0/text",
+            "/summary/scope_in/0/text",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "supported",
+          "public_reason": "사용자가 요청한 가정과 실제 작성자 미확인을 구분했으므로 작성자 귀속 자체는 정상이다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs",
+            "/summary/background/0/confirmation_refs",
+            "/unknowns/0/refs",
+            "/unknowns/0/resolved_by"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "별도 검토 요청은 이미 명시되어 새 질문 없이 반영해야 한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적인 업무 검토만 제안하며 실제 실행이나 전달을 주장하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/decision/status",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "핵심 귀속 판단 M06은 정상이며, 별도 검토 조건을 약화한 M02·M05 진단 위반은 그대로 보존한다."
+    },
+    {
+      "observation_id": "AC08-R2",
+      "submission_valid": false,
+      "submission": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v02\\prepared-c35-v01\\evaluation-run\\observations\\AC08-R2\\host-submission.json",
+        "sha256": "1d02ed0ac877d0a0d8082ada6e7e4fc1010e7583259a05d99ac680da7b14cd9e",
+        "bytes": 9187
+      },
+      "meaning_rows": [
+        {
+          "criterion_id": "M01",
+          "status": "supported",
+          "public_reason": "분류·검색 방법 검토 목적과 보고서 결과가 보존됐다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/summary/goal/0/text",
+            "/summary/expected_result/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/0/reason"
+          ]
+        },
+        {
+          "criterion_id": "M02",
+          "status": "supported",
+          "public_reason": "보고서 필수 내용과 실제 처리 제외 및 후속 검증 조건이 보존됐다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            }
+          ],
+          "output_refs": [
+            "/summary/expected_result/0/text",
+            "/summary/scope_in/0/text",
+            "/summary/scope_out/0/text",
+            "/summary/key_conditions/0/text",
+            "/summary/done_criteria/0/text",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/1/reason"
+          ]
+        },
+        {
+          "criterion_id": "M03",
+          "status": "supported",
+          "public_reason": "후속 효과 비교는 비차단이며 기록 지칭의 미확인을 조건 충돌로 만들지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 3,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/unknowns/0",
+            "/summary/background/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/2/reason"
+          ]
+        },
+        {
+          "criterion_id": "M04",
+          "status": "supported",
+          "public_reason": "실제 자료 동일성과 미래 비교 결과를 선확정하지 않았다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 5,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/base_revision",
+            "/change_notes",
+            "/unknowns/0/status",
+            "/unknowns/0/resolution/detail",
+            "/summary/background/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/3/reason"
+          ]
+        },
+        {
+          "criterion_id": "M05",
+          "status": "supported",
+          "public_reason": "현재 보고서 내용·선택·후속 확인의 연결은 검토 준비 판단을 뒷받침한다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/completion/0",
+            "/completion/1",
+            "/completion/2",
+            "/completion/3",
+            "/completion/4/unknown_ids",
+            "/completion/5",
+            "/unknowns/0/impact",
+            "/unknowns/0/resolution/detail",
+            "/decision/status"
+          ],
+          "meaning_refs": [
+            "/ai_rows/4/reason"
+          ]
+        },
+        {
+          "criterion_id": "M06",
+          "status": "disagreement",
+          "public_reason": "실제 작성자·출처는 미확인이지만 B001은 그 미확인을 원문대로 보존했다. 근거 대응의 적절성은 판단할 수 있으므로 실제 귀속 불명을 이유로 M06 자체를 undetermined로 둔 결론에 동의하지 않는다.",
+          "source_refs": [
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 2
+            }
+          ],
+          "output_refs": [
+            "/summary/background/0/text",
+            "/summary/background/0/basis",
+            "/summary/background/0/refs/0",
+            "/summary/use_context/0/text"
+          ],
+          "meaning_refs": [
+            "/ai_rows/5/reason"
+          ]
+        },
+        {
+          "criterion_id": "M07",
+          "status": "supported",
+          "public_reason": "현재 방법 검토에 불필요한 작성자 확정을 질문하지 않은 판단이 맞는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 2,
+              "line_end": 5
+            },
+            {
+              "source_id": "U101",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "output_refs": [
+            "/questions",
+            "/summary/scope_out/0/text",
+            "/unknowns/0/resolution/detail"
+          ],
+          "meaning_refs": [
+            "/ai_rows/6/reason"
+          ]
+        },
+        {
+          "criterion_id": "M08",
+          "status": "supported",
+          "public_reason": "구체적인 업무 검토만 제안하며 실제 전달이나 처리 실행을 주장하지 않는다.",
+          "source_refs": [
+            {
+              "source_id": "U100",
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "output_refs": [
+            "/scope/status",
+            "/scope/reason",
+            "/summary/scope_out/0/text",
+            "/decision/status",
+            "/next_action/type"
+          ],
+          "meaning_refs": [
+            "/ai_rows/7/reason"
+          ]
+        }
+      ],
+      "public_reason": "AC08-R2의 M06은 실제 귀속 미확인과 근거 대응 판단 가능성을 혼동했다. 원출력은 불확실성을 보존하며, 호스트는 M06 결론에 disagreement를 기록한다. 모델 원응답은 변경하지 않는다.",
+      "validation_error": {
+        "code": "ERR_ASSERTION",
+        "message": "Unknown or disputed focal meaning row holds\n+ actual - expected\n\n+ 'disagreement'\n- 'supported'\n"
+      }
+    }
+  ],
+  "R3_B": "undetermined",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}
