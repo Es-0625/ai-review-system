@@ -1,0 +1,633 @@
+{
+  "schema_version": "M1-MEANING-BOUNDARY-SOURCE-MAP-PLAN-0.1",
+  "status": "plan_only",
+  "created_date": "2026-12-30",
+  "workspace": "<WORKSPACE>",
+  "new_package": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/",
+  "actual_implementation_files_created": false,
+  "product_code_executed": false,
+  "tests_executed": false,
+  "model_calls": 0,
+  "probe_calls": 0,
+  "git_operations": 0,
+  "source_hashes": "Capture exact descriptors at implementation start; C40 is still under review. No hashes are asserted by this planning map.",
+  "copy_rule": "Create targets only in the new package; never modify the listed source files. Resolve each external import to its existing pinned artifact unless an explicit local replacement is listed.",
+  "copied_files": [
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/accounting.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/accounting.mjs",
+      "changes": [
+        "Existing behavior unchanged; resolve imports to the same pinned original modules."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/diagnostic-display.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/diagnostic-display.mjs",
+      "changes": [
+        "Existing behavior unchanged; resolve imports to the same pinned original modules."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/attribution-factory.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/attribution-factory.mjs",
+      "changes": [
+        "Use ./prompt-overlay/index.mjs for the base factory.",
+        "Use ./policy/f01-prompt.mjs for preparePrompt/inspectAttributionPolicy.",
+        "Keep role count, original/effective records, call accounting and no-retry behavior."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/prompt.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt.mjs",
+      "changes": [
+        "Import local attribution-factory.mjs; preserve summary relationships."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/source.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/source.mjs",
+      "changes": [
+        "Import local preparation.mjs and resolve the new profile/source closure."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/controller/runner.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/controller/runner.mjs",
+      "changes": [
+        "Bind copied local runner, prompt, wiring and report modules.",
+        "runner: candidate conversation -> ../conversation/conversations.mjs.",
+        "report: baseReport -> ../observation/report-base.mjs; F01 diagnostic -> ../observation/f01-diagnostics.mjs.",
+        "Keep original control monitor, independent failure policy, routing hold policy and actual call accounting."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/controller/report.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/controller/report.mjs",
+      "changes": [
+        "Bind copied local runner, prompt, wiring and report modules.",
+        "runner: candidate conversation -> ../conversation/conversations.mjs.",
+        "report: baseReport -> ../observation/report-base.mjs; F01 diagnostic -> ../observation/f01-diagnostics.mjs.",
+        "Keep original control monitor, independent failure policy, routing hold policy and actual call accounting."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/controller/inspection-worker.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/controller/inspection-worker.mjs",
+      "changes": [
+        "Bind copied local runner, prompt, wiring and report modules.",
+        "runner: candidate conversation -> ../conversation/conversations.mjs.",
+        "report: baseReport -> ../observation/report-base.mjs; F01 diagnostic -> ../observation/f01-diagnostics.mjs.",
+        "Keep original control monitor, independent failure policy, routing hold policy and actual call accounting."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/controller/inspection-worker-entry.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/controller/inspection-worker-entry.mjs",
+      "changes": [
+        "Bind copied local runner, prompt, wiring and report modules.",
+        "runner: candidate conversation -> ../conversation/conversations.mjs.",
+        "report: baseReport -> ../observation/report-base.mjs; F01 diagnostic -> ../observation/f01-diagnostics.mjs.",
+        "Keep original control monitor, independent failure policy, routing hold policy and actual call accounting."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/controller/routing-hold-policy.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/controller/routing-hold-policy.mjs",
+      "changes": [
+        "Bind copied local runner, prompt, wiring and report modules.",
+        "runner: candidate conversation -> ../conversation/conversations.mjs.",
+        "report: baseReport -> ../observation/report-base.mjs; F01 diagnostic -> ../observation/f01-diagnostics.mjs.",
+        "Keep original control monitor, independent failure policy, routing hold policy and actual call accounting."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-evaluation-v01/conversation/conversations.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/conversation/conversations.mjs",
+      "changes": [
+        "F01 session -> ../f01/session.mjs.",
+        "Every ../n05 import -> ../../wholeflow-stage-evaluation-v01/n05 with the same suffix.",
+        "Reuse original N05 workflow/provider and baseline conversation; no case or answer ledger changes."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-f01-n05-stage-wiring-v01/session.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/f01/session.mjs",
+      "changes": [
+        "Rewrite old external ../<sibling> imports to ../../<sibling> because the target is nested one directory deeper.",
+        "session: ./meaning-validator.mjs remains local.",
+        "meaning-validator: request builder and response validation -> ../policy/request-binding.mjs; original automatic checks remain pinned."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-f01-n05-stage-wiring-v01/meaning-validator.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/f01/meaning-validator.mjs",
+      "changes": [
+        "Rewrite old external ../<sibling> imports to ../../<sibling> because the target is nested one directory deeper.",
+        "session: ./meaning-validator.mjs remains local.",
+        "meaning-validator: request builder and response validation -> ../policy/request-binding.mjs; original automatic checks remain pinned."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-evaluation-v01/prompt-overlay/materials.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/materials.mjs",
+      "changes": [
+        "Keep local prompt-overlay module imports local.",
+        "All ../n05 imports -> ../../wholeflow-stage-evaluation-v01/n05 with the same suffix.",
+        "Use one shared policy renderer and role-specific blocks; preserve exact original output schemas.",
+        "Contract and trace recalculate the same original/effective/full instructions hashes."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-evaluation-v01/prompt-overlay/contract.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/contract.mjs",
+      "changes": [
+        "Keep local prompt-overlay module imports local.",
+        "All ../n05 imports -> ../../wholeflow-stage-evaluation-v01/n05 with the same suffix.",
+        "Use one shared policy renderer and role-specific blocks; preserve exact original output schemas.",
+        "Contract and trace recalculate the same original/effective/full instructions hashes."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-evaluation-v01/prompt-overlay/factory.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/factory.mjs",
+      "changes": [
+        "Keep local prompt-overlay module imports local.",
+        "All ../n05 imports -> ../../wholeflow-stage-evaluation-v01/n05 with the same suffix.",
+        "Use one shared policy renderer and role-specific blocks; preserve exact original output schemas.",
+        "Contract and trace recalculate the same original/effective/full instructions hashes."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-evaluation-v01/prompt-overlay/trace.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/trace.mjs",
+      "changes": [
+        "Keep local prompt-overlay module imports local.",
+        "All ../n05 imports -> ../../wholeflow-stage-evaluation-v01/n05 with the same suffix.",
+        "Use one shared policy renderer and role-specific blocks; preserve exact original output schemas.",
+        "Contract and trace recalculate the same original/effective/full instructions hashes."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-evaluation-v01/prompt-overlay/index.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/index.mjs",
+      "changes": [
+        "Keep local prompt-overlay module imports local.",
+        "All ../n05 imports -> ../../wholeflow-stage-evaluation-v01/n05 with the same suffix.",
+        "Use one shared policy renderer and role-specific blocks; preserve exact original output schemas.",
+        "Contract and trace recalculate the same original/effective/full instructions hashes."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-execution-binding-v02/wiring/bindings.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/wiring/base-bindings.mjs",
+      "changes": [
+        "inspectPromptBindings -> ../prompt-overlay/index.mjs.",
+        "Use local contract.json/runtime-dependencies.json/prepared-plan.json descriptors for the new application.",
+        "Retain original scope alignment and F01 stage inspector; compare live plan with the exact new frozen plan."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-evaluation-v01/wiring/slot-binding.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/wiring/base-slot-binding.mjs",
+      "changes": [
+        "readPromptTraceSummary -> ../prompt-overlay/index.mjs.",
+        "wiringRef/WIRING -> ./base-bindings.mjs.",
+        "Artifacts -> ../../wholeflow-stage-evaluation-v01/n05/src/artifacts.mjs."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/wiring/bindings.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/wiring/bindings.mjs",
+      "changes": [
+        "oldInspect/oldRecheck -> ./base-bindings.mjs.",
+        "New local source.mjs supplies exact new closure."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/wiring/slot-binding.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/wiring/slot-binding.mjs",
+      "changes": [
+        "prior -> ./base-slot-binding.mjs.",
+        "preparePrompt/inspectAttributionPolicy -> ../policy/f01-prompt.mjs.",
+        "Recompute saved F01 effective systems and wire hashes with the new policy binding."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-evaluation-v01/observation/report-base.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/observation/report-base.mjs",
+      "changes": [
+        "../n05 imports -> ../../wholeflow-stage-evaluation-v01/n05 with the same suffix.",
+        "F01 validateReview -> ../policy/request-binding.mjs validateBoundReview.",
+        "Use copied controller validity and preserve the original historical expectation calculation.",
+        "Keep original N05/baseline semantic validators and observation/quality separation."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-f01-attribution-diagnostics-v01/observation.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/observation/f01-diagnostics.mjs",
+      "changes": [
+        "Rewrite old ../<sibling> imports to ../../<sibling>.",
+        "F01 validateReview -> ../policy/request-binding.mjs validateBoundReview.",
+        "Keep original failure source, guard states, secondary errors and no automatic rejudgment."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/observation/routing-hold-evidence.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/observation/routing-hold-evidence.mjs",
+      "changes": [
+        "Resolve copied local controller/wiring dependencies while retaining original routing rules."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/pipeline/evaluate.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/pipeline/evaluate.mjs",
+      "changes": [
+        "Keep copied local pipeline/controller/wiring imports local.",
+        "F01 failure diagnostic -> ../observation/f01-diagnostics.mjs.",
+        "Re-read new applied-expectation sidecar and its exact report/subject/policy descriptors; keep historical comparison unchanged."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/pipeline/final-base.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/pipeline/final-base.mjs",
+      "changes": [
+        "Keep copied local pipeline/controller/wiring imports local.",
+        "F01 failure diagnostic -> ../observation/f01-diagnostics.mjs.",
+        "Re-read new applied-expectation sidecar and its exact report/subject/policy descriptors; keep historical comparison unchanged."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/pipeline/final-report.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/pipeline/final-report.mjs",
+      "changes": [
+        "Keep copied local pipeline/controller/wiring imports local.",
+        "F01 failure diagnostic -> ../observation/f01-diagnostics.mjs.",
+        "Re-read new applied-expectation sidecar and its exact report/subject/policy descriptors; keep historical comparison unchanged."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/preparation.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/preparation.mjs",
+      "changes": [
+        "Use new profile/closure/frozen plan and explicit separately supplied run directory.",
+        "Preserve original scope/authority/runtime/environment checks and source closure verification.",
+        "Preparation remains inactive; evaluation is called only inside the new C40-protected 156 wrapper."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/evaluation-binding.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/evaluation-binding.mjs",
+      "changes": [
+        "Use new profile/closure/frozen plan and explicit separately supplied run directory.",
+        "Preserve original scope/authority/runtime/environment checks and source closure verification.",
+        "Preparation remains inactive; evaluation is called only inside the new C40-protected 156 wrapper."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/probe.mjs",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/probe.mjs",
+      "changes": [
+        "Use new profile/closure/frozen plan and explicit separately supplied run directory.",
+        "Preserve original scope/authority/runtime/environment checks and source closure verification.",
+        "Preparation remains inactive; evaluation is called only inside the new C40-protected 156 wrapper."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v40/execute-once.py",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/runtime/execute-once.py",
+      "changes": [
+        "Copy only the final reviewed C40 parent-launch-protection version.",
+        "Child entrypoint -> new entrypoint/evaluate.mjs; cwd -> verified workspace root.",
+        "Original wholeflow snapshot uses permission=null rather than Nv03 grant=null.",
+        "Preserve raw logs, at-most-one invocation, original error ordering, restoration and no retry."
+      ],
+      "source_edit": false
+    },
+    {
+      "source": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-regression-live-v03/meaning-judgment-policy.json",
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/policy/meaning-judgment-policy.json",
+      "changes": [
+        "Exact byte copy only; add source provenance descriptor. Do not change the active Nv03 file."
+      ],
+      "source_edit": false
+    }
+  ],
+  "new_files": [
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/policy/boundaries.json",
+      "purpose": "Generic SB01-SB06 definitions with role routing; no case expectations."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/policy/materials.mjs",
+      "purpose": "Single renderer and policy descriptors; product/meaning schemas unchanged."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/policy/request-binding.mjs",
+      "purpose": "F01 envelope attachment and exact original request/response validation."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/policy/f01-prompt.mjs",
+      "purpose": "Existing attribution preparation plus new generated policy text; shared by dispatch and replay."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/policy/binding.json",
+      "purpose": "Pins original attribution lock, unchanged v03 rule JSON and new generic rules."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/pins.mjs",
+      "purpose": "Generated exact binding/source-lock descriptors."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/bindings.json",
+      "purpose": "Per-role original/effective/full/schema hashes and block refs."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/source-lock.json",
+      "purpose": "Prompt material closure."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/rendered/n05_generation.txt",
+      "purpose": "Generated block; no manual duplicated rule definitions."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/rendered/n05_meaning.txt",
+      "purpose": "Generated block; no manual duplicated rule definitions."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/rendered/baseline_generation.txt",
+      "purpose": "Generated block; no manual duplicated rule definitions."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/rendered/baseline_meaning.txt",
+      "purpose": "Generated block; no manual duplicated rule definitions."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/wiring/contract.json",
+      "purpose": "New fixed prompt/source/plan application contract; original scope and stage policy retained."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/wiring/runtime-dependencies.json",
+      "purpose": "All actual imports and dynamically inspected runtime sources."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/checker/applied-expectations.json",
+      "purpose": "New exact case/checkpoint/field expectations; checker-side only."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/checker/scoped-confirmations.json",
+      "purpose": "Exact original-pair scoped confirmations; no new-output approval inheritance."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/checker/expectations.mjs",
+      "purpose": "Call legacy historical comparator unchanged; separately compare current applied expectations."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/checker/report.mjs",
+      "purpose": "Read exact output/meaning refs and aggregate historical/applied axes separately."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/runtime/control-records.mjs",
+      "purpose": "Validate and retain original wholeflow control bytes and restore target."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/runtime/prepare-safe-evaluation.mjs",
+      "purpose": "C40 protectControl around activation and all following readiness writes."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/runtime/run-safe-evaluation.mjs",
+      "purpose": "C40 protectControl around start checks, single evaluateBound and completion recording."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/entrypoint/build-local.mjs",
+      "purpose": "Explicit local build/freeze only; no import-time execution or live authority."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/entrypoint/probe.mjs",
+      "purpose": "Explicit separately authorized zero-turn probe, not run by this plan."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/entrypoint/prepare-evaluation.mjs",
+      "purpose": "Explicit new records and already bound authority/environment; no 57-specific API."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/entrypoint/evaluate.mjs",
+      "purpose": "Explicit protected 156 entrypoint, not run by this plan."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/profile.json",
+      "purpose": "New application version and provenance; no M1/meaning approval."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/base-pins.json",
+      "purpose": "Original dependencies, C39 scoped ledger, final C40 helper descriptors."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/source-files.json",
+      "purpose": "Exact new code/generated document inventory."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/dependency-files.json",
+      "purpose": "Exact unchanged dependencies."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/source-manifest.json",
+      "purpose": "Closed union of new and retained source descriptors."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prepared-plan.json",
+      "purpose": "Same 26 cases, three repetitions, 156 schedule with new application/checker bindings."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/tests/fixtures.mjs",
+      "purpose": "Adapter of original synthetic routing prepared(config); not independent data."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/tests/policy.test.mjs",
+      "purpose": "Focused local checks described by PLAN-v01.md; no product/model execution during planning."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/tests/f01-binding.test.mjs",
+      "purpose": "Focused local checks described by PLAN-v01.md; no product/model execution during planning."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/tests/prompt-wire.test.mjs",
+      "purpose": "Focused local checks described by PLAN-v01.md; no product/model execution during planning."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/tests/expectations.test.mjs",
+      "purpose": "Focused local checks described by PLAN-v01.md; no product/model execution during planning."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/tests/report.test.mjs",
+      "purpose": "Focused local checks described by PLAN-v01.md; no product/model execution during planning."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/tests/fullflow.test.mjs",
+      "purpose": "Focused local checks described by PLAN-v01.md; no product/model execution during planning."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/tests/control-restoration.test.mjs",
+      "purpose": "Focused local checks described by PLAN-v01.md; no product/model execution during planning."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/tests/source-closure.test.mjs",
+      "purpose": "Focused local checks described by PLAN-v01.md; no product/model execution during planning."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/tests/readiness.test.mjs",
+      "purpose": "Focused local checks described by PLAN-v01.md; no product/model execution during planning."
+    },
+    {
+      "target": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/tests/execute-once.test.py",
+      "purpose": "Mocked subprocess parent-launch/record/restore boundary; no actual child process."
+    }
+  ],
+  "reuse_read_only": [
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-f01-stage-contract-v01",
+      "scope": "Original 0.4 schema/stage policy/prompts/vendor validators and workflows; no requirement_stage changes."
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-evaluation-v01/n05",
+      "scope": "Original schema/src/provider/evaluator/workflow/stage-prompts/plan, while effective transport policy is version-bound outside the provider."
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/d07-meaning-policy-v05",
+      "scope": "Original M07 semantic material/schema annotations/validators; new shared clarification must remain consistent."
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-proposal-v02",
+      "scope": "Baseline schema and source reference/inference validators."
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-baseline-meaning-proposal-v07",
+      "scope": "Baseline model payload/meaning validation; new effective system comes from the new overlay."
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-report-proposal-v04/expectations.mjs",
+      "scope": "Historical original_checkpoints comparator, unchanged."
+    },
+    {
+      "path": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-evaluation-v01/tests/fixtures/routing-fixture.mjs",
+      "scope": "Existing synthetic prepared(config) fixture; not independent data."
+    },
+    {
+      "path": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v40/control-restoration.mjs",
+      "scope": "Final reviewed protectControl/failureError/failureRecords only; source pinned before implementation validation."
+    }
+  ],
+  "critical_import_routes": [
+    {
+      "from": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/controller/runner.mjs",
+      "to": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/conversation/conversations.mjs",
+      "purpose": "Use new F01 session, preserve original N05 and baseline behavior."
+    },
+    {
+      "from": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/f01/session.mjs",
+      "to": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/f01/meaning-validator.mjs",
+      "purpose": "Build and validate policy-bound F01 meaning requests."
+    },
+    {
+      "from": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/attribution-factory.mjs",
+      "to": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/policy/f01-prompt.mjs",
+      "purpose": "F01 effective systems and policy locks."
+    },
+    {
+      "from": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/attribution-factory.mjs",
+      "to": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/index.mjs",
+      "purpose": "N05/baseline effective systems and exact transport traces."
+    },
+    {
+      "from": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/wiring/slot-binding.mjs",
+      "to": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/policy/f01-prompt.mjs",
+      "purpose": "Replay the same F01 preparation, not the old prepared text."
+    },
+    {
+      "from": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/wiring/base-slot-binding.mjs",
+      "to": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/prompt-overlay/index.mjs",
+      "purpose": "Read the same new four-role prompt trace."
+    },
+    {
+      "from": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/controller/report.mjs",
+      "to": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/observation/report-base.mjs",
+      "purpose": "Keep historical comparisons and bound F01 meaning replay."
+    },
+    {
+      "from": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/pipeline/final-report.mjs",
+      "to": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/checker/report.mjs",
+      "purpose": "Recompute applied-expectation sidecar from exact subjects after saving."
+    },
+    {
+      "from": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/runtime/run-safe-evaluation.mjs",
+      "to": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/evaluation-binding.mjs",
+      "purpose": "Single evaluateBound under final C40 protection."
+    }
+  ],
+  "expectation_sources": {
+    "P03": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-scope-expectation-alignment-v01/cases/P03.json",
+    "P02": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-d02-expectation-alignment-v02/cases/P02.json",
+    "X01": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-materials-v01/cases/X01.json",
+    "D16": "ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-materials-v01/cases/D16.json",
+    "scope_ledger": "ai-review-runs/m1-completion-v01/m1-completion-continuation-v39/user-confirmations-v01.json",
+    "historical_provenance": "Preserve caseData.provenance.original_checkpoints byte-for-byte; new applied expectations live in checker/applied-expectations.json.",
+    "D16_scope": "Exact prior R2 evaluator fields only; never copied to arbitrary new first actions."
+  },
+  "invariants": {
+    "product_output_fields_unchanged": true,
+    "meaning_output_fields_unchanged": true,
+    "output_schema_bytes_unchanged": true,
+    "F01_requirement_stage_unchanged": true,
+    "existing_case_source_bytes_unchanged": true,
+    "schedule_conversations": 156,
+    "repetitions": 3,
+    "no_new_thresholds": true,
+    "automatic_retries": 0,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false,
+    "closed_trial_resume": false
+  },
+  "excluded_from_public_copy": [
+    "captured user authorization/meaning confirmation original text",
+    "authentication material",
+    "raw transport logs",
+    "private exact-pair source/output extracts not explicitly selected for publication"
+  ],
+  "plan_review": {
+    "task_coverage": "U01-U05, AC08, AC07 conditional request preservation, AC10 explicit prohibition omission, fullflow binding/checker/control boundaries covered.",
+    "natural_language_truth_verified": false,
+    "implementation_verified": false
+  }
+}
