@@ -1,0 +1,3 @@
+Task2 baseline helper v01 exited 1 before any working-package edits. Windows rejected a long destination path under `TASK02-before-v01/original-source-snapshot/.../d07-meaning-policy-v05/materials/baseline-output-schema.json` with FileNotFoundError. The existing partial snapshot and helper v01 are preserved. This is a snapshot-helper failure, not a product test result or RED evidence.
+
+Helper v02 uses short numbered snapshot filenames and records each original source path in the mapping. It creates a fresh `TASK02-before-v02` folder; no failed snapshot is overwritten. No model, probe, network, Git, or product execution occurred.
