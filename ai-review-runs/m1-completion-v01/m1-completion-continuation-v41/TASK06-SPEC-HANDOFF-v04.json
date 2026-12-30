@@ -1,0 +1,222 @@
+{
+  "schema_version": "M1-TASK06-SPEC-HANDOFF-0.4",
+  "created_at_utc": "2026-12-30T14:16:15.512127+00:00",
+  "verdict": "PASS",
+  "scope": "Frozen Task6 v04 SPEC only; fresh QUALITY and root closure separate; stop after current Task6 checkpoint per user",
+  "candidate": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-PINS-v04.json",
+    "sha256": "9ac69d2dead1761c8bf7b1fdfa9aca369e9ff97d1575e5e3dc00659c9eef7058",
+    "bytes": 280589
+  },
+  "review": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SPEC-REVIEW-v04.md",
+    "sha256": "72a4b69c005068130349081d1e834aa1c3e1e67f6674e705f6628a73d7548e23",
+    "bytes": 10100
+  },
+  "evidence": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SPEC-EVIDENCE-v04.json",
+    "sha256": "157259a61f36b5f46079f55fd5268a093fdbf8d84d4e6d798c300aa7610af235",
+    "bytes": 61549
+  },
+  "raw_review": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SPEC-RAW-v04.json",
+    "sha256": "154b27a2291442a9a4ab28449038f98a464dd61eacc8b62418e72edf09f89031",
+    "bytes": 58108
+  },
+  "artifact_verification": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SPEC-ARTIFACTS-v04.json",
+    "sha256": "a58309cb3e8dda2f2f7632af0434ba0fb9df715c4d3d6c1f6c6d99e1a954979f",
+    "bytes": 6735
+  },
+  "package_verifier": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SPEC-PACKAGE-VERIFY-v04.py",
+    "sha256": "b1583cb18d269ef81f47da117239ea4579fe120e083ab717c9f70c6e0879ecb4",
+    "bytes": 16276
+  },
+  "package_verifier_execution": {
+    "exit_code": 0,
+    "tool_chunk_id": "7a2a57",
+    "verification_errors": []
+  },
+  "completed_package_execution": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-package-execution-v04\\result.json",
+    "sha256": "4c10d666328cfd14de48f2ea62999c510cbe942d76320f08c3d4f92951e6ec40",
+    "bytes": 1158
+  },
+  "preservation": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-PRESERVATION-v04.json",
+    "sha256": "3328bc72d7803f563b69279305884b5eafadde2d5c5ebc68ad1b92a78192c154",
+    "bytes": 5102
+  },
+  "self_review": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SELF-REVIEW-v04.json",
+    "sha256": "a4385cfb022c5f2336dc4a03ecdb2de16464092fcdc7bbc7e75166350e7df4c8",
+    "bytes": 145734
+  },
+  "readable_self_review": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SELF-REVIEW-v04.md",
+    "sha256": "19aeb3b4b2c8d77f7c09b82612a42ae702564021ac29bb2a40759cd78532a7b5",
+    "bytes": 4689
+  },
+  "document_encoding_verification": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-DOC-VERIFICATION-v04.json",
+    "sha256": "982f9442ae187ea64f50e612dee46d909eb7455c9515aa25022e7c67d070d1b2",
+    "bytes": 2020
+  },
+  "prior_corrupt_self_review_preserved": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SELF-REVIEW-v03.md",
+    "sha256": "0a53f4e0070468454e73848be6195f9465f043850fb50e6ed11322856f21284f",
+    "bytes": 1665
+  },
+  "prior_quality_defect_proof_preserved": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-QUALITY-CANCEL-PROOF-v01\\result.json",
+    "sha256": "b5985799ccd2d9babf4a616a6669fd48d61507a0b50ddbe9d58c3c4d1d57ea73",
+    "bytes": 5428
+  },
+  "resolved_findings": [
+    {
+      "id": "I-01",
+      "status": "resolved_and_retained",
+      "evidence": "Final six actual direct CLI protected operations capture before downstream fault, restore once, report expected cause/phase, evaluator0; no CLI override authority."
+    },
+    {
+      "id": "I-02",
+      "status": "resolved_and_retained",
+      "evidence": "Record writer, signal validation and listener installation remain inside protection; independent completion/result recording and cleanup preserve first/compound failures."
+    },
+    {
+      "id": "Q-01",
+      "status": "resolved",
+      "evidence": "Post-await cancellation check inside protected completion; independent early/late/compound/success observations verify exact reason, phases, byte preservation, authorization false versus null and successful active retention."
+    }
+  ],
+  "unresolved_critical": 0,
+  "unresolved_important": 0,
+  "U01": {
+    "status": "narrow_safe_path_parity_verified",
+    "physical_file_symlink_reproduction": "unavailable_EPERM",
+    "physical_os_probe_success_claim": false
+  },
+  "fresh_spec_proof": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SPEC-CANCEL-PROOF-v04\\result.json",
+    "sha256": "7f341cb975fa8cb717d556bc273c8fb8f2be010b7fae11298207ebe765058577",
+    "bytes": 14360
+  },
+  "fresh_spec_execution": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SPEC-CANCEL-PROOF-v04\\execution.json",
+    "sha256": "f93e6e90d7e10cf96a337e0a2cfaf41e8afae5c11d09d3727fcfeba2d65edbb4",
+    "bytes": 894
+  },
+  "fresh_spec_conditions": 4,
+  "fresh_spec_conditions_passed": 4,
+  "raw_product_proofs": {
+    "node": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-green-007-node\\result.json",
+      "sha256": "4879712b7b9fbc2be89f3116957ce0ce644296d7d41e100e17ab03f0d68a6235",
+      "bytes": 51103
+    },
+    "python": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-green-006-python\\result.json",
+      "sha256": "5b11477ee74d8b84646f242262283d2bd8b114e0205e1cf840e4b326d7289c8a",
+      "bytes": 50943
+    },
+    "cold_cli": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-cold-cli-green-003\\result.json",
+      "sha256": "9d4402098c019875a7a61260942a334fc1da4ab70bf2e3bf62e2d3a60ae8fccc",
+      "bytes": 116366
+    }
+  },
+  "test_and_process_counts": {
+    "source_inventory": 80,
+    "external_pins": 226,
+    "finite_phase_manifest": 569,
+    "node_tests": {
+      "tests": 59,
+      "pass": 59,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "python_tests": {
+      "tests": 32,
+      "pass": 32,
+      "fail": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cold_cli_conditions": {
+      "conditions": 6,
+      "pass": 6,
+      "fail": 0
+    }
+  },
+  "counts_separate_not_additive": true,
+  "cold_cli_child_exit_codes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "cold_cli_exit1_is_expected_injected_error_not_product_success": true,
+  "python_unit_subprocess_mocked": true,
+  "verified_counts": {
+    "sources": 80,
+    "external_pins": 226,
+    "finite_phase_manifest": 569,
+    "descriptor_versions": 12119,
+    "before_snapshots": 355,
+    "baseline_current_unchanged": 348,
+    "baseline_metadata_changed": 7,
+    "repair_before_sources": 80,
+    "repair_before_documents": 109,
+    "prior_unique_current_files": 331,
+    "v03_sources_changed": 7,
+    "v03_sources_unchanged": 73,
+    "repair_diffs": 7,
+    "derivative_diffs": 4,
+    "v04_evidence_files": 10949,
+    "v04_junctions_not_followed": 20,
+    "synthetic_run_directories": 25
+  },
+  "preservation_groups_overlap": true,
+  "quality_review_may_proceed_on_same_frozen_candidate": true,
+  "source_read_lease_released": true,
+  "source_reads_after_lease_release": false,
+  "remaining_authorized_checkpoint_work": [
+    "Fresh QUALITY review of this frozen candidate",
+    "Root final stored verification and Task6 closure/record publication"
+  ],
+  "Task7_continuation_suspended_by_user": true,
+  "M1_continuation_suspended_by_user": true,
+  "Task6_closed": false,
+  "Task7_complete": false,
+  "semantic_accuracy_verified": false,
+  "final_wholeflow_closure": false,
+  "actual_execution_authority": false,
+  "product_source_edits_by_reviewer": false,
+  "product_suite_rerun_by_reviewer": false,
+  "actual_evaluator_invocations_by_reviewer": 0,
+  "actual_model_calls": 0,
+  "actual_probe_calls": 0,
+  "actual_auth_reads": 0,
+  "automatic_retries": 0,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false,
+  "limits": [
+    "No powerloss/forced-kill/all-storage-failure restoration guarantee",
+    "No OOM/global-runtime-replacement or external listener-hook guarantee",
+    "Physical file symlink probe unavailable; no filesystem-support claim",
+    "Local tests do not establish natural-language accuracy, final source/readiness closure or actual execution authority"
+  ],
+  "reviewer_inspection_error_preserved": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SPEC-INSPECT-ERROR-v04.json",
+    "sha256": "f331b41b1b505c8d49109341128770adc24b0d359f2746f90d0d977824857fdb",
+    "bytes": 585
+  }
+}
