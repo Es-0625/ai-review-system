@@ -1,0 +1,147 @@
+{
+  "schema_version": "M1-C44-PARENT-EVIDENCE-VERIFICATION-0.1",
+  "status": "passed_saved_local_evidence_and_preservation_verification",
+  "method": "independent_read_only_hash_raw_tap_and_control_audit",
+  "handoff": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\IMPLEMENTATION-HANDOFF-v01.json",
+    "sha256": "07d59cfbf5800691f58af646bc429017fb3d206054d1349e11865b225539f290",
+    "bytes": 152061
+  },
+  "preserved_unique_original_descriptors": 715,
+  "final_owned_sources": 88,
+  "final_manifest_descriptors": 625,
+  "changed_owned_files": 18,
+  "unchanged_owned_files": 70,
+  "final_runs": [
+    {
+      "run": "green-connected-v04",
+      "counts": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "process_result": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\green-connected-v04\\process-result.json",
+        "sha256": "221bdb23d6f33c8000a3a59346ac72377be7851f76dd72df65487899ac09d93d",
+        "bytes": 1063
+      },
+      "guards": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\green-connected-v04\\no-model-guard.json",
+          "sha256": "3558efa6bcbad3e6d3a8a1727ea4c25baef283c6b2ab183c0c25230242bd315d",
+          "bytes": 3290
+        }
+      ]
+    },
+    {
+      "run": "affected-regressions-v01",
+      "counts": {
+        "tests": 72,
+        "pass": 72,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "process_result": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\affected-regressions-v01\\process-result.json",
+        "sha256": "b618071ab3731fe62d99e44030c8e7eb6d5f77bb850de802010aa31cb2e4cdaa",
+        "bytes": 748
+      },
+      "guards": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\affected-regressions-v01\\task06-node-no-model-guard.json",
+          "sha256": "a0a4a9fc8cd26b543adb78f97e3767aad528531f481c58ad6596afcf6178519f",
+          "bytes": 288
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\affected-regressions-v01\\task07-no-model-guard.json",
+          "sha256": "25b095147fc650b026394741880220a6731e612415d49f691128b574b8d645d0",
+          "bytes": 289
+        }
+      ]
+    },
+    {
+      "run": "production-rejection-v02",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "process_result": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\production-rejection-v02\\process-result.json",
+        "sha256": "b87e970f6cf797b0f42e7171a5204ba1e8e661c459225021348a6cc1dd52ec26",
+        "bytes": 1077
+      },
+      "guards": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\production-rejection-v02\\no-model-guard.json",
+          "sha256": "7a5a67f31c6b4d61c83cc20fb2a7274f76566e0569718848578583f1679a8622",
+          "bytes": 338
+        }
+      ]
+    },
+    {
+      "run": "simulation-regressions-v02",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "process_result": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\simulation-regressions-v02\\process-result.json",
+        "sha256": "891df0abd78905ad87dd22a8056d54082c8800de7efd864ca430d28bb60b8feb",
+        "bytes": 751
+      },
+      "guards": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\simulation-regressions-v02\\task05-no-model-guard.json",
+          "sha256": "aeda67bd36b4d48727f3c3554de69e043796bc78c645ab3a3ef57e1cc25b1b64",
+          "bytes": 122
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\simulation-regressions-v02\\task06-inventory-no-model-guard.json",
+          "sha256": "7283002774bafade03f4e7198f4128fab8bdcf9ade270124ed81c13dabc18ded",
+          "bytes": 309
+        }
+      ]
+    }
+  ],
+  "final_tests": 98,
+  "final_pass": 98,
+  "intended_negative_gates": 28,
+  "actual_execution_granted": false,
+  "test_only_substitutions": 4,
+  "full_production_proof_issued": false,
+  "fresh_environment_probe": false,
+  "actual_model_evaluation": "not_run",
+  "observed_conversations": 0,
+  "planned_conversations": 156,
+  "guarded_test_model_calls": 0,
+  "host_work_usage": "not_measured",
+  "original_C43_model_call_count": null,
+  "restored_synthetic_controls": 6,
+  "fixed_cases_unchanged": true,
+  "fixed_schedule_unchanged": true,
+  "runtime_availability": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\RUNTIME-AVAILABILITY-v01.json",
+    "sha256": "b3d0ed34e1720f179a223dfa843f1be34836306f0a937087760e92532a315249",
+    "bytes": 747
+  },
+  "earlier_intermediate_harness_snapshots": "incomplete_preserved_without_reconstruction",
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false,
+  "automatic_retries": 0
+}

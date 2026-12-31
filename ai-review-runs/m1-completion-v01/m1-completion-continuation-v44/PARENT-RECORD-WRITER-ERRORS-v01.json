@@ -1,0 +1,25 @@
+{
+  "schema_version": "M1-C44-PARENT-RECORD-WRITER-ERRORS-0.1",
+  "scope": "Parent record-writing tools only; no product or model reevaluation",
+  "errors": [
+    {
+      "command": "python -X utf8 close-local-fix-v01.py",
+      "exit_code": 1,
+      "observed_error": "KeyError: 'handoff' at review['reviewed_candidate']['handoff']",
+      "cause": "SPEC uses handoff; QUALITY uses implementation_handoff",
+      "closure_created": false
+    },
+    {
+      "command": "First inline Python repair attempt in PowerShell",
+      "exit_code": 1,
+      "observed_error": "CommandNotFoundException: review[reviewed_candidate][handoff]",
+      "cause": "Shell quote escaping failed before the intended Python repair ran",
+      "replacement_file_created": false
+    }
+  ],
+  "record_kind": "Transcriptions from actual tool results, not raw stream captures",
+  "original_script_sha256": "915b9c38259b8717e561f076e70ff46de1bce3120740e4253a34f2c9737223e0",
+  "original_script_preserved": true,
+  "product_source_changed": false,
+  "replacement_script": "close-local-fix-v02.py"
+}

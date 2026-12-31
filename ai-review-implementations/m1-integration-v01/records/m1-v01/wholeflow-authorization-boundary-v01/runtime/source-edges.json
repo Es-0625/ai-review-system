@@ -1,0 +1,1926 @@
+{
+  "schema_version": "M1-MEANING-SOURCE-EDGES-0.1",
+  "computed_imports": [
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-policy05-adjudicated-adoption-v01\\adoption.mjs",
+        "sha256": "1bc005cd7f229b4d0771926ec8bed62751fa0b3eab19fb2921808176033d733c",
+        "bytes": 3086
+      },
+      "line": 46,
+      "expression": "const {strictParse}=await import(pathToFileURL(path.join(RECORDS,'general-m07-candidate-proposal-v02/candidate/src/contracts.mjs')));",
+      "selection": "Literal relative selection under the fixed RECORDS root",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\src\\contracts.mjs",
+          "sha256": "11d84e0129c5e3a4d8fe176c575cb0d943054246a6f304a7a222a6e3be1601d4",
+          "bytes": 12999
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-policy05-adjudicated-adoption-v01\\evidence.mjs",
+        "sha256": "8b2ad15a055f8232288c531a1921c54079f8a234a0941ca0427697e925be9849",
+        "bytes": 7280
+      },
+      "line": 90,
+      "expression": "const contracts=await import(pathToFileURL(path.join(RECORDS,'general-m07-candidate-proposal-v02/candidate/src/contracts.mjs')));",
+      "selection": "Literal relative selection under the fixed RECORDS root",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\src\\contracts.mjs",
+          "sha256": "11d84e0129c5e3a4d8fe176c575cb0d943054246a6f304a7a222a6e3be1601d4",
+          "bytes": 12999
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-policy05-adjudicated-adoption-v01\\evidence.mjs",
+        "sha256": "8b2ad15a055f8232288c531a1921c54079f8a234a0941ca0427697e925be9849",
+        "bytes": 7280
+      },
+      "line": 111,
+      "expression": "const {loadFrozen,createGuards}=await import(pathToFileURL(path.join(RECORDS,'d07-meaning-driver-v06/prepare.mjs')));",
+      "selection": "Literal relative selection under the fixed RECORDS root",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-driver-v06\\prepare.mjs",
+          "sha256": "bf3363ed47fece77266e0c913f39a1610abc412f711145f488580e7998c84c55",
+          "bytes": 12048
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-policy05-adjudicated-adoption-v01\\evidence.mjs",
+        "sha256": "8b2ad15a055f8232288c531a1921c54079f8a234a0941ca0427697e925be9849",
+        "bytes": 7280
+      },
+      "line": 112,
+      "expression": "const {inspectPolicyProof,inspectLocalProof}=await import(pathToFileURL(path.join(RECORDS,'d07-meaning-driver-v06/checks.mjs')));",
+      "selection": "Literal relative selection under the fixed RECORDS root",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-driver-v06\\checks.mjs",
+          "sha256": "99349f7147276424c0f04e993e709c7647eb1b6eb56e6af979f12345764825ef",
+          "bytes": 6310
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-policy05-adjudicated-adoption-v01\\evidence.mjs",
+        "sha256": "8b2ad15a055f8232288c531a1921c54079f8a234a0941ca0427697e925be9849",
+        "bytes": 7280
+      },
+      "line": 119,
+      "expression": "const {collectRun}=await import(pathToFileURL(path.join(RECORDS,'d07-meaning-driver-v06/execution.mjs')));",
+      "selection": "Literal relative selection under the fixed RECORDS root",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-driver-v06\\execution.mjs",
+          "sha256": "96f785dc4343d86e280dd2b7cb777f413e40f6f58edd85a072e5290acad9cc7f",
+          "bytes": 28061
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy05-entrypoint-local-v01\\adoption-boundary.mjs",
+        "sha256": "1764811301126cd87a218faaba54bff295a07cfe19d5791df8a8f49288c1b1a8",
+        "bytes": 6274
+      },
+      "line": 62,
+      "expression": "const {verifyAdoption} = await import(pathToFileURL(join(prerequisite.gate_directory, 'adoption.mjs')));",
+      "selection": "Gate directory selected by the hash-locked adoption-prerequisites.json; descendant descriptors checked before import",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-policy05-adjudicated-adoption-v01\\adoption.mjs",
+          "sha256": "1bc005cd7f229b4d0771926ec8bed62751fa0b3eab19fb2921808176033d733c",
+          "bytes": 3086
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\tests\\control-restoration.test.mjs",
+        "sha256": "fabe2c37680a0fee1f6489fae787057bf94f65c2cc83592e51b5ed813f7bd099",
+        "bytes": 27650
+      },
+      "line": 12,
+      "expression": "try{adapters[name]=await import(`../runtime/${file}.mjs`);}catch(error){if(error.code!=='ERR_MODULE_NOT_FOUND')throw error;}",
+      "selection": "Closed literal object/list in the source-bound restoration test; URL query changes module cache identity only",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\control-records.mjs",
+          "sha256": "d1ee9458587f7430e8f9fe67eb7faa6217203d467720bfc49d21a0286f51e1f9",
+          "bytes": 7835
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\prepare-safe-evaluation.mjs",
+          "sha256": "260fe57de5935e734f80c1ef055b8722ff09093ca1ee362024ec6dfa31f72976",
+          "bytes": 3306
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\run-safe-evaluation.mjs",
+          "sha256": "15952d7d4cbc092e451cfcca1596d616e49d8f490f317084aae3fb9b2a72760f",
+          "bytes": 6828
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\tests\\control-restoration.test.mjs",
+        "sha256": "fabe2c37680a0fee1f6489fae787057bf94f65c2cc83592e51b5ed813f7bd099",
+        "bytes": 27650
+      },
+      "line": 210,
+      "expression": "for(const name of ['probe','prepare-evaluation','evaluate'])await import(`../entrypoint/${name}.mjs`);",
+      "selection": "Closed literal object/list in the source-bound restoration test; URL query changes module cache identity only",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\entrypoint\\probe.mjs",
+          "sha256": "5e5a7f255bdcf84d15fd1ff5b25726b77848205655e8f46dcbefa839d7c818f4",
+          "bytes": 532
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\entrypoint\\prepare-evaluation.mjs",
+          "sha256": "b6cacce6462c6e0f399618a18787abc9f0c535510454c5420843f1b811a02f4f",
+          "bytes": 433
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\entrypoint\\evaluate.mjs",
+          "sha256": "b4afe83c723ac0714bf696c993f5b40137916c0e5fcde2f37f0a647d82906d51",
+          "bytes": 411
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\tests\\control-restoration.test.mjs",
+        "sha256": "fabe2c37680a0fee1f6489fae787057bf94f65c2cc83592e51b5ed813f7bd099",
+        "bytes": 27650
+      },
+      "line": 218,
+      "expression": "await import(pathToFileURL(file).href+'?argument-rejection');assert.equal(process.exitCode,1);",
+      "selection": "Closed literal object/list in the source-bound restoration test; URL query changes module cache identity only",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\entrypoint\\probe.mjs",
+          "sha256": "5e5a7f255bdcf84d15fd1ff5b25726b77848205655e8f46dcbefa839d7c818f4",
+          "bytes": 532
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\entrypoint\\prepare-evaluation.mjs",
+          "sha256": "b6cacce6462c6e0f399618a18787abc9f0c535510454c5420843f1b811a02f4f",
+          "bytes": 433
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\entrypoint\\evaluate.mjs",
+          "sha256": "b4afe83c723ac0714bf696c993f5b40137916c0e5fcde2f37f0a647d82906d51",
+          "bytes": 411
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\tests\\expectations.test.mjs",
+        "sha256": "078a9587f35c9d93b5d20ce551633710151a4dcf6862d9e1cbf37f0048bf4757",
+        "bytes": 34977
+      },
+      "line": 27,
+      "expression": "return import(pathToFileURL(path.join(root, 'checker/expectations.mjs')));",
+      "selection": "Literal checker path converted to a file URL",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\checker\\expectations.mjs",
+          "sha256": "ba2ec27be2fda686e4bb0f68c710736df162507beb1a8ada223c2c68b1bbe221",
+          "bytes": 20264
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\tests\\expectations.test.mjs",
+        "sha256": "078a9587f35c9d93b5d20ce551633710151a4dcf6862d9e1cbf37f0048bf4757",
+        "bytes": 34977
+      },
+      "line": 31,
+      "expression": "return import(pathToFileURL(path.join(root, 'checker/report.mjs')));",
+      "selection": "Literal checker path converted to a file URL",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\checker\\report.mjs",
+          "sha256": "b545deab3e70cfc1eef7c69cbb2143c0ad3c19f4a6a31bc1bf8cc42065e04d33",
+          "bytes": 6721
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\tests\\f01-binding.test.mjs",
+        "sha256": "c1d4549c9dc44015eb52a5b62c6f1386ab66ba65d5c2f1c09ee6d7832b8e60c5",
+        "bytes": 29810
+      },
+      "line": 20,
+      "expression": "return import(pathToFileURL(file).href);",
+      "selection": "All fixed load(relative) call-site strings in this pinned local test",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\attribution-factory.mjs",
+          "sha256": "a374d060b398fc0c9915fa08d607dde39903cda0d7d473e7bd040aa16b2ae45a",
+          "bytes": 4729
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\conversation\\conversations.mjs",
+          "sha256": "2923a65632d3cffd1422c0ea04a7be141af49e5424945e1f2db395bd90c96356",
+          "bytes": 14851
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\f01\\meaning-validator.mjs",
+          "sha256": "39f9094b05b1a89b145e2c0c9cf8b8bfdd0331399fce2267a1485dab951b92a1",
+          "bytes": 9700
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\f01\\session.mjs",
+          "sha256": "21b197b36715d6a41646d35d5372450e5baa456fbf0f1fc0ec51cba7143158a1",
+          "bytes": 13079
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\policy\\f01-prompt.mjs",
+          "sha256": "528b71c56eace0f82f718c7e6d2a572c7ef045c939280c61d651ed584a531a1e",
+          "bytes": 3853
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\policy\\materials.mjs",
+          "sha256": "b4765034aba8801b0e00a27ff79dfb3aba2a00e7d756544f4d1d31f86bf0a3e1",
+          "bytes": 8841
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\policy\\request-binding.mjs",
+          "sha256": "89eb43d8f8673471fea0f1763fac32a19d32fb3e6a2968323978e1c07859f498",
+          "bytes": 1117
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prompt.mjs",
+          "sha256": "f9b527010622052a7ca6b362e76c4c4f6102c814aeb7503ff2a61b3b271b59ea",
+          "bytes": 1548
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\tests\\fixtures.mjs",
+        "sha256": "ea28aa5f208e43860970a595b8193cdb5d911eb725df2bdb15d0ede1afa623bf",
+        "bytes": 5075
+      },
+      "line": 14,
+      "expression": "const p=path.join(root,relative);assert.ok(fs.existsSync(p),'Task5 implementation is missing: '+relative);return import(pathToFileURL(p));",
+      "selection": "Default pipeline plus all api(relative) call-site strings in the fixed fullflow/report fixture consumers",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\checker\\report.mjs",
+          "sha256": "b545deab3e70cfc1eef7c69cbb2143c0ad3c19f4a6a31bc1bf8cc42065e04d33",
+          "bytes": 6721
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\controller\\failure-evidence.mjs",
+          "sha256": "ea0617bb9370370b5a0cc4d9d7cd340fcb7fa0465f35487f1940401981e672a8",
+          "bytes": 10005
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\observation\\expectation-sidecar.mjs",
+          "sha256": "ee4e23c03ba96394b2fa38831438c5eb0f36558d0c62dc56691a97cbe0b6f521",
+          "bytes": 12701
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\observation\\f01-diagnostics.mjs",
+          "sha256": "1478ead8044477e158f559596b5de752c544b885d3013cccfff23e291939bd8d",
+          "bytes": 11409
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\pipeline\\evaluate.mjs",
+          "sha256": "3e8b7cece96186bf60ea7bf59473b38d07d114f7967137688245189c10571001",
+          "bytes": 809
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\source.mjs",
+          "sha256": "728f7717f2f86214af5dff81d58a26f3fc95df2342636f976b30e602a77b2436",
+          "bytes": 2297
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\wiring\\bindings.mjs",
+          "sha256": "26a78c73d113ce01f1dffceb83b6e54cc6d4543c6d97de825768f5106f60a76b",
+          "bytes": 2182
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\tests\\prompt-wire.test.mjs",
+        "sha256": "6527eb37c6540115f7d9246e22b5961289dcdcb5ee4314a9ddc979aefac15195",
+        "bytes": 34273
+      },
+      "line": 23,
+      "expression": "return import(pathToFileURL(file).href);",
+      "selection": "All fixed load(relative) call-site strings in this pinned local test",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\policy\\f01-prompt.mjs",
+          "sha256": "528b71c56eace0f82f718c7e6d2a572c7ef045c939280c61d651ed584a531a1e",
+          "bytes": 3853
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\policy\\materials.mjs",
+          "sha256": "b4765034aba8801b0e00a27ff79dfb3aba2a00e7d756544f4d1d31f86bf0a3e1",
+          "bytes": 8841
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\policy\\request-binding.mjs",
+          "sha256": "89eb43d8f8673471fea0f1763fac32a19d32fb3e6a2968323978e1c07859f498",
+          "bytes": 1117
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prompt-overlay\\contract.mjs",
+          "sha256": "409cb1df031ff2e68aaa5d964d6b46235e69daf44d16f757b38a21d370b5fdee",
+          "bytes": 7186
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prompt-overlay\\index.mjs",
+          "sha256": "c5bc362aa75b7edbbe4cd773e50f8a2bd7303f3896bedf352a94ef5f4e6671f1",
+          "bytes": 180
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prompt-overlay\\materials.mjs",
+          "sha256": "881673b4234246ce6f6031c60c5e508e443bed08c7c667d5f60315a327901419",
+          "bytes": 4268
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\wiring\\base-slot-binding.mjs",
+          "sha256": "1acb9ccc53aedeb69e2c94e33537e799b9f0824ba6c2865f4dfa5f884897bddc",
+          "bytes": 5156
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\wiring\\slot-binding.mjs",
+          "sha256": "8cf49c268941783cd8d82e8895f5ac91c3b4e8c2296dfb301479f9a8b225174c",
+          "bytes": 5050
+        }
+      ]
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\tests\\readiness.test.mjs",
+        "sha256": "619ebe58cbf8281d2e5562b9f84b82a5121941c5cf4679c4e9b476773881f717",
+        "bytes": 13489
+      },
+      "line": 8,
+      "expression": "async function api(file){assert.ok(fs.existsSync(path.join(N,file)),'Task7 implementation missing: '+file);return import('../'+file);}",
+      "selection": "All fixed api(file) call-site strings in the pinned readiness test",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\entrypoint\\build-local.mjs",
+          "sha256": "f4e003614ff0ad4dca68e5f9dd7ac2593e7ddbcdf44ed5c09e340265ff520351",
+          "bytes": 911
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\final-proof.mjs",
+          "sha256": "63bfb6d57870f79ec37de85926fd5d6ea2fdec467fd7482f2a3564a7cb65a86c",
+          "bytes": 13865
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\readiness.mjs",
+          "sha256": "c515eadc86048cfffc12866c6bea99feaef446e1508ef43499a32daf4a70c7d4",
+          "bytes": 2567
+        }
+      ]
+    }
+  ],
+  "module_relative_urls": [
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v01\\readiness.mjs",
+        "sha256": "641a8f5869a780019eda79cbc2ab2886d91a6f291120d563022e02b7052c9379",
+        "bytes": 5086
+      },
+      "line": 51,
+      "expression": "new URL('./dependency-pins.json',import.meta.url)",
+      "argument": "'./dependency-pins.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v01\\dependency-pins.json",
+          "sha256": "b71b6c1af9999bac7b5d63b8b6cb45a81b3cbea5d79722f2ae57558e93d573ee",
+          "bytes": 795
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\src\\contracts.mjs",
+        "sha256": "11d84e0129c5e3a4d8fe176c575cb0d943054246a6f304a7a222a6e3be1601d4",
+        "bytes": 12999
+      },
+      "line": 104,
+      "expression": "new URL('../schema/contract.json', import.meta.url)",
+      "argument": "'../schema/contract.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\schema\\contract.json",
+          "sha256": "faebd1d7ae0c6bd90b705c89c39305e4e70b7a2ac906de0caf06645ba3e82efc",
+          "bytes": 88790
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\transport\\runtime.mjs",
+        "sha256": "ad4b5be4cd17a70f99ea94a530ec0b6e86116a8b14b8418818fddb6fe707613c",
+        "bytes": 7667
+      },
+      "line": 10,
+      "expression": "new URL('./runtime-selection.json',import.meta.url)",
+      "argument": "'./runtime-selection.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\transport\\runtime-selection.json",
+          "sha256": "3452770f5fbb8f3ed33f6d6c54803265be0cb5688c2dfc00761fdffc9a8c505c",
+          "bytes": 245
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\baseline-contract-alignment-v01\\instructions.mjs",
+        "sha256": "cdd6dd6da66022ccd437567bac4d1afb3ddcf83c81317c7b9ef207e740c4867c",
+        "bytes": 805
+      },
+      "line": 7,
+      "expression": "new URL(relativePath,import.meta.url)",
+      "argument": "relativePath",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-proposal-v02\\baseline-prompt.txt",
+          "sha256": "b88c976b2f3c1b905250a584dc0f2b6dca3b27ba2c03e8b27f0920acb07cf024",
+          "bytes": 5535
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\baseline-contract-alignment-v01\\baseline-contract.txt",
+          "sha256": "4be12337edab569a79fd4e44d87ce523d556ac31a7daaa226f0ff664f48acbe8",
+          "bytes": 7646
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-policy-v05\\materials.mjs",
+        "sha256": "824ce698a493ca8da9af5520cc4d6d8c1feeb30a51a0ec4e38a04519b07dbd1a",
+        "bytes": 6557
+      },
+      "line": 5,
+      "expression": "new URL(path, import.meta.url)",
+      "argument": "path",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\plan\\prompts\\meaning-comparison.txt",
+          "sha256": "6f042d8d1bdc51bdb876b183c905379f0b3c86b2a327a8b9ce3090158f32d8dd",
+          "bytes": 7583
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\plan\\prompts\\meaning-output-schema.json",
+          "sha256": "2c8ff3e899493c2fb870c551777c882843b7839fbd5abc1f5a7fe3ca0f287349",
+          "bytes": 89594
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\plan\\prompts\\meaning-rubric.txt",
+          "sha256": "5632953efea7cd82f3400214949cbce40b6268f93a890099f0cabc4b00bdd6cf",
+          "bytes": 2741
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-meaning-proposal-v03\\prompt.txt",
+          "sha256": "9a19c48b6eee30929cb0cfe9e95fa9b120797c50312f436277bf685066471378",
+          "bytes": 6139
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\src\\contracts.mjs",
+        "sha256": "11d84e0129c5e3a4d8fe176c575cb0d943054246a6f304a7a222a6e3be1601d4",
+        "bytes": 12999
+      },
+      "line": 104,
+      "expression": "new URL('../schema/contract.json', import.meta.url)",
+      "argument": "'../schema/contract.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\schema\\contract.json",
+          "sha256": "faebd1d7ae0c6bd90b705c89c39305e4e70b7a2ac906de0caf06645ba3e82efc",
+          "bytes": 88790
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\transport\\runtime.mjs",
+        "sha256": "ad4b5be4cd17a70f99ea94a530ec0b6e86116a8b14b8418818fddb6fe707613c",
+        "bytes": 7667
+      },
+      "line": 10,
+      "expression": "new URL('./runtime-selection.json',import.meta.url)",
+      "argument": "'./runtime-selection.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\transport\\runtime-selection.json",
+          "sha256": "3452770f5fbb8f3ed33f6d6c54803265be0cb5688c2dfc00761fdffc9a8c505c",
+          "bytes": 245
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\f01\\rules.mjs",
+        "sha256": "8251442ecafbd7df31e6c89d5e4173c1eb930a5fc25989a3e56e4e47468d8fb4",
+        "bytes": 1247
+      },
+      "line": 13,
+      "expression": "new URL(`../basis/${RULES_FILE}`, import.meta.url)",
+      "argument": "`../basis/${RULES_FILE}`",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\vendor\\basis\\f01-rules-v07.json",
+          "sha256": "64dd1ddb80190d77f60f9ee3a3daddcf1d2527b5cb467c352d6371d01283b566",
+          "bytes": 16089
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-proposal-v01\\contracts.mjs",
+        "sha256": "1df6bc70e74f60f800e5da1e1b9e84cb6e5bf723e9d65888bfa1dc772e174516",
+        "bytes": 12991
+      },
+      "line": 104,
+      "expression": "new URL('./contract.json', import.meta.url)",
+      "argument": "'./contract.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-proposal-v01\\contract.json",
+          "sha256": "277f38622a369b1c0d6fc658d72922a3ad1977ce79f11e93a1ba5d24f38adf8b",
+          "bytes": 96066
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-proposal-v02\\contracts.mjs",
+        "sha256": "1df6bc70e74f60f800e5da1e1b9e84cb6e5bf723e9d65888bfa1dc772e174516",
+        "bytes": 12991
+      },
+      "line": 104,
+      "expression": "new URL('./contract.json', import.meta.url)",
+      "argument": "'./contract.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-proposal-v02\\contract.json",
+          "sha256": "277f38622a369b1c0d6fc658d72922a3ad1977ce79f11e93a1ba5d24f38adf8b",
+          "bytes": 96066
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-controller-proposal-v14\\inspection-worker.mjs",
+        "sha256": "a6de40ca7a23ba3091f168df56d1f6ce754355df26227a6e3a5d2c0ae3c46a22",
+        "bytes": 4379
+      },
+      "line": 39,
+      "expression": "new URL('./inspection-worker-entry.mjs',import.meta.url)",
+      "argument": "'./inspection-worker-entry.mjs'",
+      "kind": "worker",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-controller-proposal-v14\\inspection-worker-entry.mjs",
+          "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+          "bytes": 947
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-dispatch-proposal-v01\\runtime.mjs",
+        "sha256": "32aca85a18aaac61783ea0cc7b1030e10d1bb88c78096e42265bf244197dc778",
+        "bytes": 8115
+      },
+      "line": 10,
+      "expression": "new URL('../general-m07-candidate-proposal-v02/candidate/transport/runtime-selection.json',import.meta.url)",
+      "argument": "'../general-m07-candidate-proposal-v02/candidate/transport/runtime-selection.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\transport\\runtime-selection.json",
+          "sha256": "3452770f5fbb8f3ed33f6d6c54803265be0cb5688c2dfc00761fdffc9a8c505c",
+          "bytes": 245
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-meaning-proposal-v03\\validator.mjs",
+        "sha256": "7d3da2894f6b02c5c97fcb0bde74d2c2965144d13700881c0184131dafbbd1f5",
+        "bytes": 11202
+      },
+      "line": 17,
+      "expression": "new URL('./resources.json',import.meta.url)",
+      "argument": "'./resources.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-meaning-proposal-v03\\resources.json",
+          "sha256": "c4b2db2719ff68f354c3adf16a2fd2c0187abec3e2866664533387abb801164b",
+          "bytes": 1346
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-meaning-proposal-v03\\validator.mjs",
+        "sha256": "7d3da2894f6b02c5c97fcb0bde74d2c2965144d13700881c0184131dafbbd1f5",
+        "bytes": 11202
+      },
+      "line": 17,
+      "expression": "new URL('./semantic-review-rules.txt',import.meta.url)",
+      "argument": "'./semantic-review-rules.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-meaning-proposal-v03\\semantic-review-rules.txt",
+          "sha256": "71317f4d5de0a77ed1e825d05e934a145529d1ebebe107249647accc8b84710b",
+          "bytes": 26907
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-session-proposal-v04\\session.mjs",
+        "sha256": "93f5de2884c58dfef66070e55020d017170489cbd0ff780b8008e5bacfc956f2",
+        "bytes": 8657
+      },
+      "line": 12,
+      "expression": "new URL('../wholeflow-f01-meaning-proposal-v02/f01-generation-prompt.txt',import.meta.url)",
+      "argument": "'../wholeflow-f01-meaning-proposal-v02/f01-generation-prompt.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-meaning-proposal-v02\\f01-generation-prompt.txt",
+          "sha256": "ea9f2ef3aa6d5aeb168583332fca12ebb032662b8a8e225e923c69ae2b1f22da",
+          "bytes": 34735
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\inspection-worker.mjs",
+        "sha256": "bce62cee6c5093259c5e007ff03b65e16a7842548310e4152637dfa9752d216f",
+        "bytes": 4403
+      },
+      "line": 39,
+      "expression": "new URL('./inspection-worker-entry.mjs',import.meta.url)",
+      "argument": "'./inspection-worker-entry.mjs'",
+      "kind": "worker",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-independent-failure-v01\\inspection-worker-entry.mjs",
+          "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+          "bytes": 947
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-n05-policy-runtime-proposal-v03\\workflow.mjs",
+        "sha256": "d0e3b516f4eec5bc7dc9e4867e111809e0b0d57bd5e11990a37052272960f3eb",
+        "bytes": 28911
+      },
+      "line": 167,
+      "expression": "new URL('../general-m07-candidate-proposal-v02/candidate/prompts/review.txt',import.meta.url)",
+      "argument": "'../general-m07-candidate-proposal-v02/candidate/prompts/review.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\prompts\\review.txt",
+          "sha256": "c4d172f1fcfae8a7104cd7a4b1bfa2f40906c5f2a83052e4335afcedfaedc4a8",
+          "bytes": 9507
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\inspection-worker.mjs",
+        "sha256": "99f98c3123bec20d0879166e5e9a36d8ffc09b5c4ad97ac21715239cec2f0e1f",
+        "bytes": 4391
+      },
+      "line": 39,
+      "expression": "new URL('./inspection-worker-entry.mjs',import.meta.url)",
+      "argument": "'./inspection-worker-entry.mjs'",
+      "kind": "worker",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-quality-v04\\inspection-worker-entry.mjs",
+          "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+          "bytes": 947
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\inspection-worker.mjs",
+        "sha256": "bce62cee6c5093259c5e007ff03b65e16a7842548310e4152637dfa9752d216f",
+        "bytes": 4403
+      },
+      "line": 39,
+      "expression": "new URL('./inspection-worker-entry.mjs',import.meta.url)",
+      "argument": "'./inspection-worker-entry.mjs'",
+      "kind": "worker",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-observation-wiring-v02\\inspection-worker-entry.mjs",
+          "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+          "bytes": 947
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-prompt-overlay-v03\\contract.mjs",
+        "sha256": "1da48a4f308b5c8175cd4e4d1f59c6af9240d95c0522f0e0a05c7e99c0bcbd9b",
+        "bytes": 5726
+      },
+      "line": 8,
+      "expression": "new URL('./pins.mjs',import.meta.url)",
+      "argument": "'./pins.mjs'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-prompt-overlay-v03\\pins.mjs",
+          "sha256": "3c5ea3d06d4ee3df1031431f3b00117cb8178541abde471ebf1120db80f4a3ee",
+          "bytes": 652
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-review-proposal-v01\\provider.mjs",
+        "sha256": "48a7d500513d2a8eb14c5bc4af4f0cb2cb8cad22595274304dead36fdae96cde",
+        "bytes": 5020
+      },
+      "line": 9,
+      "expression": "new URL('./prompt.txt',import.meta.url)",
+      "argument": "'./prompt.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-review-proposal-v01\\prompt.txt",
+          "sha256": "8b3767f751e0775ee06a01af391620ee5ab587d379f5e5e4b09e266e6b3db306",
+          "bytes": 2648
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-proposal-v01\\routing\\provider.mjs",
+        "sha256": "06a2201d2fd04be70d3912baca4db946a9511c1d01066a606b03ed1a6dd89921",
+        "bytes": 5232
+      },
+      "line": 9,
+      "expression": "new URL('./prompt.txt',import.meta.url)",
+      "argument": "'./prompt.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-proposal-v01\\routing\\prompt.txt",
+          "sha256": "63034cb67625b2d6b9f075a1a7a42fcab44f255fc0585f92a7ba2a845a44993b",
+          "bytes": 6812
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-proposal-v01\\controller\\inspection-worker.mjs",
+        "sha256": "008c8f6453ba68a86d32051b3436ee4d284242f49b9a74407883eb363c120dcb",
+        "bytes": 4928
+      },
+      "line": 43,
+      "expression": "new URL('./inspection-worker-entry.mjs',import.meta.url)",
+      "argument": "'./inspection-worker-entry.mjs'",
+      "kind": "worker",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-routing-boundary-proposal-v01\\controller\\inspection-worker-entry.mjs",
+          "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+          "bytes": 947
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\meaning.mjs",
+        "sha256": "801079220e5943f23a8d88950680e7dff536d3d43ef3a18484eee1013fbbae31",
+        "bytes": 3381
+      },
+      "line": 14,
+      "expression": "new URL('./schema/'+name+'.json',import.meta.url)",
+      "argument": "'./schema/'+name+'.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\schema\\input.json",
+          "sha256": "a950b7088fbfeb592283e11661cf1961ab1c9cf434c95197ad90bd5ad899ec28",
+          "bytes": 24554
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\schema\\output.json",
+          "sha256": "cb47683a5d355ec8714e477f51c653b2368338cb6c3a1cbd33e257ded8e0db81",
+          "bytes": 24556
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\meaning.mjs",
+        "sha256": "801079220e5943f23a8d88950680e7dff536d3d43ef3a18484eee1013fbbae31",
+        "bytes": 3381
+      },
+      "line": 18,
+      "expression": "new URL('./prompts/meaning.txt',import.meta.url)",
+      "argument": "'./prompts/meaning.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\prompts\\meaning.txt",
+          "sha256": "5e0164868f7c6614e0f1511220bace8b9ffc26d9bc4432e79524c232791aae13",
+          "bytes": 29604
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\stage-policy.mjs",
+        "sha256": "36976519b8a9889c51c43ec6f37f25fc0e9623813c5470ecd0df59ae85748f33",
+        "bytes": 3486
+      },
+      "line": 4,
+      "expression": "new URL('./stage-policy.json',import.meta.url)",
+      "argument": "'./stage-policy.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\stage-policy.json",
+          "sha256": "deaeb6faf9f4f103b438961991eff2be91db9c055b36ac36fddb5744c4f92986",
+          "bytes": 2545
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\stage-policy.mjs",
+        "sha256": "36976519b8a9889c51c43ec6f37f25fc0e9623813c5470ecd0df59ae85748f33",
+        "bytes": 3486
+      },
+      "line": 36,
+      "expression": "new URL('./prompts/meaning.txt',import.meta.url)",
+      "argument": "'./prompts/meaning.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\prompts\\meaning.txt",
+          "sha256": "5e0164868f7c6614e0f1511220bace8b9ffc26d9bc4432e79524c232791aae13",
+          "bytes": 29604
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\vendor\\f01\\rules.mjs",
+        "sha256": "8251442ecafbd7df31e6c89d5e4173c1eb930a5fc25989a3e56e4e47468d8fb4",
+        "bytes": 1247
+      },
+      "line": 13,
+      "expression": "new URL(`../basis/${RULES_FILE}`, import.meta.url)",
+      "argument": "`../basis/${RULES_FILE}`",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\vendor\\basis\\f01-rules-v07.json",
+          "sha256": "2317786542c3562d7c19ee6ccb34a0d40edd84b74e1530799a32155344f13e38",
+          "bytes": 15959
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\binding.mjs",
+        "sha256": "ff6710adaaef44a5524c8af3b218d103a974f2f6def6d57cdab14f21f856db3d",
+        "bytes": 1452
+      },
+      "line": 4,
+      "expression": "new URL('./profile.json',import.meta.url)",
+      "argument": "'./profile.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\profile.json",
+          "sha256": "296d46daed8f3fe5ff87abf500963b0a56b97a5d3b8a9a788973f60ac6dfe733",
+          "bytes": 216
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\binding.mjs",
+        "sha256": "ff6710adaaef44a5524c8af3b218d103a974f2f6def6d57cdab14f21f856db3d",
+        "bytes": 1452
+      },
+      "line": 6,
+      "expression": "new URL('./source-lock.json',import.meta.url)",
+      "argument": "'./source-lock.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\source-lock.json",
+          "sha256": "e963a892b7d70166426046ed1f20a704e8fe293245a14e1fdd9a43398649ddd5",
+          "bytes": 11105
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\binding.mjs",
+        "sha256": "ff6710adaaef44a5524c8af3b218d103a974f2f6def6d57cdab14f21f856db3d",
+        "bytes": 1452
+      },
+      "line": 9,
+      "expression": "new URL('./source-lock.json',import.meta.url)",
+      "argument": "'./source-lock.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\source-lock.json",
+          "sha256": "e963a892b7d70166426046ed1f20a704e8fe293245a14e1fdd9a43398649ddd5",
+          "bytes": 11105
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\meaning-validator.mjs",
+        "sha256": "a27485ec6f535f51a2906f5d4aea10deab3952e7102be1606825b15b4ea6ca3d",
+        "bytes": 8725
+      },
+      "line": 15,
+      "expression": "new URL('../wholeflow-f01-stage-contract-v01/prompts/meaning.txt',import.meta.url)",
+      "argument": "'../wholeflow-f01-stage-contract-v01/prompts/meaning.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\prompts\\meaning.txt",
+          "sha256": "5e0164868f7c6614e0f1511220bace8b9ffc26d9bc4432e79524c232791aae13",
+          "bytes": 29604
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\session.mjs",
+        "sha256": "b78b160325c5c9b4bc224272b16026d6cfd929819e177b892af0e5e4dd3c2ecd",
+        "bytes": 9279
+      },
+      "line": 14,
+      "expression": "new URL('../wholeflow-f01-stage-contract-v01/prompts/generation.txt',import.meta.url)",
+      "argument": "'../wholeflow-f01-stage-contract-v01/prompts/generation.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\prompts\\generation.txt",
+          "sha256": "8b05b71bfe47d6167b3af9c349ab6e6d5ca7d024df31769ef9ab41fe1ebd7eea",
+          "bytes": 37322
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\session.mjs",
+        "sha256": "b78b160325c5c9b4bc224272b16026d6cfd929819e177b892af0e5e4dd3c2ecd",
+        "bytes": 9279
+      },
+      "line": 15,
+      "expression": "new URL('../wholeflow-f01-stage-contract-v01/schema/output.json',import.meta.url)",
+      "argument": "'../wholeflow-f01-stage-contract-v01/schema/output.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\schema\\output.json",
+          "sha256": "cb47683a5d355ec8714e477f51c653b2368338cb6c3a1cbd33e257ded8e0db81",
+          "bytes": 24556
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\n05\\src\\contracts.mjs",
+        "sha256": "7dd74c2e87daa72d9a2690ae5b8215cb636065ec510aff832f8d7914581337d8",
+        "bytes": 13221
+      },
+      "line": 104,
+      "expression": "new URL('../schema/contract.json', import.meta.url)",
+      "argument": "'../schema/contract.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\n05\\schema\\contract.json",
+          "sha256": "05f347d112041431aac314995941cfc25badfdfd4b4e6d9c4991c140e0723b48",
+          "bytes": 97429
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\controller\\inspection-worker.mjs",
+        "sha256": "3c676bbb9713530661ea76be9b158ffdcc27738257792d6a6c6837ba1c88b656",
+        "bytes": 4884
+      },
+      "line": 43,
+      "expression": "new URL('./inspection-worker-entry.mjs',import.meta.url)",
+      "argument": "'./inspection-worker-entry.mjs'",
+      "kind": "worker",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\controller\\inspection-worker-entry.mjs",
+          "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+          "bytes": 947
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\n05\\workflow.mjs",
+        "sha256": "46529cde9647fa426b36f0ddb8acf577349b85265de1b7aad3d2240efd06e585",
+        "bytes": 28592
+      },
+      "line": 167,
+      "expression": "new URL('../../general-m07-candidate-proposal-v02/candidate/prompts/review.txt',import.meta.url)",
+      "argument": "'../../general-m07-candidate-proposal-v02/candidate/prompts/review.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\prompts\\review.txt",
+          "sha256": "c4d172f1fcfae8a7104cd7a4b1bfa2f40906c5f2a83052e4335afcedfaedc4a8",
+          "bytes": 9507
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\prompt-overlay\\contract.mjs",
+        "sha256": "3d9b50a19dcc4ad06bf033a3aacc26d517392844bca6bdd8c439844d347408f5",
+        "bytes": 5685
+      },
+      "line": 8,
+      "expression": "new URL('./pins.mjs',import.meta.url)",
+      "argument": "'./pins.mjs'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\prompt-overlay\\pins.mjs",
+          "sha256": "5b8a8fcbfe94e65b3313d9866b7cb02b93dd353df1feb8c9860e8e61eb43c4b1",
+          "bytes": 630
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\wiring\\stage-profile.mjs",
+        "sha256": "fe130c663dea634eeda022bbd8075a7eb86ba5f8403c52dd3d0cf59e4d79be7c",
+        "bytes": 1447
+      },
+      "line": 7,
+      "expression": "new URL('../../wholeflow-f01-stage-contract-v01/schema/output.json',import.meta.url)",
+      "argument": "'../../wholeflow-f01-stage-contract-v01/schema/output.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\schema\\output.json",
+          "sha256": "cb47683a5d355ec8714e477f51c653b2368338cb6c3a1cbd33e257ded8e0db81",
+          "bytes": 24556
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\wiring\\stage-profile.mjs",
+        "sha256": "fe130c663dea634eeda022bbd8075a7eb86ba5f8403c52dd3d0cf59e4d79be7c",
+        "bytes": 1447
+      },
+      "line": 11,
+      "expression": "new URL('../source-manifest.json',import.meta.url)",
+      "argument": "'../source-manifest.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\source-manifest.json",
+          "sha256": "b6d577a77268e8072f760824c0ecce55e7db42e632582c9ed26abe8701278b52",
+          "bytes": 112734
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\n05\\src\\contracts.mjs",
+        "sha256": "11d84e0129c5e3a4d8fe176c575cb0d943054246a6f304a7a222a6e3be1601d4",
+        "bytes": 12999
+      },
+      "line": 104,
+      "expression": "new URL('../schema/contract.json', import.meta.url)",
+      "argument": "'../schema/contract.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\n05\\schema\\contract.json",
+          "sha256": "05f347d112041431aac314995941cfc25badfdfd4b4e6d9c4991c140e0723b48",
+          "bytes": 97429
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-workflow-proposal-v06\\fixtures.mjs",
+        "sha256": "4c1108e145f3e01c5eb4d2a8f906023d0a4879547acc73109e5edc9904682cb0",
+        "bytes": 2203
+      },
+      "line": 6,
+      "expression": "new URL('../general-m07-candidate-proposal-v02/candidate/fixtures/p1-examples.json',import.meta.url)",
+      "argument": "'../general-m07-candidate-proposal-v02/candidate/fixtures/p1-examples.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\fixtures\\p1-examples.json",
+          "sha256": "3191c9b0afa70346e8ca8d14b51ed9578cc1dbb37116cfd40cffecebd03b7000",
+          "bytes": 60559
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\tests\\support.mjs",
+        "sha256": "1d07985a7a287b91848785b7afa465b873522552c559012563aa081f01fa8584",
+        "bytes": 5664
+      },
+      "line": 37,
+      "expression": "new URL('../../wholeflow-f01-stage-contract-v01/schema/output.json',import.meta.url)",
+      "argument": "'../../wholeflow-f01-stage-contract-v01/schema/output.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\schema\\output.json",
+          "sha256": "cb47683a5d355ec8714e477f51c653b2368338cb6c3a1cbd33e257ded8e0db81",
+          "bytes": 24556
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-preflight-v01\\controller\\inspection-worker.mjs",
+        "sha256": "f9a04ec52e577feeba81f4669466c9b1f7c06dcbc575da65cd1ff52412f11144",
+        "bytes": 4918
+      },
+      "line": 43,
+      "expression": "new URL('./inspection-worker-entry.mjs',import.meta.url)",
+      "argument": "'./inspection-worker-entry.mjs'",
+      "kind": "worker",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-preflight-v01\\controller\\inspection-worker-entry.mjs",
+          "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+          "bytes": 947
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v02\\controller\\inspection-worker.mjs",
+        "sha256": "f9a04ec52e577feeba81f4669466c9b1f7c06dcbc575da65cd1ff52412f11144",
+        "bytes": 4918
+      },
+      "line": 43,
+      "expression": "new URL('./inspection-worker-entry.mjs',import.meta.url)",
+      "argument": "'./inspection-worker-entry.mjs'",
+      "kind": "worker",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v02\\controller\\inspection-worker-entry.mjs",
+          "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+          "bytes": 947
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-controller-proposal-v10\\inspection-worker.mjs",
+        "sha256": "99c21ff505481987b0dd4207a9e5364f6cbdf22f4910173f4ac9fc05d2e2be9f",
+        "bytes": 4344
+      },
+      "line": 39,
+      "expression": "new URL('./inspection-worker-entry.mjs',import.meta.url)",
+      "argument": "'./inspection-worker-entry.mjs'",
+      "kind": "worker",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-controller-proposal-v10\\inspection-worker-entry.mjs",
+          "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+          "bytes": 947
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-workflow-proposal-v07\\turn.mjs",
+        "sha256": "2a600a0c398018a88d41a3aa6ab0ebd8dfd3ac536c59e2e6b14f4213dec2e5c7",
+        "bytes": 18419
+      },
+      "line": 17,
+      "expression": "new URL('../wholeflow-baseline-proposal-v02/baseline-prompt.txt',import.meta.url)",
+      "argument": "'../wholeflow-baseline-proposal-v02/baseline-prompt.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-proposal-v02\\baseline-prompt.txt",
+          "sha256": "b88c976b2f3c1b905250a584dc0f2b6dca3b27ba2c03e8b27f0920acb07cf024",
+          "bytes": 5535
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-policy-v01\\materials.mjs",
+        "sha256": "c0d40f8b0604d1dc52c016d6ddf018b535b2ea85968cd90d3a0c6455ca930b0d",
+        "bytes": 5073
+      },
+      "line": 5,
+      "expression": "new URL(path, import.meta.url)",
+      "argument": "path",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\plan\\prompts\\meaning-comparison.txt",
+          "sha256": "6f042d8d1bdc51bdb876b183c905379f0b3c86b2a327a8b9ce3090158f32d8dd",
+          "bytes": 7583
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\plan\\prompts\\meaning-output-schema.json",
+          "sha256": "2c8ff3e899493c2fb870c551777c882843b7839fbd5abc1f5a7fe3ca0f287349",
+          "bytes": 89594
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\plan\\prompts\\meaning-rubric.txt",
+          "sha256": "5632953efea7cd82f3400214949cbce40b6268f93a890099f0cabc4b00bdd6cf",
+          "bytes": 2741
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-baseline-meaning-proposal-v03\\prompt.txt",
+          "sha256": "9a19c48b6eee30929cb0cfe9e95fa9b120797c50312f436277bf685066471378",
+          "bytes": 6139
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\src\\workflow-core.mjs",
+        "sha256": "3788273c2ef5b74356edc13900467712ffbe8ab8ce4561b25adea1c4b598a41b",
+        "bytes": 28307
+      },
+      "line": 167,
+      "expression": "new URL('../prompts/review.txt',import.meta.url)",
+      "argument": "'../prompts/review.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\prompts\\review.txt",
+          "sha256": "c4d172f1fcfae8a7104cd7a4b1bfa2f40906c5f2a83052e4335afcedfaedc4a8",
+          "bytes": 9507
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-policy-v05\\checker.mjs",
+        "sha256": "fb6854a7cb06c7754f8a41772670737a6456448e7722edff6abeec81901638bb",
+        "bytes": 7974
+      },
+      "line": 8,
+      "expression": "new URL('../../../../../ai-review-runs/m1-completion-v01/d07-u04-confirmation-v01/scoped-expectations.json', import.meta.url)",
+      "argument": "'../../../../../ai-review-runs/m1-completion-v01/d07-u04-confirmation-v01/scoped-expectations.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\d07-u04-confirmation-v01\\scoped-expectations.json",
+          "sha256": "0622bc4036fe296c042429eb346637970e02760d4ef240036c73babb369313f9",
+          "bytes": 53002
+        }
+      ],
+      "directory": null,
+      "anchor": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy05-entrypoint-local-v01\\adoption-prerequisites.json",
+        "sha256": "3509e228962574ab452d13417f26410646c8cbabf6e79c1c03af3ee5ce6de9a7",
+        "bytes": 209745
+      },
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-driver-v06\\core.mjs",
+        "sha256": "28ad2ab038e1971010e104f9c12b4aab300d2b6de6fef6983cadb8a8633efaa9",
+        "bytes": 5851
+      },
+      "line": 10,
+      "expression": "new URL('./', import.meta.url)",
+      "argument": "'./'",
+      "kind": "resource",
+      "targets": [],
+      "directory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-driver-v06",
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-driver-v06\\dependency-bindings.mjs",
+        "sha256": "35292f62dc358083178670bb187561faeaeed8a7272f6a37f9e8d030026e6153",
+        "bytes": 2153
+      },
+      "line": 7,
+      "expression": "new URL('./', import.meta.url)",
+      "argument": "'./'",
+      "kind": "resource",
+      "targets": [],
+      "directory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-driver-v06",
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-policy-v05\\run-local-checks.mjs",
+        "sha256": "8ac4d10b33887c41b181dea38df0ef73fafd09e59d39e10f5cdf638a54768372",
+        "bytes": 12410
+      },
+      "line": 8,
+      "expression": "new URL('./', import.meta.url)",
+      "argument": "'./'",
+      "kind": "resource",
+      "targets": [],
+      "directory": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-policy-v05",
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-policy-v05\\run-local-checks.mjs",
+        "sha256": "8ac4d10b33887c41b181dea38df0ef73fafd09e59d39e10f5cdf638a54768372",
+        "bytes": 12410
+      },
+      "line": 9,
+      "expression": "new URL('../../../../../', import.meta.url)",
+      "argument": "'../../../../../'",
+      "kind": "resource",
+      "targets": [],
+      "directory": "<WORKSPACE>",
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\controller\\inspection-worker.mjs",
+        "sha256": "f9a04ec52e577feeba81f4669466c9b1f7c06dcbc575da65cd1ff52412f11144",
+        "bytes": 4918
+      },
+      "line": 43,
+      "expression": "new URL('./inspection-worker-entry.mjs',import.meta.url)",
+      "argument": "'./inspection-worker-entry.mjs'",
+      "kind": "worker",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\controller\\inspection-worker-entry.mjs",
+          "sha256": "d32adc865654d5d7bcc9af24d828a3bd7f3e80ef5faa061cf6392a4994d76efd",
+          "bytes": 947
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\f01\\meaning-validator.mjs",
+        "sha256": "39f9094b05b1a89b145e2c0c9cf8b8bfdd0331399fce2267a1485dab951b92a1",
+        "bytes": 9700
+      },
+      "line": 15,
+      "expression": "new URL('../../wholeflow-f01-stage-contract-v01/prompts/meaning.txt',import.meta.url)",
+      "argument": "'../../wholeflow-f01-stage-contract-v01/prompts/meaning.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\prompts\\meaning.txt",
+          "sha256": "5e0164868f7c6614e0f1511220bace8b9ffc26d9bc4432e79524c232791aae13",
+          "bytes": 29604
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\f01\\session.mjs",
+        "sha256": "21b197b36715d6a41646d35d5372450e5baa456fbf0f1fc0ec51cba7143158a1",
+        "bytes": 13079
+      },
+      "line": 17,
+      "expression": "new URL('../../wholeflow-f01-stage-contract-v01/prompts/generation.txt',import.meta.url)",
+      "argument": "'../../wholeflow-f01-stage-contract-v01/prompts/generation.txt'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\prompts\\generation.txt",
+          "sha256": "8b05b71bfe47d6167b3af9c349ab6e6d5ca7d024df31769ef9ab41fe1ebd7eea",
+          "bytes": 37322
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\f01\\session.mjs",
+        "sha256": "21b197b36715d6a41646d35d5372450e5baa456fbf0f1fc0ec51cba7143158a1",
+        "bytes": 13079
+      },
+      "line": 18,
+      "expression": "new URL('../../wholeflow-f01-stage-contract-v01/schema/output.json',import.meta.url)",
+      "argument": "'../../wholeflow-f01-stage-contract-v01/schema/output.json'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-stage-contract-v01\\schema\\output.json",
+          "sha256": "cb47683a5d355ec8714e477f51c653b2368338cb6c3a1cbd33e257ded8e0db81",
+          "bytes": 24556
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prompt-overlay\\contract.mjs",
+        "sha256": "409cb1df031ff2e68aaa5d964d6b46235e69daf44d16f757b38a21d370b5fdee",
+        "bytes": 7186
+      },
+      "line": 9,
+      "expression": "new URL('./pins.mjs', import.meta.url)",
+      "argument": "'./pins.mjs'",
+      "kind": "resource",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prompt-overlay\\pins.mjs",
+          "sha256": "ce101a986a526b2a57cd66feeffb2b56967dcbb427ed692689f83b5c1c8635ff",
+          "bytes": 642
+        }
+      ],
+      "directory": null,
+      "anchor": null,
+      "selection": "Exact module-relative literal, fixed call-site/constant set, or separately hash-validated historical data anchor; directories derive a base only."
+    }
+  ],
+  "process_selected_code": [
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\owned-run.mjs",
+        "sha256": "8dd12f37e378d70c4d9284cdb50bc1fa1221b2aa12fe73362a16199e9b54b608",
+        "bytes": 8055
+      },
+      "line": 30,
+      "expression": "join(base,'reporter.mjs')",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\reporter.mjs",
+          "sha256": "7d5f47267530f2bda2bfbe93d2da6666d4d4d58fb112ed0c119ca425ab147b76",
+          "bytes": 925
+        }
+      ],
+      "selection": "Fixed legacy owned-run reporter/preload/Windows helper source. Pinned and read only; no ownedRun invocation in Task7."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\owned-run.mjs",
+        "sha256": "8dd12f37e378d70c4d9284cdb50bc1fa1221b2aa12fe73362a16199e9b54b608",
+        "bytes": 8055
+      },
+      "line": 33,
+      "expression": "join(base,'observe.mjs')",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\observe.mjs",
+          "sha256": "84e7c466556a65013befa042540ac1e10274879f1d4d83b9487bdcebd04724d4",
+          "bytes": 2267
+        }
+      ],
+      "selection": "Fixed legacy owned-run reporter/preload/Windows helper source. Pinned and read only; no ownedRun invocation in Task7."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\owned-run.mjs",
+        "sha256": "8dd12f37e378d70c4d9284cdb50bc1fa1221b2aa12fe73362a16199e9b54b608",
+        "bytes": 8055
+      },
+      "line": 42,
+      "expression": "join(base,'job-guard.py')",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\job-guard.py",
+          "sha256": "5c23dfed9c4ca9930220689c77a22c3f492a79f8633f38133e65c9ad83a127e5",
+          "bytes": 14457
+        }
+      ],
+      "selection": "Fixed legacy owned-run reporter/preload/Windows helper source. Pinned and read only; no ownedRun invocation in Task7."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\job-guard.py",
+        "sha256": "5c23dfed9c4ca9930220689c77a22c3f492a79f8633f38133e65c9ad83a127e5",
+        "bytes": 14457
+      },
+      "line": 11,
+      "expression": "Path(__file__).with_name('p2_evidence.py')",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\p2_evidence.py",
+          "sha256": "768ffccc525e58b91b20d544e8f0ecb1e88b566b7fbbcd8c5372337c47ccf4a0",
+          "bytes": 2627
+        }
+      ],
+      "selection": "Fixed local Python module loader inside the preserved helper; source read only, never imported or executed by Task7."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\job-guard.py",
+        "sha256": "5c23dfed9c4ca9930220689c77a22c3f492a79f8633f38133e65c9ad83a127e5",
+        "bytes": 14457
+      },
+      "line": 12,
+      "expression": "Path(__file__).with_name('identity_trace.py')",
+      "targets": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\identity_trace.py",
+          "sha256": "af4b61c7df0b83a3c56bbfc09f6f8b53938c43576a1e8dea1a28c6e3f4a7b4b9",
+          "bytes": 2340
+        }
+      ],
+      "selection": "Fixed local Python module loader inside the preserved helper; source read only, never imported or executed by Task7."
+    }
+  ],
+  "process_boundaries": [
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\owned-run.mjs",
+        "sha256": "8dd12f37e378d70c4d9284cdb50bc1fa1221b2aa12fe73362a16199e9b54b608",
+        "bytes": 8055
+      },
+      "line": 42,
+      "expression": "const child=spawn(pythonExecutable,[join(base,'job-guard.py'),join(dir,'job-config.json')],{cwd:root,env,windowsHide:true,stdio:['ignore','pipe','pipe']});",
+      "classification": "Preserved deferred process boundary; this function is not invoked by the Task7 local suite. Executable/configuration authority is checked by its existing caller; no process or runtime probe is performed for source discovery."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\pipeline.mjs",
+        "sha256": "cca4b4fb8cec1fbf230f802f7ef7f0ace77989e77d5ef4c8aab34c4bac2169a6",
+        "bytes": 12492
+      },
+      "line": 11,
+      "expression": "const r=spawnSync('python',['-c','import json,sys;print(json.dumps({\"path\":sys.executable,\"version\":sys.version}))'],{encoding:'utf8',windowsHide:true});if(r.status!==0)throw new Error('Python runtime unavailable');const python=JSON.parse(r.stdout);",
+      "classification": "Preserved deferred process boundary; this function is not invoked by the Task7 local suite. Executable/configuration authority is checked by its existing caller; no process or runtime probe is performed for source discovery."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\transport\\appserver.mjs",
+        "sha256": "acb46d5b4780e09a94651b6c1dca57c3bb85b0b04285f44650241e12ce94c02a",
+        "bytes": 23462
+      },
+      "line": 102,
+      "expression": "try{proc=spawn(executable,args,{cwd:workingDirectory,env:environment,windowsHide:true,shell:false,stdio:['pipe','pipe','pipe']});}catch(error){auxiliary?.spawnThrow(error);throw error;}",
+      "classification": "Preserved deferred process boundary; this function is not invoked by the Task7 local suite. Executable/configuration authority is checked by its existing caller; no process or runtime probe is performed for source discovery."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\transport\\codex.mjs",
+        "sha256": "d4fa47e747a2a1e3ba9170c5f9bca16d19f43372be9a23a33d09c2fc688434a2",
+        "bytes": 9179
+      },
+      "line": 106,
+      "expression": "proc=spawn(executable,args,{cwd:workingDirectory,windowsHide:true,shell:false,stdio:['pipe','pipe','pipe']});record.spawn_count=1;",
+      "classification": "Preserved deferred process boundary; this function is not invoked by the Task7 local suite. Executable/configuration authority is checked by its existing caller; no process or runtime probe is performed for source discovery."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\transport\\appserver.mjs",
+        "sha256": "acb46d5b4780e09a94651b6c1dca57c3bb85b0b04285f44650241e12ce94c02a",
+        "bytes": 23462
+      },
+      "line": 102,
+      "expression": "try{proc=spawn(executable,args,{cwd:workingDirectory,env:environment,windowsHide:true,shell:false,stdio:['pipe','pipe','pipe']});}catch(error){auxiliary?.spawnThrow(error);throw error;}",
+      "classification": "Preserved deferred process boundary; this function is not invoked by the Task7 local suite. Executable/configuration authority is checked by its existing caller; no process or runtime probe is performed for source discovery."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\general-m07-candidate-proposal-v02\\candidate\\transport\\codex.mjs",
+        "sha256": "d4fa47e747a2a1e3ba9170c5f9bca16d19f43372be9a23a33d09c2fc688434a2",
+        "bytes": 9179
+      },
+      "line": 106,
+      "expression": "proc=spawn(executable,args,{cwd:workingDirectory,windowsHide:true,shell:false,stdio:['pipe','pipe','pipe']});record.spawn_count=1;",
+      "classification": "Preserved deferred process boundary; this function is not invoked by the Task7 local suite. Executable/configuration authority is checked by its existing caller; no process or runtime probe is performed for source discovery."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-dispatch-proposal-v01\\appserver.mjs",
+        "sha256": "4cadec74f0440f6eb9e8100c9bf5e313ed5d4f306e0d975ef90815643550e420",
+        "bytes": 24851
+      },
+      "line": 106,
+      "expression": "try{proc=spawn(executable,args,{cwd:workingDirectory,env:environment,windowsHide:true,shell:false,stdio:['pipe','pipe','pipe']});}catch(error){auxiliary?.spawnThrow(error);throw error;}",
+      "classification": "Preserved deferred process boundary; this function is not invoked by the Task7 local suite. Executable/configuration authority is checked by its existing caller; no process or runtime probe is performed for source discovery."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v40\\execute-once.py",
+        "sha256": "1ffd46ae343b47f7e4d02c5f4879c9601d752cf60ec3e264ef8c1677b1dff404",
+        "bytes": 7722
+      },
+      "line": 108,
+      "expression": "result = subprocess.run(command, cwd=W, stdout=out, stderr=err,",
+      "classification": "Immutable historical derivative source only; the old parent and old run-evaluation entrypoint are not Task7 execution paths or newly authorized work."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\d07-meaning-policy-v05\\run-local-checks.mjs",
+        "sha256": "8ac4d10b33887c41b181dea38df0ef73fafd09e59d39e10f5cdf638a54768372",
+        "bytes": 12410
+      },
+      "line": 133,
+      "expression": "result = fixture ? launch() : spawnSync(command.executable, command.arguments,",
+      "classification": "Preserved deferred process boundary; this function is not invoked by the Task7 local suite. Executable/configuration authority is checked by its existing caller; no process or runtime probe is performed for source discovery."
+    },
+    {
+      "importer": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\execute-once.py",
+        "sha256": "1f24c480b3852043cc0154713f02963954ede5b19cb410571d89d581d69f7678",
+        "bytes": 11722
+      },
+      "line": 190,
+      "expression": "result = subprocess.run(command, cwd=W, stdout=out, stderr=err,",
+      "classification": "Current protected parent adapter; all execute_once subprocess calls in the Python unit suite are mocked. Actual cold CLI proof invokes only Node directly under the no-model guard."
+    }
+  ],
+  "material_containers": [
+    {
+      "descriptor": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-policy05-entrypoint-local-v01\\adoption-prerequisites.json",
+        "sha256": "3509e228962574ab452d13417f26410646c8cbabf6e79c1c03af3ee5ce6de9a7",
+        "bytes": 209745
+      },
+      "validation": "Unchanged adoption boundary hashes this manifest and readArtifact-validates all 631 historical descriptors before selecting gate code; historical record trees remain anchored, not repacked."
+    },
+    {
+      "descriptor": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\prepared-plan.json",
+        "sha256": "0fd89dc7e15c467ee2720e67cb50dbec4bf36c1baea03504586c0f5867aeed0c",
+        "bytes": 60880
+      },
+      "validation": "Original fixed plan pins the 26 case inputs, schedule and answer-ledger-bearing data; inspectPlan and original schema/checker validators reread exact descriptors."
+    },
+    {
+      "descriptor": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\base-pins.json",
+        "sha256": "bf5ca231c6fbd720889d72ed9f581461c41669bf8cdd6912e89888fe99351c08",
+        "bytes": 11042
+      },
+      "validation": "Immutable policy renderer rechecks exact original policy/schema/renderer descriptors."
+    },
+    {
+      "descriptor": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prompt-overlay\\bindings.json",
+        "sha256": "e7a9320b4ac30d1156f487883441f65a561464b4e9f5a821ef4793213a6fec0d",
+        "bytes": 14841
+      },
+      "validation": "inspectPromptBindings and role request inspectors recheck role text/schema descriptors and prevent checker material in model payloads."
+    },
+    {
+      "descriptor": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prompt-overlay\\source-lock.json",
+        "sha256": "79ef87a2e847cef1a49c1e07bf9a92bb6b111bf6bbc37e24e10cb477dce64aa5",
+        "bytes": 20339
+      },
+      "validation": "Prompt contract rechecks all declared source and generated material descriptors before rendering."
+    },
+    {
+      "descriptor": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\policy\\f01-prompt-lock.json",
+        "sha256": "91d26fd600f82ac56bd6ff6e0e30338b1079803b8f7f47e82ac9bbb572f99327",
+        "bytes": 1667
+      },
+      "validation": "Pinned F01 prompt source/material descriptors remain bound through request and session validation."
+    },
+    {
+      "descriptor": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\checker\\applied-expectations.json",
+        "sha256": "b385515821560bfd44d72e28b92c7f996b706c81f2d9547210bf6d7741c9e38d",
+        "bytes": 11780
+      },
+      "validation": "Checker-only original-input and narrow applied-field descriptors are validated by checker/expectations.mjs; no model generator imports this module."
+    },
+    {
+      "descriptor": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\checker\\scoped-confirmations.json",
+        "sha256": "186d547f8e88f99fda3f6a0e9dd3e2c0b3b898f590c3518a81bf27a14c04d230",
+        "bytes": 18468
+      },
+      "validation": "Checker-only exact user statements and limited confirmations retain their original scopes; no automatic expansion."
+    },
+    {
+      "descriptor": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\preparation-inputs.json",
+        "sha256": "77d4706c6e46bdbfdc6e4e27bda17c233c7d821caafb925747193b3ba0148f3e",
+        "bytes": 1196
+      },
+      "validation": "Static runtime selection, adopted meaning and fixed test contract are exact descriptors; later proof/runtime evidence is excluded to avoid cycles."
+    }
+  ],
+  "historical_record_trees_repacked": false,
+  "scope": "Exact copied static source declarations, rebased to the isolated source. Historical descriptors remain read-only; focused evidence is not statement coverage or live readiness."
+}

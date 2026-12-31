@@ -1,0 +1,288 @@
+{
+  "schema_version": "M1-TASK04-DERIVATIVE-PROVENANCE-0.1",
+  "model_visible": false,
+  "final_wholeflow_closure": true,
+  "derivatives": [
+    {
+      "target": "f01/meaning-validator.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\meaning-validator.mjs",
+        "sha256": "a27485ec6f535f51a2906f5d4aea10deab3952e7102be1606825b15b4ea6ca3d",
+        "bytes": 8725
+      }
+    },
+    {
+      "target": "f01/session.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-f01-n05-stage-wiring-v01\\session.mjs",
+        "sha256": "b78b160325c5c9b4bc224272b16026d6cfd929819e177b892af0e5e4dd3c2ecd",
+        "bytes": 9279
+      }
+    },
+    {
+      "target": "conversation/conversations.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\conversation\\conversations.mjs",
+        "sha256": "a736b09c47791778ba1c3b4da8402b18270d323e43570a40778a0a630f5a6bbf",
+        "bytes": 14715
+      }
+    },
+    {
+      "target": "attribution-factory.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-preflight-v01\\attribution-factory.mjs",
+        "sha256": "4f85b94267f603fa9c169c8a0234b09b98adb1c4cbb130d16478a3cdfb8ace0e",
+        "bytes": 4788
+      }
+    },
+    {
+      "target": "prompt.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-preflight-v01\\prompt.mjs",
+        "sha256": "8b93fe32ccf9dd7902e45faa8ab37359dd031c5afae530af8c79c424c8beb081",
+        "bytes": 1511
+      }
+    },
+    {
+      "target": "prompt-overlay/materials.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\prompt-overlay\\materials.mjs",
+        "sha256": "1d2630edf9616cc6b45c284a18e6b32ca078bf9fd108ac535d5af5a0509b5373",
+        "bytes": 3477
+      }
+    },
+    {
+      "target": "prompt-overlay/contract.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\prompt-overlay\\contract.mjs",
+        "sha256": "3d9b50a19dcc4ad06bf033a3aacc26d517392844bca6bdd8c439844d347408f5",
+        "bytes": 5685
+      }
+    },
+    {
+      "target": "prompt-overlay/factory.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\prompt-overlay\\factory.mjs",
+        "sha256": "e58c07e2f12ad8eea7ab2d250fc8555259c4da2618347e93603c04af6b521ee3",
+        "bytes": 9985
+      }
+    },
+    {
+      "target": "prompt-overlay/trace.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\prompt-overlay\\trace.mjs",
+        "sha256": "8141af9c4b2d09e2f779f309144cc26fdbba6fae902ff22536addafcdbbaba55",
+        "bytes": 14610
+      }
+    },
+    {
+      "target": "prompt-overlay/index.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\prompt-overlay\\index.mjs",
+        "sha256": "c5bc362aa75b7edbbe4cd773e50f8a2bd7303f3896bedf352a94ef5f4e6671f1",
+        "bytes": 180
+      }
+    },
+    {
+      "target": "wiring/base-slot-binding.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-evaluation-v01\\wiring\\slot-binding.mjs",
+        "sha256": "73c9fb1874aab3d53d9fbfe971a506cfebed23de0fe6ef135bc4d54e63d840b1",
+        "bytes": 4133
+      }
+    },
+    {
+      "target": "wiring/slot-binding.mjs",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-preflight-v01\\wiring\\slot-binding.mjs",
+        "sha256": "fa22f3f8f182f08a4af64c9a33b6053cad7895e816a450e6eb50ad743b72d23f",
+        "bytes": 5116
+      }
+    }
+  ],
+  "unchanged_external_bindings": [
+    "wholeflow-f01-n05-stage-wiring-v01/binding.mjs",
+    "wholeflow-stage-evaluation-v01/n05/provider.mjs",
+    "wholeflow-routing-boundary-proposal-v01/conversation/conversations.mjs",
+    "wholeflow-stage-evaluation-v01/wiring/bindings.mjs"
+  ],
+  "scope": "Tasks1-4: shared policy, F01 and four-role exact bindings, separate historical/applied checker axes and exact old-subject scoped confirmations. Production report/controller integration remains Task5+.",
+  "actual_execution_authority": false,
+  "task5_pending": [
+    "Retarget wiring/base-slot-binding.mjs original wiringRef/WIRING import after new base-bindings exists",
+    "Connect new slot readers into controller/report/final inspection",
+    "Complete full 156-source closure and prepared plan"
+  ],
+  "rendering": "Original evidence-direction bytes + role-local N05/baseline meaning row-status mappings and baseline-only review/full-contract scope + existing shared renderRolePolicy(role); protected general SB/J rules unchanged",
+  "task04_checker": {
+    "historical_comparator_unchanged": true,
+    "original_checkpoints_replaced": false,
+    "applied_table": "checker/applied-expectations.json",
+    "prior_subject_table": "checker/scoped-confirmations.json",
+    "new_output_semantic_approval": "not_run",
+    "production_report_wired": false,
+    "model_visible": false,
+    "no_case_id_or_fuzzy_subject_approval": true,
+    "raw_user_confirmation_capture_embedded": false,
+    "baseline_execution_binding_adapter": "checker/execution-binding.mjs",
+    "baseline_binding_source": "Task3 exact owned slot directory and saved wire/factory role/turn pattern. Finite checker adapter for original baseline outcomes; no new-policy replay of old prompts.",
+    "d16_report_slot_binding": "Existing N05 request_identity.run_id must equal the supplied candidate slot.",
+    "historical_meaning_evidence_binding": {
+      "candidate": "Explicit saved meaningRequestRef plus raw meaningRef; original validateReviewResponse; exact ai_rows equality.",
+      "baseline": "Explicit artifact roots and executionMode; original readBaselineMeaning; exact assessment.understanding equality.",
+      "mismatch_behavior": "Descriptive assertion before the unchanged historical comparator; no silent replacement or normalization.",
+      "consumed_refs": "Returned in historical_expectations.meaning_evidence_binding.consumed_refs for Task5 final replay.",
+      "current_f01_policy_replay": "Task5 must separately use validateBoundReview for current executions; this historical reader does not grant authority or approval."
+    }
+  },
+  "task05_integration": {
+    "originals_snapshot": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK05-originals-001\\pins.json",
+      "sha256": "c826f21d152c6f9bdfeecd451d75aa0f84826bee2b7edc205ad8caececbd3d64",
+      "bytes": 11080
+    },
+    "additional_originals_snapshots": [
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK05-originals-002\\pins.json",
+        "sha256": "ca15e29164243c1ac0729623b81ee7f4a92f692bc022e753c3250cf5a6717b47",
+        "bytes": 465
+      }
+    ],
+    "source_plan_anchor": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\records\\000001-plan-template.json",
+      "sha256": "9f994da84b5629b6ad380d3736816113221c5e5ee1095edb7822d3be6a2bebbc",
+      "bytes": 58646
+    },
+    "new_static_plan": "prepared-plan.json",
+    "source_layering": [
+      "runtime code and unchanged dependency pins",
+      "wiring/runtime-dependencies.json",
+      "source-manifest.json",
+      "prepared-plan.json",
+      "source-files.json"
+    ],
+    "final_wholeflow_closure": false,
+    "production_report_wired": true,
+    "actual_execution_authority": false
+  },
+  "task06_integration": {
+    "originals_snapshot": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-originals-v01\\pins.json",
+      "sha256": "ccf09bce9024c4022643196ffddc4f53afa1fb6938dd3df46177ddbe30586645",
+      "bytes": 3643
+    },
+    "explicit_run_namespace": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\execution-runs",
+    "restoration_contract": "Separately pinned new coordinates plus immutable initial inactive control; current plan/source/readiness checked inside protection. No C40 grant/run_id capture.",
+    "immutable_shared_helper": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v40\\control-restoration.mjs",
+      "sha256": "51bafb2ad7eb6c93f506f34890648926b8a8e9b5ebedd6ff58c8889403eee158",
+      "bytes": 1443
+    },
+    "write_result_source": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v40\\evaluation-records.mjs",
+      "sha256": "e6394de6a378f538e260b9bcecbc78e97c043bbe48116eb04b9475eda3643fe6",
+      "bytes": 5277
+    },
+    "parent_copy_source": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v40\\execute-once.py",
+      "sha256": "1ffd46ae343b47f7e4d02c5f4879c9601d752cf60ec3e264ef8c1677b1dff404",
+      "bytes": 7722
+    },
+    "source_layering": [
+      "runtime code and retained exact dependency pins",
+      "wiring/runtime-dependencies.json",
+      "source-manifest.json",
+      "prepared-plan.json",
+      "source-files.json"
+    ],
+    "final_wholeflow_closure": false,
+    "actual_execution_authority": false
+  },
+  "task06_repair": {
+    "review": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SPEC-REVIEW-v01.md",
+      "sha256": "3d2c0292bd28badb9a6d5b125411edaa39ec5801577498386509fe7d617cbfd9",
+      "bytes": 11399
+    },
+    "previous_frozen_candidate": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-PINS-v01.json",
+      "sha256": "188c9ac4cb1fb2582598fa5329e937e41d4ecaecefb5c4ec341c5224f383c481",
+      "bytes": 319535
+    },
+    "historical_evidence_only": true,
+    "scope": "I-01 defer downstream module loading into protected operation and await inspections; U-01 validate preservation file path before Python read.",
+    "synthetic_fixture_namespace": "execution-runs/task06-cold-* marked SYNTHETIC-LOCAL-FIXTURE.json; excluded from source, real evaluation and publication",
+    "physical_file_symlink_reproduction": "unavailable: original SPEC creation attempt returned EPERM",
+    "final_wholeflow_closure": false,
+    "actual_execution_authority": false
+  },
+  "task06_initialization_repair": {
+    "review": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-SPEC-REVIEW-v02.md",
+      "sha256": "2b8b0a4ac53812afac78d2efb757d98a37699def1cf9c3820ce3715e368c6b89",
+      "bytes": 10727
+    },
+    "previous_frozen_candidate": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-PINS-v02.json",
+      "sha256": "f6919f3723cc772fedd20dca26bfa9ee7090c429cb48f3febe441a45738956e0",
+      "bytes": 227142
+    },
+    "historical_evidence_only": true,
+    "scope": "I-02 ordinary post-capture writer and signal/listener initialization now occurs inside protectControl; restoration is independent of writer initialization and cleanup tracks installed listeners.",
+    "final_wholeflow_closure": false,
+    "actual_execution_authority": false
+  },
+  "task06_publication_cancellation_repair": {
+    "review": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-QUALITY-REVIEW-v01.md",
+      "sha256": "29f5bf0b67fa849da4c22ebc9fcecf2ce3de927945636190e17e0b239320c272",
+      "bytes": 8559
+    },
+    "previous_frozen_candidate": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-PINS-v03.json",
+      "sha256": "fae9adb636df36c666860e7141da7ee0f923ee605e97eeff7f789f25f9b13d5c",
+      "bytes": 249369
+    },
+    "historical_evidence_only": true,
+    "scope": "Q-01 recheck a valid AbortSignal after awaited result publication inside protected preparation completion; preserve first cancellation, compound restoration errors, and already written history.",
+    "final_wholeflow_closure": false,
+    "actual_execution_authority": false
+  },
+  "task07_closure": {
+    "before": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-before-v01\\before.json",
+      "sha256": "f8dc1ea0cc04e834ef8dcc86d3e93c339d76d151c9911e41906fec90cd542aa9",
+      "bytes": 140517
+    },
+    "source_layers": [
+      "static source/policy/runtime selection/test contract",
+      "final source manifest",
+      "prepared plan",
+      "component inventory",
+      "executed raw local proof",
+      "separate evidence binding",
+      "new inactive coordinates"
+    ],
+    "component_inventory_flags": "source-files and dependency-files remain false as required by immutable policy/materials.mjs; final manifest plus later anchors establish wholeflow closure",
+    "actual_execution_authority": false,
+    "semantic_accuracy_verified": false
+  },
+  "c44_derivation": {
+    "baseline_inventory": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\COPIED-SOURCE-v01.json",
+      "sha256": "d7e87028e2fb8a823880cf772f4abce1130a31c97e793627cf4954f63d9960f5",
+      "bytes": 51625
+    },
+    "baseline_preservation": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\PRESERVATION-BEFORE-v01.json",
+      "sha256": "d491a5e0d9d63f5ba202e4b819ff537dbd950a075fd75b761dc55e64f9a7c204",
+      "bytes": 248924
+    },
+    "owned_source_count": 88,
+    "historical_dependencies_copied": false,
+    "new_execution_namespace": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\execution-runs",
+    "production_final_proof_issued": false,
+    "fresh_environment_probe_performed": false,
+    "actual_execution_authority": false
+  }
+}

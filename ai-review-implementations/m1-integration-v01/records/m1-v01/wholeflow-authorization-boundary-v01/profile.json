@@ -1,0 +1,46 @@
+{
+  "schema_version": "M1-SEMANTIC-BOUNDARY-PROFILE-0.1",
+  "status": "c44_static_authorization_boundary_candidate",
+  "policy_id": "M1-SEMANTIC-BOUNDARY-0.1",
+  "scope": "Isolated static source closure; focused local verification only, full execution readiness remains pending.",
+  "final_wholeflow_closure": true,
+  "actual_execution_authority": false,
+  "model_calls": 0,
+  "probe_calls": 0,
+  "new_evaluation_started": false,
+  "automatic_natural_language_classifier": false,
+  "output_fields_enums_schemas_changed": false,
+  "F01_requirement_stage_changed": false,
+  "input_output_bytes_changed": false,
+  "acceptance_relaxed": false,
+  "invariants": {
+    "automatic_retries": 0,
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false
+  },
+  "f01_envelope_binding": {
+    "shape": [
+      "version",
+      "sha256",
+      "text"
+    ],
+    "version": "M1-SEMANTIC-BOUNDARY-0.1",
+    "sha256_source": "Buffer.concat([boundaryRaw, judgmentRaw]); exact file bytes in this order, without a delimiter",
+    "source_order": [
+      "policy/boundaries.json",
+      "policy/meaning-judgment-policy.json"
+    ],
+    "text": "renderRolePolicy('f01_meaning')"
+  },
+  "judgment_rule_selection_source": "policy/materials.mjs is source-pinned; inspectPolicy returns its descriptor and the exact selected J IDs by role. Generation roles have no J block.",
+  "verification_limit": "Local structural, source, control and replay checks do not establish natural-language accuracy, independent consistency, live environment readiness, user approval or M1 completion.",
+  "closed_trial_resume": false,
+  "checker_model_visible": false,
+  "production_report_wired": true,
+  "baseline_saved_execution_binding": true,
+  "d16_report_slot_binding": true,
+  "historical_meaning_evidence_binding": true,
+  "runtime_protection_wired": true
+}

@@ -1,0 +1,618 @@
+{
+  "schema_version": "M1-C44-INDEPENDENT-SPEC-REVIEW-0.1",
+  "verdict": "SPEC_COMPLIANT_FOR_GUARDED_LOCAL_LINKAGE",
+  "blocking_findings": false,
+  "finding_counts": {
+    "Critical": 0,
+    "Important": 0,
+    "Minor": 0
+  },
+  "findings": [],
+  "scope": "Frozen C44 guarded local authorization linkage only; not actual evaluation readiness, semantic correctness, full proof issuance, or M1 completion.",
+  "reviewed_candidate": {
+    "handoff": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\IMPLEMENTATION-HANDOFF-v01.json",
+      "sha256": "07d59cfbf5800691f58af646bc429017fb3d206054d1349e11865b225539f290",
+      "bytes": 152061
+    },
+    "final_source_snapshot": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\STATIC-SOURCE-green-v01.json",
+      "sha256": "83dc81e188cc4e209784716d189d6c65160022c696ff3d45acab92a3960e7d16",
+      "bytes": 27560
+    },
+    "source_manifest": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\source-manifest.json",
+      "sha256": "595f0c9f611d37bb63491efa7df6bf5dffdd7132ae6140862ac208f6ba3808d6",
+      "bytes": 193600
+    },
+    "owned_source_count": 88,
+    "manifest_file_count": 625
+  },
+  "requirements": [
+    {
+      "requirement": "Exact isolated source and original preservation",
+      "status": "compliant",
+      "evidence": [
+        "C44/copy-owned-source-v01.py:8",
+        "C44/copy-owned-source-v01.py:11",
+        "C44/spec-review-v01/original-preservation.json",
+        "C44/spec-review-v01/audit-result-v01.json"
+      ],
+      "observation": "Exactly 88 owned P files outside execution-runs; 18 changed and 70 byte-identical. All 715 unique old descriptors match the original baseline (88 owned + 629 bindings + 9 prior preparation + 77 closed C43 entries before deduplication). No historical tree copied by the explicit-list copier."
+    },
+    {
+      "requirement": "Preserved meaningful pre-fix failure",
+      "status": "compliant",
+      "evidence": [
+        "C44/red-connected-v02/stdout.tap:14",
+        "C44/red-connected-v02/stdout.tap:23",
+        "C44/red-connected-v02/source-snapshot/controller/routing-hold-policy.mjs:1"
+      ],
+      "observation": "Raw positive-path regression fails at inspectGrant with ATTRIBUTION actual versus STAGE expected. The pre-fix routing snapshot equals the original N routing bytes. Earlier external harness snapshots are absent; they were not reconstructed or treated as final evidence."
+    },
+    {
+      "requirement": "Exact current preparation/plan/source/local-proof/probe/approval linkage",
+      "status": "compliant",
+      "evidence": [
+        "P/controller/routing-hold-policy.mjs:28",
+        "P/preparation.mjs:54",
+        "P/preparation.mjs:77",
+        "P/evaluation-binding.mjs:7",
+        "P/evaluation-binding.mjs:14"
+      ],
+      "observation": "The routing gate validates current coordinate schema/plan shape, calls real inspectPrepared and inspectProbeResult, validates the current evaluation grant against evaluationBindings, compares the whole active plan and permission plan, and binds source/proof/probe plus source_kind/user_message/authorization_quote. No two-schema alias or unconditional approval was introduced. The old STAGE validator is preserved."
+    },
+    {
+      "requirement": "Connected real preparation, protected binding and controller inspection",
+      "status": "compliant",
+      "evidence": [
+        "C44/authorization-boundary.test.mjs:49",
+        "C44/authorization-boundary.test.mjs:60",
+        "C44/authorization-boundary.test.mjs:64",
+        "C44/authorization-boundary.test.mjs:70",
+        "P/runtime/prepare-safe-evaluation.mjs:18",
+        "P/controller/runner.mjs:39"
+      ],
+      "observation": "Final harness generates the real current template/grant, calls prepareRun without overrides, prepareSafeEvaluation without overrides, bindPrepared/inspectBound and inspectExecution through real imports. It calls the routing gate directly and again through the controller. It never calls evaluateBound or dispatches a model."
+    },
+    {
+      "requirement": "Only four approved evidence seams; formal checks retained",
+      "status": "compliant",
+      "evidence": [
+        "C44/authorization-fixture-preload-v01.mjs:12",
+        "C44/authorization-fixture-preload-v01.mjs:22",
+        "C44/synthetic-proof-adapter-v01.mjs:12",
+        "C44/synthetic-proof-adapter-v01.mjs:29",
+        "C44/synthetic-proof-adapter-v01.mjs:51",
+        "wholeflow-controller-proposal-v10/preflight.mjs:11",
+        "candidate/acceptance-v02/pipeline.mjs:30"
+      ],
+      "observation": "Exact import allowlist substitutes inspectFinalProof, inspectLocalChecks, inspectRuntimeEvidence and only the hash-pinned private runtime() sampler. The sampler slice contains runtime() only. inspectFormalCore, inspectFrozen, candidate/inventory checks, collectShard and common-report gates remain unchanged and real. No production source is rewritten by the loader."
+    },
+    {
+      "requirement": "Required negative gates, guards, control restoration",
+      "status": "compliant",
+      "evidence": [
+        "C44/authorization-boundary.test.mjs:78",
+        "C44/authorization-boundary.test.mjs:101",
+        "C44/authorization-boundary.test.mjs:113",
+        "C44/authorization-boundary.test.mjs:136",
+        "wholeflow-attribution-preflight-v01/tests/no-model.mjs:4",
+        "C44/green-connected-v04/no-model-guard.json:3",
+        "C44/spec-review-v01/negative-gates.json"
+      ],
+      "observation": "28 individually saved intended-gate failures match the final harness and passing TAP: 13 core linkage/control gates plus 15 proof/runtime/formal-replay adapter gates. They include wrong plan/source/local proof/probe, old coordinates, missing approval/quote, permission-vs-grant identity, pause/cancel/revocation. Final guard attempts are empty. All six generated run controls equal original snapshots byte-for-byte, paused and unauthorized; model/report directories are absent."
+    },
+    {
+      "requirement": "Exact final candidate, harness and raw test linkage",
+      "status": "compliant",
+      "evidence": [
+        "C44/run-local-node-v01.py:15",
+        "C44/run-local-node-v01.py:22",
+        "C44/run-local-node-v01.py:39",
+        "C44/green-connected-v04/harness-before.json",
+        "C44/production-rejection-v02/harness-before.json",
+        "C44/spec-review-v01/audit-result-v01.json"
+      ],
+      "observation": "All saved per-run source snapshots validate. Each final run binds current 88 P files. Final connected and production rejection each have six complete prelaunch harness/runner/loader/adapter/guard snapshots matching current bytes and postlaunch unchanged flags. Four final raw TAP files contain 98 distinct passing tests, no failures/skips/todos and empty stderr."
+    },
+    {
+      "requirement": "Semantic, schedule and approval scope unchanged",
+      "status": "compliant",
+      "evidence": [
+        "P/controller/routing-hold-policy.mjs:15",
+        "P/preparation.mjs:11",
+        "P/preparation.mjs:22",
+        "C44/spec-review-v01/audit-result-v01.json"
+      ],
+      "observation": "Cases, original case/ledger descriptors, 156-entry repeat-major schedule and repetitions=3 match N exactly. Applied expectations and policy/prompt binding changes are descriptor-only rebases. All other model-facing source bytes remain unchanged. R3_B=undetermined, user_final=not_run, approval_expanded=false, M1_complete=false, closed_trial_resume=false and automatic_retries=0 are retained; C43 execution actual_model_calls is still null."
+    },
+    {
+      "requirement": "Production evidence is rejected; no readiness expansion",
+      "status": "compliant",
+      "evidence": [
+        "P/runtime/local-check-contract.json:2",
+        "P/runtime/readiness.mjs:25",
+        "P/runtime/final-proof.mjs:149",
+        "C44/production-proof-rejection.test.mjs:12",
+        "C44/production-proof-rejection.test.mjs:20",
+        "C44/production-rejection-v02/stdout.tap:3",
+        "C44/RUNTIME-AVAILABILITY-v01.json"
+      ],
+      "observation": "Unmodified inspectors reject synthetic proof and old N readiness binding in a no-seam process. The focused contract is intentionally incompatible with a production final proof. The exact selected binary is absent by a fresh existence-only audit; no replacement selection or runtime invocation occurred."
+    },
+    {
+      "requirement": "Independent sequential review and bounded report",
+      "status": "spec_review_complete_quality_review_pending",
+      "evidence": [
+        "C44/REVIEW-REQUIREMENTS-v01.md",
+        "C44/SPEC-REVIEW-v01.json",
+        "C44/SPEC-REVIEW-v01.md"
+      ],
+      "observation": "This independent specification review is complete for the exact pinned candidate. Subsequent quality review and parent final acceptance are separate gates; this review does not claim those have completed."
+    }
+  ],
+  "inspected_core_files": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\REQUEST-v01.md",
+      "sha256": "9630389ff77902ab4e81d0e7803eb86e0e1b03c987229732dc1025a32cca7074",
+      "bytes": 3993
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\REVIEW-REQUIREMENTS-v01.md",
+      "sha256": "42c9f191ab88f4818661343da369d7cd1be39689335590b6d0d8c57b217bdb10",
+      "bytes": 2510
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\IMPLEMENTATION-RESULT-v01.md",
+      "sha256": "df28f3d424d59899c256454d0b1b4e0a72fb3b753f03c7058dc36505a81b3aba",
+      "bytes": 3595
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\IMPLEMENTATION-HANDOFF-v01.json",
+      "sha256": "07d59cfbf5800691f58af646bc429017fb3d206054d1349e11865b225539f290",
+      "bytes": 152061
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\copy-owned-source-v01.py",
+      "sha256": "8227a9fc4727fc1a8711145540558ffdb37d5823a68b5c435879ad0d137a58e7",
+      "bytes": 1362
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\rebuild-static-metadata-v01.py",
+      "sha256": "25e3d428f3a053e05a90f3064542ff566e94bf15ad9c73b4b9d118f375ee40b6",
+      "bytes": 7312
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\authorization-boundary.test.mjs",
+      "sha256": "0c913b8d07997538652467103846fe17e2dc2279e21a7055c77eb978aeba6f34",
+      "bytes": 15584
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\authorization-fixture-preload-v01.mjs",
+      "sha256": "b32590770cfbc97e347658b2841473087c52b1f84f949b04c8ac5752767a99d3",
+      "bytes": 3117
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\synthetic-proof-adapter-v01.mjs",
+      "sha256": "510838af75591ca78fb38a0b9647eae7830ac335f1d155cc8de08b16e25f0050",
+      "bytes": 6759
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\production-proof-rejection.test.mjs",
+      "sha256": "b782fd584101c792fa5f75c2f61a0e9e100cc2ef9a781478b5ae68a23575ff74",
+      "bytes": 3230
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\run-local-node-v01.py",
+      "sha256": "be5e3d72b4885315f90aa14b24510bf297d13ef3e953195a5087dd467269c1e8",
+      "bytes": 3500
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\controller\\routing-hold-policy.mjs",
+      "sha256": "ce81daef1a3a1b2bff8292449f6af0bf4ac231e8a601e0d181f5ca3c69ffb7b5",
+      "bytes": 5953
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\controller\\runner.mjs",
+      "sha256": "bfc0ee9723495eaf2492cb32418f23e66e87b8ae622d9b058763c32e20bdda9d",
+      "bytes": 24883
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\preparation.mjs",
+      "sha256": "942a89222cbbfe308ae5b414b5a15b87ad357f973723d5813f08370007e1afbf",
+      "bytes": 12550
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\evaluation-binding.mjs",
+      "sha256": "a5dc2a48fdec142ee2d2687554e69a199fea2b2f304f3014a8d75af550edb777",
+      "bytes": 9055
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\prepare-safe-evaluation.mjs",
+      "sha256": "260fe57de5935e734f80c1ef055b8722ff09093ca1ee362024ec6dfa31f72976",
+      "bytes": 3306
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\readiness.mjs",
+      "sha256": "c515eadc86048cfffc12866c6bea99feaef446e1508ef43499a32daf4a70c7d4",
+      "bytes": 2567
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\final-proof.mjs",
+      "sha256": "63bfb6d57870f79ec37de85926fd5d6ea2fdec467fd7482f2a3564a7cb65a86c",
+      "bytes": 13865
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\local-check-contract.json",
+      "sha256": "9d56495e8a9e7690fd5658f3ce9c2d49508d70c83110f260637e5a3533765e16",
+      "bytes": 907
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\preparation-inputs.json",
+      "sha256": "77d4706c6e46bdbfdc6e4e27bda17c233c7d821caafb925747193b3ba0148f3e",
+      "bytes": 1196
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\source.mjs",
+      "sha256": "728f7717f2f86214af5dff81d58a26f3fc95df2342636f976b30e602a77b2436",
+      "bytes": 2297
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prepared-plan.json",
+      "sha256": "9c4b77d7e98678bbcfe44a47556c88cd3c317504d7b943d91a462a2a26b70b7f",
+      "bytes": 60692
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\profile.json",
+      "sha256": "439cceb2cbbaabb9269d7363a3ba9df65b26662fdf0a17cc917fc88217cc02f1",
+      "bytes": 1878
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\source-files.json",
+      "sha256": "9c5e09613aeff31ed5a5de67d27d8075338cdd4afebc72acb970598f8b9f864a",
+      "bytes": 14503
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\source-manifest.json",
+      "sha256": "595f0c9f611d37bb63491efa7df6bf5dffdd7132ae6140862ac208f6ba3808d6",
+      "bytes": 193600
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\source-provenance.json",
+      "sha256": "0c3059a3d17e4182bba10cc287b5bf5f6f1cfd1b42da34402fc30e9b26286226",
+      "bytes": 15590
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\dependency-files.json",
+      "sha256": "aa0e520ee1b7a63253d178fae3786e655c43b02a2d9c253fb2d68bb453975faf",
+      "bytes": 166965
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\runtime\\source-edges.json",
+      "sha256": "2bce2eb0fb89b329dab0f7539235428769fdfb8f8369dea13235b082416e9a90",
+      "bytes": 105386
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\wiring\\runtime-dependencies.json",
+      "sha256": "16207afa6933f9ff4cdd43e769c60a26325aa37738534c578e91102f5731be39",
+      "bytes": 193231
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\checker\\applied-expectations.json",
+      "sha256": "b385515821560bfd44d72e28b92c7f996b706c81f2d9547210bf6d7741c9e38d",
+      "bytes": 11780
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\policy\\f01-policy-binding.json",
+      "sha256": "dd07ed35adf261972f003a813215b3a05290629f1985fed58d236aa84d64d37d",
+      "bytes": 2527
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\policy\\f01-prompt-lock.json",
+      "sha256": "91d26fd600f82ac56bd6ff6e0e30338b1079803b8f7f47e82ac9bbb572f99327",
+      "bytes": 1667
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prompt-overlay\\bindings.json",
+      "sha256": "e7a9320b4ac30d1156f487883441f65a561464b4e9f5a821ef4793213a6fec0d",
+      "bytes": 14841
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prompt-overlay\\source-lock.json",
+      "sha256": "79ef87a2e847cef1a49c1e07bf9a92bb6b111bf6bbc37e24e10cb477dce64aa5",
+      "bytes": 20339
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\prompt-overlay\\pins.mjs",
+      "sha256": "ce101a986a526b2a57cd66feeffb2b56967dcbb427ed692689f83b5c1c8635ff",
+      "bytes": 642
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-authorization-boundary-v01\\wiring\\contract.json",
+      "sha256": "e02b7c1c89928d53b20e25f2f2fa1425e58aafad812f3f81c80b408f671b11a6",
+      "bytes": 4964
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\controller\\routing-hold-policy.mjs",
+      "sha256": "708014c47152e0db3b649198c47e6695d966e1afd7b4e6a440b14b85c6bd9161",
+      "bytes": 5113
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-controller-proposal-v10\\preflight.mjs",
+      "sha256": "f3a8a18335365c8b0fad1459f68411e011466ea848468f3b2dbcd0fdf8932dbd",
+      "bytes": 7341
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-preflight-v01\\tests\\no-model.mjs",
+      "sha256": "57e2b61992406cd2c21f346bd2bda29293fd6532609e142f422fdb9b7cb9419d",
+      "bytes": 1068
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\candidate\\acceptance-v02\\pipeline.mjs",
+      "sha256": "cca4b4fb8cec1fbf230f802f7ef7f0ace77989e77d5ef4c8aab34c4bac2169a6",
+      "bytes": 12492
+    }
+  ],
+  "verification": {
+    "independent_audit": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\spec-review-v01\\audit-result-v01.json",
+      "sha256": "7d5d2a5c39ba31d5a01d17ff3738e023d58f536aa0d4ff45689e399ba4b949fb",
+      "bytes": 35419
+    },
+    "independent_check_count": 107,
+    "failures": [],
+    "test_suites_rerun": false,
+    "saved_final_test_count": 98,
+    "saved_connected_negative_gate_count": 28,
+    "preserved_unique_old_descriptors": 715,
+    "restored_synthetic_runs": 6,
+    "raw_final_runs": [
+      {
+        "run": "green-connected-v04",
+        "counts": {
+          "tests": 17,
+          "pass": 17,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "names": [
+          "connected current authorization generation preparation binding and actual controller inspection pass",
+          "current routing authorization rejects wrong plan_template",
+          "current routing authorization rejects wrong source_manifest",
+          "current routing authorization rejects wrong local_proof",
+          "current routing authorization rejects wrong probe_result",
+          "current routing authorization rejects missing approval",
+          "current routing authorization rejects missing original execution quote",
+          "current routing permission must agree with grant user_message",
+          "current routing permission must agree with grant authorization_quote",
+          "current routing permission must agree with grant source_kind",
+          "current routing rejects old coordinate shape without schema aliasing",
+          "actual controller rejects pause and local restoration is exact",
+          "actual controller rejects cancel and local restoration is exact",
+          "actual controller rejects withdrawn authorization",
+          "synthetic proof adapter rejects missing tampered and wrong source proofs",
+          "historical runtime adapter rejects missing tampered wrong source and wrong runtime evidence",
+          "historical formal runtime sampler rejects missing tampered and wrong inherited bindings"
+        ],
+        "raw_stdout": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\green-connected-v04\\stdout.tap",
+          "sha256": "f796f32f164360dbe3437e18492bdf3d21e7c784b756009d6128148ed0c2775a",
+          "bytes": 4262
+        },
+        "process": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\green-connected-v04\\process-result.json",
+          "sha256": "221bdb23d6f33c8000a3a59346ac72377be7851f76dd72df65487899ac09d93d",
+          "bytes": 1063
+        },
+        "harness": {
+          "files": 6,
+          "all_match_current_and_snapshot": true,
+          "descriptor": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\green-connected-v04\\harness-before.json",
+            "sha256": "9b1ef75a20c6652fc7db68a960bc0ffb94651789ce7185b1e1d0fdb665040c6d",
+            "bytes": 3782
+          }
+        }
+      },
+      {
+        "run": "affected-regressions-v01",
+        "counts": {
+          "tests": 72,
+          "pass": 72,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "names": [
+          "capture binds original wholeflow permission-null control through separately pinned coordinates",
+          "capture rejects stale snapshot descriptor before touching live control",
+          "capture rejects stale coordinates descriptor before touching live control",
+          "capture rejects stale initial descriptor before touching live control",
+          "capture rejects stale source-binding descriptor before touching live control",
+          "changed downstream plan bytes cannot prevent restoration of a bound active control",
+          "changed downstream source bytes cannot prevent restoration of a bound active control",
+          "capture refuses a same snapshot/live path and coherent-looking redirected target",
+          "restoration does not rewrite already restored bytes",
+          "actual immutable C40 boundary invokes each callback once and preserves exact compound failures",
+          "capture refuses a junction redirect of its owned record directory",
+          "a redirected downstream report directory fails inside protection and still restores",
+          "capture rejects a hard-linked live target instead of binding mutable snapshot aliases",
+          "target hard-link introduced after capture blocks unsafe restore and keeps authorization unknown",
+          "record writer rejects code root, old directory, and previous run files",
+          "prepare record writer EACCES after trusted capture restores with no evaluator or listener leak",
+          "run record writer EACCES after trusted capture restores with no evaluator or listener leak",
+          "invalid exported API signal fails inside protection and restores without evaluator or listener leak",
+          "initialized signal listeners are removed when later readiness rejects",
+          "run writer initialization, completion, restore, result-record and output failures preserve the first cause",
+          "preparation writer initialization failure preserves a subsequent restoration error",
+          "successful preparation retains activation only after successful output",
+          "preparation honors a valid early abort before activation or publication",
+          "late preparation cancellation after awaited output restores original control without rewriting history",
+          "late preparation cancellation after awaited output preserves compound restoration failure without rewriting history",
+          "prepare awaits asynchronous inspectReady rejection and preserves its exact cause",
+          "prepare awaits asynchronous inspectBound rejection and preserves its exact cause",
+          "run awaits asynchronous inspectReady rejection and preserves its exact cause",
+          "run awaits asynchronous inspectBound rejection and preserves its exact cause",
+          "prepare awaits successful asynchronous readiness and bound inspection",
+          "run awaits successful asynchronous readiness and bound inspection",
+          "preparation activation-partial failure restores inactive bytes and exact cause",
+          "preparation bound-inspection failure restores inactive bytes and exact cause",
+          "preparation options failure restores inactive bytes and exact cause",
+          "preparation readiness failure restores inactive bytes and exact cause",
+          "preparation output failure restores inactive bytes and exact cause",
+          "asynchronous Writable callback/EPIPE restores preparation and cannot escape the boundary",
+          "run uses exactly one bound evaluation, recorded count remains null, then restores",
+          "run readiness failure stays within one invocation and restores",
+          "run options failure stays within one invocation and restores",
+          "run authorization failure stays within one invocation and restores",
+          "run start failure stays within one invocation and restores",
+          "run evaluation failure stays within one invocation and restores",
+          "run completion failure stays within one invocation and restores",
+          "run result-inspection failure stays within one invocation and restores",
+          "run result-write failure stays within one invocation and restores",
+          "run output failure stays within one invocation and restores",
+          "run cancel failure stays within one invocation and restores",
+          "run preserves primary, completion, restoration and result failures in phase order",
+          "bound plan count is validated as 156 and never replaced with a regression constant",
+          "current-control revocation is checked before the single evaluator invocation",
+          "exclusive start collision leaves the previous record and prevents another evaluator invocation",
+          "recorded numeric counts are used without substituting planned counts",
+          "production preparation and entrypoint imports are inert and fail closed without Task7 evidence",
+          "CLI rejects extra authority/dependency arguments before any operation",
+          "Task7 mixed stdout retains exact byte offsets and validates failure receipts separately",
+          "Task7 missing final proof binding blocks before creating a run directory",
+          "Task7 readiness requires exact source plan inventory and non-authorizing evidence binding",
+          "Task7 runtime read evidence requires exact selected binary binding without invocation",
+          "Task7 exact plan comparison rejects changes beyond pinned new bindings",
+          "Task7 inactive preparation creates two paused controls and refuses duplicate or foreign runs",
+          "Task7 local build entrypoint exposes only explicit directory and pinned evidence arguments",
+          "Task7 proof commands must exactly match the frozen executable arguments and working directory",
+          "Task7 fixed guard types reject empty missing and nonzero evidence instead of inferring zero calls",
+          "Task7 entry-specific cold failure output preserves exact receipts and rejects missing extra or changed bytes",
+          "Task7 cold guard requires complete consistent counters verified flags and evaluator observations",
+          "Task7 final source closure is explicit and does not confer execution authority",
+          "Task7 closure contains each literal reused import and exact generated policy checker materials",
+          "Task7 model-facing generator import graphs do not import checker expectations",
+          "Task7 static source layers exclude future proof and retain exact checker plan binding",
+          "Task7 computed import sites and configuration material containers have bounded exact declarations",
+          "Task7 Worker URL and process-selected helpers cannot be omitted or substituted in the source closure"
+        ],
+        "raw_stdout": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\affected-regressions-v01\\stdout.tap",
+          "sha256": "415fa25baab88975292c1617dc32d65363bc0557ceca346915d87cf1bb280264",
+          "bytes": 27356
+        },
+        "process": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\affected-regressions-v01\\process-result.json",
+          "sha256": "b618071ab3731fe62d99e44030c8e7eb6d5f77bb850de802010aa31cb2e4cdaa",
+          "bytes": 748
+        },
+        "harness": null
+      },
+      {
+        "run": "production-rejection-v02",
+        "counts": {
+          "tests": 2,
+          "pass": 2,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "names": [
+          "unmodified production proof inspectors reject explicitly synthetic local proof",
+          "old N full proof and readiness binding cannot prepare new P execution"
+        ],
+        "raw_stdout": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\production-rejection-v02\\stdout.tap",
+          "sha256": "9b73fbdd6f0970271c272ab7d0bb2df9323986adbd5e2fe46b7ef27c22d1a595",
+          "bytes": 553
+        },
+        "process": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\production-rejection-v02\\process-result.json",
+          "sha256": "b87e970f6cf797b0f42e7171a5204ba1e8e661c459225021348a6cc1dd52ec26",
+          "bytes": 1077
+        },
+        "harness": {
+          "files": 6,
+          "all_match_current_and_snapshot": true,
+          "descriptor": {
+            "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\production-rejection-v02\\harness-before.json",
+            "sha256": "e530c774497c8ba7349bc7d24ab7f89e3e1ea0a6a093d506757bbb8cac793890",
+            "bytes": 3812
+          }
+        }
+      },
+      {
+        "run": "simulation-regressions-v02",
+        "counts": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "names": [
+          "Task5 current pause and simulation credentials cannot authorize live dispatch",
+          "Task5 inspection worker retains data-only arguments and imports the new runner",
+          "Task5 verified routing hold preserves its separate continuation receipt",
+          "Task7 component inventory pins every current owned source exactly and excludes only evidence",
+          "Task7 final source closure includes runtime adapters and retains exact external pins without hash cycles",
+          "new prepared plan preserves original 26 cases, 156 schedule, answer ledger and policies",
+          "current shared policy, prompt bindings and source facade remain connected after runtime metadata extension"
+        ],
+        "raw_stdout": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\simulation-regressions-v02\\stdout.tap",
+          "sha256": "dc279b9e8be22dce83b5d8e2cd5dda307b5c5454a2fa5e209d890871aca5464e",
+          "bytes": 1845
+        },
+        "process": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\simulation-regressions-v02\\process-result.json",
+          "sha256": "891df0abd78905ad87dd22a8056d54082c8800de7efd864ca430d28bb60b8feb",
+          "bytes": 751
+        },
+        "harness": null
+      }
+    ],
+    "meaningful_red": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v44\\red-connected-v02\\stdout.tap",
+      "sha256": "6fad3b0ea532163d309e8045c969c216812728aa1102fb9d29a07898d6aafc6d",
+      "bytes": 2458
+    }
+  },
+  "four_approved_test_only_seams": [
+    "inspectFinalProof synthetic proof",
+    "inspectLocalChecks synthetic proof",
+    "inspectRuntimeEvidence pinned C43 replay",
+    "exact private runtime() sampler in candidate/acceptance-v02/pipeline.mjs using pinned formal-plan-09"
+  ],
+  "limits": {
+    "R3_B": "undetermined",
+    "user_final": "not_run",
+    "approval_expanded": false,
+    "M1_complete": false,
+    "closed_trial_resume": false,
+    "automatic_retries": 0,
+    "original_C43_actual_model_calls": null,
+    "production_readiness": false,
+    "full_production_proof_issued": false,
+    "fresh_environment_probe": false,
+    "current_binary_verified": false,
+    "current_formal_runtime_verified": false,
+    "new_real_execution_grant": false
+  },
+  "remaining_limits": [
+    "Earlier intermediate external harness snapshots are absent, acknowledged, and not reconstructed. Final connected and production-rejection harnesses are completely pinned.",
+    "Full source-specific frozen test contract/proof, fresh runtime verification and applicable authorized preflight/execution binding remain pending.",
+    "Historical C43 transport/runtime and formal-plan-09 runtime replay are local compatibility evidence only; their substitution cannot establish current runtime availability.",
+    "No model evaluation, environment/network probe, authentication access, runtime execution, original/product modification, or GitHub write was performed by this reviewer.",
+    "Quality review and parent final evidence acceptance remain separate next steps."
+  ],
+  "audit_errors": [],
+  "review_completed_at_utc": "2026-12-31T18:18:42.993804+00:00"
+}
