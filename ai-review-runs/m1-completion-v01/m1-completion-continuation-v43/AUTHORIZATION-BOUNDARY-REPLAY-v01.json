@@ -1,0 +1,67 @@
+{
+  "schema_version": "M1-C43-AUTHORIZATION-BOUNDARY-REPLAY-0.1",
+  "status": "confirmed_saved_boundary_mismatch",
+  "scope": "Read-only validator replay; no controller or environment/model invocation",
+  "bound": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\execution-runs\\c43-fixed156-v01\\bound\\coordinates.json",
+    "sha256": "435eb549d1ced8baebcbd81101c463a643b85fb5290f8b464630547baa430497",
+    "bytes": 4709
+  },
+  "grant_ref": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\execution-runs\\c43-fixed156-v01\\evaluation-authorization.json",
+    "sha256": "442b40389ecb6a0f8e6f34a60ad5ceabc2280a5fb27ea20da43f8a6d4c57e906",
+    "bytes": 2508
+  },
+  "current_validator": "passed",
+  "current_schema": "M1-ATTRIBUTION-EVALUATION-AUTHORIZATION-0.1",
+  "legacy_required_schema": "M1-STAGE-EVALUATION-AUTHORIZATION-0.1",
+  "legacy_policy_validator": "rejected",
+  "first_observed_failure": {
+    "code": "ERR_ASSERTION",
+    "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'M1-ATTRIBUTION-EVALUATION-AUTHORIZATION-0.1'\n- 'M1-STAGE-EVALUATION-AUTHORIZATION-0.1'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'M1-ATTRIBUTION-EVALUATION-AUTHORIZATION-0.1'\n- 'M1-STAGE-EVALUATION-AUTHORIZATION-0.1'\n\n    at inspectGrant (file:///<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-stage-execution-binding-v02/binding.mjs:44:27)\n    at inspectRoutingHoldPolicy (file:///<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-meaning-boundary-v01/controller/routing-hold-policy.mjs:32:15)\n    at file:///<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v43/replay-authorization-boundary-v01.mjs:25:5\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:643:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)"
+  },
+  "field_comparison": [
+    {
+      "field": "preparation_coordinates",
+      "current_defined": true,
+      "legacy_defined": true,
+      "equal": true
+    },
+    {
+      "field": "plan_template",
+      "current_defined": true,
+      "legacy_defined": false,
+      "equal": false
+    },
+    {
+      "field": "source_manifest",
+      "current_defined": true,
+      "legacy_defined": true,
+      "equal": true
+    },
+    {
+      "field": "local_proof",
+      "current_defined": true,
+      "legacy_defined": true,
+      "equal": true
+    },
+    {
+      "field": "probe_result",
+      "current_defined": true,
+      "legacy_defined": false,
+      "equal": false
+    }
+  ],
+  "field_comparison_interpretation": "Static shape mismatch; later assertions were not bypassed or executed",
+  "actual_model_calls_in_this_replay": 0,
+  "actual_probe_calls_in_this_replay": 0,
+  "forbidden_attempts": [],
+  "controls_unchanged": true,
+  "evaluation_directory_created": false,
+  "original_execution_retried": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}
