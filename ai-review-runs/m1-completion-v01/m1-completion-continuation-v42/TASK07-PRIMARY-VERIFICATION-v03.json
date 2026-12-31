@@ -1,0 +1,158 @@
+{
+  "schema_version": "M1-TASK07-PRIMARY-VERIFICATION-0.3",
+  "status": "passed_primary_task07_saved_evidence_verification",
+  "pins": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-PINS-v01.json",
+    "sha256": "7e79afe69bedfb064744a3ab98c7ab87335b350f5c8433b45ef559892e75b63b",
+    "bytes": 528069
+  },
+  "freeze": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-FREEZE-v06.json",
+    "sha256": "d5a553b40b9b1d60208971b899a2082ce575421df9e4e977b38dd7c7f86389f0",
+    "bytes": 260571
+  },
+  "final_runs": {
+    "node": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-final-003-all\\result.json",
+      "sha256": "0cd065458bd60aeea67c5bd215e4f592092c53298af09cd0bc14c673ee6d1158",
+      "bytes": 3496
+    },
+    "python": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-final-003-python\\result.json",
+      "sha256": "59b0b0fc79113c3ab2173622870f0d33ae031265bb4d715f79b114f714d4c9c1",
+      "bytes": 1683
+    },
+    "cold_cli": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-cold-cli-final-003\\result.json",
+      "sha256": "0950d77324659758096a24c4ab133b83953d58400f33e426c30a49859353d678",
+      "bytes": 315975
+    }
+  },
+  "counts": {
+    "node_tests": {
+      "tests": 199,
+      "pass": 199,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "python_tests": {
+      "tests": 32,
+      "pass": 32,
+      "fail": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cold_cli_conditions": {
+      "conditions": 6,
+      "pass": 6,
+      "fail": 0
+    }
+  },
+  "guards_verified": 8,
+  "cold_expected_failure_processes": 6,
+  "raw_failure_receipts": 16,
+  "product_cold_call_aggregates": [
+    {
+      "entry": "evaluate",
+      "missing": "source-manifest.json",
+      "actual_model_calls_present": true,
+      "actual_model_calls": null
+    },
+    {
+      "entry": "evaluate",
+      "missing": "prepared-plan.json",
+      "actual_model_calls_present": true,
+      "actual_model_calls": null
+    },
+    {
+      "entry": "evaluate",
+      "missing": "runtime/preparation-inputs.json",
+      "actual_model_calls_present": true,
+      "actual_model_calls": null
+    },
+    {
+      "entry": "prepare-evaluation",
+      "missing": "source-manifest.json",
+      "actual_model_calls_present": false,
+      "actual_model_calls": null
+    },
+    {
+      "entry": "prepare-evaluation",
+      "missing": "prepared-plan.json",
+      "actual_model_calls_present": false,
+      "actual_model_calls": null
+    },
+    {
+      "entry": "prepare-evaluation",
+      "missing": "runtime/preparation-inputs.json",
+      "actual_model_calls_present": false,
+      "actual_model_calls": null
+    }
+  ],
+  "current_sources": 88,
+  "manifest_sources": 626,
+  "source_bindings": 629,
+  "before_snapshots_verified": 80,
+  "prior_external_pins_verified": 226,
+  "protected_originals": 4,
+  "source_binding_is_not_statement_coverage": true,
+  "roles": 8,
+  "unique_node_suites": 1,
+  "inactive_preparation": {
+    "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\execution-runs\\task07-ready-v06\\coordinates.json",
+    "sha256": "1031a974ed9a24829035705ba108e2252446b9940e91aa7f1c15cc198cb48624",
+    "bytes": 5504
+  },
+  "inactive_inspection": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-inspect-ready-v06\\stdout.log",
+    "sha256": "09052b44064b64f68080cb4c5c550a88a612c0b95b2a8c2070bfea8341814046",
+    "bytes": 2441
+  },
+  "preservation": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-PRESERVATION-v04.json",
+    "sha256": "fdcdd784aa8540f2b20a136b5a039bb95029bb2bee73cc9fbd99e3d1ef98034c",
+    "bytes": 5064
+  },
+  "superseded_run_preserved": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-final-001-all\\result.json",
+    "sha256": "12606245c6834cf6312b5b01e1c9cc08ebdb26e56ba78461ae088dd706646896",
+    "bytes": 1550
+  },
+  "superseded_run_call_counts_verified": false,
+  "reviews": {
+    "spec": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-SPEC-HANDOFF-v01.json",
+      "sha256": "c80ccad87c4298fbe0e06c15568d9a7f8877e3f5ecdf6f94157113bfa1907474",
+      "bytes": 37211
+    },
+    "quality": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-QUALITY-HANDOFF-v01.json",
+      "sha256": "6f4a7cd051da0bcc0a2c12f19723e0dababb97eb13b0aea64d4cff1591c22c29",
+      "bytes": 19581
+    }
+  },
+  "unique_descriptor_versions_verified": 1387,
+  "verified_descriptor_inventory_sha256": "5cb555873f2bf77ca05aa32081e80f53ef7f656134f1914683b0f25b452c01b3",
+  "checker": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\verify-task07-primary-v03.py",
+    "sha256": "a3876aee27b6bccc6d36f02ebfaacc69382b75f0af478be4a6d62bc93f1dd7f5",
+    "bytes": 17279
+  },
+  "product_tests_rerun": false,
+  "product_modules_imported": false,
+  "historical_fixture_trees_rehashed": false,
+  "local_product_model_calls": 0,
+  "local_probe_calls": 0,
+  "host_work_usage": "not_measured",
+  "actual_execution_authority": false,
+  "semantic_accuracy_verified": false,
+  "physical_file_symlink_reproduction": "not newly verified; prior EPERM observation retained",
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false,
+  "automatic_retries": 0
+}

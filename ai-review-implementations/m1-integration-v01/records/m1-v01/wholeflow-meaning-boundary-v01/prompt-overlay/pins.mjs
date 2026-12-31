@@ -1,0 +1,2 @@
+export const BINDINGS=Object.freeze({"record_ref":"<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\prompt-overlay\\bindings.json","sha256":"b6a913bd3af32a3f1ba31ceedf1e1b87a034d72561fa99f3be2c84a949973987","bytes":14799});
+export const SOURCE_LOCK=Object.freeze({"record_ref":"<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\prompt-overlay\\source-lock.json","sha256":"0a31a1e18bd2875c7e34076398444e568ae0279e335fbd51599538b1d0fc5fe0","bytes":20279});

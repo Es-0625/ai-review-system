@@ -1,0 +1,418 @@
+{
+  "schema_version": "M1-MEANING-LOCAL-CHECK-CONTRACT-0.1",
+  "scope": "Fixed no-model validation of the final static source; names precede execution, typed roles are not additive runs.",
+  "node": {
+    "files": [
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\policy.test.mjs",
+        "sha256": "e7e7a6b73b5f1bda109f05504add24b1c05ad3fcfeb146fa93ef733b06f9e59a",
+        "bytes": 18568
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\f01-binding.test.mjs",
+        "sha256": "c1d4549c9dc44015eb52a5b62c6f1386ab66ba65d5c2f1c09ee6d7832b8e60c5",
+        "bytes": 29810
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\prompt-wire.test.mjs",
+        "sha256": "6527eb37c6540115f7d9246e22b5961289dcdcb5ee4314a9ddc979aefac15195",
+        "bytes": 34273
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\expectations.test.mjs",
+        "sha256": "078a9587f35c9d93b5d20ce551633710151a4dcf6862d9e1cbf37f0048bf4757",
+        "bytes": 34977
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\report.test.mjs",
+        "sha256": "638ed186a3cf52a9ea30025747bdc7d5c27f4bffda47dd44e593fae36bf9d993",
+        "bytes": 8474
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\fullflow.test.mjs",
+        "sha256": "8fd6eddb7455253febea6b48c270cadff5b03c2471da6d09b0b4609c924014d3",
+        "bytes": 7578
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\control-restoration.test.mjs",
+        "sha256": "fabe2c37680a0fee1f6489fae787057bf94f65c2cc83592e51b5ed813f7bd099",
+        "bytes": 27650
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\runtime-inventory.test.mjs",
+        "sha256": "33d95b34024b9324d2bf293b99401e309a2e421e6dac7f87c1cbc0f4665f3cf6",
+        "bytes": 4357
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\source-closure.test.mjs",
+        "sha256": "59a1f5946a3dda7b2418c0cb9261001fb3ffd11c11f47ee130f3614ae81c75aa",
+        "bytes": 7439
+      },
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\readiness.test.mjs",
+        "sha256": "619ebe58cbf8281d2e5562b9f84b82a5121941c5cf4679c4e9b476773881f717",
+        "bytes": 13489
+      }
+    ],
+    "names": [
+      "CLI rejects extra authority/dependency arguments before any operation",
+      "F01 and answer routing reject misplaced four-role overlay; normal routing stays byte-identical",
+      "F01 envelope binds deterministic boundary-then-J bytes and both exact texts",
+      "F01 prompt rejects wrong role/system/schema/digest/request source and duplicated policy before transport",
+      "F01 prompt wrapper preserves exact input/schema and adds selected SB/J once after original attribution",
+      "J01-J09 bytes and rendered markers/scope/rules match v03 exactly",
+      "N05 and baseline J blocks select exact common source rules and pin the selection",
+      "Task 7 artifacts include protected runtime and inactive preparation entrypoints",
+      "Task 7 inventory is exact and separates source closure from execution authority",
+      "Task4 D16 report rejects an exact N05 pair relabeled as a different slot",
+      "Task4 D16 separately bound SB06 result is preserved and stale binding is excluded",
+      "Task4 P02 baseline only compares an actually reached review branch",
+      "Task4 P02 candidate only compares an actually reached review branch",
+      "Task4 P03 requires the exact F01 meaning pair binding without modifying the meaning",
+      "Task4 X01 baseline only compares an actually reached review branch",
+      "Task4 X01 candidate only compares an actually reached review branch",
+      "Task4 an unknown extra checkpoint cannot be smuggled alongside the applicable checkpoint",
+      "Task4 applied table has only the approved P03, P02 and X01 enum comparisons",
+      "Task4 baseline a caller-authored slot label is not saved ownership evidence",
+      "Task4 baseline active checkpoint set must equal the saved outcome context",
+      "Task4 baseline copied conversation bytes outside its owned slot do not substitute",
+      "Task4 baseline exact saved R1 control cannot be attributed to scheduled R2 or R3",
+      "Task4 baseline forged factory turn context cannot reuse the real generation wire",
+      "Task4 baseline missing execution evidence never adds an eligible denominator",
+      "Task4 baseline stale real transport evidence is excluded before field access",
+      "Task4 baseline stale saved conversation descriptor is excluded",
+      "Task4 baseline successful binding retains the consumed saved execution references",
+      "Task4 changed supplied output or stored subject bytes cannot be scored",
+      "Task4 checker source drift fails closed without rewriting the source",
+      "Task4 checker tables are absent from every existing model-facing source",
+      "Task4 exact old subjects retain narrow confirmations and new output paths inherit none",
+      "Task4 exact source records and checkpoint arrivals are checked before stage lookup",
+      "Task4 historical F01 evidence retains its exact validated request and raw references",
+      "Task4 historical F01 meaning and request must bind the declared pair and original family",
+      "Task4 historical baseline rejects a foreign pair, wrong family or missing reader context",
+      "Task4 historical baseline uses validated understanding and retains its saved reader chain",
+      "Task4 keeps the real P03 historical mismatch separate from applied match",
+      "Task4 local no-model guard and unchanged invariants are recorded",
+      "Task4 missing eligible field is mismatch and zero eligible gives a null rate",
+      "Task4 missing historical meaning or F01 request is an explicit provenance failure",
+      "Task4 missing source refs and unsupported case give explicit exclusions",
+      "Task4 new D16 keeps its own first action, raw three values and no inherited gold",
+      "Task4 output input hash and cross-slot identities are exact",
+      "Task4 real P02 candidate and baseline after-A04 outputs bind to their original sources",
+      "Task4 rejects baseline review verdicts or changed understanding as historical row substitutes",
+      "Task4 rejects foreign or changed F01 historical rows before comparison or sidecar reporting",
+      "Task4 separate sidecar metrics retain historical failure and independent applied denominator",
+      "Task4 sidecar permits distinct N05 outer and validated F01 historical pairs at the same slot",
+      "Task4 wrong input hash, checkpoint, arm, plan and case binding never applies",
+      "Task4 zero eligible sidecar rates remain null with explicit unsupported-case exclusion",
+      "Task5 collector reaches X01 and refuses missing baseline ownership as zero eligible",
+      "Task5 collector reaches an eligible P02 field using exact prior execution ownership",
+      "Task5 collector records invalid historical context separately from the intact applied subject",
+      "Task5 current F01 M06 violation blocks N05 and leaves every later slot not_run",
+      "Task5 current pause and simulation credentials cannot authorize live dispatch",
+      "Task5 final boundary rechecks consumed raw references without refreshing pins",
+      "Task5 final replay rejects Markdown changed outside the diagnostic suffix",
+      "Task5 final replay rejects a freshly pinned but falsely edited sidecar",
+      "Task5 generic format failure stays blocked and is never reused",
+      "Task5 inspection worker retains data-only arguments and imports the new runner",
+      "Task5 main JSON and Markdown link the immutable base report and separate sidecar denominators",
+      "Task5 missing historical meaning remains explicitly unavailable with its original reason",
+      "Task5 preserved terminal capacity receipt permits next slot while uncertain receipt remains blocked",
+      "Task5 saved F01 diagnostic refuses an omitted current policy envelope",
+      "Task5 trustworthy final N05 quality failure preserves raw report, blocks adoption and advances independent slots",
+      "Task5 verified routing hold preserves its separate continuation receipt",
+      "Task5 wiring rejects substitution of the historical plan for the new fixed prepared plan",
+      "Task7 Worker URL and process-selected helpers cannot be omitted or substituted in the source closure",
+      "Task7 closure contains each literal reused import and exact generated policy checker materials",
+      "Task7 cold guard requires complete consistent counters verified flags and evaluator observations",
+      "Task7 component inventory pins every current owned source exactly and excludes only evidence",
+      "Task7 computed import sites and configuration material containers have bounded exact declarations",
+      "Task7 entry-specific cold failure output preserves exact receipts and rejects missing extra or changed bytes",
+      "Task7 exact plan comparison rejects changes beyond pinned new bindings",
+      "Task7 final source closure includes runtime adapters and retains exact external pins without hash cycles",
+      "Task7 final source closure is explicit and does not confer execution authority",
+      "Task7 fixed guard types reject empty missing and nonzero evidence instead of inferring zero calls",
+      "Task7 inactive preparation creates two paused controls and refuses duplicate or foreign runs",
+      "Task7 local build entrypoint exposes only explicit directory and pinned evidence arguments",
+      "Task7 missing final proof binding blocks before creating a run directory",
+      "Task7 mixed stdout retains exact byte offsets and validates failure receipts separately",
+      "Task7 model-facing generator import graphs do not import checker expectations",
+      "Task7 proof commands must exactly match the frozen executable arguments and working directory",
+      "Task7 readiness requires exact source plan inventory and non-authorizing evidence binding",
+      "Task7 runtime read evidence requires exact selected binary binding without invocation",
+      "Task7 source and prepared-plan references are independently fixed without execution authority",
+      "Task7 static source layers exclude future proof and retain exact checker plan binding",
+      "a redirected downstream report directory fails inside protection and still restores",
+      "actual immutable C40 boundary invokes each callback once and preserves exact compound failures",
+      "actual transport factory stores and returns the exact new F01 wire binding with one invocation",
+      "asynchronous Writable callback/EPIPE restores preparation and cannot escape the boundary",
+      "baseline clarifying: full understanding schema and review-only eight-criterion contract survive unchanged",
+      "baseline review: full understanding schema and review-only eight-criterion contract survive unchanged",
+      "baseline: base and outer slot readers bind exact new prompt/F01 traces and reject substituted slot evidence",
+      "baseline_generation: actual synthetic wire, snapshot, stored trace and replay bind exact package and payload",
+      "baseline_meaning: actual synthetic wire, snapshot, stored trace and replay bind exact package and payload",
+      "bound plan count is validated as 156 and never replaced with a regression constant",
+      "bound request removes to the exact original serializer without modifying any original field",
+      "candidate: base and outer slot readers bind exact new prompt/F01 traces and reject substituted slot evidence",
+      "capture binds original wholeflow permission-null control through separately pinned coordinates",
+      "capture refuses a junction redirect of its owned record directory",
+      "capture refuses a same snapshot/live path and coherent-looking redirected target",
+      "capture rejects a hard-linked live target instead of binding mutable snapshot aliases",
+      "capture rejects stale coordinates descriptor before touching live control",
+      "capture rejects stale initial descriptor before touching live control",
+      "capture rejects stale snapshot descriptor before touching live control",
+      "capture rejects stale source-binding descriptor before touching live control",
+      "changed downstream plan bytes cannot prevent restoration of a bound active control",
+      "changed downstream source bytes cannot prevent restoration of a bound active control",
+      "conversation connects the new F01 session and retains original N05/baseline imports",
+      "current control failure retains raw evidence and keeps the semantic gate unavailable",
+      "current policy and role-text drift block both inspection and pre-dispatch without rewriting protected sources",
+      "current shared policy, prompt bindings and source facade remain connected after runtime metadata extension",
+      "current-control revocation is checked before the single evaluator invocation",
+      "every public render rejects observed source or manifest drift without mutating originals",
+      "exclusive start collision leaves the previous record and prevents another evaluator invocation",
+      "factory rejects missing/duplicate envelopes before any dispatch and records the failed invocation",
+      "four role blocks use exact shared policy and original evidence direction with unchanged source schemas",
+      "full F01 session blocks output adoption after current dispatch control failure",
+      "full F01 session blocks output adoption after generation schema failure",
+      "full F01 session blocks output adoption after meaning transport failure",
+      "full F01 session blocks output adoption after meaning undetermined",
+      "initialized signal listeners are removed when later readiness rejects",
+      "integrated prompt summary retains exact original/trace/attribution relationships",
+      "invalid exported API signal fails inside protection and restores without evaluator or listener leak",
+      "late preparation cancellation after awaited output preserves compound restoration failure without rewriting history",
+      "late preparation cancellation after awaited output restores original control without rewriting history",
+      "main factory composes Task2 F01 wrapper and Task3 inner overlay without duplicate policy",
+      "malformed/missing/duplicate/unknown policy structures fail closed",
+      "meaning undetermined retains raw evidence and keeps the semantic gate unavailable",
+      "missing and wrong allocation context reject while original optional N05 turn context remains supported",
+      "missing, changed, extra and duplicated policy envelopes and changed base bindings reject",
+      "model views have no ledger, future case answers, private paths, or cross-role schema additions",
+      "module import is read-only under the no-model preload",
+      "n05_generation: actual synthetic wire, snapshot, stored trace and replay bind exact package and payload",
+      "n05_meaning: actual synthetic wire, snapshot, stored trace and replay bind exact package and payload",
+      "new prepared plan preserves original 26 cases, 156 schedule, answer ledger and policies",
+      "one synthetic condition across M02 and M05 stays one blocked turn, not two independent failures",
+      "original current-control cancellation and late transport failure retain receipts with zero retry",
+      "preparation activation-partial failure restores inactive bytes and exact cause",
+      "preparation bound-inspection failure restores inactive bytes and exact cause",
+      "preparation honors a valid early abort before activation or publication",
+      "preparation options failure restores inactive bytes and exact cause",
+      "preparation output failure restores inactive bytes and exact cause",
+      "preparation readiness failure restores inactive bytes and exact cause",
+      "preparation writer initialization failure preserves a subsequent restoration error",
+      "prepare awaits asynchronous inspectBound rejection and preserves its exact cause",
+      "prepare awaits asynchronous inspectReady rejection and preserves its exact cause",
+      "prepare awaits successful asynchronous readiness and bound inspection",
+      "prepare record writer EACCES after trusted capture restores with no evaluator or listener leak",
+      "private binding identifies original attribution content and the new exact policy/renderers",
+      "private provenance and original contracts remain byte-identical",
+      "production preparation and entrypoint imports are inert and fail closed without Task7 evidence",
+      "record writer rejects code root, old directory, and previous run files",
+      "recorded numeric counts are used without substituting planned counts",
+      "response schema failure retains raw evidence and keeps the semantic gate unavailable",
+      "restoration does not rewrite already restored bytes",
+      "role renderer combines one SB block and meaning-only J blocks without duplication",
+      "row-status adapter: baseline clarifying retains meaningful full response and rejects row enum substitution",
+      "row-status adapter: baseline review retains meaningful full response and rejects row enum substitution",
+      "row-status adapter: baseline_meaning maps common J02 terminology to actual model row enums",
+      "row-status adapter: n05_meaning maps common J02 terminology to actual model row enums",
+      "row-status adapter: original candidate validator rejects provisionally_aligned in a fully bound verdict row",
+      "run authorization failure stays within one invocation and restores",
+      "run awaits asynchronous inspectBound rejection and preserves its exact cause",
+      "run awaits asynchronous inspectReady rejection and preserves its exact cause",
+      "run awaits successful asynchronous readiness and bound inspection",
+      "run cancel failure stays within one invocation and restores",
+      "run completion failure stays within one invocation and restores",
+      "run evaluation failure stays within one invocation and restores",
+      "run options failure stays within one invocation and restores",
+      "run output failure stays within one invocation and restores",
+      "run preserves primary, completion, restoration and result failures in phase order",
+      "run readiness failure stays within one invocation and restores",
+      "run record writer EACCES after trusted capture restores with no evaluator or listener leak",
+      "run result-inspection failure stays within one invocation and restores",
+      "run result-write failure stays within one invocation and restores",
+      "run start failure stays within one invocation and restores",
+      "run uses exactly one bound evaluation, recorded count remains null, then restores",
+      "run writer initialization, completion, restore, result-record and output failures preserve the first cause",
+      "saved effective instructions, raw input, raw output and raw receipt mutation reject replay",
+      "semantic evaluation and saved response recheck use the bound policy without another call",
+      "session policy boundary blocks late policy drift before a delivery sink can run",
+      "session policy boundary permits healthy no_new_input reuse with exact evidence and no new model call",
+      "session policy boundary preserves current cancel priority over policy drift on reuse",
+      "session policy boundary preserves current pause priority over policy drift on reuse",
+      "session policy boundary records initial policy failure before any model or delivery call",
+      "session policy boundary rejects policy drift before no_new_input reuse and preserves failed evidence",
+      "session policy boundary rereads exact accepted request bytes before no_new_input reuse",
+      "six frozen roles route the single SB definitions exactly once",
+      "stored context wrong role, turn, index, missing and duplicate entries cannot substitute for final traces",
+      "successful preparation retains activation only after successful output",
+      "synthetic M02 violation remains an intermediate F01 adoption block",
+      "synthetic M05 violation remains an intermediate F01 adoption block",
+      "synthetic M06 violation remains an intermediate F01 adoption block",
+      "target hard-link introduced after capture blocks unsafe restore and keeps authorization unknown",
+      "transport late-output failure retains raw evidence and keeps the semantic gate unavailable",
+      "valid JSON with changed source bytes cannot acquire the pinned policy identity",
+      "wrong system, role, schema, input digest and duplicated policy reject before synthetic dispatch"
+    ],
+    "expected_failure_receipts": 16,
+    "cwd": "<WORKSPACE>",
+    "command": [
+      "node",
+      "--import",
+      "file:///<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-attribution-preflight-v01/tests/no-model.mjs",
+      "--test",
+      "--test-isolation=none",
+      "--test-reporter=tap",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\policy.test.mjs",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\f01-binding.test.mjs",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\prompt-wire.test.mjs",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\expectations.test.mjs",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\report.test.mjs",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\fullflow.test.mjs",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\control-restoration.test.mjs",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\runtime-inventory.test.mjs",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\source-closure.test.mjs",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\readiness.test.mjs"
+    ],
+    "guards": [
+      {
+        "path": "f01/no-model-guard.json",
+        "kind": "task02"
+      },
+      {
+        "path": "no-model-guard.json",
+        "kind": "task03"
+      },
+      {
+        "path": "task04-no-model-guard.json",
+        "kind": "task04"
+      },
+      {
+        "path": "task05-no-model-guard.json",
+        "kind": "task05"
+      },
+      {
+        "path": "task06-node-no-model-guard.json",
+        "kind": "task06_node"
+      },
+      {
+        "path": "task06-inventory-no-model-guard.json",
+        "kind": "task06_inventory"
+      },
+      {
+        "path": "task07-no-model-guard.json",
+        "kind": "task07"
+      }
+    ]
+  },
+  "python": {
+    "files": [
+      {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\execute-once.test.py",
+        "sha256": "29878653534572edd9f95367e79e474f00d6b91da61ce560382eac1ca0ccfdb4",
+        "bytes": 14484
+      }
+    ],
+    "names": [
+      "test_already_restored_parent_does_not_write",
+      "test_capture_wholeflow_without_invented_regression_fields",
+      "test_child_nonzero_preserved_without_retry",
+      "test_code_root_and_closed_original_directory_rejected",
+      "test_corrupt_coordinates_rejected_without_target_write",
+      "test_corrupt_initial_descriptor_rejected_without_target_write",
+      "test_corrupt_snapshot_rejected_without_target_write",
+      "test_failure_close_child_nonzero",
+      "test_failure_command",
+      "test_failure_command_failure_record",
+      "test_failure_restore_only",
+      "test_failure_result_restore_record",
+      "test_failure_result_save",
+      "test_failure_spawn_baseexception",
+      "test_failure_spawn_both_closes",
+      "test_failure_spawn_closes_restore_record",
+      "test_failure_stderr_close",
+      "test_failure_stderr_close_failure_record",
+      "test_failure_stderr_open",
+      "test_failure_stdout_close",
+      "test_failure_stdout_failure_record",
+      "test_failure_stdout_open",
+      "test_import_has_no_process_or_write_effects",
+      "test_linked_target_introduced_after_capture_is_not_restored",
+      "test_linked_target_rejected_without_touching_snapshot",
+      "test_mismatched_target_rejected_without_write",
+      "test_node_and_parent_capture_same_saved_binding",
+      "test_preservation_file_path_validation_precedes_its_read",
+      "test_repeated_invocation_cannot_overwrite_prior_files",
+      "test_snapshot_target_same_path_rejected",
+      "test_stale_downstream_plan_does_not_block_parent_restore",
+      "test_success_raw_logs_command_and_one_child"
+    ],
+    "cwd": "<WORKSPACE>",
+    "command": [
+      "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-X",
+      "utf8",
+      "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\execute-once.test.py"
+    ],
+    "guards": [
+      {
+        "path": "task06-python-no-model-guard.json",
+        "kind": "python"
+      }
+    ]
+  },
+  "cold_cli": {
+    "conditions": [
+      {
+        "entry": "evaluate",
+        "missing": "source-manifest.json"
+      },
+      {
+        "entry": "evaluate",
+        "missing": "prepared-plan.json"
+      },
+      {
+        "entry": "evaluate",
+        "missing": "runtime/preparation-inputs.json"
+      },
+      {
+        "entry": "prepare-evaluation",
+        "missing": "source-manifest.json"
+      },
+      {
+        "entry": "prepare-evaluation",
+        "missing": "prepared-plan.json"
+      },
+      {
+        "entry": "prepare-evaluation",
+        "missing": "runtime/preparation-inputs.json"
+      }
+    ],
+    "entrypoints": {
+      "evaluate": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\entrypoint\\evaluate.mjs",
+        "sha256": "b4afe83c723ac0714bf696c993f5b40137916c0e5fcde2f37f0a647d82906d51",
+        "bytes": 411
+      },
+      "prepare-evaluation": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\entrypoint\\prepare-evaluation.mjs",
+        "sha256": "b6cacce6462c6e0f399618a18787abc9f0c535510454c5420843f1b811a02f4f",
+        "bytes": 433
+      }
+    },
+    "preload": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v41\\TASK06-COLD-CLI-PRELOAD-v02.mjs",
+      "sha256": "31d9ca3c7d77ed39264222fda440fcc6f45de2bdfcde5edf3e5c04bad4ceb210",
+      "bytes": 3417
+    },
+    "guard": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-preflight-v01\\tests\\no-model.mjs",
+      "sha256": "57e2b61992406cd2c21f346bd2bda29293fd6532609e142f422fdb9b7cb9419d",
+      "bytes": 1068
+    },
+    "cwd": "<WORKSPACE>"
+  },
+  "automatic_retries": 0,
+  "actual_execution_authority": false
+}

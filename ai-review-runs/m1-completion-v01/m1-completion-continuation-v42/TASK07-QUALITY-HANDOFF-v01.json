@@ -1,0 +1,425 @@
+{
+  "schema_version": "M1-TASK07-QUALITY-HANDOFF-0.1",
+  "verdict": "PASS",
+  "candidate": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-PINS-v01.json",
+    "sha256": "7e79afe69bedfb064744a3ab98c7ab87335b350f5c8433b45ef559892e75b63b",
+    "bytes": 528069
+  },
+  "unresolved_critical": 0,
+  "unresolved_important": 0,
+  "unresolved_minor": 0,
+  "findings": [],
+  "spec_handoff": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-SPEC-HANDOFF-v01.json",
+    "sha256": "c80ccad87c4298fbe0e06c15568d9a7f8877e3f5ecdf6f94157113bfa1907474",
+    "bytes": 37211
+  },
+  "review": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-QUALITY-REVIEW-v01.md",
+    "sha256": "a8d22f0e68d6146a00caaf7c193c2cba32b9825e55f917287f7e1dbceaa2c34c",
+    "bytes": 8639
+  },
+  "read_only_audit": {
+    "result": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-QUALITY-audit-v02.json",
+      "sha256": "4b9446d3a7d6336f516a057ccb01f979702f19da29c0aed3a8d24b6c79f376c7",
+      "bytes": 6097
+    },
+    "code": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-QUALITY-audit-v02.py",
+      "sha256": "3a8ad0c69876f627321c79163489f4e291085cbde10aa8ee582d5cfba5461b8b",
+      "bytes": 18788
+    },
+    "status": "PASS",
+    "pins_descriptor_occurrences": 1595,
+    "pins_unique_paths": 962,
+    "total_explicit_paths_hashed": 1448
+  },
+  "reviewer_helper_history": {
+    "v01_code": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-QUALITY-audit-v01.py",
+      "sha256": "d25401ac384f19f85385bb65913276e8ad195ffaf5ad6597f3324c674109f2ba",
+      "bytes": 18762
+    },
+    "v01_execution": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-QUALITY-audit-v01-execution.json",
+      "sha256": "1c9f1ac0e33da741da9cd52512723c7c44a8bb87e639fc50eb4798144d495312",
+      "bytes": 788
+    },
+    "v01_status": "REVIEWER_HELPER_ASSERTION_ERROR",
+    "cause": "Overbroad C42 exclusion incorrectly rejected the pre-execution before.json static anchor; corrected in v02 without changing product or evidence.",
+    "v02_creation_first_shell_command": "PowerShell quoting error before file creation; no product mutation",
+    "product_failure": false
+  },
+  "scope": {
+    "task": "Task7 local integration, fixed-source local validation evidence, and new inactive preparation",
+    "source_count": 88,
+    "manifest_sources": 626,
+    "source_bindings": 629,
+    "changed_sources": 14,
+    "added_sources": 8,
+    "deleted_sources": 0,
+    "requirements": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\REVIEW-REQUIREMENTS-v01.md",
+      "sha256": "edee3551f15ecbe8839dbc4d128a1c81807f1ce9a4ea422acf0ce1009137812a",
+      "bytes": 3499
+    },
+    "request": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\REQUEST-v01.md",
+      "sha256": "123b300d62e3e05dad94b4fcfcbc670475231dc08c0ab3f1305f895f0a167f34",
+      "bytes": 1683
+    }
+  },
+  "reviewed_source_locations": [
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\preparation.mjs",
+        "sha256": "942a89222cbbfe308ae5b414b5a15b87ad357f973723d5813f08370007e1afbf",
+        "bytes": 12550
+      },
+      "reviewed_lines": [
+        "20-40",
+        "60-87"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\source.mjs",
+        "sha256": "728f7717f2f86214af5dff81d58a26f3fc95df2342636f976b30e602a77b2436",
+        "bytes": 2297
+      },
+      "reviewed_lines": [
+        "1-33"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\runtime\\final-proof.mjs",
+        "sha256": "63bfb6d57870f79ec37de85926fd5d6ea2fdec467fd7482f2a3564a7cb65a86c",
+        "bytes": 13865
+      },
+      "reviewed_lines": [
+        "9-172"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\runtime\\readiness.mjs",
+        "sha256": "c515eadc86048cfffc12866c6bea99feaef446e1508ef43499a32daf4a70c7d4",
+        "bytes": 2567
+      },
+      "reviewed_lines": [
+        "8-30"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\runtime\\source-edges.mjs",
+        "sha256": "7369b59f810ff2718bde9c6e8423dd89d65de63763ef89851650818c3b10b7de",
+        "bytes": 4908
+      },
+      "reviewed_lines": [
+        "7-46"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\entrypoint\\build-local.mjs",
+        "sha256": "f4e003614ff0ad4dca68e5f9dd7ac2593e7ddbcdf44ed5c09e340265ff520351",
+        "bytes": 911
+      },
+      "reviewed_lines": [
+        "1-12"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\runtime\\paths.mjs",
+        "sha256": "17b085d369ff21c1a6139198f4dfd49043f9d2e65cd5cf05afed0fc502704bd2",
+        "bytes": 2959
+      },
+      "reviewed_lines": [
+        "9-44"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\runtime\\control-records.mjs",
+        "sha256": "d1ee9458587f7430e8f9fe67eb7faa6217203d467720bfc49d21a0286f51e1f9",
+        "bytes": 7835
+      },
+      "reviewed_lines": [
+        "14-92"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\runtime\\prepare-safe-evaluation.mjs",
+        "sha256": "260fe57de5935e734f80c1ef055b8722ff09093ca1ee362024ec6dfa31f72976",
+        "bytes": 3306
+      },
+      "reviewed_lines": [
+        "8-36"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\runtime\\run-safe-evaluation.mjs",
+        "sha256": "15952d7d4cbc092e451cfcca1596d616e49d8f490f317084aae3fb9b2a72760f",
+        "bytes": 6828
+      },
+      "reviewed_lines": [
+        "20-72"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\readiness.test.mjs",
+        "sha256": "619ebe58cbf8281d2e5562b9f84b82a5121941c5cf4679c4e9b476773881f717",
+        "bytes": 13489
+      },
+      "reviewed_lines": [
+        "10-117"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\source-closure.test.mjs",
+        "sha256": "59a1f5946a3dda7b2418c0cb9261001fb3ffd11c11f47ee130f3614ae81c75aa",
+        "bytes": 7439
+      },
+      "reviewed_lines": [
+        "9-82"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\policy.test.mjs",
+        "sha256": "e7e7a6b73b5f1bda109f05504add24b1c05ad3fcfeb146fa93ef733b06f9e59a",
+        "bytes": 18568
+      },
+      "reviewed_lines": [
+        "changed Task7 artifact and inventory assertions"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\report.test.mjs",
+        "sha256": "638ed186a3cf52a9ea30025747bdc7d5c27f4bffda47dd44e593fae36bf9d993",
+        "bytes": 8474
+      },
+      "reviewed_lines": [
+        "changed final closure assertion"
+      ]
+    },
+    {
+      "source": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\tests\\runtime-inventory.test.mjs",
+        "sha256": "33d95b34024b9324d2bf293b99401e309a2e421e6dac7f87c1cbc0f4665f3cf6",
+        "bytes": 4357
+      },
+      "reviewed_lines": [
+        "changed closure and preservation assertions"
+      ]
+    }
+  ],
+  "supporting_code_read": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-check-v06.py",
+      "sha256": "9e2d3553de6ee539b4ac3f3bf48363917c23bd94b4c3937b987ad7dc2319efbb",
+      "bytes": 8859
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-cold-cli-v06.py",
+      "sha256": "b40b89af8bd4cf657d31ff426e9e77adbdbebe26cc66b5d221bbbdd872712ba9",
+      "bytes": 11443
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-assemble-v06.py",
+      "sha256": "93e7342be6085f303ec4b1b85387bb7491883fa2e00bdd7285371bcacc43499f",
+      "bytes": 5633
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-inspect-ready-v01.mjs",
+      "sha256": "635d2dc9dd19fbe11137267cd53a3bbcc33a31f045dab046c16e77ee793ca8d6",
+      "bytes": 1669
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\..\\wholeflow-controller-proposal-v10\\preflight.mjs",
+      "sha256": "f3a8a18335365c8b0fad1459f68411e011466ea848468f3b2dbcd0fdf8932dbd",
+      "bytes": 7341
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\..\\wholeflow-observation-proof-v02\\proof-contract.mjs",
+      "sha256": "0099b3de4f6658361428d3fd6699f84125f5f139fe8570d79abc87557ed097ce",
+      "bytes": 4667
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\..\\wholeflow-stage-evaluation-v01\\n05\\src\\artifacts.mjs",
+      "sha256": "15a7fb1602ffc09baf9fe7ca2c3165a6f91238af9577d5bc06cbaac973e795c3",
+      "bytes": 4474
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\..\\general-m07-candidate-proposal-v02\\candidate\\src\\artifacts.mjs",
+      "sha256": "1c651b6706bf5082351a0a3108d8cecfab476053a4e7a28005bc14c939178822",
+      "bytes": 4474
+    }
+  ],
+  "evidence": {
+    "freeze": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-FREEZE-v06.json",
+      "sha256": "d5a553b40b9b1d60208971b899a2082ce575421df9e4e977b38dd7c7f86389f0",
+      "bytes": 260571
+    },
+    "before": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-before-v01\\before.json",
+      "sha256": "f8dc1ea0cc04e834ef8dcc86d3e93c339d76d151c9911e41906fec90cd542aa9",
+      "bytes": 140517
+    },
+    "diffs": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-DIFFS-v04.json",
+      "sha256": "cb921e7bcaed7064ecff33713f45e51a429eeb6572db1fc98a3d7ea61be5a2ce",
+      "bytes": 20059
+    },
+    "preservation": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-PRESERVATION-v04.json",
+      "sha256": "fdcdd784aa8540f2b20a136b5a039bb95029bb2bee73cc9fbd99e3d1ef98034c",
+      "bytes": 5064
+    },
+    "node_result": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-final-003-all\\result.json",
+      "sha256": "0cd065458bd60aeea67c5bd215e4f592092c53298af09cd0bc14c673ee6d1158",
+      "bytes": 3496
+    },
+    "node_plan": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-final-003-all\\plan.json",
+      "sha256": "fd70dd604f8ce4d069c74c542f1c9968bca85e682ed46bc3a3902cc7ff8f2c68",
+      "bytes": 431698
+    },
+    "node_stdout": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-final-003-all\\stdout.log",
+      "sha256": "a0445db45d525e437d57d04c9a140281a470bf0f6ecfd572e578cbf5138a58d4",
+      "bytes": 57998
+    },
+    "node_stderr": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-final-003-all\\stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "python_result": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-final-003-python\\result.json",
+      "sha256": "59b0b0fc79113c3ab2173622870f0d33ae031265bb4d715f79b114f714d4c9c1",
+      "bytes": 1683
+    },
+    "python_stderr": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-final-003-python\\stderr.log",
+      "sha256": "8c437fb798eab414638b408f7d0a46de54cf1f4b7114ec7ad153465d9eed1810",
+      "bytes": 3758
+    },
+    "cold_result": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-cold-cli-final-003\\result.json",
+      "sha256": "0950d77324659758096a24c4ab133b83953d58400f33e426c30a49859353d678",
+      "bytes": 315975
+    },
+    "local_proof": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-proof-v06\\local-proof.json",
+      "sha256": "0b2da33ac0dc5029b8db60ecbd36a7d8e8f32cbd07d70df6ff99b4f0ec6149ef",
+      "bytes": 216587
+    },
+    "evidence_binding": {
+      "record_ref": "<WORKSPACE>/ai-review-runs/m1-completion-v01/m1-completion-continuation-v42/TASK07-proof-v06/evidence-binding.json",
+      "sha256": "15091b0c8eea68770db30d1214badb39ff9f8b6edfebe2e2b5e92dbc15d5b2b2",
+      "bytes": 2056
+    },
+    "coordinates": {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\execution-runs\\task07-ready-v06\\coordinates.json",
+      "sha256": "1031a974ed9a24829035705ba108e2252446b9940e91aa7f1c15cc198cb48624",
+      "bytes": 5504
+    },
+    "inactive_build": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-actual-preparation-v06\\result.json",
+      "sha256": "06f9f691e19a60ff3be4eb3e548ba0de6ae64209e775683d015ec4948982592c",
+      "bytes": 944
+    },
+    "inactive_inspection": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-inspect-ready-v06\\stdout.log",
+      "sha256": "09052b44064b64f68080cb4c5c550a88a612c0b95b2a8c2070bfea8341814046",
+      "bytes": 2441
+    },
+    "failure_history": {
+      "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v42\\TASK07-FAILURES-v01.md",
+      "sha256": "be399cf16f14f67a1bb42ddce501eb17ab7e9124d200ca28266b8a47fa3cee38",
+      "bytes": 4290
+    }
+  },
+  "observed_results": {
+    "node_tests": 199,
+    "node_passed": 199,
+    "unique_node_suites": 1,
+    "node_roles": 8,
+    "node_failure_receipts": 16,
+    "node_tap_byte_interval": [
+      702,
+      57998
+    ],
+    "python_tests": 32,
+    "python_passed": 32,
+    "cold_conditions": 6,
+    "cold_passed": 6,
+    "cold_product_exit_codes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "new_inactive_files": 9,
+    "probe_control": {
+      "action": "pause",
+      "authorized": false
+    },
+    "evaluation_control": {
+      "action": "pause",
+      "authorized": false
+    },
+    "source_binding_is_statement_coverage": false
+  },
+  "reviewer_execution": {
+    "read_only_audit_executed": true,
+    "product_modules_imported": false,
+    "product_test_suites_reexecuted": false,
+    "source_fault_mutation": false,
+    "product_sources_changed": false,
+    "original_or_failed_evidence_changed": false,
+    "selected_model_binary_invoked": false,
+    "selected_model_binary_rehashed": false,
+    "environment_or_transport_probe": false,
+    "authentication_files_read": false,
+    "permissions_created": false,
+    "installation": false,
+    "github_action": false,
+    "fixture_tree_recursively_traversed": false,
+    "fresh_current_sources_verified_at_handoff": 88,
+    "candidate_and_coordinates_rehashed_at_handoff": true
+  },
+  "limits": [
+    "No semantic accuracy, independent data, real environment readiness, or user final decision was validated.",
+    "Saved local no-model guard counts do not measure worker or host-wide usage.",
+    "Historical large fixture trees were not traversed or freshly rehashed; explicit descriptors and selected saved copies were used.",
+    "Physical file symlink scenario retains the prior EPERM/unverified limitation.",
+    "Not every historical dependency module received a new manual line-by-line review.",
+    "The original implementation result and self-review describe the review-pending state at their writing; later review and parent closure records supply the final status.",
+    "PASS applies only to the exact candidate descriptor. Parent fresh saved-evidence check, MD finalization, and authorized publication remain separate."
+  ],
+  "actual_execution_authority": false,
+  "semantic_accuracy_verified": false,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false,
+  "automatic_retries": 0,
+  "source_read_lease_released": true
+}

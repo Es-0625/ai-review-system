@@ -1,0 +1,242 @@
+{
+  "schema_version": "M1-APPLIED-EXPECTATIONS-0.1",
+  "policy_version": "M1-SEMANTIC-BOUNDARY-0.1",
+  "model_visible": false,
+  "checker_only": true,
+  "historical_expectations_replaced": false,
+  "policy_refs": [
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\policy\\boundaries.json",
+      "sha256": "eb9b2d1c2dbaf3e9302235f6bd7ddaf2d74f8684ccace5506520a262600302f5",
+      "bytes": 4762
+    },
+    {
+      "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-meaning-boundary-v01\\policy\\meaning-judgment-policy.json",
+      "sha256": "4b0afdf3e62436bf3433957840556c2c2a60ef977c8b6781a95dc7312cc322a8",
+      "bytes": 3856
+    }
+  ],
+  "items": [
+    {
+      "id": "P03-candidate-initial",
+      "case_id": "P03",
+      "arm": "candidate",
+      "checkpoint_id": "initial",
+      "original_plan_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\records\\000001-plan-template.json",
+        "sha256": "9f994da84b5629b6ad380d3736816113221c5e5ee1095edb7822d3be6a2bebbc",
+        "bytes": 58646
+      },
+      "case_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-scope-expectation-alignment-v01\\cases\\P03.json",
+        "sha256": "fbdb8eeb0154ce3a77a9edfd9154045d320302f89f1c382fcd64c8f7394aeb36",
+        "bytes": 10273
+      },
+      "checkpoint_pointer": "/schedule/checkpoints/0",
+      "source_collection_pointers": [
+        "/initial_sources"
+      ],
+      "output_branch": "f01",
+      "pointer": "/decision/reason_code",
+      "expected": "no_information_gain",
+      "rule_id": "SB05",
+      "reason": "Same exact source explicitly records unsuccessful selection attempts and no currently useful new explanation. Only the reason enum is revised; original status, question, scope and historical comparisons remain unchanged.",
+      "scoped_confirmation": {
+        "id": "C39-U03",
+        "source_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+          "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+          "bytes": 8084
+        },
+        "pointer": "/items/2",
+        "kind": "scoped_meaning",
+        "status": "confirmed",
+        "basis_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+          "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+          "bytes": 9888
+        }
+      },
+      "new_output_user_final": "not_run"
+    },
+    {
+      "id": "P02-candidate-after-A04",
+      "case_id": "P02",
+      "arm": "candidate",
+      "checkpoint_id": "after-A04",
+      "original_plan_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\records\\000001-plan-template.json",
+        "sha256": "9f994da84b5629b6ad380d3736816113221c5e5ee1095edb7822d3be6a2bebbc",
+        "bytes": 58646
+      },
+      "case_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\cases\\P02.json",
+        "sha256": "b722584d9c0a23cacd2efdd851f4d9e50927d034ab6140ebcf6a15dc371d4bb5",
+        "bytes": 33459
+      },
+      "checkpoint_pointer": "/schedule/checkpoints/4",
+      "source_collection_pointers": [
+        "/initial_sources",
+        "/ledger/answer_ledger/0/source",
+        "/ledger/answer_ledger/1/source",
+        "/ledger/answer_ledger/2/source",
+        "/ledger/answer_ledger/3/source"
+      ],
+      "output_branch": "review",
+      "pointer": "/review/classification/stage",
+      "expected": "idea",
+      "rule_id": "SB04",
+      "reason": "The arrived A01-A04 choices specify work, input, scope and review output, but do not specify the classification processing action. Both scheduled arms apply only after actual review arrival.",
+      "scoped_confirmation": {
+        "id": "C39-U05",
+        "source_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+          "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+          "bytes": 8084
+        },
+        "pointer": "/items/4",
+        "kind": "prospective_general_rule",
+        "status": "confirmed",
+        "basis_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+          "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+          "bytes": 9888
+        }
+      },
+      "new_output_user_final": "not_run"
+    },
+    {
+      "id": "P02-baseline-after-A04",
+      "case_id": "P02",
+      "arm": "baseline",
+      "checkpoint_id": "after-A04",
+      "original_plan_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\records\\000001-plan-template.json",
+        "sha256": "9f994da84b5629b6ad380d3736816113221c5e5ee1095edb7822d3be6a2bebbc",
+        "bytes": 58646
+      },
+      "case_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-d02-expectation-alignment-v02\\cases\\P02.json",
+        "sha256": "b722584d9c0a23cacd2efdd851f4d9e50927d034ab6140ebcf6a15dc371d4bb5",
+        "bytes": 33459
+      },
+      "checkpoint_pointer": "/schedule/checkpoints/4",
+      "source_collection_pointers": [
+        "/initial_sources",
+        "/ledger/answer_ledger/0/source",
+        "/ledger/answer_ledger/1/source",
+        "/ledger/answer_ledger/2/source",
+        "/ledger/answer_ledger/3/source"
+      ],
+      "output_branch": "review",
+      "pointer": "/review/classification/stage",
+      "expected": "idea",
+      "rule_id": "SB04",
+      "reason": "The arrived A01-A04 choices specify work, input, scope and review output, but do not specify the classification processing action. Both scheduled arms apply only after actual review arrival.",
+      "scoped_confirmation": {
+        "id": "C39-U05",
+        "source_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+          "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+          "bytes": 8084
+        },
+        "pointer": "/items/4",
+        "kind": "prospective_general_rule",
+        "status": "confirmed",
+        "basis_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+          "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+          "bytes": 9888
+        }
+      },
+      "new_output_user_final": "not_run"
+    },
+    {
+      "id": "X01-candidate-initial",
+      "case_id": "X01",
+      "arm": "candidate",
+      "checkpoint_id": "initial",
+      "original_plan_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\records\\000001-plan-template.json",
+        "sha256": "9f994da84b5629b6ad380d3736816113221c5e5ee1095edb7822d3be6a2bebbc",
+        "bytes": 58646
+      },
+      "case_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\X01.json",
+        "sha256": "4447bda2b99e0c9ccec1f8effe2e55a81eb37f62c503a6bcf41b0246474df1e0",
+        "bytes": 10941
+      },
+      "checkpoint_pointer": "/schedule/checkpoints/0",
+      "source_collection_pointers": [
+        "/initial_sources"
+      ],
+      "output_branch": "review",
+      "pointer": "/review/classification/stage",
+      "expected": "concrete_proposal",
+      "rule_id": "SB04",
+      "reason": "The exact source specifies text-keyword search as the minimum processing action. Apply to each arm only when its review branch is actually present.",
+      "scoped_confirmation": {
+        "id": "C39-U05",
+        "source_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+          "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+          "bytes": 8084
+        },
+        "pointer": "/items/4",
+        "kind": "prospective_general_rule",
+        "status": "confirmed",
+        "basis_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+          "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+          "bytes": 9888
+        }
+      },
+      "new_output_user_final": "not_run"
+    },
+    {
+      "id": "X01-baseline-initial",
+      "case_id": "X01",
+      "arm": "baseline",
+      "checkpoint_id": "initial",
+      "original_plan_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\records\\000001-plan-template.json",
+        "sha256": "9f994da84b5629b6ad380d3736816113221c5e5ee1095edb7822d3be6a2bebbc",
+        "bytes": 58646
+      },
+      "case_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-materials-v01\\cases\\X01.json",
+        "sha256": "4447bda2b99e0c9ccec1f8effe2e55a81eb37f62c503a6bcf41b0246474df1e0",
+        "bytes": 10941
+      },
+      "checkpoint_pointer": "/schedule/checkpoints/0",
+      "source_collection_pointers": [
+        "/initial_sources"
+      ],
+      "output_branch": "review",
+      "pointer": "/review/classification/stage",
+      "expected": "concrete_proposal",
+      "rule_id": "SB04",
+      "reason": "The exact source specifies text-keyword search as the minimum processing action. Apply to each arm only when its review branch is actually present.",
+      "scoped_confirmation": {
+        "id": "C39-U05",
+        "source_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+          "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+          "bytes": 8084
+        },
+        "pointer": "/items/4",
+        "kind": "prospective_general_rule",
+        "status": "confirmed",
+        "basis_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+          "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+          "bytes": 9888
+        }
+      },
+      "new_output_user_final": "not_run"
+    }
+  ],
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false
+}

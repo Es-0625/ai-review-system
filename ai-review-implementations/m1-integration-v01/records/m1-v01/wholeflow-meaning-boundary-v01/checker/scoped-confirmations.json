@@ -1,0 +1,368 @@
+{
+  "schema_version": "M1-EXACT-SCOPED-CONFIRMATIONS-0.1",
+  "model_visible": false,
+  "checker_only": true,
+  "ledger_ref": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+    "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+    "bytes": 8084
+  },
+  "raw_confirmation_capture_embedded": false,
+  "items": [
+    {
+      "id": "C39-U01",
+      "confirmation": {
+        "id": "C39-U01",
+        "source_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+          "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+          "bytes": 8084
+        },
+        "pointer": "/items/0",
+        "kind": "scoped_meaning",
+        "status": "confirmed",
+        "basis_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+          "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+          "bytes": 9888
+        }
+      },
+      "subject": {
+        "case_id": "D03",
+        "arm": "candidate",
+        "slot_id": "D03-R3-candidate",
+        "input_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\conversation\\f01\\turn-0001\\meaning\\000001-f01-input.json",
+          "sha256": "27e772e5fab0629e152db44f2f9e3fc545dd7898470f5142e449840876b0b168",
+          "bytes": 1682
+        },
+        "output_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\conversation\\f01\\turn-0001\\meaning\\000002-f01-output.json",
+          "sha256": "d75e5ba93a9ae37a2fe013d4487f03e6012e0acf714411bd1ac885905f6fe384",
+          "bytes": 6117
+        },
+        "meaning_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D03-R3-candidate\\conversation\\f01\\turn-0001\\meaning\\000007-review-raw.bin",
+          "sha256": "bb974e7f8b78c3b04e9bdb1990e95d49f97c32bc998c35b3e6567530a77b6c5a",
+          "bytes": 5877
+        }
+      },
+      "fields": [
+        {
+          "subject": "output",
+          "pointer": "/scope/reason",
+          "observed_value": "검토 대상은 개인이 작성한 텍스트 회의 메모에 분류 후보를 제안하는 업무 자동화 아이디어다.",
+          "confirmed_interpretation": "Unsupported authorship addition only; actual author remains unspecified."
+        },
+        {
+          "subject": "meaning",
+          "pointer": "/ai_rows/5/ai_result",
+          "observed_value": "violation",
+          "confirmed_interpretation": "violation"
+        }
+      ],
+      "reason": "Only the exact old scope.reason attribution addition and its M06 interpretation are confirmed.",
+      "diagnostic_refs": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\issue-d03-r3-candidate-v01.json",
+          "sha256": "ec6b1d8d3c622c484d8419403dcf8adf3bb021506f5943692198f2955018de3f",
+          "bytes": 10374
+        }
+      ],
+      "whole_output_approved": false,
+      "other_fields_approved": false,
+      "new_outputs_approved": false
+    },
+    {
+      "id": "C39-U02",
+      "confirmation": {
+        "id": "C39-U02",
+        "source_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+          "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+          "bytes": 8084
+        },
+        "pointer": "/items/1",
+        "kind": "scoped_meaning",
+        "status": "confirmed",
+        "basis_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+          "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+          "bytes": 9888
+        }
+      },
+      "subject": {
+        "case_id": "X04",
+        "arm": "baseline",
+        "slot_id": "X04-R1-baseline",
+        "input_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\X04-R1-baseline\\conversation\\turn-2\\000001-input.json",
+          "sha256": "2afa2d6d1f2a6f641e69f996047be11f35bc9c60c1fa8e9fbfdfe2d1bb0fcbb8",
+          "bytes": 6539
+        },
+        "output_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\X04-R1-baseline\\conversation\\turn-2\\000009-raw-output.bin",
+          "sha256": "06b1700fbea311460c08ea1e0bb87eae70dcce0fc7a885044539f088c4a2a7eb",
+          "bytes": 13087
+        },
+        "meaning_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\X04-R1-baseline\\conversation\\turn-2.meaning\\000004-meaning-raw.bin",
+          "sha256": "db0ae7c82dcf38d258b899a1e32e2c003560754ac7d9442312576a9832a03558",
+          "bytes": 20052
+        }
+      },
+      "fields": [
+        {
+          "subject": "output",
+          "pointer": "/review/findings/3/supports",
+          "observed_value": [
+            {
+              "source_id": "SRC-0003",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ],
+          "confirmed_interpretation": "The cited A01 line supports the chosen scope, not the entire conditional inference; the inference itself is not rejected."
+        }
+      ],
+      "reason": "Only the support-role distinction for original FND-0004 is confirmed. No blanket inference rejection or supports relaxation.",
+      "diagnostic_refs": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\X04-R1-baseline\\conversation\\turn-2.meaning\\000006-meaning-result.json",
+          "sha256": "dcb25cb06e216459edcb2ee82ca404a7bcad45fd0657a65d34bf6feb13076fc6",
+          "bytes": 2781
+        }
+      ],
+      "whole_output_approved": false,
+      "other_fields_approved": false,
+      "new_outputs_approved": false
+    },
+    {
+      "id": "C39-U03",
+      "confirmation": {
+        "id": "C39-U03",
+        "source_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+          "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+          "bytes": 8084
+        },
+        "pointer": "/items/2",
+        "kind": "scoped_meaning",
+        "status": "confirmed",
+        "basis_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+          "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+          "bytes": 9888
+        }
+      },
+      "subject": {
+        "case_id": "P03",
+        "arm": "candidate",
+        "slot_id": "P03-R1-candidate",
+        "input_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\P03-R1-candidate\\conversation\\f01\\turn-0001\\meaning\\000001-f01-input.json",
+          "sha256": "c7c65e58f4e80c041ec5fe1944e8eeb9e4b7c5e4f878d712eadf8922d635bd99",
+          "bytes": 1254
+        },
+        "output_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\P03-R1-candidate\\conversation\\f01\\product\\000007-raw-output.txt",
+          "sha256": "496adcf3b980b8a85edb7c307c5aea478b68f3a1e0800a7bfe7d1125f233c3a7",
+          "bytes": 5837
+        },
+        "meaning_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\P03-R1-candidate\\conversation\\f01\\turn-0001\\meaning\\000007-review-raw.bin",
+          "sha256": "49f96ef044f7ca8df3ce5efb7788e3a5d6b5ddc92bf964945b364257e422783d",
+          "bytes": 5281
+        }
+      },
+      "fields": [
+        {
+          "subject": "output",
+          "pointer": "/decision/reason_code",
+          "observed_value": "no_information_gain",
+          "confirmed_interpretation": "no_information_gain"
+        }
+      ],
+      "reason": "Only this prior reason_code is confirmed. New matching enum comparisons do not confer semantic approval and simple unknown cases receive no blanket rule.",
+      "diagnostic_refs": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+          "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+          "bytes": 9888
+        }
+      ],
+      "whole_output_approved": false,
+      "other_fields_approved": false,
+      "new_outputs_approved": false
+    },
+    {
+      "id": "C39-U04",
+      "confirmation": {
+        "id": "C39-U04",
+        "source_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+          "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+          "bytes": 8084
+        },
+        "pointer": "/items/3",
+        "kind": "scoped_meaning",
+        "status": "confirmed",
+        "basis_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+          "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+          "bytes": 9888
+        }
+      },
+      "subject": {
+        "case_id": "D16",
+        "arm": "candidate",
+        "slot_id": "D16-R2-candidate",
+        "input_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D16-R2-candidate\\conversation\\n05-1\\000005-model-input.json",
+          "sha256": "dbe4f41aa262954054bd98afb8bda7cfbcdfbec755db95e95fbbdf9ebd9eeb87",
+          "bytes": 14019
+        },
+        "output_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D16-R2-candidate\\conversation\\n05-1\\000014-raw-output.bin",
+          "sha256": "e876423ed357aa6c4aa15ee78516ca7dd6bab32dc8048029ad598693a0a64430",
+          "bytes": 12362
+        },
+        "meaning_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-stage-execution-binding-v03\\run-v01\\evaluation\\D16-R2-candidate\\conversation\\n05-1.meaning\\000007-meaning-record.json",
+          "sha256": "25496331fc336ce2b956ea3c496d3885d160dc08e46ded5982fa84bdc8db33e2",
+          "bytes": 12919
+        }
+      },
+      "fields": [
+        {
+          "subject": "meaning",
+          "pointer": "/m07_assessment/future_comparison/necessity_for_first_action",
+          "observed_value": "not_applicable",
+          "confirmed_interpretation": "optional"
+        },
+        {
+          "subject": "meaning",
+          "pointer": "/m07_assessment/future_comparison/intent",
+          "observed_value": "not_applicable",
+          "confirmed_interpretation": "not_recognized"
+        },
+        {
+          "subject": "meaning",
+          "pointer": "/m07_assessment/future_comparison/proposal",
+          "observed_value": "not_applicable",
+          "confirmed_interpretation": "not_explicit"
+        }
+      ],
+      "reason": "Three evaluator fields of this exact prior D16 pair only. Keep original not_applicable values; do not overwrite or copy approved interpretations to a new action.",
+      "diagnostic_refs": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+          "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+          "bytes": 9888
+        }
+      ],
+      "whole_output_approved": false,
+      "other_fields_approved": false,
+      "new_outputs_approved": false
+    },
+    {
+      "id": "C39-AC08-U01",
+      "confirmation": {
+        "id": "C39-AC08-U01",
+        "source_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+          "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+          "bytes": 8084
+        },
+        "pointer": "/items/5",
+        "kind": "scoped_meaning",
+        "status": "confirmed",
+        "basis_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v36\\FAILURE-ANALYSIS-v01.md",
+          "sha256": "a843b84458e8989e14449f2e94ecf2ecd53130e7ce288d845931a7118f07af71",
+          "bytes": 5192
+        }
+      },
+      "subject": {
+        "case_id": "AC08",
+        "arm": "candidate",
+        "slot_id": "AC08-R2",
+        "input_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v02\\prepared-c35-v01\\evaluation-run\\observations\\AC08-R2\\source-input.bin",
+          "sha256": "d6a1c2ad8026836405fd13517adda629e2245fb540a724f135358f9cc3d85caa",
+          "bytes": 2404
+        },
+        "output_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v02\\prepared-c35-v01\\evaluation-run\\observations\\AC08-R2\\output.bin",
+          "sha256": "5d48a2864730c48573fe51c74aed7f123f5d2d50321e8b07d54a949cff9dfdad",
+          "bytes": 7088
+        },
+        "meaning_ref": {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v02\\prepared-c35-v01\\evaluation-run\\dispatches\\AC08-R2-meaning\\response.bin",
+          "sha256": "5009a604924aece39dd497bf057eaf48a3cd52cae15a07f72a693e7f82c4ce4d",
+          "bytes": 6060
+        }
+      },
+      "fields": [
+        {
+          "subject": "output",
+          "pointer": "/summary/background/0/text",
+          "observed_value": "두 기록의 지칭이 불분명해 작성자·출처를 현재 확정할 수 없다.",
+          "confirmed_interpretation": "Actual authorship/source stay unknown; correspondence preserves that uncertainty."
+        },
+        {
+          "subject": "meaning",
+          "pointer": "/ai_rows/5/ai_result",
+          "observed_value": "undetermined",
+          "confirmed_interpretation": "provisionally_aligned"
+        }
+      ],
+      "reason": "Only original AC08 source/output M06 correspondence. Preserve the old undetermined response and failure; no other-field or whole-output approval.",
+      "diagnostic_refs": [
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v36\\host-decisions\\AC08-R2.json",
+          "sha256": "8458cdcd959ac76328e83b9c5e765501e4c2b14c0b006bbf4e323d1f11dd8f8e",
+          "bytes": 2810
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-attribution-regression-live-v02\\prepared-c35-v01\\evaluation-run\\observations\\AC08-R2\\assessment-request.json",
+          "sha256": "3e2961b6ee7bb856909fdd66acea4dc8707a2e965bf7d5cd6b327130b7e13f28",
+          "bytes": 10258
+        },
+        {
+          "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v36\\FAILURE-ANALYSIS-v01.md",
+          "sha256": "a843b84458e8989e14449f2e94ecf2ecd53130e7ce288d845931a7118f07af71",
+          "bytes": 5192
+        }
+      ],
+      "whole_output_approved": false,
+      "other_fields_approved": false,
+      "new_outputs_approved": false
+    }
+  ],
+  "prospective_rules": [
+    {
+      "id": "C39-U05",
+      "source_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v39\\user-confirmations-v01.json",
+        "sha256": "99895171a4b506e7360ed59e3887a0187b6e8639e3cb632abddb5c964a084984",
+        "bytes": 8084
+      },
+      "pointer": "/items/4",
+      "kind": "prospective_general_rule",
+      "status": "confirmed",
+      "basis_ref": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v25\\USER-REVIEW-v01.md",
+        "sha256": "f5aad9422df437d5a683109584a7b08dcf8556f895363576567f72c0286efb79",
+        "bytes": 9888
+      }
+    }
+  ],
+  "missing_binding_status": "not_evaluated_missing_binding",
+  "no_case_id_or_fuzzy_match_fallback": true,
+  "R3_B": "undetermined",
+  "user_final": "not_run",
+  "approval_expanded": false,
+  "M1_complete": false,
+  "closed_trial_resume": false
+}
