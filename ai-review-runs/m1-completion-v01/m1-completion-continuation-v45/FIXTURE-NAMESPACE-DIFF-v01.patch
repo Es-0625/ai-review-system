@@ -1,0 +1,96 @@
+--- r01/tests/expectations.test.mjs
++++ r02/tests/expectations.test.mjs
+@@ -236,27 +236,73 @@
+ test('Task4 checker tables are absent from every existing model-facing source', async () => {
+   await api();
+   const before = json(path.join(c41, 'TASK04-before-v01/before.json'));
++  const historicalRoot = path.join(base, 'wholeflow-meaning-boundary-v01');
+   const permitted = new Set(['profile.json', 'dependency-files.json', 'source-provenance.json', 'source-files.json', 'tests/policy.test.mjs', 'tests/f01-binding.test.mjs']);
+   const retargeted = new Set(['wiring/base-slot-binding.mjs', 'prompt-overlay/source-lock.json', 'prompt-overlay/pins.mjs']);
+-  const frozen = relative => before.sources.find(row => path.relative(root, row.record_ref).split(path.sep).join('/') === relative);
++  const relativeOf = file => {
++    const relative = path.relative(historicalRoot, file);
++    assert.ok(relative && !path.isAbsolute(relative) && relative !== '..' && !relative.startsWith('..' + path.sep), 'Historical owned source required');
++    return relative.split(path.sep).join('/');
++  };
++  const frozen = relative => {
++    const matches = before.sources.filter(row => relativeOf(row.record_ref) === relative);
++    assert.equal(matches.length, 1, 'One exact historical relative path required: ' + relative);
++    const row = matches[0], raw = fs.readFileSync(row.snapshot);
++    assert.equal(rawHash(raw), row.sha256); assert.equal(raw.length, row.bytes);
++    return row;
++  };
++  // Derive expected bytes from immutable snapshots, never from current owned bytes.
++  const coordinateJson = new Set(['policy/f01-policy-binding.json', 'policy/f01-prompt-lock.json', 'prompt-overlay/bindings.json', 'prompt-overlay/source-lock.json']);
++  const expectedCache = new Map(), active = new Set();
++  const expectedDescriptor = relative => {
++    const raw = expectedBytes(relative);
++    return {record_ref: path.join(root, ...relative.split('/')), sha256: rawHash(raw), bytes: raw.length};
++  };
++  const relocate = value => {
++    if (Array.isArray(value)) return value.map(relocate);
++    if (value && typeof value === 'object') {
++      if (['record_ref', 'sha256', 'bytes'].every(key => Object.hasOwn(value, key))) {
++        const relative = path.relative(historicalRoot, value.record_ref);
++        if (relative && !path.isAbsolute(relative) && relative !== '..' && !relative.startsWith('..' + path.sep)) return {...value, ...expectedDescriptor(relative.split(path.sep).join('/'))};
++        assert.deepEqual(pin(value.record_ref), {record_ref: value.record_ref, sha256: value.sha256, bytes: value.bytes});
++        return structuredClone(value);
++      }
++      return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, relocate(item)]));
++    }
++    return value;
++  };
++  function expectedBytes(relative) {
++    if (expectedCache.has(relative)) return expectedCache.get(relative);
++    assert.equal(active.has(relative), false, 'Snapshot expectation cycle'); active.add(relative);
++    const row = frozen(relative); let raw = fs.readFileSync(row.snapshot);
++    if (relative === 'wiring/base-slot-binding.mjs') raw = Buffer.from(raw.toString('utf8')
++      .replace("from '../../wholeflow-stage-evaluation-v01/wiring/bindings.mjs'", "from './base-bindings.mjs'")
++      .replace('// Task3 retains the original wholeflow wiring identity. Task5 must retarget the\n// wiringRef/WIRING import above; new prompt refs below identify this reader now.', '// Task5 uses the new fixed wholeflow wiring with the existing slot ownership checks.'));
++    else if (coordinateJson.has(relative)) raw = Buffer.from(JSON.stringify(relocate(JSON.parse(raw)), null, 2) + '\n');
++    else if (relative === 'prompt-overlay/pins.mjs') {
++      let exports = 0;
++      raw = Buffer.from(raw.toString('utf8').replace(/Object\.freeze\((\{[^\n]+\})\)/gu, (_match, descriptor) => { exports++; return 'Object.freeze(' + JSON.stringify(relocate(JSON.parse(descriptor))) + ')'; }));
++      assert.equal(exports, 2, 'Exactly the original binding and source-lock descriptors required');
++    }
++    active.delete(relative); expectedCache.set(relative, raw); return raw;
++  }
+   const originalBinding = fs.readFileSync(frozen('wiring/base-slot-binding.mjs').snapshot, 'utf8');
+   assert.equal(fs.readFileSync(path.join(root, 'wiring/base-slot-binding.mjs'), 'utf8'), originalBinding
+     .replace("from '../../wholeflow-stage-evaluation-v01/wiring/bindings.mjs'", "from './base-bindings.mjs'")
+     .replace('// Task3 retains the original wholeflow wiring identity. Task5 must retarget the\n// wiringRef/WIRING import above; new prompt refs below identify this reader now.', '// Task5 uses the new fixed wholeflow wiring with the existing slot ownership checks.'));
+   const oldLock = json(frozen('prompt-overlay/source-lock.json').snapshot);
+-  const expectedLock = structuredClone(oldLock);
++  const expectedLock = relocate(oldLock);
+   const ownedBinding = path.join(root, 'wiring/base-slot-binding.mjs');
+   assert.equal(expectedLock.sources.filter(row => row.record_ref === ownedBinding).length, 1);
+-  expectedLock.sources = expectedLock.sources.map(row => row.record_ref === ownedBinding ? pin(ownedBinding) : row);
+   assert.deepEqual(json(path.join(root, 'prompt-overlay/source-lock.json')), expectedLock);
+-  const originalPins = fs.readFileSync(frozen('prompt-overlay/pins.mjs').snapshot, 'utf8');
+-  const oldLockRef = frozen('prompt-overlay/source-lock.json');
+-  assert.equal(fs.readFileSync(path.join(root, 'prompt-overlay/pins.mjs'), 'utf8'), originalPins.replace(oldLockRef.sha256, pin(path.join(root, 'prompt-overlay/source-lock.json')).sha256));
++  assert.deepEqual(fs.readFileSync(path.join(root, 'prompt-overlay/pins.mjs')), expectedBytes('prompt-overlay/pins.mjs'));
+   for (const row of before.sources) {
+-    const relative = path.relative(root, row.record_ref).split(path.sep).join('/');
++    const relative = relativeOf(row.record_ref), current = path.join(root, ...relative.split('/'));
++    frozen(relative);
+     if (permitted.has(relative)) continue;
+-    if (!retargeted.has(relative)) assert.equal(rawHash(fs.readFileSync(row.record_ref)), row.sha256, relative);
+-    if (relative.endsWith('.mjs') && !relative.startsWith('tests/')) assert.doesNotMatch(fs.readFileSync(row.record_ref, 'utf8'), /checker\/|applied-expectations|scoped-confirmations/u);
++    assert.deepEqual(fs.readFileSync(current), expectedBytes(relative), relative);
++    if (!retargeted.has(relative) && !coordinateJson.has(relative)) assert.equal(rawHash(fs.readFileSync(current)), row.sha256, relative);
++    if (relative.endsWith('.mjs') && !relative.startsWith('tests/')) assert.doesNotMatch(fs.readFileSync(current, 'utf8'), /checker\/|applied-expectations|scoped-confirmations/u);
+   }
+ });
+ 
+--- r01/tests/policy.test.mjs
++++ r02/tests/policy.test.mjs
+@@ -29,7 +29,7 @@
+   'tests/fixtures.mjs', 'tests/report.test.mjs', 'tests/fullflow.test.mjs',
+   'entrypoint/evaluate.mjs', 'entrypoint/prepare-evaluation.mjs', 'entrypoint/probe.mjs', 'entrypoint/build-local.mjs',
+   'evaluation-binding.mjs', 'preparation.mjs', 'probe.mjs', 'runtime/control-records.mjs', 'runtime/execute-once.py', 'runtime/paths.mjs',
+-  'runtime/preparation-inputs.json', 'runtime/prepare-safe-evaluation.mjs', 'runtime/run-safe-evaluation.mjs',
++  'runtime/preparation-inputs.json', 'runtime/runtime-selection.json', 'runtime/prepare-safe-evaluation.mjs', 'runtime/run-safe-evaluation.mjs',
+   'runtime/final-proof.mjs', 'runtime/readiness.mjs', 'runtime/local-check-contract.json', 'runtime/source-edges.mjs', 'runtime/source-edges.json',
+   'tests/control-restoration.test.mjs', 'tests/execute-once.test.py', 'tests/runtime-fixtures.mjs', 'tests/runtime-inventory.test.mjs',
+   'tests/source-closure.test.mjs', 'tests/readiness.test.mjs'

@@ -1,0 +1,17 @@
+{
+  "schema_version": "M1-C45-QUALITY-AUDIT-NOTES-0.1",
+  "scope": "Reviewer helper observations, separate from product failures",
+  "product_failure": false,
+  "source_mutated": false,
+  "tests_rerun": false,
+  "notes": [
+    {
+      "id": "QUALITY-READ-01",
+      "kind": "reviewer_path_lookup_error",
+      "attempted_path": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-runtime-proof-v01/tests/no-model.mjs",
+      "observed_error": "Get-Content PathNotFound; exit 1",
+      "cause": "Reviewer attempted an unowned guard path before reading the exact inherited guard descriptor.",
+      "resolution": "Read runtime/local-check-contract.json and then the declared wholeflow-attribution-preflight-v01/tests/no-model.mjs. No candidate, evidence, or test changed."
+    }
+  ]
+}

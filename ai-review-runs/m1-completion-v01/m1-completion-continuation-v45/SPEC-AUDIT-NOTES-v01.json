@@ -1,0 +1,34 @@
+{
+  "schema_version": "M1-C45-SPEC-AUDIT-NOTES-0.1",
+  "scope": "Read-only review helper observations, separate from product failures",
+  "product_failure": false,
+  "source_mutated": false,
+  "tests_rerun": false,
+  "notes": [
+    {
+      "id": "SPEC-AUDIT-01",
+      "kind": "parent_audit_order_assumption",
+      "observation": "The prepared parent audit compared raw TAP execution order directly with the alphabetically ordered contract list. The 199 unique raw test names exactly equal the required name multiset; their array order differs.",
+      "affected_helper": "verify-saved-evidence-v01.py",
+      "observed_comparison": "re.findall(r'^ok \\d+ - (.+)$', stdout, re.M) == contract['node']['names']",
+      "raw_stdout": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v45\\full-r02-all\\stdout.log",
+        "sha256": "279f1297a6f78246e86ad33d6ec304131d2ce6240aa0f6e2c804deb0be5e85c3",
+        "bytes": 57979
+      },
+      "contract": {
+        "record_ref": "<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-runtime-proof-v01\\runtime\\local-check-contract.json",
+        "sha256": "0a0a651ff741cdc11cd702254658a2713b39e1aff69c958e647d6428bbbf201a",
+        "bytes": 29635
+      },
+      "raw_count": 199,
+      "required_count": 199,
+      "raw_unique_count": 199,
+      "multiset_equal": true,
+      "ordered_arrays_equal": false,
+      "reported_to_parent": true,
+      "resolution_owner": "parent",
+      "resolution_status_at_note": "pending_parent_correction_and_actual_audit"
+    }
+  ]
+}

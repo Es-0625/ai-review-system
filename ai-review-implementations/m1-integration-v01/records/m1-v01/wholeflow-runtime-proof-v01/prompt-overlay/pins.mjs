@@ -1,0 +1,2 @@
+export const BINDINGS=Object.freeze({"record_ref":"<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-runtime-proof-v01\\prompt-overlay\\bindings.json","sha256":"f94fd0294b4771191d68036eae2b7cf6cafcdab8bd5d6dbaa72d6e83ed9c331f","bytes":14778});
+export const SOURCE_LOCK=Object.freeze({"record_ref":"<WORKSPACE>\\ai-review-implementations\\m1-integration-v01\\records\\m1-v01\\wholeflow-runtime-proof-v01\\prompt-overlay\\source-lock.json","sha256":"718cc0d405804dea8a82f7efc23f32808f52ce44d361865ba10419f8a86904f7","bytes":20249});

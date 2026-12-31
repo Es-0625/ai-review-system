@@ -1,0 +1,48 @@
+{
+  "schema_version": "M1-C45-QUALITY-AUDIT-NOTES-0.1",
+  "scope": "Reviewer helper observations, separate from product failures",
+  "product_failure": false,
+  "source_mutated": false,
+  "tests_rerun": false,
+  "notes": [
+    {
+      "id": "QUALITY-READ-01",
+      "kind": "reviewer_path_lookup_error",
+      "attempted_path": "<WORKSPACE>/ai-review-implementations/m1-integration-v01/records/m1-v01/wholeflow-runtime-proof-v01/tests/no-model.mjs",
+      "observed_error": "Get-Content PathNotFound; exit 1",
+      "cause": "Reviewer attempted an unowned guard path before reading the exact inherited guard descriptor.",
+      "resolution": "Read runtime/local-check-contract.json and then the declared wholeflow-attribution-preflight-v01/tests/no-model.mjs. No candidate, evidence, or test changed."
+    },
+    {
+      "id": "QUALITY-AUDIT-02",
+      "kind": "reviewer_path_normalization_assumption",
+      "observation": "Read-only auditor v01 resolved the selected PATH executable to its release directory and compared that canonical path with the recorded PATH string; only record_ref differed.",
+      "recorded_path": "<USER_HOME>\\AppData\\Local\\Programs\\OpenAI\\Codex\\bin\\codex.exe",
+      "resolved_path": "<USER_HOME>\\.codex\\packages\\standalone\\releases\\0.180.0-x86_64-pc-windows-msvc\\bin\\codex.exe",
+      "actual_sha256": "1ced3037c27ab68bd7e53e7ef5801293fea743ec7474b6318d2788c8d0bbf9a2",
+      "actual_bytes": 412357936,
+      "binary_hash_and_bytes_match": true,
+      "original_audit": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v45\\quality-audit-v01.py",
+        "sha256": "8801a33a77205f4fdbca9966afdca787bb1035a7da7c1575e513ce293086a6a4",
+        "bytes": 23276
+      },
+      "original_error": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v45\\QUALITY-AUDIT-ERROR-v01.json",
+        "sha256": "b0baa12fd9c86d5061a08afc15095549d1dbdc4129edebe2a9d864046f4b93cf",
+        "bytes": 1625
+      },
+      "corrected_audit": {
+        "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v45\\quality-audit-v02.py",
+        "sha256": "94aedabe8a8904248472d5b4e8bd87a28871b1d9039d7c14e7e21dc721e9c4dd",
+        "bytes": 23512
+      },
+      "resolution": "v02 preserves the recorded PATH identity and compares actual binary hash/length. Candidate and frozen helpers are unchanged."
+    }
+  ],
+  "previous_notes": {
+    "record_ref": "<WORKSPACE>\\ai-review-runs\\m1-completion-v01\\m1-completion-continuation-v45\\QUALITY-AUDIT-NOTES-v01.json",
+    "sha256": "f48e2beee3c953666f0c2989e61a65cfaec4c247e003af9848fd72779872cae4",
+    "bytes": 837
+  }
+}
